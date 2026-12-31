@@ -368,8 +368,8 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
 
 <div class="stats-strip" aria-label="Số liệu nội dung của web">
   <div class="wrap stats-in">
-    <div class="stat"><b>19</b><span>đề Toán THPT</span></div>
-    <div class="stat"><b>2</b><span>đề thi thử TN THPT</span></div>
+    <div class="stat"><b>21</b><span>đề Toán THPT</span></div>
+    <div class="stat"><b>3</b><span>đề thi thử TN THPT</span></div>
     <div class="stat"><b>3</b><span>khối lớp 10 – 11 – 12</span></div>
     <div class="stat"><b>7</b><span>mục tài nguyên Toán</span></div>
   </div>
@@ -540,10 +540,10 @@ var GRADES = [
    count:'3 đề kiểm tra · trò chơi theo bài'},
   {grade:'12', label:'12', title:'Toán 12', c:'var(--navy)', cbg:'var(--gold-bg)',
    desc:'Đạo hàm, nguyên hàm, hình học không gian và xác suất — trọng tâm của đề thi tốt nghiệp.',
-   count:'11 đề kiểm tra · trò chơi theo bài'},
+   count:'12 đề kiểm tra · trò chơi theo bài'},
   {grade:'tn', icon:'trophy', title:'Ôn thi TN THPT', c:'var(--orange)', cbg:'var(--orange-bg)',
    desc:'Đề thi thử, kinh nghiệm làm bài thi và luyện đề theo đúng cấu trúc đề thi tốt nghiệp.',
-   count:'2 đề thi thử TN THPT · ghi rõ nguồn'}
+   count:'3 đề thi thử TN THPT · ghi rõ nguồn'}
 ];
 var gradesEl = document.getElementById('grades');
 GRADES.forEach(function(g){
@@ -654,11 +654,11 @@ var TASKS = [
    ]},
   {id:'dethi', icon:'exam', c:'var(--red)', cbg:'var(--red-bg)', title:'Đề thi',
    desc:'Đề kiểm tra và đề thi Toán theo từng khối lớp — luôn ghi rõ nguồn của đề để học sinh tin cậy.',
-   examples:['19 đề Toán THPT: Toán 10/11/12 và ôn thi TN THPT','2 đề thi thử TN THPT có ghi nguồn','Đề giữa kỳ, cuối kỳ, đề ôn thi tốt nghiệp'],
+   examples:['21 đề Toán THPT: Toán 10/11/12 và ôn thi TN THPT','3 đề thi thử TN THPT có ghi nguồn','Đề giữa kỳ, cuối kỳ, đề ôn thi tốt nghiệp'],
    note:'Mỗi đề Toán có đủ 4 chế độ Bài giảng – Luyện tập – Làm bài – Trình chiếu và ghi nguồn của đề.',
    items:[
-     {meta:'Toán 10 · 11 · 12 · Đề kiểm tra & ôn thi TN THPT', title:'19 đề Toán THPT', desc:'Đề giữa kỳ, cuối kỳ Toán 10/11/12 và đề ôn thi tốt nghiệp THPT; mỗi đề đủ 4 chế độ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'},
-     {grade:12, meta:'Toán 12 · Đề thi thử TN THPT · Nguồn TOANMATH.com', title:'2 đề thi thử TN THPT: Bắc Ninh mã 2008 & Phan Bội Châu mã 0101', desc:'Đề thi thử của Cụm chuyên môn số 1 Bắc Ninh (mã 2008) và THPT chuyên Phan Bội Châu, Nghệ An (mã 0101), nguồn TOANMATH.com.', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'}
+     {meta:'Toán 10 · 11 · 12 · Đề kiểm tra & ôn thi TN THPT', title:'21 đề Toán THPT', desc:'Đề giữa kỳ, cuối kỳ Toán 10/11/12 và đề ôn thi tốt nghiệp THPT; mỗi đề đủ 4 chế độ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'},
+     {grade:12, meta:'Toán 12 · Đề thi thử TN THPT · Nguồn TOANMATH.com', title:'3 đề thi thử TN THPT: Bắc Ninh mã 2008, Phan Bội Châu mã 0101 & Phú Thọ mã 115', desc:'Đề thi thử của Cụm chuyên môn số 1 Bắc Ninh (mã 2008), THPT chuyên Phan Bội Châu, Nghệ An (mã 0101) và Sở GD&ĐT Phú Thọ (mã 115), nguồn TOANMATH.com.', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'}
    ]},
   {id:'ontap', icon:'target', c:'var(--violet)', cbg:'var(--violet-bg)', title:'Đề ôn tập',
    desc:'Luyện tập Toán có hệ thống để tự ôn ở nhà: trò chơi trắc nghiệm theo từng bài, ngân hàng 30 câu/bài, mỗi lượt bốc ngẫu nhiên 10 câu.',
@@ -722,8 +722,8 @@ document.querySelectorAll('[data-open-task]').forEach(function(b){
 
 /* Nội dung mới đăng */
 var FEED = [
-  {task:'dethi', type:'Đề thi', title:'19 đề Toán THPT — Toán 10/11/12 & ôn thi TN THPT', meta:'Toán · Mỗi đề 4 chế độ, ghi nguồn', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'},
-  {task:'dethi', type:'Đề thi thử TN THPT', title:'2 đề thi thử: Bắc Ninh mã 2008 & Phan Bội Châu mã 0101', meta:'Toán 12 · Nguồn TOANMATH.com', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'},
+  {task:'dethi', type:'Đề thi', title:'21 đề Toán THPT — Toán 10/11/12 & ôn thi TN THPT', meta:'Toán · Mỗi đề 4 chế độ, ghi nguồn', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'},
+  {task:'dethi', type:'Đề thi thử TN THPT', title:'3 đề thi thử: Bắc Ninh mã 2008, Phan Bội Châu mã 0101 & Phú Thọ mã 115', meta:'Toán 12 · Nguồn TOANMATH.com', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'},
   {task:'ontap', type:'Đề ôn tập', title:'Trò chơi trắc nghiệm Toán 10 theo bài', meta:'Toán 10 · 30 câu/bài, bốc 10 câu/lượt', url:'https://duongminhnhutnk-del.github.io/TOAN-10/'},
   {task:'ontap', type:'Đề ôn tập', title:'Trò chơi trắc nghiệm Toán 11 theo bài', meta:'Toán 11 · 30 câu/bài, bốc 10 câu/lượt', url:'https://duongminhnhutnk-del.github.io/TOAN-11/'},
   {task:'ontap', type:'Đề ôn tập', title:'Trò chơi trắc nghiệm Toán 12 theo bài', meta:'Toán 12 · 30 câu/bài, bốc 10 câu/lượt', url:'https://duongminhnhutnk-del.github.io/TOAN-12/tro-choi-toan-12/'},
@@ -920,8 +920,8 @@ function lessonModeHtml(L, mode){
       '<li>Nộp bài xong xem điểm, đáp án đúng và lời giải từng câu</li>' +
       '<li>Học sinh tự ôn, không cần đăng nhập</li></ul>' +
       '<div class="formula">'+L.formula+'</div>' +
-      '<a class="ext-btn" href="https://duongminhnhutnk-del.github.io/TOAN-12/" target="_blank" rel="noopener">Làm bài với 19 đề Toán THPT ↗</a>' +
-      '<p class="sample-note">19 đề Toán THPT có đáp án và lời giải từng câu tại web đề Toán.</p></div>';
+      '<a class="ext-btn" href="https://duongminhnhutnk-del.github.io/TOAN-12/" target="_blank" rel="noopener">Làm bài với 21 đề Toán THPT ↗</a>' +
+      '<p class="sample-note">21 đề Toán THPT có đáp án và lời giải từng câu tại web đề Toán.</p></div>';
   }
   return '<div class="modal-body">' +
     '<h4>Chế độ Trình chiếu (dùng trên lớp)</h4><ul>' +
