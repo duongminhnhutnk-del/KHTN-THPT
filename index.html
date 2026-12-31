@@ -131,34 +131,14 @@ h1,h2,.serif{font-family:"Playfair Display","Source Serif 4",Georgia,serif}
 .stat span{font-size:.88rem;color:#c3d2e6;font-weight:600}
 @media(max-width:640px){.stats-in{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid rgba(201,162,75,.25)}.stat:nth-child(-n+2){border-top:0}}
 
-/* Filters + lessons */
+/* Filters (KHBD) */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
 .filters .lab{font-weight:700;color:var(--muted);font-size:.88rem;margin-right:2px}
 .chip{border:1.5px solid var(--line2);background:var(--surface);color:var(--ink);font-weight:700;border-radius:999px;padding:9px 17px;min-height:44px}
 .chip:hover{border-color:var(--gold2)}
 .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.lesson{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold2);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
-.lesson:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.lesson-top{padding:20px 20px 0;display:flex;gap:14px}
-.lesson .icon{width:52px;height:52px;flex:0 0 52px;border-radius:12px;background:var(--gold-bg);border:1px solid var(--line);color:var(--navy);display:grid;place-items:center}
-.lesson .icon svg{width:32px;height:32px}
-.lesson h3{margin:4px 0 4px;font-size:1.05rem;line-height:1.38;font-weight:800;color:var(--navy)}
-.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.79rem;color:var(--muted);font-weight:600}
-.tag-new{background:var(--navy);color:var(--gold2);font-weight:800;font-size:.68rem;letter-spacing:.08em;padding:3px 9px;border-radius:999px}
-.tag-grade{background:var(--gold-bg);color:#7a5810;font-weight:800;padding:3px 10px;border-radius:999px}
-.lesson .formula{margin:14px 20px 0;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:11px 14px;text-align:center;overflow-wrap:anywhere}
 .math{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:1.08rem;font-weight:600;color:var(--navy)}
 .math sup,.math sub{font-size:.68em}
-.lesson .note{padding:11px 20px 0;color:var(--muted);font-size:.9rem;margin:0;flex:1}
-.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:16px 20px 20px}
-.modes button{border:1.5px solid var(--line2);background:var(--surface);color:var(--navy);font-weight:700;font-size:.88rem;line-height:1.35;border-radius:9px;min-height:46px;padding:8px 6px;white-space:normal}
-.modes button:hover{background:var(--navy);border-color:var(--navy);color:#fff}
-.empty{display:none;background:var(--surface);border:1.5px dashed var(--line2);border-radius:var(--radius);padding:34px 22px;text-align:center;color:var(--muted)}
-.empty.show{display:block}
-.empty b{color:var(--navy);display:block;font-size:1.05rem;margin-bottom:6px}
-@media(max-width:1020px){.lessons{grid-template-columns:1fr}}
-
 
 /* 8 tab cha / mục chuyên đề */
 .branch{scroll-margin-top:168px}
@@ -237,9 +217,6 @@ footer{margin-top:60px;background:var(--navy2);color:#c3d2e6;padding:38px 0 calc
 .modal-head{display:flex;gap:14px;align-items:flex-start}
 .modal-head h3{font-family:"Playfair Display",Georgia,serif;margin:2px 0 4px;font-size:1.4rem;line-height:1.3;font-weight:700;color:var(--navy);flex:1}
 .close{border:1.5px solid var(--line2);background:var(--surface);color:var(--navy);width:44px;height:44px;flex:0 0 44px;border-radius:10px;font-size:1.1rem}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
-.tabs button{border:1.5px solid var(--line2);background:var(--surface);color:var(--navy);font-weight:700;border-radius:999px;padding:9px 16px;min-height:44px}
-.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .modal-body{margin-top:14px}
 .modal-body h4{margin:18px 0 8px;font-size:1rem;color:var(--navy)}
 .modal-body ul{margin:0;padding-left:20px}
@@ -253,13 +230,6 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
 .m-item b{display:block;line-height:1.4;color:var(--navy)}
 .m-item small{color:var(--muted);font-weight:600}
 .m-item .desc{display:block;color:var(--muted);font-size:.9rem;margin-top:3px}
-.quiz-q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
-.quiz-q p{margin:0 0 12px;font-weight:600}
-.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:10px;padding:12px 14px;min-height:48px;margin:8px 0;font-weight:600}
-.opt:hover{border-color:var(--gold2)}
-.opt.right{background:var(--green-bg);border-color:var(--green)}
-.opt.wrong{background:var(--red-bg);border-color:var(--red)}
-.feedback{font-weight:700;margin-top:10px;min-height:1.4em}
 .article-list{padding-left:22px}
 .article-list li{margin:12px 0}
 .ext-btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;min-height:48px;padding:12px 20px;text-decoration:none;margin-top:14px;border:0}
@@ -275,8 +245,8 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .lesson,a.sub-card,button.sub-card,.parent-tab,.toast,.btn{transition:none}
-  .lesson:hover,a.sub-card:hover,button.sub-card:hover{transform:none}
+  a.sub-card,button.sub-card,.parent-tab,.toast,.btn{transition:none}
+  a.sub-card:hover,button.sub-card:hover{transform:none}
 }
 </style>
 </head>
@@ -289,7 +259,6 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
       <span><b>TOÁN THPT</b><small>LỚP 10 · 11 · 12 · ÔN THI TN · KHBD · STEM</small></span>
     </a>
     <div class="nav-links" id="navLinks">
-      <a href="#bai-moi">Bài học mở đầu</a>
       <a href="#thong-ke">Thống kê truy cập</a>
       <button class="nav-search" id="navSearch" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
@@ -374,28 +343,6 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
 </div>
 
 <main class="wrap">
-
-  <section id="bai-moi" aria-labelledby="h-bai">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">Mở đầu theo lớp</div>
-        <h2 id="h-bai">Bài học mở đầu theo lớp</h2>
-        <p>Bài 1 của mỗi khối lớp theo sách Kết nối tri thức, học ngay trên trang với 4 chế độ: Bài giảng, Luyện tập, Làm bài, Trình chiếu. Học đầy đủ từng tập sách ở app tóm tắt bài học trong tab Toán 10, Toán 11, Toán 12 bên dưới.</p>
-      </div>
-    </div>
-    <div class="filters" role="group" aria-label="Lọc bài học Toán theo lớp">
-      <span class="lab">Lớp:</span>
-      <button class="chip on" data-filter-grade="all">Tất cả</button>
-      <button class="chip" data-filter-grade="10">Lớp 10</button>
-      <button class="chip" data-filter-grade="11">Lớp 11</button>
-      <button class="chip" data-filter-grade="12">Lớp 12</button>
-    </div>
-    <div class="lessons" id="lessons"></div>
-    <div class="empty" id="lessonEmpty">
-      <b>Chưa có bài học ở mục này</b>
-      Bấm “Tất cả” để xem các bài học mở đầu Toán hiện có.
-    </div>
-  </section>
 
   <div id="branches"></div>
 
@@ -507,68 +454,6 @@ var ICONS = {
   lang:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17z"/></svg>',
   util:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 7a9 9 0 0 0-9 12L8 32a6 6 0 0 0 8 8l13-13a9 9 0 0 0 12-9l-7 7-6-2-2-6z"/></svg>'
 };
-var MODES = [
-  {id:'baigiang', name:'Bài giảng'},
-  {id:'luyentap', name:'Luyện tập'},
-  {id:'lambai', name:'Làm bài'},
-  {id:'trinhchieu', name:'Trình chiếu'}
-];
-
-/* Bài học mở đầu Toán theo lớp */
-var LESSONS = [
-  {id:'toan10-bai1-menhde', grade:10, topic:'Chương I. Mệnh đề và tập hợp',
-   title:'Bài 1. Mệnh đề',
-   formula:'\\(\\overline{P}\\) &nbsp;·&nbsp; \\(P\\Rightarrow Q\\)',
-   note:'Mệnh đề, mệnh đề phủ định, mệnh đề kéo theo, mệnh đề đảo, điều kiện cần và điều kiện đủ.',
-   outline:['Mệnh đề là câu khẳng định đúng hoặc sai; mệnh đề chứa biến','Mệnh đề phủ định \\(\\overline{P}\\) của mệnh đề \\(P\\)','Mệnh đề kéo theo \\(P\\Rightarrow Q\\): giả thiết \\(P\\), kết luận \\(Q\\)','Mệnh đề đảo \\(Q\\Rightarrow P\\); điều kiện cần, điều kiện đủ và điều kiện cần và đủ'],
-   keywords:'menh de phu dinh keo theo menh de dao dieu kien can dieu kien du tap hop',
-   url:'https://duongminhnhutnk-del.github.io/TOAN-10/',
-   urlLabel:'Luyện tập Toán 10 theo bài ↗',
-   quiz:{q:'Phát biểu nào sau đây là một mệnh đề?',
-     opts:['Hà Nội là thủ đô của Việt Nam.','Bạn đã học bài chưa?','Hãy mở sách ra!','Số \\(x\\) là số chẵn.'], answer:0,
-     why:'Mệnh đề là câu khẳng định đúng hoặc sai. Câu hỏi và câu cầu khiến không phải mệnh đề; câu chứa biến \\(x\\) chưa xác định được tính đúng, sai.'}},
-  {id:'toan11-bai1-luonggiac', grade:11, topic:'Chương I. Hàm số lượng giác và phương trình lượng giác',
-   title:'Bài 1. Giá trị lượng giác của góc lượng giác',
-   formula:'\\(\\sin^{2}\\alpha+\\cos^{2}\\alpha=1\\)<br>\\(\\tan\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}\\ (\\cos\\alpha\\ne 0)\\)',
-   note:'Góc lượng giác, đường tròn lượng giác và giá trị lượng giác của góc lượng giác.',
-   outline:['Góc lượng giác và số đo của góc lượng giác','Đường tròn lượng giác và điểm biểu diễn góc lượng giác','Các giá trị lượng giác \\(\\sin\\alpha,\\ \\cos\\alpha,\\ \\tan\\alpha,\\ \\cot\\alpha\\)','Hệ thức cơ bản \\(\\sin^{2}\\alpha+\\cos^{2}\\alpha=1\\) và dấu của các giá trị lượng giác'],
-   keywords:'gia tri luong giac goc luong giac duong tron luong giac sin cos tan cot',
-   url:'https://duongminhnhutnk-del.github.io/TOAN-11/',
-   urlLabel:'Luyện tập Toán 11 theo bài ↗',
-   quiz:{q:'Cho \\(\\sin\\alpha=\\dfrac{3}{5}\\) và \\(\\dfrac{\\pi}{2}<\\alpha<\\pi\\). Giá trị của \\(\\cos\\alpha\\) bằng:',
-     opts:['\\(\\dfrac{4}{5}\\)','\\(-\\dfrac{4}{5}\\)','\\(\\dfrac{3}{4}\\)','\\(-\\dfrac{3}{4}\\)'], answer:1,
-     why:'\\(\\cos^{2}\\alpha=1-\\sin^{2}\\alpha=1-\\dfrac{9}{25}=\\dfrac{16}{25}\\). Vì \\(\\dfrac{\\pi}{2}<\\alpha<\\pi\\) nên \\(\\cos\\alpha<0\\), do đó \\(\\cos\\alpha=-\\dfrac{4}{5}\\).'}},
-  {id:'toan12-bai1-dondieu', grade:12, topic:'Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số',
-   title:'Bài 1. Tính đơn điệu và cực trị của hàm số',
-   formula:'\\(f\'(x)>0\\) trên khoảng \\(K\\) \\(\\Rightarrow\\) hàm số đồng biến trên \\(K\\)<br>\\(f\'(x)<0\\) trên khoảng \\(K\\) \\(\\Rightarrow\\) hàm số nghịch biến trên \\(K\\)',
-   note:'Dấu của đạo hàm, tính đơn điệu, cực trị của hàm số và bảng biến thiên.',
-   outline:['Hàm số đồng biến, nghịch biến trên một khoảng và dấu của đạo hàm','Quy tắc xét tính đơn điệu của hàm số bằng đạo hàm','Điểm cực đại, điểm cực tiểu: hàm số liên tục tại điểm xét và đạo hàm đổi dấu khi qua điểm đó','Lập bảng biến thiên để kết luận khoảng đơn điệu và cực trị'],
-   keywords:'tinh don dieu cuc tri dao ham dong bien nghich bien bang bien thien',
-   url:'https://duongminhnhutnk-del.github.io/TOAN-12/',
-   urlLabel:'Luyện đề Toán 12 tại web đề Toán ↗',
-   quiz:{q:'Hàm số \\(f\\) liên tục trên \\(\\mathbb{R}\\), có \\(f\'(x)>0\\) trên khoảng \\((-\\infty;1)\\) và \\(f\'(x)<0\\) trên khoảng \\((1;+\\infty)\\). Kết luận nào đúng?',
-     opts:['Hàm số đạt cực tiểu tại \\(x=1\\)','Hàm số đạt cực đại tại \\(x=1\\)','Hàm số đồng biến trên \\(\\mathbb{R}\\)','Hàm số nghịch biến trên \\(\\mathbb{R}\\)'], answer:1,
-     why:'Hàm số liên tục tại \\(x=1\\) và đạo hàm đổi dấu từ dương sang âm khi qua \\(x=1\\), nên hàm số đạt cực đại tại \\(x=1\\).'}}
-];
-var lessonsEl = document.getElementById('lessons');
-LESSONS.forEach(function(L){
-  var card = document.createElement('article');
-  card.className = 'lesson';
-  card.dataset.grade = L.grade;
-  var modeBtns = MODES.map(function(m){
-    return '<button data-lesson="'+L.id+'" data-mode="'+m.id+'">'+m.name+'</button>';
-  }).join('');
-  card.innerHTML =
-    '<div class="lesson-top"><div class="icon">'+ICONS.math+'</div><div>' +
-      '<div class="meta"><span class="tag-new">BÀI 1</span><span class="tag-grade">Toán '+L.grade+'</span><span>'+L.topic+'</span></div>' +
-      '<h3>'+L.title+'</h3>' +
-    '</div></div>' +
-    '<div class="formula">'+L.formula+'</div>' +
-    '<p class="note">'+L.note+'</p>' +
-    '<div class="modes">'+modeBtns+'</div>';
-  lessonsEl.appendChild(card);
-});
-
 /* 8 tab cha — dữ liệu duy nhất cho thanh tab, mục con và tìm kiếm */
 var URL_DE = 'https://duongminhnhutnk-del.github.io/TOAN-12/';
 var URL_GAME10 = 'https://duongminhnhutnk-del.github.io/TOAN-10/';
@@ -621,7 +506,7 @@ var BRANCHES = [
    ]},
   {id:'nhanh-3', num:3, icon:'target', tab:'Toán 12', title:'TOÁN 12 (Tăng tốc)', c:'var(--navy)', cbg:'var(--gold-bg)',
    short:'Tóm tắt bài học Tập 1 (Bài 1–10), trò chơi, chương trình học kì và 12 đề kiểm tra Toán 12.',
-   desc:'Học liệu lớp 12 trọng tâm ôn thi: app tóm tắt bài học Tập 1 (Bài 1–10), bài học mở đầu, trò chơi tương tác, chương trình Học kì I & II và ngân hàng đề kiểm tra.',
+   desc:'Học liệu lớp 12 trọng tâm ôn thi: app tóm tắt bài học Tập 1 (Bài 1–10), trò chơi tương tác, chương trình Học kì I & II và ngân hàng đề kiểm tra.',
    keywords:'toan 12 tang toc lop 12',
    items:[
      {title:'App tóm tắt bài học Toán 12 — Tập 1 (Bài 1–10)', meta:'Toán 12 · Tập một · Kết nối tri thức với cuộc sống', status:'open',
@@ -630,9 +515,6 @@ var BRANCHES = [
      {title:'App tóm tắt bài học Toán 12 — Tập 2', meta:'Toán 12 · Tập hai · Kết nối tri thức với cuộc sống', status:'soon', statusLabel:'Đang cập nhật',
       desc:'App tóm tắt bài học Toán 12 Tập 2 đang được cập nhật. Trong lúc chờ, học sinh học Tập 1 (Bài 1–10) ở thẻ bên cạnh và luyện đề tại web đề Toán.',
       keywords:'app tom tat bai hoc toan 12 tap 2'},
-     {title:'Bài học mở đầu: Bài 1. Tính đơn điệu và cực trị của hàm số', meta:'Toán 12 · Chương I · 4 chế độ học ngay trên trang', status:'open',
-      desc:'Dấu của đạo hàm, tính đơn điệu, cực trị của hàm số và bảng biến thiên — mở Bài giảng, Luyện tập, Làm bài, Trình chiếu ngay trên trang.',
-      action:'lesson', lesson:'toan12-bai1-dondieu', keywords:'bai 1 tinh don dieu cuc tri ham so dao ham'},
      {title:'Trò chơi tương tác Toán 12', meta:'Toán 12 · Trò chơi trắc nghiệm theo bài', status:'open',
       desc:'Mỗi bài một trò chơi, ngân hàng 30 câu/bài, bốc ngẫu nhiên 10 câu mỗi lượt, có nhạc và điểm số.',
       url:URL_GAME12, external:true, keywords:'tro choi tuong tac toan 12 trac nghiem'},
@@ -788,7 +670,6 @@ BRANCHES.forEach(function(br){
       el = document.createElement('button');
       el.type = 'button';
       el.dataset.branchAction = it.action;
-      if (it.lesson) el.dataset.lessonId = it.lesson;
     } else {
       el = document.createElement('article');
     }
@@ -840,7 +721,6 @@ document.querySelectorAll('[data-branch-action]').forEach(function(b){
     var a = b.dataset.branchAction;
     if (a === 'article') openArticle();
     else if (a === 'stem') openStem();
-    else if (a === 'lesson') openLesson(b.dataset.lessonId, 'baigiang');
     else if (a === 'tool') scrollToId('cong-cu');
   });
 });
@@ -861,24 +741,6 @@ function toast(msg){
   toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 3400);
 }
 
-/* Lọc bài học theo lớp */
-var curGrade = 'all';
-function setGradeFilter(grade){
-  curGrade = String(grade);
-  document.querySelectorAll('[data-filter-grade]').forEach(function(b){
-    b.classList.toggle('on', b.dataset.filterGrade === curGrade);
-  });
-  var visible = 0;
-  Array.prototype.forEach.call(lessonsEl.children, function(card){
-    var ok = curGrade === 'all' || card.dataset.grade === curGrade;
-    card.style.display = ok ? '' : 'none';
-    if (ok) visible++;
-  });
-  document.getElementById('lessonEmpty').classList.toggle('show', visible === 0);
-}
-document.querySelectorAll('[data-filter-grade]').forEach(function(b){
-  b.addEventListener('click', function(){ setGradeFilter(b.dataset.filterGrade); });
-});
 document.querySelectorAll('[data-quick-grade]').forEach(function(b){
   b.addEventListener('click', function(){
     var g = b.dataset.quickGrade;
@@ -935,89 +797,13 @@ function openStem(){
     '<p class="sample-note">Dự án trên là dự án mẫu để học sinh hình dung cách làm; sản phẩm thật của học sinh sẽ đăng khi hoàn thành. Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</p></div>');
 }
 
-/* Bài học: 4 chế độ */
-function lessonModeHtml(L, mode){
-  if (mode === 'baigiang'){
-    return '<div class="modal-body">' +
-      '<div class="meta"><span class="tag-grade">Toán '+L.grade+'</span><span>'+L.topic+'</span></div>' +
-      '<div class="formula">'+L.formula+'</div>' +
-      '<h4>Nội dung chính của bài</h4><ul>' +
-      L.outline.map(function(o){ return '<li>'+o+'</li>'; }).join('') +
-      '</ul>' +
-      '<a class="ext-btn" href="'+L.url+'" target="_blank" rel="noopener">'+L.urlLabel+'</a></div>';
-  }
-  if (mode === 'luyentap'){
-    var opts = L.quiz.opts.map(function(o,i){
-      return '<button class="opt" data-opt="'+i+'">'+'ABCD'[i]+'. '+o+'</button>';
-    }).join('');
-    return '<div class="modal-body"><p>Luyện tập từng câu, biết đúng – sai ngay và xem lời giải ngắn.</p>' +
-      '<div class="quiz-q"><p>Câu luyện tập: '+L.quiz.q+'</p>'+opts+'<div class="feedback" id="quizFb"></div></div>' +
-      '<p class="sample-note">Luyện thêm theo từng bài với trò chơi trắc nghiệm Toán: ngân hàng 30 câu/bài, bốc 10 câu mỗi lượt.</p></div>';
-  }
-  if (mode === 'lambai'){
-    return '<div class="modal-body">' +
-      '<h4>Chế độ Làm bài (kiểm tra)</h4><ul>' +
-      '<li>Đề trắc nghiệm Toán theo cấu trúc bài học, có đồng hồ đếm ngược</li>' +
-      '<li>Nộp bài xong xem điểm, đáp án đúng và lời giải từng câu</li>' +
-      '<li>Học sinh tự ôn, không cần đăng nhập</li></ul>' +
-      '<div class="formula">'+L.formula+'</div>' +
-      '<a class="ext-btn" href="https://duongminhnhutnk-del.github.io/TOAN-12/" target="_blank" rel="noopener">Làm bài với 21 đề Toán THPT ↗</a>' +
-      '<p class="sample-note">21 đề Toán THPT có đáp án và lời giải từng câu tại web đề Toán.</p></div>';
-  }
-  return '<div class="modal-body">' +
-    '<h4>Chế độ Trình chiếu (dùng trên lớp)</h4><ul>' +
-    '<li>Chữ lớn, từng ý hiện dần theo lần bấm — hợp với máy chiếu và bảng tương tác</li>' +
-    '<li>Câu hỏi trắc nghiệm Toán có hiệu ứng chọn đáp án đúng / sai</li>' +
-    '<li>Kết thúc bằng thẻ ghi nhớ và hướng dẫn về nhà</li></ul>' +
-    '<div class="formula">'+L.formula+'</div>' +
-    '<p class="sample-note">Chế độ trình chiếu có sẵn trong từng đề tại web đề Toán.</p></div>';
-}
-function openLesson(id, mode){
-  var L = LESSONS.filter(function(x){ return x.id === id; })[0];
-  if (!L) return;
-  var tabs = MODES.map(function(m){
-    return '<button data-tab="'+m.id+'" class="'+(m.id===mode?'on':'')+'">'+m.name+'</button>';
-  }).join('');
-  openModal('Toán ' + L.grade + ' · ' + L.title,
-    '<div class="tabs" role="tablist">'+tabs+'</div><div id="lessonBody">'+lessonModeHtml(L, mode)+'</div>');
-  modalContent.querySelectorAll('[data-tab]').forEach(function(b){
-    b.addEventListener('click', function(){ openLesson(id, b.dataset.tab); });
-  });
-  var fb = document.getElementById('quizFb');
-  if (fb){
-    modalContent.querySelectorAll('[data-opt]').forEach(function(b){
-      b.addEventListener('click', function(){
-        var i = parseInt(b.dataset.opt, 10);
-        modalContent.querySelectorAll('[data-opt]').forEach(function(x){ x.classList.remove('right','wrong'); });
-        if (i === L.quiz.answer){
-          b.classList.add('right');
-          fb.innerHTML = '✓ Đúng rồi! ' + L.quiz.why;
-          renderMath(fb);
-          fb.style.color = 'var(--green)';
-        } else {
-          b.classList.add('wrong');
-          fb.innerHTML = '✗ Chưa đúng. Gợi ý: ' + L.quiz.why;
-          renderMath(fb);
-          fb.style.color = 'var(--red)';
-        }
-      });
-    });
-  }
-}
-document.querySelectorAll('[data-lesson]').forEach(function(b){
-  b.addEventListener('click', function(){ openLesson(b.dataset.lesson, b.dataset.mode); });
-});
-
 /* Tìm kiếm nội dung Toán (gõ không dấu vẫn gợi ý) */
 var SEARCH_INDEX = [];
-LESSONS.forEach(function(L){
-  SEARCH_INDEX.push({title:'Toán '+L.grade+' · '+L.title, meta:'Bài học mở đầu · '+L.topic, lesson:L.id, keywords:L.keywords});
-});
 BRANCHES.forEach(function(br){
   SEARCH_INDEX.push({title:br.num+'. '+br.title, meta:'Tab cha '+br.num+' · Toán THPT', goto:br.id, keywords:br.keywords+' '+br.short});
   br.items.forEach(function(it){
     SEARCH_INDEX.push({title:it.title, meta:br.title+' · '+it.meta, url:it.url, external:it.external,
-      action:it.action, lesson:it.lesson, goto:br.id, keywords:(it.keywords||'')+' '+it.desc});
+      action:it.action, goto:br.id, keywords:(it.keywords||'')+' '+it.desc});
   });
 });
 SEARCH_INDEX.push({title:'21 đề Toán THPT — Toán 10/11/12 & ôn thi TN THPT', meta:'Web đề Toán · Mỗi đề 4 chế độ, ghi nguồn', url:URL_DE, external:true, keywords:'de thi de on tap 21 de'});
@@ -1034,7 +820,6 @@ function runSearchItem(it){
   else if (it.action === 'article'){ openArticle(); }
   else if (it.action === 'stem'){ openStem(); }
   else if (it.action === 'tool'){ scrollToId('cong-cu'); }
-  else if (it.lesson){ openLesson(it.lesson, 'baigiang'); }
   else if (it.goto){ scrollToId(it.goto); }
 }
 function searchHits(q){
@@ -1172,7 +957,6 @@ document.getElementById('navSearch').addEventListener('click', function(){
   }
 })();
 
-setGradeFilter('all');
 renderMath(document.body);
 </script>
 </body>
