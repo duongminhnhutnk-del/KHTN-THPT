@@ -236,6 +236,39 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
 .ext-btn:hover{background:var(--navy3)}
 .soon-badge{display:inline-block;background:var(--amber-bg);color:var(--amber);font-weight:800;font-size:.72rem;letter-spacing:.05em;padding:3px 10px;border-radius:999px;margin-bottom:5px}
 .sample-note{margin-top:18px;font-size:.85rem;color:var(--muted);border-top:1px dashed var(--line2);padding-top:12px}
+.modal-wide{width:min(1020px,100%)}
+/* Sổ tay công thức ôn thi TN THPT */
+.handbook-intro{background:var(--gold-bg);border:1px solid var(--line2);border-radius:12px;padding:16px 18px;margin-bottom:8px}
+.handbook-intro p{margin:0}
+.grade-block{margin-top:30px;border-top:2px solid var(--line2);padding-top:22px}
+.grade-block:first-of-type{border-top:0}
+.grade-block>h4{font-family:"Playfair Display",Georgia,serif;font-size:1.45rem;margin:0 0 4px;color:var(--navy)}
+.grade-block .grade-sub{color:var(--muted);margin:0 0 16px}
+.mindmap{margin:16px 0 20px}
+.mind-root{display:block;width:fit-content;max-width:100%;margin:0 auto;background:var(--navy);color:#fff;font-weight:800;border:2px solid var(--gold2);border-radius:999px;padding:10px 26px;text-align:center;box-shadow:var(--shadow-sm)}
+.mind-stem{width:2px;height:20px;background:var(--gold2);margin:0 auto}
+.mind-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mind-branch{background:var(--surface2);border:1px solid var(--line);border-top:3px solid var(--gold2);border-radius:12px;padding:13px 15px}
+.mind-branch b{display:block;color:var(--navy);margin-bottom:5px;line-height:1.4}
+.mind-branch ul{margin:0;padding-left:17px;font-size:.9rem;color:var(--ink)}
+.mind-branch li{margin:3px 0}
+@media(max-width:760px){.mind-branches{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.mind-branches{grid-template-columns:1fr}}
+.formula-table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:.94rem}
+.formula-table caption{text-align:left;font-weight:800;color:var(--navy);padding:0 0 8px}
+.formula-table th,.formula-table td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.formula-table thead th{border-top:2px solid var(--navy);border-bottom:1.5px solid var(--navy);color:var(--navy);background:var(--surface2)}
+.formula-table tbody tr:last-child td{border-bottom:2px solid var(--navy)}
+.formula-table td:first-child{width:27%;font-weight:700;color:var(--navy)}
+.formula-table .katex{font-size:1.02em}
+@media(max-width:560px){.formula-table{font-size:.88rem}.formula-table th,.formula-table td{padding:8px 7px}.formula-table td:first-child{width:31%}}
+.pitfall{background:var(--red-bg);border:1px solid #e5c4b8;border-radius:12px;padding:15px 18px;margin:16px 0}
+.pitfall b{color:var(--red)}
+.pitfall ul{margin:7px 0 0;padding-left:19px}
+.pitfall li{margin:5px 0}
+.handbook-links{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 4px}
+.handbook-links a{border:1.5px solid var(--navy);color:var(--navy);font-weight:800;text-decoration:none;border-radius:10px;min-height:46px;padding:10px 16px;display:inline-flex;align-items:center}
+.handbook-links a:hover{background:var(--navy);color:#fff}
 .stem-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
 .stem-steps div{background:var(--green-bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .stem-steps b{color:var(--green);display:block;margin-bottom:3px}
@@ -425,6 +458,140 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
   </div>
 </footer>
 
+<template id="handbookTpl">
+<div class="modal-body">
+  <div class="handbook-intro">
+    <p><b>Cách dùng sổ tay:</b> xem sơ đồ cây để nhớ bức tranh toàn cảnh của từng khối, tra bảng công thức khi luyện đề, rồi đọc mục “Lỗi hay mất điểm” trước mỗi lượt làm bài tính giờ. Chỗ nào chưa chắc, bấm lối vào app bài học, trò chơi hoặc web đề ở cuối mỗi khối để luyện ngay chủ đề đó.</p>
+  </div>
+  <div class="grade-block">
+    <h4>Toán 10 — Nền tảng</h4>
+    <p class="grade-sub">Nền móng cho lượng giác, vectơ, thống kê và xác suất ở lớp 11, 12. Trong đề thi tốt nghiệp, kiến thức lớp 10 thường lồng trong câu hàm số, tọa độ và xác suất.</p>
+    <div class="mindmap" aria-label="Sơ đồ tư duy Toán 10">
+      <span class="mind-root">TOÁN 10</span><div class="mind-stem"></div>
+      <div class="mind-branches">
+        <div class="mind-branch"><b>Đại số &amp; logic</b><ul><li>Mệnh đề – tập hợp</li><li>Bất phương trình bậc nhất hai ẩn</li><li>Hàm số bậc hai</li><li>Phương trình chứa căn</li></ul></div>
+        <div class="mind-branch"><b>Hình học phẳng</b><ul><li>Hệ thức lượng trong tam giác</li><li>Vectơ và tích vô hướng</li><li>Tọa độ: đường thẳng, đường tròn, elip</li></ul></div>
+        <div class="mind-branch"><b>Thống kê – xác suất</b><ul><li>Số đặc trưng: trung vị, tứ phân vị</li><li>Quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp</li><li>Xác suất cổ điển, nhị thức Newton</li></ul></div>
+      </div>
+    </div>
+    <table class="formula-table">
+      <caption>Bảng công thức trọng tâm Toán 10</caption>
+      <thead><tr><th scope="col">Chủ đề</th><th scope="col">Công thức cần thuộc</th></tr></thead>
+      <tbody>
+        <tr><td>Mệnh đề – tập hợp</td><td>\(P \Rightarrow Q\) tương đương \(\overline{Q} \Rightarrow \overline{P}\); phủ định của “\(\forall x \in X,\ P(x)\)” là “\(\exists x \in X,\ \overline{P(x)}\)”.<br>\(A \cap B\), \(A \cup B\), \(A \setminus B\); \(n(A \cup B) = n(A) + n(B) - n(A \cap B)\).</td></tr>
+        <tr><td>Bất phương trình bậc nhất hai ẩn</td><td>\(ax + by \le c\) (với \(a^2 + b^2 \ne 0\)): miền nghiệm là một nửa mặt phẳng bờ là đường thẳng \(ax + by = c\); lấy một điểm không thuộc bờ để thử dấu.</td></tr>
+        <tr><td>Hệ thức lượng trong tam giác</td><td>\(\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C} = 2R\)<br>\(a^2 = b^2 + c^2 - 2bc\cos A\); \(\cos A = \dfrac{b^2 + c^2 - a^2}{2bc}\)<br>\(m_a^2 = \dfrac{2b^2 + 2c^2 - a^2}{4}\)<br>\(S = \dfrac{1}{2}ab\sin C = \dfrac{abc}{4R} = pr = \sqrt{p(p-a)(p-b)(p-c)}\), với \(p = \dfrac{a+b+c}{2}\).</td></tr>
+        <tr><td>Vectơ</td><td>\(\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}\); \(\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}\).<br>\(M\) là trung điểm \(AB\): \(\overrightarrow{MA} + \overrightarrow{MB} = \overrightarrow{0}\), \(\overrightarrow{OM} = \dfrac{\overrightarrow{OA} + \overrightarrow{OB}}{2}\).<br>\(G\) là trọng tâm tam giác \(ABC\): \(\overrightarrow{GA} + \overrightarrow{GB} + \overrightarrow{GC} = \overrightarrow{0}\), \(\overrightarrow{OG} = \dfrac{\overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC}}{3}\).<br>\(\vec{a} \cdot \vec{b} = |\vec{a}|\,|\vec{b}|\cos(\vec{a}, \vec{b})\); với \(\vec{a} = (a_1; a_2)\), \(\vec{b} = (b_1; b_2)\): \(\vec{a} \cdot \vec{b} = a_1b_1 + a_2b_2\), \(|\vec{a}| = \sqrt{a_1^2 + a_2^2}\).</td></tr>
+        <tr><td>Thống kê</td><td>Số trung bình \(\overline{x} = \dfrac{x_1 + x_2 + \cdots + x_n}{n}\). Trung vị \(M_e\) là giá trị ở giữa mẫu đã sắp xếp; tứ phân vị \(Q_1, Q_2, Q_3\) với \(Q_2 = M_e\); khoảng tứ phân vị \(\Delta_Q = Q_3 - Q_1\); khoảng biến thiên \(R = x_{\max} - x_{\min}\).</td></tr>
+        <tr><td>Hàm số bậc hai</td><td>\(y = ax^2 + bx + c\ (a \ne 0)\): đỉnh \(I\left(-\dfrac{b}{2a};\ -\dfrac{\Delta}{4a}\right)\) với \(\Delta = b^2 - 4ac\); trục đối xứng \(x = -\dfrac{b}{2a}\); \(a &gt; 0\) parabol mở lên, \(a &lt; 0\) mở xuống.</td></tr>
+        <tr><td>Phương trình, bất phương trình chứa căn</td><td>\(\sqrt{f(x)} = g(x) \iff \begin{cases} g(x) \ge 0 \\ f(x) = g(x)^2 \end{cases}\)<br>\(\sqrt{f(x)} &lt; g(x) \iff \begin{cases} f(x) \ge 0 \\ g(x) &gt; 0 \\ f(x) &lt; g(x)^2 \end{cases}\); \(\sqrt{f(x)} &gt; g(x) \iff \begin{cases} f(x) \ge 0 \\ \left[ \begin{array}{l} g(x) &lt; 0 \\ f(x) &gt; g(x)^2 \end{array} \right. \end{cases}\)</td></tr>
+        <tr><td>Tọa độ phẳng</td><td>Đường thẳng \(ax + by + c = 0\) có vectơ pháp tuyến \(\vec{n} = (a; b)\); khoảng cách từ \(M_0(x_0; y_0)\) đến đường thẳng: \(d(M_0, \Delta) = \dfrac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}\).<br>Đường tròn \((x-a)^2 + (y-b)^2 = R^2\) tâm \(I(a; b)\); dạng \(x^2 + y^2 - 2ax - 2by + c = 0\) là đường tròn khi \(a^2 + b^2 - c &gt; 0\), bán kính \(R = \sqrt{a^2 + b^2 - c}\).<br>Elip \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\ (a &gt; b &gt; 0)\): tiêu điểm \(F_1(-c; 0)\), \(F_2(c; 0)\) với \(c^2 = a^2 - b^2\); \(MF_1 + MF_2 = 2a\).</td></tr>
+        <tr><td>Tổ hợp – xác suất cổ điển</td><td>\(P_n = n!\); \(A_n^k = \dfrac{n!}{(n-k)!}\); \(C_n^k = \dfrac{n!}{k!(n-k)!}\); \(C_n^k = C_n^{n-k}\).<br>\((a+b)^n = \sum_{k=0}^{n} C_n^k a^{n-k} b^k\). Xác suất cổ điển: \(P(A) = \dfrac{n(A)}{n(\Omega)}\).</td></tr>
+      </tbody>
+    </table>
+    <div class="pitfall"><b>Lỗi hay mất điểm — Toán 10</b>
+      <ul>
+        <li>Quên điều kiện \(g(x) \ge 0\) khi bình phương phương trình chứa căn, nhận nghiệm ngoại lai.</li>
+        <li>Nhầm chỉnh hợp \(A_n^k\) (có thứ tự) với tổ hợp \(C_n^k\) (không thứ tự) khi đếm.</li>
+        <li>Dùng định lí sin, cosin nhưng đổi sai cạnh đối diện góc: cạnh \(a\) đối diện góc \(\widehat{A}\).</li>
+        <li>Đọc tứ phân vị trên mẫu chưa sắp xếp tăng dần; nhầm khoảng tứ phân vị \(\Delta_Q\) với khoảng biến thiên \(R\).</li>
+        <li>Viết phương trình đường tròn nhưng quên kiểm tra điều kiện \(a^2 + b^2 - c &gt; 0\).</li>
+      </ul>
+    </div>
+    <div class="handbook-links">
+      <a href="app/toan-10-tap-1/">App Toán 10 Tập 1 →</a>
+      <a href="app/toan-10-tap-2/">App Toán 10 Tập 2 →</a>
+      <a href="https://duongminhnhutnk-del.github.io/TOAN-10/" target="_blank" rel="noopener">Trò chơi Toán 10 ↗</a>
+      <a href="https://duongminhnhutnk-del.github.io/TOAN-12/" target="_blank" rel="noopener">Đề luyện tại web đề Toán ↗</a>
+    </div>
+  </div>
+  <div class="grade-block">
+    <h4>Toán 11 — Bứt phá</h4>
+    <p class="grade-sub">Lượng giác, dãy số, giới hạn, mũ – lôgarit và đạo hàm là cầu nối trực tiếp tới chương trình lớp 12; hình học không gian lớp 11 là nền cho tọa độ \(Oxyz\).</p>
+    <div class="mindmap" aria-label="Sơ đồ tư duy Toán 11">
+      <span class="mind-root">TOÁN 11</span><div class="mind-stem"></div>
+      <div class="mind-branches">
+        <div class="mind-branch"><b>Lượng giác &amp; dãy số</b><ul><li>Công thức cộng, nhân đôi, hạ bậc</li><li>Phương trình lượng giác cơ bản</li><li>Cấp số cộng – cấp số nhân</li></ul></div>
+        <div class="mind-branch"><b>Giải tích mở đầu</b><ul><li>Giới hạn dãy số, giới hạn hàm số</li><li>Hàm số liên tục</li><li>Lũy thừa – mũ – lôgarit</li><li>Đạo hàm và tiếp tuyến</li></ul></div>
+        <div class="mind-branch"><b>Không gian &amp; xác suất</b><ul><li>Quan hệ song song, vuông góc</li><li>Góc và khoảng cách trong không gian</li><li>Xác suất có điều kiện</li></ul></div>
+      </div>
+    </div>
+    <table class="formula-table">
+      <caption>Bảng công thức trọng tâm Toán 11</caption>
+      <thead><tr><th scope="col">Chủ đề</th><th scope="col">Công thức cần thuộc</th></tr></thead>
+      <tbody>
+        <tr><td>Lượng giác</td><td>\(\sin^2\alpha + \cos^2\alpha = 1\); \(\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha}\); \(1 + \tan^2\alpha = \dfrac{1}{\cos^2\alpha}\); \(1 + \cot^2\alpha = \dfrac{1}{\sin^2\alpha}\).<br>\(\sin(a \pm b) = \sin a\cos b \pm \cos a\sin b\); \(\cos(a \pm b) = \cos a\cos b \mp \sin a\sin b\); \(\tan(a \pm b) = \dfrac{\tan a \pm \tan b}{1 \mp \tan a\tan b}\).<br>\(\sin 2a = 2\sin a\cos a\); \(\cos 2a = \cos^2 a - \sin^2 a = 2\cos^2 a - 1 = 1 - 2\sin^2 a\); \(\tan 2a = \dfrac{2\tan a}{1 - \tan^2 a}\).<br>Hạ bậc: \(\sin^2 a = \dfrac{1 - \cos 2a}{2}\); \(\cos^2 a = \dfrac{1 + \cos 2a}{2}\).</td></tr>
+        <tr><td>Phương trình lượng giác cơ bản</td><td>\(\sin x = \sin\alpha \iff \left[ \begin{array}{l} x = \alpha + k2\pi \\ x = \pi - \alpha + k2\pi \end{array} \right.\ (k \in \mathbb{Z})\)<br>\(\cos x = \cos\alpha \iff x = \pm\alpha + k2\pi\ (k \in \mathbb{Z})\); \(\tan x = \tan\alpha \iff x = \alpha + k\pi\ (k \in \mathbb{Z})\).<br>Trường hợp đặc biệt: \(\sin x = 0 \iff x = k\pi\); \(\cos x = 0 \iff x = \dfrac{\pi}{2} + k\pi\); \(\sin x = 1 \iff x = \dfrac{\pi}{2} + k2\pi\); \(\cos x = 1 \iff x = k2\pi\).</td></tr>
+        <tr><td>Dãy số – cấp số</td><td>Cấp số cộng: \(u_n = u_1 + (n-1)d\); \(S_n = \dfrac{n(u_1 + u_n)}{2} = \dfrac{n\left[2u_1 + (n-1)d\right]}{2}\).<br>Cấp số nhân: \(u_n = u_1 q^{\,n-1}\); \(S_n = u_1 \cdot \dfrac{1 - q^n}{1 - q}\ (q \ne 1)\); nếu \(|q| &lt; 1\) thì tổng vô hạn \(S = \dfrac{u_1}{1 - q}\).</td></tr>
+        <tr><td>Giới hạn – liên tục</td><td>\(\lim\limits_{n \to +\infty} \dfrac{1}{n} = 0\); \(\lim\limits_{n \to +\infty} q^n = 0\) khi \(|q| &lt; 1\); \(\lim\limits_{x \to 0} \dfrac{\sin x}{x} = 1\).<br>Giới hạn phân thức khi \(x \to \pm\infty\): chia tử và mẫu cho lũy thừa cao nhất của \(x\).<br>\(f\) liên tục tại \(x_0\) khi \(\lim\limits_{x \to x_0} f(x) = f(x_0)\); \(f\) liên tục trên \([a; b]\) và \(f(a) \cdot f(b) &lt; 0\) thì tồn tại \(c \in (a; b)\) sao cho \(f(c) = 0\).</td></tr>
+        <tr><td>Hình học không gian</td><td>Đường thẳng vuông góc với mặt phẳng khi nó vuông góc với hai đường thẳng cắt nhau nằm trong mặt phẳng đó; hai mặt phẳng vuông góc khi một mặt phẳng chứa một đường thẳng vuông góc với mặt phẳng kia.<br>Góc giữa đường thẳng và mặt phẳng là góc giữa đường thẳng và hình chiếu của nó trên mặt phẳng; góc giữa hai mặt phẳng là góc giữa hai đường thẳng lần lượt nằm trong hai mặt phẳng và cùng vuông góc với giao tuyến tại một điểm.<br>Khoảng cách từ một điểm đến một mặt phẳng là độ dài đoạn vuông góc hạ từ điểm đó; khoảng cách giữa hai đường thẳng chéo nhau là độ dài đoạn vuông góc chung.<br>Thể tích khối chóp \(V = \dfrac{1}{3}Bh\); khối lăng trụ \(V = Bh\) (\(B\) là diện tích đáy, \(h\) là chiều cao).</td></tr>
+        <tr><td>Lũy thừa – mũ – lôgarit</td><td>\(a^{m+n} = a^m \cdot a^n\); \((a^m)^n = a^{mn}\); \(a^{-n} = \dfrac{1}{a^n}\); \(a^{\frac{m}{n}} = \sqrt[n]{a^m}\ (a &gt; 0)\).<br>\(\log_a(xy) = \log_a x + \log_a y\); \(\log_a\dfrac{x}{y} = \log_a x - \log_a y\); \(\log_a x^{\alpha} = \alpha\log_a x\) (\(a &gt; 0\), \(a \ne 1\), \(x, y &gt; 0\)).<br>Đổi cơ số: \(\log_a b = \dfrac{\ln b}{\ln a}\); \(a^{\log_a b} = b\); \(\log_a a = 1\); \(\log_a 1 = 0\).</td></tr>
+        <tr><td>Đạo hàm cơ bản</td><td>\((x^n)' = nx^{n-1}\); \(\left(\sqrt{x}\right)' = \dfrac{1}{2\sqrt{x}}\); \(\left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}\); \((\sin x)' = \cos x\); \((\cos x)' = -\sin x\); \((\tan x)' = \dfrac{1}{\cos^2 x}\).<br>\((e^x)' = e^x\); \((a^x)' = a^x \ln a\); \((\ln x)' = \dfrac{1}{x}\); \((\log_a x)' = \dfrac{1}{x \ln a}\).<br>\((uv)' = u'v + uv'\); \(\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}\); hàm hợp: \(\left[f(u(x))\right]' = f'(u) \cdot u'(x)\).<br>Tiếp tuyến tại \(M(x_0; f(x_0))\): \(y = f'(x_0)(x - x_0) + f(x_0)\).</td></tr>
+        <tr><td>Xác suất có điều kiện</td><td>\(P(A \mid B) = \dfrac{P(AB)}{P(B)}\) với \(P(B) &gt; 0\); quy tắc nhân: \(P(AB) = P(B) \cdot P(A \mid B) = P(A) \cdot P(B \mid A)\). Hai biến cố độc lập khi \(P(AB) = P(A) \cdot P(B)\).</td></tr>
+      </tbody>
+    </table>
+    <div class="pitfall"><b>Lỗi hay mất điểm — Toán 11</b>
+      <ul>
+        <li>Giải phương trình lượng giác quên họ nghiệm \(x = \pi - \alpha + k2\pi\) của phương trình \(\sin x = \sin\alpha\), hoặc quên đối chiếu điều kiện xác định của \(\tan x\).</li>
+        <li>Nhầm công thức tổng cấp số cộng với cấp số nhân; dùng tổng vô hạn khi chưa kiểm tra \(|q| &lt; 1\).</li>
+        <li>Giải phương trình mũ, lôgarit mà không đặt điều kiện biểu thức trong lôgarit dương và cơ số khác \(1\).</li>
+        <li>Đạo hàm hàm hợp quên nhân thêm \(u'(x)\), nhất là với \(\sin u\), \(\ln u\), \(\sqrt{u}\).</li>
+        <li>Xác định góc, khoảng cách trong không gian bằng cảm tính thay vì dựng hình chiếu và đoạn vuông góc; vẽ hình chóp \(S.ABCD\) phải nhớ các cạnh khuất \(AD\), \(CD\), \(SD\) vẽ nét đứt.</li>
+      </ul>
+    </div>
+    <div class="handbook-links">
+      <a href="app/toan-11-tap-1/">App Toán 11 Tập 1 →</a>
+      <a href="app/toan-11-tap-2/">App Toán 11 Tập 2 →</a>
+      <a href="https://duongminhnhutnk-del.github.io/TOAN-11/" target="_blank" rel="noopener">Trò chơi Toán 11 ↗</a>
+      <a href="https://duongminhnhutnk-del.github.io/TOAN-12/" target="_blank" rel="noopener">Đề luyện tại web đề Toán ↗</a>
+    </div>
+  </div>
+  <div class="grade-block">
+    <h4>Toán 12 — Tăng tốc</h4>
+    <p class="grade-sub">Trọng tâm trực tiếp của đề thi tốt nghiệp: ứng dụng đạo hàm, nguyên hàm – tích phân, tọa độ \(Oxyz\), thống kê và xác suất có điều kiện.</p>
+    <div class="mindmap" aria-label="Sơ đồ tư duy Toán 12">
+      <span class="mind-root">TOÁN 12</span><div class="mind-stem"></div>
+      <div class="mind-branches">
+        <div class="mind-branch"><b>Ứng dụng đạo hàm</b><ul><li>Đơn điệu, cực trị</li><li>Giá trị lớn nhất – nhỏ nhất</li><li>Tiệm cận, khảo sát hàm số</li></ul></div>
+        <div class="mind-branch"><b>Nguyên hàm – tích phân</b><ul><li>Bảng nguyên hàm, đổi biến, từng phần</li><li>Diện tích hình phẳng</li><li>Thể tích vật thể, khối tròn xoay</li></ul></div>
+        <div class="mind-branch"><b>\(Oxyz\) – thống kê – xác suất</b><ul><li>Mặt phẳng, đường thẳng, mặt cầu</li><li>Góc và khoảng cách</li><li>Phương sai, độ lệch chuẩn</li><li>Xác suất có điều kiện, Bayes</li></ul></div>
+      </div>
+    </div>
+    <table class="formula-table">
+      <caption>Bảng công thức trọng tâm Toán 12</caption>
+      <thead><tr><th scope="col">Chủ đề</th><th scope="col">Công thức cần thuộc</th></tr></thead>
+      <tbody>
+        <tr><td>Đơn điệu – cực trị</td><td>\(f'(x) &gt; 0\) trên một khoảng thì \(f\) đồng biến trên khoảng đó; \(f'(x) &lt; 0\) thì \(f\) nghịch biến. \(f'\) đổi dấu từ dương sang âm qua \(x_0\) thì \(x_0\) là điểm cực đại; đổi dấu từ âm sang dương thì \(x_0\) là điểm cực tiểu.</td></tr>
+        <tr><td>Giá trị lớn nhất – nhỏ nhất</td><td>Trên đoạn \([a; b]\): tính \(f(a)\), \(f(b)\) và \(f(x_i)\) tại các điểm \(x_i \in (a; b)\) mà \(f'(x_i) = 0\) hoặc \(f'\) không xác định, rồi so sánh. Kí hiệu \(\max\limits_{[a; b]} f(x)\), \(\min\limits_{[a; b]} f(x)\).</td></tr>
+        <tr><td>Tiệm cận – khảo sát</td><td>Tiệm cận đứng \(x = x_0\) khi \(\lim\limits_{x \to x_0^+} f(x) = \pm\infty\) hoặc \(\lim\limits_{x \to x_0^-} f(x) = \pm\infty\). Tiệm cận ngang \(y = y_0\) khi \(\lim\limits_{x \to +\infty} f(x) = y_0\) hoặc \(\lim\limits_{x \to -\infty} f(x) = y_0\). Tiệm cận xiên \(y = ax + b\) với \(a = \lim\limits_{x \to +\infty} \dfrac{f(x)}{x}\), \(b = \lim\limits_{x \to +\infty} \left[f(x) - ax\right]\) (xét tương tự khi \(x \to -\infty\)).<br>Khảo sát: tập xác định, chiều biến thiên và cực trị, tiệm cận (nếu có), bảng biến thiên, đồ thị.</td></tr>
+        <tr><td>Nguyên hàm</td><td>\(\int x^{\alpha}\,dx = \dfrac{x^{\alpha+1}}{\alpha+1} + C\ (\alpha \ne -1)\); \(\int \dfrac{1}{x}\,dx = \ln|x| + C\); \(\int e^x\,dx = e^x + C\); \(\int a^x\,dx = \dfrac{a^x}{\ln a} + C\ (a &gt; 0, a \ne 1)\).<br>\(\int \sin x\,dx = -\cos x + C\); \(\int \cos x\,dx = \sin x + C\); \(\int \dfrac{1}{\cos^2 x}\,dx = \tan x + C\); \(\int \dfrac{1}{\sin^2 x}\,dx = -\cot x + C\).<br>Từng phần: \(\int u\,dv = uv - \int v\,du\).</td></tr>
+        <tr><td>Tích phân và ứng dụng</td><td>\(\int_a^b f(x)\,dx = F(b) - F(a)\) với \(F\) là một nguyên hàm của \(f\).<br>Diện tích hình phẳng giới hạn bởi \(y = f(x)\), \(y = g(x)\), \(x = a\), \(x = b\): \(S = \int_a^b \left|f(x) - g(x)\right| dx\).<br>Thể tích vật thể có diện tích thiết diện \(S(x)\): \(V = \int_a^b S(x)\,dx\); khối tròn xoay khi quay hình phẳng giới hạn bởi \(y = f(x)\), trục \(Ox\), \(x = a\), \(x = b\) quanh \(Ox\): \(V = \pi \int_a^b f(x)^2\,dx\).</td></tr>
+        <tr><td>Vectơ và tọa độ \(Oxyz\)</td><td>\(\overrightarrow{AB} = (x_B - x_A;\ y_B - y_A;\ z_B - z_A)\); \(\vec{a} \cdot \vec{b} = a_1b_1 + a_2b_2 + a_3b_3\); \(\cos(\vec{a}, \vec{b}) = \dfrac{\vec{a} \cdot \vec{b}}{|\vec{a}|\,|\vec{b}|}\).<br>Tích có hướng \(\left[\vec{a}, \vec{b}\right] = (a_2b_3 - a_3b_2;\ a_3b_1 - a_1b_3;\ a_1b_2 - a_2b_1)\); \(\left|\left[\vec{a}, \vec{b}\right]\right| = |\vec{a}|\,|\vec{b}|\sin(\vec{a}, \vec{b})\); \(\vec{a}, \vec{b}, \vec{c}\) đồng phẳng khi \(\left[\vec{a}, \vec{b}\right] \cdot \vec{c} = 0\).</td></tr>
+        <tr><td>Mặt phẳng – đường thẳng – mặt cầu</td><td>Mặt phẳng \(ax + by + cz + d = 0\) có vectơ pháp tuyến \(\vec{n} = (a; b; c)\); qua \(M_0(x_0; y_0; z_0)\): \(a(x - x_0) + b(y - y_0) + c(z - z_0) = 0\). Khoảng cách \(d(M_0, (P)) = \dfrac{|ax_0 + by_0 + cz_0 + d|}{\sqrt{a^2 + b^2 + c^2}}\).<br>Đường thẳng qua \(M_0(x_0; y_0; z_0)\), vectơ chỉ phương \(\vec{u} = (a; b; c)\): \(\begin{cases} x = x_0 + at \\ y = y_0 + bt \\ z = z_0 + ct \end{cases}\) (\(t \in \mathbb{R}\)).<br>Mặt cầu \((x-a)^2 + (y-b)^2 + (z-c)^2 = R^2\) tâm \(I(a; b; c)\); dạng \(x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0\) là mặt cầu khi \(a^2 + b^2 + c^2 - d &gt; 0\), bán kính \(R = \sqrt{a^2 + b^2 + c^2 - d}\).</td></tr>
+        <tr><td>Góc và khoảng cách trong \(Oxyz\)</td><td>Góc giữa hai mặt phẳng: \(\cos\varphi = \dfrac{|\vec{n}_1 \cdot \vec{n}_2|}{|\vec{n}_1|\,|\vec{n}_2|}\); góc giữa hai đường thẳng: \(\cos\varphi = \dfrac{|\vec{u}_1 \cdot \vec{u}_2|}{|\vec{u}_1|\,|\vec{u}_2|}\); góc giữa đường thẳng và mặt phẳng: \(\sin\varphi = \dfrac{|\vec{u} \cdot \vec{n}|}{|\vec{u}|\,|\vec{n}|}\), với \(0^{\circ} \le \varphi \le 90^{\circ}\).<br>Mặt phẳng cắt, tiếp xúc hay không cắt mặt cầu tùy theo \(d(I, (P))\) nhỏ hơn, bằng hay lớn hơn \(R\).</td></tr>
+        <tr><td>Thống kê</td><td>Khoảng biến thiên \(R = x_{\max} - x_{\min}\); khoảng tứ phân vị \(\Delta_Q = Q_3 - Q_1\).<br>Phương sai của mẫu ghép nhóm: \(s^2 = \dfrac{1}{n}\sum f_i (x_i - \overline{x})^2 = \dfrac{1}{n}\sum f_i x_i^2 - \overline{x}^2\), trong đó \(x_i\) là giá trị đại diện, \(f_i\) là tần số của nhóm \(i\), \(n\) là cỡ mẫu. Độ lệch chuẩn \(s = \sqrt{s^2}\).</td></tr>
+        <tr><td>Xác suất có điều kiện</td><td>\(P(A \mid B) = \dfrac{P(AB)}{P(B)}\) với \(P(B) &gt; 0\). Công thức xác suất toàn phần: \(P(B) = P(A)P(B \mid A) + P(\overline{A})P(B \mid \overline{A})\). Công thức Bayes: \(P(A \mid B) = \dfrac{P(A)P(B \mid A)}{P(B)}\).</td></tr>
+      </tbody>
+    </table>
+    <div class="pitfall"><b>Lỗi hay mất điểm — Toán 12</b>
+      <ul>
+        <li>Kết luận cực trị chỉ từ \(f'(x_0) = 0\) mà không xét dấu \(f'\) đổi qua \(x_0\); nhầm điểm cực trị với giá trị cực trị.</li>
+        <li>Tìm giá trị lớn nhất, nhỏ nhất trên đoạn mà quên tính giá trị tại hai đầu mút.</li>
+        <li>Tính diện tích hình phẳng quên dấu giá trị tuyệt đối trong \(\int_a^b \left|f(x) - g(x)\right| dx\), hoặc quên bình phương \(f(x)\) và hệ số \(\pi\) khi tính thể tích khối tròn xoay.</li>
+        <li>Trong \(Oxyz\): nhầm vectơ pháp tuyến của mặt phẳng với vectơ chỉ phương của đường thẳng; tính góc quên lấy giá trị tuyệt đối nên ra góc tù.</li>
+        <li>Thống kê ghép nhóm: dùng đầu mút của nhóm thay cho giá trị đại diện \(x_i\); xác suất có điều kiện nhầm \(P(A \mid B)\) với \(P(B \mid A)\) khi dùng công thức Bayes.</li>
+      </ul>
+    </div>
+    <div class="handbook-links">
+      <a href="app/toan-12-tap-1/">App Toán 12 Tập 1 →</a>
+      <a href="https://duongminhnhutnk-del.github.io/TOAN-12/tro-choi-toan-12/" target="_blank" rel="noopener">Trò chơi Toán 12 ↗</a>
+      <a href="https://duongminhnhutnk-del.github.io/TOAN-12/" target="_blank" rel="noopener">Ngân hàng đề thi thử &amp; phòng thi 90 phút ↗</a>
+    </div>
+  </div>
+  <p class="sample-note">Cập nhật ngày 31/12/2026 · Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</p>
+</div>
+</template>
+
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal" id="modalBox">
     <div class="modal-head">
@@ -531,9 +698,9 @@ var BRANCHES = [
    desc:'Lộ trình tổng ôn toàn diện kiến thức Toán 10 – 11 – 12 và luyện đề thực chiến theo cấu trúc đề thi Tốt nghiệp THPT.',
    keywords:'on thi tot nghiep thpt tn thpt luyen de',
    items:[
-     {title:'Hệ thống kiến thức trọng tâm (10 – 11 – 12)', meta:'Ôn thi TN THPT · Sơ đồ tư duy & sổ tay công thức', status:'soon', statusLabel:'Đang biên soạn',
-      desc:'Sơ đồ tư duy và sổ tay công thức quét lại toàn bộ kiến thức Toán 10, 11, 12 phục vụ ôn thi tốt nghiệp — đang biên soạn, sẽ đăng tại đây.',
-      keywords:'he thong kien thuc trong tam so tay cong thuc on thi'},
+     {title:'Hệ thống kiến thức trọng tâm (10 – 11 – 12)', meta:'Ôn thi TN THPT · Sơ đồ tư duy & sổ tay công thức', status:'open',
+      desc:'Sơ đồ tư duy và sổ tay công thức quét lại toàn bộ kiến thức Toán 10, 11, 12 phục vụ ôn thi tốt nghiệp: bảng công thức trọng tâm, lỗi hay mất điểm và lối vào app, trò chơi, đề luyện của từng khối — bấm để đọc ngay trên trang.',
+      action:'handbook', keywords:'he thong kien thuc trong tam so do tu duy so tay cong thuc on thi tong on'},
      {title:'Luyện 3 dạng thức mới: Nhiều lựa chọn | Đúng/Sai | Trả lời ngắn', meta:'Ôn thi TN THPT · Kinh nghiệm làm bài thi', status:'open',
       desc:'Cách xử lý từng dạng thức câu hỏi trong phòng thi, kèm bài “Kinh nghiệm làm bài thi Toán TN THPT” — bấm để đọc ngay trên trang.',
       action:'article', keywords:'3 dang thuc nhieu lua chon dung sai tra loi ngan kinh nghiem lam bai thi'},
@@ -542,7 +709,10 @@ var BRANCHES = [
       url:URL_DE, external:true, keywords:'ngan hang de thi thu bac ninh 2008 phan boi chau 0101 phu tho 115 de minh hoa'},
      {title:'Phòng thi trực tuyến 90 phút', meta:'Ôn thi TN THPT · Chế độ Làm bài tại web đề Toán', status:'open',
       desc:'Thi thử tính giờ và chấm điểm ngay bằng chế độ Làm bài của từng đề tại web đề Toán — 21 đề Toán THPT, mỗi đề ghi rõ nguồn.',
-      url:URL_DE, external:true, keywords:'phong thi truc tuyen 90 phut bam gio cham diem lam bai'}
+      url:URL_DE, external:true, keywords:'phong thi truc tuyen 90 phut bam gio cham diem lam bai'},
+     {title:'Cập nhật ôn thi — 31/12/2026', meta:'Ôn thi TN THPT · Nhật ký bổ sung nội dung', status:'info', statusLabel:'Mới cập nhật', wide:true,
+      desc:'Ngày 31/12/2026: bổ sung “Sơ đồ tư duy & sổ tay công thức Toán 10 – 11 – 12” — hệ thống kiến thức trọng tâm ba khối lớp kèm bảng công thức, lỗi hay mất điểm và lối vào app, trò chơi, đề luyện. Nội dung ôn thi sẽ tiếp tục được hoàn thiện và ghi tại đây.',
+      keywords:'cap nhat on thi nhat ky bo sung so tay cong thuc'}
    ]},
   {id:'nhanh-5', num:5, icon:'plan', tab:'Kế hoạch bài dạy', title:'KẾ HOẠCH BÀI DẠY (Góc Giáo viên)', c:'var(--violet)', cbg:'var(--violet-bg)',
    short:'KHBD chuẩn 5512, tích hợp NLS–AI–An toàn mạng, KHBD tiếng Anh/CLIL và hồ sơ đi kèm.',
@@ -720,6 +890,7 @@ document.querySelectorAll('[data-branch-action]').forEach(function(b){
   b.addEventListener('click', function(){
     var a = b.dataset.branchAction;
     if (a === 'article') openArticle();
+    else if (a === 'handbook') openHandbook();
     else if (a === 'stem') openStem();
     else if (a === 'tool') scrollToId('cong-cu');
   });
@@ -756,11 +927,12 @@ var modalTitle = document.getElementById('modalTitle');
 var modalContent = document.getElementById('modalContent');
 function renderMath(el){
   if (window.renderMathInElement){
-    renderMathInElement(el, {delimiters:[{left:'\\(', right:'\\)', display:false}], throwOnError:false});
+    renderMathInElement(el, {delimiters:[{left:'\\[', right:'\\]', display:true},{left:'\\(', right:'\\)', display:false}], throwOnError:false});
   }
 }
-function openModal(title, html){
+function openModal(title, html, wide){
   modalTitle.textContent = title;
+  document.getElementById('modalBox').classList.toggle('modal-wide', !!wide);
   modalContent.innerHTML = html;
   renderMath(modalContent);
   overlay.classList.add('show');
@@ -770,6 +942,12 @@ function closeModal(){ overlay.classList.remove('show'); }
 document.getElementById('modalClose').addEventListener('click', closeModal);
 overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+
+function openHandbook(){
+  openModal('Sơ đồ tư duy & sổ tay công thức Toán 10 – 11 – 12',
+    document.getElementById('handbookTpl').innerHTML, true);
+  document.getElementById('modalBox').scrollTop = 0;
+}
 
 function openArticle(){
   openModal('Kinh nghiệm làm bài thi Toán TN THPT',
@@ -818,6 +996,7 @@ function runSearchItem(it){
   if (it.url && it.external){ window.open(it.url, '_blank', 'noopener'); }
   else if (it.url){ window.location.href = it.url; }
   else if (it.action === 'article'){ openArticle(); }
+  else if (it.action === 'handbook'){ openHandbook(); }
   else if (it.action === 'stem'){ openStem(); }
   else if (it.action === 'tool'){ scrollToId('cong-cu'); }
   else if (it.goto){ scrollToId(it.goto); }
