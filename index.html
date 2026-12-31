@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="TOÁN THPT — Tài liệu, đề thi, đề ôn tập, KHBD và kinh nghiệm làm bài thi Toán lớp 10, 11, 12 và ôn thi tốt nghiệp THPT.">
+<meta name="description" content="TOÁN THPT — Cổng học liệu 8 nhánh: Toán 10, Toán 11, Toán 12, Ôn thi tốt nghiệp THPT, Kế hoạch bài dạy, STEM, Dạy học song ngữ và Tiện ích.">
 <link rel="icon" href="data:,">
-<title>TOÁN THPT — Tài liệu · Đề thi · Đề ôn tập · KHBD · Kinh nghiệm làm bài thi</title>
+<title>TOÁN THPT — Toán 10 · 11 · 12 · Ôn thi TN THPT · KHBD · STEM · Song ngữ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -111,49 +111,6 @@ h1,h2,.serif{font-family:"Playfair Display","Source Serif 4",Georgia,serif}
 .stat span{font-size:.88rem;color:#c3d2e6;font-weight:600}
 @media(max-width:640px){.stats-in{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid rgba(201,162,75,.25)}.stat:nth-child(-n+2){border-top:0}}
 
-/* Grade cards */
-.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.grade{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold2);border-radius:var(--radius);padding:24px 20px 20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;text-align:left;color:var(--ink);width:100%;transition:border-color .15s,transform .15s}
-.grade:hover{border-color:var(--gold2);transform:translateY(-2px)}
-.grade .icon{width:60px;height:60px;border-radius:12px;background:var(--cbg);border:1px solid var(--line);display:grid;place-items:center;color:var(--c);font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:1.4rem}
-.grade .icon svg{width:36px;height:36px}
-.grade h3{margin:14px 0 4px;font-size:1.28rem;font-weight:800;color:var(--navy)}
-.grade .desc{color:var(--muted);font-size:.92rem;margin:0 0 14px;flex:1}
-.grade .count{font-size:.83rem;font-weight:700;color:var(--gold);margin-bottom:12px}
-.grade .go{font-weight:800;color:var(--navy)}
-@media(max-width:1020px){.grades{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:540px){.grades{grid-template-columns:1fr}}
-
-/* Tasks */
-.tasks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.task-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:24px 22px;display:flex;flex-direction:column;scroll-margin-top:90px;transition:border-color .15s}
-.task-card:hover{border-color:var(--gold2)}
-.task-card.wide{grid-column:span 3}
-.task-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.task-card .icon{width:52px;height:52px;border-radius:12px;background:var(--cbg);border:1px solid var(--line);color:var(--c);display:grid;place-items:center}
-.task-card .icon svg{width:31px;height:31px}
-.task-no{font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;font-weight:700;color:var(--line2)}
-.task-card h3{margin:0 0 6px;font-size:1.14rem;font-weight:800;color:var(--navy)}
-.task-card p{margin:0 0 12px;color:var(--muted);font-size:.92rem}
-.task-card ul{margin:0 0 18px;padding-left:18px;font-size:.9rem;flex:1}
-.task-card li{margin:4px 0}
-.task-card li::marker{color:var(--gold2)}
-.task-btn{border:1.5px solid var(--navy);background:transparent;color:var(--navy);font-weight:800;border-radius:10px;min-height:48px;padding:11px 16px;width:100%;transition:background .15s,color .15s}
-.task-btn:hover{background:var(--navy);color:#fff}
-@media(max-width:1020px){.tasks{grid-template-columns:repeat(2,1fr)}.task-card.wide{grid-column:span 2}}
-@media(max-width:600px){.tasks{grid-template-columns:1fr}.task-card.wide{grid-column:span 1}}
-
-/* Feed */
-.feed{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:8px}
-.feed-item{display:flex;text-decoration:none;gap:13px;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 17px;color:var(--ink);width:100%;min-height:44px;transition:border-color .15s}
-.feed-item:hover{border-color:var(--gold2)}
-.feed-item .fi{width:42px;height:42px;flex:0 0 42px;border-radius:10px;background:var(--cbg);border:1px solid var(--line);color:var(--c);display:grid;place-items:center}
-.feed-item .fi svg{width:24px;height:24px}
-.feed-item b{display:block;line-height:1.4;color:var(--navy)}
-.feed-item small{color:var(--muted);font-weight:600}
-.type-tag{display:inline-block;background:var(--gold-bg);color:#7a5810;font-weight:800;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px;margin-bottom:5px}
-@media(max-width:760px){.feed{grid-template-columns:1fr}}
-
 /* Filters + lessons */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
 .filters .lab{font-weight:700;color:var(--muted);font-size:.88rem;margin-right:2px}
@@ -182,17 +139,47 @@ h1,h2,.serif{font-family:"Playfair Display","Source Serif 4",Georgia,serif}
 @media(max-width:1020px){.lessons{grid-template-columns:1fr}}
 
 
-/* Needs */
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;box-shadow:var(--shadow-sm);text-align:left;color:var(--ink);width:100%;display:flex;flex-direction:column;gap:6px;min-height:44px;transition:transform .15s,border-color .15s}
-.tile:hover{border-color:var(--gold2);transform:translateY(-2px)}
-.tile .icon{width:50px;height:50px;border-radius:12px;background:var(--cbg);border:1px solid var(--line);color:var(--c);display:grid;place-items:center;margin-bottom:6px}
-.tile .icon svg{width:30px;height:30px}
-.tile h3{margin:0;font-size:1.04rem;font-weight:800;color:var(--navy)}
-.tile p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
-.tile .go{font-weight:800;color:var(--gold);font-size:.9rem}
-@media(max-width:1020px){.grid4{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:540px){.grid4{grid-template-columns:1fr}}
+/* Sơ đồ cây 8 nhánh */
+.branch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.branch-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold2);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px 18px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:44px;transition:border-color .15s,transform .15s}
+.branch-card:hover{border-color:var(--gold2);transform:translateY(-2px)}
+.branch-card .btop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.branch-card .icon{width:52px;height:52px;border-radius:12px;background:var(--cbg);border:1px solid var(--line);display:grid;place-items:center;color:var(--c);font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:1.25rem}
+.branch-card .icon svg{width:31px;height:31px}
+.branch-card .bno{font-family:"Playfair Display",Georgia,serif;font-size:1.6rem;font-weight:700;color:var(--line2)}
+.branch-card h3{margin:6px 0 0;font-size:1.05rem;line-height:1.35;font-weight:800;color:var(--navy)}
+.branch-card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+.branch-card .go{font-weight:800;color:var(--gold);font-size:.9rem}
+@media(max-width:1020px){.branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.branch-grid{grid-template-columns:1fr}}
+.branch{scroll-margin-top:84px}
+.branch-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
+.branch-num{width:58px;height:58px;flex:0 0 58px;border-radius:14px;background:var(--navy);border:1px solid var(--gold2);color:var(--gold2);display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-size:1.65rem;font-weight:800}
+.branch-head h2{font-size:clamp(1.55rem,3.4vw,2.15rem);line-height:1.2;margin:2px 0 6px;font-weight:700;color:var(--navy)}
+.branch-head p{margin:0;color:var(--muted);max-width:52rem}
+.sub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sub-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px;text-align:left;color:var(--ink);text-decoration:none;width:100%;display:flex;flex-direction:column;gap:7px;min-height:44px;overflow-wrap:anywhere}
+a.sub-card,button.sub-card{transition:border-color .15s}
+a.sub-card:hover,button.sub-card:hover{border-color:var(--gold2)}
+.sub-card.wide{grid-column:span 2}
+.sub-card .smeta{font-size:.79rem;color:var(--muted);font-weight:700}
+.sub-card h3{margin:0;font-size:1.06rem;line-height:1.4;font-weight:800;color:var(--navy)}
+.sub-card p{margin:0;color:var(--muted);font-size:.92rem}
+.sub-card .go{font-weight:800;color:var(--navy);margin-top:auto;padding-top:6px}
+.status{align-self:flex-start;font-weight:800;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.status-open{background:var(--green-bg);color:var(--green)}
+.status-soon{background:var(--amber-bg);color:var(--amber)}
+.status-info{background:var(--gold-bg);color:#7a5810}
+.chapter-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chapter-list li{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:600;color:var(--navy)}
+.mini-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;padding-top:8px}
+.mini-links a{border:1.5px solid var(--navy);color:var(--navy);font-weight:800;text-decoration:none;border-radius:10px;min-height:46px;padding:10px 16px;display:inline-flex;align-items:center}
+.mini-links a:hover{background:var(--navy);color:#fff}
+@media(max-width:760px){.sub-grid{grid-template-columns:1fr}.sub-card.wide{grid-column:span 1}.branch-head{gap:13px}.branch-num{width:48px;height:48px;flex-basis:48px;font-size:1.35rem}}
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tools-grid .tool-card{grid-template-columns:1fr;align-content:start}
+.trig-vals{font-weight:700;color:var(--navy);margin:12px 0 0;overflow-wrap:anywhere}
+@media(max-width:900px){.tools-grid{grid-template-columns:1fr}}
 
 /* Tool */
 .tool-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:28px 26px;display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;align-items:center}
@@ -276,8 +263,8 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .grade,.tile,.toast,.btn,.task-btn{transition:none}
-  .grade:hover,.tile:hover{transform:none}
+  .branch-card,.toast,.btn{transition:none}
+  .branch-card:hover{transform:none}
 }
 </style>
 </head>
@@ -287,16 +274,18 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
   <div class="wrap nav-in">
     <a class="brand" href="#trang-chu">
       <span class="brand-mark" aria-hidden="true">π</span>
-      <span><b>TOÁN THPT</b><small>LỚP 10 · 11 · 12 · ÔN THI TN THPT</small></span>
+      <span><b>TOÁN THPT</b><small>8 NHÁNH · LỚP 10 · 11 · 12 · ÔN THI TN</small></span>
     </a>
     <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false">☰</button>
     <div class="nav-links" id="navLinks">
-      <a href="#lop-hoc">Lớp 10–11–12</a>
-      <a href="#nhiem-vu">Tài liệu &amp; Đề</a>
-      <a href="#task-khbd">KHBD</a>
-      <a href="#task-kinhnghiem">Kinh nghiệm thi</a>
-      <a href="#cong-cu">Công cụ Toán</a>
-      <a href="#task-stem">STEM</a>
+      <a href="#so-do">Sơ đồ 8 nhánh</a>
+      <a href="#nhanh-1">Toán 10</a>
+      <a href="#nhanh-2">Toán 11</a>
+      <a href="#nhanh-3">Toán 12</a>
+      <a href="#nhanh-4">Ôn thi TN</a>
+      <a href="#nhanh-5">KHBD</a>
+      <a href="#nhanh-6">STEM</a>
+      <a href="#nhanh-7">Song ngữ</a>
       <button class="nav-search" id="navSearch" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
         Tìm kiếm
@@ -308,23 +297,23 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
 <header class="hero" id="trang-chu">
   <div class="wrap hero-in">
     <div>
-      <span class="hero-tag">Cổng tài nguyên môn Toán</span>
+      <span class="hero-tag">Cổng học liệu Toán THPT · Sơ đồ cây 8 nhánh</span>
       <h1>TOÁN THPT</h1>
-      <p class="sub">Tài liệu · Đề thi · Đề ôn tập · KHBD · Kinh nghiệm làm bài thi</p>
-      <p class="lead">Tài nguyên Toán cho học sinh lớp 10, 11, 12 và ôn thi tốt nghiệp THPT: tài liệu học tập, đề thi, đề ôn tập, kế hoạch bài dạy, kinh nghiệm làm bài thi, công cụ Toán tương tác và STEM — theo chương trình Kết nối tri thức.</p>
+      <p class="sub">Toán 10 · Toán 11 · Toán 12 · Ôn thi TN THPT · KHBD · STEM · Song ngữ · Tiện ích</p>
+      <p class="lead">Toàn bộ học liệu Toán THPT được tổ chức theo sơ đồ cây 8 nhánh: app tóm tắt bài học, trò chơi tương tác, chương trình học kì, đề kiểm tra của từng lớp; ôn thi tốt nghiệp, kế hoạch bài dạy cho giáo viên, STEM, dạy học song ngữ và tiện ích — theo chương trình Kết nối tri thức.</p>
       <div class="hero-actions">
-        <a class="btn btn-navy" href="#lop-hoc">Học theo lớp</a>
-        <button class="btn btn-gold" type="button" data-open-task="dethi">Ôn thi TN THPT</button>
+        <a class="btn btn-navy" href="#so-do">Xem sơ đồ 8 nhánh</a>
+        <a class="btn btn-gold" href="#nhanh-4">Ôn thi TN THPT</a>
       </div>
       <form class="search" id="searchForm" role="search">
         <div class="search-box">
-          <input id="searchInput" type="search" placeholder="Tìm nội dung Toán… ví dụ: mệnh đề, lượng giác, đạo hàm, KHBD" aria-label="Tìm nội dung Toán" autocomplete="off">
+          <input id="searchInput" type="search" placeholder="Tìm nội dung… ví dụ: app Toán 11, song ngữ, STEM, KHBD" aria-label="Tìm nội dung Toán" autocomplete="off">
           <button type="submit">Tìm</button>
         </div>
         <div class="suggest" id="suggest" role="listbox" aria-label="Gợi ý nội dung Toán"></div>
       </form>
       <div class="quick" aria-label="Vào nhanh theo lớp">
-        <span>Vào nhanh:</span>
+        <span>Vào nhanh nhánh:</span>
         <button data-quick-grade="10">Lớp 10</button>
         <button data-quick-grade="11">Lớp 11</button>
         <button data-quick-grade="12">Lớp 12</button>
@@ -372,44 +361,20 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
     <div class="stat"><b>21</b><span>đề Toán THPT</span></div>
     <div class="stat"><b>3</b><span>đề thi thử TN THPT</span></div>
     <div class="stat"><b>3</b><span>khối lớp 10 – 11 – 12</span></div>
-    <div class="stat"><b>7</b><span>mục tài nguyên Toán</span></div>
+    <div class="stat"><b>8</b><span>nhánh chuyên mục</span></div>
   </div>
 </div>
 
 <main class="wrap">
 
-  <section id="lop-hoc" aria-labelledby="h-lop">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">01 · Theo khối lớp</div>
-        <h2 id="h-lop">Học Toán theo lớp</h2>
-        <p>Chọn đúng lớp để xem bài học mở đầu, đề kiểm tra và trò chơi trắc nghiệm của lớp đó. Lớp 12 có thêm lối vào ôn thi tốt nghiệp THPT.</p>
-      </div>
-    </div>
-    <div class="grades" id="grades"></div>
-  </section>
-
-  <section id="nhiem-vu" aria-labelledby="h-nhiemvu">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">02 · Tài nguyên</div>
-        <h2 id="h-nhiemvu">Nhiệm vụ của web</h2>
-        <p>Bảy việc chính web này đảm nhận cho môn Toán, lớp 10 – 11 – 12 và ôn thi tốt nghiệp THPT. Bấm vào từng thẻ để mở nội dung Toán đang có ở mục đó.</p>
-      </div>
-    </div>
-    <div class="tasks" id="tasks"></div>
-  </section>
-
   <section id="bai-moi" aria-labelledby="h-bai">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">03 · Mới đăng</div>
-        <h2 id="h-bai">Nội dung Toán mới đăng</h2>
-        <p>Đề thi, trò chơi ôn tập và bài kinh nghiệm làm bài thi đã sẵn sàng — bấm để mở ngay. Bên dưới là bài học mở đầu của từng lớp với 4 chế độ: Bài giảng, Luyện tập, Làm bài, Trình chiếu.</p>
+        <div class="sec-kicker">Mở đầu theo lớp</div>
+        <h2 id="h-bai">Bài học mở đầu theo lớp</h2>
+        <p>Bài 1 của mỗi khối lớp theo sách Kết nối tri thức, học ngay trên trang với 4 chế độ: Bài giảng, Luyện tập, Làm bài, Trình chiếu. Học đầy đủ từng tập sách ở app tóm tắt bài học trong nhánh Toán 10, Toán 11 bên dưới.</p>
       </div>
     </div>
-    <div class="feed" id="feed" aria-label="Nội dung Toán mới đăng"></div>
-    <h3 class="sub-h">Bài học mở đầu theo lớp</h3>
     <div class="filters" role="group" aria-label="Lọc bài học Toán theo lớp">
       <span class="lab">Lớp:</span>
       <button class="chip on" data-filter-grade="all">Tất cả</button>
@@ -424,44 +389,60 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
     </div>
   </section>
 
-  <section id="nhu-cau" aria-labelledby="h-nhu">
+  <section id="so-do" aria-labelledby="h-sodo">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">04 · Mở rộng</div>
-        <h2 id="h-nhu">Hoạt động mở rộng</h2>
-        <p>Bên cạnh bảy nhiệm vụ chính: ôn kiểm tra, ôn thi tốt nghiệp, trò chơi trắc nghiệm để nhớ lâu và kế hoạch bài dạy cho giáo viên.</p>
+        <div class="sec-kicker">Sơ đồ cây Toán THPT</div>
+        <h2 id="h-sodo">8 nhánh chuyên mục</h2>
+        <p>Cổng học liệu được tổ chức thành 8 nhánh. Bấm vào một nhánh để đi thẳng tới mục tương ứng; mục nào đã có nội dung sẽ ghi “Mở ngay”, mục đang biên soạn ghi “Sắp cập nhật”.</p>
       </div>
     </div>
-    <div class="grid4" id="needs"></div>
+    <div class="branch-grid" id="branchGrid"></div>
   </section>
 
-  <section id="cong-cu" aria-labelledby="h-cu">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">05 · Tương tác</div>
-        <h2 id="h-cu">Công cụ Toán tương tác</h2>
-        <p>Thí nghiệm ảo của môn Toán ngay trong trang: kéo hệ số, quan sát đồ thị thay đổi và rút ra nhận xét trước khi làm bài tập.</p>
+  <div id="branches"></div>
+
+  <div id="cong-cu">
+    <h3 class="sub-h">Công cụ Toán tương tác</h3>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div>
+          <h3>Đồ thị parabol <span class="math">y = ax<sup>2</sup></span></h3>
+          <p>Kéo thanh trượt để thay đổi hệ số <span class="math">a</span> và quan sát parabol đổi chiều mở, độ hẹp của đồ thị.</p>
+          <ul>
+            <li><span class="math">a &gt; 0</span>: parabol mở lên; <span class="math">a &lt; 0</span>: parabol mở xuống.</li>
+            <li><span class="math">|a|</span> càng lớn, đồ thị càng hẹp.</li>
+            <li>Kéo hệ số <span class="math">a</span> qua 0 để thấy đồ thị suy biến thành trục hoành.</li>
+          </ul>
+        </div>
+        <div>
+          <canvas class="plot" id="plot" width="620" height="230" aria-label="Đồ thị parabol y bằng a x bình phương"></canvas>
+          <div class="slider-row">
+            <label for="coefA">Hệ số a = <span id="coefVal">1,0</span></label>
+            <input type="range" id="coefA" min="-2" max="2" step="0.1" value="1">
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="tool-card">
-      <div>
-        <h3>Đồ thị parabol <span class="math">y = ax<sup>2</sup></span></h3>
-        <p>Kéo thanh trượt để thay đổi hệ số <span class="math">a</span> và quan sát parabol đổi chiều mở, độ hẹp của đồ thị.</p>
-        <ul>
-          <li><span class="math">a &gt; 0</span>: parabol mở lên; <span class="math">a &lt; 0</span>: parabol mở xuống.</li>
-          <li><span class="math">|a|</span> càng lớn, đồ thị càng hẹp.</li>
-          <li>Kéo hệ số <span class="math">a</span> qua 0 để thấy đồ thị suy biến thành trục hoành.</li>
-        </ul>
-      </div>
-      <div>
-        <canvas class="plot" id="plot" width="620" height="230" aria-label="Đồ thị parabol y bằng a x bình phương"></canvas>
-        <div class="slider-row">
-          <label for="coefA">Hệ số a = <span id="coefVal">1,0</span></label>
-          <input type="range" id="coefA" min="-2" max="2" step="0.1" value="1">
+      <div class="tool-card">
+        <div>
+          <h3>Đường tròn lượng giác</h3>
+          <p>Kéo góc <span class="math">α</span> và đọc các giá trị lượng giác của góc lượng giác trên đường tròn đơn vị: \(\sin^{2}\alpha+\cos^{2}\alpha=1\).</p>
+          <ul>
+            <li>Hoành độ của điểm biểu diễn là \(\cos\alpha\), tung độ là \(\sin\alpha\).</li>
+            <li>Dấu của \(\sin\alpha\), \(\cos\alpha\) thay đổi theo góc phần tư chứa điểm biểu diễn.</li>
+          </ul>
+        </div>
+        <div>
+          <canvas class="plot" id="unitCircle" width="620" height="260" aria-label="Đường tròn lượng giác và điểm biểu diễn góc alpha"></canvas>
+          <div class="slider-row">
+            <label for="angleDeg">Góc α = <span id="angleVal">30°</span></label>
+            <input type="range" id="angleDeg" min="0" max="360" step="1" value="30">
+          </div>
+          <p class="trig-vals" id="trigVals"></p>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
   <div class="flow">
     <div>
@@ -475,7 +456,7 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
   <section id="thong-ke" aria-labelledby="h-thongke">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">06 · Truy cập</div>
+        <div class="sec-kicker">Truy cập</div>
         <h2 id="h-thongke">Thống kê truy cập</h2>
         <p>Số lượt vào web hôm nay và tổng số lượt vào web kể từ khi mở trang.</p>
       </div>
@@ -494,7 +475,7 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
   <div class="wrap foot">
     <div>
       <span class="fbrand">TOÁN THPT</span>
-      <small>Tài liệu · Đề thi · Đề ôn tập · KHBD · Kinh nghiệm làm bài thi · Công cụ Toán · STEM</small>
+      <small>Toán 10 · Toán 11 · Toán 12 · Ôn thi TN THPT · KHBD · STEM · Song ngữ · Tiện ích</small>
     </div>
     <div class="teacher">Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</div>
   </div>
@@ -524,7 +505,10 @@ var ICONS = {
   target:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none"/></svg>',
   bulb:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6a13 13 0 0 1 7 24c-1.4 1-2 2.2-2 4H19c0-1.8-.6-3-2-4A13 13 0 0 1 24 6z"/><path d="M19 40h10M21 45h6"/></svg>',
   gear:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="6.5"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M10.5 10.5l5 5M32.5 32.5l5 5M37.5 10.5l-5 5M15.5 32.5l-5 5"/></svg>',
-  plan:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="36" rx="3"/><path d="M16 16h16M16 24h16M16 32h9"/><path d="M31 33l3 3 5-6"/></svg>'
+  plan:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="36" rx="3"/><path d="M16 16h16M16 24h16M16 32h9"/><path d="M31 33l3 3 5-6"/></svg>',
+  app:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6M19 14h10M19 21h10"/></svg>',
+  lang:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17z"/></svg>',
+  util:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 7a9 9 0 0 0-9 12L8 32a6 6 0 0 0 8 8l13-13a9 9 0 0 0 12-9l-7 7-6-2-2-6z"/></svg>'
 };
 var MODES = [
   {id:'baigiang', name:'Bài giảng'},
@@ -532,39 +516,6 @@ var MODES = [
   {id:'lambai', name:'Làm bài'},
   {id:'trinhchieu', name:'Trình chiếu'}
 ];
-
-/* Lối vào theo lớp */
-var GRADES = [
-  {grade:'10', label:'10', title:'Toán 10', c:'var(--teal)', cbg:'var(--teal-bg)',
-   desc:'Mệnh đề, hàm số, hình học tọa độ và xác suất — nền tảng cho cả ba năm THPT.',
-   count:'3 đề kiểm tra · trò chơi theo bài'},
-  {grade:'11', label:'11', title:'Toán 11', c:'var(--violet)', cbg:'var(--violet-bg)',
-   desc:'Lượng giác, dãy số, giới hạn, hàm số mũ – lôgarit và hình học không gian.',
-   count:'3 đề kiểm tra · trò chơi theo bài'},
-  {grade:'12', label:'12', title:'Toán 12', c:'var(--navy)', cbg:'var(--gold-bg)',
-   desc:'Đạo hàm, nguyên hàm, hình học không gian và xác suất — trọng tâm của đề thi tốt nghiệp.',
-   count:'12 đề kiểm tra · trò chơi theo bài'},
-  {grade:'tn', icon:'trophy', title:'Ôn thi TN THPT', c:'var(--orange)', cbg:'var(--orange-bg)',
-   desc:'Đề thi thử, kinh nghiệm làm bài thi và luyện đề theo đúng cấu trúc đề thi tốt nghiệp.',
-   count:'3 đề thi thử TN THPT · ghi rõ nguồn'}
-];
-var gradesEl = document.getElementById('grades');
-GRADES.forEach(function(g){
-  var b = document.createElement('button');
-  b.className = 'grade';
-  b.style.setProperty('--c', g.c);
-  b.style.setProperty('--cbg', g.cbg);
-  b.innerHTML = '<span class="icon">' + (g.icon ? ICONS[g.icon] : g.label) + '</span>' +
-    '<h3>' + g.title + '</h3><p class="desc">' + g.desc + '</p>' +
-    '<span class="count">' + g.count + '</span><span class="go">Vào học →</span>';
-  b.addEventListener('click', function(){
-    if (g.grade === 'tn'){ openTask('dethi'); return; }
-    setGradeFilter(g.grade);
-    scrollToId('bai-moi');
-    toast('Đang xem bài học mở đầu Toán ' + g.grade + '.');
-  });
-  gradesEl.appendChild(b);
-});
 
 /* Bài học mở đầu Toán theo lớp */
 var LESSONS = [
@@ -621,145 +572,254 @@ LESSONS.forEach(function(L){
   lessonsEl.appendChild(card);
 });
 
-/* Hoạt động mở rộng */
-var NEEDS = [
-  {icon:'exam', c:'var(--navy)', cbg:'var(--gold-bg)', title:'Ôn kiểm tra giữa / cuối kỳ',
-   desc:'Đề Toán theo từng khối lớp, có đáp án và lời giải chi tiết để tự chấm, tự sửa.',
-   act:function(){ openTask('dethi'); }},
-  {icon:'trophy', c:'var(--orange)', cbg:'var(--orange-bg)', title:'Ôn thi tốt nghiệp THPT',
-   desc:'Đề thi thử Toán TN THPT có ghi nguồn, luyện theo đúng cấu trúc đề thi.',
-   act:function(){ openTask('dethi'); }},
-  {icon:'game', c:'var(--teal)', cbg:'var(--teal-bg)', title:'Trò chơi trắc nghiệm',
-   desc:'Leo núi, đua xe, lật thẻ, vòng quay may mắn — ngân hàng câu hỏi Toán theo từng bài, có nhạc và điểm số.',
-   act:function(){ openTask('ontap'); }},
-  {icon:'plan', c:'var(--violet)', cbg:'var(--violet-bg)', title:'Kế hoạch bài dạy (KHBD)',
-   desc:'KHBD Toán lớp 10 – 11 – 12 theo Công văn 5512, tích hợp Năng lực số – AI – An toàn mạng và dạy Toán bằng tiếng Anh/CLIL.',
-   act:function(){ openTask('khbd'); }}
+/* Sơ đồ cây 8 nhánh — dữ liệu duy nhất cho thẻ nhánh, mục con và tìm kiếm */
+var URL_DE = 'https://duongminhnhutnk-del.github.io/TOAN-12/';
+var URL_GAME10 = 'https://duongminhnhutnk-del.github.io/TOAN-10/';
+var URL_GAME11 = 'https://duongminhnhutnk-del.github.io/TOAN-11/';
+var URL_GAME12 = 'https://duongminhnhutnk-del.github.io/TOAN-12/tro-choi-toan-12/';
+var BRANCHES = [
+  {id:'nhanh-1', num:1, label:'10', title:'TOÁN 10 (Nền tảng)', c:'var(--teal)', cbg:'var(--teal-bg)',
+   short:'App tóm tắt Tập 1–2, trò chơi, chương trình học kì và đề kiểm tra Toán 10.',
+   desc:'Học liệu nền tảng lớp 10: app tóm tắt bài học hai tập sách Kết nối tri thức, trò chơi tương tác theo bài, chương trình Học kì I & II và đề kiểm tra.',
+   keywords:'toan 10 nen tang lop 10',
+   items:[
+     {title:'App tóm tắt bài học Toán 10 — Tập 1 (Bài 1–14)', meta:'Toán 10 · Tập một · Kết nối tri thức với cuộc sống', status:'open',
+      desc:'Tóm tắt từng bài từ Bài 1. Mệnh đề đến Bài 14, có ví dụ, bài tập, mô phỏng và đề ôn tập tổng hợp, kiểm tra kiến thức tự chấm.',
+      url:'app/toan-10-tap-1/', keywords:'app tom tat bai hoc toan 10 tap 1 menh de tap hop vecto thong ke'},
+     {title:'App tóm tắt bài học Toán 10 — Tập 2 (Bài 15–27)', meta:'Toán 10 · Tập hai · Kết nối tri thức với cuộc sống', status:'open',
+      desc:'Tóm tắt từng bài từ Bài 15. Hàm số đến Bài 27, có ví dụ, bài tập, mô phỏng và đề ôn tập tổng hợp, kiểm tra kiến thức tự chấm.',
+      url:'app/toan-10-tap-2/', keywords:'app tom tat bai hoc toan 10 tap 2 ham so toa do oxy to hop xac suat'},
+     {title:'Trò chơi tương tác Toán 10', meta:'Toán 10 · Trò chơi trắc nghiệm theo bài', status:'open',
+      desc:'Mỗi bài một trò chơi, ngân hàng 30 câu/bài, bốc ngẫu nhiên 10 câu mỗi lượt, có nhạc và điểm số.',
+      url:URL_GAME10, external:true, keywords:'tro choi tuong tac toan 10 trac nghiem'},
+     {title:'Chương trình Học kì I & II — Toán 10', meta:'Toán 10 · Các chương trong năm học', status:'info', wide:true,
+      desc:'Toàn bộ chương trình Toán 10 theo sách Kết nối tri thức:',
+      list:['Mệnh đề & Tập hợp','Bất phương trình bậc nhất hai ẩn','Hệ thức lượng','Vectơ','Thống kê','Hàm số','Phương pháp tọa độ','Tổ hợp – Xác suất'],
+      keywords:'chuong trinh hoc ki 1 2 toan 10 chuong'},
+     {title:'Kiểm tra & Đề thi Toán 10', meta:'Toán 10 · Web đề Toán · 4 chế độ mỗi đề', status:'open',
+      desc:'Hiện có 3 đề Toán 10 (Giữa kì 1, Cuối kì 1) tại web đề Toán; đề Học kì 2 sắp cập nhật. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
+      url:URL_DE, external:true, keywords:'kiem tra de thi toan 10 giua ki cuoi ki'}
+   ]},
+  {id:'nhanh-2', num:2, label:'11', title:'TOÁN 11 (Bứt phá)', c:'var(--violet)', cbg:'var(--violet-bg)',
+   short:'App tóm tắt Tập 1–2, trò chơi, chương trình học kì và đề kiểm tra Toán 11.',
+   desc:'Học liệu lớp 11: app tóm tắt bài học hai tập sách Kết nối tri thức, trò chơi tương tác theo bài, chương trình Học kì I & II và đề kiểm tra.',
+   keywords:'toan 11 but pha lop 11',
+   items:[
+     {title:'App tóm tắt bài học Toán 11 — Tập 1 (Bài 1–17)', meta:'Toán 11 · Tập một · Kết nối tri thức với cuộc sống', status:'open',
+      desc:'Tóm tắt từng bài từ Bài 1. Giá trị lượng giác của góc lượng giác đến Bài 17, có ví dụ, bài tập và đề ôn tập tổng hợp, kiểm tra kiến thức tự chấm.',
+      url:'app/toan-11-tap-1/', keywords:'app tom tat bai hoc toan 11 tap 1 luong giac day so gioi han'},
+     {title:'App tóm tắt bài học Toán 11 — Tập 2 (Bài 18–33)', meta:'Toán 11 · Tập hai · Kết nối tri thức với cuộc sống', status:'open',
+      desc:'Tóm tắt từng bài từ Bài 18. Luỹ thừa với số mũ thực đến Bài 33, có sơ đồ tư duy, mô phỏng đồ thị, hình không gian và đề ôn tập tổng hợp.',
+      url:'app/toan-11-tap-2/', keywords:'app tom tat bai hoc toan 11 tap 2 mu logarit dao ham xac suat'},
+     {title:'Trò chơi tương tác Toán 11', meta:'Toán 11 · Trò chơi trắc nghiệm theo bài', status:'open',
+      desc:'Mỗi bài một trò chơi, ngân hàng 30 câu/bài, bốc ngẫu nhiên 10 câu mỗi lượt, có nhạc và điểm số.',
+      url:URL_GAME11, external:true, keywords:'tro choi tuong tac toan 11 trac nghiem'},
+     {title:'Chương trình Học kì I & II — Toán 11', meta:'Toán 11 · Các chương trong năm học', status:'info', wide:true,
+      desc:'Toàn bộ chương trình Toán 11 theo sách Kết nối tri thức:',
+      list:['Lượng giác','Dãy số – Cấp số cộng – Cấp số nhân','Thống kê ghép nhóm','Quan hệ song song','Giới hạn – Liên tục','Mũ & Lôgarit','Quan hệ vuông góc','Xác suất','Đạo hàm'],
+      keywords:'chuong trinh hoc ki 1 2 toan 11 chuong'},
+     {title:'Kiểm tra & Đề thi Toán 11', meta:'Toán 11 · Web đề Toán · 4 chế độ mỗi đề', status:'open',
+      desc:'Hiện có 3 đề Toán 11 tại web đề Toán. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
+      url:URL_DE, external:true, keywords:'kiem tra de thi toan 11 giua ki cuoi ki'}
+   ]},
+  {id:'nhanh-3', num:3, label:'12', title:'TOÁN 12 (Tăng tốc)', c:'var(--navy)', cbg:'var(--gold-bg)',
+   short:'Bài học mở đầu, trò chơi, chương trình học kì và 12 đề kiểm tra Toán 12.',
+   desc:'Học liệu lớp 12 trọng tâm ôn thi: bài học mở đầu, trò chơi tương tác đã gắn link, chương trình Học kì I & II và ngân hàng đề kiểm tra.',
+   keywords:'toan 12 tang toc lop 12',
+   items:[
+     {title:'App tóm tắt bài học Toán 12', meta:'Toán 12 · Tập một & Tập hai · Kết nối tri thức', status:'soon', statusLabel:'Đang cập nhật',
+      desc:'App tóm tắt bài học Toán 12 đang được biên soạn. Trong lúc chờ, học sinh bắt đầu bằng bài học mở đầu Bài 1 ở thẻ bên cạnh và luyện đề tại web đề Toán.',
+      keywords:'app tom tat bai hoc toan 12'},
+     {title:'Bài học mở đầu: Bài 1. Tính đơn điệu và cực trị của hàm số', meta:'Toán 12 · Chương I · 4 chế độ học ngay trên trang', status:'open',
+      desc:'Dấu của đạo hàm, tính đơn điệu, cực trị của hàm số và bảng biến thiên — mở Bài giảng, Luyện tập, Làm bài, Trình chiếu ngay trên trang.',
+      action:'lesson', lesson:'toan12-bai1-dondieu', keywords:'bai 1 tinh don dieu cuc tri ham so dao ham'},
+     {title:'Trò chơi tương tác Toán 12', meta:'Toán 12 · Trò chơi trắc nghiệm theo bài', status:'open',
+      desc:'Mỗi bài một trò chơi, ngân hàng 30 câu/bài, bốc ngẫu nhiên 10 câu mỗi lượt, có nhạc và điểm số.',
+      url:URL_GAME12, external:true, keywords:'tro choi tuong tac toan 12 trac nghiem'},
+     {title:'Chương trình Học kì I & II — Toán 12', meta:'Toán 12 · Các chương trong năm học', status:'info', wide:true,
+      desc:'Toàn bộ chương trình Toán 12 theo sách Kết nối tri thức:',
+      list:['Ứng dụng đạo hàm','Vectơ & Tọa độ Oxyz','Nguyên hàm – Tích phân','Thống kê & Xác suất'],
+      keywords:'chuong trinh hoc ki 1 2 toan 12 chuong oxyz tich phan'},
+     {title:'Kiểm tra & Đề thi Toán 12', meta:'Toán 12 · Web đề Toán · 4 chế độ mỗi đề', status:'open',
+      desc:'Hiện có 12 đề Toán 12 tại web đề Toán, chuẩn cấu trúc thi Tốt nghiệp THPT. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
+      url:URL_DE, external:true, keywords:'kiem tra de thi toan 12 giua ki cuoi ki'}
+   ]},
+  {id:'nhanh-4', num:4, icon:'trophy', title:'ÔN THI TỐT NGHIỆP THPT', c:'var(--orange)', cbg:'var(--orange-bg)',
+   short:'Kiến thức trọng tâm, 3 dạng thức mới, ngân hàng đề thi thử và phòng thi 90 phút.',
+   desc:'Lộ trình tổng ôn toàn diện kiến thức Toán 10 – 11 – 12 và luyện đề thực chiến theo cấu trúc đề thi Tốt nghiệp THPT.',
+   keywords:'on thi tot nghiep thpt tn thpt luyen de',
+   items:[
+     {title:'Hệ thống kiến thức trọng tâm (10 – 11 – 12)', meta:'Ôn thi TN THPT · Sơ đồ tư duy & sổ tay công thức', status:'soon', statusLabel:'Đang biên soạn',
+      desc:'Sơ đồ tư duy và sổ tay công thức quét lại toàn bộ kiến thức Toán 10, 11, 12 phục vụ ôn thi tốt nghiệp — đang biên soạn, sẽ đăng tại đây.',
+      keywords:'he thong kien thuc trong tam so tay cong thuc on thi'},
+     {title:'Luyện 3 dạng thức mới: Nhiều lựa chọn | Đúng/Sai | Trả lời ngắn', meta:'Ôn thi TN THPT · Kinh nghiệm làm bài thi', status:'open',
+      desc:'Cách xử lý từng dạng thức câu hỏi trong phòng thi, kèm bài “Kinh nghiệm làm bài thi Toán TN THPT” — bấm để đọc ngay trên trang.',
+      action:'article', keywords:'3 dang thuc nhieu lua chon dung sai tra loi ngan kinh nghiem lam bai thi'},
+     {title:'Ngân hàng đề thi thử TN THPT', meta:'Ôn thi TN THPT · Nguồn TOANMATH.com', status:'open',
+      desc:'Hiện có 3 đề thi thử: Cụm chuyên môn số 1 Bắc Ninh mã 2008, THPT chuyên Phan Bội Châu (Nghệ An) mã 0101 và Sở GD&ĐT Phú Thọ mã 115, nguồn TOANMATH.com, có đáp án và lời giải chi tiết tại web đề Toán.',
+      url:URL_DE, external:true, keywords:'ngan hang de thi thu bac ninh 2008 phan boi chau 0101 phu tho 115 de minh hoa'},
+     {title:'Phòng thi trực tuyến 90 phút', meta:'Ôn thi TN THPT · Chế độ Làm bài tại web đề Toán', status:'open',
+      desc:'Thi thử tính giờ và chấm điểm ngay bằng chế độ Làm bài của từng đề tại web đề Toán — 21 đề Toán THPT, mỗi đề ghi rõ nguồn.',
+      url:URL_DE, external:true, keywords:'phong thi truc tuyen 90 phut bam gio cham diem lam bai'}
+   ]},
+  {id:'nhanh-5', num:5, icon:'plan', title:'KẾ HOẠCH BÀI DẠY (Góc Giáo viên)', c:'var(--violet)', cbg:'var(--violet-bg)',
+   short:'KHBD chuẩn 5512, tích hợp NLS–AI–An toàn mạng, KHBD tiếng Anh/CLIL và hồ sơ đi kèm.',
+   desc:'Kho kế hoạch bài dạy Toán cho giáo viên: KHBD chuẩn Công văn 5512, KHBD tích hợp Năng lực số – AI – An toàn mạng, KHBD dạy Toán bằng tiếng Anh/CLIL, kèm hồ sơ và hoạt động khởi động.',
+   keywords:'ke hoach bai day khbd giao vien 5512 nang luc so ai an toan mang clil',
+   khbdFilter:true,
+   items:[
+     {grade:10, title:'Kế hoạch bài dạy Toán lớp 10', meta:'KHBD Toán 10 · Chuẩn GDPT 2018', status:'soon',
+      desc:'Sắp cập nhật — chưa đăng file KHBD thật. Gồm KHBD theo Công văn 5512, KHBD tích hợp Năng lực số – AI – An toàn mạng và KHBD dạy Toán bằng tiếng Anh/CLIL.',
+      keywords:'ke hoach bai day khbd toan 10'},
+     {grade:11, title:'Kế hoạch bài dạy Toán lớp 11', meta:'KHBD Toán 11 · Chuẩn GDPT 2018', status:'soon',
+      desc:'Sắp cập nhật — chưa đăng file KHBD thật. Gồm KHBD theo Công văn 5512, KHBD tích hợp Năng lực số – AI – An toàn mạng và KHBD dạy Toán bằng tiếng Anh/CLIL.',
+      keywords:'ke hoach bai day khbd toan 11'},
+     {grade:12, title:'Kế hoạch bài dạy Toán lớp 12', meta:'KHBD Toán 12 · Chuẩn GDPT 2018', status:'soon',
+      desc:'Sắp cập nhật — chưa đăng file KHBD thật. Gồm KHBD theo Công văn 5512, KHBD tích hợp Năng lực số – AI – An toàn mạng và KHBD dạy Toán bằng tiếng Anh/CLIL.',
+      keywords:'ke hoach bai day khbd toan 12'},
+     {title:'Hồ sơ đi kèm: phiếu học tập, slide, rubric', meta:'KHBD · Tài nguyên đồng bộ theo bài dạy', status:'soon',
+      desc:'Phiếu học tập, slide bài giảng và rubric đánh giá đi kèm từng KHBD — sắp cập nhật cùng file KHBD thật.',
+      keywords:'ho so phieu hoc tap slide rubric khbd'},
+     {title:'Khởi động & trò chơi toán học', meta:'KHBD · Video mở đầu, hoạt động lớp', status:'open', wide:true,
+      desc:'Gắn kết trực tiếp với trò chơi tương tác theo bài của từng khối lớp để khởi động tiết học và kiểm tra bài cũ:',
+      links:[{label:'Trò chơi Toán 10 ↗', url:URL_GAME10},{label:'Trò chơi Toán 11 ↗', url:URL_GAME11},{label:'Trò chơi Toán 12 ↗', url:URL_GAME12}],
+      keywords:'khoi dong tro choi toan hoc hoat dong lop'}
+   ]},
+  {id:'nhanh-6', num:6, icon:'gear', title:'GIÁO DỤC STEM & MÔ HÌNH HÓA', c:'var(--green)', cbg:'var(--green-bg)',
+   short:'Bài học STEM, dự án thực tế, mô phỏng GeoGebra và hồ sơ minh chứng.',
+   desc:'Bài học STEM, dự án thực tế và mô hình hóa toán học, hướng dẫn GeoGebra cùng công cụ số, hồ sơ minh chứng sản phẩm học sinh.',
+   keywords:'stem mo hinh hoa du an geogebra',
+   tools:true,
+   items:[
+     {title:'Bài học STEM & dự án thực tế: Đo chiều cao cột cờ bằng lượng giác', meta:'STEM · Dự án mẫu Toán ứng dụng', status:'open',
+      desc:'Đo khoảng cách và góc nâng, tính chiều cao cột cờ, lặp lại phép đo, đối chiếu sai số và trình bày kết quả — bấm để xem khung dự án mẫu.',
+      action:'stem', keywords:'bai hoc stem du an thuc te do chieu cao cot co luong giac mo hinh hoa'},
+     {title:'Hướng dẫn GeoGebra & công cụ số', meta:'STEM · Công cụ tương tác ngay trong trang', status:'open',
+      desc:'Mô phỏng đồ thị và hình học động: kéo hệ số parabol, kéo góc trên đường tròn lượng giác ngay bên dưới để quan sát và rút ra nhận xét.',
+      action:'tool', keywords:'huong dan geogebra cong cu so mo phong parabol duong tron luong giac'},
+     {title:'Hồ sơ minh chứng & báo cáo dự án', meta:'STEM · Biểu mẫu đánh giá năng lực', status:'soon',
+      desc:'Biểu mẫu đánh giá năng lực, hồ sơ minh chứng và báo cáo sản phẩm học sinh — sắp cập nhật.',
+      keywords:'ho so minh chung bao cao du an stem'}
+   ]},
+  {id:'nhanh-7', num:7, icon:'lang', title:'DẠY HỌC SONG NGỮ (Bilingual Math)', c:'var(--amber)', cbg:'var(--amber-bg)',
+   short:'Từ điển thuật ngữ Anh–Việt, bài giảng song ngữ, câu hỏi Toán Tiếng Anh, flashcards.',
+   desc:'Tài nguyên giảng dạy Toán bằng tiếng Anh tích hợp cho học sinh THPT, trình bày song song Anh – Việt rõ ràng, dễ theo dõi.',
+   keywords:'day hoc song ngu bilingual math tieng anh',
+   items:[
+     {title:'Từ điển thuật ngữ Toán THPT (Anh – Việt)', meta:'Song ngữ · Tra cứu theo chương', status:'soon',
+      desc:'Thuật ngữ Toán THPT Anh – Việt theo từng chương kèm phiên âm — sắp cập nhật.',
+      keywords:'tu dien thuat ngu toan anh viet song ngu'},
+     {title:'Bài giảng & phiếu học tập song ngữ (10 | 11 | 12)', meta:'Song ngữ · Trình bày Anh – Việt song song', status:'soon',
+      desc:'Bài giảng và phiếu học tập Toán song ngữ cho lớp 10, 11, 12 — sắp cập nhật.',
+      keywords:'bai giang phieu hoc tap song ngu bilingual'},
+     {title:'Ngân hàng câu hỏi Toán Tiếng Anh', meta:'Song ngữ · Câu hỏi theo chủ đề kèm đáp án', status:'soon',
+      desc:'Câu hỏi Toán bằng tiếng Anh chuẩn hóa theo chủ đề kèm đáp án — sắp cập nhật.',
+      keywords:'ngan hang cau hoi toan tieng anh song ngu'},
+     {title:'Luyện thuật ngữ nhanh (Flashcards / Audio)', meta:'Song ngữ · Thẻ ghi nhớ lật 2 mặt', status:'soon',
+      desc:'Thẻ ghi nhớ lật hai mặt và audio giúp thuộc nhanh từ vựng Toán học — sắp cập nhật.',
+      keywords:'flashcards audio luyen thuat ngu song ngu'}
+   ]},
+  {id:'nhanh-8', num:8, icon:'util', title:'TIỆN ÍCH & KHO TẢI VỀ', c:'var(--navy)', cbg:'var(--gold-bg)',
+   short:'Ma trận kiểm tra, thủ thuật máy tính cầm tay và kho tải PDF / Word / LaTeX.',
+   desc:'Công cụ hỗ trợ kiểm tra đánh giá, thủ thuật máy tính cầm tay và kho tải tài liệu cho giáo viên, học sinh.',
+   keywords:'tien ich kho tai ve ma tran casio',
+   items:[
+     {title:'Ma trận & bản đặc tả kiểm tra', meta:'Tiện ích · Mẫu chuẩn 3 dạng thức câu hỏi', status:'soon',
+      desc:'Mẫu ma trận và bản đặc tả kiểm tra chuẩn 3 dạng thức câu hỏi cho cả ba khối lớp — sắp cập nhật.',
+      keywords:'ma tran ban dac ta kiem tra tien ich'},
+     {title:'Thủ thuật máy tính cầm tay (Casio fx-580VN X, fx-880BTG)', meta:'Tiện ích · Mẹo giải nhanh', status:'soon',
+      desc:'Mẹo giải nhanh hệ phương trình, thống kê, tích phân, tọa độ Oxyz bằng máy tính cầm tay — sắp cập nhật.',
+      keywords:'thu thuat may tinh cam tay casio fx 580vn x fx 880btg'},
+     {title:'Kho tải nhanh (PDF / Word / LaTeX)', meta:'Tiện ích · Tài liệu & template soạn đề', status:'soon',
+      desc:'Tài liệu tổng hợp và template soạn đề đẹp chuẩn LaTeX để tải về — sắp cập nhật.',
+      keywords:'kho tai nhanh pdf word latex template soan de'}
+   ]}
 ];
-var needsEl = document.getElementById('needs');
-NEEDS.forEach(function(n){
-  var b = document.createElement('button');
-  b.className = 'tile';
-  b.style.setProperty('--c', n.c);
-  b.style.setProperty('--cbg', n.cbg);
-  b.innerHTML = '<span class="icon">'+ICONS[n.icon]+'</span><h3>'+n.title+'</h3><p>'+n.desc+'</p><span class="go">Mở nội dung →</span>';
-  b.addEventListener('click', n.act);
-  needsEl.appendChild(b);
-});
 
-/* Bảy nhiệm vụ — chỉ nội dung Toán */
-var TASKS = [
-  {id:'tailieu', icon:'book', c:'var(--navy)', cbg:'var(--gold-bg)', title:'Tài liệu học tập',
-   desc:'Tài liệu Toán lớp 10 – 11 – 12: bài học mở đầu theo lớp, bài giảng, phiếu học tập và tóm tắt công thức theo từng bài.',
-   examples:['Bài học mở đầu Toán 10, 11, 12 — học ngay trên trang','Bài giảng và phiếu học tập theo từng bài','Tóm tắt công thức, trình bày chuẩn LaTeX'],
-   note:'Tài liệu Toán mới sẽ đăng dần theo từng bài, từng chương.',
-   items:[
-     {grade:10, meta:'Toán 10 · Bài học mở đầu · Chương I', title:'Bài 1. Mệnh đề', desc:'Mệnh đề, mệnh đề phủ định, mệnh đề kéo theo, mệnh đề đảo, điều kiện cần và điều kiện đủ — mở bài học 4 chế độ ngay trên trang.', lesson:'toan10-bai1-menhde'},
-     {grade:11, meta:'Toán 11 · Bài học mở đầu · Chương I', title:'Bài 1. Giá trị lượng giác của góc lượng giác', desc:'Góc lượng giác, đường tròn lượng giác và giá trị lượng giác của góc lượng giác — mở bài học 4 chế độ ngay trên trang.', lesson:'toan11-bai1-luonggiac'},
-     {grade:12, meta:'Toán 12 · Bài học mở đầu · Chương I', title:'Bài 1. Tính đơn điệu và cực trị của hàm số', desc:'Dấu của đạo hàm, tính đơn điệu, cực trị của hàm số và bảng biến thiên — mở bài học 4 chế độ ngay trên trang.', lesson:'toan12-bai1-dondieu'}
-   ]},
-  {id:'dethi', icon:'exam', c:'var(--red)', cbg:'var(--red-bg)', title:'Đề thi',
-   desc:'Đề kiểm tra và đề thi Toán theo từng khối lớp — luôn ghi rõ nguồn của đề để học sinh tin cậy.',
-   examples:['21 đề Toán THPT: Toán 10/11/12 và ôn thi TN THPT','3 đề thi thử TN THPT có ghi nguồn','Đề giữa kỳ, cuối kỳ, đề ôn thi tốt nghiệp'],
-   note:'Mỗi đề Toán có đủ 4 chế độ Bài giảng – Luyện tập – Làm bài – Trình chiếu và ghi nguồn của đề.',
-   items:[
-     {meta:'Toán 10 · 11 · 12 · Đề kiểm tra & ôn thi TN THPT', title:'21 đề Toán THPT', desc:'Đề giữa kỳ, cuối kỳ Toán 10/11/12 và đề ôn thi tốt nghiệp THPT; mỗi đề đủ 4 chế độ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'},
-     {grade:12, meta:'Toán 12 · Đề thi thử TN THPT · Nguồn TOANMATH.com', title:'3 đề thi thử TN THPT: Bắc Ninh mã 2008, Phan Bội Châu mã 0101 & Phú Thọ mã 115', desc:'Đề thi thử của Cụm chuyên môn số 1 Bắc Ninh (mã 2008), THPT chuyên Phan Bội Châu, Nghệ An (mã 0101) và Sở GD&ĐT Phú Thọ (mã 115), nguồn TOANMATH.com.', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'}
-   ]},
-  {id:'ontap', icon:'target', c:'var(--violet)', cbg:'var(--violet-bg)', title:'Đề ôn tập',
-   desc:'Luyện tập Toán có hệ thống để tự ôn ở nhà: trò chơi trắc nghiệm theo từng bài, ngân hàng 30 câu/bài, mỗi lượt bốc ngẫu nhiên 10 câu.',
-   examples:['Trò chơi trắc nghiệm Toán 10, 11, 12 theo bài','Ngân hàng 30 câu/bài, bốc 10 câu mỗi lượt','Có nhạc, điểm số và đáp án sau mỗi câu'],
-   note:'Bộ ôn tập Toán được bổ sung dần theo từng bài, từng chương.',
-   items:[
-     {grade:10, meta:'Toán 10 · Trò chơi trắc nghiệm', title:'Trò chơi trắc nghiệm Toán 10 theo bài', desc:'Mỗi bài một trò chơi, ngân hàng 30 câu/bài, bốc ngẫu nhiên 10 câu/lượt.', url:'https://duongminhnhutnk-del.github.io/TOAN-10/'},
-     {grade:11, meta:'Toán 11 · Trò chơi trắc nghiệm', title:'Trò chơi trắc nghiệm Toán 11 theo bài', desc:'Mỗi bài một trò chơi, ngân hàng 30 câu/bài, bốc ngẫu nhiên 10 câu/lượt.', url:'https://duongminhnhutnk-del.github.io/TOAN-11/'},
-     {grade:12, meta:'Toán 12 · Trò chơi trắc nghiệm', title:'Trò chơi trắc nghiệm Toán 12 theo bài', desc:'Mỗi bài một trò chơi, ngân hàng 30 câu/bài, bốc ngẫu nhiên 10 câu/lượt.', url:'https://duongminhnhutnk-del.github.io/TOAN-12/tro-choi-toan-12/'}
-   ]},
-  {id:'kinhnghiem', icon:'bulb', c:'var(--amber)', cbg:'var(--amber-bg)', title:'Kinh nghiệm làm bài thi',
-   desc:'Chia sẻ cách làm bài thi Toán hiệu quả trong phòng thi — phần nhiều học sinh yếu nhất dù kiến thức không thiếu.',
-   examples:['Đọc lướt, phân loại câu dễ – vừa – khó','Xử lý câu đúng/sai và trả lời ngắn','Chừa 5 phút cuối để soát bài, không bỏ trống'],
-   note:'Bài kinh nghiệm làm bài thi Toán đọc ngay trên trang.',
-   items:[
-     {grade:12, meta:'Toán 12 · Kinh nghiệm thi TN THPT', title:'Kinh nghiệm làm bài thi Toán TN THPT', desc:'Sáu thói quen giúp giữ điểm: phân loại câu hỏi, quy tắc 2 phút, xét ý đúng/sai, trả lời ngắn, soát bài và sổ lỗi sai. Bấm để đọc ngay.', article:true}
-   ]},
-  {id:'congcu', icon:'graph', c:'var(--teal)', cbg:'var(--teal-bg)', title:'Công cụ Toán tương tác',
-   desc:'Thí nghiệm ảo của môn Toán: mô phỏng đồ thị tương tác — thay đổi thông số, quan sát đồ thị, rút ra nhận xét.',
-   examples:['Kéo hệ số parabol, xem đồ thị thay đổi','Nhận xét chiều mở và độ hẹp của parabol','Dùng ngay trong trang, không cần cài đặt'],
-   note:'Công cụ dưới đây dùng được ngay trong trang; mô phỏng Toán theo từng bài sẽ bổ sung dần.',
-   items:[
-     {meta:'Toán · Đồ thị tương tác', title:'Đồ thị parabol: kéo hệ số, xem đồ thị thay đổi', desc:'Mở công cụ đồ thị và kéo thanh trượt hệ số a.', tool:true}
-   ]},
-  {id:'stem', icon:'gear', c:'var(--green)', cbg:'var(--green-bg)', title:'STEM',
-   desc:'Dự án STEM gắn với Toán và đời sống: học sinh thiết kế, đo đạc, tính toán và trình bày sản phẩm.',
-   examples:['Dự án mẫu: đo chiều cao cột cờ bằng lượng giác','Khung dự án: Vấn đề – Thiết kế – Sản phẩm – Đánh giá','Sản phẩm và báo cáo của học sinh (cập nhật dần)'],
-   note:'Dự án dưới đây là dự án mẫu để học sinh hình dung cách làm; sản phẩm thật của học sinh sẽ đăng khi hoàn thành.',
-   items:[
-     {meta:'Toán ứng dụng · Dự án STEM mẫu', title:'Đo chiều cao cột cờ bằng lượng giác', desc:'Đo khoảng cách và góc nâng, tính chiều cao cột cờ, lặp lại phép đo, đối chiếu sai số và trình bày kết quả.', stem:true}
-   ]},
-  {id:'khbd', icon:'plan', c:'var(--violet)', cbg:'var(--violet-bg)', wide:true, title:'Kế hoạch bài dạy (KHBD)',
-   desc:'Kế hoạch bài dạy Toán cho giáo viên theo từng lớp 10 – 11 – 12: KHBD theo Công văn 5512, KHBD tích hợp Năng lực số – AI – An toàn mạng, KHBD dạy Toán bằng tiếng Anh/CLIL, kèm slide bài giảng và phiếu học tập.',
-   examples:['KHBD Toán theo Công văn 5512 — lọc theo lớp 10/11/12','KHBD tích hợp Năng lực số – AI – An toàn mạng','KHBD dạy Toán bằng tiếng Anh/CLIL, slide và phiếu học tập kèm theo'],
-   note:'Chưa đăng file KHBD Toán thật lên web này. Giáo viên có thể gửi file KHBD để đăng sau khi rà soát.',
-   items:[10,11,12].map(function(g){
-     return {grade:g, meta:'Toán '+g+' · KHBD', title:'Kế hoạch bài dạy Toán lớp '+g,
-       desc:'Sắp cập nhật — chưa đăng file KHBD thật. Giáo viên có thể gửi file KHBD để đăng sau khi rà soát.', soon:true};
-   })}
-];
-var tasksEl = document.getElementById('tasks');
-TASKS.forEach(function(t, idx){
-  var card = document.createElement('article');
-  card.className = 'task-card' + (t.wide ? ' wide' : '');
-  card.id = 'task-' + t.id;
-  card.style.setProperty('--c', t.c);
-  card.style.setProperty('--cbg', t.cbg);
-  card.innerHTML =
-    '<div class="task-top"><div class="icon">' + ICONS[t.icon] + '</div><span class="task-no">0' + (idx + 1) + '</span></div>' +
-    '<h3>' + t.title + '</h3><p>' + t.desc + '</p>' +
-    '<ul>' + t.examples.map(function(e){ return '<li>' + e + '</li>'; }).join('') + '</ul>' +
-    '<button class="task-btn" data-task="' + t.id + '">Xem nội dung</button>';
-  tasksEl.appendChild(card);
-});
-tasksEl.querySelectorAll('[data-task]').forEach(function(b){
-  b.addEventListener('click', function(){ openTask(b.dataset.task); });
-});
-document.querySelectorAll('[data-open-task]').forEach(function(b){
-  b.addEventListener('click', function(){ openTask(b.dataset.openTask); });
-});
+function statusHtml(it){
+  var label = it.statusLabel || (it.status === 'open' ? 'Mở ngay' : it.status === 'soon' ? 'Sắp cập nhật' : 'Chương trình');
+  return '<span class="status status-' + it.status + '">' + label + '</span>';
+}
+function itemInner(it){
+  var h = statusHtml(it) + '<span class="smeta">' + it.meta + '</span><h3>' + it.title + '</h3><p>' + it.desc + '</p>';
+  if (it.list) h += '<ul class="chapter-list">' + it.list.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>';
+  if (it.links) h += '<span class="mini-links">' + it.links.map(function(l){
+    return '<a href="' + l.url + '" target="_blank" rel="noopener">' + l.label + '</a>';
+  }).join('') + '</span>';
+  else if (it.url) h += '<span class="go">' + (it.external ? 'Mở ngay ở tab mới ↗' : 'Mở ngay →') + '</span>';
+  else if (it.action) h += '<span class="go">Mở ngay →</span>';
+  return h;
+}
+var branchGridEl = document.getElementById('branchGrid');
+var branchesEl = document.getElementById('branches');
+BRANCHES.forEach(function(br){
+  var card = document.createElement('a');
+  card.className = 'branch-card';
+  card.href = '#' + br.id;
+  card.style.setProperty('--c', br.c);
+  card.style.setProperty('--cbg', br.cbg);
+  card.innerHTML = '<span class="btop"><span class="icon">' + (br.icon ? ICONS[br.icon] : br.label) + '</span>' +
+    '<span class="bno">' + br.num + '</span></span><h3>' + br.num + '. ' + br.title + '</h3><p>' + br.short + '</p>' +
+    '<span class="go">Vào nhánh ' + br.num + ' →</span>';
+  branchGridEl.appendChild(card);
 
-/* Nội dung mới đăng */
-var FEED = [
-  {task:'dethi', type:'Đề thi', title:'21 đề Toán THPT — Toán 10/11/12 & ôn thi TN THPT', meta:'Toán · Mỗi đề 4 chế độ, ghi nguồn', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'},
-  {task:'dethi', type:'Đề thi thử TN THPT', title:'3 đề thi thử: Bắc Ninh mã 2008, Phan Bội Châu mã 0101 & Phú Thọ mã 115', meta:'Toán 12 · Nguồn TOANMATH.com', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'},
-  {task:'ontap', type:'Đề ôn tập', title:'Trò chơi trắc nghiệm Toán 10 theo bài', meta:'Toán 10 · 30 câu/bài, bốc 10 câu/lượt', url:'https://duongminhnhutnk-del.github.io/TOAN-10/'},
-  {task:'ontap', type:'Đề ôn tập', title:'Trò chơi trắc nghiệm Toán 11 theo bài', meta:'Toán 11 · 30 câu/bài, bốc 10 câu/lượt', url:'https://duongminhnhutnk-del.github.io/TOAN-11/'},
-  {task:'ontap', type:'Đề ôn tập', title:'Trò chơi trắc nghiệm Toán 12 theo bài', meta:'Toán 12 · 30 câu/bài, bốc 10 câu/lượt', url:'https://duongminhnhutnk-del.github.io/TOAN-12/tro-choi-toan-12/'},
-  {task:'tailieu', type:'Tài liệu học tập', title:'Bài học mở đầu Toán 10 · 11 · 12 — 4 chế độ', meta:'Toán · Bài giảng – Luyện tập – Làm bài – Trình chiếu', goto:'bai-moi'},
-  {task:'kinhnghiem', type:'Kinh nghiệm thi', title:'Kinh nghiệm làm bài thi Toán TN THPT', meta:'Toán 12 · Đọc ngay trên trang', article:true},
-  {task:'congcu', type:'Công cụ Toán tương tác', title:'Đồ thị parabol: kéo hệ số, xem đồ thị thay đổi', meta:'Toán · Tương tác ngay trong trang', tool:true},
-  {task:'stem', type:'Dự án STEM mẫu', title:'Đo chiều cao cột cờ bằng lượng giác', meta:'Toán ứng dụng · Dự án mẫu', stem:true},
-  {task:'khbd', type:'Kế hoạch bài dạy (KHBD)', title:'KHBD Toán lớp 10 – 11 – 12 — sắp cập nhật', meta:'Toán · Sắp cập nhật'}
-];
-var feedEl = document.getElementById('feed');
-FEED.forEach(function(f){
-  var t = TASKS.filter(function(x){ return x.id === f.task; })[0];
-  var el = document.createElement(f.url ? 'a' : 'button');
-  el.className = 'feed-item';
-  if (f.url){ el.href = f.url; el.target = '_blank'; el.rel = 'noopener'; }
-  el.style.setProperty('--c', t.c);
-  el.style.setProperty('--cbg', t.cbg);
-  el.innerHTML = '<span class="fi">' + ICONS[t.icon] + '</span><span>' +
-    '<span class="type-tag">' + f.type + '</span>' +
-    '<b>' + f.title + '</b><small>' + f.meta + (f.url ? ' · Mở ở tab mới ↗' : '') + '</small></span>';
-  if (!f.url){
-    el.addEventListener('click', function(){
-      if (f.article) openArticle();
-      else if (f.tool) scrollToId('cong-cu');
-      else if (f.goto) scrollToId(f.goto);
-      else if (f.stem) openTask('stem');
-      else openTask(f.task);
-    });
+  var sec = document.createElement('section');
+  sec.className = 'branch';
+  sec.id = br.id;
+  sec.setAttribute('aria-labelledby', 'h-' + br.id);
+  var filters = '';
+  if (br.khbdFilter){
+    filters = '<div class="filters" role="group" aria-label="Lọc KHBD Toán theo lớp">' +
+      '<span class="lab">Lớp:</span><button class="chip on" data-khbd-filter="all">Tất cả</button>' +
+      [10,11,12].map(function(g){ return '<button class="chip" data-khbd-filter="' + g + '">Lớp ' + g + '</button>'; }).join('') + '</div>';
   }
-  feedEl.appendChild(el);
+  sec.innerHTML = '<div class="branch-head"><span class="branch-num" aria-hidden="true">' + br.num + '</span><div>' +
+    '<h2 id="h-' + br.id + '">' + br.num + '. ' + br.title + '</h2><p>' + br.desc + '</p></div></div>' +
+    filters + '<div class="sub-grid"></div>' + (br.tools ? '<div id="branch6Tools"></div>' : '');
+  var grid = sec.querySelector('.sub-grid');
+  br.items.forEach(function(it){
+    var el;
+    if (it.url){
+      el = document.createElement('a');
+      el.href = it.url;
+      if (it.external){ el.target = '_blank'; el.rel = 'noopener'; }
+    } else if (it.action){
+      el = document.createElement('button');
+      el.type = 'button';
+      el.dataset.branchAction = it.action;
+      if (it.lesson) el.dataset.lessonId = it.lesson;
+    } else {
+      el = document.createElement('article');
+    }
+    el.className = 'sub-card' + (it.wide ? ' wide' : '');
+    if (it.grade) el.dataset.khbdGrade = it.grade;
+    el.innerHTML = itemInner(it);
+    grid.appendChild(el);
+  });
+  branchesEl.appendChild(sec);
+});
+/* Đưa công cụ tương tác vào trong nhánh 6 */
+document.getElementById('branch6Tools').appendChild(document.getElementById('cong-cu'));
+/* Lọc KHBD theo lớp */
+document.querySelectorAll('[data-khbd-filter]').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('[data-khbd-filter]').forEach(function(x){
+      x.classList.toggle('on', x === b);
+    });
+    var g = b.dataset.khbdFilter;
+    document.querySelectorAll('[data-khbd-grade]').forEach(function(card){
+      card.style.display = (g === 'all' || card.dataset.khbdGrade === g) ? '' : 'none';
+    });
+  });
+});
+document.querySelectorAll('[data-branch-action]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var a = b.dataset.branchAction;
+    if (a === 'article') openArticle();
+    else if (a === 'stem') openStem();
+    else if (a === 'lesson') openLesson(b.dataset.lessonId, 'baigiang');
+    else if (a === 'tool') scrollToId('cong-cu');
+  });
 });
 
 /* Helpers */
@@ -799,10 +859,9 @@ document.querySelectorAll('[data-filter-grade]').forEach(function(b){
 document.querySelectorAll('[data-quick-grade]').forEach(function(b){
   b.addEventListener('click', function(){
     var g = b.dataset.quickGrade;
-    if (g === 'tn'){ openTask('dethi'); return; }
-    setGradeFilter(g);
-    scrollToId('bai-moi');
-    toast('Đang xem bài học mở đầu Toán ' + g + '.');
+    var map = {'10':'nhanh-1', '11':'nhanh-2', '12':'nhanh-3', 'tn':'nhanh-4'};
+    scrollToId(map[g]);
+    toast(g === 'tn' ? 'Đang xem nhánh 4. Ôn thi tốt nghiệp THPT.' : 'Đang xem nhánh Toán ' + g + '.');
   });
 });
 
@@ -842,68 +901,15 @@ function openArticle(){
     '<p class="sample-note">Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</p></div>');
 }
 
-function openTask(id){
-  var t = TASKS.filter(function(x){ return x.id === id; })[0];
-  if (!t) return;
-  var extra = '';
-  if (id === 'stem'){
-    extra = '<h4>Dự án mẫu: Đo chiều cao cột cờ bằng lượng giác</h4><div class="stem-steps">' +
-      '<div><b>1 · Vấn đề</b><span>Đo chiều cao cột cờ của trường mà không cần trèo lên hay dùng thước dài.</span></div>' +
-      '<div><b>2 · Thiết kế</b><span>Chọn vị trí đứng, đo khoảng cách tới chân cột và góc nâng tới đỉnh cột bằng giác kế hoặc ứng dụng đo góc.</span></div>' +
-      '<div><b>3 · Sản phẩm</b><span>Tính chiều cao bằng tỉ số lượng giác, lặp lại phép đo ở vài vị trí và lập bảng kết quả.</span></div>' +
-      '<div><b>4 · Đánh giá</b><span>Đối chiếu các lần đo, phân tích sai số (góc đo, khoảng cách, chiều cao mắt người đo) và trình bày kết quả.</span></div></div>';
-  }
-  if (id === 'khbd'){
-    extra = '<h4>Các nhóm KHBD Toán</h4><ul>' +
-      '<li>KHBD Toán theo Công văn 5512</li>' +
-      '<li>KHBD Toán tích hợp Năng lực số – AI – An toàn mạng</li>' +
-      '<li>KHBD dạy Toán bằng tiếng Anh/CLIL</li>' +
-      '<li>Slide bài giảng và phiếu học tập kèm theo</li></ul>' +
-      '<p>Giáo viên có thể gửi file KHBD Toán để đăng sau khi rà soát.</p>';
-  }
-  var filters = '';
-  if (id === 'khbd'){
-    filters = '<div class="m-filters" role="group" aria-label="Lọc KHBD Toán theo lớp">' +
-      '<button class="on" data-gfilter="all">Tất cả các lớp</button>' +
-      [10,11,12].map(function(g){
-        return '<button data-gfilter="' + g + '">Lớp ' + g + '</button>';
-      }).join('') + '</div>';
-  }
-  openModal(t.title,
-    '<div class="modal-body"><p>' + t.desc + '</p>' + extra + filters +
-    '<div id="taskItems"></div>' +
-    '<p class="sample-note">' + t.note + '</p></div>');
-  var selGrade = 'all';
-  function renderItems(){
-    var box = document.getElementById('taskItems');
-    var list = t.items.filter(function(it){
-      return id !== 'khbd' || selGrade === 'all' || String(it.grade) === selGrade;
-    });
-    box.innerHTML = list.map(function(it){
-      var inner = '<small>' + it.meta + '</small><b>' + it.title + '</b><span class="desc">' + it.desc + '</span>';
-      if (it.url) return '<a class="m-item" href="' + it.url + '" target="_blank" rel="noopener">' + inner + '<span class="desc"><b>Mở ở tab mới ↗</b></span></a>';
-      if (it.soon) return '<div class="m-item"><span class="soon-badge">SẮP CẬP NHẬT</span>' + inner + '</div>';
-      return '<button class="m-item" data-item="' + t.items.indexOf(it) + '">' + inner + '</button>';
-    }).join('');
-    box.querySelectorAll('[data-item]').forEach(function(b){
-      b.addEventListener('click', function(){
-        var it = t.items[parseInt(b.dataset.item, 10)];
-        if (it.tool){ closeModal(); scrollToId('cong-cu'); }
-        else if (it.article){ openArticle(); }
-        else if (it.lesson){ openLesson(it.lesson, 'baigiang'); }
-        else if (it.stem){ openTask('stem'); }
-      });
-    });
-  }
-  modalContent.querySelectorAll('[data-gfilter]').forEach(function(b){
-    b.addEventListener('click', function(){
-      modalContent.querySelectorAll('[data-gfilter]').forEach(function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-      selGrade = b.dataset.gfilter;
-      renderItems();
-    });
-  });
-  renderItems();
+function openStem(){
+  openModal('Giáo dục STEM & Mô hình hóa',
+    '<div class="modal-body"><p>Dự án STEM gắn với Toán và đời sống: học sinh thiết kế, đo đạc, tính toán và trình bày sản phẩm.</p>' +
+    '<h4>Dự án mẫu: Đo chiều cao cột cờ bằng lượng giác</h4><div class="stem-steps">' +
+    '<div><b>1 · Vấn đề</b><span>Đo chiều cao cột cờ của trường mà không cần trèo lên hay dùng thước dài.</span></div>' +
+    '<div><b>2 · Thiết kế</b><span>Chọn vị trí đứng, đo khoảng cách tới chân cột và góc nâng tới đỉnh cột bằng giác kế hoặc ứng dụng đo góc.</span></div>' +
+    '<div><b>3 · Sản phẩm</b><span>Tính chiều cao bằng tỉ số lượng giác, lặp lại phép đo ở vài vị trí và lập bảng kết quả.</span></div>' +
+    '<div><b>4 · Đánh giá</b><span>Đối chiếu các lần đo, phân tích sai số (góc đo, khoảng cách, chiều cao mắt người đo) và trình bày kết quả.</span></div></div>' +
+    '<p class="sample-note">Dự án trên là dự án mẫu để học sinh hình dung cách làm; sản phẩm thật của học sinh sẽ đăng khi hoàn thành. Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</p></div>');
 }
 
 /* Bài học: 4 chế độ */
@@ -984,15 +990,15 @@ var SEARCH_INDEX = [];
 LESSONS.forEach(function(L){
   SEARCH_INDEX.push({title:'Toán '+L.grade+' · '+L.title, meta:'Bài học mở đầu · '+L.topic, lesson:L.id, keywords:L.keywords});
 });
-FEED.forEach(function(f){
-  SEARCH_INDEX.push({title:f.title, meta:f.type+' · '+f.meta, url:f.url, article:f.article, tool:f.tool, stem:f.stem, goto:f.goto, task:f.task});
+BRANCHES.forEach(function(br){
+  SEARCH_INDEX.push({title:br.num+'. '+br.title, meta:'Nhánh '+br.num+' · Sơ đồ cây Toán THPT', goto:br.id, keywords:br.keywords+' '+br.short});
+  br.items.forEach(function(it){
+    SEARCH_INDEX.push({title:it.title, meta:br.title+' · '+it.meta, url:it.url, external:it.external,
+      action:it.action, lesson:it.lesson, goto:br.id, keywords:(it.keywords||'')+' '+it.desc});
+  });
 });
-TASKS.forEach(function(t){
-  SEARCH_INDEX.push({title:t.title, meta:'Nhiệm vụ của web · Toán', task:t.id});
-});
-[10,11,12].forEach(function(g){
-  SEARCH_INDEX.push({title:'Kế hoạch bài dạy Toán lớp '+g+' (KHBD)', meta:'KHBD Toán · Sắp cập nhật', task:'khbd'});
-});
+SEARCH_INDEX.push({title:'21 đề Toán THPT — Toán 10/11/12 & ôn thi TN THPT', meta:'Web đề Toán · Mỗi đề 4 chế độ, ghi nguồn', url:URL_DE, external:true, keywords:'de thi de on tap 21 de'});
+SEARCH_INDEX.push({title:'Công cụ Toán tương tác: parabol & đường tròn lượng giác', meta:'Nhánh 6 · STEM & Mô hình hóa', goto:'cong-cu', keywords:'cong cu tuong tac parabol duong tron luong giac geogebra'});
 function norm(str){
   return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 }
@@ -1000,13 +1006,13 @@ var searchInput = document.getElementById('searchInput');
 var suggestEl = document.getElementById('suggest');
 function runSearchItem(it){
   suggestEl.classList.remove('show');
-  if (it.url){ window.open(it.url, '_blank', 'noopener'); }
+  if (it.url && it.external){ window.open(it.url, '_blank', 'noopener'); }
+  else if (it.url){ window.location.href = it.url; }
+  else if (it.action === 'article'){ openArticle(); }
+  else if (it.action === 'stem'){ openStem(); }
+  else if (it.action === 'tool'){ scrollToId('cong-cu'); }
   else if (it.lesson){ openLesson(it.lesson, 'baigiang'); }
-  else if (it.article){ openArticle(); }
-  else if (it.tool){ scrollToId('cong-cu'); }
   else if (it.goto){ scrollToId(it.goto); }
-  else if (it.stem){ openTask('stem'); }
-  else if (it.task){ openTask(it.task); }
 }
 function searchHits(q){
   var nq = norm(q.trim());
@@ -1027,7 +1033,7 @@ function showSuggest(){
   if (!q){ suggestEl.classList.remove('show'); suggestEl.innerHTML=''; return; }
   var hits = searchHits(q);
   if (!hits.length){
-    suggestEl.innerHTML = '<div class="none">Không thấy nội dung Toán nào khớp. Thử: mệnh đề, lượng giác, đạo hàm, đề thi, KHBD.</div>';
+    suggestEl.innerHTML = '<div class="none">Không thấy nội dung nào khớp. Thử: app Toán 11, song ngữ, STEM, kế hoạch bài dạy, ôn thi tốt nghiệp.</div>';
   } else {
     suggestEl.innerHTML = hits.slice(0,8).map(function(it,i){
       return '<button type="button" data-suggest="'+i+'"><span class="dot"></span><span><b>'+it.title+'</b><br><small>'+it.meta+'</small></span></button>';
@@ -1088,6 +1094,49 @@ document.getElementById('navSearch').addEventListener('click', function(){
       if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
     ctx.stroke();
+  }
+  slider.addEventListener('input', draw);
+  draw();
+})();
+
+
+/* Công cụ đường tròn lượng giác */
+(function(){
+  var slider = document.getElementById('angleDeg');
+  var cv = document.getElementById('unitCircle');
+  function fmt(v){ return v.toFixed(3).replace('.', ','); }
+  function draw(){
+    var deg = parseFloat(slider.value);
+    var rad = deg * Math.PI / 180;
+    document.getElementById('angleVal').textContent = deg + '°';
+    var s = Math.sin(rad), c = Math.cos(rad);
+    document.getElementById('trigVals').textContent =
+      'sin α = ' + fmt(s) + ' · cos α = ' + fmt(c) + ' · tan α = ' + (Math.abs(c) < 0.0005 ? 'không xác định' : fmt(s / c));
+    var ctx = cv.getContext('2d');
+    var W = cv.width, H = cv.height, ox = W/2, oy = H/2, R = 96;
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle = 'rgba(120,110,80,.28)'; ctx.lineWidth = 1;
+    for (var gx = ox % 34; gx < W; gx += 34){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,H); ctx.stroke(); }
+    for (var gy = oy % 34; gy < H; gy += 34){ ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(15,42,77,.65)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(W,oy); ctx.moveTo(ox,0); ctx.lineTo(ox,H); ctx.stroke();
+    ctx.strokeStyle = '#16697a'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.arc(ox, oy, R, 0, Math.PI*2); ctx.stroke();
+    var px = ox + R*c, py = oy - R*s;
+    ctx.strokeStyle = 'rgba(184,134,43,.75)'; ctx.lineWidth = 1.6; ctx.setLineDash([5,5]);
+    ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px,oy); ctx.moveTo(px,py); ctx.lineTo(ox,py); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = '#b8862b'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(px,py); ctx.stroke();
+    ctx.strokeStyle = '#0f2a4d'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(ox, oy, 30, 0, -rad, rad > 0); ctx.stroke();
+    ctx.fillStyle = '#b8862b';
+    ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#0f2a4d'; ctx.font = 'italic 600 17px Georgia, serif';
+    ctx.fillText('M', px + 10, py - 8);
+    ctx.fillText('α', ox + 38, oy - 8);
+    ctx.fillText('x', W - 22, oy - 8);
+    ctx.fillText('y', ox + 10, 22);
   }
   slider.addEventListener('input', draw);
   draw();

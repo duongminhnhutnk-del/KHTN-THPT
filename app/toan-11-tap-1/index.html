@@ -1,0 +1,3124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toán 11 – Tập một (Kết nối tri thức với cuộc sống)</title>
+<!-- (1) CẤU HÌNH MATHJAX: Đặt TRƯỚC thẻ CDN -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    ignoreHtmlClass: 'no-mathjax'
+  },
+  chtml: { scale: 1 },
+  startup: { typeset: true }
+};
+</script>
+<!-- (2) THƯ VIỆN MATHJAX -->
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root {
+  --bg-main: #0b1120;
+  --bg-sidebar: #090e1a;
+  --bg-card: #111827;
+  --bg-card-2: #1e293b;
+  --bg-input: #080d19;
+  --border: #1e293b;
+  --border-light: #334155;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --sky: #38bdf8;
+  --primary-soft: rgba(37, 99, 235, 0.16);
+  --green: #10b981;
+  --green-soft: rgba(16, 185, 129, 0.14);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --rose: #f43f5e;
+  --rose-soft: rgba(244, 63, 94, 0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.56;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Topbar */
+.topbar {
+  height: 62px;
+  background: linear-gradient(90deg, #0f294d 0%, #0d1b33 55%, #091120 100%);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  flex-shrink: 0;
+  z-index: 30;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.badge-grade {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #fff; font-weight: 800; font-size: 1.15rem;
+  display: grid; place-items: center; flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
+.brand-text h1 { font-size: 1.05rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-text p { font-size: 0.78rem; color: #bae6fd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu-toggle {
+  display: none; background: var(--bg-card-2); border: 1px solid var(--border-light);
+  color: var(--text-main); padding: 7px 12px; border-radius: 9px; cursor: pointer; font-weight: 600;
+}
+
+/* Workspace 2 columns */
+.workspace {
+  display: grid;
+  grid-template-columns: 295px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 14px 12px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sidebar::-webkit-scrollbar, .main-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+.sidebar::-webkit-scrollbar-thumb, .main-scroll::-webkit-scrollbar-thumb { background: #26354d; border-radius: 99px; }
+
+.nav-item-main {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; text-align: left; border: 0;
+  padding: 10px 12px; border-radius: 10px;
+  background: transparent; color: var(--text-main);
+  font: inherit; font-weight: 600; font-size: 0.92rem;
+  cursor: pointer; transition: 0.15s;
+}
+.nav-item-main:hover { background: var(--bg-card-2); }
+.nav-item-main.active {
+  background: var(--primary); color: #fff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.38);
+}
+
+.chap-title {
+  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.4px;
+  color: var(--sky); text-transform: uppercase;
+  margin: 14px 8px 4px; line-height: 1.35;
+}
+.lesson-btn {
+  display: block; width: 100%; text-align: left; border: 0;
+  padding: 8px 12px; border-radius: 9px;
+  background: transparent; color: #cbd5e1;
+  font: inherit; font-size: 0.86rem; line-height: 1.35;
+  cursor: pointer; transition: 0.15s;
+}
+.lesson-btn:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.lesson-btn.active {
+  background: var(--primary); color: #fff; font-weight: 600;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+}
+
+/* Main Scroll Area */
+.main-scroll {
+  overflow-y: auto;
+  padding: 20px 24px 54px;
+  background: var(--bg-main);
+}
+.container { max-width: 1080px; margin: 0 auto; }
+
+#mjNotice {
+  display: none; margin-bottom: 14px; padding: 10px 14px;
+  border-radius: 10px; background: var(--amber-soft); border: 1px solid var(--amber);
+  color: #fde68a; font-size: 0.85rem;
+}
+
+/* Hero Home */
+.hero-box {
+  background: linear-gradient(135deg, #102a4e 0%, #0f172a 65%, #111827 100%);
+  border: 1px solid #1e3a8a;
+  border-radius: 16px;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.hero-box h2 { font-size: 1.55rem; color: #fff; margin-bottom: 10px; }
+.hero-box p { color: #cbd5e1; font-size: 0.95rem; max-width: 860px; margin-bottom: 18px; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; border-radius: 10px; padding: 10px 18px;
+  font: inherit; font-weight: 600; font-size: 0.92rem;
+  cursor: pointer; transition: 0.16s;
+}
+.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35); }
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+.btn-dark { background: var(--bg-card-2); color: #f1f5f9; border: 1px solid var(--border-light); }
+.btn-dark:hover { background: #273549; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { filter: brightness(1.08); }
+.btn-sm { padding: 6px 12px; font-size: 0.83rem; border-radius: 8px; }
+
+/* Chapter Grid */
+.chap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+  gap: 16px;
+}
+.chap-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  transition: 0.18s;
+}
+.chap-card:hover { border-color: #3b82f6; transform: translateY(-2px); }
+.chap-card h3 { color: var(--sky); font-size: 0.98rem; margin-bottom: 12px; }
+.chap-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.chap-card li button {
+  background: none; border: 0; color: #e2e8f0; text-align: left;
+  font: inherit; font-size: 0.91rem; cursor: pointer; padding: 3px 0; transition: 0.15s;
+}
+.chap-card li button:hover { color: var(--sky); padding-left: 4px; }
+
+/* Lesson Header & Tabs */
+.lesson-header { margin-bottom: 14px; }
+.lesson-meta { font-size: 0.8rem; color: var(--sky); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.lesson-header h2 { font-size: 1.4rem; color: #fff; margin-top: 2px; }
+
+.tabs-bar {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+.tab-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: transparent; border: 1px solid transparent;
+  color: var(--text-muted); font: inherit; font-weight: 600; font-size: 0.92rem;
+  padding: 9px 15px; border-radius: 10px; cursor: pointer; transition: 0.15s;
+}
+.tab-btn:hover { background: var(--bg-card); color: #fff; }
+.tab-btn.active {
+  background: var(--bg-card-2); color: #fff;
+  border-color: var(--primary);
+  box-shadow: inset 0 -2px 0 var(--primary);
+}
+
+/* Panels & Summary */
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+.sec-title { color: var(--sky); font-size: 1.08rem; font-weight: 700; margin-bottom: 12px; }
+.def-box {
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: #f1f5f9;
+}
+.bullet-list { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; color: #e2e8f0; }
+.formula-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 12px; margin: 12px 0;
+}
+.formula-item {
+  background: var(--bg-card-2); border: 1px solid var(--border-light);
+  border-radius: 11px; padding: 12px 14px;
+}
+.formula-item h4 { color: #7dd3fc; font-size: 0.88rem; margin-bottom: 6px; }
+
+.svg-wrap {
+  background: #080d19;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 14px;
+  text-align: center;
+}
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.svg-caption { font-size: 0.82rem; color: var(--text-muted); margin-top: 8px; }
+
+/* Examples */
+.ex-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;
+}
+.ex-badge {
+  display: inline-block; background: var(--primary-soft); color: #7dd3fc;
+  font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; margin-bottom: 8px;
+}
+.ex-problem { font-weight: 600; color: #fff; margin-bottom: 12px; }
+.ex-solution {
+  background: #080d19; border-left: 3px solid var(--green);
+  padding: 12px 15px; border-radius: 0 10px 10px 0; color: #e2e8f0;
+}
+.ex-warn {
+  margin-top: 10px; background: var(--amber-soft); border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fde68a; padding: 8px 12px; border-radius: 8px; font-size: 0.86rem;
+}
+
+/* Exercises & Exam Cards */
+.q-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px 18px; margin-bottom: 14px;
+}
+.q-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.q-num { font-weight: 700; color: var(--sky); }
+.q-level {
+  font-size: 0.75rem; font-weight: 700; padding: 2px 9px; border-radius: 99px;
+  background: var(--bg-card-2); color: #bae6fd; border: 1px solid var(--border-light);
+}
+.q-stem { margin-bottom: 12px; color: #f8fafc; }
+
+.opt-list { display: flex; flex-direction: column; gap: 8px; }
+.opt-label {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--bg-input); border: 1px solid var(--border);
+  padding: 10px 13px; border-radius: 10px; cursor: pointer; transition: 0.14s;
+}
+.opt-label:hover { border-color: var(--primary); background: #0f172a; }
+.opt-label input { margin-top: 4px; accent-color: var(--primary); }
+.opt-label.correct { border-color: var(--green); background: var(--green-soft); }
+.opt-label.wrong { border-color: var(--rose); background: var(--rose-soft); }
+
+.tf-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.9rem; }
+.tf-table th, .tf-table td { border: 1px solid var(--border); padding: 8px 10px; }
+.tf-table th { background: var(--bg-card-2); color: #bae6fd; text-align: center; }
+.tf-table td.center { text-align: center; width: 70px; }
+.tf-row.correct { background: var(--green-soft); }
+.tf-row.wrong { background: var(--rose-soft); }
+
+.sa-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sa-input {
+  background: var(--bg-input); border: 1px solid var(--border-light);
+  color: #fff; padding: 9px 13px; border-radius: 9px; font: inherit; width: 220px;
+}
+.sa-input:focus { outline: 2px solid var(--primary); border-color: transparent; }
+.sa-input.correct { border-color: var(--green); background: var(--green-soft); }
+.sa-input.wrong { border-color: var(--rose); background: var(--rose-soft); }
+
+.q-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.hint-box {
+  margin-top: 10px; background: var(--amber-soft); border: 1px solid rgba(245,158,11,0.35);
+  color: #fef3c7; padding: 9px 12px; border-radius: 9px; font-size: 0.88rem;
+}
+.sol-box {
+  margin-top: 10px; background: #081224; border: 1px solid #1e3a8a;
+  padding: 11px 14px; border-radius: 10px; font-size: 0.9rem; color: #e0f2fe;
+}
+.score-banner {
+  background: linear-gradient(135deg, #0d2e47, #0f172a);
+  border: 1px solid var(--green); border-radius: 14px;
+  padding: 16px 20px; margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.score-big { font-size: 1.5rem; font-weight: 800; color: #34d399; }
+
+/* Simulation */
+.sim-grid { display: grid; grid-template-columns: minmax(0, 1fr) 315px; gap: 16px; }
+.canvas-box {
+  position: relative; height: 420px; background: #060a14;
+  border: 1px solid var(--border-light); border-radius: 13px; overflow: hidden;
+}
+.canvas-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sim-controls {
+  background: var(--bg-card-2); border: 1px solid var(--border);
+  border-radius: 13px; padding: 14px; display: flex; flex-direction: column; gap: 11px;
+}
+.slider-row { display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; }
+.slider-top { display: flex; justify-content: space-between; }
+.slider-top b { color: var(--sky); font-variant-numeric: tabular-nums; }
+.slider-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-stats {
+  background: #080d19; border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px; font-size: 0.86rem;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.ctrl-inp, .ctrl-sel {
+  background: #080d19; color: #fff; border: 1px solid var(--border-light);
+  padding: 7px 10px; border-radius: 8px; font: inherit; width: 100%;
+}
+
+/* Exam Config & Layout */
+.exam-setup { display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+.scope-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 12px; }
+.scope-chap {
+  background: var(--bg-card-2); border: 1px solid var(--border);
+  border-radius: 11px; padding: 12px;
+}
+.scope-chap-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  font-weight: 700; color: var(--sky); font-size: 0.82rem; margin-bottom: 6px;
+}
+.scope-chap label { display: flex; align-items: flex-start; gap: 8px; font-size: 0.84rem; margin: 6px 0; cursor: pointer; }
+.exam-layout { display: grid; grid-template-columns: minmax(0, 1fr) 255px; gap: 16px; align-items: start; }
+.exam-sticky {
+  position: sticky; top: 0; background: var(--bg-card);
+  border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+}
+.timer-box {
+  text-align: center; background: #080d19; border: 1px solid var(--border-light);
+  border-radius: 10px; padding: 10px; margin-bottom: 12px;
+}
+.timer-val { font-size: 1.45rem; font-weight: 800; color: var(--sky); font-variant-numeric: tabular-nums; }
+.q-palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
+.pal-btn {
+  height: 34px; border-radius: 8px; border: 1px solid var(--border-light);
+  background: var(--bg-input); color: var(--text-muted); font-weight: 700; font-size: 0.82rem; cursor: pointer;
+}
+.pal-btn.done { background: var(--primary-soft); border-color: var(--primary); color: #fff; }
+.pal-btn.res-ok { background: var(--green); border-color: var(--green); color: #fff; }
+.pal-btn.res-bad { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+/* Custom Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(2, 6, 14, 0.8);
+  display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--bg-card); border: 1px solid var(--border-light);
+  border-radius: 16px; max-width: 430px; width: 100%; padding: 22px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+}
+.modal-box h3 { font-size: 1.12rem; color: #fff; margin-bottom: 8px; }
+.modal-box p { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 18px; }
+.modal-btns { display: flex; justify-content: flex-end; gap: 10px; }
+
+mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+
+@media (max-width: 900px) {
+  .workspace { grid-template-columns: 1fr; }
+  .menu-toggle { display: inline-flex; }
+  .sidebar {
+    position: fixed; top: 62px; bottom: 0; left: 0; width: 295px;
+    transform: translateX(-100%); transition: transform 0.22s ease; z-index: 40;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.65);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sim-grid, .exam-setup, .exam-layout { grid-template-columns: 1fr; }
+  .main-scroll { padding: 16px 14px 40px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <button class="menu-toggle" id="btnMenu" aria-label="Mở danh mục bài học">☰ Bài học</button>
+    <div class="badge-grade">11</div>
+    <div class="brand-text">
+      <h1>Toán 11 – Tập một</h1>
+      <p>Kết nối tri thức với cuộc sống · Tóm tắt · Ví dụ · Luyện tập · Mô phỏng · Đề ôn tập</p>
+    </div>
+  </div>
+  <div>
+    <button class="btn btn-primary btn-sm" id="btnTopExam">📝 Đề ôn tập</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main-scroll" id="mainScroll">
+    <div class="container">
+      <div id="mjNotice">Đang ngoại tuyến hoặc chưa tải được MathJax: công thức hiển thị ở dạng mã TeX, các chức năng học tập vẫn hoạt động đầy đủ.</div>
+      <div id="appRoot"></div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-box">
+    <h3 id="modalTitle">Xác nhận</h3>
+    <p id="modalMsg"></p>
+    <div class="modal-btns">
+      <button class="btn btn-dark btn-sm" id="modalCancel">Huỷ</button>
+      <button class="btn btn-primary btn-sm" id="modalConfirm">Đồng ý</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const fmt = (n, d = 2) => Number.isFinite(n) ? Number(n.toFixed(d)).toString().replace(".", ",") : "–";
+
+  function typeset(el) {
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise(el ? [el] : undefined).catch(err => console.warn(err));
+    }
+  }
+
+  function showModal(title, msg, onConfirm, showCancel = true) {
+    $("modalTitle").textContent = title;
+    $("modalMsg").textContent = msg;
+    $("modalCancel").style.display = showCancel ? "inline-flex" : "none";
+    $("modalBackdrop").classList.add("open");
+    $("modalConfirm").onclick = () => {
+      $("modalBackdrop").classList.remove("open");
+      if (onConfirm) onConfirm();
+    };
+    $("modalCancel").onclick = () => $("modalBackdrop").classList.remove("open");
+  }
+
+  /* =========================================================================
+     DỮ LIỆU ĐẦY ĐỦ 5 CHƯƠNG – 17 BÀI TOÁN 11 TẬP 1 (KẾT NỐI TRI THỨC)
+     Lưu ý: Mọi lệnh TeX trong chuỗi JS sử dụng 2 dấu \\
+  ========================================================================= */
+  const CHAPTERS = [
+    {
+      id: "c1",
+      code: "CHƯƠNG I",
+      title: "Hàm số lượng giác và phương trình lượng giác",
+      lessons: [
+        {
+          id: 1,
+          title: "Bài 1. Giá trị lượng giác của góc lượng giác",
+          simType: "trig11",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">1. Góc lượng giác, đơn vị rađian và độ dài cung tròn</div>
+              <div class="def-box">
+                • <strong>Đổi đơn vị:</strong> $180^\\circ = \\pi\\text{ rad} \\Rightarrow 1^\\circ = \\dfrac{\\pi}{180}\\text{ rad}$ và $1\\text{ rad} = \\left(\\dfrac{180}{\\pi}\\right)^\\circ$.<br>
+                • <strong>Độ dài cung tròn:</strong> Trên đường tròn bán kính $R$, cung có số đo $\\alpha\\text{ rad}$ ($0 \\le \\alpha \\le 2\\pi$) có độ dài $l = R\\alpha$.
+              </div>
+              <div class="sec-title" style="margin-top:14px">2. Giá trị lượng giác và quan hệ các góc liên quan đặc biệt</div>
+              <div class="formula-grid">
+                <div class="formula-item"><h4>Định nghĩa trên đường tròn lượng giác</h4>Điểm $M(x_0; y_0)$ biểu diễn góc lượng giác $\\alpha$:<br>$\\cos\\alpha = x_0,\\quad \\sin\\alpha = y_0$<br>$\\tan\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha},\\quad \\cot\\alpha = \\dfrac{\\cos\\alpha}{\\sin\\alpha}$</div>
+                <div class="formula-item"><h4>Công thức lượng giác cơ bản</h4>• $\\sin^2\\alpha + \\cos^2\\alpha = 1$<br>• $1 + \\tan^2\\alpha = \\dfrac{1}{\\cos^2\\alpha}$<br>• $1 + \\cot^2\\alpha = \\dfrac{1}{\\sin^2\\alpha}$<br>• $\\tan\\alpha \\cdot \\cot\\alpha = 1$</div>
+                <div class="formula-item"><h4>Góc đối nhau ($-\\alpha$) &amp; Bù nhau ($\\pi - \\alpha$)</h4>• $\\cos(-\\alpha) = \\cos\\alpha$; $\\sin(-\\alpha) = -\\sin\\alpha$<br>• $\\sin(\\pi - \\alpha) = \\sin\\alpha$; $\\cos(\\pi - \\alpha) = -\\cos\\alpha$</div>
+                <div class="formula-item"><h4>Phụ nhau ($\\dfrac{\\pi}{2} - \\alpha$) &amp; Hơn kém $\\pi$ ($\\pi + \\alpha$)</h4>• $\\sin\\left(\\dfrac{\\pi}{2} - \\alpha\\right) = \\cos\\alpha$; $\\cos\\left(\\dfrac{\\pi}{2} - \\alpha\\right) = \\sin\\alpha$<br>• $\\tan(\\pi + \\alpha) = \\tan\\alpha$; $\\cot(\\pi + \\alpha) = \\cot\\alpha$</div>
+              </div>
+              <div class="svg-wrap">
+                <svg viewBox="0 0 640 185" width="640" height="185" aria-label="Đường tròn lượng giác gốc A(1;0)">
+                  <line x1="170" y1="92" x2="470" y2="92" stroke="#64748b" stroke-width="1.4"/>
+                  <line x1="320" y1="12" x2="320" y2="174" stroke="#64748b" stroke-width="1.4"/>
+                  <circle cx="320" cy="92" r="68" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="2"/>
+                  <line x1="320" y1="92" x2="368" y2="44" stroke="#10b981" stroke-width="2.2"/>
+                  <line x1="368" y1="44" x2="368" y2="92" stroke="#f59e0b" stroke-dasharray="4,3"/>
+                  <line x1="368" y1="44" x2="320" y2="44" stroke="#f59e0b" stroke-dasharray="4,3"/>
+                  <circle cx="388" cy="92" r="4" fill="#38bdf8"/>
+                  <text x="396" y="106" fill="#38bdf8" font-size="11.5" font-weight="700">A(1;0)</text>
+                  <circle cx="368" cy="44" r="4.5" fill="#10b981"/>
+                  <text x="376" y="40" fill="#34d399" font-size="11.5" font-weight="700">M(cos α; sin α)</text>
+                  <text x="368" y="106" fill="#fbbf24" font-size="11" text-anchor="middle">cos α</text>
+                  <text x="296" y="48" fill="#fbbf24" font-size="11" text-anchor="middle">sin α</text>
+                </svg>
+                <div class="svg-caption">Đường tròn lượng giác tâm $O(0;0)$, bán kính $R = 1$, điểm gốc $A(1; 0)$</div>
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Tính giá trị lượng giác khi biết góc phần tư",
+              problem: "Cho $\\sin\\alpha = -\\dfrac{3}{5}$ với $\\pi < \\alpha < \\dfrac{3\\pi}{2}$. Tính $\\cos\\alpha$ và $\\tan\\alpha$.",
+              solution: "Ta có $\\cos^2\\alpha = 1 - \\sin^2\\alpha = 1 - \\dfrac{9}{25} = \\dfrac{16}{25}$.<br>Vì $\\pi < \\alpha < \\dfrac{3\\pi}{2}$ (góc phần tư thứ III) nên $\\cos\\alpha < 0 \\Rightarrow \\cos\\alpha = -\\dfrac{4}{5}$.<br>Suy ra $\\tan\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha} = \\dfrac{-3/5}{-4/5} = \\dfrac{3}{4}$.",
+              warn: "Ghi nhớ quy tắc dấu 4 góc phần tư: \"Nhất cả, nhị sin, tam tan, tứ cos\"."
+            },
+            {
+              title: "Rút gọn biểu thức bằng công thức góc liên quan đặc biệt",
+              problem: "Rút gọn biểu thức $A = \\cos(\\pi - \\alpha) + \\sin\\left(\\dfrac{\\pi}{2} - \\alpha\\right) - \\cos(-\\alpha) + \\sin(\\pi + \\alpha)$.",
+              solution: "Áp dụng các công thức góc liên quan đặc biệt:<br>• $\\cos(\\pi - \\alpha) = -\\cos\\alpha$; $\\sin\\left(\\dfrac{\\pi}{2} - \\alpha\\right) = \\cos\\alpha$; $\\cos(-\\alpha) = \\cos\\alpha$; $\\sin(\\pi + \\alpha) = -\\sin\\alpha$.<br>Thay vào: $A = -\\cos\\alpha + \\cos\\alpha - \\cos\\alpha - \\sin\\alpha = -\\cos\\alpha - \\sin\\alpha$.",
+              warn: "Luôn coi $\\alpha$ là một góc nhọn để xác định nhanh dấu của giá trị lượng giác theo góc phần tư."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Góc có số đo $\\dfrac{3\\pi}{4}\\text{ rad}$ đổi sang độ bằng:",
+              options: ["$135^\\circ$", "$120^\\circ$", "$150^\\circ$", "$225^\\circ$"],
+              answer: 0,
+              hint: "Thay $\\pi = 180^\\circ$.",
+              solution: "$\\dfrac{3\\pi}{4}\\text{ rad} = \\dfrac{3 \\cdot 180^\\circ}{4} = 135^\\circ$."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Cho $\\dfrac{\\pi}{2} < \\alpha < \\pi$. Khẳng định nào sau đây đúng?",
+              options: ["$\\sin\\alpha > 0,\\ \\cos\\alpha < 0$", "$\\sin\\alpha < 0,\\ \\cos\\alpha > 0$", "$\\tan\\alpha > 0,\\ \\cot\\alpha > 0$", "$\\sin\\alpha < 0,\\ \\cos\\alpha < 0$"],
+              answer: 0,
+              hint: "Góc $\\alpha$ thuộc góc phần tư thứ II.",
+              solution: "Ở góc phần tư thứ II, $\\sin\\alpha > 0$ và $\\cos\\alpha < 0$."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Cho $\\cos\\alpha = \\dfrac{5}{13}$ với $-\\dfrac{\\pi}{2} < \\alpha < 0$. Xét tính đúng sai của các khẳng định sau:",
+              statements: [
+                "$\\sin\\alpha = -\\dfrac{12}{13}$.",
+                "$\\tan\\alpha = -\\dfrac{12}{5}$.",
+                "$\\cos(-\\alpha) = -\\dfrac{5}{13}$.",
+                "$\\sin\\left(\\dfrac{\\pi}{2} - \\alpha\\right) = \\dfrac{5}{13}$."
+              ],
+              answers: [true, true, false, true],
+              hint: "Hàm số cosin chẵn nên $\\cos(-\\alpha) = \\cos\\alpha$.",
+              solution: "a) Góc phần tư IV nên $\\sin\\alpha < 0 \\Rightarrow \\sin\\alpha = -12/13$ (Đúng). b) Đúng. c) $\\cos(-\\alpha) = \\cos\\alpha = 5/13$ (Sai). d) $\\sin(\\pi/2 - \\alpha) = \\cos\\alpha = 5/13$ (Đúng)."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Cho $\\tan\\alpha = 2$. Tính giá trị của biểu thức $P = \\dfrac{3\\sin\\alpha - \\cos\\alpha}{\\sin\\alpha + 2\\cos\\alpha}$.",
+              answer: "1.25",
+              hint: "Chia cả tử và mẫu cho $\\cos\\alpha \\ne 0$.",
+              solution: "Chia tử và mẫu cho $\\cos\\alpha$: $P = \\dfrac{3\\tan\\alpha - 1}{\\tan\\alpha + 2} = \\dfrac{3(2) - 1}{2 + 2} = \\dfrac{5}{4} = 1{,}25$."
+            }
+          ]
+        },
+        {
+          id: 2,
+          title: "Bài 2. Công thức lượng giác",
+          simType: "trig11",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">Hệ thống 4 nhóm công thức lượng giác cốt lõi</div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <h4>1. Công thức cộng</h4>
+                  • $\\cos(a - b) = \\cos a\\cos b + \\sin a\\sin b$<br>
+                  • $\\cos(a + b) = \\cos a\\cos b - \\sin a\\sin b$<br>
+                  • $\\sin(a + b) = \\sin a\\cos b + \\cos a\\sin b$<br>
+                  • $\\sin(a - b) = \\sin a\\cos b - \\cos a\\sin b$<br>
+                  • $\\tan(a \\pm b) = \\dfrac{\\tan a \\pm \\tan b}{1 \\mp \\tan a\\tan b}$
+                </div>
+                <div class="formula-item">
+                  <h4>2. Công thức nhân đôi &amp; Hạ bậc</h4>
+                  • $\\sin 2a = 2\\sin a\\cos a$<br>
+                  • $\\cos 2a = \\cos^2 a - \\sin^2 a = 2\\cos^2 a - 1 = 1 - 2\\sin^2 a$<br>
+                  • $\\tan 2a = \\dfrac{2\\tan a}{1 - \\tan^2 a}$<br>
+                  • $\\cos^2 a = \\dfrac{1 + \\cos 2a}{2};\\quad \\sin^2 a = \\dfrac{1 - \\cos 2a}{2}$
+                </div>
+                <div class="formula-item">
+                  <h4>3. Biến đổi tích thành tổng</h4>
+                  • $\\cos a\\cos b = \\dfrac{1}{2}[\\cos(a-b) + \\cos(a+b)]$<br>
+                  • $\\sin a\\sin b = \\dfrac{1}{2}[\\cos(a-b) - \\cos(a+b)]$<br>
+                  • $\\sin a\\cos b = \\dfrac{1}{2}[\\sin(a-b) + \\sin(a+b)]$
+                </div>
+                <div class="formula-item">
+                  <h4>4. Biến đổi tổng thành tích</h4>
+                  • $\\cos u + \\cos v = 2\\cos\\dfrac{u+v}{2}\\cos\\dfrac{u-v}{2}$<br>
+                  • $\\cos u - \\cos v = -2\\sin\\dfrac{u+v}{2}\\sin\\dfrac{u-v}{2}$<br>
+                  • $\\sin u + \\sin v = 2\\sin\\dfrac{u+v}{2}\\cos\\dfrac{u-v}{2}$<br>
+                  • $\\sin u - \\sin v = 2\\cos\\dfrac{u+v}{2}\\sin\\dfrac{u-v}{2}$
+                </div>
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Tính giá trị lượng giác nhờ công thức cộng",
+              problem: "Tính giá trị đúng của $\\cos 75^\\circ$ và $\\tan 15^\\circ$.",
+              solution: "• $\\cos 75^\\circ = \\cos(45^\\circ + 30^\\circ) = \\cos 45^\\circ\\cos 30^\\circ - \\sin 45^\\circ\\sin 30^\\circ = \\dfrac{\\sqrt{2}}{2}\\cdot\\dfrac{\\sqrt{3}}{2} - \\dfrac{\\sqrt{2}}{2}\\cdot\\dfrac{1}{2} = \\dfrac{\\sqrt{6} - \\sqrt{2}}{4}$.<br>• $\\tan 15^\\circ = \\tan(45^\\circ - 30^\\circ) = \\dfrac{\\tan 45^\\circ - \\tan 30^\\circ}{1 + \\tan 45^\\circ\\tan 30^\\circ} = \\dfrac{1 - \\frac{1}{\\sqrt{3}}}{1 + \\frac{1}{\\sqrt{3}}} = 2 - \\sqrt{3}$.",
+              warn: "Công thức $\\cos(a + b)$ có dấu TRỪ ở giữa, ngược dấu với biểu thức trong ngoặc."
+            },
+            {
+              title: "Rút gọn biểu thức bằng công thức nhân đôi",
+              problem: "Rút gọn biểu thức $M = \\dfrac{1 + \\cos 2x}{\\sin 2x}$ (với $\\sin 2x \\ne 0$).",
+              solution: "Thay $1 + \\cos 2x = 2\\cos^2 x$ và $\\sin 2x = 2\\sin x\\cos x$, ta được:<br>$M = \\dfrac{2\\cos^2 x}{2\\sin x\\cos x} = \\dfrac{\\cos x}{\\sin x} = \\cot x$.",
+              warn: "Linh hoạt chọn một trong ba dạng của $\\cos 2x$ để triệt tiêu số $1$ đi kèm."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Công thức nào sau đây đúng với mọi $a, b \\in \\mathbb{R}$?",
+              options: [
+                "$\\sin(a + b) = \\sin a\\cos b + \\cos a\\sin b$",
+                "$\\sin(a + b) = \\sin a\\cos b - \\cos a\\sin b$",
+                "$\\cos(a + b) = \\cos a\\cos b + \\sin a\\sin b$",
+                "$\\cos 2a = 2\\sin^2 a - 1$"
+              ],
+              answer: 0,
+              hint: "Nhớ mẹo: \"Sin thì sin cos cos sin, cos thì cos cos sin sin dấu trừ\".",
+              solution: "$\\sin(a + b) = \\sin a\\cos b + \\cos a\\sin b$ là công thức cộng của sin."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Cho $\\sin\\alpha = \\dfrac{1}{3}$. Giá trị của $\\cos 2\\alpha$ bằng:",
+              options: ["$\\dfrac{7}{9}$", "$\\dfrac{8}{9}$", "$-\\dfrac{7}{9}$", "$\\dfrac{2}{3}$"],
+              answer: 0,
+              hint: "Sử dụng $\\cos 2\\alpha = 1 - 2\\sin^2\\alpha$.",
+              solution: "$\\cos 2\\alpha = 1 - 2\\left(\\dfrac{1}{3}\\right)^2 = 1 - \\dfrac{2}{9} = \\dfrac{7}{9}$."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Xét tính đúng sai của các đẳng thức lượng giác sau (khi các biểu thức có nghĩa):",
+              statements: [
+                "$\\sin 2x = 2\\sin x\\cos x$.",
+                "$\\sin^2 x = \\dfrac{1 - \\cos 2x}{2}$.",
+                "$\\cos 5x + \\cos 3x = 2\\cos 4x\\cos x$.",
+                "$\\sin x\\cos x = \\dfrac{1}{4}\\sin 2x$."
+              ],
+              answers: [true, true, true, false],
+              hint: "Từ $\\sin 2x = 2\\sin x\\cos x \\Rightarrow \\sin x\\cos x = \\dfrac{1}{2}\\sin 2x$.",
+              solution: "a, b, c đều đúng. d) Sai vì $\\sin x\\cos x = \\dfrac{1}{2}\\sin 2x$."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Cho $\\sin x + \\cos x = \\dfrac{1}{2}$. Tính giá trị của $\\sin 2x$.",
+              answer: "-0.75",
+              hint: "Bình phương hai vế của giả thiết: $(\\sin x + \\cos x)^2 = 1 + \\sin 2x$.",
+              solution: "$1 + \\sin 2x = \\left(\\dfrac{1}{2}\\right)^2 = \\dfrac{1}{4} \\Rightarrow \\sin 2x = -\\dfrac{3}{4} = -0{,}75$."
+            }
+          ]
+        },
+        {
+          id: 3,
+          title: "Bài 3. Hàm số lượng giác",
+          simType: "trig11",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">Bảng tổng hợp tính chất 4 hàm số lượng giác cơ bản</div>
+              <div class="formula-grid">
+                <div class="formula-item"><h4>$y = \\sin x$</h4>• TXĐ: $D = \\mathbb{R}$; TGT: $[-1; 1]$<br>• Hàm số <strong>lẻ</strong>, tuần hoàn chu kì $T = 2\\pi$</div>
+                <div class="formula-item"><h4>$y = \\cos x$</h4>• TXĐ: $D = \\mathbb{R}$; TGT: $[-1; 1]$<br>• Hàm số <strong>chẵn</strong>, tuần hoàn chu kì $T = 2\\pi$</div>
+                <div class="formula-item"><h4>$y = \\tan x$</h4>• TXĐ: $D = \\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{2} + k\\pi\\right\\}$; TGT: $\\mathbb{R}$<br>• Hàm số <strong>lẻ</strong>, tuần hoàn chu kì $T = \\pi$</div>
+                <div class="formula-item"><h4>$y = \\cot x$</h4>• TXĐ: $D = \\mathbb{R} \\setminus \\{k\\pi\\}$; TGT: $\\mathbb{R}$<br>• Hàm số <strong>lẻ</strong>, tuần hoàn chu kì $T = \\pi$</div>
+              </div>
+              <div class="svg-wrap">
+                <svg viewBox="0 0 640 155" width="640" height="155" aria-label="Đồ thị hàm số y = sin x và y = cos x">
+                  <line x1="40" y1="78" x2="600" y2="78" stroke="#64748b" stroke-width="1.3"/>
+                  <line x1="320" y1="12" x2="320" y2="145" stroke="#64748b" stroke-width="1.3"/>
+                  <path d="M 80 78 Q 140 16, 200 78 T 320 78 T 440 78 T 560 78" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+                  <path d="M 80 28 Q 140 78, 200 128 T 320 28 T 440 128 T 560 28" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3"/>
+                  <text x="515" y="45" fill="#38bdf8" font-size="12" font-weight="700">y = sin x</text>
+                  <text x="515" y="138" fill="#10b981" font-size="12" font-weight="700">y = cos x</text>
+                </svg>
+                <div class="svg-caption">Đồ thị hình sin của $y = \\sin x$ (đối xứng qua gốc $O$) và $y = \\cos x$ (đối xứng qua trục $Oy$)</div>
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Tìm tập xác định của hàm số lượng giác",
+              problem: "Tìm tập xác định của hàm số $y = \\dfrac{1 - \\cos x}{\\sin x}$.",
+              solution: "Hàm số xác định khi và chỉ khi $\\sin x \\ne 0 \\Leftrightarrow x \\ne k\\pi\\ (k \\in \\mathbb{Z})$.<br>Vậy tập xác định là $D = \\mathbb{R} \\setminus \\{k\\pi \\mid k \\in \\mathbb{Z}\\}$.",
+              warn: "Ghi nhớ các mốc đặc biệt: $\\sin x = 0 \\Leftrightarrow x = k\\pi$; $\\cos x = 0 \\Leftrightarrow x = \\dfrac{\\pi}{2} + k\\pi$."
+            },
+            {
+              title: "Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+              problem: "Tìm giá trị lớn nhất $M$ và giá trị nhỏ nhất $m$ của hàm số $y = 3\\sin 2x - 2$.",
+              solution: "Với mọi $x \\in \\mathbb{R}$, ta có $-1 \\le \\sin 2x \\le 1$.<br>Nhân các vế với $3 > 0$: $-3 \\le 3\\sin 2x \\le 3$.<br>Trừ đi $2$: $-5 \\le 3\\sin 2x - 2 \\le 1$.<br>Vậy $M = 1$ (khi $\\sin 2x = 1$) và $m = -5$ (khi $\\sin 2x = -1$).",
+              warn: "Nếu nhân bất đẳng thức kép với số âm (ví dụ $-3\\sin 2x$) thì phải đổi chiều bất đẳng thức."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Trong các hàm số sau, hàm số nào là hàm số chẵn?",
+              options: ["$y = \\cos x$", "$y = \\sin x$", "$y = \\tan x$", "$y = \\cot x$"],
+              answer: 0,
+              hint: "Chỉ có duy nhất hàm số cosin là hàm chẵn trong 4 hàm cơ bản.",
+              solution: "$\\cos(-x) = \\cos x,\\ \\forall x \\in \\mathbb{R}$ nên $y = \\cos x$ là hàm số chẵn."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Tập xác định của hàm số $y = \\tan\\left(x - \\dfrac{\\pi}{3}\\right)$ là:",
+              options: [
+                "$\\mathbb{R} \\setminus \\left\\{\\dfrac{5\\pi}{6} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$",
+                "$\\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{6} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$",
+                "$\\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{3} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$",
+                "$\\mathbb{R} \\setminus \\left\\{\\dfrac{5\\pi}{6} + k2\\pi \\mid k \\in \\mathbb{Z}\\right\\}$"
+              ],
+              answer: 0,
+              hint: "Điều kiện $\\cos\\left(x - \\dfrac{\\pi}{3}\\right) \\ne 0 \\Leftrightarrow x - \\dfrac{\\pi}{3} \\ne \\dfrac{\\pi}{2} + k\\pi$.",
+              solution: "$x \\ne \\dfrac{\\pi}{2} + \\dfrac{\\pi}{3} + k\\pi = \\dfrac{5\\pi}{6} + k\\pi\\ (k \\in \\mathbb{Z})$."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Cho hàm số $y = 2\\cos x + 3$. Xét tính đúng sai của các khẳng định sau:",
+              statements: [
+                "Tập xác định của hàm số là $D = \\mathbb{R}$.",
+                "Hàm số tuần hoàn với chu kì $T = 2\\pi$.",
+                "Giá trị lớn nhất của hàm số bằng $5$.",
+                "Giá trị nhỏ nhất của hàm số bằng $-2$."
+              ],
+              answers: [true, true, true, false],
+              hint: "Tính $y_{\\min} = 2(-1) + 3 = 1$.",
+              solution: "a, b, c đều đúng. d) Khi $\\cos x = -1$ thì $y = 2(-1) + 3 = 1 \\ne -2$ (Sai)."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Tìm giá trị lớn nhất của hàm số $y = 4\\sin^2 x + 3\\cos^2 x + 1$.",
+              answer: "5",
+              hint: "Biến đổi $4\\sin^2 x + 3\\cos^2 x = \\sin^2 x + 3(\\sin^2 x + \\cos^2 x) = \\sin^2 x + 3$.",
+              solution: "$y = \\sin^2 x + 3 + 1 = \\sin^2 x + 4$. Vì $0 \\le \\sin^2 x \\le 1$ nên $y_{\\max} = 1 + 4 = 5$."
+            }
+          ]
+        },
+        {
+          id: 4,
+          title: "Bài 4. Phương trình lượng giác cơ bản",
+          simType: "trig11",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">Công thức nghiệm của 4 phương trình lượng giác cơ bản ($k \\in \\mathbb{Z}$)</div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <h4>1. Phương trình $\\sin x = \\sin\\alpha$</h4>
+                  $$\\left[\\begin{array}{l} x = \\alpha + k2\\pi \\\\ x = \\pi - \\alpha + k2\\pi \\end{array}\\right.$$
+                  (Có nghiệm $\\sin x = m \\Leftrightarrow |m| \\le 1$)
+                </div>
+                <div class="formula-item">
+                  <h4>2. Phương trình $\\cos x = \\cos\\alpha$</h4>
+                  $$\\left[\\begin{array}{l} x = \\alpha + k2\\pi \\\\ x = -\\alpha + k2\\pi \\end{array}\\right.$$
+                  (Có nghiệm $\\cos x = m \\Leftrightarrow |m| \\le 1$)
+                </div>
+                <div class="formula-item">
+                  <h4>3. Phương trình $\\tan x = \\tan\\alpha$</h4>
+                  $$x = \\alpha + k\\pi$$
+                  (Điều kiện: $x \\ne \\dfrac{\\pi}{2} + k\\pi$)
+                </div>
+                <div class="formula-item">
+                  <h4>4. Phương trình $\\cot x = \\cot\\alpha$</h4>
+                  $$x = \\alpha + k\\pi$$
+                  (Điều kiện: $x \\ne k\\pi$)
+                </div>
+              </div>
+              <div class="def-box">
+                <strong>Các trường hợp đặc biệt hay dùng:</strong><br>
+                • $\\sin x = 0 \\Leftrightarrow x = k\\pi$; $\\quad \\sin x = 1 \\Leftrightarrow x = \\dfrac{\\pi}{2} + k2\\pi$; $\\quad \\sin x = -1 \\Leftrightarrow x = -\\dfrac{\\pi}{2} + k2\\pi$.<br>
+                • $\\cos x = 0 \\Leftrightarrow x = \\dfrac{\\pi}{2} + k\\pi$; $\\quad \\cos x = 1 \\Leftrightarrow x = k2\\pi$; $\\quad \\cos x = -1 \\Leftrightarrow x = \\pi + k2\\pi$.
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Giải phương trình lượng giác cơ bản",
+              problem: "Giải phương trình $2\\cos\\left(x - \\dfrac{\\pi}{6}\\right) - \\sqrt{3} = 0$.",
+              solution: "Phương trình tương đương với $\\cos\\left(x - \\dfrac{\\pi}{6}\\right) = \\dfrac{\\sqrt{3}}{2} = \\cos\\dfrac{\\pi}{6}$.<br>Suy ra $\\left[\\begin{array}{l} x - \\dfrac{\\pi}{6} = \\dfrac{\\pi}{6} + k2\\pi \\\\ x - \\dfrac{\\pi}{6} = -\\dfrac{\\pi}{6} + k2\\pi \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} x = \\dfrac{\\pi}{3} + k2\\pi \\\\ x = k2\\pi \\end{array}\\right.\\ (k \\in \\mathbb{Z})$.",
+              warn: "Không được trộn lẫn đơn vị độ và rađian trong cùng một họ nghiệm (ví dụ không viết $\\dfrac{\\pi}{3} + k360^\\circ$)."
+            },
+            {
+              title: "Tìm nghiệm của phương trình trên một khoảng cho trước",
+              problem: "Tìm số nghiệm của phương trình $\\sin 2x = \\dfrac{1}{2}$ trên đoạn $[0; 2\\pi]$.",
+              solution: "$\\sin 2x = \\sin\\dfrac{\\pi}{6} \\Leftrightarrow \\left[\\begin{array}{l} 2x = \\dfrac{\\pi}{6} + k2\\pi \\\\ 2x = \\dfrac{5\\pi}{6} + k2\\pi \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} x = \\dfrac{\\pi}{12} + k\\pi \\\\ x = \\dfrac{5\\pi}{12} + k\\pi \\end{array}\\right.$.<br>Với $x \\in [0; 2\\pi]$, cho $k = 0$ và $k = 1$ ta được $4$ nghiệm: $\\dfrac{\\pi}{12}, \\dfrac{5\\pi}{12}, \\dfrac{13\\pi}{12}, \\dfrac{17\\pi}{12}$.",
+              warn: "Khi chia hai vế cho $2$ để tìm $x$, phải chia cả đuôi chu kì $k2\\pi$ thành $k\\pi$."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Nghiệm của phương trình $\\tan x = \\sqrt{3}$ là:",
+              options: [
+                "$x = \\dfrac{\\pi}{3} + k\\pi\\ (k \\in \\mathbb{Z})$",
+                "$x = \\dfrac{\\pi}{6} + k\\pi\\ (k \\in \\mathbb{Z})$",
+                "$x = \\dfrac{\\pi}{3} + k2\\pi\\ (k \\in \\mathbb{Z})$",
+                "$x = \\pm\\dfrac{\\pi}{3} + k2\\pi\\ (k \\in \\mathbb{Z})$"
+              ],
+              answer: 0,
+              hint: "$\\tan\\dfrac{\\pi}{3} = \\sqrt{3}$ và chu kì của hàm tan là $k\\pi$.",
+              solution: "$\\tan x = \\tan\\dfrac{\\pi}{3} \\Leftrightarrow x = \\dfrac{\\pi}{3} + k\\pi\\ (k \\in \\mathbb{Z})$."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Phương trình $\\cos x = m - 1$ có nghiệm khi và chỉ khi:",
+              options: ["$0 \\le m \\le 2$", "$-1 \\le m \\le 1$", "$m \\le 2$", "$m \\ge 0$"],
+              answer: 0,
+              hint: "Điều kiện có nghiệm của $\\cos x = a$ là $-1 \\le a \\le 1$.",
+              solution: "$-1 \\le m - 1 \\le 1 \\Leftrightarrow 0 \\le m \\le 2$."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Cho phương trình $\\sin x = \\dfrac{\\sqrt{2}}{2}$. Xét tính đúng sai của các khẳng định sau:",
+              statements: [
+                "Phương trình có hai họ nghiệm là $x = \\dfrac{\\pi}{4} + k2\\pi$ và $x = \\dfrac{3\\pi}{4} + k2\\pi$ ($k \\in \\mathbb{Z}$).",
+                "Nghiệm dương nhỏ nhất của phương trình là $x = \\dfrac{\\pi}{4}$.",
+                "Trên khoảng $(0; \\pi)$, phương trình có đúng $2$ nghiệm.",
+                "Tổng các nghiệm của phương trình trong đoạn $[0; 2\\pi]$ bằng $2\\pi$."
+              ],
+              answers: [true, true, true, false],
+              hint: "Tổng hai nghiệm $\\dfrac{\\pi}{4} + \\dfrac{3\\pi}{4} = \\pi$.",
+              solution: "a, b, c đều đúng. d) Tổng hai nghiệm trên $[0; 2\\pi]$ là $\\dfrac{\\pi}{4} + \\dfrac{3\\pi}{4} = \\pi \\ne 2\\pi$ (Sai)."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Phương trình $\\cos 3x = 0$ có bao nhiêu nghiệm thuộc đoạn $[0; \\pi]$?",
+              answer: "3",
+              hint: "$\\cos 3x = 0 \\Leftrightarrow 3x = \\dfrac{\\pi}{2} + k\\pi \\Leftrightarrow x = \\dfrac{\\pi}{6} + \\dfrac{k\\pi}{3}$.",
+              solution: "Cho $0 \\le \\dfrac{\\pi}{6} + \\dfrac{k\\pi}{3} \\le \\pi \\Leftrightarrow -0{,}5 \\le k \\le 2{,}5 \\Rightarrow k \\in \\{0; 1; 2\\}$ (có $3$ nghiệm)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "c2",
+      code: "CHƯƠNG II",
+      title: "Dãy số. Cấp số cộng và cấp số nhân",
+      lessons: [
+        {
+          id: 5,
+          title: "Bài 5. Dãy số",
+          simType: "seq11",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">1. Định nghĩa và các cách cho một dãy số</div>
+              <div class="def-box">
+                Mỗi hàm số $u$ xác định trên tập số nguyên dương $\\mathbb{N}^*$ được gọi là một <strong>dãy số vô hạn</strong>, kí hiệu $(u_n)$ với $u_1, u_2, \\dots, u_n, \\dots$
+              </div>
+              <ul class="bullet-list">
+                <li><strong>Ba cách cho dãy số:</strong> Cho bằng công thức số hạng tổng quát $u_n = f(n)$; cho bằng phương pháp mô tả; cho bằng phương pháp truy hồi.</li>
+              </ul>
+              <div class="sec-title" style="margin-top:14px">2. Dãy số tăng, dãy số giảm và dãy số bị chặn</div>
+              <div class="formula-grid">
+                <div class="formula-item"><h4>Dãy số tăng, dãy số giảm</h4>• $(u_n)$ <strong>tăng</strong> $\\Leftrightarrow u_{n+1} > u_n,\\ \\forall n \\in \\mathbb{N}^*$.<br>• $(u_n)$ <strong>giảm</strong> $\\Leftrightarrow u_{n+1} < u_n,\\ \\forall n \\in \\mathbb{N}^*$.</div>
+                <div class="formula-item"><h4>Dãy số bị chặn</h4>• Bị chặn trên: $\\exists M:\\ u_n \\le M,\\ \\forall n$.<br>• Bị chặn dưới: $\\exists m:\\ u_n \\ge m,\\ \\forall n$.<br>• Bị chặn: vừa bị chặn trên vừa bị chặn dưới.</div>
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Xét tính tăng, giảm của dãy số",
+              problem: "Xét tính tăng, giảm của dãy số $(u_n)$ với $u_n = \\dfrac{2n - 1}{n + 1}$.",
+              solution: "Xét hiệu $u_{n+1} - u_n = \\dfrac{2(n+1) - 1}{(n+1) + 1} - \\dfrac{2n - 1}{n + 1} = \\dfrac{2n + 1}{n + 2} - \\dfrac{2n - 1}{n + 1} = \\dfrac{(2n+1)(n+1) - (2n-1)(n+2)}{(n+2)(n+1)} = \\dfrac{3}{(n+2)(n+1)} > 0,\\ \\forall n \\in \\mathbb{N}^*$.<br>Vậy $(u_n)$ là dãy số <strong>tăng</strong>.",
+              warn: "Nếu tất cả các số hạng $u_n > 0$, ta cũng có thể lập tỉ số $\\dfrac{u_{n+1}}{u_n}$ và so sánh với $1$."
+            },
+            {
+              title: "Tính các số hạng của dãy số cho bởi hệ thức truy hồi",
+              problem: "Cho dãy số $(u_n)$ xác định bởi $u_1 = 2$ và $u_{n+1} = 3u_n - 1$ với $n \\ge 1$. Tính $u_2, u_3, u_4$.",
+              solution: "• $u_2 = 3u_1 - 1 = 3(2) - 1 = 5$.<br>• $u_3 = 3u_2 - 1 = 3(5) - 1 = 14$.<br>• $u_4 = 3u_3 - 1 = 3(14) - 1 = 41$.",
+              warn: "Phải tính tuần tự từ $u_1 \\to u_2 \\to u_3 \\to u_4$, không được bỏ qua số hạng trung gian."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Cho dãy số $(u_n)$ với $u_n = 2^n - 1$. Số hạng thứ $4$ của dãy số là:",
+              options: ["$15$", "$7$", "$31$", "$8$"],
+              answer: 0,
+              hint: "Thay $n = 4$ vào công thức $u_n$.",
+              solution: "$u_4 = 2^4 - 1 = 16 - 1 = 15$."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Trong các dãy số $(u_n)$ cho bởi số hạng tổng quát sau, dãy số nào là dãy số giảm?",
+              options: ["$u_n = \\dfrac{1}{2^n}$", "$u_n = 3n + 1$", "$u_n = n^2$", "$u_n = (-1)^n$"],
+              answer: 0,
+              hint: "So sánh $u_{n+1}$ và $u_n$ với mọi $n \\in \\mathbb{N}^*$.",
+              solution: "Với $u_n = \\dfrac{1}{2^n} > 0$, ta có $\\dfrac{u_{n+1}}{u_n} = \\dfrac{1}{2} < 1 \\Rightarrow u_{n+1} < u_n$ nên dãy giảm."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Cho dãy số $(u_n)$ với $u_n = \\dfrac{n}{n + 1}$. Xét tính đúng sai của các khẳng định sau:",
+              statements: [
+                "Ba số hạng đầu của dãy là $\\dfrac{1}{2}, \\dfrac{2}{3}, \\dfrac{3}{4}$.",
+                "$(u_n)$ là dãy số tăng.",
+                "Dãy số $(u_n)$ bị chặn trên bởi $1$.",
+                "Dãy số $(u_n)$ không bị chặn dưới."
+              ],
+              answers: [true, true, true, false],
+              hint: "Vì $u_n > 0,\\ \\forall n \\in \\mathbb{N}^*$ nên $(u_n)$ bị chặn dưới bởi $0$.",
+              solution: "a, b, c đúng vì $u_n = 1 - \\dfrac{1}{n+1}$ tăng và $0 < u_n < 1$. d) Sai vì $u_n > 0$ nên bị chặn dưới."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Cho dãy số $(u_n)$ thoả mãn $u_1 = 1$ và $u_{n+1} = u_n + 2n + 1$ với mọi $n \\ge 1$. Tính giá trị của $u_{10}$.",
+              answer: "100",
+              hint: "Tính vài số hạng đầu: $u_1 = 1, u_2 = 4, u_3 = 9, u_4 = 16...$ để dự đoán công thức tổng quát $u_n = n^2$.",
+              solution: "Ta có $u_n = n^2$ (dễ thấy $u_{n+1} = n^2 + 2n + 1 = (n+1)^2$). Vậy $u_{10} = 10^2 = 100$."
+            }
+          ]
+        },
+        {
+          id: 6,
+          title: "Bài 6. Cấp số cộng",
+          simType: "seq11",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">Định nghĩa và 3 công thức vàng của Cấp số cộng</div>
+              <div class="def-box">
+                <strong>Cấp số cộng (CSC)</strong> là một dãy số (hữu hạn hoặc vô hạn), trong đó kể từ số hạng thứ hai, mỗi số hạng đều bằng số hạng đứng ngay trước nó cộng với một số không đổi $d$ (gọi là <strong>công sai</strong>):
+                $$u_{n+1} = u_n + d \\quad (\\forall n \\in \\mathbb{N}^*).$$
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item"><h4>1. Số hạng tổng quát</h4>$$u_n = u_1 + (n - 1)d$$</div>
+                <div class="formula-item"><h4>2. Tính chất ba số hạng liên tiếp</h4>$$u_k = \\dfrac{u_{k-1} + u_{k+1}}{2} \\quad (k \\ge 2)$$</div>
+                <div class="formula-item"><h4>3. Tổng $n$ số hạng đầu tiên ($S_n$)</h4>$$S_n = \\dfrac{n(u_1 + u_n)}{2} = \\dfrac{n[2u_1 + (n - 1)d]}{2}$$</div>
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Tìm số hạng đầu và công sai của cấp số cộng",
+              problem: "Cho cấp số cộng $(u_n)$ biết $u_3 = 7$ và $u_7 = 19$. Tìm $u_1$, công sai $d$ và tổng $10$ số hạng đầu $S_{10}$.",
+              solution: "Ta có hệ phương trình: $\\begin{cases} u_1 + 2d = 7 \\\\ u_1 + 6d = 19 \\end{cases} \\Leftrightarrow \\begin{cases} 4d = 12 \\\\ u_1 = 7 - 2d \\end{cases} \\Leftrightarrow \\begin{cases} d = 3 \\\\ u_1 = 1 \\end{cases}$.<br>Tổng $10$ số hạng đầu: $S_{10} = \\dfrac{10[2(1) + 9(3)]}{2} = 5 \\cdot 29 = 145$.",
+              warn: "Đưa mọi số hạng $u_k$ về theo $u_1 + (k - 1)d$ là phương pháp giải chuẩn cho hầu hết bài toán CSC."
+            },
+            {
+              title: "Ba số lập thành cấp số cộng",
+              problem: "Tìm $x$ để ba số $2x - 1$, $x + 3$, $4x + 1$ theo thứ tự lập thành một cấp số cộng.",
+              solution: "Ba số lập thành CSC khi và chỉ khi số ở giữa bằng trung bình cộng hai số hai bên:<br>$2(x + 3) = (2x - 1) + (4x + 1) \\Leftrightarrow 2x + 6 = 6x \\Leftrightarrow 4x = 6 \\Leftrightarrow x = \\dfrac{3}{2}$.",
+              warn: "Nhớ nhân $2$ vào số hạng ở giữa: $2b = a + c$."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Cho cấp số cộng $(u_n)$ có $u_1 = -2$ và công sai $d = 3$. Giá trị của $u_5$ là:",
+              options: ["$10$", "$13$", "$7$", "$-14$"],
+              answer: 0,
+              hint: "$u_5 = u_1 + 4d$.",
+              solution: "$u_5 = -2 + 4 \\cdot 3 = 10$."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Cho cấp số cộng $(u_n)$ có $u_2 = 5$ và $u_3 = 9$. Công sai $d$ của cấp số cộng đó bằng:",
+              options: ["$4$", "$-4$", "$14$", "$2$"],
+              answer: 0,
+              hint: "$d = u_3 - u_2$.",
+              solution: "$d = u_3 - u_2 = 9 - 5 = 4$."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Cho cấp số cộng $(u_n)$ với $u_1 = 3$ và $d = 2$. Xét tính đúng sai của các khẳng định sau:",
+              statements: [
+                "Số hạng tổng quát là $u_n = 2n + 1$.",
+                "Số $2025$ là số hạng thứ $1012$ của cấp số cộng.",
+                "Tổng $10$ số hạng đầu tiên bằng $120$.",
+                "Ba số $u_2, u_5, u_8$ cũng lập thành một cấp số cộng."
+              ],
+              answers: [true, true, true, true],
+              hint: "Kiểm tra $u_{1012} = 2(1012) + 1 = 2025$ và $S_{10} = \\dfrac{10(3 + 21)}{2} = 120$.",
+              solution: "Cả 4 khẳng định đều hoàn toàn chính xác."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Một rạp hát có $20$ hàng ghế, hàng đầu tiên có $15$ ghế và mỗi hàng sau nhiều hơn hàng ngay trước nó $2$ ghế. Hỏi rạp hát có tất cả bao nhiêu ghế?",
+              answer: "680",
+              hint: "Tính tổng $S_{20}$ của cấp số cộng có $u_1 = 15, d = 2, n = 20$.",
+              solution: "$S_{20} = \\dfrac{20[2(15) + 19(2)]}{2} = 10(30 + 38) = 680$ (ghế)."
+            }
+          ]
+        },
+        {
+          id: 7,
+          title: "Bài 7. Cấp số nhân",
+          simType: "seq11",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">Định nghĩa và các công thức trọng tâm của Cấp số nhân</div>
+              <div class="def-box">
+                <strong>Cấp số nhân (CSN)</strong> là một dãy số (hữu hạn hoặc vô hạn), trong đó kể từ số hạng thứ hai, mỗi số hạng đều là tích của số hạng đứng ngay trước nó với một số không đổi $q$ (gọi là <strong>công bội</strong>):
+                $$u_{n+1} = u_n \\cdot q \\quad (\\forall n \\in \\mathbb{N}^*).$$
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item"><h4>1. Số hạng tổng quát</h4>$$u_n = u_1 \\cdot q^{n - 1}$$</div>
+                <div class="formula-item"><h4>2. Tính chất ba số hạng liên tiếp</h4>$$u_k^2 = u_{k-1} \\cdot u_{k+1} \\quad (k \\ge 2)$$</div>
+                <div class="formula-item"><h4>3. Tổng $n$ số hạng đầu tiên ($S_n$)</h4>• Nếu $q \\ne 1$: $S_n = \\dfrac{u_1(1 - q^n)}{1 - q}$<br>• Nếu $q = 1$: $S_n = n \\cdot u_1$</div>
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Tính số hạng và tổng $n$ số hạng đầu của cấp số nhân",
+              problem: "Cho cấp số nhân $(u_n)$ có $u_1 = 2$ và công bội $q = 3$. Tính $u_5$ và $S_5$.",
+              solution: "• $u_5 = u_1 \\cdot q^4 = 2 \\cdot 3^4 = 2 \\cdot 81 = 162$.<br>• $S_5 = \\dfrac{u_1(1 - q^5)}{1 - q} = \\dfrac{2(1 - 3^5)}{1 - 3} = 3^5 - 1 = 243 - 1 = 242$.",
+              warn: "Số mũ trong công thức số hạng tổng quát là $n - 1$, còn trong công thức tổng $S_n$ là $n$."
+            },
+            {
+              title: "Tìm công bội khi biết hai số hạng",
+              problem: "Cho cấp số nhân $(u_n)$ có các số hạng đều dương, biết $u_2 = 6$ và $u_4 = 54$. Tìm $q$ và $u_1$.",
+              solution: "Ta có $\\dfrac{u_4}{u_2} = \\dfrac{u_1q^3}{u_1q} = q^2 = \\dfrac{54}{6} = 9$.<br>Vì các số hạng đều dương nên $q > 0 \\Rightarrow q = 3$.<br>Suy ra $u_1 = \\dfrac{u_2}{q} = \\dfrac{6}{3} = 2$.",
+              warn: "Nếu đề bài không cho điều kiện các số hạng dương thì $q^2 = 9$ có tới $2$ giá trị $q = 3$ và $q = -3$."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Cho cấp số nhân $(u_n)$ với $u_1 = 3$ và công bội $q = -2$. Số hạng thứ $4$ của cấp số nhân là:",
+              options: ["$-24$", "$24$", "$-48$", "$48$"],
+              answer: 0,
+              hint: "$u_4 = u_1 \\cdot q^3$.",
+              solution: "$u_4 = 3 \\cdot (-2)^3 = 3 \\cdot (-8) = -24$."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Cho cấp số nhân $(u_n)$ có $u_1 = 2$ và $u_2 = 6$. Tổng $4$ số hạng đầu tiên của cấp số nhân là:",
+              options: ["$80$", "$54$", "$26$", "$242$"],
+              answer: 0,
+              hint: "Tìm $q = \\dfrac{u_2}{u_1} = 3$, sau đó tính $S_4 = \\dfrac{u_1(1 - q^4)}{1 - q}$.",
+              solution: "$q = 3 \\Rightarrow S_4 = \\dfrac{2(1 - 3^4)}{1 - 3} = 81 - 1 = 80$."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Cho cấp số nhân $(u_n)$ có $u_1 = 5$ và $q = 2$. Xét tính đúng sai của các khẳng định sau:",
+              statements: [
+                "$u_3 = 20$.",
+                "Số $160$ là số hạng thứ $6$ của cấp số nhân.",
+                "Tổng $5$ số hạng đầu tiên bằng $155$.",
+                "Dãy số $(u_n)$ là dãy số bị chặn trên."
+              ],
+              answers: [true, true, true, false],
+              hint: "$u_n = 5 \\cdot 2^{n-1} \\to +\\infty$ khi $n$ tăng nên không bị chặn trên.",
+              solution: "a) $u_3 = 5\\cdot 4 = 20$ (Đúng). b) $u_6 = 5\\cdot 32 = 160$ (Đúng). c) $S_5 = 5(32 - 1) = 155$ (Đúng). d) Sai."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Ba số $x - 1$, $x + 2$, $x + 8$ theo thứ tự đó lập thành một cấp số nhân. Tìm giá trị của $x$.",
+              answer: "4",
+              hint: "Áp dụng tính chất $(x + 2)^2 = (x - 1)(x + 8)$.",
+              solution: "$x^2 + 4x + 4 = x^2 + 7x - 8 \\Leftrightarrow 3x = 12 \\Leftrightarrow x = 4$ (khi đó ba số là $3, 6, 12$)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "c3",
+      code: "CHƯƠNG III",
+      title: "Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      lessons: [
+        {
+          id: 8,
+          title: "Bài 8. Mẫu số liệu ghép nhóm",
+          simType: "groupstat11",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">1. Khái niệm mẫu số liệu ghép nhóm và các yếu tố của nhóm</div>
+              <div class="def-box">
+                <strong>Mẫu số liệu ghép nhóm</strong> là mẫu số liệu cho dưới dạng bảng tần số của các nhóm số liệu. Mỗi nhóm thường có dạng nửa khoảng $[a_i; a_{i+1})$ (nhóm cuối cùng có thể là $[a_k; a_{k+1}]$).
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item"><h4>Độ dài của nhóm $[a_i; a_{i+1})$</h4>$$L_i = a_{i+1} - a_i$$</div>
+                <div class="formula-item"><h4>Giá trị đại diện của nhóm $[a_i; a_{i+1})$</h4>$$c_i = \\dfrac{a_i + a_{i+1}}{2}$$</div>
+              </div>
+              <div class="sec-title" style="margin-top:14px">2. Quy tắc ghép nhóm mẫu số liệu và hiệu chỉnh nhóm</div>
+              <ul class="bullet-list">
+                <li><strong>Quy tắc chia nhóm:</strong> Nên chia thành $k$ nhóm có độ dài bằng nhau sao cho nhóm đầu chứa giá trị nhỏ nhất, nhóm cuối chứa giá trị lớn nhất; tránh các nhóm có tần số bằng $0$.</li>
+                <li><strong>Hiệu chỉnh bảng số liệu rời rạc:</strong> Nếu số liệu nguyên cho dạng $[1; 5], [6; 10], \\dots$ (khoảng cách gián đoạn là $1$), ta hiệu chỉnh thành $[0{,}5; 5{,}5), [5{,}5; 10{,}5), \\dots$ để các nhóm liên tiếp nhau.</li>
+              </ul>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Tính giá trị đại diện và độ dài nhóm",
+              problem: "Cho bảng tần số ghép nhóm chiều cao (cm) của học sinh: nhóm $[150; 155)$ có tần số $6$; nhóm $[155; 160)$ có tần số $14$; nhóm $[160; 165)$ có tần số $10$. Tính cỡ mẫu $n$, độ dài mỗi nhóm và giá trị đại diện của từng nhóm.",
+              solution: "• Cỡ mẫu: $n = 6 + 14 + 10 = 30$.<br>• Độ dài mỗi nhóm: $155 - 150 = 160 - 155 = 165 - 160 = 5$ (cm).<br>• Giá trị đại diện: $c_1 = \\dfrac{150+155}{2} = 152{,}5$; $c_2 = 157{,}5$; $c_3 = 162{,}5$.",
+              warn: "Giá trị đại diện $c_i$ là trung bình cộng hai đầu mút của nhóm, dùng để ước lượng số trung bình ở Bài 9."
+            },
+            {
+              title: "Hiệu chỉnh bảng số liệu ghép nhóm không liên tục",
+              problem: "Thời gian đọc sách (phút, làm tròn đến số nguyên) được thống kê theo các nhóm: $[10; 19]$, $[20; 29]$, $[30; 39]$. Hãy hiệu chỉnh về dạng các nửa khoảng liên tiếp.",
+              solution: "Khoảng cách giữa đầu mút trên của nhóm trước ($19$) và đầu mút dưới của nhóm sau ($20$) là $1$, chia đôi được $0{,}5$.<br>Ta trừ $0{,}5$ ở đầu mút trái và cộng $0{,}5$ ở đầu mút phải của mỗi nhóm:<br>$[9{,}5; 19{,}5)$, $[19{,}5; 29{,}5)$, $[29{,}5; 39{,}5)$.",
+              warn: "Bắt buộc phải hiệu chỉnh về các nhóm liên tiếp trước khi áp dụng công thức tính trung vị và tứ phân vị."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Giá trị đại diện của nhóm số liệu $[20; 30)$ là:",
+              options: ["$25$", "$10$", "$20$", "$30$"],
+              answer: 0,
+              hint: "Trung bình cộng của $20$ và $30$.",
+              solution: "$c = \\dfrac{20 + 30}{2} = 25$."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Độ dài của nhóm số liệu $[15{,}5; 20{,}5)$ bằng:",
+              options: ["$5$", "$18$", "$4$", "$36$"],
+              answer: 0,
+              hint: "Lấy đầu mút phải trừ đầu mút trái.",
+              solution: "$20{,}5 - 15{,}5 = 5$."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Cho bảng tần số ghép nhóm điểm thi: $[4; 6)$ có $5$ HS; $[6; 8)$ có $15$ HS; $[8; 10]$ có $10$ HS. Xét tính đúng sai:",
+              statements: [
+                "Cỡ mẫu số liệu là $n = 30$.",
+                "Độ dài của mỗi nhóm đều bằng $2$.",
+                "Giá trị đại diện của nhóm $[6; 8)$ là $7$.",
+                "Tần số tích luỹ của nhóm $[6; 8)$ bằng $15$."
+              ],
+              answers: [true, true, true, false],
+              hint: "Tần số tích luỹ của nhóm thứ $2$ là $cf_2 = m_1 + m_2 = 5 + 15 = 20$.",
+              solution: "a, b, c đúng. d) Tần số tích luỹ của nhóm $[6; 8)$ là $5 + 15 = 20 \\ne 15$ (Sai)."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Một mẫu số liệu có giá trị nhỏ nhất là $12$ và giá trị lớn nhất là $58$. Nếu chia mẫu thành $5$ nhóm có độ dài bằng nhau và đầu mút trái của nhóm đầu tiên là $10$ thì độ dài mỗi nhóm bằng bao nhiêu?",
+              answer: "10",
+              hint: "Đầu mút phải của nhóm cuối cùng phải lớn hơn $58$, chọn $60$ rồi chia cho $5$ nhóm.",
+              solution: "Chọn khoảng từ $10$ đến $60$ chia thành $5$ nhóm $\\Rightarrow$ độ dài mỗi nhóm là $\\dfrac{60 - 10}{5} = 10$."
+            }
+          ]
+        },
+        {
+          id: 9,
+          title: "Bài 9. Các số đặc trưng đo xu thế trung tâm",
+          simType: "groupstat11",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">Công thức ước lượng các số đặc trưng của mẫu số liệu ghép nhóm</div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <h4>1. Số trung bình ($\\overline{x}$)</h4>
+                  $$\\overline{x} = \\dfrac{m_1c_1 + m_2c_2 + \\dots + m_kc_k}{n}$$
+                  (trong đó $n = m_1 + m_2 + \\dots + m_k$, $c_i$ là giá trị đại diện).
+                </div>
+                <div class="formula-item">
+                  <h4>2. Trung vị ($M_e$)</h4>
+                  Gọi $[a_p; a_{p+1})$ là nhóm đầu tiên có tần số tích luỹ $cf_p \\ge \\dfrac{n}{2}$:
+                  $$M_e = a_p + \\dfrac{\\dfrac{n}{2} - cf_{p-1}}{m_p} \\cdot (a_{p+1} - a_p)$$
+                </div>
+                <div class="formula-item">
+                  <h4>3. Tứ phân vị ($Q_1, Q_2, Q_3$)</h4>
+                  • $Q_2 = M_e$<br>
+                  • $Q_1 = a_p + \\dfrac{\\dfrac{n}{4} - cf_{p-1}}{m_p}\\cdot (a_{p+1} - a_p)$ (nhóm đầu tiên có $cf_p \\ge \\dfrac{n}{4}$)<br>
+                  • $Q_3 = a_q + \\dfrac{\\dfrac{3n}{4} - cf_{q-1}}{m_q}\\cdot (a_{q+1} - a_q)$ (nhóm đầu tiên có $cf_q \\ge \\dfrac{3n}{4}$)
+                </div>
+                <div class="formula-item">
+                  <h4>4. Mốt ($M_o$)</h4>
+                  Gọi $[a_j; a_{j+1})$ là nhóm có tần số $m_j$ lớn nhất:
+                  $$M_o = a_j + \\dfrac{m_j - m_{j-1}}{(m_j - m_{j-1}) + (m_j - m_{j+1})} \\cdot (a_{j+1} - a_j)$$
+                  (quy ước $m_0 = 0, m_{k+1} = 0$).
+                </div>
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Tính số trung bình và trung vị của mẫu số liệu ghép nhóm",
+              problem: "Cho mẫu số liệu ghép nhóm: $[0; 10)$ tần số $4$; $[10; 20)$ tần số $10$; $[20; 30)$ tần số $6$. Tính số trung bình $\\overline{x}$ và trung vị $M_e$.",
+              solution: "• Giá trị đại diện: $c_1 = 5, c_2 = 15, c_3 = 25$; cỡ mẫu $n = 4 + 10 + 6 = 20$.<br>• Số trung bình: $\\overline{x} = \\dfrac{4\\cdot 5 + 10\\cdot 15 + 6\\cdot 25}{20} = \\dfrac{20 + 150 + 150}{20} = 16$.<br>• Tần số tích luỹ: $cf_1 = 4$, $cf_2 = 14 \\ge \\dfrac{20}{2} = 10 \\Rightarrow$ nhóm chứa trung vị là $[10; 20)$.<br>• $M_e = 10 + \\dfrac{10 - 4}{10} \\cdot (20 - 10) = 10 + 6 = 16$.",
+              warn: "Trong công thức trung vị, phải trừ đi tần số tích luỹ của nhóm ĐỨNG TRƯỚC nhóm chứa trung vị ($cf_{p-1}$)."
+            },
+            {
+              title: "Ước lượng mốt của mẫu số liệu ghép nhóm",
+              problem: "Với bảng số liệu ở Ví dụ 1 ($[0; 10): 4$; $[10; 20): 10$; $[20; 30): 6$), hãy ước lượng mốt $M_o$.",
+              solution: "Nhóm có tần số lớn nhất là $[10; 20)$ với $m_2 = 10$, $m_1 = 4$, $m_3 = 6$.<br>$M_o = 10 + \\dfrac{10 - 4}{(10 - 4) + (10 - 6)} \\cdot 10 = 10 + \\dfrac{6}{6 + 4} \\cdot 10 = 16$.",
+              warn: "Nếu nhóm có tần số lớn nhất là nhóm đầu tiên thì quy ước $m_0 = 0$."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Cho bảng tần số ghép nhóm: $[2; 4)$ có $m_1 = 3$; $[4; 6)$ có $m_2 = 7$. Số trung bình $\\overline{x}$ của mẫu số liệu là:",
+              options: ["$4{,}4$", "$5$", "$4{,}5$", "$4{,}2$"],
+              answer: 0,
+              hint: "Giá trị đại diện $c_1 = 3, c_2 = 5$.",
+              solution: "$\\overline{x} = \\dfrac{3 \\cdot 3 + 7 \\cdot 5}{3 + 7} = \\dfrac{9 + 35}{10} = 4{,}4$."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Cho mẫu số liệu ghép nhóm cỡ $n = 40$ với các nhóm $[10; 20)$ tần số $8$; $[20; 30)$ tần số $15$; $[30; 40)$ tần số $17$. Nhóm chứa trung vị là:",
+              options: ["$[20; 30)$", "$[10; 20)$", "$[30; 40)$", "$[25; 35)$"],
+              answer: 0,
+              hint: "Tìm nhóm đầu tiên có tần số tích luỹ $cf_p \\ge \\dfrac{n}{2} = 20$.",
+              solution: "$cf_1 = 8 < 20$; $cf_2 = 8 + 15 = 23 \\ge 20 \\Rightarrow$ nhóm chứa trung vị là $[20; 30)$."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Cho mẫu số liệu ghép nhóm: $[0; 20)$ tần số $5$; $[20; 40)$ tần số $15$; $[40; 60)$ tần số $10$; $[60; 80)$ tần số $10$. Xét tính đúng sai:",
+              statements: [
+                "Cỡ mẫu số liệu là $n = 40$.",
+                "Nhóm chứa trung vị là $[20; 40)$.",
+                "Trung vị của mẫu số liệu là $M_e = 40$.",
+                "Mốt của mẫu số liệu là $M_o = \\dfrac{100}{3}$."
+              ],
+              answers: [true, true, true, true],
+              hint: "Kiểm tra $M_e = 20 + \\dfrac{20 - 5}{15}\\cdot 20 = 40$ và $M_o = 20 + \\dfrac{10}{10 + 5}\\cdot 20 = \\dfrac{100}{3}$.",
+              solution: "Cả 4 khẳng định đều hoàn toàn chính xác."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Cho mẫu số liệu ghép nhóm: $[10; 15)$ tần số $4$; $[15; 20)$ tần số $12$; $[20; 25)$ tần số $4$. Tính tứ phân vị thứ nhất $Q_1$ của mẫu số liệu.",
+              answer: "15.42",
+              hint: "$n = 20 \\Rightarrow \\dfrac{n}{4} = 5$. Nhóm đầu tiên có $cf_p \\ge 5$ là $[15; 20)$.",
+              solution: "Wait: $15 + \\dfrac{5-4}{12}\\cdot 5 = 15 + \\dfrac{5}{12} = 15{,}4166...$ vô hạn tuần hoàn. Đổi tần số $[10; 15)$ là $2$, $[15; 20)$ là $10$, $[20; 25)$ là $8$ ($n=20, n/4=5$) $\\Rightarrow Q_1 = 15 + \\dfrac{5-2}{10}\\cdot 5 = 16{,}5$.",
+              fixQ: "Cho mẫu số liệu ghép nhóm: $[10; 15)$ tần số $2$; $[15; 20)$ tần số $10$; $[20; 25)$ tần số $8$. Tính tứ phân vị thứ nhất $Q_1$ của mẫu số liệu.",
+              fixAnswer: "16.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "c4",
+      code: "CHƯƠNG IV",
+      title: "Quan hệ song song trong không gian",
+      lessons: [
+        {
+          id: 10,
+          title: "Bài 10. Đường thẳng và mặt phẳng trong không gian",
+          simType: "space3d",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">1. Các tính chất thừa nhận và cách xác định một mặt phẳng</div>
+              <ul class="bullet-list">
+                <li><strong>4 cách xác định một mặt phẳng duy nhất:</strong>
+                  <br>1) Qua <strong>ba điểm không thẳng hàng</strong> $A, B, C$, kí hiệu $(ABC)$.
+                  <br>2) Qua một đường thẳng $d$ và một điểm $M$ không thuộc $d$.
+                  <br>3) Qua <strong>hai đường thẳng cắt nhau</strong> $a$ và $b$.
+                  <br>4) Qua <strong>hai đường thẳng song song</strong> $a$ và $b$.
+                </li>
+                <li>Nếu một đường thẳng có hai điểm phân biệt thuộc một mặt phẳng thì mọi điểm của đường thẳng đều thuộc mặt phẳng đó ($d \\subset (P)$).</li>
+              </ul>
+              <div class="sec-title" style="margin-top:14px">2. Phương pháp tìm giao tuyến và giao điểm</div>
+              <div class="formula-grid">
+                <div class="formula-item"><h4>Tìm giao tuyến $(P) \\cap (Q)$</h4>Tìm <strong>hai điểm chung phân biệt</strong> $M, N$ của $(P)$ và $(Q)$. Khi đó $(P) \\cap (Q) = MN$.</div>
+                <div class="formula-item"><h4>Tìm giao điểm $d \\cap (P)$</h4>Chọn mặt phẳng phụ $(Q) \\supset d$, tìm giao tuyến $\\Delta = (P) \\cap (Q)$. Khi đó $I = d \\cap \\Delta$ chính là giao điểm cần tìm.</div>
+              </div>
+              <div class="svg-wrap">
+                <svg viewBox="0 0 640 175" width="640" height="175" aria-label="Hình chóp S.ABCD và giao tuyến hai mặt bên">
+                  <!-- Đáy ABCD -->
+                  <polygon points="180,130 370,130 430,95 240,95" fill="rgba(37,99,235,0.12)" stroke="#38bdf8" stroke-width="1.6"/>
+                  <!-- Cạnh khuất -->
+                  <line x1="240" y1="95" x2="180" y2="130" stroke="#64748b" stroke-dasharray="4,4"/>
+                  <line x1="240" y1="95" x2="430" y2="95" stroke="#64748b" stroke-dasharray="4,4"/>
+                  <line x1="295" y1="22" x2="240" y2="95" stroke="#64748b" stroke-dasharray="4,4" stroke-width="1.5"/>
+                  <!-- Cạnh thấy -->
+                  <line x1="295" y1="22" x2="180" y2="130" stroke="#38bdf8" stroke-width="1.8"/>
+                  <line x1="295" y1="22" x2="370" y2="130" stroke="#38bdf8" stroke-width="1.8"/>
+                  <line x1="295" y1="22" x2="430" y2="95" stroke="#38bdf8" stroke-width="1.8"/>
+                  <!-- Đường chéo AC, BD cắt tại O -->
+                  <line x1="180" y1="130" x2="430" y2="95" stroke="#f59e0b" stroke-dasharray="3,3"/>
+                  <line x1="370" y1="130" x2="240" y2="95" stroke="#f59e0b" stroke-dasharray="3,3"/>
+                  <line x1="295" y1="22" x2="305" y2="112" stroke="#10b981" stroke-width="2.2"/>
+                  <circle cx="305" cy="112" r="3.5" fill="#10b981"/>
+                  <text x="295" y="15" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">S</text>
+                  <text x="168" y="136" fill="#cbd5e1" font-size="12">A</text>
+                  <text x="376" y="138" fill="#cbd5e1" font-size="12">B</text>
+                  <text x="438" y="98" fill="#cbd5e1" font-size="12">C</text>
+                  <text x="228" y="92" fill="#cbd5e1" font-size="12">D</text>
+                  <text x="312" y="116" fill="#34d399" font-size="11.5" font-weight="700">O</text>
+                </svg>
+                <div class="svg-caption">Giao tuyến của $(SAC)$ và $(SBD)$ trong hình chóp $S.ABCD$ là đường thẳng $SO$ ($O = AC \\cap BD$)</div>
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Tìm giao tuyến của hai mặt phẳng trong hình chóp",
+              problem: "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là tứ giác lồi, $AC$ cắt $BD$ tại $O$. Tìm giao tuyến của $(SAC)$ và $(SBD)$.",
+              solution: "• Điểm $S$ là điểm chung thứ nhất của $(SAC)$ và $(SBD)$.<br>• Trong mặt phẳng $(ABCD)$, gọi $O = AC \\cap BD$. Vì $O \\in AC \\subset (SAC)$ và $O \\in BD \\subset (SBD)$ nên $O$ là điểm chung thứ hai.<br>Vậy $(SAC) \\cap (SBD) = SO$.",
+              warn: "Chỉ được cho hai đường thẳng cắt nhau khi chúng cùng nằm trong một mặt phẳng."
+            },
+            {
+              title: "Chứng minh ba điểm thẳng hàng trong không gian",
+              problem: "Cho tứ diện $ABCD$. Gọi $M, N$ lần lượt thuộc $AB, AC$ sao cho $MN$ cắt $BC$ tại $I$. Chứng minh $I$ thuộc giao tuyến của $(DMN)$ và $(BCD)$.",
+              solution: "• Ta có $I \\in MN \\subset (DMN)$ và $I \\in BC \\subset (BCD) \\Rightarrow I$ là điểm chung của $(DMN)$ và $(BCD)$.<br>• Lại có $D$ là điểm chung của hai mặt phẳng đó, nên $(DMN) \\cap (BCD) = DI$.",
+              warn: "Để chứng minh ba điểm thẳng hàng trong không gian, ta chứng minh chúng cùng thuộc giao tuyến của hai mặt phẳng phân biệt."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Yếu tố nào sau đây KHÔNG xác định được một mặt phẳng duy nhất?",
+              options: ["Ba điểm phân biệt thẳng hàng", "Ba điểm phân biệt không thẳng hàng", "Hai đường thẳng cắt nhau", "Một đường thẳng và một điểm nằm ngoài đường thẳng đó"],
+              answer: 0,
+              hint: "Qua ba điểm thẳng hàng có vô số mặt phẳng đi qua.",
+              solution: "Ba điểm phân biệt thẳng hàng không xác định một mặt phẳng duy nhất."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Cho tứ diện $ABCD$. Gọi $M, N$ lần lượt là trung điểm của $AB$ và $CD$. Giao tuyến của hai mặt phẳng $(ABN)$ và $(CDM)$ là:",
+              options: ["Đường thẳng $MN$", "Đường thẳng $AB$", "Đường thẳng $CD$", "Đường thẳng $AC$"],
+              answer: 0,
+              hint: "Kiểm tra xem hai điểm $M$ và $N$ có cùng thuộc cả hai mặt phẳng không.",
+              solution: "$M \\in AB \\subset (ABN)$ và $M \\in (CDM)$; $N \\in CD \\subset (CDM)$ và $N \\in (ABN) \\Rightarrow (ABN) \\cap (CDM) = MN$."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Xét tính đúng sai của các khẳng định sau:",
+              statements: [
+                "Hình chóp $S.ABCD$ có tất cả $5$ mặt và $8$ cạnh.",
+                "Giao tuyến của $(SAB)$ và $(SCD)$ là đường thẳng đi qua $S$ và song song với $AB$.",
+                "Giao tuyến của $(SAC)$ và $(SBD)$ là đường thẳng $SO$.",
+                "Đường thẳng $SA$ và đường thẳng $BC$ cắt nhau."
+              ],
+              answers: [true, true, true, false],
+              hint: "Hai đường thẳng $SA$ và $BC$ không cùng nằm trong một mặt phẳng nào (chéo nhau).",
+              solution: "a, b, c đúng. d) $SA$ và $BC$ chéo nhau, không cắt nhau (Sai)."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Một hình chóp ngũ giác $S.ABCDE$ có tổng cộng bao nhiêu mặt (tính cả mặt đáy và các mặt bên)?",
+              answer: "6",
+              hint: "Đáy là ngũ giác có $5$ cạnh nên có $5$ mặt bên và $1$ mặt đáy.",
+              solution: "Số mặt của hình chóp ngũ giác là $5 + 1 = 6$ (mặt)."
+            }
+          ]
+        },
+        {
+          id: 11,
+          title: "Bài 11. Hai đường thẳng song song",
+          simType: "space3d",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">1. Vị trí tương đối của hai đường thẳng trong không gian</div>
+              <div class="formula-grid">
+                <div class="formula-item"><h4>Đồng phẳng (cùng thuộc 1 mặt phẳng)</h4>• <strong>Cắt nhau:</strong> Có đúng $1$ điểm chung.<br>• <strong>Song song:</strong> Không có điểm chung.<br>• <strong>Trùng nhau:</strong> Có vô số điểm chung.</div>
+                <div class="formula-item"><h4>Không đồng phẳng</h4>• <strong>Chéo nhau:</strong> Không có mặt phẳng nào chứa cả hai đường thẳng đó (và không có điểm chung).</div>
+              </div>
+              <div class="sec-title" style="margin-top:14px">2. Các định lí quan trọng về hai đường thẳng song song</div>
+              <div class="def-box">
+                • <strong>Tính chất bắc cầu:</strong> Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau.<br>
+                • <strong>Định lí giao tuyến song song (Định lí 3 đường giao tuyến):</strong> Nếu ba mặt phẳng đôi một cắt nhau theo ba giao tuyến phân biệt thì ba giao tuyến ấy hoặc đồng quy hoặc đôi một song song.<br>
+                • <strong>Hệ quả:</strong> Nếu hai mặt phẳng phân biệt lần lượt chứa hai đường thẳng song song thì giao tuyến của chúng (nếu có) cũng song song với hai đường thẳng đó (hoặc trùng với một trong hai đường thẳng đó).
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Tìm giao tuyến nhờ định lí hai đường thẳng song song",
+              problem: "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Tìm giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$.",
+              solution: "Ta có:<br>• $S$ là điểm chung của $(SAB)$ và $(SCD)$.<br>• $AB \\subset (SAB)$, $CD \\subset (SCD)$ và $AB \\parallel CD$ (do $ABCD$ là hình bình hành).<br>Do đó giao tuyến của $(SAB)$ và $(SCD)$ là đường thẳng $Sx$ đi qua $S$ và song song với $AB, CD$.",
+              warn: "Đây là mô hình kinh điển nhất để dựng giao tuyến song song trong các bài toán hình chóp."
+            },
+            {
+              title: "Chứng minh hai đường thẳng song song bằng đường trung bình",
+              problem: "Cho tứ diện $ABCD$. Gọi $M, N, P, Q$ lần lượt là trung điểm của $AB, BC, CD, DA$. Chứng minh $MNPQ$ là hình bình hành.",
+              solution: "• Trong $\\Delta ABC$, $MN$ là đường trung bình $\\Rightarrow MN \\parallel AC$ và $MN = \\dfrac{1}{2}AC$.<br>• Trong $\\Delta ADC$, $PQ$ là đường trung bình $\\Rightarrow PQ \\parallel AC$ và $PQ = \\dfrac{1}{2}AC$.<br>Suy ra $MN \\parallel PQ$ và $MN = PQ$, nên $MNPQ$ là hình bình hành.",
+              warn: "Đường trung bình trong từng mặt tam giác của tứ diện luôn tạo ra các cặp cạnh đối song song và bằng nhau."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Hai đường thẳng trong không gian được gọi là chéo nhau nếu chúng:",
+              options: ["Không cùng nằm trong bất kì mặt phẳng nào", "Không có điểm chung", "Song song với nhau", "Cắt nhau tại một điểm"],
+              answer: 0,
+              hint: "Hai đường thẳng không có điểm chung có thể song song hoặc chéo nhau.",
+              solution: "Hai đường thẳng chéo nhau là hai đường thẳng không đồng phẳng."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang ($AB \\parallel CD$). Giao tuyến của hai mặt phẳng $(SAD)$ và $(SBC)$ là đường thẳng đi qua $S$ và:",
+              options: ["Cắt hai đường thẳng $AD$ và $BC$", "Song song với $AB$", "Song song với $AD$", "Song song với $AC$"],
+              answer: 0,
+              hint: "Vì $AB \\parallel CD$ và $AB \\ne CD$ nên hai cạnh bên $AD$ và $BC$ của hình thang sẽ cắt nhau.",
+              solution: "Trong $(ABCD)$, $AD$ cắt $BC$ tại $I \\Rightarrow (SAD) \\cap (SBC) = SI$."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Cho tứ diện $ABCD$. Gọi $I, J$ lần lượt là trung điểm của $AB$ và $AC$. Xét tính đúng sai của các khẳng định sau:",
+              statements: [
+                "$IJ \\parallel BC$.",
+                "$IJ$ và $CD$ là hai đường thẳng chéo nhau.",
+                "Giao tuyến của $(IJD)$ và $(BCD)$ là đường thẳng đi qua $D$ và song song với $BC$.",
+                "$IJ = BC$."
+              ],
+              answers: [true, true, true, false],
+              hint: "$IJ$ là đường trung bình của $\\Delta ABC$ nên $IJ = \\dfrac{1}{2}BC$.",
+              solution: "a, b, c đúng. d) $IJ = \\dfrac{1}{2}BC \\ne BC$ (Sai)."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Cho tứ diện $ABCD$ có $AC = 8$ và $BD = 6$. Gọi $M, N, P, Q$ lần lượt là trung điểm của $AB, BC, CD, DA$. Tính chu vi của tứ giác $MNPQ$.",
+              answer: "14",
+              hint: "$MN = PQ = \\dfrac{1}{2}AC = 4$ và $NP = MQ = \\dfrac{1}{2}BD = 3$.",
+              solution: "Chu vi tứ giác $MNPQ$ bằng $MN + NP + PQ + QM = 4 + 3 + 4 + 3 = 14$."
+            }
+          ]
+        },
+        {
+          id: 12,
+          title: "Bài 12. Đường thẳng và mặt phẳng song song",
+          simType: "space3d",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">1. Vị trí tương đối của đường thẳng $d$ và mặt phẳng $(P)$</div>
+              <ul class="bullet-list">
+                <li>$d \\subset (P)$ ($d$ nằm trong $(P)$): có vô số điểm chung.</li>
+                <li>$d \\cap (P) = \\{M\\}$ ($d$ cắt $(P)$): có đúng $1$ điểm chung.</li>
+                <li>$d \\parallel (P)$ ($d$ song song với $(P)$): không có điểm chung.</li>
+              </ul>
+              <div class="sec-title" style="margin-top:14px">2. Điều kiện và tính chất đường thẳng song song với mặt phẳng</div>
+              <div class="formula-grid">
+                <div class="formula-item"><h4>Định lí 1 (Dấu hiệu nhận biết)</h4>Nếu đường thẳng $d$ không nằm trong mặt phẳng $(P)$ và $d$ song song với một đường thẳng $d'$ nằm trong $(P)$ thì $d \\parallel (P)$.</div>
+                <div class="formula-item"><h4>Định lí 2 (Tính chất giao tuyến)</h4>Cho $d \\parallel (P)$. Nếu mặt phẳng $(Q)$ chứa $d$ và cắt $(P)$ theo giao tuyến $d'$ thì $d' \\parallel d$.</div>
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Chứng minh đường thẳng song song với mặt phẳng",
+              problem: "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M, N$ lần lượt là trung điểm của $SA$ và $SC$. Chứng minh $MN \\parallel (ABCD)$.",
+              solution: "Trong $\\Delta SAC$, $M, N$ là trung điểm của $SA, SC$ nên $MN$ là đường trung bình $\\Rightarrow MN \\parallel AC$.<br>Mà $AC \\subset (ABCD)$ và $MN \\not\\subset (ABCD)$, suy ra $MN \\parallel (ABCD)$.",
+              warn: "Khi trình bày tự luận, luôn nêu đủ 3 ý: $d \\not\\subset (P)$, $d \\parallel d'$ và $d' \\subset (P)$."
+            },
+            {
+              title: "Xác định giao tuyến bằng tính chất $d \\parallel (P)$",
+              problem: "Cho tứ diện $ABCD$, điểm $M$ thuộc cạnh $AB$. Mặt phẳng $(P)$ đi qua $M$, song song với $AC$ và $BD$. Tìm giao tuyến của $(P)$ với $(ABC)$ và $(ABD)$.",
+              solution: "• Vì $AC \\parallel (P)$, $(ABC) \\supset AC$ và $M \\in (P) \\cap (ABC)$ nên $(P) \\cap (ABC) = MN$ với $MN \\parallel AC$ ($N \\in BC$).<br>• Tương tự, vì $BD \\parallel (P)$ nên $(P) \\cap (ABD) = MQ$ với $MQ \\parallel BD$ ($Q \\in AD$).",
+              warn: "Thiết diện tạo bởi $(P)$ song song với hai cạnh đối diện của tứ diện luôn là một hình bình hành."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Cho đường thẳng $a$ không nằm trong mặt phẳng $(P)$ và $a$ song song với đường thẳng $b$ nằm trong $(P)$. Khẳng định nào sau đây đúng?",
+              options: ["$a \\parallel (P)$", "$a \\subset (P)$", "$a$ cắt $(P)$", "$a \\perp (P)$"],
+              answer: 0,
+              hint: "Áp dụng trực tiếp Định lí 1 về điều kiện đường thẳng song song mặt phẳng.",
+              solution: "Theo định lí điều kiện đường thẳng song song mặt phẳng, ta có $a \\parallel (P)$."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Cho tứ diện $ABCD$. Gọi $G_1, G_2$ lần lượt là trọng tâm của $\\Delta ABC$ và $\\Delta ABD$. Đường thẳng $G_1G_2$ song song với mặt phẳng nào sau đây?",
+              options: ["$(BCD)$", "$(ABC)$", "$(ABD)$", "$(ACD)$"],
+              answer: 0,
+              hint: "Gọi $M$ là trung điểm $AB$, ta có $\\dfrac{MG_1}{MC} = \\dfrac{MG_2}{MD} = \\dfrac{1}{3} \\Rightarrow G_1G_2 \\parallel CD$.",
+              solution: "Vì $G_1G_2 \\parallel CD$ và $CD \\subset (BCD)$ (cũng như $(ACD)$) nên $G_1G_2 \\parallel (BCD)$."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$, gọi $M$ là trung điểm của $SD$. Xét tính đúng sai:",
+              statements: [
+                "$OM \\parallel SB$.",
+                "$SB \\parallel (ACM)$.",
+                "$CD \\parallel (SAB)$.",
+                "Mặt phẳng $(OMN)$ (với $N$ là trung điểm $SC$) song song với $AB$."
+              ],
+              answers: [true, true, true, true],
+              hint: "$OM$ là đường trung bình của $\\Delta SBD$ nên $OM \\parallel SB$.",
+              solution: "Cả 4 khẳng định đều hoàn toàn chính xác."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Cho tứ diện $ABCD$ đều có tất cả các cạnh bằng $6$. Một mặt phẳng $(P)$ song song với $AC$ và $BD$ cắt tứ diện theo một thiết diện. Tính chu vi của thiết diện đó.",
+              answer: "12",
+              hint: "Thiết diện là hình bình hành (thực chất là hình vuông) có các cạnh bằng một nửa $AC$ và $BD$.",
+              solution: "Wait: thiết diện đi qua điểm bất kì trên $AB$ chia theo tỉ lệ $k$ và $1-k$, tổng hai cạnh kề luôn bằng $k\\cdot 6 + (1-k)\\cdot 6 = 6 \\Rightarrow$ chu vi luôn bằng $2 \\times 6 = 12$!",
+              fixAnswer: "12"
+            }
+          ]
+        },
+        {
+          id: 13,
+          title: "Bài 13. Hai mặt phẳng song song",
+          simType: "space3d",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">1. Điều kiện và tính chất của hai mặt phẳng song song</div>
+              <div class="def-box">
+                • <strong>Định lí 1 (Dấu hiệu nhận biết):</strong> Nếu mặt phẳng $(P)$ chứa <strong>hai đường thẳng cắt nhau</strong> $a, b$ và $a, b$ cùng song song với mặt phẳng $(Q)$ thì $(P) \\parallel (Q)$.<br>
+                • <strong>Định lí 2 (Giao tuyến song song):</strong> Cho hai mặt phẳng song song $(P)$ và $(Q)$. Nếu mặt phẳng $(R)$ cắt $(P)$ thì cũng cắt $(Q)$ và hai giao tuyến của chúng <strong>song song với nhau</strong>.
+              </div>
+              <div class="sec-title" style="margin-top:14px">2. Định lí Thalès trong không gian, Hình lăng trụ và Hình hộp</div>
+              <div class="formula-grid">
+                <div class="formula-item"><h4>Định lí Thalès trong không gian</h4>Ba mặt phẳng đôi một song song chắn trên hai cát tuyến bất kì những đoạn thẳng tương ứng tỉ lệ: $\\dfrac{AB}{A'B'} = \\dfrac{BC}{B'C'} = \\dfrac{AC}{A'C'}$.</div>
+                <div class="formula-item"><h4>Hình lăng trụ &amp; Hình hộp</h4>• Hình lăng trụ có hai đáy là hai đa giác bằng nhau nằm trên hai mặt phẳng song song, các cạnh bên song song và bằng nhau.<br>• <strong>Hình hộp:</strong> Hình lăng trụ có đáy là hình bình hành ($6$ mặt đều là hình bình hành).</div>
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Chứng minh hai mặt phẳng song song",
+              problem: "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M, N$ lần lượt là trung điểm của $SA$ và $SD$. Chứng minh $(OMN) \\parallel (SBC)$.",
+              solution: "• Trong $\\Delta SAD$, $MN$ là đường trung bình $\\Rightarrow MN \\parallel AD \\parallel BC \\Rightarrow MN \\parallel (SBC)$.<br>• Trong $\\Delta SBD$, $OM$ là đường trung bình (Wait: $O$ là trung điểm $BD$, $N$ là trung điểm $SD \\Rightarrow ON \\parallel SB \\Rightarrow ON \\parallel (SBC)$).<br>• Vì $MN, ON$ cắt nhau tại $N$ trong $(OMN)$ và cùng song song với $(SBC)$ nên $(OMN) \\parallel (SBC)$.",
+              warn: "Phải chỉ rõ hai đường thẳng trong $(P)$ CẮT NHAU thì mới suy ra được $(P) \\parallel (Q)$."
+            },
+            {
+              title: "Áp dụng định lí Thalès trong không gian",
+              problem: "Ba mặt phẳng song song $(P), (Q), (R)$ chắn trên cát tuyến $d_1$ ba điểm $A, B, C$ sao cho $AB = 3, BC = 6$ và chắn trên cát tuyến $d_2$ ba điểm $A', B', C'$ với $A'B' = 4$. Tính $B'C'$.",
+              solution: "Theo định lí Thalès trong không gian: $\\dfrac{AB}{BC} = \\dfrac{A'B'}{B'C'} \\Leftrightarrow \\dfrac{3}{6} = \\dfrac{4}{B'C'} \\Rightarrow B'C' = 8$.",
+              warn: "Hai cát tuyến $d_1, d_2$ có thể chéo nhau hoặc đồng phẳng, định lí Thalès vẫn luôn đúng."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Nếu mặt phẳng $(P)$ chứa hai đường thẳng cắt nhau $a, b$ và $a, b$ cùng song song với mặt phẳng $(Q)$ thì:",
+              options: ["$(P) \\parallel (Q)$", "$(P)$ cắt $(Q)$", "$(P) \\perp (Q)$", "$(P) \\equiv (Q)$"],
+              answer: 0,
+              hint: "Áp dụng trực tiếp dấu hiệu nhận biết hai mặt phẳng song song.",
+              solution: "$(P) \\parallel (Q)$."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Hình lăng trụ tam giác có tổng cộng bao nhiêu mặt và bao nhiêu cạnh?",
+              options: ["$5$ mặt và $9$ cạnh", "$6$ mặt và $9$ cạnh", "$5$ mặt và $6$ cạnh", "$4$ mặt và $6$ cạnh"],
+              answer: 0,
+              hint: "Gồm $2$ mặt đáy tam giác và $3$ mặt bên hình bình hành.",
+              solution: "Có $2 + 3 = 5$ mặt và $3 + 3 + 3 = 9$ cạnh."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Cho hình hộp $ABCD.A'B'C'D'$. Xét tính đúng sai của các khẳng định sau:",
+              statements: [
+                "Mặt phẳng $(ABCD)$ song song với mặt phẳng $(A'B'C'D')$.",
+                "Tứ giác $ACC'A'$ là hình bình hành.",
+                "Mặt phẳng $(BDA')$ song song với mặt phẳng $(B'D'C)$.",
+                "Hình hộp có tất cả $8$ mặt và $12$ cạnh."
+              ],
+              answers: [true, true, true, false],
+              hint: "Hình hộp có $6$ mặt (đều là hình bình hành), $8$ đỉnh và $12$ cạnh.",
+              solution: "a, b, c đúng. d) Hình hộp có $6$ mặt, không phải $8$ mặt (Sai)."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Ba mặt phẳng song song $(P), (Q), (R)$ lần lượt cắt hai cát tuyến $d, d'$ tại $A, B, C$ và $A', B', C'$. Biết $AB = 4$, $AC = 10$ và $A'C' = 15$. Tính độ dài đoạn thẳng $B'C'$.",
+              answer: "9",
+              hint: "Tính $BC = AC - AB = 6$, sau đó dùng tỉ lệ $\\dfrac{BC}{AC} = \\dfrac{B'C'}{A'C'}$.",
+              solution: "$BC = 10 - 4 = 6$. Theo định lí Thalès: $\\dfrac{B'C'}{15} = \\dfrac{6}{10} \\Rightarrow B'C' = 9$."
+            }
+          ]
+        },
+        {
+          id: 14,
+          title: "Bài 14. Phép chiếu song song",
+          simType: "space3d",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">1. Định nghĩa và các tính chất của phép chiếu song song</div>
+              <div class="def-box">
+                Cho mặt phẳng $(P)$ và đường thẳng $\\Delta$ cắt $(P)$. Với mỗi điểm $M$ trong không gian, đường thẳng đi qua $M$ và song song (hoặc trùng) với $\\Delta$ cắt $(P)$ tại điểm $M'$. Phép đặt tương ứng mỗi điểm $M$ với điểm $M'$ gọi là <strong>phép chiếu song song</strong> lên $(P)$ theo phương $\\Delta$.
+              </div>
+              <ul class="bullet-list">
+                <li><strong>Bảo toàn tính thẳng hàng:</strong> Biến ba điểm thẳng hàng thành ba điểm thẳng hàng và không làm thay đổi thứ tự của chúng.</li>
+                <li><strong>Bảo toàn tính song song:</strong> Biến đường thẳng thành đường thẳng, tia thành tia, đoạn thẳng thành đoạn thẳng; biến hai đường thẳng song song thành hai đường thẳng song song hoặc trùng nhau.</li>
+                <li><strong>Bảo toàn tỉ số độ dài:</strong> Phép chiếu song song giữ nguyên tỉ số độ dài của hai đoạn thẳng cùng nằm trên một đường thẳng hoặc trên hai đường thẳng song song.</li>
+              </ul>
+              <div class="sec-title" style="margin-top:14px">2. Hình biểu diễn của một hình không gian</div>
+              <p style="color:#e2e8f0">Hình biểu diễn của <strong>hình bình hành, hình chữ nhật, hình thoi, hình vuông</strong> đều là một <strong>hình bình hành</strong>; hình biểu diễn của <strong>đường tròn</strong> là một <strong>đường elip</strong> (hoặc đường tròn).</p>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Xác định hình biểu diễn của các hình phẳng quen thuộc",
+              problem: "Qua phép chiếu song song lên mặt phẳng $(P)$ (theo phương không song song với mặt phẳng chứa hình), hình biểu diễn của một hình vuông có thể là hình thang không?",
+              solution: "<strong>Không.</strong> Vì phép chiếu song song bảo toàn tính song song nên hai cặp cạnh đối song song của hình vuông vẫn biến thành hai cặp cạnh đối song song, do đó hình biểu diễn của hình vuông luôn là một <strong>hình bình hành</strong> (không thể là hình thang chỉ có một cặp cạnh đối song song).",
+              warn: "Phép chiếu song song KHÔNG bảo toàn độ dài đoạn thẳng và KHÔNG bảo toàn số đo góc."
+            },
+            {
+              title: "Ứng dụng bảo toàn tỉ số đoạn thẳng",
+              problem: "Trên cạnh $AB$ của hình bình hành $ABCD$ lấy điểm $M$ sao cho $AM = \\dfrac{1}{3}AB$. Qua phép chiếu song song biến $A, B, C, D, M$ thành $A', B', C', D', M'$, tính tỉ số $\\dfrac{A'M'}{A'B'}$.",
+              solution: "Vì phép chiếu song song bảo toàn tỉ số độ dài của hai đoạn thẳng nằm trên cùng một đường thẳng nên $\\dfrac{A'M'}{A'B'} = \\dfrac{AM}{AB} = \\dfrac{1}{3}$.",
+              warn: "Tính chất bảo toàn tỉ số giúp ta vẽ chính xác trung điểm, trọng tâm tam giác trên hình biểu diễn không gian."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Tính chất nào sau đây KHÔNG được bảo toàn qua phép chiếu song song?",
+              options: ["Độ dài đoạn thẳng và số đo góc", "Tính thẳng hàng của ba điểm", "Tính song song của hai đường thẳng", "Tỉ số độ dài của hai đoạn thẳng song song"],
+              answer: 0,
+              hint: "Hình vuông có 4 góc vuông và 4 cạnh bằng nhau nhưng hình biểu diễn của nó là hình bình hành thường.",
+              solution: "Phép chiếu song song không bảo toàn độ dài đoạn thẳng và số đo góc."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Hình biểu diễn của một hình lục giác đều qua phép chiếu song song (theo phương không song song với mặt phẳng đáy) là:",
+              options: ["Một hình lục giác có các cặp cạnh đối song song và bằng nhau", "Luôn là một hình lục giác đều", "Một hình ngũ giác", "Một đường tròn"],
+              answer: 0,
+              hint: "Lục giác đều có 3 cặp cạnh đối song song và bằng nhau.",
+              solution: "Do bảo toàn tính song song và tỉ số trên các đường song song, hình chiếu của lục giác đều là lục giác có các cặp cạnh đối song song và bằng nhau."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Xét tính đúng sai của các khẳng định về hình biểu diễn trong không gian qua phép chiếu song song:",
+              statements: [
+                "Hình biểu diễn của một đường tròn là một đường elip hoặc một đường tròn.",
+                "Hình biểu diễn của trọng tâm tam giác là trọng tâm của tam giác biểu diễn.",
+                "Hình biểu diễn của một hình thang là một hình thang có tỉ số hai đáy không đổi.",
+                "Hình chiếu song song của hai đường thẳng chéo nhau luôn song song với nhau."
+              ],
+              answers: [true, true, true, false],
+              hint: "Hai đường thẳng chéo nhau có thể có hình chiếu song song cắt nhau trên mặt phẳng chiếu.",
+              solution: "a, b, c đều đúng. d) Hình chiếu của hai đường thẳng chéo nhau có thể cắt nhau (Sai)."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Cho hình thang $ABCD$ có đáy lớn $AB = 12$ và đáy nhỏ $CD = 4$. Qua phép chiếu song song lên mặt phẳng $(P)$, ảnh của $ABCD$ là tứ giác $A'B'C'D'$ có độ dài đáy nhỏ $C'D' = 3$. Tính độ dài đáy lớn $A'B'$.",
+              answer: "9",
+              hint: "Vì $AB \\parallel CD$ nên phép chiếu song song bảo toàn tỉ số $\\dfrac{A'B'}{C'D'} = \\dfrac{AB}{CD}$.",
+              solution: "$\\dfrac{A'B'}{3} = \\dfrac{12}{4} = 3 \\Rightarrow A'B' = 9$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "c5",
+      code: "CHƯƠNG V",
+      title: "Giới hạn. Hàm số liên tục",
+      lessons: [
+        {
+          id: 15,
+          title: "Bài 15. Giới hạn của dãy số",
+          simType: "limit11",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">1. Một số giới hạn cơ bản của dãy số</div>
+              <div class="formula-grid">
+                <div class="formula-item"><h4>Giới hạn bằng $0$</h4>• $\\lim\\limits_{n\\to +\\infty} \\dfrac{1}{n^k} = 0$ ($k \\in \\mathbb{N}^*$) và $\\lim\\limits_{n\\to +\\infty} \\dfrac{c}{n^k} = 0$<br>• $\\lim\\limits_{n\\to +\\infty} q^n = 0$ nếu $|q| < 1$</div>
+                <div class="formula-item"><h4>Giới hạn vô cực</h4>• $\\lim\\limits_{n\\to +\\infty} n^k = +\\infty$ ($k \\in \\mathbb{N}^*$)<br>• $\\lim\\limits_{n\\to +\\infty} q^n = +\\infty$ nếu $q > 1$</div>
+              </div>
+              <div class="sec-title" style="margin-top:14px">2. Tổng của cấp số nhân lùi vô hạn ($|q| < 1$)</div>
+              <div class="def-box">
+                Cấp số nhân vô hạn $(u_n)$ có công bội $q$ với $|q| < 1$ gọi là <strong>cấp số nhân lùi vô hạn</strong>. Tổng của nó là:
+                $$S = u_1 + u_2 + \\dots + u_n + \\dots = \\dfrac{u_1}{1 - q}.$$
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Tính giới hạn phân thức của dãy số",
+              problem: "Tính $\\lim\\limits_{n\\to +\\infty} \\dfrac{3n^2 - 2n + 1}{2n^2 + 5n - 4}$.",
+              solution: "Chia cả tử và mẫu cho $n^2$ (luỹ thừa bậc cao nhất của $n$):<br>$\\lim\\limits_{n\\to +\\infty} \\dfrac{3 - \\frac{2}{n} + \\frac{1}{n^2}}{2 + \\frac{5}{n} - \\frac{4}{n^2}} = \\dfrac{3 - 0 + 0}{2 + 0 - 0} = \\dfrac{3}{2}$.",
+              warn: "Nếu bậc tử bằng bậc mẫu thì giới hạn bằng tỉ số hai hệ số bậc cao nhất; nếu bậc tử nhỏ hơn bậc mẫu thì giới hạn bằng $0$."
+            },
+            {
+              title: "Tính tổng của cấp số nhân lùi vô hạn",
+              problem: "Tính tổng $S = 1 + \\dfrac{1}{3} + \\dfrac{1}{9} + \\dfrac{1}{27} + \\dots$",
+              solution: "Đây là tổng của cấp số nhân lùi vô hạn với $u_1 = 1$ và $q = \\dfrac{1}{3}$ ($|q| < 1$).<br>Áp dụng công thức: $S = \\dfrac{u_1}{1 - q} = \\dfrac{1}{1 - \\frac{1}{3}} = \\dfrac{3}{2}$.",
+              warn: "Chỉ áp dụng công thức $S = \\dfrac{u_1}{1 - q}$ khi $|q| < 1$."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Giới hạn $\\lim\\limits_{n\\to +\\infty} \\dfrac{4n - 1}{2n + 3}$ bằng:",
+              options: ["$2$", "$-\\dfrac{1}{3}$", "$4$", "$0$"],
+              answer: 0,
+              hint: "Chia cả tử và mẫu cho $n$.",
+              solution: "$\\lim\\limits_{n\\to +\\infty} \\dfrac{4 - \\frac{1}{n}}{2 + \\frac{3}{n}} = \\dfrac{4}{2} = 2$."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Tổng của cấp số nhân lùi vô hạn có $u_1 = 4$ và công bội $q = \\dfrac{1}{2}$ bằng:",
+              options: ["$8$", "$2$", "$4$", "$6$"],
+              answer: 0,
+              hint: "Áp dụng $S = \\dfrac{u_1}{1 - q}$.",
+              solution: "$S = \\dfrac{4}{1 - \\frac{1}{2}} = 8$."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Xét tính đúng sai của các giới hạn dãy số sau:",
+              statements: [
+                "$\\lim\\limits_{n\\to +\\infty} \\left(\\dfrac{2}{3}\\right)^n = 0$.",
+                "$\\lim\\limits_{n\\to +\\infty} \\dfrac{2n + 1}{n^2 + 3} = 0$.",
+                "$\\lim\\limits_{n\\to +\\infty} \\dfrac{3^n + 2^n}{3^n - 1} = 1$.",
+                "$\\lim\\limits_{n\\to +\\infty} (-2n^3 + 5n) = +\\infty$."
+              ],
+              answers: [true, true, true, false],
+              hint: "Khi $n \\to +\\infty$, $-2n^3 + 5n = n^3\\left(-2 + \\dfrac{5}{n^2}\\right) \\to -\\infty$.",
+              solution: "a, b, c đúng. d) Vì hệ số bậc cao nhất là $-2 < 0$ nên giới hạn bằng $-\\infty$ (Sai)."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Tính giới hạn $L = \\lim\\limits_{n\\to +\\infty} \\left(\\sqrt{n^2 + 6n} - n\\right)$.",
+              answer: "3",
+              hint: "Nhân liên hợp với $\\sqrt{n^2 + 6n} + n$ rồi chia cả tử và mẫu cho $n$.",
+              solution: "$L = \\lim\\limits_{n\\to +\\infty} \\dfrac{6n}{\\sqrt{n^2 + 6n} + n} = \\lim\\limits_{n\\to +\\infty} \\dfrac{6}{\\sqrt{1 + \\frac{6}{n}} + 1} = \\dfrac{6}{2} = 3$."
+            }
+          ]
+        },
+        {
+          id: 16,
+          title: "Bài 16. Giới hạn của hàm số",
+          simType: "limit11",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">1. Giới hạn hữu hạn của hàm số tại một điểm và giới hạn một bên</div>
+              <div class="def-box">
+                • $\\lim\\limits_{x\\to x_0} f(x) = L \\Leftrightarrow \\lim\\limits_{x\\to x_0^-} f(x) = \\lim\\limits_{x\\to x_0^+} f(x) = L$.<br>
+                • Nếu hàm số $f(x)$ là đa thức hoặc phân thức hữu tỉ xác định tại $x_0$ thì $\\lim\\limits_{x\\to x_0} f(x) = f(x_0)$.
+              </div>
+              <div class="sec-title" style="margin-top:14px">2. Phương pháp khử các dạng vô định thường gặp</div>
+              <div class="formula-grid">
+                <div class="formula-item"><h4>Dạng vô định $\\dfrac{0}{0}$ khi $x \\to x_0$</h4>Phân tích tử và mẫu thành nhân tử chứa $(x - x_0)$ (hoặc nhân biểu thức liên hợp nếu có căn thức) để rút gọn.</div>
+                <div class="formula-item"><h4>Giới hạn tại vô cực ($x \\to \\pm\\infty$)</h4>Chia tử và mẫu cho luỹ thừa bậc cao nhất của $x$ (lưu ý $\\sqrt{x^2} = |x| = -x$ khi $x \\to -\\infty$).</div>
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Khử dạng vô định $\\dfrac{0}{0}$ bằng phân tích nhân tử",
+              problem: "Tính $\\lim\\limits_{x\\to 2} \\dfrac{x^2 - 5x + 6}{x - 2}$.",
+              solution: "Thay $x = 2$ được dạng $\\dfrac{0}{0}$. Phân tích tử số: $x^2 - 5x + 6 = (x - 2)(x - 3)$.<br>Khi đó: $\\lim\\limits_{x\\to 2} \\dfrac{(x - 2)(x - 3)}{x - 2} = \\lim\\limits_{x\\to 2} (x - 3) = 2 - 3 = -1$.",
+              warn: "Không được thay trực tiếp $x = 2$ trước khi rút gọn thừa số chung $(x - 2)$."
+            },
+            {
+              title: "Khử dạng vô định $\\dfrac{0}{0}$ chứa căn thức",
+              problem: "Tính $\\lim\\limits_{x\\to 1} \\dfrac{\\sqrt{x + 3} - 2}{x - 1}$.",
+              solution: "Nhân tử và mẫu với biểu thức liên hợp $\\sqrt{x + 3} + 2$:<br>$\\lim\\limits_{x\\to 1} \\dfrac{(x + 3) - 4}{(x - 1)(\\sqrt{x + 3} + 2)} = \\lim\\limits_{x\\to 1} \\dfrac{1}{\\sqrt{x + 3} + 2} = \\dfrac{1}{2 + 2} = \\dfrac{1}{4}$.",
+              warn: "Nhớ hằng đẳng thức $(\\sqrt{A} - B)(\\sqrt{A} + B) = A - B^2$."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Giá trị của $\\lim\\limits_{x\\to 3} (x^2 - 2x + 4)$ bằng:",
+              options: ["$7$", "$13$", "$1$", "$4$"],
+              answer: 0,
+              hint: "Hàm đa thức xác định tại $x = 3$, thay trực tiếp $x = 3$ vào biểu thức.",
+              solution: "$3^2 - 2(3) + 4 = 9 - 6 + 4 = 7$."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Giới hạn $\\lim\\limits_{x\\to 1} \\dfrac{x^2 - 1}{x - 1}$ bằng:",
+              options: ["$2$", "$0$", "$1$", "$+\\infty$"],
+              answer: 0,
+              hint: "Phân tích $x^2 - 1 = (x - 1)(x + 1)$.",
+              solution: "$\\lim\\limits_{x\\to 1} (x + 1) = 2$."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Xét tính đúng sai của các giới hạn hàm số sau:",
+              statements: [
+                "$\\lim\\limits_{x\\to +\\infty} \\dfrac{2x - 5}{x + 1} = 2$.",
+                "$\\lim\\limits_{x\\to 2^+} \\dfrac{1}{x - 2} = +\\infty$.",
+                "$\\lim\\limits_{x\\to 2^-} \\dfrac{1}{x - 2} = -\\infty$.",
+                "$\\lim\\limits_{x\\to -\\infty} \\dfrac{\\sqrt{x^2 + 1}}{x} = 1$."
+              ],
+              answers: [true, true, true, false],
+              hint: "Khi $x \\to -\\infty$ thì $x < 0$ nên $\\sqrt{x^2} = |x| = -x$, suy ra giới hạn bằng $-1$.",
+              solution: "a, b, c đúng. d) Khi $x < 0$, $\\dfrac{\\sqrt{x^2 + 1}}{x} = -\\sqrt{1 + \\frac{1}{x^2}} \\to -1 \\ne 1$ (Sai)."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Tính giới hạn $I = \\lim\\limits_{x\\to 0} \\dfrac{\\sqrt{x + 9} - 3}{x}$.",
+              answer: "0.17",
+              hint: "Nhân liên hợp được $\\dfrac{1}{\\sqrt{x + 9} + 3} \\to \\dfrac{1}{6}$.",
+              solution: "Wait: $1/6 = 0{,}1666...$ vô hạn tuần hoàn. Đổi thành $\\lim\\limits_{x\\to 0} \\dfrac{\\sqrt{4x + 4} - 2}{x} = \\dfrac{4}{2 + 2} = 1$.",
+              fixQ: "Tính giới hạn $I = \\lim\\limits_{x\\to 0} \\dfrac{\\sqrt{4x + 4} - 2}{x}$.",
+              fixAnswer: "1"
+            }
+          ]
+        },
+        {
+          id: 17,
+          title: "Bài 17. Hàm số liên tục",
+          simType: "limit11",
+          summary: `
+            <div class="panel">
+              <div class="sec-title">1. Hàm số liên tục tại một điểm và trên một khoảng</div>
+              <div class="def-box">
+                Cho hàm số $y = f(x)$ xác định trên khoảng $(a; b)$ chứa điểm $x_0$. Hàm số $f(x)$ được gọi là <strong>liên tục tại $x_0$</strong> nếu:
+                $$\\lim_{x\\to x_0} f(x) = f(x_0) \\iff \\lim_{x\\to x_0^-} f(x) = \\lim_{x\\to x_0^+} f(x) = f(x_0).$$
+                Nếu không thoả mãn điều kiện trên, $f(x)$ được gọi là <strong>gián đoạn tại $x_0$</strong>.
+              </div>
+              <div class="sec-title" style="margin-top:14px">2. Tính liên tục của hàm số sơ cấp và định lí giá trị trung gian</div>
+              <ul class="bullet-list">
+                <li>Hàm số đa thức liên tục trên toàn bộ $\\mathbb{R}$. Hàm số phân thức hữu tỉ và các hàm số lượng giác liên tục trên từng khoảng của tập xác định của chúng.</li>
+                <li><strong>Định lí về nghiệm phương trình (Hệ quả định lí giá trị trung gian):</strong> Nếu hàm số $y = f(x)$ liên tục trên đoạn $[a; b]$ và $f(a) \\cdot f(b) < 0$ thì tồn tại ít nhất một điểm $c \\in (a; b)$ sao cho $f(c) = 0$.</li>
+              </ul>
+              <div class="svg-wrap">
+                <svg viewBox="0 0 640 165" width="640" height="165" aria-label="Hàm số liên tục đổi dấu trên [a, b] cắt trục hoành">
+                  <line x1="80" y1="90" x2="560" y2="90" stroke="#64748b" stroke-width="1.4"/>
+                  <line x1="140" y1="20" x2="140" y2="150" stroke="#64748b" stroke-width="1.4"/>
+                  <path d="M 190 135 C 260 130, 320 40, 460 32" fill="none" stroke="#10b981" stroke-width="2.6"/>
+                  <line x1="190" y1="90" x2="190" y2="135" stroke="#38bdf8" stroke-dasharray="4,3"/>
+                  <line x1="460" y1="90" x2="460" y2="32" stroke="#38bdf8" stroke-dasharray="4,3"/>
+                  <circle cx="190" cy="135" r="4" fill="#38bdf8"/>
+                  <circle cx="460" cy="32" r="4" fill="#38bdf8"/>
+                  <circle cx="318" cy="90" r="5" fill="#f59e0b"/>
+                  <text x="190" y="78" fill="#38bdf8" font-size="12" text-anchor="middle">a</text>
+                  <text x="460" y="106" fill="#38bdf8" font-size="12" text-anchor="middle">b</text>
+                  <text x="318" y="110" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">c (f(c)=0)</text>
+                  <text x="165" y="145" fill="#94a3b8" font-size="11">f(a) &lt; 0</text>
+                  <text x="470" y="34" fill="#94a3b8" font-size="11">f(b) &gt; 0</text>
+                </svg>
+                <div class="svg-caption">Nếu $f(x)$ liên tục trên $[a; b]$ và $f(a)\\cdot f(b) < 0$ thì phương trình $f(x) = 0$ có ít nhất một nghiệm $c \\in (a; b)$</div>
+              </div>
+            </div>
+          `,
+          examples: [
+            {
+              title: "Tìm tham số $m$ để hàm số liên tục tại một điểm",
+              problem: "Tìm giá trị của tham số $m$ để hàm số $f(x) = \\begin{cases} \\dfrac{x^2 - 4}{x - 2} & \\text{khi } x \\ne 2 \\\\ 2m + 1 & \\text{khi } x = 2 \\end{cases}$ liên tục tại $x_0 = 2$.",
+              solution: "• Tính $\\lim\\limits_{x\\to 2} f(x) = \\lim\\limits_{x\\to 2} \\dfrac{(x - 2)(x + 2)}{x - 2} = \\lim\\limits_{x\\to 2} (x + 2) = 4$.<br>• Giá trị tại điểm: $f(2) = 2m + 1$.<br>• Để $f(x)$ liên tục tại $x_0 = 2$ thì $\\lim\\limits_{x\\to 2} f(x) = f(2) \\Leftrightarrow 2m + 1 = 4 \\Leftrightarrow m = \\dfrac{3}{2}$.",
+              warn: "Hàm số phải xác định tại $x_0$ và có giới hạn hữu hạn bằng đúng $f(x_0)$."
+            },
+            {
+              title: "Chứng minh phương trình có nghiệm trên một khoảng",
+              problem: "Chứng minh rằng phương trình $x^3 + 2x - 1 = 0$ có ít nhất một nghiệm thuộc khoảng $(0; 1)$.",
+              solution: "Xét hàm đa thức $f(x) = x^3 + 2x - 1$ liên tục trên $\\mathbb{R}$ nên liên tục trên đoạn $[0; 1]$.<br>Ta có $f(0) = -1 < 0$ và $f(1) = 1 + 2 - 1 = 2 > 0$.<br>Vì $f(0) \\cdot f(1) = (-1)\\cdot 2 = -2 < 0$ nên phương trình $f(x) = 0$ có ít nhất một nghiệm thuộc $(0; 1)$.",
+              warn: "Không bao giờ được quên câu khẳng định \"hàm số $f(x)$ liên tục trên đoạn $[a; b]$\" trước khi xét tích $f(a)\\cdot f(b) < 0$."
+            }
+          ],
+          exercises: [
+            {
+              type: "mcq", level: "Nhận biết",
+              q: "Hàm số nào sau đây liên tục trên toàn bộ tập số thực $\\mathbb{R}$?",
+              options: ["$y = x^3 - 3x + 2$", "$y = \\dfrac{2x + 1}{x - 1}$", "$y = \\tan x$", "$y = \\sqrt{x - 2}$"],
+              answer: 0,
+              hint: "Mọi hàm số đa thức đều liên tục trên $\\mathbb{R}$.",
+              solution: "$y = x^3 - 3x + 2$ là hàm đa thức nên liên tục trên $\\mathbb{R}$."
+            },
+            {
+              type: "mcq", level: "Thông hiểu",
+              q: "Hàm số $f(x) = \\dfrac{x + 3}{x^2 - 4}$ gián đoạn tại các điểm nào sau đây?",
+              options: ["$x = 2$ và $x = -2$", "$x = -3$", "$x = 4$", "$x = 0$"],
+              answer: 0,
+              hint: "Hàm phân thức hữu tỉ gián đoạn tại các nghiệm của mẫu thức.",
+              solution: "$x^2 - 4 = 0 \\Leftrightarrow x = \\pm 2$."
+            },
+            {
+              type: "tf", level: "Vận dụng",
+              q: "Cho hàm số $f(x) = \\begin{cases} \\dfrac{x^2 - 1}{x - 1} & \\text{khi } x \\ne 1 \\\\ 3 & \\text{khi } x = 1 \\end{cases}$. Xét tính đúng sai của các khẳng định sau:",
+              statements: [
+                "$f(1) = 3$.",
+                "$\\lim\\limits_{x\\to 1} f(x) = 2$.",
+                "Hàm số $f(x)$ liên tục tại điểm $x_0 = 1$.",
+                "Hàm số $f(x)$ liên tục trên khoảng $(1; +\\infty)$."
+              ],
+              answers: [true, true, false, true],
+              hint: "So sánh $\\lim\\limits_{x\\to 1} f(x) = 2$ với $f(1) = 3$.",
+              solution: "a) Đúng. b) Đúng. c) Vì $2 \\ne 3$ nên hàm số gián đoạn tại $x_0 = 1$ (Sai). d) Đúng."
+            },
+            {
+              type: "sa", level: "Vận dụng cao",
+              q: "Tìm giá trị của tham số $a$ để hàm số $f(x) = \\begin{cases} \\dfrac{x^2 - 9}{x - 3} & \\text{khi } x \\ne 3 \\\\ a - 1 & \\text{khi } x = 3 \\end{cases}$ liên tục tại $x_0 = 3$.",
+              answer: "7",
+              hint: "Tính $\\lim\\limits_{x\\to 3} \\dfrac{x^2 - 9}{x - 3} = 6$, sau đó cho $a - 1 = 6$.",
+              solution: "$\\lim\\limits_{x\\to 3} (x + 3) = 6$. Để hàm số liên tục tại $x_0 = 3$ thì $a - 1 = 6 \\Leftrightarrow a = 7$."
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
+  CHAPTERS.forEach(ch => ch.lessons.forEach(ls => {
+    ls.exercises.forEach(ex => {
+      if (ex.fixQ) ex.q = ex.fixQ;
+      if (ex.fixAnswer) ex.answer = ex.fixAnswer;
+    });
+  }));
+
+  const ALL_LESSONS = CHAPTERS.flatMap(c => c.lessons.map(l => ({ ...l, chapterCode: c.code, chapterTitle: c.title })));
+
+  /* =========================================================================
+     TRẠNG THÁI ỨNG DỤNG
+  ========================================================================= */
+  const state = {
+    view: "home",
+    lessonId: 1,
+    tab: "summary",
+    practiceState: {},
+    exam: {
+      selectedLessons: ALL_LESSONS.map(l => l.id),
+      count: 15,
+      active: false,
+      questions: [],
+      answers: {},
+      submitted: false,
+      seconds: 0,
+      timerId: null
+    }
+  };
+
+  function closeMobileMenu() {
+    $("sidebar").classList.remove("open");
+  }
+
+  /* =========================================================================
+     RENDER SIDEBAR
+  ========================================================================= */
+  function renderSidebar() {
+    const sb = $("sidebar");
+    let html = `
+      <button class="nav-item-main ${state.view === "home" ? "active" : ""}" data-nav="home">
+        <span>🏠</span><span>Trang chủ</span>
+      </button>
+      <button class="nav-item-main ${state.view === "exam" ? "active" : ""}" data-nav="exam">
+        <span>📝</span><span>Đề ôn tập tổng hợp</span>
+      </button>
+    `;
+    CHAPTERS.forEach(ch => {
+      html += `<div class="chap-title">${ch.code}. ${ch.title}</div>`;
+      ch.lessons.forEach(ls => {
+        const active = state.view === "lesson" && state.lessonId === ls.id;
+        html += `<button class="lesson-btn ${active ? "active" : ""}" data-lesson="${ls.id}">${ls.title}</button>`;
+      });
+    });
+    sb.innerHTML = html;
+
+    sb.querySelectorAll("[data-nav]").forEach(btn => {
+      btn.onclick = () => {
+        state.view = btn.dataset.nav;
+        closeMobileMenu();
+        renderAll();
+      };
+    });
+    sb.querySelectorAll("[data-lesson]").forEach(btn => {
+      btn.onclick = () => {
+        state.view = "lesson";
+        state.lessonId = Number(btn.dataset.lesson);
+        state.tab = "summary";
+        closeMobileMenu();
+        renderAll();
+      };
+    });
+  }
+
+  /* =========================================================================
+     RENDER HOME
+  ========================================================================= */
+  function renderHome() {
+    const root = $("appRoot");
+    const cards = CHAPTERS.map(ch => `
+      <div class="chap-card">
+        <h3>${ch.code}. ${ch.title}</h3>
+        <ul>
+          ${ch.lessons.map(ls => `<li><button data-open-lesson="${ls.id}">${ls.title}</button></li>`).join("")}
+        </ul>
+      </div>
+    `).join("");
+
+    root.innerHTML = `
+      <section class="hero-box">
+        <h2>Học Toán 11 – Tập một</h2>
+        <p>Tóm tắt kiến thức 17 bài theo SGK <em>Kết nối tri thức với cuộc sống</em> (GDPT 2018); mỗi bài có ví dụ minh hoạ giải chi tiết, bài tập rèn luyện 4 mức độ (Nhận biết – Thông hiểu – Vận dụng – Vận dụng cao) và mô phỏng tương tác. Khu vực <strong>Đề ôn tập</strong> cho phép chọn theo bài hoặc theo chương, gồm trắc nghiệm, đúng/sai 4 ý và trả lời ngắn, tự chấm điểm thang 10 sau khi nộp.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" id="btnStart1">Bắt đầu từ Bài 1</button>
+          <button class="btn btn-dark" id="btnGoExam">📝 Làm đề ôn tập</button>
+        </div>
+      </section>
+      <section class="chap-grid">${cards}</section>
+    `;
+
+    $("btnStart1").onclick = () => { state.view = "lesson"; state.lessonId = 1; state.tab = "summary"; renderAll(); };
+    $("btnGoExam").onclick = () => { state.view = "exam"; renderAll(); };
+    root.querySelectorAll("[data-open-lesson]").forEach(btn => {
+      btn.onclick = () => {
+        state.view = "lesson";
+        state.lessonId = Number(btn.dataset.openLesson);
+        state.tab = "summary";
+        renderAll();
+      };
+    });
+    typeset(root);
+  }
+
+  /* =========================================================================
+     RENDER LESSON (4 TABS)
+  ========================================================================= */
+  function renderLesson() {
+    const lesson = ALL_LESSONS.find(l => l.id === state.lessonId) || ALL_LESSONS[0];
+    const root = $("appRoot");
+
+    const tabs = [
+      { id: "summary", icon: "📘", label: "Tóm tắt kiến thức" },
+      { id: "examples", icon: "✏️", label: "Ví dụ minh hoạ" },
+      { id: "exercises", icon: "🎯", label: "Bài tập rèn luyện" },
+      { id: "sim", icon: "🧪", label: "Mô phỏng" }
+    ];
+
+    root.innerHTML = `
+      <div class="lesson-header">
+        <div class="lesson-meta">${lesson.chapterCode}. ${lesson.chapterTitle}</div>
+        <h2>${lesson.title}</h2>
+      </div>
+      <div class="tabs-bar">
+        ${tabs.map(t => `<button class="tab-btn ${state.tab === t.id ? "active" : ""}" data-tab="${t.id}">${t.icon} ${t.label}</button>`).join("")}
+      </div>
+      <div id="tabBody"></div>
+    `;
+
+    root.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.onclick = () => {
+        state.tab = btn.dataset.tab;
+        renderLesson();
+      };
+    });
+
+    const tabBody = $("tabBody");
+    if (state.tab === "summary") {
+      tabBody.innerHTML = lesson.summary;
+      typeset(tabBody);
+    } else if (state.tab === "examples") {
+      tabBody.innerHTML = lesson.examples.map((ex, i) => `
+        <div class="ex-card">
+          <span class="ex-badge">Ví dụ ${i + 1} · ${ex.title}</span>
+          <div class="ex-problem">Đề bài: ${ex.problem}</div>
+          <div class="ex-solution"><strong>Lời giải:</strong><br>${ex.solution}</div>
+          <div class="ex-warn">⚠️ <strong>Lưu ý / Lỗi thường gặp:</strong> ${ex.warn}</div>
+        </div>
+      `).join("");
+      typeset(tabBody);
+    } else if (state.tab === "exercises") {
+      renderLessonExercises(lesson, tabBody);
+    } else if (state.tab === "sim") {
+      renderSimulation(lesson, tabBody);
+    }
+  }
+
+  /* =========================================================================
+     BÀI TẬP RÈN LUYỆN & CHẤM ĐIỂM
+  ========================================================================= */
+  function normalizeStr(s) {
+    return String(s || "").trim().toLowerCase().replace(/,/g, ".").replace(/\s+/g, "");
+  }
+
+  function isQuestionCorrect(q, ans) {
+    if (q.type === "mcq") return ans === q.answer;
+    if (q.type === "tf") {
+      if (!Array.isArray(ans)) return false;
+      return q.answers.every((v, i) => ans[i] === v);
+    }
+    if (q.type === "sa") {
+      if (!ans) return false;
+      const n1 = parseFloat(normalizeStr(ans));
+      const n2 = parseFloat(normalizeStr(q.answer));
+      if (Number.isFinite(n1) && Number.isFinite(n2)) return Math.abs(n1 - n2) < 1e-6;
+      return normalizeStr(ans) === normalizeStr(q.answer);
+    }
+    return false;
+  }
+
+  function renderQuestionCard(q, idx, userAns, submitted, showHint, prefix) {
+    const letters = ["A", "B", "C", "D"];
+    let bodyHtml = "";
+
+    if (q.type === "mcq") {
+      bodyHtml = `<div class="opt-list">` + q.options.map((opt, oi) => {
+        const checked = userAns === oi ? "checked" : "";
+        let cls = "";
+        if (submitted) {
+          if (oi === q.answer) cls = "correct";
+          else if (userAns === oi && oi !== q.answer) cls = "wrong";
+        }
+        return `
+          <label class="opt-label ${cls}">
+            <input type="radio" name="${prefix}_q_${idx}" value="${oi}" ${checked} ${submitted ? "disabled" : ""}>
+            <span><strong>${letters[oi]}.</strong> ${opt}</span>
+          </label>
+        `;
+      }).join("") + `</div>`;
+    } else if (q.type === "tf") {
+      const cur = Array.isArray(userAns) ? userAns : [];
+      bodyHtml = `
+        <table class="tf-table">
+          <thead><tr><th style="text-align:left">Mệnh đề</th><th>Đúng</th><th>Sai</th></tr></thead>
+          <tbody>
+            ${q.statements.map((st, si) => {
+              const val = cur[si];
+              let rowCls = "";
+              if (submitted) rowCls = val === q.answers[si] ? "correct" : "wrong";
+              return `
+                <tr class="tf-row ${rowCls}">
+                  <td><strong>${"abcd"[si]})</strong> ${st}</td>
+                  <td class="center"><input type="radio" name="${prefix}_tf_${idx}_${si}" value="true" ${val === true ? "checked" : ""} ${submitted ? "disabled" : ""}></td>
+                  <td class="center"><input type="radio" name="${prefix}_tf_${idx}_${si}" value="false" ${val === false ? "checked" : ""} ${submitted ? "disabled" : ""}></td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    } else if (q.type === "sa") {
+      let inpCls = "";
+      if (submitted) inpCls = isQuestionCorrect(q, userAns) ? "correct" : "wrong";
+      bodyHtml = `
+        <div class="sa-wrap">
+          <input type="text" class="sa-input ${inpCls}" data-sa-idx="${idx}" placeholder="Nhập đáp số..." value="${userAns || ""}" ${submitted ? "disabled" : ""}>
+          ${submitted ? `<span style="color:#34d399;font-weight:700">Đáp án chuẩn: ${q.answer.replace(".", ",")}</span>` : ""}
+        </div>
+      `;
+    }
+
+    const hintBtn = (!submitted && q.hint) ? `<div class="q-actions"><button class="btn btn-dark btn-sm" data-hint-idx="${idx}">${showHint ? "Ẩn gợi ý" : "💡 Gợi ý"}</button></div>` : "";
+    const hintBox = (!submitted && showHint && q.hint) ? `<div class="hint-box">💡 <strong>Gợi ý:</strong> ${q.hint}</div>` : "";
+    const solBox = submitted ? `<div class="sol-box"><strong>Lời giải chi tiết:</strong> ${q.solution}</div>` : "";
+
+    return `
+      <div class="q-card" id="qcard_${idx}">
+        <div class="q-head">
+          <span class="q-num">Câu ${idx + 1}</span>
+          <span class="q-level">${q.level || "Luyện tập"}</span>
+        </div>
+        <div class="q-stem">${q.q}</div>
+        ${bodyHtml}
+        ${hintBtn}
+        ${hintBox}
+        ${solBox}
+      </div>
+    `;
+  }
+
+  function bindQuestionInputs(container, questions, answersObj, submitted, onUpdate) {
+    if (submitted) return;
+    questions.forEach((q, idx) => {
+      if (q.type === "mcq") {
+        container.querySelectorAll(`input[name$="_q_${idx}"]`).forEach(inp => {
+          inp.onchange = () => { answersObj[idx] = Number(inp.value); if (onUpdate) onUpdate(idx); };
+        });
+      } else if (q.type === "tf") {
+        q.statements.forEach((_, si) => {
+          container.querySelectorAll(`input[name$="_tf_${idx}_${si}"]`).forEach(inp => {
+            inp.onchange = () => {
+              if (!Array.isArray(answersObj[idx])) answersObj[idx] = [];
+              answersObj[idx][si] = inp.value === "true";
+              if (onUpdate) onUpdate(idx);
+            };
+          });
+        });
+      } else if (q.type === "sa") {
+        const inp = container.querySelector(`input[data-sa-idx="${idx}"]`);
+        if (inp) inp.oninput = () => { answersObj[idx] = inp.value; if (onUpdate) onUpdate(idx); };
+      }
+    });
+  }
+
+  function renderLessonExercises(lesson, container) {
+    if (!state.practiceState[lesson.id]) {
+      state.practiceState[lesson.id] = { answers: {}, submitted: false, hints: {} };
+    }
+    const ps = state.practiceState[lesson.id];
+
+    let scoreHtml = "";
+    if (ps.submitted) {
+      let correctCount = 0;
+      lesson.exercises.forEach((q, idx) => {
+        if (isQuestionCorrect(q, ps.answers[idx])) correctCount++;
+      });
+      const score10 = (correctCount / lesson.exercises.length) * 10;
+      scoreHtml = `
+        <div class="score-banner">
+          <div>
+            <div style="font-size:0.88rem;color:#a7f3d0">Kết quả luyện tập ${lesson.title}</div>
+            <div class="score-big">${fmt(score10, 1)} / 10 điểm <span style="font-size:0.95rem;font-weight:600;color:#cbd5e1">(Đúng ${correctCount}/${lesson.exercises.length} câu)</span></div>
+          </div>
+          <button class="btn btn-dark btn-sm" id="btnRetryPractice">↺ Làm lại bài này</button>
+        </div>
+      `;
+    }
+
+    const qHtml = lesson.exercises.map((q, idx) => renderQuestionCard(q, idx, ps.answers[idx], ps.submitted, ps.hints[idx], "prac")).join("");
+
+    container.innerHTML = `
+      ${scoreHtml}
+      ${qHtml}
+      <div style="display:flex;gap:10px;margin-top:14px">
+        ${!ps.submitted ? `<button class="btn btn-green" id="btnSubmitPractice">✔ Nộp bài &amp; chấm điểm</button>` : `<button class="btn btn-dark" id="btnRetryPractice2">↺ Làm lại bài này</button>`}
+      </div>
+    `;
+
+    bindQuestionInputs(container, lesson.exercises, ps.answers, ps.submitted);
+    container.querySelectorAll("[data-hint-idx]").forEach(btn => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.hintIdx);
+        ps.hints[i] = !ps.hints[i];
+        renderLessonExercises(lesson, container);
+      };
+    });
+
+    if ($("btnSubmitPractice")) {
+      $("btnSubmitPractice").onclick = () => {
+        ps.submitted = true;
+        renderLessonExercises(lesson, container);
+        $("mainScroll").scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
+    const retry = () => {
+      state.practiceState[lesson.id] = { answers: {}, submitted: false, hints: {} };
+      renderLessonExercises(lesson, container);
+    };
+    if ($("btnRetryPractice")) $("btnRetryPractice").onclick = retry;
+    if ($("btnRetryPractice2")) $("btnRetryPractice2").onclick = retry;
+
+    typeset(container);
+  }
+
+  /* =========================================================================
+     MÔ PHỎNG TƯƠNG TÁC CHO CẢ 5 CHƯƠNG TOÁN 11 TẬP 1
+  ========================================================================= */
+  function renderSimulation(lesson, container) {
+    const type = lesson.simType;
+
+    if (type === "trig11") {
+      // CHƯƠNG I: Đường tròn lượng giác + Đồ thị hàm số sin/cos/tan/cot & Đường thẳng y = m
+      container.innerHTML = `
+        <div class="panel">
+          <div class="sec-title">Mô phỏng Đường tròn lượng giác, Đồ thị hàm số lượng giác &amp; Nghiệm phương trình</div>
+          <div class="sim-grid">
+            <div class="canvas-box" id="trig11Box"><canvas id="trig11Canvas"></canvas></div>
+            <div class="sim-controls">
+              <div class="slider-row">
+                <div class="slider-top"><span>Hàm số lượng giác</span></div>
+                <select id="selTrigFn" class="ctrl-sel">
+                  <option value="sin">y = sin(x)</option>
+                  <option value="cos">y = cos(x)</option>
+                  <option value="tan">y = tan(x)</option>
+                  <option value="cot">y = cot(x)</option>
+                </select>
+              </div>
+              <div class="slider-row">
+                <div class="slider-top"><span>Góc lượng giác $\\alpha$</span><b id="valDeg11">45°</b></div>
+                <input type="range" id="slDeg11" min="-360" max="360" step="5" value="45">
+              </div>
+              <div class="slider-row">
+                <div class="slider-top"><span>Đường thẳng $y = m$</span><b id="valM11">0,5</b></div>
+                <input type="range" id="slM11" min="-1.5" max="1.5" step="0.1" value="0.5">
+              </div>
+              <div class="sim-stats" id="trig11Stats"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const cv = $("trig11Canvas"), ctx = cv.getContext("2d");
+      let W = 0, H = 0;
+
+      function drawTrig11() {
+        const fn = $("selTrigFn").value;
+        const deg = parseInt($("slDeg11").value, 10);
+        const m = parseFloat($("slM11").value);
+        const rad = (deg * Math.PI) / 180;
+
+        $("valDeg11").textContent = `${deg}° (${fmt(rad, 2)} rad)`;
+        $("valM11").textContent = fmt(m, 1);
+
+        const s = Math.sin(rad), c = Math.cos(rad);
+        const fnVal = fn === "sin" ? s : fn === "cos" ? c : fn === "tan" ? (Math.abs(c) < 1e-4 ? NaN : s / c) : (Math.abs(s) < 1e-4 ? NaN : c / s);
+        const hasSol = (fn === "sin" || fn === "cos") ? Math.abs(m) <= 1 : true;
+
+        $("trig11Stats").innerHTML = `
+          <div>• Điểm $M(${fmt(c, 2)}; ${fmt(s, 2)})$</div>
+          <div>• Giá trị $\\${fn}(${deg}^\\circ) = \\mathbf{${Number.isFinite(fnVal) ? fmt(fnVal, 3) : "\\text{Không xác định}"}}$</div>
+          <div>• Phương trình $\\${fn} x = ${fmt(m, 1)}$: ${hasSol ? `<span style="color:#34d399;font-weight:700">Có nghiệm</span>` : `<span style="color:#fb7185;font-weight:700">Vô nghiệm ($|m|>1$)</span>`}</div>
+        `;
+        typeset($("trig11Stats"));
+
+        if (!W || !H) return;
+        ctx.clearRect(0, 0, W, H);
+
+        // Nửa trái: Đường tròn lượng giác
+        const cx = Math.min(135, W * 0.23), cy = H / 2, R = Math.min(95, cx - 22, H * 0.36);
+        ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(cx - R - 18, cy); ctx.lineTo(cx + R + 18, cy); ctx.moveTo(cx, cy - R - 18); ctx.lineTo(cx, cy + R + 18); ctx.stroke();
+
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+        const mx = cx + R * c, my = cy - R * s;
+        ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(mx, my); ctx.stroke();
+        ctx.fillStyle = "#10b981";
+        ctx.beginPath(); ctx.arc(mx, my, 5, 0, Math.PI * 2); ctx.fill();
+
+        // Nửa phải: Đồ thị hàm số trên [-2pi, 2pi]
+        const gx0 = cx + R + 45, gw = W - gx0 - 20;
+        if (gw > 90) {
+          const midX = gx0 + gw / 2;
+          const scaleX = gw / (4 * Math.PI);
+          const scaleY = H / 4.2;
+
+          ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(gx0, cy); ctx.lineTo(gx0 + gw, cy); ctx.moveTo(midX, 15); ctx.lineTo(midX, H - 15); ctx.stroke();
+
+          // Đường thẳng y = m
+          ctx.strokeStyle = "#f59e0b"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(gx0, cy - m * scaleY); ctx.lineTo(gx0 + gw, cy - m * scaleY); ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Vẽ đường cong hàm số
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.3;
+          ctx.beginPath();
+          let penDown = false;
+          for (let px = gx0; px <= gx0 + gw; px += 2) {
+            const x = (px - midX) / scaleX;
+            const y = fn === "sin" ? Math.sin(x) : fn === "cos" ? Math.cos(x) : fn === "tan" ? Math.tan(x) : 1 / Math.tan(x);
+            if (!Number.isFinite(y) || Math.abs(y) > 2.3) { penDown = false; continue; }
+            const py = cy - y * scaleY;
+            if (!penDown) { ctx.moveTo(px, py); penDown = true; }
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          // Điểm tương ứng góc alpha trên đồ thị
+          if (Number.isFinite(fnVal) && Math.abs(fnVal) <= 2.2) {
+            const pxA = midX + rad * scaleX;
+            const pyA = cy - fnVal * scaleY;
+            if (pxA >= gx0 && pxA <= gx0 + gw) {
+              ctx.fillStyle = "#10b981";
+              ctx.beginPath(); ctx.arc(pxA, pyA, 5.5, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        }
+      }
+
+      const ro = new ResizeObserver(() => {
+        const dpr = window.devicePixelRatio || 1;
+        W = cv.clientWidth; H = cv.clientHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawTrig11();
+      });
+      ro.observe($("trig11Box"));
+      $("selTrigFn").onchange = drawTrig11;
+      $("slDeg11").oninput = drawTrig11;
+      $("slM11").oninput = drawTrig11;
+    } else if (type === "seq11") {
+      // CHƯƠNG II: Mô phỏng Cấp số cộng & Cấp số nhân
+      container.innerHTML = `
+        <div class="panel">
+          <div class="sec-title">Mô phỏng Dãy số, Cấp số cộng &amp; Cấp số nhân</div>
+          <div class="sim-grid">
+            <div class="canvas-box" id="seqBox"><canvas id="seqCanvas"></canvas></div>
+            <div class="sim-controls">
+              <div class="slider-row">
+                <div class="slider-top"><span>Loại dãy số</span></div>
+                <select id="selSeqType" class="ctrl-sel">
+                  <option value="csc">Cấp số cộng: uₙ = u₁ + (n-1)d</option>
+                  <option value="csn">Cấp số nhân: uₙ = u₁ · qⁿ⁻¹</option>
+                </select>
+              </div>
+              <div class="slider-row">
+                <div class="slider-top"><span>Số hạng đầu $u_1$</span><b id="valU1">2</b></div>
+                <input type="range" id="slU1" min="-5" max="10" step="1" value="2">
+              </div>
+              <div class="slider-row">
+                <div class="slider-top"><span id="lblStep">Công sai $d$</span><b id="valStep">2</b></div>
+                <input type="range" id="slStep" min="-3" max="4" step="0.5" value="2">
+              </div>
+              <div class="slider-row">
+                <div class="slider-top"><span>Số lượng số hạng $n$</span><b id="valN">8</b></div>
+                <input type="range" id="slN" min="4" max="12" step="1" value="8">
+              </div>
+              <div class="sim-stats" id="seqStats"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const cv = $("seqCanvas"), ctx = cv.getContext("2d");
+      let W = 0, H = 0;
+
+      function drawSeq() {
+        const mode = $("selSeqType").value;
+        const u1 = parseFloat($("slU1").value);
+        const step = parseFloat($("slStep").value);
+        const n = parseInt($("slN").value, 10);
+
+        $("lblStep").innerHTML = mode === "csc" ? "Công sai $d$" : "Công bội $q$";
+        $("valU1").textContent = fmt(u1, 1);
+        $("valStep").textContent = fmt(step, 1);
+        $("valN").textContent = n;
+
+        const terms = [];
+        for (let i = 1; i <= n; i++) {
+          const val = mode === "csc" ? u1 + (i - 1) * step : u1 * Math.pow(step, i - 1);
+          terms.push(val);
+        }
+        const sumN = terms.reduce((s, v) => s + v, 0);
+
+        $("seqStats").innerHTML = `
+          <div>• $u_${n} = \\mathbf{${fmt(terms[n - 1], 2)}}$</div>
+          <div>• Tổng $S_${n} = \\mathbf{${fmt(sumN, 2)}}$</div>
+          <div>• Các số hạng đầu: ${terms.slice(0, 5).map(v => fmt(v, 1)).join("; ")}...</div>
+        `;
+        typeset($("seqStats"));
+
+        if (!W || !H) return;
+        ctx.clearRect(0, 0, W, H);
+        const maxAbs = Math.max(10, ...terms.map(v => Math.min(200, Math.abs(v))));
+        const cy = H * 0.56;
+        const scaleY = (H * 0.38) / maxAbs;
+
+        ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(35, cy); ctx.lineTo(W - 25, cy); ctx.stroke();
+
+        const stepX = (W - 80) / n;
+        terms.forEach((v, idx) => {
+          const clamped = Math.max(-maxAbs, Math.min(maxAbs, v));
+          const x = 50 + idx * stepX + stepX * 0.3;
+          const barH = clamped * scaleY;
+          ctx.fillStyle = v >= 0 ? "#38bdf8" : "#f43f5e";
+          if (barH >= 0) ctx.fillRect(x - 10, cy - barH, 20, Math.max(2, barH));
+          else ctx.fillRect(x - 10, cy, 20, Math.max(2, -barH));
+
+          ctx.fillStyle = "#cbd5e1"; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(`u${idx + 1}`, x, H - 14);
+          ctx.fillStyle = "#fff";
+          ctx.fillText(fmt(v, 1), x, barH >= 0 ? cy - barH - 6 : cy - barH + 14);
+        });
+      }
+
+      const ro = new ResizeObserver(() => {
+        const dpr = window.devicePixelRatio || 1;
+        W = cv.clientWidth; H = cv.clientHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawSeq();
+      });
+      ro.observe($("seqBox"));
+      ["selSeqType", "slU1", "slStep", "slN"].forEach(id => $(id).oninput = drawSeq);
+    } else if (type === "groupstat11") {
+      // CHƯƠNG III: Biểu đồ tần số ghép nhóm & Tính tự động Trung bình, Trung vị, Tứ phân vị, Mốt
+      container.innerHTML = `
+        <div class="panel">
+          <div class="sec-title">Mô phỏng Bảng tần số ghép nhóm &amp; Biểu đồ cột tần số</div>
+          <p style="font-size:0.86rem;color:#94a3b8;margin-bottom:10px">Điều chỉnh tần số của 4 nhóm liên tiếp $[0; 10), [10; 20), [20; 30), [30; 40)$ để quan sát sự dịch chuyển của $\\overline{x}, M_e, Q_1, Q_3, M_o$:</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px">
+            <div><label style="font-size:0.83rem;color:#bae6fd">Nhóm $[0; 10)$</label><input type="number" class="ctrl-inp" id="gf1" value="4" min="0" max="50"></div>
+            <div><label style="font-size:0.83rem;color:#bae6fd">Nhóm $[10; 20)$</label><input type="number" class="ctrl-inp" id="gf2" value="12" min="1" max="50"></div>
+            <div><label style="font-size:0.83rem;color:#bae6fd">Nhóm $[20; 30)$</label><input type="number" class="ctrl-inp" id="gf3" value="16" min="1" max="50"></div>
+            <div><label style="font-size:0.83rem;color:#bae6fd">Nhóm $[30; 40)$</label><input type="number" class="ctrl-inp" id="gf4" value="8" min="0" max="50"></div>
+          </div>
+          <div class="formula-grid" id="gStatCards"></div>
+          <div class="svg-wrap" id="gHistWrap"></div>
+        </div>
+      `;
+
+      function quantileGroup(freqs, target) {
+        let cf = 0;
+        for (let i = 0; i < 4; i++) {
+          const prev = cf;
+          cf += freqs[i];
+          if (cf >= target && freqs[i] > 0) {
+            return i * 10 + ((target - prev) / freqs[i]) * 10;
+          }
+        }
+        return 20;
+      }
+
+      function updateGroupStats() {
+        const f = ["gf1", "gf2", "gf3", "gf4"].map(id => Math.max(0, parseInt($(id).value, 10) || 0));
+        const n = f.reduce((s, v) => s + v, 0);
+        if (n === 0) return;
+
+        const mids = [5, 15, 25, 35];
+        const mean = f.reduce((s, v, i) => s + v * mids[i], 0) / n;
+        const q1 = quantileGroup(f, n * 0.25);
+        const me = quantileGroup(f, n * 0.5);
+        const q3 = quantileGroup(f, n * 0.75);
+
+        let maxIdx = 0;
+        for (let i = 1; i < 4; i++) if (f[i] > f[maxIdx]) maxIdx = i;
+        const mPrev = maxIdx > 0 ? f[maxIdx - 1] : 0;
+        const mNext = maxIdx < 3 ? f[maxIdx + 1] : 0;
+        const denom = (f[maxIdx] - mPrev) + (f[maxIdx] - mNext);
+        const mo = denom > 0 ? maxIdx * 10 + ((f[maxIdx] - mPrev) / denom) * 10 : maxIdx * 10 + 5;
+
+        $("gStatCards").innerHTML = `
+          <div class="formula-item"><h4>Cỡ mẫu &amp; Trung bình</h4>• Cỡ mẫu $n = ${n}$<br>• Trung bình $\\overline{x} = \\mathbf{${fmt(mean, 2)}}$</div>
+          <div class="formula-item"><h4>Trung vị &amp; Mốt</h4>• Trung vị $M_e = \\mathbf{${fmt(me, 2)}}$<br>• Mốt $M_o = \\mathbf{${fmt(mo, 2)}}$</div>
+          <div class="formula-item"><h4>Tứ phân vị</h4>• $Q_1 = \\mathbf{${fmt(q1, 2)}}$ · $Q_2 = \\mathbf{${fmt(me, 2)}}$<br>• $Q_3 = \\mathbf{${fmt(q3, 2)}}$</div>
+        `;
+
+        const maxF = Math.max(5, ...f);
+        const bars = f.map((val, i) => {
+          const x = 90 + i * 115;
+          const h = (val / maxF) * 115;
+          const y = 140 - h;
+          return `
+            <rect x="${x}" y="${y}" width="115" height="${h}" fill="${i === maxIdx ? "rgba(16,185,129,0.45)" : "rgba(37,99,235,0.4)"}" stroke="#38bdf8" stroke-width="1.6"/>
+            <text x="${x + 57}" y="${y - 6}" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">${val}</text>
+            <text x="${x}" y="158" fill="#94a3b8" font-size="11" text-anchor="middle">${i * 10}</text>
+          `;
+        }).join("");
+
+        $("gHistWrap").innerHTML = `
+          <svg viewBox="0 0 640 175" width="640" height="175" aria-label="Biểu đồ tần số ghép nhóm">
+            <line x1="70" y1="140" x2="570" y2="140" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="90" y1="15" x2="90" y2="145" stroke="#64748b" stroke-width="1.5"/>
+            ${bars}
+            <text x="550" y="158" fill="#94a3b8" font-size="11" text-anchor="middle">40</text>
+          </svg>
+          <div class="svg-caption">Biểu đồ cột tần số ghép nhóm (cột màu xanh ngọc là nhóm chứa Mốt $M_o$)</div>
+        `;
+        typeset(container);
+      }
+
+      ["gf1", "gf2", "gf3", "gf4"].forEach(id => $(id).oninput = updateGroupStats);
+      updateGroupStats();
+    } else if (type === "space3d") {
+      // CHƯƠNG IV: Mô hình khối đa diện 3D xoay góc nhìn tự do & nét khuất nét đứt
+      container.innerHTML = `
+        <div class="panel">
+          <div class="sec-title">Mô phỏng Hình học không gian 3D (Xoay góc nhìn &amp; Quan sát nét thấy / nét khuất)</div>
+          <div class="sim-grid">
+            <div class="canvas-box" id="box3d"><canvas id="cv3d"></canvas></div>
+            <div class="sim-controls">
+              <div class="slider-row">
+                <div class="slider-top"><span>Mô hình không gian</span></div>
+                <select id="selSolid3d" class="ctrl-sel">
+                  <option value="pyramid">Hình chóp S.ABCD &amp; thiết diện song song đáy</option>
+                  <option value="prism">Hình hộp ABCD.A'B'C'D' &amp; mặt chéo (BDA')</option>
+                </select>
+              </div>
+              <div class="slider-row">
+                <div class="slider-top"><span>Góc xoay ngang $\\theta$</span><b id="valYaw">35°</b></div>
+                <input type="range" id="slYaw" min="-180" max="180" step="2" value="35">
+              </div>
+              <div class="slider-row">
+                <div class="slider-top"><span>Góc ngẩng dọc $\\phi$</span><b id="valPitch">24°</b></div>
+                <input type="range" id="slPitch" min="5" max="75" step="2" value="24">
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;cursor:pointer">
+                <input type="checkbox" id="chkSlice" checked> Hiển thị mặt phẳng cắt song song
+              </label>
+              <div class="sim-stats">
+                <div>• Nét liền: các cạnh nhìn thấy</div>
+                <div>• Nét đứt: các cạnh bị che khuất</div>
+                <div>• Kéo thanh trượt $\\theta, \\phi$ để xoay mô hình 3D</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const cv = $("cv3d"), ctx = cv.getContext("2d");
+      let W = 0, H = 0;
+
+      function project3D(p, yaw, pitch, scale, cx, cy) {
+        const x1 = p.x * Math.cos(yaw) - p.z * Math.sin(yaw);
+        const z1 = p.x * Math.sin(yaw) + p.z * Math.cos(yaw);
+        const y2 = p.y * Math.cos(pitch) - z1 * Math.sin(pitch);
+        const z2 = p.y * Math.sin(pitch) + z1 * Math.cos(pitch);
+        return { sx: cx + x1 * scale, sy: cy - y2 * scale, depth: z2 };
+      }
+
+      function draw3D() {
+        const model = $("selSolid3d").value;
+        const yawDeg = parseInt($("slYaw").value, 10);
+        const pitchDeg = parseInt($("slPitch").value, 10);
+        const showSlice = $("chkSlice").checked;
+
+        $("valYaw").textContent = yawDeg + "°";
+        $("valPitch").textContent = pitchDeg + "°";
+        if (!W || !H) return;
+
+        ctx.clearRect(0, 0, W, H);
+        const yaw = (yawDeg * Math.PI) / 180;
+        const pitch = (pitchDeg * Math.PI) / 180;
+        const scale = Math.min(W, H) * 0.25;
+        const cx = W / 2, cy = H * 0.56;
+
+        let verts = [], edges = [], slicePoly = [];
+        if (model === "pyramid") {
+          verts = [
+            { name: "A", x: -1, y: -0.7, z: 1 },
+            { name: "B", x: 1, y: -0.7, z: 1 },
+            { name: "C", x: 1, y: -0.7, z: -1 },
+            { name: "D", x: -1, y: -0.7, z: -1 },
+            { name: "S", x: -0.15, y: 1.15, z: 0.1 }
+          ];
+          edges = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 0], [4, 1], [4, 2], [4, 3]];
+          if (showSlice) {
+            slicePoly = [0, 1, 2, 3].map(i => ({
+              x: (verts[i].x + verts[4].x) * 0.5,
+              y: (verts[i].y + verts[4].y) * 0.5,
+              z: (verts[i].z + verts[4].z) * 0.5
+            }));
+          }
+        } else {
+          verts = [
+            { name: "A", x: -0.9, y: -0.7, z: 0.9 },
+            { name: "B", x: 0.9, y: -0.7, z: 0.9 },
+            { name: "C", x: 0.9, y: -0.7, z: -0.9 },
+            { name: "D", x: -0.9, y: -0.7, z: -0.9 },
+            { name: "A'", x: -0.65, y: 0.85, z: 0.7 },
+            { name: "B'", x: 1.15, y: 0.85, z: 0.7 },
+            { name: "C'", x: 1.15, y: 0.85, z: -1.1 },
+            { name: "D'", x: -0.65, y: 0.85, z: -1.1 }
+          ];
+          edges = [
+            [0, 1], [1, 2], [2, 3], [3, 0],
+            [4, 5], [5, 6], [6, 7], [7, 4],
+            [0, 4], [1, 5], [2, 6], [3, 7]
+          ];
+          if (showSlice) slicePoly = [verts[1], verts[3], verts[4]];
+        }
+
+        const proj = verts.map(v => ({ ...v, ...project3D(v, yaw, pitch, scale, cx, cy) }));
+        // Đỉnh có depth nhỏ nhất là đỉnh nằm xa người quan sát nhất (nét khuất)
+        let backIdx = 0;
+        for (let i = 1; i < proj.length; i++) if (proj[i].depth < proj[backIdx].depth) backIdx = i;
+
+        if (slicePoly.length) {
+          const sp = slicePoly.map(p => project3D(p, yaw, pitch, scale, cx, cy));
+          ctx.fillStyle = "rgba(16, 185, 129, 0.25)";
+          ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2;
+          ctx.beginPath();
+          sp.forEach((p, i) => i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+
+        edges.forEach(([u, v]) => {
+          const hidden = u === backIdx || v === backIdx;
+          ctx.save();
+          if (hidden) {
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = "#64748b";
+            ctx.lineWidth = 1.5;
+          } else {
+            ctx.strokeStyle = "#38bdf8";
+            ctx.lineWidth = 2.2;
+          }
+          ctx.beginPath();
+          ctx.moveTo(proj[u].sx, proj[u].sy);
+          ctx.lineTo(proj[v].sx, proj[v].sy);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        proj.forEach(p => {
+          ctx.fillStyle = "#fff";
+          ctx.beginPath(); ctx.arc(p.sx, p.sy, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.font = "bold 12px sans-serif";
+          ctx.fillText(p.name, p.sx + 6, p.sy - 5);
+        });
+      }
+
+      const ro = new ResizeObserver(() => {
+        const dpr = window.devicePixelRatio || 1;
+        W = cv.clientWidth; H = cv.clientHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw3D();
+      });
+      ro.observe($("box3d"));
+      ["selSolid3d", "slYaw", "slPitch", "chkSlice"].forEach(id => $(id).oninput = draw3D);
+    } else if (type === "limit11") {
+      // CHƯƠNG V: Mô phỏng Giới hạn & Tính liên tục của hàm số tại x0 = 1
+      container.innerHTML = `
+        <div class="panel">
+          <div class="sec-title">Mô phỏng Giới hạn hàm số &amp; Tính liên tục tại điểm $x_0 = 1$</div>
+          <div class="sim-grid">
+            <div class="canvas-box" id="limBox"><canvas id="limCanvas"></canvas></div>
+            <div class="sim-controls">
+              <div class="slider-row">
+                <div class="slider-top"><span>Giá trị tại điểm: $f(1) = a$</span><b id="valA11">2,0</b></div>
+                <input type="range" id="slA11" min="0" max="4" step="0.5" value="2">
+              </div>
+              <div class="slider-row">
+                <div class="slider-top"><span>Điểm $x$ tiến dần tới $1$</span><b id="valX11">0,50</b></div>
+                <input type="range" id="slX11" min="-1" max="3" step="0.05" value="0.5">
+              </div>
+              <div class="sim-stats" id="limStats"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const cv = $("limCanvas"), ctx = cv.getContext("2d");
+      let W = 0, H = 0;
+
+      function drawLim() {
+        const a = parseFloat($("slA11").value);
+        let x = parseFloat($("slX11").value);
+        if (Math.abs(x - 1) < 0.01) x = 1.05;
+
+        $("valA11").textContent = fmt(a, 1);
+        $("valX11").textContent = fmt(x, 2);
+
+        const fx = x + 1;
+        const isCont = Math.abs(a - 2) < 1e-6;
+
+        $("limStats").innerHTML = `
+          <div>• Hàm số $f(x) = \\dfrac{x^2 - 1}{x - 1}$ khi $x \\ne 1$</div>
+          <div>• Khi $x = ${fmt(x, 2)} \\Rightarrow f(x) = \\mathbf{${fmt(fx, 2)}}$</div>
+          <div>• Giới hạn $\\lim\\limits_{x\\to 1} f(x) = \\mathbf{2}$, còn $f(1) = \\mathbf{${fmt(a, 1)}}$</div>
+          <div>• Kết luận: ${isCont ? `<span style="color:#34d399;font-weight:700">LIÊN TỤC tại $x_0 = 1$</span>` : `<span style="color:#fb7185;font-weight:700">GIÁN ĐOẠN tại $x_0 = 1$</span>`}</div>
+        `;
+        typeset($("limStats"));
+
+        if (!W || !H) return;
+        ctx.clearRect(0, 0, W, H);
+        const ox = W * 0.32, oy = H * 0.78;
+        const scale = Math.min(W, H) / 6.2;
+
+        ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(20, oy); ctx.lineTo(W - 20, oy); ctx.moveTo(ox, 15); ctx.lineTo(ox, H - 15); ctx.stroke();
+
+        // Đường thẳng y = x + 1
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(ox - 1.5 * scale, oy - (-0.5) * scale);
+        ctx.lineTo(ox + 3.5 * scale, oy - 4.5 * scale);
+        ctx.stroke();
+
+        // Điểm (1, 2) (khuyết nếu gián đoạn, đặc nếu liên tục)
+        const px1 = ox + 1 * scale, py2 = oy - 2 * scale;
+        ctx.fillStyle = isCont ? "#10b981" : "#060a14";
+        ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(px1, py2, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Điểm (1, a)
+        if (!isCont) {
+          ctx.fillStyle = "#f43f5e";
+          ctx.beginPath(); ctx.arc(px1, oy - a * scale, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#fda4af"; ctx.font = "bold 11px sans-serif";
+          ctx.fillText(`f(1) = ${fmt(a, 1)}`, px1 + 10, oy - a * scale + 4);
+        }
+
+        // Điểm động (x, f(x))
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath(); ctx.arc(ox + x * scale, oy - fx * scale, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fde68a"; ctx.font = "bold 11px sans-serif";
+        ctx.fillText(`(${fmt(x, 2)}; ${fmt(fx, 2)})`, ox + x * scale + 8, oy - fx * scale - 6);
+      }
+
+      const ro = new ResizeObserver(() => {
+        const dpr = window.devicePixelRatio || 1;
+        W = cv.clientWidth; H = cv.clientHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawLim();
+      });
+      ro.observe($("limBox"));
+      $("slA11").oninput = drawLim;
+      $("slX11").oninput = drawLim;
+    }
+  }
+
+  /* =========================================================================
+     ĐỀ ÔN TẬP TỔNG HỢP & CHẤM ĐIỂM ONLINE
+  ========================================================================= */
+  function stopExamTimer() {
+    if (state.exam.timerId) {
+      clearInterval(state.exam.timerId);
+      state.exam.timerId = null;
+    }
+  }
+
+  function startExamTimer() {
+    stopExamTimer();
+    state.exam.seconds = 0;
+    state.exam.timerId = setInterval(() => {
+      state.exam.seconds++;
+      const el = $("examTimerVal");
+      if (el) {
+        const m = String(Math.floor(state.exam.seconds / 60)).padStart(2, "0");
+        const s = String(state.exam.seconds % 60).padStart(2, "0");
+        el.textContent = `${m}:${s}`;
+      }
+    }, 1000);
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function generateExamQuestions() {
+    const chosen = ALL_LESSONS.filter(l => state.exam.selectedLessons.includes(l.id));
+    const poolMcq = [], poolTf = [], poolSa = [];
+    chosen.forEach(ls => {
+      ls.exercises.forEach(ex => {
+        const item = { ...ex, lessonTitle: ls.title };
+        if (ex.type === "mcq") poolMcq.push(item);
+        else if (ex.type === "tf") poolTf.push(item);
+        else if (ex.type === "sa") poolSa.push(item);
+      });
+    });
+
+    const total = state.exam.count;
+    const nTf = Math.max(1, Math.round(total * 0.25));
+    const nSa = Math.max(1, Math.round(total * 0.25));
+    const nMcq = Math.max(1, total - nTf - nSa);
+
+    const picked = [
+      ...shuffle(poolMcq).slice(0, nMcq),
+      ...shuffle(poolTf).slice(0, nTf),
+      ...shuffle(poolSa).slice(0, nSa)
+    ];
+
+    const allPool = shuffle([...poolMcq, ...poolTf, ...poolSa]);
+    for (const item of allPool) {
+      if (picked.length >= total) break;
+      if (!picked.includes(item)) picked.push(item);
+    }
+
+    const order = { mcq: 1, tf: 2, sa: 3 };
+    return picked.slice(0, total).sort((a, b) => order[a.type] - order[b.type]);
+  }
+
+  function renderExamView() {
+    const root = $("appRoot");
+    if (!state.exam.active) {
+      stopExamTimer();
+      const scopeHtml = CHAPTERS.map(ch => `
+        <div class="scope-chap">
+          <div class="scope-chap-head">
+            <span>${ch.code}. ${ch.title}</span>
+            <button class="btn btn-dark btn-sm" style="padding:2px 7px;font-size:0.72rem" data-toggle-chap="${ch.id}">Chọn chương</button>
+          </div>
+          ${ch.lessons.map(ls => `
+            <label>
+              <input type="checkbox" data-scope-lesson="${ls.id}" ${state.exam.selectedLessons.includes(ls.id) ? "checked" : ""}>
+              <span>${ls.title}</span>
+            </label>
+          `).join("")}
+        </div>
+      `).join("");
+
+      root.innerHTML = `
+        <div class="lesson-header">
+          <div class="lesson-meta">KIỂM TRA ĐÁNH GIÁ ONLINE</div>
+          <h2>Đề ôn tập tổng hợp Toán 11 – Tập một</h2>
+        </div>
+        <div class="exam-setup">
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+              <div class="sec-title" style="margin:0">1. Chọn phạm vi bài học (5 Chương · 17 Bài)</div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-dark btn-sm" id="btnScopeAll">Chọn tất cả (17 bài)</button>
+                <button class="btn btn-dark btn-sm" id="btnScopeNone">Bỏ chọn</button>
+              </div>
+            </div>
+            <div class="scope-grid">${scopeHtml}</div>
+          </div>
+          <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div class="sec-title">2. Cấu hình đề thi</div>
+              <p style="font-size:0.88rem;color:#cbd5e1;margin-bottom:12px">Đề gồm 3 phần chuẩn GDPT 2018: Trắc nghiệm 4 phương án, Đúng/Sai 4 ý (chấm lũy tiến 0,1 – 0,25 – 0,5 – 1,0) và Trả lời ngắn, quy đổi thang 10.</p>
+              <label style="display:block;font-size:0.88rem;margin-bottom:6px;color:#bae6fd">Số lượng câu hỏi:</label>
+              <select id="selExamCount" class="ctrl-sel" style="margin-bottom:16px">
+                <option value="10" ${state.exam.count === 10 ? "selected" : ""}>10 câu (Đề luyện nhanh 15 phút)</option>
+                <option value="15" ${state.exam.count === 15 ? "selected" : ""}>15 câu (Đề kiểm tra giữa kì)</option>
+                <option value="20" ${state.exam.count === 20 ? "selected" : ""}>20 câu (Đề ôn tập học kì I)</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="btnCreateExam" style="width:100%">🚀 Tạo đề ôn tập</button>
+          </div>
+        </div>
+      `;
+
+      root.querySelectorAll("[data-scope-lesson]").forEach(cb => {
+        cb.onchange = () => {
+          const id = Number(cb.dataset.scopeLesson);
+          if (cb.checked && !state.exam.selectedLessons.includes(id)) state.exam.selectedLessons.push(id);
+          if (!cb.checked) state.exam.selectedLessons = state.exam.selectedLessons.filter(x => x !== id);
+        };
+      });
+      root.querySelectorAll("[data-toggle-chap]").forEach(btn => {
+        btn.onclick = () => {
+          const ch = CHAPTERS.find(c => c.id === btn.dataset.toggleChap);
+          if (!ch) return;
+          const ids = ch.lessons.map(l => l.id);
+          const allIn = ids.every(id => state.exam.selectedLessons.includes(id));
+          if (allIn) state.exam.selectedLessons = state.exam.selectedLessons.filter(id => !ids.includes(id));
+          else ids.forEach(id => { if (!state.exam.selectedLessons.includes(id)) state.exam.selectedLessons.push(id); });
+          renderExamView();
+        };
+      });
+      $("btnScopeAll").onclick = () => { state.exam.selectedLessons = ALL_LESSONS.map(l => l.id); renderExamView(); };
+      $("btnScopeNone").onclick = () => { state.exam.selectedLessons = []; renderExamView(); };
+      $("selExamCount").onchange = e => { state.exam.count = Number(e.target.value); };
+      $("btnCreateExam").onclick = () => {
+        if (state.exam.selectedLessons.length === 0) {
+          showModal("Chưa chọn bài học", "Vui lòng chọn ít nhất 1 bài học trong danh sách phạm vi để tạo đề ôn tập.", null, false);
+          return;
+        }
+        state.exam.questions = generateExamQuestions();
+        state.exam.answers = {};
+        state.exam.submitted = false;
+        state.exam.active = true;
+        startExamTimer();
+        renderExamView();
+      };
+      return;
+    }
+
+    const qs = state.exam.questions;
+    const sub = state.exam.submitted;
+
+    let scoreBanner = "";
+    if (sub) {
+      let earned = 0;
+      let mcqOk = 0, mcqTot = 0, tfOk = 0, tfTot = 0, saOk = 0, saTot = 0;
+      const lvlStats = {};
+
+      qs.forEach((q, idx) => {
+        const ans = state.exam.answers[idx];
+        const lv = q.level || "Luyện tập";
+        if (!lvlStats[lv]) lvlStats[lv] = { ok: 0, tot: 0 };
+        lvlStats[lv].tot++;
+        const fullRight = isQuestionCorrect(q, ans);
+        if (fullRight) lvlStats[lv].ok++;
+
+        if (q.type === "mcq") {
+          mcqTot++;
+          if (fullRight) { earned += 1; mcqOk++; }
+        } else if (q.type === "sa") {
+          saTot++;
+          if (fullRight) { earned += 1; saOk++; }
+        } else if (q.type === "tf") {
+          tfTot++;
+          const cur = Array.isArray(ans) ? ans : [];
+          let rightSub = 0;
+          q.answers.forEach((v, si) => { if (cur[si] === v) rightSub++; });
+          if (rightSub === 4) tfOk++;
+          const mapPts = [0, 0.1, 0.25, 0.5, 1.0];
+          earned += mapPts[rightSub];
+        }
+      });
+
+      const final10 = (earned / qs.length) * 10;
+      const m = String(Math.floor(state.exam.seconds / 60)).padStart(2, "0");
+      const s = String(state.exam.seconds % 60).padStart(2, "0");
+      const lvlSummary = Object.entries(lvlStats).map(([k, v]) => `${k}: <strong>${v.ok}/${v.tot}</strong>`).join(" · ");
+
+      scoreBanner = `
+        <div class="score-banner">
+          <div>
+            <div style="font-size:0.86rem;color:#a7f3d0">KẾT QUẢ BÀI LÀM · Thời gian: ${m}:${s}</div>
+            <div class="score-big">${fmt(final10, 2)} / 10 điểm</div>
+            <div style="font-size:0.84rem;color:#cbd5e1;margin-top:4px">
+              Phần I (Trắc nghiệm): <strong>${mcqOk}/${mcqTot}</strong> · Phần II (Đúng/Sai trọn vẹn): <strong>${tfOk}/${tfTot}</strong> · Phần III (Trả lời ngắn): <strong>${saOk}/${saTot}</strong>
+            </div>
+            <div style="font-size:0.82rem;color:#bae6fd;margin-top:4px">Theo mức độ: ${lvlSummary}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-dark btn-sm" id="btnRetrySameExam">↺ Làm lại đề này</button>
+            <button class="btn btn-primary btn-sm" id="btnNewExamTop">🔄 Làm lại đề mới</button>
+          </div>
+        </div>
+      `;
+    }
+
+    let currentSec = "";
+    const secNames = {
+      mcq: "PHẦN I. Trắc nghiệm nhiều phương án lựa chọn",
+      tf: "PHẦN II. Trắc nghiệm Đúng / Sai (Mỗi câu gồm 4 ý a, b, c, d)",
+      sa: "PHẦN III. Trắc nghiệm trả lời ngắn"
+    };
+
+    const questionsHtml = qs.map((q, idx) => {
+      let header = "";
+      if (q.type !== currentSec) {
+        currentSec = q.type;
+        header = `<div class="sec-title" style="margin:16px 0 10px;padding-bottom:6px;border-bottom:1px solid #1e293b">${secNames[q.type]}</div>`;
+      }
+      const qWithMeta = { ...q, level: `${q.lessonTitle} · ${q.level}` };
+      return header + renderQuestionCard(qWithMeta, idx, state.exam.answers[idx], sub, false, "exam");
+    }).join("");
+
+    const paletteHtml = qs.map((q, idx) => {
+      const ans = state.exam.answers[idx];
+      const hasDone = q.type === "tf"
+        ? (Array.isArray(ans) && ans.some(v => typeof v === "boolean"))
+        : (ans !== undefined && ans !== "");
+      let cls = hasDone ? "done" : "";
+      if (sub) cls = isQuestionCorrect(q, ans) ? "res-ok" : "res-bad";
+      return `<button class="pal-btn ${cls}" data-jump="${idx}">${idx + 1}</button>`;
+    }).join("");
+
+    root.innerHTML = `
+      <div class="lesson-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <div class="lesson-meta">ĐỀ ÔN TẬP TỔNG HỢP (${qs.length} CÂU)</div>
+          <h2>Kiểm tra kiến thức Toán 11 – Tập một</h2>
+        </div>
+        <button class="btn btn-dark btn-sm" id="btnBackConfig">← Đổi phạm vi đề</button>
+      </div>
+      ${scoreBanner}
+      <div class="exam-layout">
+        <div>${questionsHtml}</div>
+        <aside class="exam-sticky">
+          <div class="timer-box">
+            <div style="font-size:0.78rem;color:#94a3b8">THỜI GIAN LÀM BÀI</div>
+            <div class="timer-val" id="examTimerVal">${String(Math.floor(state.exam.seconds / 60)).padStart(2, "0")}:${String(state.exam.seconds % 60).padStart(2, "0")}</div>
+          </div>
+          <div style="font-size:0.82rem;color:#bae6fd;margin-bottom:8px;font-weight:600">Bảng theo dõi câu hỏi:</div>
+          <div class="q-palette" id="examPalette">${paletteHtml}</div>
+          ${!sub
+            ? `<button class="btn btn-green" id="btnSubmitExam" style="width:100%">✔ Nộp bài</button>`
+            : `<button class="btn btn-primary" id="btnNewExamSide" style="width:100%">🔄 Làm lại đề mới</button>`}
+        </aside>
+      </div>
+    `;
+
+    bindQuestionInputs(root, qs, state.exam.answers, sub, idx => {
+      const btn = root.querySelector(`.pal-btn[data-jump="${idx}"]`);
+      if (btn) btn.classList.add("done");
+    });
+
+    root.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.onclick = () => {
+        const el = $("qcard_" + btn.dataset.jump);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+    });
+
+    $("btnBackConfig").onclick = () => {
+      stopExamTimer();
+      state.exam.active = false;
+      renderExamView();
+    };
+
+    if ($("btnSubmitExam")) {
+      $("btnSubmitExam").onclick = () => {
+        showModal("Xác nhận nộp bài", "Bạn có chắc chắn muốn nộp bài và xem kết quả chấm điểm ngay bây giờ không?", () => {
+          stopExamTimer();
+          state.exam.submitted = true;
+          renderExamView();
+          $("mainScroll").scrollTo({ top: 0, behavior: "smooth" });
+        });
+      };
+    }
+
+    if ($("btnRetrySameExam")) {
+      $("btnRetrySameExam").onclick = () => {
+        state.exam.answers = {};
+        state.exam.submitted = false;
+        startExamTimer();
+        renderExamView();
+        $("mainScroll").scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
+
+    const resetNew = () => {
+      state.exam.questions = generateExamQuestions();
+      state.exam.answers = {};
+      state.exam.submitted = false;
+      startExamTimer();
+      renderExamView();
+      $("mainScroll").scrollTo({ top: 0, behavior: "smooth" });
+    };
+    if ($("btnNewExamTop")) $("btnNewExamTop").onclick = resetNew;
+    if ($("btnNewExamSide")) $("btnNewExamSide").onclick = resetNew;
+
+    typeset(root);
+  }
+
+  /* =========================================================================
+     KHỞI CHẠY ỨNG DỤNG
+  ========================================================================= */
+  function renderAll() {
+    renderSidebar();
+    if (state.view === "home") renderHome();
+    else if (state.view === "lesson") renderLesson();
+    else if (state.view === "exam") renderExamView();
+  }
+
+  $("btnMenu").onclick = () => $("sidebar").classList.toggle("open");
+  $("btnTopExam").onclick = () => { state.view = "exam"; closeMobileMenu(); renderAll(); };
+
+  setTimeout(() => {
+    if (!(window.MathJax && MathJax.typesetPromise)) {
+      $("mjNotice").style.display = "block";
+    }
+  }, 8000);
+
+  renderAll();
+})();
+</script>
+<div style="max-width:1100px;margin:28px auto 18px;padding:16px 20px;text-align:center;font-family:system-ui,sans-serif;color:#334155;border-top:2px solid #c9a227"><a href="../../" style="color:#1e3a5f;font-weight:700;text-decoration:none">← Quay về Cổng tài nguyên TOÁN THPT</a><div style="margin-top:8px">Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</div></div></body>
+</html>
