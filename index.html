@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="TOÁN THPT — Cổng học liệu 8 nhánh: Toán 10, Toán 11, Toán 12, Ôn thi tốt nghiệp THPT, Kế hoạch bài dạy, STEM, Dạy học song ngữ và Tiện ích.">
+<meta name="description" content="TOÁN THPT — Cổng học liệu gồm 8 tab cha: Toán 10, Toán 11, Toán 12, Ôn thi tốt nghiệp THPT, Kế hoạch bài dạy, STEM, Dạy học song ngữ và Tiện ích.">
 <link rel="icon" href="data:,">
 <title>TOÁN THPT — Toán 10 · 11 · 12 · Ôn thi TN THPT · KHBD · STEM · Song ngữ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@ button{cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px;border-radius:6px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-section{padding:56px 0 8px;scroll-margin-top:84px}
+section{padding:56px 0 8px;scroll-margin-top:168px}
 h1,h2,.serif{font-family:"Playfair Display","Source Serif 4",Georgia,serif}
 .sec-head{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px}
 .sec-kicker{display:flex;align-items:center;gap:12px;color:var(--gold);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
@@ -59,17 +59,37 @@ h1,h2,.serif{font-family:"Playfair Display","Source Serif 4",Georgia,serif}
 .nav-search:hover{background:var(--navy3)}
 .nav-search svg{width:17px;height:17px}
 .burger{display:none;margin-left:auto;background:var(--surface);border:1.5px solid var(--line2);color:var(--navy);border-radius:10px;width:46px;height:46px;font-size:1.25rem}
-@media(max-width:1060px){
-  .burger{display:grid;place-items:center}
-  .nav-links{display:none;position:absolute;top:66px;left:-20px;right:-20px;background:var(--surface);flex-direction:column;align-items:stretch;padding:10px 18px 16px;gap:2px;border-bottom:1px solid var(--line2);box-shadow:var(--shadow-sm)}
-  .nav-links.open{display:flex}
-  .nav-links a{width:100%;border-bottom:1px solid var(--surface2)}
-  .nav-search{margin:8px 0 0;justify-content:center}
+@media(max-width:640px){
+  .nav-links a{display:none}
+  .brand small{display:none}
 }
 
+/* Thanh 8 tab cha */
+.tabbar{position:sticky;top:66px;z-index:55;background:var(--navy);border-bottom:3px solid var(--gold2);box-shadow:0 8px 22px rgba(15,42,77,.16)}
+.tabbar-in{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding-top:8px;padding-bottom:8px}
+.tabbar-in::-webkit-scrollbar{display:none}
+.parent-tab{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;justify-content:center;text-decoration:none;color:#dbe6f4;font-weight:700;font-size:.79rem;line-height:1.25;text-align:center;padding:8px 4px;min-height:64px;border-radius:10px;border:1px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.parent-tab svg{width:20px;height:20px;flex:0 0 20px;color:var(--gold2)}
+.parent-tab .tlabel{flex-basis:100%}
+.parent-tab .tno{font-family:"Playfair Display",Georgia,serif;font-size:.82rem;line-height:1;color:var(--gold2);font-weight:800}
+.parent-tab:hover{background:rgba(255,255,255,.08);color:#fff}
+.parent-tab.active{background:#fff;color:var(--navy);border-color:var(--gold2);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.parent-tab.active .tno{color:var(--gold)}
+.parent-tab.active svg{color:var(--c,var(--gold))}
+@media(max-width:900px){
+  .tabbar-in{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .parent-tab{flex:0 0 auto;flex-wrap:nowrap;gap:8px;font-size:.88rem;padding:9px 14px;min-height:50px;white-space:nowrap;text-align:left}
+  section,.branch{scroll-margin-top:168px}
+}
 /* Hero */
-.hero{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fdfaf2 0%,var(--bg) 100%);overflow:hidden}
-.hero-in{padding-top:58px;padding-bottom:52px;display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center}
+.hero{position:relative;border-bottom:1px solid var(--line);background:radial-gradient(560px 300px at 88% 8%,rgba(201,162,75,.16),transparent 65%),radial-gradient(520px 320px at 4% 96%,rgba(22,105,122,.10),transparent 65%),linear-gradient(180deg,#fdfaf2 0%,var(--bg) 100%);overflow:hidden}
+.hero-symbols{position:absolute;inset:0;pointer-events:none;font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--navy)}
+.hero-symbols span{position:absolute;opacity:.07;line-height:1}
+.hero-symbols span:nth-child(1){font-size:9rem;top:-24px;left:44%}
+.hero-symbols span:nth-child(2){font-size:6.5rem;bottom:-14px;left:2%}
+.hero-symbols span:nth-child(3){font-size:5.5rem;top:12px;right:2%}
+.hero-symbols span:nth-child(4){font-size:7rem;bottom:-20px;right:38%}
+.hero-in{position:relative;z-index:1;padding-top:58px;padding-bottom:52px;display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center}
 .hero-tag{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
 .hero-tag::before,.hero-tag::after{content:"";width:26px;height:1.5px;background:var(--gold2)}
 .hero h1{font-size:clamp(3rem,7.5vw,5.1rem);line-height:1.04;margin:14px 0 10px;font-weight:800;letter-spacing:.015em;color:var(--navy)}
@@ -118,7 +138,8 @@ h1,h2,.serif{font-family:"Playfair Display","Source Serif 4",Georgia,serif}
 .chip:hover{border-color:var(--gold2)}
 .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.lesson{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column}
+.lesson{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold2);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.lesson:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .lesson-top{padding:20px 20px 0;display:flex;gap:14px}
 .lesson .icon{width:52px;height:52px;flex:0 0 52px;border-radius:12px;background:var(--gold-bg);border:1px solid var(--line);color:var(--navy);display:grid;place-items:center}
 .lesson .icon svg{width:32px;height:32px}
@@ -139,28 +160,19 @@ h1,h2,.serif{font-family:"Playfair Display","Source Serif 4",Georgia,serif}
 @media(max-width:1020px){.lessons{grid-template-columns:1fr}}
 
 
-/* Sơ đồ cây 8 nhánh */
-.branch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.branch-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold2);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px 18px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:44px;transition:border-color .15s,transform .15s}
-.branch-card:hover{border-color:var(--gold2);transform:translateY(-2px)}
-.branch-card .btop{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.branch-card .icon{width:52px;height:52px;border-radius:12px;background:var(--cbg);border:1px solid var(--line);display:grid;place-items:center;color:var(--c);font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:1.25rem}
-.branch-card .icon svg{width:31px;height:31px}
-.branch-card .bno{font-family:"Playfair Display",Georgia,serif;font-size:1.6rem;font-weight:700;color:var(--line2)}
-.branch-card h3{margin:6px 0 0;font-size:1.05rem;line-height:1.35;font-weight:800;color:var(--navy)}
-.branch-card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
-.branch-card .go{font-weight:800;color:var(--gold);font-size:.9rem}
-@media(max-width:1020px){.branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){.branch-grid{grid-template-columns:1fr}}
-.branch{scroll-margin-top:84px}
+/* 8 tab cha / mục chuyên đề */
+.branch{scroll-margin-top:168px}
 .branch-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
-.branch-num{width:58px;height:58px;flex:0 0 58px;border-radius:14px;background:var(--navy);border:1px solid var(--gold2);color:var(--gold2);display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-size:1.65rem;font-weight:800}
-.branch-head h2{font-size:clamp(1.55rem,3.4vw,2.15rem);line-height:1.2;margin:2px 0 6px;font-weight:700;color:var(--navy)}
+.branch-num{width:58px;height:58px;flex:0 0 58px;border-radius:14px;background:var(--c,var(--navy));border:1px solid var(--gold2);color:#fff;box-shadow:var(--shadow-sm);display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-size:1.65rem;font-weight:800}
+.branch-head{border-bottom:2px solid var(--cbg,var(--line));padding-bottom:18px}
+.branch-head h2{font-size:clamp(1.55rem,3.4vw,2.15rem);line-height:1.2;margin:2px 0 6px;font-weight:700;color:var(--c,var(--navy))}
+.branch-kicker{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.branch-kicker svg{width:20px;height:20px;color:var(--c,var(--navy))}
 .branch-head p{margin:0;color:var(--muted);max-width:52rem}
 .sub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.sub-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px;text-align:left;color:var(--ink);text-decoration:none;width:100%;display:flex;flex-direction:column;gap:7px;min-height:44px;overflow-wrap:anywhere}
-a.sub-card,button.sub-card{transition:border-color .15s}
-a.sub-card:hover,button.sub-card:hover{border-color:var(--gold2)}
+.sub-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c,var(--gold2));border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px;text-align:left;color:var(--ink);text-decoration:none;width:100%;display:flex;flex-direction:column;gap:7px;min-height:44px;overflow-wrap:anywhere}
+a.sub-card,button.sub-card{transition:border-color .15s,transform .15s,box-shadow .15s}
+a.sub-card:hover,button.sub-card:hover{border-color:var(--gold2);transform:translateY(-3px);box-shadow:var(--shadow)}
 .sub-card.wide{grid-column:span 2}
 .sub-card .smeta{font-size:.79rem;color:var(--muted);font-weight:700}
 .sub-card h3{margin:0;font-size:1.06rem;line-height:1.4;font-weight:800;color:var(--navy)}
@@ -263,8 +275,8 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .branch-card,.toast,.btn{transition:none}
-  .branch-card:hover{transform:none}
+  .lesson,a.sub-card,button.sub-card,.parent-tab,.toast,.btn{transition:none}
+  .lesson:hover,a.sub-card:hover,button.sub-card:hover{transform:none}
 }
 </style>
 </head>
@@ -274,18 +286,11 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
   <div class="wrap nav-in">
     <a class="brand" href="#trang-chu">
       <span class="brand-mark" aria-hidden="true">π</span>
-      <span><b>TOÁN THPT</b><small>8 NHÁNH · LỚP 10 · 11 · 12 · ÔN THI TN</small></span>
+      <span><b>TOÁN THPT</b><small>LỚP 10 · 11 · 12 · ÔN THI TN · KHBD · STEM</small></span>
     </a>
-    <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false">☰</button>
     <div class="nav-links" id="navLinks">
-      <a href="#so-do">Sơ đồ 8 nhánh</a>
-      <a href="#nhanh-1">Toán 10</a>
-      <a href="#nhanh-2">Toán 11</a>
-      <a href="#nhanh-3">Toán 12</a>
-      <a href="#nhanh-4">Ôn thi TN</a>
-      <a href="#nhanh-5">KHBD</a>
-      <a href="#nhanh-6">STEM</a>
-      <a href="#nhanh-7">Song ngữ</a>
+      <a href="#bai-moi">Bài học mở đầu</a>
+      <a href="#thong-ke">Thống kê truy cập</a>
       <button class="nav-search" id="navSearch" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
         Tìm kiếm
@@ -294,15 +299,18 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
   </div>
 </nav>
 
+<div class="tabbar" aria-label="8 tab cha của cổng Toán THPT"><div class="wrap tabbar-in" id="parentTabs"></div></div>
+
 <header class="hero" id="trang-chu">
+  <div class="hero-symbols" aria-hidden="true"><span>∫</span><span>π</span><span>√</span><span>∑</span></div>
   <div class="wrap hero-in">
     <div>
-      <span class="hero-tag">Cổng học liệu Toán THPT · Sơ đồ cây 8 nhánh</span>
+      <span class="hero-tag">Cổng học liệu Toán THPT · Kết nối tri thức</span>
       <h1>TOÁN THPT</h1>
       <p class="sub">Toán 10 · Toán 11 · Toán 12 · Ôn thi TN THPT · KHBD · STEM · Song ngữ · Tiện ích</p>
-      <p class="lead">Toàn bộ học liệu Toán THPT được tổ chức theo sơ đồ cây 8 nhánh: app tóm tắt bài học, trò chơi tương tác, chương trình học kì, đề kiểm tra của từng lớp; ôn thi tốt nghiệp, kế hoạch bài dạy cho giáo viên, STEM, dạy học song ngữ và tiện ích — theo chương trình Kết nối tri thức.</p>
+      <p class="lead">Toàn bộ học liệu Toán THPT nằm trong 8 tab cha phía trên: app tóm tắt bài học, trò chơi tương tác, chương trình học kì, đề kiểm tra của từng lớp; ôn thi tốt nghiệp, kế hoạch bài dạy cho giáo viên, STEM, dạy học song ngữ và tiện ích — theo chương trình Kết nối tri thức.</p>
       <div class="hero-actions">
-        <a class="btn btn-navy" href="#so-do">Xem sơ đồ 8 nhánh</a>
+        <a class="btn btn-navy" href="#nhanh-1">Bắt đầu với Toán 10</a>
         <a class="btn btn-gold" href="#nhanh-4">Ôn thi TN THPT</a>
       </div>
       <form class="search" id="searchForm" role="search">
@@ -313,7 +321,7 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
         <div class="suggest" id="suggest" role="listbox" aria-label="Gợi ý nội dung Toán"></div>
       </form>
       <div class="quick" aria-label="Vào nhanh theo lớp">
-        <span>Vào nhanh nhánh:</span>
+        <span>Vào nhanh:</span>
         <button data-quick-grade="10">Lớp 10</button>
         <button data-quick-grade="11">Lớp 11</button>
         <button data-quick-grade="12">Lớp 12</button>
@@ -360,8 +368,8 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
   <div class="wrap stats-in">
     <div class="stat"><b>21</b><span>đề Toán THPT</span></div>
     <div class="stat"><b>3</b><span>đề thi thử TN THPT</span></div>
-    <div class="stat"><b>3</b><span>khối lớp 10 – 11 – 12</span></div>
-    <div class="stat"><b>8</b><span>nhánh chuyên mục</span></div>
+    <div class="stat"><b>5</b><span>app bài học Toán 10 – 11 – 12</span></div>
+    <div class="stat"><b>8</b><span>tab cha chuyên mục</span></div>
   </div>
 </div>
 
@@ -372,7 +380,7 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
       <div>
         <div class="sec-kicker">Mở đầu theo lớp</div>
         <h2 id="h-bai">Bài học mở đầu theo lớp</h2>
-        <p>Bài 1 của mỗi khối lớp theo sách Kết nối tri thức, học ngay trên trang với 4 chế độ: Bài giảng, Luyện tập, Làm bài, Trình chiếu. Học đầy đủ từng tập sách ở app tóm tắt bài học trong nhánh Toán 10, Toán 11 bên dưới.</p>
+        <p>Bài 1 của mỗi khối lớp theo sách Kết nối tri thức, học ngay trên trang với 4 chế độ: Bài giảng, Luyện tập, Làm bài, Trình chiếu. Học đầy đủ từng tập sách ở app tóm tắt bài học trong tab Toán 10, Toán 11, Toán 12 bên dưới.</p>
       </div>
     </div>
     <div class="filters" role="group" aria-label="Lọc bài học Toán theo lớp">
@@ -387,17 +395,6 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
       <b>Chưa có bài học ở mục này</b>
       Bấm “Tất cả” để xem các bài học mở đầu Toán hiện có.
     </div>
-  </section>
-
-  <section id="so-do" aria-labelledby="h-sodo">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">Sơ đồ cây Toán THPT</div>
-        <h2 id="h-sodo">8 nhánh chuyên mục</h2>
-        <p>Cổng học liệu được tổ chức thành 8 nhánh. Bấm vào một nhánh để đi thẳng tới mục tương ứng; mục nào đã có nội dung sẽ ghi “Mở ngay”, mục đang biên soạn ghi “Sắp cập nhật”.</p>
-      </div>
-    </div>
-    <div class="branch-grid" id="branchGrid"></div>
   </section>
 
   <div id="branches"></div>
@@ -572,13 +569,13 @@ LESSONS.forEach(function(L){
   lessonsEl.appendChild(card);
 });
 
-/* Sơ đồ cây 8 nhánh — dữ liệu duy nhất cho thẻ nhánh, mục con và tìm kiếm */
+/* 8 tab cha — dữ liệu duy nhất cho thanh tab, mục con và tìm kiếm */
 var URL_DE = 'https://duongminhnhutnk-del.github.io/TOAN-12/';
 var URL_GAME10 = 'https://duongminhnhutnk-del.github.io/TOAN-10/';
 var URL_GAME11 = 'https://duongminhnhutnk-del.github.io/TOAN-11/';
 var URL_GAME12 = 'https://duongminhnhutnk-del.github.io/TOAN-12/tro-choi-toan-12/';
 var BRANCHES = [
-  {id:'nhanh-1', num:1, label:'10', title:'TOÁN 10 (Nền tảng)', c:'var(--teal)', cbg:'var(--teal-bg)',
+  {id:'nhanh-1', num:1, icon:'graph', tab:'Toán 10', title:'TOÁN 10 (Nền tảng)', c:'var(--teal)', cbg:'var(--teal-bg)',
    short:'App tóm tắt Tập 1–2, trò chơi, chương trình học kì và đề kiểm tra Toán 10.',
    desc:'Học liệu nền tảng lớp 10: app tóm tắt bài học hai tập sách Kết nối tri thức, trò chơi tương tác theo bài, chương trình Học kì I & II và đề kiểm tra.',
    keywords:'toan 10 nen tang lop 10',
@@ -600,7 +597,7 @@ var BRANCHES = [
       desc:'Hiện có 3 đề Toán 10 (Giữa kì 1, Cuối kì 1) tại web đề Toán; đề Học kì 2 sắp cập nhật. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
       url:URL_DE, external:true, keywords:'kiem tra de thi toan 10 giua ki cuoi ki'}
    ]},
-  {id:'nhanh-2', num:2, label:'11', title:'TOÁN 11 (Bứt phá)', c:'var(--violet)', cbg:'var(--violet-bg)',
+  {id:'nhanh-2', num:2, icon:'math', tab:'Toán 11', title:'TOÁN 11 (Bứt phá)', c:'var(--violet)', cbg:'var(--violet-bg)',
    short:'App tóm tắt Tập 1–2, trò chơi, chương trình học kì và đề kiểm tra Toán 11.',
    desc:'Học liệu lớp 11: app tóm tắt bài học hai tập sách Kết nối tri thức, trò chơi tương tác theo bài, chương trình Học kì I & II và đề kiểm tra.',
    keywords:'toan 11 but pha lop 11',
@@ -622,7 +619,7 @@ var BRANCHES = [
       desc:'Hiện có 3 đề Toán 11 tại web đề Toán. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
       url:URL_DE, external:true, keywords:'kiem tra de thi toan 11 giua ki cuoi ki'}
    ]},
-  {id:'nhanh-3', num:3, label:'12', title:'TOÁN 12 (Tăng tốc)', c:'var(--navy)', cbg:'var(--gold-bg)',
+  {id:'nhanh-3', num:3, icon:'target', tab:'Toán 12', title:'TOÁN 12 (Tăng tốc)', c:'var(--navy)', cbg:'var(--gold-bg)',
    short:'Tóm tắt bài học Tập 1 (Bài 1–10), trò chơi, chương trình học kì và 12 đề kiểm tra Toán 12.',
    desc:'Học liệu lớp 12 trọng tâm ôn thi: app tóm tắt bài học Tập 1 (Bài 1–10), bài học mở đầu, trò chơi tương tác, chương trình Học kì I & II và ngân hàng đề kiểm tra.',
    keywords:'toan 12 tang toc lop 12',
@@ -647,7 +644,7 @@ var BRANCHES = [
       desc:'Hiện có 12 đề Toán 12 tại web đề Toán, chuẩn cấu trúc thi Tốt nghiệp THPT. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
       url:URL_DE, external:true, keywords:'kiem tra de thi toan 12 giua ki cuoi ki'}
    ]},
-  {id:'nhanh-4', num:4, icon:'trophy', title:'ÔN THI TỐT NGHIỆP THPT', c:'var(--orange)', cbg:'var(--orange-bg)',
+  {id:'nhanh-4', num:4, icon:'trophy', tab:'Ôn thi TN THPT', title:'ÔN THI TỐT NGHIỆP THPT', c:'#7a2e3a', cbg:'#f6e8ea',
    short:'Kiến thức trọng tâm, 3 dạng thức mới, ngân hàng đề thi thử và phòng thi 90 phút.',
    desc:'Lộ trình tổng ôn toàn diện kiến thức Toán 10 – 11 – 12 và luyện đề thực chiến theo cấu trúc đề thi Tốt nghiệp THPT.',
    keywords:'on thi tot nghiep thpt tn thpt luyen de',
@@ -665,7 +662,7 @@ var BRANCHES = [
       desc:'Thi thử tính giờ và chấm điểm ngay bằng chế độ Làm bài của từng đề tại web đề Toán — 21 đề Toán THPT, mỗi đề ghi rõ nguồn.',
       url:URL_DE, external:true, keywords:'phong thi truc tuyen 90 phut bam gio cham diem lam bai'}
    ]},
-  {id:'nhanh-5', num:5, icon:'plan', title:'KẾ HOẠCH BÀI DẠY (Góc Giáo viên)', c:'var(--violet)', cbg:'var(--violet-bg)',
+  {id:'nhanh-5', num:5, icon:'plan', tab:'Kế hoạch bài dạy', title:'KẾ HOẠCH BÀI DẠY (Góc Giáo viên)', c:'var(--violet)', cbg:'var(--violet-bg)',
    short:'KHBD chuẩn 5512, tích hợp NLS–AI–An toàn mạng, KHBD tiếng Anh/CLIL và hồ sơ đi kèm.',
    desc:'Kho kế hoạch bài dạy Toán cho giáo viên: KHBD chuẩn Công văn 5512, KHBD tích hợp Năng lực số – AI – An toàn mạng, KHBD dạy Toán bằng tiếng Anh/CLIL, kèm hồ sơ và hoạt động khởi động.',
    keywords:'ke hoach bai day khbd giao vien 5512 nang luc so ai an toan mang clil',
@@ -688,7 +685,7 @@ var BRANCHES = [
       links:[{label:'Trò chơi Toán 10 ↗', url:URL_GAME10},{label:'Trò chơi Toán 11 ↗', url:URL_GAME11},{label:'Trò chơi Toán 12 ↗', url:URL_GAME12}],
       keywords:'khoi dong tro choi toan hoc hoat dong lop'}
    ]},
-  {id:'nhanh-6', num:6, icon:'gear', title:'GIÁO DỤC STEM & MÔ HÌNH HÓA', c:'var(--green)', cbg:'var(--green-bg)',
+  {id:'nhanh-6', num:6, icon:'gear', tab:'STEM & Mô hình hóa', title:'GIÁO DỤC STEM & MÔ HÌNH HÓA', c:'var(--green)', cbg:'var(--green-bg)',
    short:'Bài học STEM, dự án thực tế, mô phỏng GeoGebra và hồ sơ minh chứng.',
    desc:'Bài học STEM, dự án thực tế và mô hình hóa toán học, hướng dẫn GeoGebra cùng công cụ số, hồ sơ minh chứng sản phẩm học sinh.',
    keywords:'stem mo hinh hoa du an geogebra',
@@ -704,7 +701,7 @@ var BRANCHES = [
       desc:'Biểu mẫu đánh giá năng lực, hồ sơ minh chứng và báo cáo sản phẩm học sinh — sắp cập nhật.',
       keywords:'ho so minh chung bao cao du an stem'}
    ]},
-  {id:'nhanh-7', num:7, icon:'lang', title:'DẠY HỌC SONG NGỮ (Bilingual Math)', c:'var(--amber)', cbg:'var(--amber-bg)',
+  {id:'nhanh-7', num:7, icon:'lang', tab:'Dạy học song ngữ', title:'DẠY HỌC SONG NGỮ (Bilingual Math)', c:'var(--amber)', cbg:'var(--amber-bg)',
    short:'Từ điển thuật ngữ Anh–Việt, bài giảng song ngữ, câu hỏi Toán Tiếng Anh, flashcards.',
    desc:'Tài nguyên giảng dạy Toán bằng tiếng Anh tích hợp cho học sinh THPT, trình bày song song Anh – Việt rõ ràng, dễ theo dõi.',
    keywords:'day hoc song ngu bilingual math tieng anh',
@@ -722,7 +719,7 @@ var BRANCHES = [
       desc:'Thẻ ghi nhớ lật hai mặt và audio giúp thuộc nhanh từ vựng Toán học — sắp cập nhật.',
       keywords:'flashcards audio luyen thuat ngu song ngu'}
    ]},
-  {id:'nhanh-8', num:8, icon:'util', title:'TIỆN ÍCH & KHO TẢI VỀ', c:'var(--navy)', cbg:'var(--gold-bg)',
+  {id:'nhanh-8', num:8, icon:'util', tab:'Tiện ích & Kho tải về', title:'TIỆN ÍCH & KHO TẢI VỀ', c:'var(--navy)', cbg:'var(--gold-bg)',
    short:'Ma trận kiểm tra, thủ thuật máy tính cầm tay và kho tải PDF / Word / LaTeX.',
    desc:'Công cụ hỗ trợ kiểm tra đánh giá, thủ thuật máy tính cầm tay và kho tải tài liệu cho giáo viên, học sinh.',
    keywords:'tien ich kho tai ve ma tran casio',
@@ -753,23 +750,23 @@ function itemInner(it){
   else if (it.action) h += '<span class="go">Mở ngay →</span>';
   return h;
 }
-var branchGridEl = document.getElementById('branchGrid');
+var parentTabsEl = document.getElementById('parentTabs');
 var branchesEl = document.getElementById('branches');
 BRANCHES.forEach(function(br){
-  var card = document.createElement('a');
-  card.className = 'branch-card';
-  card.href = '#' + br.id;
-  card.style.setProperty('--c', br.c);
-  card.style.setProperty('--cbg', br.cbg);
-  card.innerHTML = '<span class="btop"><span class="icon">' + (br.icon ? ICONS[br.icon] : br.label) + '</span>' +
-    '<span class="bno">' + br.num + '</span></span><h3>' + br.num + '. ' + br.title + '</h3><p>' + br.short + '</p>' +
-    '<span class="go">Vào nhánh ' + br.num + ' →</span>';
-  branchGridEl.appendChild(card);
+  var tab = document.createElement('a');
+  tab.className = 'parent-tab';
+  tab.href = '#' + br.id;
+  tab.dataset.tabFor = br.id;
+  tab.style.setProperty('--c', br.c);
+  tab.innerHTML = '<span class="tno">' + br.num + '</span>' + ICONS[br.icon] + '<span class="tlabel">' + br.tab + '</span>';
+  parentTabsEl.appendChild(tab);
 
   var sec = document.createElement('section');
   sec.className = 'branch';
   sec.id = br.id;
   sec.setAttribute('aria-labelledby', 'h-' + br.id);
+  sec.style.setProperty('--c', br.c);
+  sec.style.setProperty('--cbg', br.cbg);
   var filters = '';
   if (br.khbdFilter){
     filters = '<div class="filters" role="group" aria-label="Lọc KHBD Toán theo lớp">' +
@@ -777,6 +774,7 @@ BRANCHES.forEach(function(br){
       [10,11,12].map(function(g){ return '<button class="chip" data-khbd-filter="' + g + '">Lớp ' + g + '</button>'; }).join('') + '</div>';
   }
   sec.innerHTML = '<div class="branch-head"><span class="branch-num" aria-hidden="true">' + br.num + '</span><div>' +
+    '<div class="branch-kicker">' + ICONS[br.icon] + 'Tab cha ' + br.num + ' / 8</div>' +
     '<h2 id="h-' + br.id + '">' + br.num + '. ' + br.title + '</h2><p>' + br.desc + '</p></div></div>' +
     filters + '<div class="sub-grid"></div>' + (br.tools ? '<div id="branch6Tools"></div>' : '');
   var grid = sec.querySelector('.sub-grid');
@@ -801,8 +799,30 @@ BRANCHES.forEach(function(br){
   });
   branchesEl.appendChild(sec);
 });
-/* Đưa công cụ tương tác vào trong nhánh 6 */
+/* Đưa công cụ tương tác vào trong tab cha 6 */
 document.getElementById('branch6Tools').appendChild(document.getElementById('cong-cu'));
+/* Scrollspy: tô nổi tab cha đang xem */
+(function(){
+  var tabs = {};
+  document.querySelectorAll('[data-tab-for]').forEach(function(t){ tabs[t.dataset.tabFor] = t; });
+  function setActive(id){
+    Object.keys(tabs).forEach(function(k){ tabs[k].classList.toggle('active', k === id); });
+    var t = tabs[id];
+    if (t && window.innerWidth <= 900){
+      var bar = document.getElementById('parentTabs');
+      bar.scrollTo({left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior:'smooth'});
+    }
+  }
+  if ('IntersectionObserver' in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) setActive(e.target.id); });
+    }, {rootMargin:'-150px 0px -55% 0px'});
+    BRANCHES.forEach(function(br){ var el = document.getElementById(br.id); if (el) spy.observe(el); });
+  }
+  document.querySelectorAll('[data-tab-for]').forEach(function(t){
+    t.addEventListener('click', function(){ setActive(t.dataset.tabFor); });
+  });
+})();
 /* Lọc KHBD theo lớp */
 document.querySelectorAll('[data-khbd-filter]').forEach(function(b){
   b.addEventListener('click', function(){
@@ -864,7 +884,7 @@ document.querySelectorAll('[data-quick-grade]').forEach(function(b){
     var g = b.dataset.quickGrade;
     var map = {'10':'nhanh-1', '11':'nhanh-2', '12':'nhanh-3', 'tn':'nhanh-4'};
     scrollToId(map[g]);
-    toast(g === 'tn' ? 'Đang xem nhánh 4. Ôn thi tốt nghiệp THPT.' : 'Đang xem nhánh Toán ' + g + '.');
+    toast(g === 'tn' ? 'Đang xem tab 4. Ôn thi tốt nghiệp THPT.' : 'Đang xem tab Toán ' + g + '.');
   });
 });
 
@@ -994,14 +1014,14 @@ LESSONS.forEach(function(L){
   SEARCH_INDEX.push({title:'Toán '+L.grade+' · '+L.title, meta:'Bài học mở đầu · '+L.topic, lesson:L.id, keywords:L.keywords});
 });
 BRANCHES.forEach(function(br){
-  SEARCH_INDEX.push({title:br.num+'. '+br.title, meta:'Nhánh '+br.num+' · Sơ đồ cây Toán THPT', goto:br.id, keywords:br.keywords+' '+br.short});
+  SEARCH_INDEX.push({title:br.num+'. '+br.title, meta:'Tab cha '+br.num+' · Toán THPT', goto:br.id, keywords:br.keywords+' '+br.short});
   br.items.forEach(function(it){
     SEARCH_INDEX.push({title:it.title, meta:br.title+' · '+it.meta, url:it.url, external:it.external,
       action:it.action, lesson:it.lesson, goto:br.id, keywords:(it.keywords||'')+' '+it.desc});
   });
 });
 SEARCH_INDEX.push({title:'21 đề Toán THPT — Toán 10/11/12 & ôn thi TN THPT', meta:'Web đề Toán · Mỗi đề 4 chế độ, ghi nguồn', url:URL_DE, external:true, keywords:'de thi de on tap 21 de'});
-SEARCH_INDEX.push({title:'Công cụ Toán tương tác: parabol & đường tròn lượng giác', meta:'Nhánh 6 · STEM & Mô hình hóa', goto:'cong-cu', keywords:'cong cu tuong tac parabol duong tron luong giac geogebra'});
+SEARCH_INDEX.push({title:'Công cụ Toán tương tác: parabol & đường tròn lượng giác', meta:'Tab cha 6 · STEM & Mô hình hóa', goto:'cong-cu', keywords:'cong cu tuong tac parabol duong tron luong giac geogebra'});
 function norm(str){
   return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 }
@@ -1060,17 +1080,8 @@ document.getElementById('searchForm').addEventListener('submit', function(e){
   else toast('Không thấy nội dung Toán nào khớp với “'+searchInput.value.trim()+'”.');
 });
 
-/* Menu điện thoại + nút tìm kiếm trên thanh điều hướng */
-var burger = document.getElementById('burger');
-var navLinks = document.getElementById('navLinks');
-function closeMenu(){ navLinks.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
-burger.addEventListener('click', function(){
-  var open = navLinks.classList.toggle('open');
-  burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-});
-navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+/* Nút tìm kiếm trên thanh điều hướng */
 document.getElementById('navSearch').addEventListener('click', function(){
-  closeMenu();
   scrollToId('trang-chu');
   setTimeout(function(){ searchInput.focus(); }, 350);
 });
