@@ -259,6 +259,25 @@ table.punnett{border-collapse:collapse;margin:12px auto;font-weight:700}
 table.punnett td,table.punnett th{border:1.5px solid var(--line);padding:12px 18px;text-align:center;min-width:64px}
 table.punnett th{background:var(--bio-bg);color:var(--bio)}
 select.sel{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;min-height:46px;font-weight:700}
+.nav-links button.on{background:#f2b234;color:#3a2a05}
+.subject-banner{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:22px;box-shadow:var(--shadow-sm);padding:26px 24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;scroll-margin-top:84px}
+.subject-banner[hidden]{display:none}
+.subject-banner h2{margin:0;font-size:clamp(1.7rem,4vw,2.4rem);font-weight:900;color:var(--c)}
+.subject-banner p{margin:6px 0 0;color:var(--muted);max-width:40rem}
+.banner-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.banner-actions .chip.on{background:var(--c);border-color:var(--c)}
+.btn-all{border:0;background:var(--navy2);color:#fff;font-weight:800;border-radius:12px;min-height:48px;padding:12px 20px}
+.btn-all:hover{filter:brightness(1.25)}
+.task-card.wide{grid-column:span 3}
+@media(max-width:1020px){.task-card.wide{grid-column:span 2}}
+@media(max-width:600px){.task-card.wide{grid-column:span 1}}
+.stats-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-sm);padding:28px 24px;text-align:center}
+.stats-card img{max-width:min(560px,100%);width:100%;height:auto;display:block;margin:6px auto 14px}
+.stats-card img[hidden]{display:none}
+.stats-fallback{font-weight:700;color:var(--muted);margin:6px 0 14px}
+.stats-card .note{color:var(--muted);font-size:.9rem;max-width:42rem;margin:14px auto 0}
+.stats-link{display:inline-flex;align-items:center;gap:8px;background:var(--navy2);color:#fff;font-weight:800;border-radius:12px;min-height:48px;padding:12px 20px;text-decoration:none}
+.stats-link:hover{filter:brightness(1.25)}
 .toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--navy2);color:#fff;font-weight:700;padding:13px 20px;border-radius:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:120;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -267,7 +286,7 @@ select.sel{border:1.5px solid var(--line);background:var(--surface);color:var(--
 
 <nav class="nav" aria-label="Điều hướng chính">
   <div class="wrap nav-in">
-    <a class="brand" href="#trang-chu">
+    <a class="brand" href="#trang-chu" data-home>
       <span class="brand-mark" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="#f2b234" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.4"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(120 12 12)"/></svg>
       </span>
@@ -275,12 +294,13 @@ select.sel{border:1.5px solid var(--line);background:var(--surface);color:var(--
     </a>
     <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false">☰</button>
     <div class="nav-links" id="navLinks">
-      <a href="#trang-chu">Trang chủ</a>
+      <a href="#trang-chu" data-home>Trang chủ</a>
       <button data-nav-subject="math">Toán</button>
       <button data-nav-subject="phys">Vật lí</button>
       <button data-nav-subject="chem">Hóa học</button>
       <button data-nav-subject="bio">Sinh học</button>
       <a href="#task-tailieu">Tài liệu</a>
+      <a href="#task-khbd">KHBD</a>
       <a href="#task-dethi">Đề thi &amp; Ôn tập</a>
       <a href="#task-kinhnghiem">Kinh nghiệm thi</a>
       <a href="#cong-cu">Thí nghiệm ảo</a>
@@ -292,10 +312,10 @@ select.sel{border:1.5px solid var(--line);background:var(--surface);color:var(--
 <header class="hero" id="trang-chu">
   <div class="wrap hero-in">
     <div>
-      <span class="sample-tag">◆ Nội dung đầu tiên đã sẵn sàng — Lí · Hóa · Sinh đang cập nhật dần</span>
-      <h1>KHOA HỌC TỰ NHIÊN THPT</h1>
-      <p class="sub">Toán – Vật lí – Hóa học – Sinh học</p>
-      <p class="lead">Một cổng học tập duy nhất cho học sinh lớp 10, 11, 12: đăng tài liệu, đề thi, đề ôn tập, chia sẻ kinh nghiệm làm bài thi, thí nghiệm ảo và STEM — theo chương trình Kết nối tri thức.</p>
+      <span class="sample-tag" id="sampleTag">◆ Nội dung đầu tiên đã sẵn sàng — Lí · Hóa · Sinh đang cập nhật dần</span>
+      <h1 id="heroTitle">KHOA HỌC TỰ NHIÊN THPT</h1>
+      <p class="sub" id="heroSub">Toán – Vật lí – Hóa học – Sinh học</p>
+      <p class="lead" id="heroLead">Một cổng học tập duy nhất cho học sinh lớp 10, 11, 12: đăng tài liệu, đề thi, đề ôn tập, chia sẻ kinh nghiệm làm bài thi, thí nghiệm ảo và STEM — theo chương trình Kết nối tri thức.</p>
       <form class="search" id="searchForm" role="search">
         <div class="search-box">
           <input id="searchInput" type="search" placeholder="Tìm bài học… ví dụ: đạo hàm, dao động, este, di truyền" aria-label="Tìm bài học" autocomplete="off">
@@ -312,22 +332,35 @@ select.sel{border:1.5px solid var(--line);background:var(--surface);color:var(--
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <div class="hero-tile"><svg viewBox="0 0 48 48" fill="none" stroke="#8db8ec" stroke-width="2.4" stroke-linecap="round"><path d="M8 6v34h34" stroke="#fff"/><path d="M12 36C20 36 22 14 30 12c4-1 7 2 10 2" stroke="#f2b234"/></svg><b>Toán</b><span>Đồ thị · GeoGebra</span></div>
-      <div class="hero-tile"><svg viewBox="0 0 48 48" fill="none" stroke="#f0a05c" stroke-width="2.2"><circle cx="24" cy="24" r="3" fill="#f2b234" stroke="none"/><ellipse cx="24" cy="24" rx="19" ry="8"/><ellipse cx="24" cy="24" rx="19" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="8" transform="rotate(120 24 24)"/></svg><b>Vật lí</b><span>Mô phỏng · Thí nghiệm</span></div>
-      <div class="hero-tile"><svg viewBox="0 0 48 48" fill="none" stroke="#4fc3cc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6h10M21 6v13L10 38a3 3 0 0 0 3 4h22a3 3 0 0 0 3-4L27 19V6"/><path d="M15 30h18" stroke="#f2b234"/><circle cx="21" cy="36" r="1.8" fill="#4fc3cc" stroke="none"/><circle cx="28" cy="33" r="1.4" fill="#4fc3cc" stroke="none"/></svg><b>Hóa học</b><span>Bảng tuần hoàn · pH</span></div>
-      <div class="hero-tile"><svg viewBox="0 0 48 48" fill="none" stroke="#6fce93" stroke-width="2.4" stroke-linecap="round"><path d="M17 5c0 12 14 14 14 24M31 5c0 12-14 14-14 24M17 43c0-6 4-9 7-12M31 43c0-6-4-9-7-12"/><path d="M19 12h10M19 36h10M21 24h6" stroke="#f2b234"/></svg><b>Sinh học</b><span>ADN · Di truyền</span></div>
+      <div class="hero-tile" data-hero-subj="math"><svg viewBox="0 0 48 48" fill="none" stroke="#8db8ec" stroke-width="2.4" stroke-linecap="round"><path d="M8 6v34h34" stroke="#fff"/><path d="M12 36C20 36 22 14 30 12c4-1 7 2 10 2" stroke="#f2b234"/></svg><b>Toán</b><span>Đồ thị · GeoGebra</span></div>
+      <div class="hero-tile" data-hero-subj="phys"><svg viewBox="0 0 48 48" fill="none" stroke="#f0a05c" stroke-width="2.2"><circle cx="24" cy="24" r="3" fill="#f2b234" stroke="none"/><ellipse cx="24" cy="24" rx="19" ry="8"/><ellipse cx="24" cy="24" rx="19" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="8" transform="rotate(120 24 24)"/></svg><b>Vật lí</b><span>Mô phỏng · Thí nghiệm</span></div>
+      <div class="hero-tile" data-hero-subj="chem"><svg viewBox="0 0 48 48" fill="none" stroke="#4fc3cc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6h10M21 6v13L10 38a3 3 0 0 0 3 4h22a3 3 0 0 0 3-4L27 19V6"/><path d="M15 30h18" stroke="#f2b234"/><circle cx="21" cy="36" r="1.8" fill="#4fc3cc" stroke="none"/><circle cx="28" cy="33" r="1.4" fill="#4fc3cc" stroke="none"/></svg><b>Hóa học</b><span>Bảng tuần hoàn · pH</span></div>
+      <div class="hero-tile" data-hero-subj="bio"><svg viewBox="0 0 48 48" fill="none" stroke="#6fce93" stroke-width="2.4" stroke-linecap="round"><path d="M17 5c0 12 14 14 14 24M31 5c0 12-14 14-14 24M17 43c0-6 4-9 7-12M31 43c0-6-4-9-7-12"/><path d="M19 12h10M19 36h10M21 24h6" stroke="#f2b234"/></svg><b>Sinh học</b><span>ADN · Di truyền</span></div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
 
+  <div class="subject-banner" id="subjectBanner" hidden>
+    <div>
+      <h2 id="bannerTitle"></h2>
+      <p id="bannerDesc"></p>
+    </div>
+    <div class="banner-actions">
+      <button class="chip" data-banner-grade="10">Lớp 10</button>
+      <button class="chip" data-banner-grade="11">Lớp 11</button>
+      <button class="chip" data-banner-grade="12">Lớp 12</button>
+      <button class="btn-all" id="btnViewAll">Xem tất cả các môn</button>
+    </div>
+  </div>
+
   <!-- 4 môn -->
   <section id="mon-hoc" aria-labelledby="h-mon">
     <div class="sec-head">
       <div>
         <h2 id="h-mon">Bốn môn học</h2>
-        <p>Mỗi môn chia theo Lớp 10 – 11 – 12, rồi đến chương và bài học. Toán đã có đề, trò chơi và video tương tác dùng ngay; Vật lí, Hóa học, Sinh học đang cập nhật dần khi có nguồn rõ và được rà soát.</p>
+        <p id="descMon">Mỗi môn chia theo Lớp 10 – 11 – 12, rồi đến chương và bài học. Toán đã có đề, trò chơi và video tương tác dùng ngay; Vật lí, Hóa học, Sinh học đang cập nhật dần khi có nguồn rõ và được rà soát.</p>
       </div>
     </div>
     <div class="subjects" id="subjects"></div>
@@ -338,7 +371,7 @@ select.sel{border:1.5px solid var(--line);background:var(--surface);color:var(--
     <div class="sec-head">
       <div>
         <h2 id="h-nhiemvu">Nhiệm vụ của web</h2>
-        <p>Sáu việc chính web này đảm nhận cho cả 4 môn, lớp 10 – 11 – 12. Bấm vào từng thẻ để mở nội dung đang có ở mục đó.</p>
+        <p id="descNhiemVu">Bảy việc chính web này đảm nhận cho cả 4 môn, lớp 10 – 11 – 12. Bấm vào từng thẻ để mở nội dung đang có ở mục đó.</p>
       </div>
     </div>
     <div class="tasks" id="tasks"></div>
@@ -349,7 +382,7 @@ select.sel{border:1.5px solid var(--line);background:var(--surface);color:var(--
     <div class="sec-head">
       <div>
         <h2 id="h-bai">Nội dung đầu tiên · Mới đăng</h2>
-        <p>Đề thi, trò chơi ôn tập, video tương tác và bài kinh nghiệm đầu tiên đã sẵn sàng — bấm để mở ngay. Bên dưới là bài học mở đầu của từng môn với 4 chế độ: Bài giảng, Luyện tập, Làm bài, Trình chiếu.</p>
+        <p id="descBaiMoi">Đề thi, trò chơi ôn tập, video tương tác và bài kinh nghiệm đầu tiên đã sẵn sàng — bấm để mở ngay. Bên dưới là bài học mở đầu của từng môn với 4 chế độ: Bài giảng, Luyện tập, Làm bài, Trình chiếu.</p>
       </div>
     </div>
     <div class="feed" id="feed" aria-label="Nội dung mới đăng"></div>
@@ -380,7 +413,7 @@ select.sel{border:1.5px solid var(--line);background:var(--surface);color:var(--
     <div class="sec-head">
       <div>
         <h2 id="h-nhu">Hoạt động mở rộng</h2>
-        <p>Bên cạnh sáu nhiệm vụ chính: ôn kiểm tra, ôn thi tốt nghiệp, trò chơi trắc nghiệm để nhớ lâu và video bài giảng có câu hỏi tương tác.</p>
+        <p id="descNhuCau">Bên cạnh bảy nhiệm vụ chính: ôn kiểm tra, ôn thi tốt nghiệp, trò chơi trắc nghiệm để nhớ lâu và video bài giảng có câu hỏi tương tác.</p>
       </div>
     </div>
     <div class="grid4" id="needs"></div>
@@ -391,13 +424,13 @@ select.sel{border:1.5px solid var(--line);background:var(--surface);color:var(--
     <div class="sec-head">
       <div>
         <h2 id="h-cu">Thí nghiệm ảo &amp; công cụ học tập</h2>
-        <p>Phòng thí nghiệm ảo của web: mỗi môn một mô phỏng tương tác riêng — kéo, chọn, thay đổi thông số và quan sát kết quả ngay trong trang.</p>
+        <p id="descCongCu">Phòng thí nghiệm ảo của web: mỗi môn một mô phỏng tương tác riêng — kéo, chọn, thay đổi thông số và quan sát kết quả ngay trong trang.</p>
       </div>
     </div>
     <div class="grid4" id="tools"></div>
   </section>
 
-  <div class="flow">
+  <div class="flow" id="flowBox">
     <div>
       <h2>Mỗi bài học, một cấu trúc quen thuộc</h2>
       <p>Học sinh không phải học lại cách dùng khi chuyển môn: mọi bài đều đi qua bốn chế độ giống nhau, công thức trình bày chuẩn LaTeX, hình vẽ rõ nét, có đáp án và lời giải để tự ôn.</p>
@@ -406,13 +439,29 @@ select.sel{border:1.5px solid var(--line);background:var(--surface);color:var(--
     <a class="btn" href="https://duongminhnhutnk-del.github.io/TOAN-12/" target="_blank" rel="noopener">Xem web Toán đang dùng ↗</a>
   </div>
 
+  <!-- Thống kê truy cập -->
+  <section id="thong-ke" aria-labelledby="h-thongke">
+    <div class="sec-head">
+      <div>
+        <h2 id="h-thongke">Thống kê truy cập</h2>
+        <p>Số lượt vào web hôm nay và tổng số lượt vào web kể từ khi mở trang.</p>
+      </div>
+    </div>
+    <div class="stats-card">
+      <img id="hitsBadge" alt="Lượt vào hôm nay / Tổng lượt vào web" hidden>
+      <p class="stats-fallback" id="hitsFallback">Số lượt vào hôm nay/tổng sẽ hiện trên web chính thức</p>
+      <a class="stats-link" href="https://hits.sh/duongminhnhutnk-del.github.io/KHTN-THPT/" target="_blank" rel="noopener">Xem thống kê theo tuần/tháng ↗</a>
+      <p class="note">Số liệu tính theo lượt mở trang trong ngày và tổng lượt mở trang; một người mở nhiều lần được tính nhiều lượt.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer>
   <div class="wrap foot">
     <div>
       <b>KHOA HỌC TỰ NHIÊN THPT</b>
-      <small>Tài liệu · Đề thi · Đề ôn tập · Kinh nghiệm thi · Thí nghiệm ảo · STEM</small>
+      <small>Tài liệu · KHBD · Đề thi · Đề ôn tập · Kinh nghiệm thi · Thí nghiệm ảo · STEM</small>
     </div>
     <div class="teacher">Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</div>
   </div>
@@ -448,6 +497,7 @@ var ICONS = {
   gear:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="6.5"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M10.5 10.5l5 5M32.5 32.5l5 5M37.5 10.5l-5 5M15.5 32.5l-5 5"/></svg>',
   punnett:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="9" y="9" width="30" height="30" rx="3"/><path d="M24 9v30M9 24h30"/><circle cx="16.5" cy="16.5" r="3" fill="currentColor" stroke="none"/><circle cx="31.5" cy="31.5" r="3" fill="currentColor" fill-opacity=".45" stroke="none"/></svg>'
 };
+var viewSubject = 'all';
 var SUBJ = {
   math:{name:'Toán', c:'var(--math)', cbg:'var(--math-bg)', hex:'#2f6db3',
     desc:'Hàm số, hình học, xác suất — công thức chuẩn LaTeX, đồ thị và hình vẽ rõ nét, kèm đề kiểm tra các kỳ.',
@@ -507,16 +557,28 @@ var NEEDS = [
    desc:'Đề theo từng môn, từng khối lớp, có đáp án và lời giải chi tiết để tự chấm, tự sửa.',
    act:function(){ openTask('dethi'); }},
   {icon:'trophy', c:'var(--phys)', cbg:'var(--phys-bg)', title:'Ôn thi tốt nghiệp THPT',
-   desc:'Đề minh họa, đề thi thử và đề chính thức của cả 4 môn, luyện theo đúng cấu trúc đề thi.',
+   desc:'Đề minh họa, đề thi thử và đề chính thức, luyện theo đúng cấu trúc đề thi.',
    act:function(){ openTask('dethi'); }},
   {icon:'game', c:'var(--chem)', cbg:'var(--chem-bg)', title:'Trò chơi trắc nghiệm',
    desc:'Leo núi, đua xe, lật thẻ, vòng quay may mắn — ngân hàng câu hỏi theo từng bài, có nhạc và điểm số.',
-   act:function(){ openInfo('Trò chơi trắc nghiệm','var(--chem)',
-     '<p>Trò chơi Toán theo khối lớp đã có sẵn và đang dùng. Khi mở rộng, mỗi môn sẽ có bộ trò chơi riêng theo từng bài học.</p><ul><li>Mỗi lượt bốc ngẫu nhiên 10 câu từ ngân hàng 30 câu của bài</li><li>Có nhạc nền, tiếng vỗ tay và bảng điểm</li><li>Công thức hiển thị chuẩn LaTeX như trong bài giảng</li></ul>'); }},
+   act:function(){
+     if (viewSubject !== 'all' && viewSubject !== 'math'){
+       openInfo('Trò chơi trắc nghiệm '+SUBJ[viewSubject].name, SUBJ[viewSubject].c,
+         '<p><span class="soon-badge">SẮP CẬP NHẬT</span></p><p>Trò chơi trắc nghiệm môn '+SUBJ[viewSubject].name+' sắp cập nhật — đăng khi có nguồn rõ và được rà soát.</p>');
+       return;
+     }
+     openTask('ontap');
+   }},
   {icon:'video', c:'var(--bio)', cbg:'var(--bio-bg)', title:'Video tương tác',
    desc:'Xem video bài giảng và trả lời câu hỏi ngay tại các mốc quan trọng, kiểu Edpuzzle.',
-   act:function(){ openInfo('Video tương tác','var(--bio)',
-     '<p>Bài học video gồm 4 bước: xem – dừng trả lời câu hỏi tại các trạm – luyện tập – thẻ ghi nhớ.</p><ul><li>Câu hỏi hiện đúng lúc nội dung vừa giảng xong</li><li>Có mô phỏng đi kèm để học sinh tự thử</li><li>Giáo viên xem được tiến độ của lớp ở chế độ riêng</li></ul>'); }}
+   act:function(){
+     if (viewSubject !== 'all' && viewSubject !== 'math'){
+       openInfo('Video tương tác '+SUBJ[viewSubject].name, SUBJ[viewSubject].c,
+         '<p><span class="soon-badge">SẮP CẬP NHẬT</span></p><p>Video tương tác môn '+SUBJ[viewSubject].name+' sắp cập nhật — đăng khi có nguồn rõ và được rà soát.</p>');
+       return;
+     }
+     openTask('tailieu');
+   }}
 ];
 var TOOLS = [
   {id:'graph', icon:'graph', subj:'math', title:'Đồ thị & GeoGebra', desc:'Vẽ đồ thị hàm số, kéo hệ số để thấy đồ thị thay đổi; mở GeoGebra khi cần hình học động.'},
@@ -531,6 +593,7 @@ Object.keys(SUBJ).forEach(function(key){
   var s = SUBJ[key];
   var card = document.createElement('article');
   card.className = 'subject';
+  card.dataset.subj = key;
   card.style.setProperty('--c', s.c);
   card.style.setProperty('--cbg', s.cbg);
   var btn = s.external
@@ -590,6 +653,7 @@ TOOLS.forEach(function(t){
   var s = SUBJ[t.subj];
   var b = document.createElement('button');
   b.className = 'tile';
+  b.dataset.subj = t.subj;
   b.style.setProperty('--c', s.c);
   b.style.setProperty('--cbg', s.cbg);
   b.innerHTML = '<span class="icon">'+ICONS[t.icon]+'</span><h3>'+t.title+'</h3><p>'+t.desc+'</p><span class="go">Dùng ngay →</span>';
@@ -638,7 +702,10 @@ var TASKS = [
    examples:['Đọc lướt, phân loại câu dễ – vừa – khó','Xử lý câu đúng/sai và trả lời ngắn','Chừa 5 phút cuối để soát bài, không bỏ trống'],
    note:'Bài kinh nghiệm cho các môn còn lại sẽ bổ sung dần.',
    items:[
-     {subj:'math', meta:'Toán 12 · Kinh nghiệm thi TN THPT', title:'Kinh nghiệm làm bài thi Toán TN THPT', desc:'Sáu thói quen giúp giữ điểm: phân loại câu hỏi, quy tắc 2 phút, xét ý đúng/sai, trả lời ngắn, soát bài và sổ lỗi sai. Bấm để đọc ngay.', article:true}
+     {subj:'math', meta:'Toán 12 · Kinh nghiệm thi TN THPT', title:'Kinh nghiệm làm bài thi Toán TN THPT', desc:'Sáu thói quen giúp giữ điểm: phân loại câu hỏi, quy tắc 2 phút, xét ý đúng/sai, trả lời ngắn, soát bài và sổ lỗi sai. Bấm để đọc ngay.', article:true},
+     {subj:'phys', meta:'Vật lí · Kinh nghiệm thi', title:'Kinh nghiệm làm bài thi Vật lí', desc:'Sắp cập nhật — đăng khi có nguồn rõ và được rà soát.', soon:true},
+     {subj:'chem', meta:'Hóa học · Kinh nghiệm thi', title:'Kinh nghiệm làm bài thi Hóa học', desc:'Sắp cập nhật — đăng khi có nguồn rõ và được rà soát.', soon:true},
+     {subj:'bio', meta:'Sinh học · Kinh nghiệm thi', title:'Kinh nghiệm làm bài thi Sinh học', desc:'Sắp cập nhật — đăng khi có nguồn rõ và được rà soát.', soon:true}
    ]},
   {id:'thinghiem', icon:'phys', c:'var(--chem)', cbg:'var(--chem-bg)', title:'Thí nghiệm ảo',
    desc:'Mô phỏng tương tác thay cho phòng thí nghiệm: thay đổi thông số, quan sát hiện tượng, an toàn và lặp lại được.',
@@ -655,63 +722,127 @@ var TASKS = [
    examples:['Dự án mẫu liên môn Toán – Vật lí','Khung dự án: Vấn đề – Thiết kế – Sản phẩm – Đánh giá','Sản phẩm và báo cáo của học sinh (cập nhật dần)'],
    note:'Dự án dưới đây là dự án mẫu để học sinh hình dung cách làm; sản phẩm thật của học sinh sẽ đăng khi hoàn thành.',
    items:[
-     {subj:'all', meta:'Liên môn Toán – Vật lí · Dự án mẫu', title:'Đo chiều cao cột cờ bằng lượng giác', desc:'Đo khoảng cách và góc nâng, tính chiều cao cột cờ, lặp lại phép đo, đối chiếu sai số và trình bày kết quả.', stem:true},
+     {subj:'all', rel:['math','phys'], meta:'Liên môn Toán – Vật lí · Dự án mẫu', title:'Đo chiều cao cột cờ bằng lượng giác', desc:'Đo khoảng cách và góc nâng, tính chiều cao cột cờ, lặp lại phép đo, đối chiếu sai số và trình bày kết quả.', stem:true},
      {subj:'all', meta:'Liên môn · Ý tưởng dự án', title:'Hệ thống tưới cây tự động theo độ ẩm đất', desc:'Cảm biến độ ẩm + mạch điều khiển + bơm mini; Toán xử lí số liệu, Sinh học chọn ngưỡng tưới.', soon:true},
      {subj:'all', meta:'Liên môn · Ý tưởng dự án', title:'Bộ lọc nước đơn giản từ vật liệu địa phương', desc:'Cát, sỏi, than hoạt tính; đo độ đục trước và sau lọc, trình bày số liệu.', soon:true}
-   ]}
+   ]},
+  {id:'khbd', icon:'book', c:'var(--violet)', cbg:'var(--violet-bg)', wide:true, title:'Kế hoạch bài dạy (KHBD)',
+   desc:'Kế hoạch bài dạy cho giáo viên theo từng môn, từng lớp: KHBD theo Công văn 5512, KHBD tích hợp Năng lực số – AI – An toàn mạng, KHBD dạy học bằng tiếng Anh/CLIL, kèm slide bài giảng và phiếu học tập.',
+   examples:['KHBD theo Công văn 5512 — lọc theo môn, lớp 10/11/12','KHBD tích hợp Năng lực số – AI – An toàn mạng','KHBD dạy học bằng tiếng Anh/CLIL, slide và phiếu học tập kèm theo'],
+   note:'Chưa đăng file KHBD thật lên web này. Giáo viên có thể gửi file KHBD để đăng sau khi rà soát.',
+   items:[]}
 ];
+/* KHBD items: từng môn x lớp, trạng thái sắp cập nhật (chưa có file thật) */
+(function(){
+  var khbd = TASKS.filter(function(t){ return t.id === 'khbd'; })[0];
+  Object.keys(SUBJ).forEach(function(k){
+    [10,11,12].forEach(function(g){
+      khbd.items.push({subj:k, grade:g, meta:SUBJ[k].name+' '+g+' · KHBD',
+        title:'Kế hoạch bài dạy '+SUBJ[k].name+' lớp '+g,
+        desc:'Sắp cập nhật — chưa đăng file KHBD thật. Giáo viên có thể gửi file KHBD để đăng sau khi rà soát.',
+        soon:true});
+    });
+  });
+})();
+
+function itemVisibleInView(it, view){
+  if (view === 'all') return true;
+  if (it.subj === view) return true;
+  if (it.subj === 'all' && it.rel && it.rel.indexOf(view) !== -1) return true;
+  return false;
+}
+function taskDescSubj(t, view){
+  var n = SUBJ[view].name;
+  var map = {
+    tailieu:'Bài giảng, phiếu học tập, tóm tắt công thức và video tương tác môn '+n+', lớp 10 – 11 – 12.',
+    dethi:'Đề kiểm tra và đề thi môn '+n+' theo từng khối lớp, luôn ghi rõ nguồn của đề.',
+    ontap:'Luyện tập môn '+n+' có hệ thống để tự ôn ở nhà, theo từng bài và từng chủ đề.',
+    kinhnghiem:'Chia sẻ cách làm bài thi môn '+n+' hiệu quả trong phòng thi.',
+    thinghiem:'Mô phỏng tương tác môn '+n+': thay đổi thông số, quan sát hiện tượng, an toàn và lặp lại được.',
+    stem:'Dự án STEM liên quan đến môn '+n+': học sinh thiết kế, đo đạc, chế tạo và trình bày sản phẩm.',
+    khbd:'Kế hoạch bài dạy môn '+n+' theo lớp 10 – 11 – 12: KHBD theo Công văn 5512, KHBD tích hợp Năng lực số – AI – An toàn mạng, KHBD dạy học bằng tiếng Anh/CLIL, kèm slide bài giảng và phiếu học tập.'
+  };
+  return map[t.id] || t.desc;
+}
+function taskNoteSubj(t, view){
+  if (t.id === 'khbd') return 'Chưa đăng file KHBD thật lên web này. Giáo viên có thể gửi file KHBD để đăng sau khi rà soát.';
+  if (view === 'math') return 'Nội dung môn Toán đang có ở mục này — bấm để mở ngay.';
+  if (t.id === 'thinghiem') return 'Mô phỏng môn '+SUBJ[view].name+' dưới đây dùng được ngay trong trang; thí nghiệm theo từng bài sẽ bổ sung dần.';
+  if (t.id === 'stem' && view === 'phys') return 'Dự án dưới đây là dự án mẫu để học sinh hình dung cách làm; sản phẩm thật của học sinh sẽ đăng khi hoàn thành.';
+  return 'Nội dung môn '+SUBJ[view].name+' ở mục này sắp cập nhật — đăng khi có nguồn rõ và được rà soát.';
+}
+function taskExamples(t, view){
+  if (view === 'all') return t.examples;
+  var list = t.items.filter(function(it){ return itemVisibleInView(it, view); });
+  if (!list.length) return ['Sắp cập nhật — đăng khi có nguồn rõ và được rà soát'];
+  return list.slice(0,3).map(function(it){ return it.title; });
+}
+
 var tasksEl = document.getElementById('tasks');
-TASKS.forEach(function(t){
-  var card = document.createElement('article');
-  card.className = 'task-card';
-  card.id = 'task-' + t.id;
-  card.style.setProperty('--c', t.c);
-  card.style.setProperty('--cbg', t.cbg);
-  card.innerHTML =
-    '<div class="icon">' + ICONS[t.icon] + '</div>' +
-    '<h3>' + t.title + '</h3>' +
-    '<p>' + t.desc + '</p>' +
-    '<ul>' + t.examples.map(function(e){ return '<li>' + e + '</li>'; }).join('') + '</ul>' +
-    '<button class="task-btn" data-task="' + t.id + '">Xem nội dung</button>';
-  tasksEl.appendChild(card);
-});
-tasksEl.querySelectorAll('[data-task]').forEach(function(b){
-  b.addEventListener('click', function(){ openTask(b.dataset.task); });
-});
+function renderTasks(){
+  tasksEl.innerHTML = '';
+  TASKS.forEach(function(t){
+    var card = document.createElement('article');
+    card.className = 'task-card' + (t.wide ? ' wide' : '');
+    card.id = 'task-' + t.id;
+    card.style.setProperty('--c', t.c);
+    card.style.setProperty('--cbg', t.cbg);
+    var desc = viewSubject === 'all' ? t.desc : taskDescSubj(t, viewSubject);
+    card.innerHTML =
+      '<div class="icon">' + ICONS[t.icon] + '</div>' +
+      '<h3>' + t.title + '</h3>' +
+      '<p>' + desc + '</p>' +
+      '<ul>' + taskExamples(t, viewSubject).map(function(e){ return '<li>' + e + '</li>'; }).join('') + '</ul>' +
+      '<button class="task-btn" data-task="' + t.id + '">Xem nội dung</button>';
+    tasksEl.appendChild(card);
+  });
+  tasksEl.querySelectorAll('[data-task]').forEach(function(b){
+    b.addEventListener('click', function(){ openTask(b.dataset.task); });
+  });
+}
+renderTasks();
 
 /* Feed "Mới đăng" */
 var FEED = [
-  {task:'dethi', type:'Đề thi', title:'19 đề Toán THPT — Toán 10/11/12 & ôn thi TN THPT', meta:'Toán · Mỗi đề 4 chế độ, ghi nguồn', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'},
-  {task:'dethi', type:'Đề thi thử TN THPT', title:'2 đề thi thử: Bắc Ninh mã 2008 & Phan Bội Châu mã 0101', meta:'Toán 12 · Nguồn TOANMATH.com', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'},
-  {task:'ontap', type:'Đề ôn tập', title:'Trò chơi trắc nghiệm Toán 10 theo bài', meta:'Toán 10 · 30 câu/bài, bốc 10 câu/lượt', url:'https://duongminhnhutnk-del.github.io/TOAN-10/'},
-  {task:'ontap', type:'Đề ôn tập', title:'Trò chơi trắc nghiệm Toán 11 theo bài', meta:'Toán 11 · 30 câu/bài, bốc 10 câu/lượt', url:'https://duongminhnhutnk-del.github.io/TOAN-11/'},
-  {task:'ontap', type:'Đề ôn tập', title:'Trò chơi trắc nghiệm Toán 12 theo bài', meta:'Toán 12 · 30 câu/bài, bốc 10 câu/lượt', url:'https://duongminhnhutnk-del.github.io/TOAN-12/tro-choi-toan-12/'},
-  {task:'tailieu', type:'Tài liệu · Video tương tác', title:'Toán 10 Bài 19. Phương trình đường thẳng', meta:'Toán 10 · Video tương tác', url:'https://duongminhnhutnk-del.github.io/TOAN-10/video/toan10-bai19/'},
-  {task:'tailieu', type:'Tài liệu · Video tương tác', title:'Toán 11 Bài 18. Lũy thừa với số mũ thực', meta:'Toán 11 · Video tương tác', url:'https://duongminhnhutnk-del.github.io/TOAN-11/video/toan11-bai18/'},
-  {task:'kinhnghiem', type:'Kinh nghiệm thi', title:'Kinh nghiệm làm bài thi Toán TN THPT', meta:'Toán 12 · Đọc ngay trên trang', article:true},
-  {task:'thinghiem', type:'Thí nghiệm ảo', title:'Bốn mô phỏng dùng ngay: parabol, dao động, bảng tuần hoàn, Punnett', meta:'Cả 4 môn · Tương tác trong trang', tool:'sim'},
-  {task:'stem', type:'Dự án STEM mẫu', title:'Đo chiều cao cột cờ bằng lượng giác', meta:'Liên môn Toán – Vật lí · Dự án mẫu', stem:true}
+  {task:'dethi', subj:'math', type:'Đề thi', title:'19 đề Toán THPT — Toán 10/11/12 & ôn thi TN THPT', meta:'Toán · Mỗi đề 4 chế độ, ghi nguồn', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'},
+  {task:'dethi', subj:'math', type:'Đề thi thử TN THPT', title:'2 đề thi thử: Bắc Ninh mã 2008 & Phan Bội Châu mã 0101', meta:'Toán 12 · Nguồn TOANMATH.com', url:'https://duongminhnhutnk-del.github.io/TOAN-12/'},
+  {task:'ontap', subj:'math', type:'Đề ôn tập', title:'Trò chơi trắc nghiệm Toán 10 theo bài', meta:'Toán 10 · 30 câu/bài, bốc 10 câu/lượt', url:'https://duongminhnhutnk-del.github.io/TOAN-10/'},
+  {task:'ontap', subj:'math', type:'Đề ôn tập', title:'Trò chơi trắc nghiệm Toán 11 theo bài', meta:'Toán 11 · 30 câu/bài, bốc 10 câu/lượt', url:'https://duongminhnhutnk-del.github.io/TOAN-11/'},
+  {task:'ontap', subj:'math', type:'Đề ôn tập', title:'Trò chơi trắc nghiệm Toán 12 theo bài', meta:'Toán 12 · 30 câu/bài, bốc 10 câu/lượt', url:'https://duongminhnhutnk-del.github.io/TOAN-12/tro-choi-toan-12/'},
+  {task:'tailieu', subj:'math', type:'Tài liệu · Video tương tác', title:'Toán 10 Bài 19. Phương trình đường thẳng', meta:'Toán 10 · Video tương tác', url:'https://duongminhnhutnk-del.github.io/TOAN-10/video/toan10-bai19/'},
+  {task:'tailieu', subj:'math', type:'Tài liệu · Video tương tác', title:'Toán 11 Bài 18. Lũy thừa với số mũ thực', meta:'Toán 11 · Video tương tác', url:'https://duongminhnhutnk-del.github.io/TOAN-11/video/toan11-bai18/'},
+  {task:'kinhnghiem', subj:'math', type:'Kinh nghiệm thi', title:'Kinh nghiệm làm bài thi Toán TN THPT', meta:'Toán 12 · Đọc ngay trên trang', article:true},
+  {task:'thinghiem', subj:'all', type:'Thí nghiệm ảo', title:'Bốn mô phỏng dùng ngay: parabol, dao động, bảng tuần hoàn, Punnett', meta:'Cả 4 môn · Tương tác trong trang', tool:'sim'},
+  {task:'stem', subj:'all', rel:['math','phys'], type:'Dự án STEM mẫu', title:'Đo chiều cao cột cờ bằng lượng giác', meta:'Liên môn Toán – Vật lí · Dự án mẫu', stem:true},
+  {task:'khbd', subj:'all', rel:['math','phys','chem','bio'], type:'Kế hoạch bài dạy (KHBD)', title:'Kế hoạch bài dạy (KHBD) theo môn và lớp — sắp cập nhật', meta:'Lớp 10 – 11 – 12 · Sắp cập nhật'}
 ];
 var feedEl = document.getElementById('feed');
-FEED.forEach(function(f){
-  var t = TASKS.filter(function(x){ return x.id === f.task; })[0];
-  var el = document.createElement(f.url ? 'a' : 'button');
-  el.className = 'feed-item';
-  if (f.url){ el.href = f.url; el.target = '_blank'; el.rel = 'noopener'; }
-  el.style.setProperty('--c', t.c);
-  el.style.setProperty('--cbg', t.cbg);
-  el.innerHTML = '<span class="fi">' + ICONS[t.icon] + '</span><span>' +
-    '<span class="type-tag">' + f.type + '</span>' +
-    '<b>' + f.title + '</b><small>' + f.meta + (f.url ? ' · Mở ở tab mới ↗' : '') + '</small></span>';
-  if (!f.url){
-    el.addEventListener('click', function(){
-      if (f.article) openArticle();
-      else if (f.tool) openTool(f.tool);
-      else openTask(f.task);
-    });
-  }
-  feedEl.appendChild(el);
-});
+function renderFeed(){
+  feedEl.innerHTML = '';
+  FEED.filter(function(f){ return itemVisibleInView(f, viewSubject); }).forEach(function(f){
+    var t = TASKS.filter(function(x){ return x.id === f.task; })[0];
+    var el = document.createElement(f.url ? 'a' : 'button');
+    el.className = 'feed-item';
+    if (f.url){ el.href = f.url; el.target = '_blank'; el.rel = 'noopener'; }
+    el.style.setProperty('--c', t.c);
+    el.style.setProperty('--cbg', t.cbg);
+    var meta = f.meta;
+    if (viewSubject !== 'all' && f.subj === 'all' && f.task === 'stem') meta = SUBJ[viewSubject].name + ' · Dự án mẫu';
+    if (viewSubject !== 'all' && f.task === 'khbd') meta = SUBJ[viewSubject].name + ' · Lớp 10 – 11 – 12 · Sắp cập nhật';
+    el.innerHTML = '<span class="fi">' + ICONS[t.icon] + '</span><span>' +
+      '<span class="type-tag">' + f.type + '</span>' +
+      '<b>' + f.title + '</b><small>' + meta + (f.url ? ' · Mở ở tab mới ↗' : '') + '</small></span>';
+    if (!f.url){
+      el.addEventListener('click', function(){
+        if (f.article) openArticle();
+        else if (f.tool) openTool(f.tool);
+        else openTask(f.task);
+      });
+    }
+    feedEl.appendChild(el);
+  });
+}
+renderFeed();
 
 
 function openArticle(){
@@ -733,35 +864,62 @@ function openArticle(){
 function openTask(id){
   var t = TASKS.filter(function(x){ return x.id === id; })[0];
   if (!t) return;
+  var view = viewSubject;
   var extra = '';
-  if (id === 'stem'){
+  if (id === 'stem' && (view === 'all' || view === 'math' || view === 'phys')){
     extra = '<h4>Dự án mẫu: Đo chiều cao cột cờ bằng lượng giác</h4><div class="stem-steps">' +
       '<div><b>1 · Vấn đề</b><span>Đo chiều cao cột cờ của trường mà không cần trèo lên hay dùng thước dài.</span></div>' +
       '<div><b>2 · Thiết kế</b><span>Chọn vị trí đứng, đo khoảng cách tới chân cột và góc nâng tới đỉnh cột bằng giác kế hoặc ứng dụng đo góc.</span></div>' +
       '<div><b>3 · Sản phẩm</b><span>Tính chiều cao bằng tỉ số lượng giác, lặp lại phép đo ở vài vị trí và lập bảng kết quả.</span></div>' +
       '<div><b>4 · Đánh giá</b><span>Đối chiếu các lần đo, phân tích sai số (góc đo, khoảng cách, chiều cao mắt người đo) và trình bày kết quả.</span></div></div>';
   }
-  var filters = '<div class="m-filters" role="group" aria-label="Lọc theo môn">' +
-    '<button class="on" data-mfilter="all">Tất cả</button>' +
-    Object.keys(SUBJ).map(function(k){
-      return '<button data-mfilter="' + k + '">' + SUBJ[k].name + '</button>';
-    }).join('') + '</div>';
-  openModal(t.title,
-    '<div class="modal-body"><p>' + t.desc + '</p>' + extra + filters +
+  if (id === 'khbd'){
+    extra = '<h4>Các nhóm KHBD</h4><ul>' +
+      '<li>KHBD theo Công văn 5512</li>' +
+      '<li>KHBD tích hợp Năng lực số – AI – An toàn mạng</li>' +
+      '<li>KHBD dạy học bằng tiếng Anh/CLIL</li>' +
+      '<li>Slide bài giảng và phiếu học tập kèm theo</li></ul>' +
+      '<p>Giáo viên có thể gửi file KHBD để đăng sau khi rà soát.</p>';
+  }
+  var selSubj = view, selGrade = 'all';
+  var filters = '';
+  if (view === 'all'){
+    filters += '<div class="m-filters" role="group" aria-label="Lọc theo môn">' +
+      '<button class="on" data-mfilter="all">Tất cả</button>' +
+      Object.keys(SUBJ).map(function(k){
+        return '<button data-mfilter="' + k + '">' + SUBJ[k].name + '</button>';
+      }).join('') + '</div>';
+  }
+  if (id === 'khbd'){
+    filters += '<div class="m-filters" role="group" aria-label="Lọc theo lớp">' +
+      '<button class="on" data-gfilter="all">Tất cả các lớp</button>' +
+      [10,11,12].map(function(g){
+        return '<button data-gfilter="' + g + '">Lớp ' + g + '</button>';
+      }).join('') + '</div>';
+  }
+  var desc = view === 'all' ? t.desc : taskDescSubj(t, view);
+  var note = view === 'all' ? t.note : taskNoteSubj(t, view);
+  var title = view === 'all' ? t.title : t.title + ' — ' + SUBJ[view].name;
+  openModal(title,
+    '<div class="modal-body"><p>' + desc + '</p>' + extra + filters +
     '<div id="taskItems"></div>' +
-    '<p class="sample-note">' + t.note + '</p></div>',
+    '<p class="sample-note">' + note + '</p></div>',
     t.c);
-  function renderItems(subj){
+  function renderItems(){
     var box = document.getElementById('taskItems');
     var list = t.items.filter(function(it){
-      return subj === 'all' || it.subj === subj || it.subj === 'all';
+      if (!itemVisibleInView(it, selSubj)) return false;
+      if (id === 'khbd' && selGrade !== 'all' && String(it.grade) !== selGrade) return false;
+      return true;
     });
-    box.innerHTML = list.length ? list.map(function(it, i){
-      var inner = '<small>' + it.meta + '</small><b>' + it.title + '</b><span class="desc">' + it.desc + '</span>';
+    box.innerHTML = list.length ? list.map(function(it){
+      var meta = it.meta;
+      if (view !== 'all' && it.subj === 'all') meta = SUBJ[view].name + ' · Dự án mẫu';
+      var inner = '<small>' + meta + '</small><b>' + it.title + '</b><span class="desc">' + it.desc + '</span>';
       if (it.url) return '<a class="m-item" href="' + it.url + '" target="_blank" rel="noopener">' + inner + '<span class="desc"><b>Mở ở tab mới ↗</b></span></a>';
       if (it.soon) return '<div class="m-item"><span class="soon-badge">SẮP CẬP NHẬT</span>' + inner + '</div>';
       return '<button class="m-item" data-item="' + t.items.indexOf(it) + '">' + inner + '</button>';
-    }).join('') : '<p>Chưa có nội dung cho môn này trong mục ' + t.title + '.</p>';
+    }).join('') : '<p><span class="soon-badge">SẮP CẬP NHẬT</span></p><p>Chưa có nội dung ở mục này — sắp cập nhật, đăng khi có nguồn rõ và được rà soát.</p>';
     box.querySelectorAll('[data-item]').forEach(function(b){
       b.addEventListener('click', function(){
         var it = t.items[parseInt(b.dataset.item, 10)];
@@ -775,10 +933,19 @@ function openTask(id){
     b.addEventListener('click', function(){
       modalContent.querySelectorAll('[data-mfilter]').forEach(function(x){ x.classList.remove('on'); });
       b.classList.add('on');
-      renderItems(b.dataset.mfilter);
+      selSubj = b.dataset.mfilter;
+      renderItems();
     });
   });
-  renderItems('all');
+  modalContent.querySelectorAll('[data-gfilter]').forEach(function(b){
+    b.addEventListener('click', function(){
+      modalContent.querySelectorAll('[data-gfilter]').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      selGrade = b.dataset.gfilter;
+      renderItems();
+    });
+  });
+  renderItems();
 }
 
 /* ---------- Helpers ---------- */
@@ -809,7 +976,11 @@ function applyFilters(){
   document.getElementById('lessonEmpty').classList.toggle('show', visible === 0);
 }
 function setFilter(subj, grade){
+  if (viewSubject !== 'all') subj = viewSubject;
   curSubj = subj; curGrade = grade; curQuery = '';
+  document.querySelectorAll('[data-banner-grade]').forEach(function(b){
+    b.classList.toggle('on', b.dataset.bannerGrade === String(grade));
+  });
   document.getElementById('searchInput').value = '';
   document.querySelectorAll('[data-filter-subject]').forEach(function(b){
     b.classList.toggle('on', b.dataset.filterSubject === subj);
@@ -826,17 +997,108 @@ document.querySelectorAll('[data-filter-grade]').forEach(function(b){
   b.addEventListener('click', function(){ setFilter(curSubj, b.dataset.filterGrade); });
 });
 
+/* ---------- Chế độ xem riêng một môn (tab cha) ---------- */
+var ORIG_TEXT = {
+  sampleTag:'◆ Nội dung đầu tiên đã sẵn sàng — Lí · Hóa · Sinh đang cập nhật dần',
+  heroSub:'Toán – Vật lí – Hóa học – Sinh học',
+  heroLead:'Một cổng học tập duy nhất cho học sinh lớp 10, 11, 12: đăng tài liệu, đề thi, đề ôn tập, chia sẻ kinh nghiệm làm bài thi, thí nghiệm ảo và STEM — theo chương trình Kết nối tri thức.',
+  hMon:'Bốn môn học',
+  descMon:'Mỗi môn chia theo Lớp 10 – 11 – 12, rồi đến chương và bài học. Toán đã có đề, trò chơi và video tương tác dùng ngay; Vật lí, Hóa học, Sinh học đang cập nhật dần khi có nguồn rõ và được rà soát.',
+  descNhiemVu:'Bảy việc chính web này đảm nhận cho cả 4 môn, lớp 10 – 11 – 12. Bấm vào từng thẻ để mở nội dung đang có ở mục đó.',
+  hBai:'Nội dung đầu tiên · Mới đăng',
+  descBaiMoi:'Đề thi, trò chơi ôn tập, video tương tác và bài kinh nghiệm đầu tiên đã sẵn sàng — bấm để mở ngay. Bên dưới là bài học mở đầu của từng môn với 4 chế độ: Bài giảng, Luyện tập, Làm bài, Trình chiếu.',
+  subH:'Bài học mở đầu theo môn',
+  descNhuCau:'Bên cạnh bảy nhiệm vụ chính: ôn kiểm tra, ôn thi tốt nghiệp, trò chơi trắc nghiệm để nhớ lâu và video bài giảng có câu hỏi tương tác.',
+  descCongCu:'Phòng thí nghiệm ảo của web: mỗi môn một mô phỏng tương tác riêng — kéo, chọn, thay đổi thông số và quan sát kết quả ngay trong trang.',
+  searchPh:'Tìm bài học… ví dụ: đạo hàm, dao động, este, di truyền'
+};
+var BANNER_DESC = {
+  math:'Đề kiểm tra, đề ôn thi tốt nghiệp, trò chơi trắc nghiệm, video tương tác và KHBD môn Toán — chỉ hiện nội dung môn Toán trên toàn trang.',
+  phys:'Tài liệu, đề thi, đề ôn tập, kinh nghiệm thi và KHBD môn Vật lí sắp cập nhật — đăng khi có nguồn rõ và được rà soát. Thí nghiệm ảo mô phỏng dao động dùng được ngay.',
+  chem:'Tài liệu, đề thi, đề ôn tập, kinh nghiệm thi và KHBD môn Hóa học sắp cập nhật — đăng khi có nguồn rõ và được rà soát. Thí nghiệm ảo bảng tuần hoàn và cân bằng phương trình dùng được ngay.',
+  bio:'Tài liệu, đề thi, đề ôn tập, kinh nghiệm thi và KHBD môn Sinh học sắp cập nhật — đăng khi có nguồn rõ và được rà soát. Thí nghiệm ảo sơ đồ lai Punnett dùng được ngay.'
+};
+function setView(subj){
+  viewSubject = subj;
+  var all = subj === 'all';
+  var name = all ? '' : SUBJ[subj].name;
+  document.querySelectorAll('[data-nav-subject]').forEach(function(b){
+    var on = b.dataset.navSubject === subj;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var banner = document.getElementById('subjectBanner');
+  banner.hidden = all;
+  if (!all){
+    banner.style.setProperty('--c', SUBJ[subj].c);
+    document.getElementById('bannerTitle').textContent = name;
+    document.getElementById('bannerDesc').textContent = BANNER_DESC[subj];
+  }
+  document.getElementById('sampleTag').textContent = all ? ORIG_TEXT.sampleTag
+    : (subj === 'math' ? '◆ Nội dung môn Toán đã sẵn sàng để học ngay'
+                       : '◆ Môn ' + name + ' đang cập nhật dần — đăng khi có nguồn rõ và được rà soát');
+  document.getElementById('heroSub').textContent = all ? ORIG_TEXT.heroSub : name + ' · Lớp 10 – 11 – 12';
+  document.getElementById('heroLead').textContent = all ? ORIG_TEXT.heroLead : SUBJ[subj].desc;
+  document.querySelectorAll('[data-hero-subj]').forEach(function(t){
+    t.style.display = (all || t.dataset.heroSubj === subj) ? '' : 'none';
+  });
+  document.getElementById('h-mon').textContent = all ? ORIG_TEXT.hMon : 'Môn ' + name;
+  document.getElementById('descMon').textContent = all ? ORIG_TEXT.descMon
+    : 'Môn ' + name + ' chia theo Lớp 10 – 11 – 12, rồi đến chương và bài học.';
+  document.getElementById('descNhiemVu').textContent = all ? ORIG_TEXT.descNhiemVu
+    : 'Các mục nội dung của môn ' + name + ', lớp 10 – 11 – 12. Bấm vào từng thẻ để mở nội dung của môn này.';
+  document.getElementById('h-bai').textContent = all ? ORIG_TEXT.hBai : 'Nội dung mới đăng — ' + name;
+  document.getElementById('descBaiMoi').textContent = all ? ORIG_TEXT.descBaiMoi
+    : 'Chỉ hiện nội dung môn ' + name + ' ở mục này. Bên dưới là bài học mở đầu của môn với 4 chế độ: Bài giảng, Luyện tập, Làm bài, Trình chiếu.';
+  document.querySelector('.sub-h').textContent = all ? ORIG_TEXT.subH : 'Bài học mở đầu môn ' + name;
+  document.getElementById('descNhuCau').textContent = all ? ORIG_TEXT.descNhuCau
+    : 'Hoạt động mở rộng cho môn ' + name + ': ôn kiểm tra, ôn thi tốt nghiệp, trò chơi trắc nghiệm và video bài giảng có câu hỏi tương tác.';
+  document.getElementById('descCongCu').textContent = all ? ORIG_TEXT.descCongCu
+    : 'Phòng thí nghiệm ảo của môn ' + name + ' — kéo, chọn, thay đổi thông số và quan sát kết quả ngay trong trang.';
+  document.getElementById('searchInput').placeholder = all ? ORIG_TEXT.searchPh : 'Tìm bài học môn ' + name + '…';
+  Array.prototype.forEach.call(subjectsEl.children, function(card){
+    card.style.display = (all || card.dataset.subj === subj) ? '' : 'none';
+  });
+  subjectsEl.style.gridTemplateColumns = all ? '' : 'minmax(0,1fr)';
+  Array.prototype.forEach.call(toolsEl.children, function(tile){
+    tile.style.display = (all || tile.dataset.subj === subj) ? '' : 'none';
+  });
+  toolsEl.style.gridTemplateColumns = all ? '' : 'minmax(0,1fr)';
+  document.getElementById('flowBox').style.display = (all || subj === 'math') ? '' : 'none';
+  document.querySelectorAll('[data-filter-subject]').forEach(function(b){
+    b.style.display = (all || b.dataset.filterSubject === subj) ? '' : 'none';
+  });
+  renderTasks();
+  renderFeed();
+  setFilter(subj, curGrade);
+}
+
 /* Nav subject / grade links / enter buttons / quick buttons */
 document.querySelectorAll('[data-nav-subject]').forEach(function(b){
   b.addEventListener('click', function(){
-    setFilter(b.dataset.navSubject, 'all');
-    scrollToId('bai-moi');
+    setView(b.dataset.navSubject);
+    scrollToId('subjectBanner');
     closeMenu();
+  });
+});
+document.querySelectorAll('[data-home]').forEach(function(a){
+  a.addEventListener('click', function(){ setView('all'); closeMenu(); });
+});
+document.getElementById('btnViewAll').addEventListener('click', function(){
+  setView('all');
+  scrollToId('mon-hoc');
+});
+document.querySelectorAll('[data-banner-grade]').forEach(function(b){
+  b.addEventListener('click', function(){
+    setFilter(viewSubject, b.dataset.bannerGrade);
+    scrollToId('bai-moi');
+    if (b.dataset.bannerGrade !== '12') toast('Nội dung lớp ' + b.dataset.bannerGrade + ' đang cập nhật dần.');
   });
 });
 document.querySelectorAll('[data-grade-link]').forEach(function(b){
   b.addEventListener('click', function(){
     var parts = b.dataset.gradeLink.split(':');
+    setView(parts[0]);
     setFilter(parts[0], parts[1]);
     scrollToId('bai-moi');
     if (parts[1] !== '12') toast('Nội dung '+SUBJ[parts[0]].name+' lớp '+parts[1]+' đang cập nhật dần.');
@@ -844,17 +1106,17 @@ document.querySelectorAll('[data-grade-link]').forEach(function(b){
 });
 document.querySelectorAll('[data-enter]').forEach(function(b){
   b.addEventListener('click', function(){
-    setFilter(b.dataset.enter, 'all');
-    scrollToId('bai-moi');
+    setView(b.dataset.enter);
+    scrollToId('subjectBanner');
     toast(SUBJ[b.dataset.enter].name+': nội dung đang cập nhật dần — đăng khi có nguồn rõ và được rà soát.');
   });
 });
 document.querySelectorAll('[data-quick-grade]').forEach(function(b){
   b.addEventListener('click', function(){
     var g = b.dataset.quickGrade;
-    if (g === 'tn'){ setFilter('all','12'); toast('Ôn thi tốt nghiệp: xem đề và bài học lớp 12 bên dưới.'); }
+    if (g === 'tn'){ setFilter(viewSubject,'12'); toast('Ôn thi tốt nghiệp: xem đề và bài học lớp 12 bên dưới.'); }
     else {
-      setFilter('all', g);
+      setFilter(viewSubject, g);
       if (g !== '12') toast('Nội dung lớp '+g+' đang cập nhật dần.');
     }
     scrollToId('bai-moi');
@@ -871,6 +1133,7 @@ function showSuggest(){
   var q = norm(searchInput.value.trim());
   if (!q){ suggestEl.classList.remove('show'); suggestEl.innerHTML=''; return; }
   var hits = LESSONS.filter(function(L){
+    if (viewSubject !== 'all' && L.subj !== viewSubject) return false;
     return norm(L.title+' '+SUBJ[L.subj].name+' '+L.topic).indexOf(q) !== -1;
   });
   if (!hits.length){
@@ -898,13 +1161,14 @@ document.getElementById('searchForm').addEventListener('submit', function(e){
   suggestEl.classList.remove('show');
   var q = searchInput.value.trim().toLowerCase();
   curQuery = q;
-  curSubj = 'all'; curGrade = 'all';
-  document.querySelectorAll('[data-filter-subject]').forEach(function(b){ b.classList.toggle('on', b.dataset.filterSubject==='all'); });
+  curSubj = viewSubject; curGrade = 'all';
+  document.querySelectorAll('[data-filter-subject]').forEach(function(b){ b.classList.toggle('on', b.dataset.filterSubject===viewSubject); });
   document.querySelectorAll('[data-filter-grade]').forEach(function(b){ b.classList.toggle('on', b.dataset.filterGrade==='all'); });
   /* search without diacritics too */
   var nq = norm(q), visible = 0;
   Array.prototype.forEach.call(lessonsEl.children, function(card){
-    var ok = !nq || norm(card.dataset.title).indexOf(nq) !== -1;
+    var ok = (viewSubject === 'all' || card.dataset.subj === viewSubject)
+          && (!nq || norm(card.dataset.title).indexOf(nq) !== -1);
     card.style.display = ok ? '' : 'none';
     if (ok) visible++;
   });
@@ -1153,6 +1417,22 @@ function openTool(id){
     render();
   }
 }
+
+/* ---------- Thống kê truy cập (hits.sh) ---------- */
+(function(){
+  var img = document.getElementById('hitsBadge');
+  var fb = document.getElementById('hitsFallback');
+  if (location.hostname === 'duongminhnhutnk-del.github.io'){
+    img.onload = function(){ fb.style.display = 'none'; };
+    img.onerror = function(){
+      img.hidden = true;
+      fb.style.display = '';
+      fb.textContent = 'Số lượt vào hôm nay/tổng sẽ hiện trên web chính thức';
+    };
+    img.src = 'https://hits.sh/duongminhnhutnk-del.github.io/KHTN-THPT.svg?view=today-total&style=for-the-badge&label=L%C6%B0%E1%BB%A3t%20v%C3%A0o%20h%C3%B4m%20nay%20%2F%20T%E1%BB%95ng&color=0e7490&labelColor=12355b';
+    img.hidden = false;
+  }
+})();
 
 applyFilters();
 </script>
