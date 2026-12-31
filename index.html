@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="TOÁN THPT — Cổng học liệu gồm 8 tab cha: Toán 10, Toán 11, Toán 12, Ôn thi tốt nghiệp THPT, Kế hoạch bài dạy, STEM, Dạy học song ngữ và Tiện ích.">
+<meta name="description" content="TOÁN THPT — Cổng học liệu gồm 8 chuyên mục: Toán 10, Toán 11, Toán 12, Ôn thi tốt nghiệp THPT, Kế hoạch bài dạy, STEM, Dạy học song ngữ và Tiện ích.">
 <link rel="icon" href="data:,">
 <title>TOÁN THPT — Toán 10 · 11 · 12 · Ôn thi TN THPT · KHBD · STEM · Song ngữ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +64,7 @@ h1,h2,.serif{font-family:"Playfair Display","Source Serif 4",Georgia,serif}
   .brand small{display:none}
 }
 
-/* Thanh 8 tab cha */
+/* Thanh 8 chuyên mục */
 .tabbar{position:sticky;top:66px;z-index:55;background:var(--navy);border-bottom:3px solid var(--gold2);box-shadow:0 8px 22px rgba(15,42,77,.16)}
 .tabbar-in{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding-top:8px;padding-bottom:8px}
 .tabbar-in::-webkit-scrollbar{display:none}
@@ -140,14 +140,12 @@ h1,h2,.serif{font-family:"Playfair Display","Source Serif 4",Georgia,serif}
 .math{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:1.08rem;font-weight:600;color:var(--navy)}
 .math sup,.math sub{font-size:.68em}
 
-/* 8 tab cha / mục chuyên đề */
+/* 8 mục chuyên đề */
 .branch{scroll-margin-top:168px}
 .branch-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
 .branch-num{width:58px;height:58px;flex:0 0 58px;border-radius:14px;background:var(--c,var(--navy));border:1px solid var(--gold2);color:#fff;box-shadow:var(--shadow-sm);display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-size:1.65rem;font-weight:800}
 .branch-head{border-bottom:2px solid var(--cbg,var(--line));padding-bottom:18px}
 .branch-head h2{font-size:clamp(1.55rem,3.4vw,2.15rem);line-height:1.2;margin:2px 0 6px;font-weight:700;color:var(--c,var(--navy))}
-.branch-kicker{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
-.branch-kicker svg{width:20px;height:20px;color:var(--c,var(--navy))}
 .branch-head p{margin:0;color:var(--muted);max-width:52rem}
 .sub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .sub-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c,var(--gold2));border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px;text-align:left;color:var(--ink);text-decoration:none;width:100%;display:flex;flex-direction:column;gap:7px;min-height:44px;overflow-wrap:anywhere}
@@ -301,7 +299,7 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
   </div>
 </nav>
 
-<div class="tabbar" aria-label="8 tab cha của cổng Toán THPT"><div class="wrap tabbar-in" id="parentTabs"></div></div>
+<div class="tabbar" aria-label="8 chuyên mục của cổng Toán THPT"><div class="wrap tabbar-in" id="parentTabs"></div></div>
 
 <header class="hero" id="trang-chu">
   <div class="hero-symbols" aria-hidden="true"><span>∫</span><span>π</span><span>√</span><span>∑</span></div>
@@ -310,7 +308,7 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
       <span class="hero-tag">Cổng học liệu Toán THPT · Kết nối tri thức</span>
       <h1>TOÁN THPT</h1>
       <p class="sub">Toán 10 · Toán 11 · Toán 12 · Ôn thi TN THPT · KHBD · STEM · Song ngữ · Tiện ích</p>
-      <p class="lead">Toàn bộ học liệu Toán THPT nằm trong 8 tab cha phía trên: app tóm tắt bài học, trò chơi tương tác, chương trình học kì, đề kiểm tra của từng lớp; ôn thi tốt nghiệp, kế hoạch bài dạy cho giáo viên, STEM, dạy học song ngữ và tiện ích — theo chương trình Kết nối tri thức.</p>
+      <p class="lead">Toàn bộ học liệu Toán THPT nằm trong 8 chuyên mục phía trên: app tóm tắt bài học, trò chơi tương tác, chương trình học kì, đề kiểm tra của từng lớp; ôn thi tốt nghiệp, kế hoạch bài dạy cho giáo viên, STEM, dạy học song ngữ và tiện ích — theo chương trình Kết nối tri thức.</p>
       <div class="hero-actions">
         <a class="btn btn-navy" href="#nhanh-1">Bắt đầu với Toán 10</a>
         <a class="btn btn-gold" href="#nhanh-4">Ôn thi TN THPT</a>
@@ -371,7 +369,7 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
     <div class="stat"><b>21</b><span>đề Toán THPT</span></div>
     <div class="stat"><b>3</b><span>đề thi thử TN THPT</span></div>
     <div class="stat"><b>6</b><span>app bài học Toán 10 – 11 – 12</span></div>
-    <div class="stat"><b>8</b><span>tab cha chuyên mục</span></div>
+    <div class="stat"><b>8</b><span>chuyên mục chính</span></div>
   </div>
 </div>
 
@@ -622,7 +620,7 @@ var ICONS = {
   lang:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17z"/></svg>',
   util:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 7a9 9 0 0 0-9 12L8 32a6 6 0 0 0 8 8l13-13a9 9 0 0 0 12-9l-7 7-6-2-2-6z"/></svg>'
 };
-/* 8 tab cha — dữ liệu duy nhất cho thanh tab, mục con và tìm kiếm */
+/* 8 chuyên mục — dữ liệu duy nhất cho thanh tab, mục con và tìm kiếm */
 var URL_DE = 'https://duongminhnhutnk-del.github.io/TOAN-12/';
 var URL_GAME10 = 'https://duongminhnhutnk-del.github.io/TOAN-10/';
 var URL_GAME11 = 'https://duongminhnhutnk-del.github.io/TOAN-11/';
@@ -827,7 +825,6 @@ BRANCHES.forEach(function(br){
       [10,11,12].map(function(g){ return '<button class="chip" data-khbd-filter="' + g + '">Lớp ' + g + '</button>'; }).join('') + '</div>';
   }
   sec.innerHTML = '<div class="branch-head"><span class="branch-num" aria-hidden="true">' + br.num + '</span><div>' +
-    '<div class="branch-kicker">' + ICONS[br.icon] + 'Tab cha ' + br.num + ' / 8</div>' +
     '<h2 id="h-' + br.id + '">' + br.num + '. ' + br.title + '</h2><p>' + br.desc + '</p></div></div>' +
     filters + '<div class="sub-grid"></div>' + (br.tools ? '<div id="branch6Tools"></div>' : '');
   var grid = sec.querySelector('.sub-grid');
@@ -851,9 +848,9 @@ BRANCHES.forEach(function(br){
   });
   branchesEl.appendChild(sec);
 });
-/* Đưa công cụ tương tác vào trong tab cha 6 */
+/* Đưa công cụ tương tác vào trong mục 6 */
 document.getElementById('branch6Tools').appendChild(document.getElementById('cong-cu'));
-/* Scrollspy: tô nổi tab cha đang xem */
+/* Scrollspy: tô nổi mục đang xem */
 (function(){
   var tabs = {};
   document.querySelectorAll('[data-tab-for]').forEach(function(t){ tabs[t.dataset.tabFor] = t; });
@@ -979,14 +976,14 @@ function openStem(){
 /* Tìm kiếm nội dung Toán (gõ không dấu vẫn gợi ý) */
 var SEARCH_INDEX = [];
 BRANCHES.forEach(function(br){
-  SEARCH_INDEX.push({title:br.num+'. '+br.title, meta:'Tab cha '+br.num+' · Toán THPT', goto:br.id, keywords:br.keywords+' '+br.short});
+  SEARCH_INDEX.push({title:br.num+'. '+br.title, meta:'Toán THPT', goto:br.id, keywords:br.keywords+' '+br.short});
   br.items.forEach(function(it){
     SEARCH_INDEX.push({title:it.title, meta:br.title+' · '+it.meta, url:it.url, external:it.external,
       action:it.action, goto:br.id, keywords:(it.keywords||'')+' '+it.desc});
   });
 });
 SEARCH_INDEX.push({title:'21 đề Toán THPT — Toán 10/11/12 & ôn thi TN THPT', meta:'Web đề Toán · Mỗi đề 4 chế độ, ghi nguồn', url:URL_DE, external:true, keywords:'de thi de on tap 21 de'});
-SEARCH_INDEX.push({title:'Công cụ Toán tương tác: parabol & đường tròn lượng giác', meta:'Tab cha 6 · STEM & Mô hình hóa', goto:'cong-cu', keywords:'cong cu tuong tac parabol duong tron luong giac geogebra'});
+SEARCH_INDEX.push({title:'Công cụ Toán tương tác: parabol & đường tròn lượng giác', meta:'STEM & Mô hình hóa', goto:'cong-cu', keywords:'cong cu tuong tac parabol duong tron luong giac geogebra'});
 function norm(str){
   return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 }
