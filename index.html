@@ -825,7 +825,7 @@ BRANCHES.forEach(function(br){
       [10,11,12].map(function(g){ return '<button class="chip" data-khbd-filter="' + g + '">Lớp ' + g + '</button>'; }).join('') + '</div>';
   }
   sec.innerHTML = '<div class="branch-head"><span class="branch-num" aria-hidden="true">' + br.num + '</span><div>' +
-    '<h2 id="h-' + br.id + '">' + br.num + '. ' + br.title + '</h2><p>' + br.desc + '</p></div></div>' +
+    '<h2 id="h-' + br.id + '">' + br.title + '</h2><p>' + br.desc + '</p></div></div>' +
     filters + '<div class="sub-grid"></div>' + (br.tools ? '<div id="branch6Tools"></div>' : '');
   var grid = sec.querySelector('.sub-grid');
   br.items.forEach(function(it){
@@ -976,7 +976,7 @@ function openStem(){
 /* Tìm kiếm nội dung Toán (gõ không dấu vẫn gợi ý) */
 var SEARCH_INDEX = [];
 BRANCHES.forEach(function(br){
-  SEARCH_INDEX.push({title:br.num+'. '+br.title, meta:'Toán THPT', goto:br.id, keywords:br.keywords+' '+br.short});
+  SEARCH_INDEX.push({title:br.title, meta:'Toán THPT', goto:br.id, keywords:br.keywords+' '+br.short});
   br.items.forEach(function(it){
     SEARCH_INDEX.push({title:it.title, meta:br.title+' · '+it.meta, url:it.url, external:it.external,
       action:it.action, goto:br.id, keywords:(it.keywords||'')+' '+it.desc});
