@@ -180,8 +180,21 @@ a.sub-card:hover,button.sub-card:hover{border-color:var(--gold2);transform:trans
 .mini-links a:hover{background:var(--navy);color:#fff}
 @media(max-width:760px){.sub-grid{grid-template-columns:1fr}.sub-card.wide{grid-column:span 1}.branch-head{gap:13px}.branch-num{width:48px;height:48px;flex-basis:48px;font-size:1.85rem}}
 .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.tools-grid .tool-card{grid-template-columns:1fr;align-content:start}
+.tools-grid .tool-card{grid-template-columns:1fr;align-content:start;scroll-margin-top:178px}
 .trig-vals{font-weight:700;color:var(--navy);margin:12px 0 0;overflow-wrap:anywhere}
+.tools-intro{color:var(--muted);max-width:52rem;margin:-6px 0 20px}
+.tool-tag{align-self:flex-start;font-weight:800;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--green-bg);color:var(--green)}
+.tool-readout{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:14px 0 0;font-weight:600;color:var(--navy);overflow-wrap:anywhere}
+.tool-readout .katex{font-size:1.02em}
+.seg-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.seg-row button,.tool-btns button{border:1.5px solid var(--line2);background:var(--surface);color:var(--navy);font-weight:700;border-radius:10px;min-height:46px;padding:9px 16px}
+.seg-row button:hover,.tool-btns button:hover{border-color:var(--gold2);background:var(--gold-bg)}
+.seg-row button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tool-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.tool-btns .primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.tool-btns .primary:hover{background:var(--navy3)}
+.slider-row label{min-width:118px}
+.slider-row .sval{font-weight:800;color:var(--navy)}
 @media(max-width:900px){.tools-grid{grid-template-columns:1fr}}
 
 /* Tool */
@@ -385,8 +398,9 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
 
   <div id="cong-cu">
     <h3 class="sub-h">Công cụ Toán tương tác</h3>
+    <p class="tools-intro">Tám công cụ kéo-thả ngay trong trang, phủ chương trình Toán 10 – 11 – 12: parabol, đường tròn lượng giác, đồ thị hàm sin, hàm mũ – lôgarit, đạo hàm – tiếp tuyến, diện tích bằng tích phân, mô phỏng xác suất và cấp số. Kéo thanh trượt hoặc bấm nút, đồ thị và kết quả cập nhật ngay.</p>
     <div class="tools-grid">
-      <div class="tool-card">
+      <div class="tool-card" id="cong-cu-parabol">
         <div>
           <h3>Đồ thị parabol <span class="math">y = ax<sup>2</sup></span></h3>
           <p>Kéo thanh trượt để thay đổi hệ số <span class="math">a</span> và quan sát parabol đổi chiều mở, độ hẹp của đồ thị.</p>
@@ -404,7 +418,7 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
           </div>
         </div>
       </div>
-      <div class="tool-card">
+      <div class="tool-card" id="cong-cu-duong-tron">
         <div>
           <h3>Đường tròn lượng giác</h3>
           <p>Kéo góc <span class="math">α</span> và đọc các giá trị lượng giác của góc lượng giác trên đường tròn đơn vị: \(\sin^{2}\alpha+\cos^{2}\alpha=1\).</p>
@@ -420,6 +434,152 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
             <input type="range" id="angleDeg" min="0" max="360" step="1" value="30">
           </div>
           <p class="trig-vals" id="trigVals"></p>
+        </div>
+      </div>
+
+      <div class="tool-card" id="cong-cu-sin">
+        <div>
+          <span class="tool-tag">Toán 11 · Hàm số lượng giác</span>
+          <h3>Biến đổi đồ thị \(y = a\sin(bx + c)\)</h3>
+          <p>Kéo ba thanh trượt để thấy vai trò của từng hệ số: \(a\) quyết định biên độ, \(b\) quyết định chu kì, \(c\) làm đồ thị dịch chuyển theo trục hoành.</p>
+          <ul>
+            <li>Chu kì \(T = \dfrac{2\pi}{b}\) (với \(b &gt; 0\)); \(b\) càng lớn đồ thị càng “nén” theo chiều ngang.</li>
+            <li>Tập giá trị là đoạn \(\left[-|a|;\ |a|\right]\); hai đường đứt nét là \(y = |a|\) và \(y = -|a|\).</li>
+          </ul>
+        </div>
+        <div>
+          <canvas class="plot" id="sinPlot" width="620" height="260" aria-label="Đồ thị hàm số y bằng a sin của bx cộng c"></canvas>
+          <div class="slider-row">
+            <label for="sinA">Biên độ a = <span class="sval" id="sinAVal">1,0</span></label>
+            <input type="range" id="sinA" min="-3" max="3" step="0.1" value="1">
+          </div>
+          <div class="slider-row">
+            <label for="sinB">Hệ số b = <span class="sval" id="sinBVal">1,0</span></label>
+            <input type="range" id="sinB" min="0.5" max="3" step="0.1" value="1">
+          </div>
+          <div class="slider-row">
+            <label for="sinC">Pha c = <span class="sval" id="sinCVal">0,00</span></label>
+            <input type="range" id="sinC" min="-3.14" max="3.14" step="0.02" value="0">
+          </div>
+          <p class="tool-readout" id="sinReadout"></p>
+        </div>
+      </div>
+
+      <div class="tool-card" id="cong-cu-mu-log">
+        <div>
+          <span class="tool-tag">Toán 11 – 12 · Mũ và lôgarit</span>
+          <h3>Hàm mũ và hàm lôgarit</h3>
+          <p>Kéo cơ số \(a\) để vẽ đồng thời \(y = a^{x}\) và \(y = \log_{a} x\): hai đồ thị đối xứng với nhau qua đường thẳng \(y = x\).</p>
+          <ul>
+            <li>Đồ thị \(y = a^{x}\) luôn qua điểm \((0;\ 1)\); đồ thị \(y = \log_{a} x\) luôn qua điểm \((1;\ 0)\).</li>
+            <li>\(a &gt; 1\): cả hai hàm đồng biến; \(0 &lt; a &lt; 1\): cả hai hàm nghịch biến.</li>
+          </ul>
+        </div>
+        <div>
+          <canvas class="plot" id="expLogPlot" width="620" height="280" aria-label="Đồ thị hàm mũ y bằng a mũ x và hàm lôgarit y bằng log cơ số a của x"></canvas>
+          <div class="slider-row">
+            <label for="expBase">Cơ số a = <span class="sval" id="expBaseVal">2,00</span></label>
+            <input type="range" id="expBase" min="0.2" max="3" step="0.05" value="2">
+          </div>
+          <p class="tool-readout" id="expLogReadout"></p>
+        </div>
+      </div>
+
+      <div class="tool-card" id="cong-cu-dao-ham">
+        <div>
+          <span class="tool-tag">Toán 12 · Đạo hàm</span>
+          <h3>Đạo hàm và tiếp tuyến</h3>
+          <p>Với \(f(x) = x^{3} - 3x\), kéo điểm tiếp xúc \(x_{0}\) dọc đồ thị và quan sát tiếp tuyến quay theo: hệ số góc của tiếp tuyến chính là \(f'(x_{0}) = 3x_{0}^{2} - 3\).</p>
+          <ul>
+            <li>\(f'(x_{0}) &gt; 0\): hàm số đang tăng tại \(x_{0}\); \(f'(x_{0}) &lt; 0\): hàm số đang giảm tại \(x_{0}\).</li>
+            <li>Tại \(x_{0} = -1\) và \(x_{0} = 1\), đạo hàm bằng \(0\) nên tiếp tuyến nằm ngang — đó là hai điểm cực trị.</li>
+          </ul>
+        </div>
+        <div>
+          <canvas class="plot" id="derivPlot" width="620" height="280" aria-label="Đồ thị hàm số y bằng x mũ ba trừ 3x và đường tiếp tuyến tại điểm x0"></canvas>
+          <div class="slider-row">
+            <label for="derivX0">Điểm x₀ = <span class="sval" id="derivX0Val">1,0</span></label>
+            <input type="range" id="derivX0" min="-2.5" max="2.5" step="0.1" value="1">
+          </div>
+          <p class="tool-readout" id="derivReadout"></p>
+        </div>
+      </div>
+
+      <div class="tool-card" id="cong-cu-tich-phan">
+        <div>
+          <span class="tool-tag">Toán 12 · Tích phân</span>
+          <h3>Diện tích hình phẳng bằng tích phân</h3>
+          <p>Miền tô màu nằm dưới parabol \(y = 4 - x^{2}\), trên trục hoành, từ \(x = -2\) đến \(x = b\). Kéo \(b\) để miền rộng dần và xem diện tích thay đổi.</p>
+          <ul>
+            <li>\(S(b) = \displaystyle\int_{-2}^{b} (4 - x^{2})\,dx = 4b - \dfrac{b^{3}}{3} + \dfrac{16}{3}\).</li>
+            <li>Khi \(b = 2\), miền là toàn bộ hình phẳng giới hạn bởi parabol và trục hoành, diện tích \(S = \dfrac{32}{3}\).</li>
+          </ul>
+        </div>
+        <div>
+          <canvas class="plot" id="intPlot" width="620" height="260" aria-label="Miền diện tích dưới parabol y bằng 4 trừ x bình phương từ âm 2 đến b"></canvas>
+          <div class="slider-row">
+            <label for="intB">Cận trên b = <span class="sval" id="intBVal">2,0</span></label>
+            <input type="range" id="intB" min="-2" max="2" step="0.1" value="2">
+          </div>
+          <p class="tool-readout" id="intReadout"></p>
+        </div>
+      </div>
+
+      <div class="tool-card" id="cong-cu-xac-suat">
+        <div>
+          <span class="tool-tag">Toán 10 – 11 · Xác suất</span>
+          <h3>Mô phỏng xác suất</h3>
+          <p>Tung đồng xu hoặc gieo xúc xắc nhiều lần và so sánh tần suất thực nghiệm với xác suất lí thuyết. Số lần thử càng lớn, tần suất càng tiến gần xác suất.</p>
+          <ul>
+            <li>Đồng xu: xác suất xuất hiện mặt sấp là \(\dfrac{1}{2}\).</li>
+            <li>Xúc xắc: xác suất xuất hiện mặt \(6\) chấm là \(\dfrac{1}{6}\).</li>
+          </ul>
+          <div class="seg-row" role="group" aria-label="Chọn phép thử xác suất">
+            <button type="button" class="on" data-prob-mode="coin" aria-pressed="true">Tung đồng xu</button>
+            <button type="button" data-prob-mode="dice" aria-pressed="false">Gieo xúc xắc</button>
+          </div>
+          <div class="tool-btns">
+            <button type="button" class="primary" data-prob-run="10">Thực hiện 10 lần</button>
+            <button type="button" class="primary" data-prob-run="100">100 lần</button>
+            <button type="button" class="primary" data-prob-run="1000">1000 lần</button>
+            <button type="button" id="probReset">Làm lại</button>
+          </div>
+        </div>
+        <div>
+          <canvas class="plot" id="probPlot" width="620" height="260" aria-label="Biểu đồ cột so sánh tần suất thực nghiệm và xác suất lí thuyết"></canvas>
+          <p class="tool-readout" id="probReadout"></p>
+        </div>
+      </div>
+
+      <div class="tool-card" id="cong-cu-cap-so">
+        <div>
+          <span class="tool-tag">Toán 11 · Dãy số</span>
+          <h3>Cấp số cộng và cấp số nhân</h3>
+          <p>Chọn loại cấp số rồi kéo số hạng đầu \(u_{1}\), công sai \(d\) (hoặc công bội \(q\)) và số số hạng \(n\): các cột là từng số hạng, kết quả hiện \(u_{n}\) và tổng \(S_{n}\).</p>
+          <ul>
+            <li>Cấp số cộng: \(u_{n} = u_{1} + (n-1)d\), \(\ S_{n} = \dfrac{n(u_{1} + u_{n})}{2}\).</li>
+            <li>Cấp số nhân: \(u_{n} = u_{1}q^{\,n-1}\), \(\ S_{n} = u_{1}\cdot\dfrac{1 - q^{n}}{1 - q}\) (với \(q \ne 1\)).</li>
+          </ul>
+          <div class="seg-row" role="group" aria-label="Chọn loại cấp số">
+            <button type="button" class="on" data-seq-type="csc" aria-pressed="true">Cấp số cộng</button>
+            <button type="button" data-seq-type="csn" aria-pressed="false">Cấp số nhân</button>
+          </div>
+        </div>
+        <div>
+          <canvas class="plot" id="seqPlot" width="620" height="260" aria-label="Biểu đồ cột các số hạng của cấp số"></canvas>
+          <div class="slider-row">
+            <label for="seqU1">Số hạng đầu u₁ = <span class="sval" id="seqU1Val">2</span></label>
+            <input type="range" id="seqU1" min="-5" max="10" step="1" value="2">
+          </div>
+          <div class="slider-row">
+            <label for="seqDQ"><span id="seqDQName">Công sai d</span> = <span class="sval" id="seqDQVal">2,0</span></label>
+            <input type="range" id="seqDQ" min="-3" max="5" step="0.5" value="2">
+          </div>
+          <div class="slider-row">
+            <label for="seqN">Số số hạng n = <span class="sval" id="seqNVal">8</span></label>
+            <input type="range" id="seqN" min="3" max="12" step="1" value="8">
+          </div>
+          <p class="tool-readout" id="seqReadout"></p>
         </div>
       </div>
     </div>
@@ -765,8 +925,8 @@ var BRANCHES = [
       desc:'Đo khoảng cách và góc nâng, tính chiều cao cột cờ, lặp lại phép đo, đối chiếu sai số và trình bày kết quả — bấm để xem khung dự án mẫu.',
       action:'stem', keywords:'bai hoc stem du an thuc te do chieu cao cot co luong giac mo hinh hoa'},
      {title:'Hướng dẫn GeoGebra & công cụ số', meta:'STEM · Công cụ tương tác ngay trong trang', status:'open',
-      desc:'Mô phỏng đồ thị và hình học động: kéo hệ số parabol, kéo góc trên đường tròn lượng giác ngay bên dưới để quan sát và rút ra nhận xét.',
-      action:'tool', keywords:'huong dan geogebra cong cu so mo phong parabol duong tron luong giac'},
+      desc:'Tám công cụ tương tác ngay bên dưới: parabol, đường tròn lượng giác, đồ thị hàm sin, hàm mũ – lôgarit, đạo hàm – tiếp tuyến, diện tích bằng tích phân, mô phỏng xác suất và cấp số — kéo thanh trượt để quan sát và rút ra nhận xét.',
+      action:'tool', keywords:'huong dan geogebra cong cu so mo phong parabol duong tron luong giac do thi sin ham mu logarit dao ham tiep tuyen tich phan dien tich xac suat cap so'},
      {title:'Hồ sơ minh chứng & báo cáo dự án', meta:'STEM · Biểu mẫu đánh giá năng lực', status:'soon',
       desc:'Biểu mẫu đánh giá năng lực, hồ sơ minh chứng và báo cáo sản phẩm học sinh — sắp cập nhật.',
       keywords:'ho so minh chung bao cao du an stem'}
@@ -1002,7 +1162,15 @@ BRANCHES.forEach(function(br){
   });
 });
 SEARCH_INDEX.push({title:'21 đề Toán THPT — Toán 10/11/12 & ôn thi TN THPT', meta:'Web đề Toán · Mỗi đề 4 chế độ, ghi nguồn', url:URL_DE, external:true, keywords:'de thi de on tap 21 de'});
-SEARCH_INDEX.push({title:'Công cụ Toán tương tác: parabol & đường tròn lượng giác', meta:'STEM & Mô hình hóa', goto:'cong-cu', keywords:'cong cu tuong tac parabol duong tron luong giac geogebra'});
+SEARCH_INDEX.push({title:'Công cụ Toán tương tác: 8 công cụ Toán 10 – 11 – 12', meta:'STEM & Mô hình hóa', goto:'cong-cu', keywords:'cong cu tuong tac parabol duong tron luong giac geogebra'});
+SEARCH_INDEX.push({title:'Đồ thị parabol y = ax² — kéo hệ số a', meta:'Công cụ tương tác · Toán 10', goto:'cong-cu-parabol', keywords:'parabol he so a do thi ham so bac hai cong cu'});
+SEARCH_INDEX.push({title:'Đường tròn lượng giác — kéo góc α', meta:'Công cụ tương tác · Toán 11', goto:'cong-cu-duong-tron', keywords:'duong tron luong giac goc alpha sin cos tan cong cu'});
+SEARCH_INDEX.push({title:'Biến đổi đồ thị y = a·sin(bx + c): biên độ, chu kì, pha', meta:'Công cụ tương tác · Toán 11', goto:'cong-cu-sin', keywords:'do thi sin bien do chu ki pha ham so luong giac cong cu'});
+SEARCH_INDEX.push({title:'Hàm mũ và hàm lôgarit y = a^x, y = log_a x', meta:'Công cụ tương tác · Toán 11 – 12', goto:'cong-cu-mu-log', keywords:'ham mu logarit co so do thi mu log cong cu'});
+SEARCH_INDEX.push({title:'Đạo hàm và tiếp tuyến của y = x³ − 3x', meta:'Công cụ tương tác · Toán 12', goto:'cong-cu-dao-ham', keywords:'dao ham tiep tuyen he so goc cuc tri cong cu'});
+SEARCH_INDEX.push({title:'Diện tích hình phẳng bằng tích phân dưới y = 4 − x²', meta:'Công cụ tương tác · Toán 12', goto:'cong-cu-tich-phan', keywords:'tich phan dien tich hinh phang parabol cong cu'});
+SEARCH_INDEX.push({title:'Mô phỏng xác suất: tung đồng xu, gieo xúc xắc', meta:'Công cụ tương tác · Toán 10 – 11', goto:'cong-cu-xac-suat', keywords:'xac suat mo phong tung dong xu gieo xuc xac tan suat cong cu'});
+SEARCH_INDEX.push({title:'Cấp số cộng và cấp số nhân: số hạng và tổng', meta:'Công cụ tương tác · Toán 11', goto:'cong-cu-cap-so', keywords:'cap so cong cap so nhan cong sai cong boi tong day so cong cu'});
 function norm(str){
   return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 }
@@ -1157,6 +1325,368 @@ document.addEventListener('keydown', function(e){
     ctx.fillText('y', ox + 10, 22);
   }
   slider.addEventListener('input', draw);
+  draw();
+})();
+
+/* ===== Công cụ tương tác bổ sung (Toán 10 – 11 – 12) ===== */
+function fmtVN(v, d){ return v.toFixed(d).replace('.', ','); }
+function fmtTex(v, d){ return v.toFixed(d).replace('.', '{,}'); }
+function trimVN(v, d){
+  var s = v.toFixed(d);
+  if (s.indexOf('.') !== -1) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  if (s === '-0') s = '0';
+  return s.replace('.', ',');
+}
+function trimTex(v, d){ return trimVN(v, d).replace(',', '{,}'); }
+function setReadout(el, html){ el.innerHTML = html; renderMath(el); }
+function makePlot(cv, xmin, xmax, ymin, ymax){
+  var ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  var padL = 36, padR = 16, padT = 16, padB = 32;
+  function X(x){ return padL + (x - xmin) / (xmax - xmin) * (W - padL - padR); }
+  function Y(y){ return H - padB - (y - ymin) / (ymax - ymin) * (H - padT - padB); }
+  ctx.clearRect(0, 0, W, H);
+  return {
+    ctx: ctx, W: W, H: H, X: X, Y: Y, xmin: xmin, xmax: xmax, ymin: ymin, ymax: ymax,
+    grid: function(stepX, stepY, labelX, labelY){
+      ctx.strokeStyle = 'rgba(120,110,80,.25)'; ctx.lineWidth = 1;
+      ctx.fillStyle = '#5d6a7a'; ctx.font = '12px "Be Vietnam Pro", sans-serif';
+      var x, y;
+      for (x = Math.ceil(xmin / stepX) * stepX; x <= xmax + 1e-9; x += stepX){
+        ctx.beginPath(); ctx.moveTo(X(x), padT); ctx.lineTo(X(x), H - padB); ctx.stroke();
+        if (labelX && Math.abs(x) > 1e-9){ ctx.textAlign = 'center'; ctx.fillText(trimVN(x, 1), X(x), H - padB + 18); }
+      }
+      for (y = Math.ceil(ymin / stepY) * stepY; y <= ymax + 1e-9; y += stepY){
+        ctx.beginPath(); ctx.moveTo(padL, Y(y)); ctx.lineTo(W - padR, Y(y)); ctx.stroke();
+        if (labelY && Math.abs(y) > 1e-9){ ctx.textAlign = 'right'; ctx.fillText(trimVN(y, 1), padL - 6, Y(y) + 4); }
+      }
+      ctx.strokeStyle = 'rgba(15,42,77,.7)'; ctx.lineWidth = 1.6;
+      if (ymin < 0 && ymax > 0){ ctx.beginPath(); ctx.moveTo(padL, Y(0)); ctx.lineTo(W - padR, Y(0)); ctx.stroke(); }
+      if (xmin < 0 && xmax > 0){ ctx.beginPath(); ctx.moveTo(X(0), padT); ctx.lineTo(X(0), H - padB); ctx.stroke(); }
+      ctx.fillStyle = '#0f2a4d'; ctx.font = 'italic 600 15px Georgia, serif'; ctx.textAlign = 'left';
+      ctx.fillText('x', W - padR - 4, (ymin < 0 && ymax > 0 ? Y(0) : H - padB) - 8);
+      ctx.fillText('y', (xmin < 0 && xmax > 0 ? X(0) : padL) + 8, padT + 4);
+      ctx.textAlign = 'left';
+    },
+    curve: function(fn, x0, x1, color, width, dash){
+      ctx.strokeStyle = color; ctx.lineWidth = width || 3;
+      ctx.setLineDash(dash || []);
+      ctx.beginPath();
+      var started = false, n = 320, i, x, y;
+      for (i = 0; i <= n; i++){
+        x = x0 + (x1 - x0) * i / n; y = fn(x);
+        if (!isFinite(y) || y < ymin - 0.6 || y > ymax + 0.6){ started = false; continue; }
+        var px = X(x), py = Y(Math.max(ymin - 0.6, Math.min(ymax + 0.6, y)));
+        if (!started){ ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    },
+    point: function(x, y, label, dx, dy){
+      ctx.fillStyle = '#b8862b';
+      ctx.beginPath(); ctx.arc(X(x), Y(y), 5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fffdf8'; ctx.lineWidth = 1.6; ctx.stroke();
+      if (label){
+        ctx.fillStyle = '#0f2a4d'; ctx.font = '600 13px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(label, X(x) + (dx || 10), Y(y) + (dy || -10));
+      }
+    },
+    hline: function(y, color){
+      ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.setLineDash([6, 5]);
+      ctx.beginPath(); ctx.moveTo(X(xmin), Y(y)); ctx.lineTo(X(xmax), Y(y)); ctx.stroke();
+      ctx.setLineDash([]);
+    },
+    vline: function(x, y0, y1, color){
+      ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.setLineDash([6, 5]);
+      ctx.beginPath(); ctx.moveTo(X(x), Y(y0)); ctx.lineTo(X(x), Y(y1)); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  };
+}
+
+/* 1. Biến đổi đồ thị y = a·sin(bx + c) */
+(function(){
+  var sA = document.getElementById('sinA'), sB = document.getElementById('sinB'), sC = document.getElementById('sinC');
+  var cv = document.getElementById('sinPlot'), out = document.getElementById('sinReadout');
+  function draw(){
+    var a = parseFloat(sA.value), b = parseFloat(sB.value), c = parseFloat(sC.value);
+    document.getElementById('sinAVal').textContent = fmtVN(a, 1);
+    document.getElementById('sinBVal').textContent = fmtVN(b, 1);
+    document.getElementById('sinCVal').textContent = fmtVN(c, 2);
+    var p = makePlot(cv, -2 * Math.PI, 2 * Math.PI, -3.4, 3.4);
+    p.grid(Math.PI / 2, 1, false, true);
+    p.ctx.fillStyle = '#5d6a7a'; p.ctx.font = '13px Georgia, serif'; p.ctx.textAlign = 'center';
+    [[-2 * Math.PI, '−2π'], [-Math.PI, '−π'], [Math.PI, 'π'], [2 * Math.PI, '2π']].forEach(function(t){
+      p.ctx.fillText(t[1], p.X(t[0]), cv.height - 12);
+    });
+    p.ctx.textAlign = 'left';
+    if (Math.abs(a) > 0.001){ p.hline(Math.abs(a), 'rgba(184,134,43,.8)'); p.hline(-Math.abs(a), 'rgba(184,134,43,.8)'); }
+    p.curve(function(x){ return Math.sin(x); }, -2 * Math.PI, 2 * Math.PI, 'rgba(93,106,122,.45)', 1.8, [5, 5]);
+    p.curve(function(x){ return a * Math.sin(b * x + c); }, -2 * Math.PI, 2 * Math.PI, '#0f2a4d', 3);
+    var T = 2 * Math.PI / b;
+    setReadout(out,
+      'Chu kì \\(T = \\dfrac{2\\pi}{' + fmtTex(b, 1) + '} \\approx ' + fmtTex(T, 2) + '\\); ' +
+      'biên độ \\(|a| = ' + fmtTex(Math.abs(a), 1) + '\\); ' +
+      'tập giá trị \\(\\left[' + fmtTex(-Math.abs(a), 1) + ';\\ ' + fmtTex(Math.abs(a), 1) + '\\right]\\).' +
+      (Math.abs(a) < 0.001 ? ' Với \\(a = 0\\) đồ thị suy biến thành trục hoành.' : ' Đường đứt nét xám là đồ thị gốc \\(y = \\sin x\\) để so sánh.'));
+  }
+  [sA, sB, sC].forEach(function(s){ s.addEventListener('input', draw); });
+  draw();
+})();
+
+/* 2. Hàm mũ và hàm lôgarit */
+(function(){
+  var slider = document.getElementById('expBase');
+  var cv = document.getElementById('expLogPlot'), out = document.getElementById('expLogReadout');
+  function draw(){
+    var a = parseFloat(slider.value);
+    document.getElementById('expBaseVal').textContent = fmtVN(a, 2);
+    var p = makePlot(cv, -3.5, 3.5, -2.5, 5);
+    p.grid(1, 1, true, true);
+    p.curve(function(x){ return x; }, -2.5, 3.5, 'rgba(184,134,43,.85)', 1.8, [6, 5]);
+    p.ctx.fillStyle = '#8a5f10'; p.ctx.font = 'italic 600 14px Georgia, serif';
+    p.ctx.fillText('y = x', p.X(3.05), p.Y(3.35));
+    if (Math.abs(a - 1) < 0.001){
+      p.curve(function(){ return 1; }, -3.5, 3.5, '#0f2a4d', 3);
+      p.point(0, 1, '(0; 1)', 10, -10);
+      setReadout(out, 'Cơ số \\(a = 1\\) không hợp lệ cho hàm lôgarit: \\(y = 1^{x} = 1\\) là hàm hằng và \\(\\log_{1} x\\) không xác định. Hãy kéo \\(a\\) ra khỏi giá trị \\(1\\).');
+      return;
+    }
+    p.curve(function(x){ return Math.pow(a, x); }, -3.5, 3.5, '#0f2a4d', 3);
+    p.curve(function(x){ return Math.log(x) / Math.log(a); }, 0.02, 3.5, '#16697a', 3);
+    p.point(0, 1, '(0; 1)', 10, -10);
+    p.point(1, 0, '(1; 0)', 10, 18);
+    p.ctx.font = 'italic 600 14px Georgia, serif';
+    p.ctx.fillStyle = '#0f2a4d'; p.ctx.fillText('y = aˣ', p.X(-3.35), p.Y(4.55));
+    p.ctx.fillStyle = '#16697a'; p.ctx.fillText('y = logₐx', p.X(2.35), p.Y(-1.15));
+    var mono = a > 1
+      ? 'Vì \\(a = ' + fmtTex(a, 2) + ' > 1\\) nên cả hai hàm số đều <b>đồng biến</b> trên tập xác định của chúng.'
+      : 'Vì \\(0 < a = ' + fmtTex(a, 2) + ' < 1\\) nên cả hai hàm số đều <b>nghịch biến</b> trên tập xác định của chúng.';
+    setReadout(out, mono + ' Hai đồ thị đối xứng qua đường thẳng \\(y = x\\); \\(y = a^{x}\\) qua \\((0;\\ 1)\\), \\(y = \\log_{a} x\\) qua \\((1;\\ 0)\\).');
+  }
+  slider.addEventListener('input', draw);
+  draw();
+})();
+
+/* 3. Đạo hàm và tiếp tuyến */
+(function(){
+  var slider = document.getElementById('derivX0');
+  var cv = document.getElementById('derivPlot'), out = document.getElementById('derivReadout');
+  function f(x){ return x * x * x - 3 * x; }
+  function draw(){
+    var x0 = parseFloat(slider.value);
+    document.getElementById('derivX0Val').textContent = fmtVN(x0, 1);
+    var y0 = f(x0), m = 3 * x0 * x0 - 3, k = y0 - m * x0;
+    var p = makePlot(cv, -3, 3, -6, 6);
+    p.grid(1, 2, true, true);
+    p.curve(f, -3, 3, '#0f2a4d', 3);
+    p.curve(function(x){ return m * (x - x0) + y0; }, -3, 3, '#a63a2e', 2.6);
+    p.vline(x0, 0, y0, 'rgba(184,134,43,.8)');
+    p.point(x0, y0, 'M(' + fmtVN(x0, 1) + '; ' + fmtVN(y0, 2) + ')', x0 > 1.4 ? -118 : 12, y0 > 4 ? 22 : -12);
+    p.ctx.fillStyle = '#0f2a4d'; p.ctx.font = 'italic 600 14px Georgia, serif';
+    p.ctx.fillText('y = x³ − 3x', p.X(1.55), p.Y(5.3));
+    p.ctx.fillStyle = '#a63a2e'; p.ctx.fillText('tiếp tuyến', p.X(-2.9), p.Y(5.3));
+    var signNote = Math.abs(m) < 0.001
+      ? 'Tiếp tuyến nằm ngang: đây là điểm cực trị của hàm số.'
+      : (m > 0 ? 'Hệ số góc dương: hàm số đang tăng tại điểm này.' : 'Hệ số góc âm: hàm số đang giảm tại điểm này.');
+    var kTex = (k >= 0 ? ' + ' : ' - ') + fmtTex(Math.abs(k), 2);
+    setReadout(out,
+      '\\(f(' + fmtTex(x0, 1) + ') = ' + fmtTex(y0, 2) + '\\); ' +
+      '\\(f\'\\!\\left(' + fmtTex(x0, 1) + '\\right) = 3\\cdot(' + fmtTex(x0, 1) + ')^{2} - 3 = ' + fmtTex(m, 2) + '\\).<br>' +
+      'Phương trình tiếp tuyến: \\(y = ' + fmtTex(m, 2) + '\\left(x - (' + fmtTex(x0, 1) + ')\\right) + (' + fmtTex(y0, 2) + ') = ' + fmtTex(m, 2) + 'x' + kTex + '\\). ' + signNote);
+  }
+  slider.addEventListener('input', draw);
+  draw();
+})();
+
+/* 4. Diện tích hình phẳng bằng tích phân */
+(function(){
+  var slider = document.getElementById('intB');
+  var cv = document.getElementById('intPlot'), out = document.getElementById('intReadout');
+  function g(x){ return 4 - x * x; }
+  function draw(){
+    var b = parseFloat(slider.value);
+    document.getElementById('intBVal').textContent = fmtVN(b, 1);
+    var S = 4 * b - b * b * b / 3 + 16 / 3;
+    var p = makePlot(cv, -2.7, 2.7, -1, 4.7);
+    p.grid(1, 1, true, true);
+    if (b > -2){
+      var ctx = p.ctx;
+      ctx.fillStyle = 'rgba(201,162,75,.45)';
+      ctx.beginPath();
+      ctx.moveTo(p.X(-2), p.Y(0));
+      for (var i = 0; i <= 160; i++){
+        var x = -2 + (b + 2) * i / 160;
+        ctx.lineTo(p.X(x), p.Y(g(x)));
+      }
+      ctx.lineTo(p.X(b), p.Y(0));
+      ctx.closePath(); ctx.fill();
+    }
+    p.curve(g, -2.35, 2.35, '#0f2a4d', 3);
+    p.vline(b, 0, Math.max(g(b), 0), 'rgba(166,58,46,.85)');
+    p.point(-2, 0, '−2', -8, 20);
+    p.point(b, 0, 'b = ' + fmtVN(b, 1), b > 1.7 ? -64 : 10, 20);
+    p.ctx.fillStyle = '#0f2a4d'; p.ctx.font = 'italic 600 14px Georgia, serif';
+    p.ctx.fillText('y = 4 − x²', p.X(0.55), p.Y(4.35));
+    var exact = Math.abs(b - 2) < 0.001
+      ? ' Khi \\(b = 2\\): \\(S = \\dfrac{32}{3} \\approx ' + fmtTex(32 / 3, 2) + '\\) (đơn vị diện tích).'
+      : '';
+    setReadout(out,
+      '\\(S(' + fmtTex(b, 1) + ') = \\displaystyle\\int_{-2}^{' + fmtTex(b, 1) + '} (4 - x^{2})\\,dx = 4b - \\dfrac{b^{3}}{3} + \\dfrac{16}{3} \\approx ' + fmtTex(S, 2) + '\\) (đơn vị diện tích).' + exact);
+  }
+  slider.addEventListener('input', draw);
+  draw();
+})();
+
+/* 5. Mô phỏng xác suất */
+(function(){
+  var cv = document.getElementById('probPlot'), out = document.getElementById('probReadout');
+  var mode = 'coin', total = 0, hits = 0, last = '';
+  function theory(){ return mode === 'coin' ? 0.5 : 1 / 6; }
+  function hitName(){ return mode === 'coin' ? 'mặt sấp' : 'mặt 6 chấm'; }
+  function draw(){
+    var ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    var freq = total ? hits / total : 0, th = theory();
+    var ymax = Math.max(freq, th) * 1.3 + 0.02;
+    var base = H - 52, top = 34, plotH = base - top;
+    ctx.strokeStyle = 'rgba(15,42,77,.7)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(50, base); ctx.lineTo(W - 40, base); ctx.stroke();
+    var bars = [
+      {v: freq, label: 'Tần suất thực nghiệm', color: '#0f2a4d', cx: W * 0.32},
+      {v: th, label: 'Xác suất lí thuyết', color: '#b8862b', cx: W * 0.7}
+    ];
+    bars.forEach(function(bar){
+      var bh = bar.v / ymax * plotH, bw = 118;
+      ctx.fillStyle = bar.color;
+      ctx.fillRect(bar.cx - bw / 2, base - bh, bw, bh);
+      ctx.fillStyle = '#0f2a4d'; ctx.font = '700 16px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(fmtVN(bar.v * 100, 1) + '%', bar.cx, base - bh - 10);
+      ctx.font = '600 13px "Be Vietnam Pro", sans-serif'; ctx.fillStyle = '#5d6a7a';
+      ctx.fillText(bar.label, bar.cx, base + 22);
+    });
+    ctx.textAlign = 'left';
+    if (!total){
+      setReadout(out, 'Chưa thực hiện lần nào. Bấm “Thực hiện 10 lần” rồi tăng dần lên 100, 1000 lần để xem tần suất ' + hitName() + ' tiến gần xác suất lí thuyết \\(' + (mode === 'coin' ? '\\dfrac{1}{2}' : '\\dfrac{1}{6}') + ' \\approx ' + fmtTex(th * 100, 1) + '\\%\\).');
+      return;
+    }
+    setReadout(out,
+      'Đã thực hiện <b>' + total + ' lần</b>: ' + hitName() + ' xuất hiện <b>' + hits + ' lần</b>. ' +
+      'Tần suất thực nghiệm \\(\\dfrac{' + hits + '}{' + total + '} \\approx ' + fmtTex(freq * 100, 1) + '\\%\\), ' +
+      'xác suất lí thuyết \\(' + (mode === 'coin' ? '\\dfrac{1}{2}' : '\\dfrac{1}{6}') + ' \\approx ' + fmtTex(th * 100, 1) + '\\%\\).' +
+      (last ? ' Lần gần nhất: ' + last + '.' : ''));
+  }
+  function run(n){
+    for (var i = 0; i < n; i++){
+      total++;
+      if (mode === 'coin'){
+        var sap = Math.random() < 0.5;
+        if (sap) hits++;
+        last = sap ? 'mặt sấp' : 'mặt ngửa';
+      } else {
+        var face = Math.floor(Math.random() * 6) + 1;
+        if (face === 6) hits++;
+        last = 'mặt ' + face + ' chấm';
+      }
+    }
+    draw();
+  }
+  document.querySelectorAll('[data-prob-mode]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      mode = btn.dataset.probMode; total = 0; hits = 0; last = '';
+      document.querySelectorAll('[data-prob-mode]').forEach(function(x){
+        x.classList.toggle('on', x === btn);
+        x.setAttribute('aria-pressed', x === btn ? 'true' : 'false');
+      });
+      draw();
+    });
+  });
+  document.querySelectorAll('[data-prob-run]').forEach(function(btn){
+    btn.addEventListener('click', function(){ run(parseInt(btn.dataset.probRun, 10)); });
+  });
+  document.getElementById('probReset').addEventListener('click', function(){
+    total = 0; hits = 0; last = ''; draw();
+  });
+  draw();
+})();
+
+/* 6. Cấp số cộng và cấp số nhân */
+(function(){
+  var cv = document.getElementById('seqPlot'), out = document.getElementById('seqReadout');
+  var sU1 = document.getElementById('seqU1'), sDQ = document.getElementById('seqDQ'), sN = document.getElementById('seqN');
+  var type = 'csc', savedD = 2, savedQ = 1.5;
+  function draw(){
+    var u1 = parseFloat(sU1.value), dq = parseFloat(sDQ.value), n = parseInt(sN.value, 10);
+    document.getElementById('seqU1Val').textContent = trimVN(u1, 0);
+    document.getElementById('seqDQVal').textContent = fmtVN(dq, type === 'csc' ? 1 : 2);
+    document.getElementById('seqNVal').textContent = n;
+    var vals = [], i;
+    for (i = 0; i < n; i++){
+      vals.push(type === 'csc' ? u1 + i * dq : u1 * Math.pow(dq, i));
+    }
+    var un = vals[n - 1];
+    var Sn = type === 'csc' ? n * (u1 + un) / 2
+      : (Math.abs(dq - 1) < 0.001 ? n * u1 : u1 * (1 - Math.pow(dq, n)) / (1 - dq));
+    var ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    var padL = 44, padR = 16, padT = 30, padB = 36;
+    var vmax = Math.max.apply(null, vals.concat([0])), vmin = Math.min.apply(null, vals.concat([0]));
+    var span = (vmax - vmin) || 1;
+    vmax += span * 0.14; vmin -= span * 0.14;
+    function Y(v){ return H - padB - (v - vmin) / (vmax - vmin) * (H - padT - padB); }
+    ctx.strokeStyle = 'rgba(120,110,80,.25)'; ctx.lineWidth = 1;
+    ctx.fillStyle = '#5d6a7a'; ctx.font = '12px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'right';
+    [vmax - span * 0.14, 0, vmin + span * 0.14].forEach(function(v){
+      ctx.beginPath(); ctx.moveTo(padL, Y(v)); ctx.lineTo(W - padR, Y(v)); ctx.stroke();
+      if (Math.abs(v) > 1e-9) ctx.fillText(trimVN(v, Math.abs(v) >= 100 ? 0 : 1), padL - 6, Y(v) + 4);
+    });
+    ctx.strokeStyle = 'rgba(15,42,77,.7)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(padL, Y(0)); ctx.lineTo(W - padR, Y(0)); ctx.stroke();
+    var slot = (W - padL - padR) / n, bw = Math.min(46, slot * 0.62);
+    vals.forEach(function(v, idx){
+      var cx = padL + slot * (idx + 0.5);
+      ctx.fillStyle = type === 'csc' ? '#0f2a4d' : '#16697a';
+      var yTop = Y(Math.max(v, 0)), yBot = Y(Math.min(v, 0));
+      ctx.fillRect(cx - bw / 2, yTop, bw, Math.max(yBot - yTop, 2));
+      ctx.fillStyle = '#0f2a4d'; ctx.font = '600 11px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(trimVN(v, Math.abs(v) >= 100 ? 0 : 1), cx, v >= 0 ? yTop - 6 : yBot + 16);
+      ctx.fillStyle = '#5d6a7a';
+      ctx.fillText('u' + (idx + 1), cx, H - padB + 20);
+    });
+    ctx.textAlign = 'left';
+    var dqTex = dq < 0 ? '(' + trimTex(dq, 2) + ')' : trimTex(dq, 2);
+    if (type === 'csc'){
+      setReadout(out,
+        '\\(u_{' + n + '} = u_{1} + (' + n + ' - 1)d = ' + trimTex(u1, 1) + ' + ' + (n - 1) + ' \\cdot ' + dqTex + ' = ' + trimTex(un, 2) + '\\); ' +
+        '\\(S_{' + n + '} = \\dfrac{' + n + ' \\cdot (' + trimTex(u1, 1) + ' + ' + trimTex(un, 2) + ')}{2} = ' + trimTex(Sn, 2) + '\\).');
+    } else if (Math.abs(dq - 1) < 0.001){
+      setReadout(out,
+        'Với \\(q = 1\\), mọi số hạng đều bằng \\(u_{1}\\): \\(u_{' + n + '} = ' + trimTex(un, 2) + '\\), ' +
+        '\\(S_{' + n + '} = ' + n + ' \\cdot u_{1} = ' + trimTex(Sn, 2) + '\\).');
+    } else {
+      setReadout(out,
+        '\\(u_{' + n + '} = u_{1}q^{' + (n - 1) + '} = ' + trimTex(u1, 1) + ' \\cdot ' + dqTex + '^{' + (n - 1) + '} = ' + trimTex(un, 2) + '\\); ' +
+        '\\(S_{' + n + '} = u_{1} \\cdot \\dfrac{1 - q^{' + n + '}}{1 - q} = ' + trimTex(Sn, 2) + '\\).');
+    }
+  }
+  document.querySelectorAll('[data-seq-type]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (btn.dataset.seqType === type) return;
+      if (type === 'csc') savedD = parseFloat(sDQ.value); else savedQ = parseFloat(sDQ.value);
+      type = btn.dataset.seqType;
+      document.querySelectorAll('[data-seq-type]').forEach(function(x){
+        x.classList.toggle('on', x === btn);
+        x.setAttribute('aria-pressed', x === btn ? 'true' : 'false');
+      });
+      if (type === 'csc'){
+        document.getElementById('seqDQName').textContent = 'Công sai d';
+        sDQ.min = -3; sDQ.max = 5; sDQ.step = 0.5; sDQ.value = savedD;
+      } else {
+        document.getElementById('seqDQName').textContent = 'Công bội q';
+        sDQ.min = -2; sDQ.max = 2; sDQ.step = 0.25; sDQ.value = savedQ;
+      }
+      draw();
+    });
+  });
+  [sU1, sDQ, sN].forEach(function(s){ s.addEventListener('input', draw); });
   draw();
 })();
 
