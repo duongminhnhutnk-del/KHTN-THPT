@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng — KHBD song ngữ Mức 2 Toán 11</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 11 Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng (Orthogonal Projection. Angle between a Line and a Plane): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=11">Danh mục KHBD song ngữ</a> · Toán 11</p>
+<h1>Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng</h1>
+<p class="en">Lesson 24. Orthogonal Projection. Angle between a Line and a Plane — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai24-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai24-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=11">← Các bài Toán 11</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 24. PHÉP CHIẾU VUÔNG GÓC. GÓC GIỮA ĐƯỜNG THẲNG VÀ MẶT
+PHẲNG</strong> <em>(Lesson 24. Orthogonal Projection. The Angle Between
+a Line and a Plane)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+11 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 11,
+tập 2), Chương VII. Quan hệ vuông góc trong không gian. Theo Phụ lục IV
+Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — phép chiếu vuông góc lên
+mặt phẳng: hình chiếu của điểm, đoạn thẳng, đường thẳng; ôn định lí ba
+đường vuông góc. Tiết 2 — góc giữa đường thẳng và mặt phẳng: định nghĩa,
+cách xác định qua hình chiếu và tính bằng tỉ số lượng giác.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Tiếng Anh chỉ
+dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và đề
+phiếu; giảng giải, lập luận và chữa bài chủ yếu bằng tiếng Việt.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nêu được định nghĩa phép chiếu vuông góc lên mặt phẳng và hình
+chiếu vuông góc của một điểm; • Xác định hình chiếu của đoạn thẳng,
+đường thẳng, kể cả trường hợp đường thẳng vuông góc mặt phẳng chiếu thì
+hình chiếu là một điểm; • Vận dụng định lí ba đường vuông góc; • Nêu
+định nghĩa góc giữa đường thẳng và mặt phẳng, <span
+class="math inline">0^{\circ}</span> đến <span
+class="math inline">90^{\circ}</span>, xác định góc qua hình chiếu và
+tính bằng <span class="math inline">\tan</span>, <span
+class="math inline">\sin</span>, <span class="math inline">\cos</span>
+trong tam giác vuông.</td>
+<td>• Define orthogonal projection onto a plane and the projection of a
+point; • Find projections of segments and lines, including the point
+case; • Use the theorem of three perpendiculars; • Define the angle
+between a line and a plane, find it through the projection and compute
+it with trigonometric ratios.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận: giải thích vì sao góc giữa đường thẳng và mặt
+phẳng đo với hình chiếu vuông góc, không đo với đường thẳng bất kì trong
+mặt phẳng; • Mô hình hóa: nhận diện bóng nắng giữa trưa, hình chiếu của
+cột, mái nhà trên mặt đất; • Giải quyết vấn đề: xác định hình chiếu
+trước, gọi tên góc, chọn tỉ số lượng giác phù hợp; • Giao tiếp: trình
+bày lời giải tiếng Việt kèm thuật ngữ và mẫu câu tiếng Anh; • Sử dụng
+công cụ: mô hình hình hộp, hình chóp, thước, máy tính cầm tay, phần mềm
+hình học động khi có điều kiện.</td>
+<td>• Reasoning: explain why the angle is measured with the projection;
+• Modelling: recognise shadows and projections in real life; • Problem
+solving: find the projection, name the angle, choose a ratio; •
+Communication: present solutions with English terms; • Tools: models,
+calculator and dynamic geometry.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự ghi thẻ thuật ngữ, tự kiểm tra bằng exit
+ticket; • Giao tiếp và hợp tác: thảo luận theo cặp trên mô hình, đổi vai
+đọc đề và lập luận; • Giải quyết vấn đề và sáng tạo: tự đặt bài toán góc
+giữa cạnh bên và mặt đáy với số liệu riêng.</td>
+<td>• Autonomy: term cards and exit tickets; • Collaboration: pair work
+with models; • Creativity: create an angle problem with own data.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: vẽ đúng đường khuất nét đứt và đường chiếu, ghi rõ
+hình chiếu đã xác định; • Trách nhiệm: hoàn thành phiếu học tập, nộp
+exit ticket đúng giờ; • Chăm chỉ: luyện đọc thuật ngữ và mẫu câu tiếng
+Anh.</td>
+<td>• Honesty: draw hidden edges dashed and state the projection; •
+Responsibility: finish the worksheet on time; • Diligence: practise
+English terms.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: orthogonal projection, image
+(projection) of a point, projecting line, foot of the perpendicular,
+angle between a line and a plane, shadow, height, adjacent side,
+opposite side, tangent. Mẫu câu: “The projection of <span
+class="math inline">S</span> onto the base is <span
+class="math inline">A</span>.”; “The angle between <span
+class="math inline">SC</span> and the base is <span
+class="math inline">\widehat{SCA}</span>.”; “Hence <span
+class="math inline">\tan\widehat{SCA}=\dfrac{SA}{AC}</span>.”</td>
+<td>Students use 10 key terms and the sentence frames listed in the
+Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: quan sát mô hình 3D, bật tắt hình
+chiếu của các đỉnh lên mặt đáy; • Giao tiếp và hợp tác trong môi trường
+số: nộp ảnh phiếu qua kênh lớp học nếu nhà trường tổ chức, không đăng
+thông tin cá nhân; • An toàn: không chia sẻ họ tên đầy đủ, số điện
+thoại, địa chỉ lên trang công cộng. GV không thu thập dữ liệu cá nhân
+của HS; HS làm giấy vẫn đạt mục tiêu toán và ngôn ngữ, phần năng lực số
+ghi “chưa quan sát được”.</td>
+<td>• Information literacy: show projections in a 3D model; • Digital
+collaboration without personal information; • Safety online. No personal
+data is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 11 tập 2
+(Kết nối tri thức với cuộc sống); mô hình hình hộp chữ nhật và hình chóp
+<span class="math inline">S.ABCD</span> bằng khung dây hoặc giấy; đèn
+pin và tấm bìa để minh họa bóng chiếu vuông góc; slide hoặc bảng phụ
+chứa Terminology Box và hình vẽ; phiếu học tập song ngữ (Phụ lục 2) và
+exit ticket từng tiết.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu, thước kẻ, ê ke, máy tính cầm tay có phím lượng giác, phiếu học tập
+và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu mô hình 3D hình chóp có cạnh bên vuông góc đáy bằng
+GeoGebra, làm nổi bật hình chiếu của các cạnh bên lên mặt đáy và góc cần
+tính. HS không cần tài khoản cá nhân, không đăng nhập trang lạ, không
+gửi dữ liệu cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV dùng mô hình giấy và đèn pin chiếu bóng lên tấm
+bìa; hình vẽ trên bảng theo cột phải, đường khuất vẽ nét đứt; phiếu và
+exit ticket dùng bản giấy như bình thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh, một HS thao tác mô hình và lập luận
+tiếng Việt, đổi vai ở hoạt động tiếp theo. GV nhắc lỗi trọng tâm: lấy
+góc giữa đường thẳng và một đường thẳng bất kì trong mặt phẳng thay vì
+hình chiếu; lấy góc tù.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Bóng của một điểm, một đoạn thẳng trên mặt sân</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Phép chiếu vuông góc, hình chiếu điểm/đoạn/đường thẳng; 2B. Định
+lí ba đường vuông góc</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Hình chiếu trong hình hộp chữ nhật, tính độ dài hình chiếu</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Hình chiếu đỉnh chóp đều và chóp cạnh bên vuông góc đáy, exit
+ticket, giao về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Góc giữa dây điện và mặt sân đo như thế nào?</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Định nghĩa góc giữa đường thẳng và mặt phẳng; 2B. Cách xác định
+và tính góc</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tính góc giữa cạnh bên, đường chéo và mặt đáy</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Bài toán cột đèn, tổng kết, exit ticket, giao về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3 id="tiết-1-period-1-phép-chiếu-vuông-góc-lên-mặt-phẳng">TIẾT 1
+(Period 1): Phép chiếu vuông góc lên mặt phẳng</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS hình dung hình chiếu vuông góc qua
+bóng nắng thẳng đứng.</p>
+<p><strong>b) Nội dung:</strong> Giữa trưa nắng chiếu thẳng đứng xuống
+sân: bóng của đỉnh cột là điểm nào, bóng của một đoạn dây căng nghiêng
+là hình gì, bóng của đoạn dây dựng thẳng đứng là hình gì?</p>
+<p><strong>c) Sản phẩm:</strong> Bóng đỉnh cột là chân cột; bóng đoạn
+dây nghiêng là đoạn thẳng nối bóng hai đầu mút; bóng đoạn dây thẳng đứng
+là một điểm.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV dùng đèn
+pin chiếu thẳng xuống tấm bìa, nói tiếng Việt kèm lệnh tiếng Anh: “Where
+is the shadow of the top of the pole?” <em>ICQs:</em> “Is the shadow a
+point or a segment?” (HS: một điểm, chân cột.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, quan sát bóng của que nghiêng và que thẳng đứng trên bìa.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; GV chốt ba trường hợp bóng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài, thuật ngữ orthogonal projection và dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> orthogonal projection /ɔːˈθɒɡənl
+prəˈdʒekʃn/ — phép chiếu vuông góc; shadow /ˈʃædəʊ/ — bóng; projecting
+line — đường thẳng chiếu.</p>
+<p><strong>Warm-up:</strong> The shadow of the top is the foot. The
+shadow of a slanted segment is a segment. The shadow of a vertical
+segment is a point.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa phép chiếu vuông
+góc, xác định hình chiếu của điểm, đoạn thẳng, đường thẳng và vận dụng
+định lí ba đường vuông góc.</p>
+<p><strong>b) Nội dung:</strong> 2A. Phép chiếu vuông góc lên <span
+class="math inline">(P)</span> biến <span class="math inline">M</span>
+thành <span class="math inline">H\in(P)</span> sao cho <span
+class="math inline">MH\perp(P)</span>; <span
+class="math inline">M\in(P)</span> thì hình chiếu là chính <span
+class="math inline">M</span>; hình chiếu đoạn thẳng là đoạn nối hình
+chiếu hai đầu mút, trừ khi đoạn thẳng vuông góc <span
+class="math inline">(P)</span> thì là một điểm; đường thẳng không vuông
+góc <span class="math inline">(P)</span> có hình chiếu là đường thẳng,
+đường thẳng vuông góc <span class="math inline">(P)</span> có hình chiếu
+là một điểm. Trong lăng trụ đứng, hình hộp chữ nhật, hình chiếu đỉnh
+trên là đỉnh tương ứng ở đáy; hình chóp <span
+class="math inline">SA\perp(ABCD)</span> có hình chiếu của <span
+class="math inline">S</span> là <span class="math inline">A</span>. 2B.
+Định lí ba đường vuông góc: <span
+class="math inline">a\subset(P)</span>, <span
+class="math inline">H</span> là hình chiếu của <span
+class="math inline">M</span> trên <span class="math inline">(P)</span>,
+<span class="math inline">K</span> là hình chiếu của <span
+class="math inline">H</span> trên <span class="math inline">a</span> thì
+<span class="math inline">MK\perp a\iff HK\perp a</span>.</p>
+<figure>
+<img alt="Hình chóp S.ABCD có SA vuông góc mặt phẳng đáy, hình chiếu của SC là AC: các cạnh khuất AD, CD, SD vẽ nét đứt" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAtYAAAH0CAIAAACW/v0xAAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR42u3de3wcdb3/8W/D0qoJSgstA7qYRS1qzZQSLg1ZqMom0g2HRhvr2Q2s8rD1UG22D7npY/G0TJB4wJMjNOmJj4cWjnvIFDHIaWUTIMtNsqQoRborYCGSobV0yELl0kBLlvb3x5zfnLWXdLP3nX09/9q0m8vOzs68v9/5fL4z7eDBgwIAACC/KtgEAACACAIAAIggAAAARBAAAEAEAQAAIIIAAAAiCAAAABEEAAAQQQAAAIggAACACAIAAIggAAAARBAAAEAEAQAAIIIAAAAiCAAAABEEAAAQQQAAAIggAACACAIAAIggAAAARBAAAEAEAQAAIIIAAAAiCAAAABEEAAAQQQAAAIggAACACAIAAMqLreB/wXvvvffwww9v2bLltddemz59+uzZs88999yLLrrohBNOEEK8/PLLP/jBD1RVPf7443m3AACwjGkHDx4s4K//3e9+5/f7NU0TQpx66qmf+tSndu7c+corr0yfPv2iiy6aOXPmY489NnPmzO3bt/NWAQBgJYWcBVm1atX69euFEE6nc/369bIsG/8ej8dXr169ceNG48uGhgbeJwAAiCDZ8dvf/tbIH2eeeeZDDz304Q9/2Pyv2bNnq6r66U9/+qabbhJC1NbW8j4BAGAxhbkQs3fvXofD8frrrwshgsHgFVdccfhzJiYmPv7xj8fj8ccff/yiiy7irQIAwEoK0xHz0EMPGflDCHHWWWcd8TnHH3/84sWLKyoqFixYwPsEAAARJAuee+4583FlZeXRnjZv3rwzzzzTaI0BAABEkEzt3bvXfByNRo/2tDlz5pxzzjm8SQAAEEGyY/bs2ebjW2+99YMPPjji0xYuXPjNb36TNwkAAOspTDnqs88+m1zhcd1119166628GQAAlI/CzIKcddZZLpfL/PKnP/3pz3/+c94MAADKR8FWR9U0bcGCBW+++eb/RqGKijvvvNPn8/GWAABQDgp2m7rq6ur77rtv+vTpxpcHDhy48sorf/3rX/OWAABABMmtL37xi8FgsKKiwkwhV1xxxQMPPJDhjx0fH+d9BQCACDKZb3zjG93d3eaXExMTS5cujUQimfzMc84550Mf+tC6devIIgAAFK0C3ynXcNNNN61Zs8b8UpKkbdu2zZkzJ40ftXv37tNOO8380uVy3Xjjjeeff77NZuPNBgCACHKo73//+7fddpv55SWXXDIwMJDmS5o2zXhQUVFx4MABI9OsXLnS5/NVV1fzlgMAQAT5PwcPHvR4PMnlqJFI5IILLkgvgkiSpOu6EGLWrFlnn312OBw2/kuW5Z/85CeLFi2aZFV4AACQBxVF8ndMmzbtV7/61fz5881/+eUvf5n2T9uwYYMQ4pRTTtmzZ084HL733nt7e3tlWY5Go01NTVVVVatXr47FYrz9AACURQT50Y9+NMn/zpgx4z//8z/NL1944YW0f5Hb7Xa5XK+99tr3vvc9IcTSpUtHRka2bdsWjUYVRRFCrFu3TpblU089tbu7m6pVAADyL38XYt5888158+bt2rVr8qdVV1e/8sorQohPfepTIyMj6bykadMOHjyoaZrD4ZAk6a677rr88st1Xfd4PMFg0GazJRKJhx566Gc/+5l5gYaqVQAA8ix/syDbt2/fvXt38j1yjxZBjAcnn3xyJr+uurpaURRd1zdv3hyNRiVJ2rhx4+LFi+PxuM1mc7vdg4ODY2NjiqJIkhQOh51Op91ub29v1zSN3QIAAEtFkIMHDx7z8oo5TTJv3rwMf2MgEJAkyVggZGRkxOVyhcNhWZbj8bjxhNmzZ69Zs2b37t1DQ0Mej0fX9bVr1zocjvnz5/f393OBBgAAi0QQIcS99947yXPeeeedv/71r8bjJUuWZPgbbTabUZe6ZMmSysrKgYEBI2fMmTPnkNXP6uvrVVXdu3cvVasAAFgtgrz44otCiNtuu22SCo/bbrvNqE2pqam59NJLM/+lRl1qNBpVVdVms6mqapSjOp1OVVUPeXJlZaXX66VqFQCAfDiYLzU1NcZvrKur03X98Cds3bp1xowZQogZM2YMDw+n/YsOeVGjo6Mul2t0dNT8l6GhIeMvURRlYmLiaD9nYmIiFAq5XC5zW7lcrqGhoUm+BQAApChPHTEHDhyorKzct2+f8aUkSXfccccll1xirGT63nvv9fT03HDDDfv27fvIRz5y1113ffWrX037dxkdMZM/JxaLNTY26rrucrkGBgYmb4SJx+M9PT09PT3GcmestQoAQObyFEE0Tfvc5z73b//2b6eddtpjjz22efPmv/3tb6eeeuqZZ565Z8+e559/PpFICCEWLVpkXPvI6CVNS+lFxeNxWZZ1XZdlORwOz549+5jfEolE1q9fv3HjRuNL1loFAKDYI8j27dufeOKJ5cuXm/+ydevW/v7+kZGR119/febMmXPnzr300kvPPvvsLLykaam+qEQisXjx4nA4LEnS8PBwirMa4+PjmzZtuuWWW6LRqPEvfr9/+fLl5pUmAABQLBEkry9p2hReVCKR6OjoWLt2rRBiaGiovr4+9V8Ui8Xuu+8+43uFEJIk3XDDDVdeeSWTIgAAEEFS0t3d3dbWJoRQFGXNmjVT+l7WWgUAgAiSZgQRQkQiEafTKYTw+/2dnZ1ppAeqVgEAIIKk86I0TTMahlNpk5k8zVC1CgAAEWQK4vG41+s1ClSj0WgqbTJHQ9UqAABEkClIbpPp6+ubUoHqEVG1CgAAEeT/aJo2e/bso+WA9vZ2IzSEQiG32535X0XVKgAAySrK82VHIhGHwxEIBI72hDVr1vT29gohmpqa2tvbM/+NNpvN7XYPDg6OjY0piiJJUjgcdjqddru9vb1d0zT2RQBAWSnTWZBEImG323VdHx0dnaRjJRKJtLS06Lru8XiCwWB2pyuoWgUAEEHKLoIIIfr7+5uammRZ3rZt2yRPM9dxd7lcqqpmUqB6RFStAgCIIOUVQYQQDQ0N4XC4t7fX6/VOnhKam5uz0iYzCapWAQBEkHKJIJqmORwOSZJGRkYmP9MnEgmfz2dcNJnqOu5TQtUqAKBMVJTzi6+urlYURdf1SepSDTabTVVVRVGEEE6nU1XVHP1JVK0CAMoEt6lLqS7VZK7jrihKIBDIw8wEVasAACKIBSOISLku1RSLxRobGzNfx31KqFoFABBBrBZBRMp1qSazTUaW5XA4nKMC1aMFIKpWAQBEEItEkNTrUk3J67gPDw/n+Xa4VK0CAEpdBZtA/P+6VCHEyy+/nOK32Gy2gYEBo5rV4XBEIpF8/sFUrQIASn7KgFkQc15h//79aVzO6O7ubmtrE0IoirJmzZpCvWqqVgEARJCSjCAZnv6NNhm/39/Z2VnASyFUrQIAiCBlFEGEEJqm1dXV5blNZhJUrQIAiCBlEUGEEPF43Ov15nod9ymhahUAQASxfgQR/9gm09fXl7t13NOIRz09PT09PbquCyEkSVq5cqXP58tzIw8AAESQHGpvbzeugIRCIbfbXVQbh6pVAAARxLIRRAihqmpra6sodJvM0VC1CgAgglgzggghIpFIS0uLrusejycYDBZn7QVVqwAAIojVIohIWsfd5XKpqloMBapHRNUqAIAIYqkIIoQYHx9vbm4uqjaZyTMTVasAACJI4SOIcVPcDG8Bk0gkfD6fUQE6NDRUPG0yk6BqFQCQa9wjZjI7d+7UdX3JkiWZ/BCbzaaqqnEPGqfTqapq8b/w+vp6VVX37t3b29sry3I0Gm1qaqqqqlq9enUsFmPHAABkYcqAWZDJNTQ0hMPh3t5er9eb+dSCsY67oiiBQKCEyiyoWgUAEEHyHUE0TXM4HJIkjYyMZH7GNa7sFM867lNC1SoAIIu4EHMM1dXViqLouh4IBDL/aTU1NdFoVJKkcDhcW1sbj8dLaFPYbDa32z04ODg2NqYoivEqnE6n3W5vb2/XNI29BQAwhSkDZkFSGf3b7XZd10dHR7PSG5K8jnuGta6FRdUqACBtzIKkNPrfsGGDECLDutTkHzgwMGBMrjgcjkgkUqJbhqpVAED6UwbMgqQoi3Wppu7u7ra2NlGs67hPFVWrAAAiSPZfVHbrUk1mm4zf7+/s7LRAXSdVqwCAVHAhJlXZrUs11dfXj46OSpK0bt26xYsXJxKJUt9QVK0CAFKaMmAWZErje6MudWxsLLtLrcfjca/XWyrruE8VVasAACJIFs6mH/3oR3NxU/vkNpm+vr6SWMd9SsbHxzdt2nTLLbdEo1HjX/x+//Lly3OxMQEARBCrRZBca29vN8o5Q6GQ2+225D5H1SoAgAhSjFRVbW1tFVZpkzkaqlYBgAhCBCk6kUikpaVF13WPxxMMBq19So7H4z09PT09PbquCyEkSVq5cqXP5yvdFdsAAESQ0j4xy7Js3E1GVVWLFageLXhRtQoARBAiSOGNj483NzdbtU1mkldN1SoAEEGIIAWWSCR8Pp8xMTA0NGS9NplJULUKAEQQIkiBmW0y2V0evlRCGFWrAEAEIYIUjLmOu6IogUCgDM++VK0CABGECFIYsVissbHRKFAdGBgo2zkAqlYBwBq4R0wWjI+Pt7e35/q31NTURKNR45YrtbW18Xi8PLd2fX29qqp79+7t7e2VZTkajTY1NVVVVa1evToWi7E3AkDJTBkwC5K5hoaGcDicn0KN5HXch4eHuQxB1SoAEEHKN4JomuZwOCRJGhkZycOZL5FIdHR0GCfdcmuTmWSbULUKAKWFCzFZUF1drSiKruuBQCAPv85ms61Zs6arq0sI4XQ683ANqPjZbDa32z04ODg2NqYoinG5yul02u329vZ2TdPYRABQdFMGzIJkaxRut9t1XR8dHc3bxRGzTcbv93d2djLcP2TjULUKAEQQ60cQIUR/f39TU5Msy9u2bcvbL9U0ra6ujjaZo2GtVQAgglg/goj81qWa4vG41+stt3Xcp4qqVQAgglg5guS5LtWU3CbT19dHgeokG4qqVQAoEpSjZlOe61JNNpttcHDQ+NVOp7O/v5/34mgbiqpVACiWKQNmQbI+zs5/XapJVdXW1lYhhKIoa9asYf8+JqpWAYAIYpEIIgpUl5p8Tm1padF13ePxBINBri+kgqpVACCCWCGCCCEaGhqWLFly1VVXFSQBxONxWZaNNhlVVSlQTR1VqwBABCntCFIMw/rm5mbaZNJD1SoAEEGIIBmdR30+n1HlwDru6YnH4z09PT09PbquCyEkSVq5cqXP5+PWPABABCGCHEN7e7txWSHPq5VYDFWrAEAEIYKkc/o01nFXFCUQCHApIW1UrQIAEYQIMjWxWKyxsZF13LO4PalaBQAiCBEkJWabjCzL4XCYAtXMUbUKAEQQIkiqp0xzHffh4WFqKrMY76haBQAiCBHkGCmko6PDuIJAm0zWUbUKAEQQIshkuru729raBOu45wZVqwBABCk6mqYVyeS82Sbj9/s7OzupXcgFqlYBgAhSFObPnz82NjYyMlIkZyBN0+rq6miTyTWqVgHgiCrYBHmzdOlSXdcDgUCR/D3V1dXRaNTlcoXDYbvdHo/HeY9ywWazud3uwcHBsbExRVEkSQqHw06n0263t7e3a5rGJgJQnpgFyeto2G6367o+OjpaPL0SyW0yfX19FKjmAVWrACCYBcnzaHjDhg1CiCVLlhTVXzU4OKgoiq7rTqezv7+fdyrX6uvrVVXdu3dvb2+vLMvRaLSpqamqqmr16tWxWIztA6BMMAuSbw0NDeFwuAjv2KKqamtrq6BNJu+oWgVABCGC5IOmaQ6HQ5Kk4qlLNUUikZaWFl3XPR5PMBikWDKfqFoFUG64EJNv1dXVxlWP4qlLNdXX10ejUUmSNm7cuHjxYgpU84mqVQDlhlmQwox3i7Au1TQ+Pt7c3GwUqEajUe4mUyhUrQKwNmZBCjPeLcK6VFNlZeXAwIDH49F1fc6cOZFIhLesIKhaBWBtzIIUTNHWpZra29uNGsli/iPLB1WrAIggRJDsMOpSPR6PqqpF+0ea67grihIIBKiLLDiqVgEQQYgg2UkhxX8/91gs1tjYyDruxSYej/f09PT09Oi6LoSQJGnlypU+n6/49ygAIIJgCmc7WZZ1XZdlORwOU6BaVKhaBUAEIYJYWfI67sPDwwy1i834+PimTZtuueWWaDRq/Ivf71++fHlNTQ0bBwARhAhS8imko6PDKIccGhribjLFiapVAEQQIog1dXd3t7W1CdZxL/q8SNUqACIIEcRqzDYZv9/f2dnJKa2YUbUKgAhCBLEUTdPq6upokymt4EjVKgAiCBHEIsNrr9fLOu6lhapVAEQQIogVJLfJ9PX1UaBaQqhaBUAEIYKUPHMd91Ao5Ha72SClFSKpWgVABCGC/O8p4ZprrhFC3H777SX0Z6uq2traKmiTKVlUrQIgghBBEna7Xdf10dHR0jr6RyKRlpYWXdc9Hk8wGGQMXaKoWgVABCnTCCKE6O/vb2pqkmV527ZtJTeSNtZxd7lcqqpSoFq6qFoFQAQpxwgihGhoaAiHw729vV6vt+ROXc3NzbTJWAZVqwCIIOUVQTRNczgckiSNjIyU3LE+kUj4fD5jJp913K2BqlUAuVDBJihC1dXViqLouh4IBEruj7fZbKqqKooihHA6naqq8oaWOpvN5na7BwcHx8bGFEWRJCkcDjudTrvd3t7ermkamwhAOlMGzIIU7bizROtSTeY67oqiBAIBhstWQtUqACKIZSOIKOW6VFMsFmtsbGQdd6uiahUAEcSaEUSUcl2qyWyTkWU5HA5ToGpJVK0CIIJYLYKUdF2qKXkd9+HhYVa7siqqVgFMCeWoRc2sS+3s7CzdV2Gz2QYGBowX4nA4IpEI76wlUbUKYGpTBsyCFP/IsqOj45prrrHAnHZ3d3dbW5tgHfeyQdUqACIIiuicZLTJ+P3+zs5O5ufLAVWrAIggKAqaptXV1dEmU4aoWgVABEGBxeNxr9fLOu7liapVAEQQFPg8ZLbJ9PX1sY57eSbRnp6enp4eXdeFEJIkrVy50ufz0TMFEEGIIMi59vZ2Y1o+FAq53W42SHmiahUgghBBUACqqra2tgraZMoeVasAEYQIggIMgltaWnRd93g8wWCQgoAyR9UqQAQhgiB/zHXcXS6XqqoUqIKqVYAIQgRBnoyPjzc3N9Mmg8PjKVWrABGECFJE+vv7P//5z1vsKJxIJHw+n1GWODQ0RJsMklG1ChBBiCBFcSx2Op2yLG/bts16r85skynpWwQjR6haBYggRJACa2hoCIfDVj1Jm+u4K4oSCAS49o/DUbUKEEGIIIWhaZrD4ZAkaWRkxJLH3Fgs1tjYyDrumBxVq0DpqmATlKjq6mpFUXRdDwQClnyBNTU10WjUuOF7bW1tPB7nTcfhbDab2+0eHBwcGxtTFMXYYZxOp91ub29v1zSNTQQU75QBsyAlPf6z2+26ro+Ojlq1OyB5Hffh4WGaIHBMVK0CpYJZkNIe/23YsEEIsWTJEgu/xoGBAWO+x+FwRCIR3ndMrr6+XlXVvXv39vb2yrIcjUabmpqqqqpWr14di8XYPkARTRkwC1LqrF2Xauru7m5raxOs444pomoVIIIQQXLF8nWpJrNNxu/3d3Z2UmyI1FG1ChQhLsSUPMvXpZrq6+tHR0clSVq3bt3ixYsTiQTvPlJE1SpQjFMGzIJYY4Rn+bpUUzwe93q9rOOODFG1ChQcsyAWGeFt2LBBluVyeLGzZ88eGBhwuVy6rsuyTIEq0kPVKlD4KQNmQVCizHXcQ6GQ2+1mgyATVK0CRBAiCKZAVdXW1lZBmwyyhKpVgAhCBEGqIpFIS0uLrusejycYDHKeQFbE4/Genp6enh5d14UQkiStXLnS5/OxOB5ABCGC4B/OFrIsG3eTUVWVAlVkN+NStQoQQYggOKrx8fHm5mbaZJC7HWzTpk233HJLNBo1/sXv9y9fvrympoaNAxBBiCDlLpFI+Hw+Y7Q6NDRUX1/PNkHWUbUKEEGIIDgys03G8ivWo7B5l6pVgAhCBMGhzHXcFUUJBAKcEpA7VK0CRBAiCP5BLBZrbGw0ClQHBgZIIchD8KVqFSCCEEH+wfj4eHkeBM02GVmWw+EwBarIz8eNqlUgdSzQbmX9/f1VVVWqqpbha589e/bOnTtdLlc0GpVlmfuQIQ8qKyu9Xu+2bdui0aiiKEKIdevWybJ86qmndnd3j4+Ps4mAf5gyYBbEwjRNczgckiSNjIyU51xIIpHo6OgwClRpk0H+dz+qVoFJMAtiZdXV1Yqi6LoeCATKcwvYbLY1a9Z0dXUJIZxOZ3t7O3sF8rn7ud3uwcHBsbExRVEkSQqHw06n0263t7e3MzMHMAti/XGY3W7XdX10dLScq/TNNhm/39/Z2ckYFIXaD6laBYggZaS/v7+pqUmW5W3btpXzdtA0ra6ujjYZFBxVqwARpIw0NDSEw2FW64rH416vl3XcUSRYaxVEECJIWUwAlHldqimRSCxevNhIIX19fRSoohj2SapWUZ4oRy0L1KWabDbb4OCgsTWcTmd/fz+7Bwq+T1K1ivLELEgZjbSoS02mqmpra6sQQlGUNWvWsEFQPKhaBRGECGI11KUefqBvaWnRdd3j8QSDQSa9UVSoWgURhAhiKUZdajQa5ShmMNdxd7lcqqpSoIoiRNUqiCBEEIuccYUQnGgPGWs2NzfTJoMiR9UqiCBEEFjz4O7z+YxL76zjjuIfSPT09PT09Oi6LoSQJGnlypU+n48aLxBBiCAoVe3t7cZcNwuooCRQtQoiCBEEljqmG+u4K4oSCASY30bxo2oVRBAiCCwiFos1NjayjjtKcdelahVEECIISpvZJiPLcjgcpkAVJYSqVRBBiCAo+eO4uY778PAwhX4oxSRN1SqIIEQQlGoK6ejoMKa1aZNB6aJqFUQQIghKUnd3d1tbm2Add5Q4qlZBBCGCoCQHkUabjN/v7+zs5II6ShpVqyCCEEGK65B09dVX/8///A/HoKPRNK2uro42GVgGVasoBhVsAtx3333hcDgQCLApjqa6ujoajbpcrnA4bLfbjXXugdJls9ncbvfg4ODY2JiiKJIkhcNhp9Npt9vb29s1TWMTIR9TBsyCIJFI2O12XddHR0eplp98Q5ltMn19fRSowkqoWkX+MQsCYbPZNmzYIIRYsmQJW2PyDTU4OKgoiq7rTqezv7+fbQLLqK+vV1V17969vb29sixHo9GmpqaqqqrVq1fHYjG2D3IyZcAsCAwNDQ3hcJjbo6RCVdXW1lZBmwysi6pVEEGIIPmjaZrD4ZAkaWRkhKPMMUUikZaWFl3XPR5PMBikgg+WRNUqcooLMfhf1dXVxiUG6lJTUV9fH41GJUnauHHj4sWLKVCFJVG1itxOGTALguQRD3WpUzI+Pt7c3GwUqEajUe4mA8ujahVZxCwI/mHEQ13qlFRWVg4MDHg8Hl3X58yZE4lE2CawNqpWkc0pA2ZBcAjqUtPQ3t5uFO6x3VBWqFoFEYQIkk3UpabHXMddUZRAIECxHsoHVasgghBBskZV1RNPPNHtdrMppjoibGxsZB13lK14PN7T09PT06PruhBCkqSVK1f6fD5qy0AEAfJxCJZlWdd1WZbD4TAFqihPVK2CCAIUQPI67sPDw4z/ULbGx8c3bdp0yy23RKNR41/8fv/y5ctramrYOCCCALlKIR0dHUaN3tDQEHeTQZmjahVEECCvuru729raBOu4A/8/mlO1CiIIkCdmm4zf7+/s7OQ4CwiqVkEEAfJD07S6ujraZIAjZnSqVokgRBAgt2M+r9fLOu7AEVG1SgQhggA5lNwm09fXR4EqcDiqVokgRBAgV8x13EOhECu/AUfL61StEkGIIPgH4+Pjjz/+OCfODKmq2traKmiTAY6FqlUiCBEE/2v+/PnRaHR0dJTPf4YikUhLS4uu6x6PJxgMMrADjvmRoWqVCEIEKWv9/f1NTU2yLG/bto2tkfnwzljH3eVyqapKgSpwTFStEkGIIGWtoaEhHA5zP/psHU+bm5tpkwGmiqpVIggRpBxpmuZwOCRJGhkZ4dOeuUQi4fP5jOll1nEHpvrxoWq11FWwCZC66upqRVF0XQ8EAmyNzNlsNlVVFUURQjidTlVV2SZA6h8ft9s9ODg4NjamKIokSeFw2Ol02u329vZ2TdPYRCUwZcAsCKY68rDb7bquU5eaReY67oqiBAIBxnBAep8jqlaJIEQQi6MuNRdisVhjYyPruAMZomqVCEIEsTjqUnPBbJORZTkcDlOgCmQY66laJYIQQSyIutQcSV7HfXh4mEtdQOafKapWixblqEgHdak5YrPZBgYGjG3rcDgikQjbBMjwM0XVavFOGTALgrTHFna7fdmyZbfffjtbI+u6u7vb2toE67gD2UbVKhGECGIF4+PjfGhzeqA02mT8fn9nZyeTxkB2D19UrRJBiCDAUWmaVldXR5sMkDtUrRJBiCDAkcXjca/XyzruQE5RtUoEIYIARz44mm0yfX19rOMO5DT09/T09PT06LouhJAkaeXKlT6fj/Y0IggRBOWrvb3dmCsOhUJut5sNAuQUVatEECII8H9UVW1tbRW0yQD5QtUqEYQIkjV///vf33333cmfU1lZ+bGPfWzatGlsruIcmbW0tOi67vF4gsEgV6mB/LBY1eq+ffuGhoY0TduxY8err75aVVU1e/bsz372swsWLHA4HMbxf2BgIJFI/NM//RMRhAiSHcFg8O67737qqaf27NkzydNsNtucOXMWLly4aNGiZcuWSZLEpise5jruLpdLVVUKVIG8sUDV6oMPPrhx48b77rvv7bffNs6Ys2fPfu+999555x3jCSeeeGJtbe20adN+//vfd3d3r1ixIod/zUHLseSLyq6JiYnm5ubk3aC5uXl4ePj5559/+OGH77zzzrVr1y5cuND4r05hAfAAACAASURBVBkzZnznO9/ZvXs326147N271+VyGUOxsbExNgiQZ+Zaq+akiKIoo6Ojxfw3/+lPf7rwwguNP/jkk0++/vrrt2zZ8v777xv/u2PHjrvvvttutyefGp566qncnq+JIOXpZz/7mbmTzZo1a3x8/PDnPPXUU+b1zjlz5jzwwAOpnyDZwnnIkR6Px3h3hoaG2CBAQQwNDZmfRCGELMuhUKjYjoHvv/++3+8/7rjjhBAVFRXXXnvtm2++ecRnvvXWW5dddpnxWioqKo54aiCCEEEydfXVV5ufmW984xtHe9qePXvOOecc8+rMwMBAKqNzWZbZwvmhKIrx7vT29rI1gELZu3dvb2+vLMvmcdXv90ej0WL429566y1j0lQIUVVVtWnTpsmfH4/HZ86cKYQ488wzc36+JoKUJ2Plb8Odd945yTN37txp1ludcMIJf/nLXyb/yca+zhkxn4Mw491RFGViYoINAhRQNBo1BwbGBZqurq4CToq8+uqrX/jCF8xZjcHBwVS+y7jz17Jly4ggRJCcBPbp06ebH5Jdu3alONQWQlx22WWTP3l0dNT44HE5Jp9HPeOatMvlIoUABTcxMREKhcy5B+OzOTQ0lOeP5/79+82qPiHEzTffnOI3joyMTOn5RBAiyBT87ne/S75yecznG6nCtHXr1lQii9/vZ1PnzdjYmJFCZFmmQBUong9mAatWv/3tb5vH7UsvvfTAgQOpf+/JJ598//33E0GIINn3ve99z9wvr7vuulS+5fOf/7z5LT/60Y+OOQIwPnJFXh9uvYGX2SbDlgeKSv6rVnt7e81fN336dE3TpvTtHR0dr776KhGECJJ9n/70p81d8+GHH07lW5YsWWJ+y7nnnnvM54dCoRSnWJDdFGJeNaNNBig2eata3bdv3yc/+Unzt1x11VVFer4mgpSbv/71r8kLoe7fvz+V7/rOd75jftfJJ5+cyrdQl1ooXV1dZoEqWwMoQrmuWu3s7EyeAtmxYwcRhAhSFNavX598dTDF71q5cmXy+rOpFFVRl1pAZpuM3++nQBUoTjmqWp2YmEheNPnrX/960W6BChbcLTcPPvig+fiSSy5J8bt2795tPq6oSGm3qa6uVhRF1/VAIMBmz7P6+vrR0VFJktatW7d48eJEIsE2AYqNzWZzu92Dg4Nm1Wo4HHY6nXa7vb29XdO09H7s448/Ho/Hk4eaRbsFuEdMeZmYmDjppJPMewG89NJLyXUhk6irq9uyZYvx+PTTT3/llVdSvJ+C3W7XdX10dLS6uprtn2fxeNzr9YbDYUmSotEod5MBilwkElm/fv3GjRuNL2tqanw+34IFCy6++OLUf8iqVavM2e6Kigpd14v2s08EKS+PPfbYl770JePxGWeckVwXMrlTTz1V13Xj8YUXXvj73/8+xW/s7+9vamqaO3dubW2t+Y+qqh7zG7u7u5988sljPi1bP+qCCy5YtWrVMX+U1+s95nOK6kcdPHjwscce03V91qxZmzdvrq+vnzyyrF69+pi/7nvf+97kPye7P8o4KB/zR91+++3HPM7m/0cV4a7Op6Zod3XzR73xxhsvvfTSzp07zfnLsbGx1GNEdXW1OUo855xz/vjHPxbvOYlakLLywx/+0Hzrv/vd76b4Xc8991zyPnPllVemURo51b0uuYEtwx04lR/l8XhS3LtK9EcZQqHQMct3jimVEuMs/qjk3sJJpNKHnP8fVYS7Op+a4tzVx8bG7rjjjqN9e09PT+qFIMnXylPcsJSjEkHyYcGCBeauuXnz5jSKq4UQx7xTzOFFkSxTUXDmKZM2GaBI7N27d2hoyO/3m2uXTTJxleLP3LFjR/I3Xn311cW8BWxcmygfr7322rPPPms8nj59unlFJpWhs/n4tNNOa2hoSOW7NE0z7kQzNDREIUjBeb3eT37yky0tLWvXrv3LX/4SDAZtNj7+QL4lEokXXnjh8ccf/8UvfhGNRid55qxZs/bs2WMcS5MX+Zjcrl27DrmGXsxbg2NQGXnooYfMmcz6+vqqqqpUvmvbtm2PPvqo+aXP5zPu+HzMi5p1dXVCiK6urmNeAUV+1NfXR6NRWZY3btwYj8dVVaVAFcgPTdOefPLJO++8MxwOH/NC0uWXX15VVbVo0SJjCJd6/hBCTJs2LfnLFI/zRBDkXHrtuDfddJMZXE455ZRrr702lZjvcrl0XVcUJZUSM+TN7NmzR0ZGmpubw+GwLMu0yQC5E4/H//jHPz744IP33HOPWc5/RC6Xa8mSJYsWLaqpqTG+0VhBtbe3d6pDuFNOOSX5y0OuyxQdakHKxIEDB+bMmWO+788++2wq37V169bkTL1p06ZUvsu4cMNdW4vWxMSEWWzIOu5Adj9cQ0NDiqIkr8J+RLIsK4py+EJk5j220ivbev/99ysrK83fsmzZMspRiSCF9/TTT5s7pSRJqdwy8e9//3vyqiE+ny/1X5f/21Jjqsz1oVlEH8hQNBrt6upKXuf0iCRJ8vv9oVDoaLezNm826XK50v5jLrvsMvM31tbWEkGIIIV38803mzvlN7/5zVRmTZLX1Gtubt63bx+b0WLMliVFUYiMwJSMjY2FQqFUupddLldvb28qjYF+vz/zKWRzZTMhxHHHHff888+n/r2/+MUvVqxYQQQhgmTZRRddZO6Uv/rVryZ/8vj4+LJly8znX3nllYlEgm1o1dGbMevLhTPgmFJvo5VluaurKxqNpv6xMiYmJUk62hxJij744IN58+aZf8nXvva1FL/xxhtvdDgc+bynHRGkLLz++uvJHZjbt2+f5Ml//vOfzzrrLOOZH/7whzs6OlK5aoOSHswZx1NZljM89gHWMzExYVxnOWZ5h3GdZWhoKI17c5pTkln5DA4NDU2fPt38wx599NHJn//GG294PJ7TTz89z2s4EUHKwrp165I/Jy+//PIRn/b0008vW7bMXFlv6dKlr7zyCluvTA6yxhVoSZJYRw44ePDg6Ohob2/vMcs7jDbaSco7UmEuEJLF8vANGzaYzQRVVVW//e1vjzZlcvfdd59yyikLFiz461//mueNzD1irG/Lli1NTU3GEjeG884777vf/e5pp522b9++N954Ix6PP/PMM4888sjY2JgQ4hOf+ITP5/vWt771mc98hq1XPhKJREdHx9q1a43jIKu5gDba1NtoM/ylsizrut7b25vKTXBS97vf/e7yyy9/++23jS8vvPDCf/7nf16wYMFJJ5301ltv7dq168knn+zt7dV1/Zprrvnxj3+cPHGSp/M1EcTCnnjiiRUrVmzfvv1oTzj++ONPPPHEmTNnnnTSSV/4whfOO++8c889t6amJvkWAygr3d3dbW1tRoHqmjVr2CAoh/D91FNPPfzww/fee+/ky5XKsrx06dKLL774/PPPz9biwubtxHP0idu9e3dHR8cvfvGL/fv3H/6/M2bM+OpXv+r3+42VJAtwviaCAEgWiUSMlfX9fn9nZyfruMOSYrHY448/vmnTpsmXK5UkadmyZV/5ylfOPffcrK/jl0gkFi9eHA6HXS7X4OBg7l7s3r17H3nkkSeeeELX9T179px88sl2u/2MM85YsmTJSSedVMjzNREEaRsfH09eAweWoWlaXV2drusul2tgYIAUAmswrrPcddddyW2rR+Ryua688soLLrggp/e3Wr169bp168r5U0YEQUZjZYoGLHyw9nq94XBYkiTWcUdJj5SeffbZe+6555jlHbIsr1ixYtGiRZ/73OfyEAja29vXrl1b5p8vIgjSHCU7HA5B3aKlmbPEkiT19fXxRqOEdt0U70ZrXGdZtmzZWWedlc85XfNy59jYWDnneyII0hkfG/XbXV1d3IXO8oyxmhAiFAq53W42CIp5aDSlu9HmorwjFbFYzFhihCEcEQRTHl7U1tZGo1E6JsqHqqqtra2CNhkU5Ygo/220WRnCZb0FlwhCBLF+/jDrt6lSLCuRSKSlpUXXdY/HEwwGeetR2ANRAdtoM/zLc9qCSwQhgliZMScvy/LWrVs5CZXhcNMYvblcLlVVKVBFnhVDG222hnA5bcElghBBLMhYtIr+iHI2Pj7e3NxMmwzyGXyLqo02E7TgEkGQJrN+e3R0tGg/4cjPSM7n8xnnA4rpkKOkW5xttJmgBZcIgjTRgosjHk+FEJTUIVvRtsjbaLMyhCvzFtzDMReEY7v//vuFEF1dXeQPGNasWXPxxRc7nc7W1taRkZFAIMDEMtIb3pREG20mYrGYkT+GhobIH4dOGTALghRTPPkDhx9bGxsbWccdU1JybbQZvlhacIkgAHJ7hJVlORwOM8jDEZVuG22Gr5oWXCIIgNweZ8113IeHh6lWhqnU22iz8rmgBZcIAiC3R9uOjg6jQJWa5TJnpTbaTNCCSwQBkD/GyjGCddzLjyXbaDNBCy4RBEC+mc2Hfr+/s7OTwZ+FWbuNNiufAlpwiSAA8krTtLq6OtpkLPz+Wr6NNhPcBZcIQgQBCikej3u9XtZxt9IbWj5ttBluKFpwiSBEkHQkEon9+/eXwzQp8rM7mW0yfX19DAdL8R0swzbaDLcYLbhEECJImoz6qWg0Wp7DF+RupxJChEIht9vNBil+5dxGm5XMTQsuEYQIMmXcBRc5oqpqa2uroE2miNFGmzlacIkgRJA0cRdc5HoHa2lp0XXd4/EEg0EO0MWANtosogWXCEIESRN3wUV+xtlGmZ7L5VJVlcN0QdBGm9MhHC24aSDSlvuJoa6uTnAXXOTY7NmzR0ZGmpubw+GwLMsMFvM8zKCNNke4C26mUwbMgpTzkKi2tjYajXKRHnnb5Xw+n1FwwKxbrkcXtNHmYSPTgksEIYKkeTIw67epn0I+mW0yHLiz/qGmjTafW5sWXCIIESSj04Asy1u3buUYhDwzL58rihIIBNgDM0EbbWGHcLTgEkGIIFNDCy6K4cTZ2NjIOu7poY22sGjBJYIQQdLX0NAQDodpwUXBz6PGpXRZlsPhMGl4crTRFglacIkgRJBMaZpG/kDBJa/jPjw8zD55+Pahjbao0IJLBCGCAJY6y3Z0dBgFqrTJmCME2miLEHfBJYIQQQALMuqTRBmv404bbfG/QbTgEkGIIIA1mVPcfr+/s7OzHIoYaKMtoXeKFlwiCBEEsDJN0+rq6izfJkMbbcnlD1pwiSBEEMD64vG41+s1ClSt1HFAG23pogWXCEIEAcpu0ClJUl9fX+nW/dFGawG04BJBiCBAmR76hRChUMjtdpdQfqKN1jJowSWCEEHSFI/HhRB8bFC6VFVtbW0VpdAmQxut9dCCSwQhgqQ/FKutrR0bGxsZGWGAhZIehra0tOi67vF4gsFgUV2koI3W2kM4WnDzgIuO1swfixcvjkajLpdrxowZbBCUrvr6+mg0Ksvyxo0b4/G4qqqFnTygjbZMDqFG/lAUhfyR2ykDZkGsh7vgwmLGx8ebm5sL2CZDG225DeFowSWCEEHSwV1wYdUTg8/nMzpa83Ntnjba8kQLLhGECJIms36bu+DCksw2mRxdoaeNlh2MFlwiCBEkHZqmORwOQf02yiNnK4oSCAQyP/3TRotDdi1acIkgRJCpMeu3u7q6Vq1axZ4NC4vFYo2NjRmu404bLQ7ZqWjBJYIQQdIcxtXW1kajUW6hhHLL3LIsh8PhFMMBbbSYfHeiBZcIQgSZcv4w67epn0IZ7vmSJA0PDx+t+Ik2WhxzR+IuuEQQIkhGB+KxsTFacFGGJ4+Ojg6jQPWQ+XPaaDHVIRwtuEQQIkian6L9+/dTH4fyZDSiCyGuv/76RYsW0UaL1NGCSwQhggBIk9FGe/vtt//mN7+Z/Jm00eIQtOASQYggAKaGNlpkjhbcYsBQAEBpSL2N9kMf+tAdd9zhcrk4teCIYrGYkT+GhobYSQo5ZcAsCICiNdU2WqfTed111xltMn19fSzwgCPuVLTgEkGIIACOIPM2WnMd91Ao5Ha72aRI3rtowSWCEEEA/IPsttGqqtra2iqE4EyD5PxBCy4RhAgCQIgc3402Eom0tLTouu7xeILBIF0woAWXCEIESX+MeMYZZ1DVj1KXz7vRmlf9XS6XqqoUHpYzWnCJIESQNBl3wZUkaefOnYR3lJwCttGOj483NzcbBaqce8oWLbjFiZNZCYjH43V1dUKIG264gfyB0orOBb8bbWVl5cDAgM/n27hx45w5c7gPahmiBbd4pwyYBSn+4SN3wUVpJebivBut2SZDK2a57ZC04BJBiCBp5g/ugouS2FFL4m605my8oiiBQIAPVDnsmbTgEkGIIBmN22RZ5i64KEKleDfaWCzW2NhoFKgS6y2fP2jBJYIQQdJk3P+TGjoUlZy20ebtJRgz87Ish8NhPlxWRQsuEYQIkiZzxnh0dJT7iaOw8tlGm+fxsSRJw8PDfMSshxZcIggRJE1GC64Qgup9FPAkbe270SYSiY6ODqNAlQ+axdCCSwQhgqTJnCXu6upatWoV+yjyHH8L3kabT8blTsE67hYSi8VkWSZZEkGIIGlGEJfLtXTpUg6IyNsuV5xttHkeMfv9/s7OTooGSn1npgWXCEIEyUgikRBCcChETvexkmijzQ9N0+rq6miTscBeTQsuEYQIAhSpUmyjzdvo2ev1so57SecPWnCJIEQQoOhOrqXeRpvnc5gkSX19fZQRlBZacIkgRBCgKFivjTZvzHXcQ6GQ2+1mg5TQu8YMFhGECAIUbBBv7TbavFFVtbW1VdAmUyJowSWCEEGAwii3Ntq8ndVaWlp0Xfd4PMFgkPmhokULLhGECALkVZm30eZtIxvtnS6XS1VVclsxv0e04BJBiCBADtFGm3/j4+PNzc20yRTtJ4IWXCIIESRNqqouW7aMMwQmRxttwc9zPp/PaCZiqr+o3hdacK3goOWUxIvq6uoSQng8noPAYcbGxkKhkMfjOebn1+Vy9fb2jo6OstFySlEUY4P39vayNYqB3+839v+JiQm2RuliFqQAuAsujjjnTxttSXxsFUUJBAJs+QKiBdc652siSJ5xF1wkTybTRltCYrFYY2Mj67gXSRakBZcIQgSZGu6CC0EbbSkzP8KyLIfDYd6X/KdAWnCJIESQNIe8tbW10WiU+u3yPHXRRmsNyeu4Dw8Pcy01//mPFlwiCBEkzcMWU7hlda6ijdaq72xHR4exjjvD8bxtc1pwiSBEkDQZ9VOyLG/dupVzjLXRRlsmuru729raBOu453cIRwsuEYQIks6hivptC+NutOXJLI30+/2dnZ2MLnKEu+ASQYggmR6kaMG1GNpoIYTQNK2uro42mdyhBZcIQgTJaHwsy3JfXx8XjC2ANloc8TPu9XpZxz2nQzhacIkgRJD0z1uMjUp9pEsbLSb/jJttMow3soUWXCIIEQTlO7SljRZTYlwyEEKEQiG3280GyfADSAsuEYQIgvIay9JGi0yoqtra2ipok8n4k0gLLhGECIKyQBstsigSibS0tOi67vF4gsEgCTWN/EELLhGECAIro40WOd27jIsILpdLVVUC65TQgksEIYLAgmijRT53tubmZtpkpooWXCIIEQTWQRstCrjv+Xw+Y5qNno5U0IJLBCGCwApoo0VRDeuFEHR2TI4WXCIIEST94c7Pf/7zq666ikn7AqKNFkU+uFcUJRAIcJQ44oeXFlwiCBEkzfxh1G/TP5Z/tNGiVIb4jY2NrON+tE8xLbhEECJImrgLbkEO6LTRokQH+rIsh8NhdshDhnC04BJBiCBTxl1w83kEp40W1jjdSpI0PDzM/ilowSWCEEHSxl1wc402WlgvhXR0dBgFqtRd0oJLBCGCpEnTNIfDwXEkF8do2mhhbcbsqSjvddxpwQURJE3mZd2urq5Vq1axJ2Ul0tFGizI8Afv9/s7OznKbuqMFF0SQ9IfptbW10WiU+u3MkxxttCjn2F1XV1eGbTK04MLKEaRQv5ol0VIMcLTRAubJ2Ov1ltU67rTggghCBMk32miBo52SzTaZvr4+a1+VoAUX1o8gOX1RsVjs8ssvP6St38g9RJDDR3i00QKpMNdxD4VCbrfbqi+TFlwQQXLyS4kgBtpogfSoqtra2iqs2yZDCy6IIESQ7KONFsiKSCTS0tKi67rH4wkGg1aK5rTggghCBMkm2miBrDO7RVwul6qq1vjI0IILIggRJDvHR9pogZwaHx9vbm62TJsMLbggghBB0kcbLZD/D53P5zPquEt65oAWXBBBiCDpoI0WKCyzTaZE5w9owQURhAgyBbTRAkXFrOJUFCUQCJTW5CItuCCCEEGOgTZaoJjFYrHGxsaSW8edFlwQQdKkadr999+f+v3nSi6C0EYLlBCzolOW5UPWRSxOtOCCCJLppz31KrBSiSC00QIlKnkd9+Hh4WK+AEoLLlLEXPoRPucul8uo37bGh4c2WsAKB2ubbWBgoKOjY+3atQ6Ho2jP7vF4vLGxUQjR29tL/sAxRu/MghxxnDHVa67FNgtCGy1gVd3d3W1tbaIo13GnBRdEkPRflFE/Jcvy1q1bp3Q+LpIIQhstUA7MSgu/39/Z2VkkgwdacEEEST+CGGOL9Oq3CxhBaKMFypCmaXV1dUXVJkMLLoggaUYQc1QxOjqaxhk6zxGENloA8Xjc6/UWyTrutOCCCJJmBNE0zeFwiAzqt/MQQWijBXD4YcFsk+nr6ytU+SctuCCCpBlBzBbcrq6u1BcCyVsEoY0WQCozEEKIUCjkdrvz/NtpwQURJP0IMn/+/Gg0mmH9dnYjCG20AKZEVdXW1laR9zYZ7oILIkhGESQSidx4440Z1k9lHkFoowWQiUgk0tLSouu6x+MJBoN5ODjQggsiSKYRJFu/NL0IQhstgKzPSbhcLlVVc3qsoAUXRJCSjCC00QLIkfHx8ebm5jy0ydCCCyJIyUQQ2mgB5EcikfD5fMYIJ0clorTggghS7BGENloAhWK2yWS9UJQWXBBBijeC0EYLoBiYWUFRlEAgkJVZVVpwQQQp0gji9/tpowVQPGKxWGNjY7bWcacFF0SQYokgtNECKH5mbpBlORwOpz3nSgsuiCCFjyC00QIoLcnruA8PD6fRYUcLLogg6UeQ7u5uIUTa66/TRgug1FNIR0eHUaCaRhkHLbgggqQZQdKr355SG61xIWZiYoIPJ4Ci1d3d3dbWJqa4jjstuCCCpBlBpnQX3LTbaPNwp1wAyJw5JPP7/Z2dncccNdGCCyJImhEkxbvgZt5GSwQBUCo0Taurq0ulTYYWXBBB0owgiUSitrb2aHfBze7daIkgAEpIPB73er2Tr+NOCy6IIGlGkOT6bTPm566NlggCoLQkt8n09fUdMslBCy6IIOlHEKN+SpblrVu3GuUdOW2jJYIAKEXmOu6hUMjtdh+STmjBBRFkyhGkq6urra1t5syZX/rSl377299O/vystNESQQCUKFVVW1tbRVKbDC24IIJklAYml/W70RJBAJSuSCTS0tKi67rH45k7d66iKLTggggyZfF4fM6cOUf8rw996EOnn3766aefPnPmzKznemPJMo/Hwy4FoBTt37+/v79/3759xpe04IIIkg6Hw6FpGm8tAKSHFlwQQdIUCoV+8pOfNDY2nn/++WeeeSbvMQCkrrKykvkPEEEAAIBlVbAJAAAAEQQAABBBAAAAiCAAAIAIAgAAQAQBAABEEAAAACIIAAAgggAAABBBAABAQdjYBACAzP39739/9913J3lCZWXliSeeyIZCcUWQiYkJj8fj8/kuu+wy3hIAKEX333//b37zmz/84Q+vvfba0Z5TVVVlt9vPOOOMb33rW1/96lePO+44tls5K4oLMevWrbv33nsfffRR3g8AKFFXXHHF5s2bX3311aVLlx7y708//fSf//zngYGBtWvXvvnmm6FQ6Otf//rcuXM3bdrEditnhb9T7tjY2Gc+85m33367oaHhoYce4i0BgJJ22223ff/73zcen3TSSbt27ZoxY4b5v+++++6Xv/zlp556Sghx3HHHbd682e12s9HKU+FnQW644Ya3335bCPH888/zfgBAqfvb3/5mPm5sbEzOH0KIj3zkIz//+c+Nxx988MHKlSsPHDjARiOCFMAzzzxzxx13GI937dr15ptv8pYAQEkzZjgMl1xyyeFPOOuss0444QTj8Y4dO7Zs2cJGI4IUwOrVq5PzLxMhAFDSxsfH//CHPxiPp02b1tjYeMSnORwO8/HIyAjbjQiSb3fffffQ0NC8efOIIABgDY8++uj7779vPJ4/f74kSUd8WvKc90c/+lG2GxEkr959993rr7/+rLPOuummm8x/fO6553hLAKB0PfDAA+bjI16FEULs2bNn165d5pfnnHMO2608FWxdkFtvvXXnzp3//d///YlPfML8R2ZBAKCkPfjgg+bjr3zlK0d8zl133fXBBx8Yjy+44ILkswDKSmGacnfs2PHZz3720ksvveeeew4cOHDCCScYa+p9/OMfTy6lBgCUkJdffvlTn/qU8biqqmrPnj3HH3/84c85++yz33rrLSHErFmz/vSnP51++ulsuvJUmAsx11133cGDB2+99VYhREVFxWc/+1nj33ft2mXslwCAkpN8FebLX/7y4fnj4YcfdjqdxnG+rq7uiSeeIH+UswJciPn9739/zz33/Ou//mt1dbXxL/PmzXvmmWeMx88//3xdXR1vDACUnOSrMAsXLty9e/f+/fv37Nnz6quv/ulPf+rv79+yZcu0adMWLly4YsWKb33rWxUV3Cq1rOX7QsyBAwdqa2vj8fj27dsrKyuNf7zlllt++MMfGo9/+ctffvvb3+aNAYDSMjExcdJJJ73zzjuTPOfLX/7yHXfc8clPfpLNBZH/WZANGzY8++yzvb29Zv4QQiT35dIUAwClKBKJmPnjzDPPXL9+/cTExDvvvPPaa68999xz9957bzwef+SRR847Qly3zQAABC5JREFU77ybb755+fLlbDHkNYK89dZbN9xww8KFCz0eT/K/szQIAJS65Kswl1xyycUXX5z8vzfffHNra+sDDzwwNja2YsWKZ555Zv369dOmTWO7lbO8XodTFOX1119ft27dIbtddXW1OSnCLAgAlHoEOSR/CCFmzZr161//2iw+7enp+a//+i82GhEkT7Zv397d3f3Nb37z3HPPPeS/pk2b9rnPfc54/Le//Y2mGAAoLa+99tqzzz5rPD7++OO/+MUvHv6cj370o1dddZX55fXXXz8xMcGmK2f5uxDz/e9/f2Jior+/P/nWAMm7r/n4hRdeWLhwIe8NAJSKhx56yGxuuOCCC8y70B3iwgsvNB+//vrrL774YvKFeBBBciIUCg0MDFx88cV2u/2IT/jzn//89NNPG4+fe+45IggAlJBUFkUVQpx66qnJX77wwgtEECJIbk1MTFx99dWnnHLK5s2bP/KRjxzxORs3bvR6vcZjKlIBoIQcPHhwcHDQ/HLx4sVHe+Yh19m5QR0RJOfWrVv34osv/sd//MfR8ocQwlwgVVCRCgAl5ZlnnhkbGzMen3LKKfPnzz/aMw8ZYc6dO5etV85yXo6q63p7e7skSclVSIebO3eu2SbDLAgAlJBDemEmabW97777zMcLFy4018gGESQnrrnmmrfffvsHP/jBhz/84UmeVllZad4scefOnW+//TbvDQCUXAQ5Yi+MYevWrckR5MYbb2TTEUFy6JFHHlFVVZKkf/mXfznmk5OvxTARAgAl4Y033njyySfNL88777wjPm3Hjh1f+9rXzK6Za6+9dpKqVRBBMvXee+8ZF19WrVo1+RSIIfl+ieZd6wAAxUxV1UQiYX55+Bz2u+++e9NNN82bN2/Hjh1CiIqKijVr1vz0pz9l0yGH5ajXX3/9Sy+9JIS44IILUnl+8g3znnjiie9+97u8PQBQzLZs2XLI9ZTW1tZrr7127ty5e/bsefHFF1966aXHHnvs1VdfNf73i1/84r//+7/X1tay6SByd6fcH//4x//6r/9qPA4Gg1dcccXkz//LX/7ypS99Sdd148vp06c/+eST7KYAUJyeeOKJFStWbN++fZLnHHfccR/72MdmzZpVU1Nz/vnnf+1rX/vMZz7DpkMOI8iePXvOP//8kZGR//sd06bV1NRcfvnl11133eHPX7169eDg4AsvvHD4vnv22WffdNNNXC8EAIAIAgAAkAUVbAIAAEAEAQAARBAAAAAiCAAAIIIAAAAQQQAAABEEAACACAIAAIggAAAARBAAAEAEAQAARBAAAAAiCAAAIIIAAAAQQQAAABEEAACACAIAAIggAAAARBAAAEAEAQAARBAAAAAiCAAAIIIAAAAQQQAAABEEAACACAIAAIggAAAARBAAAEAEAQAARBAAAAAiCAAAsJ7/B15r9N9FhqAKAAAAAElFTkSuQmCC">
+<figcaption>
+Hình chóp S.ABCD có SA vuông góc mặt phẳng đáy, hình chiếu của SC là AC:
+các cạnh khuất AD, CD, SD vẽ nét đứt
+</figcaption>
+</figure>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa song ngữ; xác định
+trong hình vẽ: hình chiếu của <span class="math inline">S</span> là
+<span class="math inline">A</span>, của đoạn <span
+class="math inline">SC</span> là đoạn <span
+class="math inline">AC</span>, của đoạn <span
+class="math inline">SA</span> là điểm <span
+class="math inline">A</span>, của đường thẳng <span
+class="math inline">SB</span> là đường thẳng <span
+class="math inline">AB</span>; vẽ hình đúng nét khuất <span
+class="math inline">AD</span>, <span class="math inline">CD</span>,
+<span class="math inline">SD</span> nét đứt.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (3 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ
+cặp: “Find the projection of <span class="math inline">S</span>, of
+segment <span class="math inline">SC</span> and of segment <span
+class="math inline">SA</span> onto the base.” <em>ICQs:</em> “When is
+the projection a point?” (HS: khi đoạn thẳng vuông góc mặt phẳng
+chiếu.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (9 phút).</strong> HS xác định
+hình chiếu trong hình chóp và trong hình hộp chữ nhật trong 5 phút. Sau
+đó GV ôn 2B trong 4 phút: chỉ rõ chân đường vuông góc <span
+class="math inline">H</span>, hình chiếu <span
+class="math inline">HK</span> của đường xiên <span
+class="math inline">MK</span>; HS nêu điều kiện áp dụng <span
+class="math inline">MH\perp(P)</span> và <span
+class="math inline">a\subset(P)</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp trình
+bày; lớp chất vấn: “Why is the projection of <span
+class="math inline">SA</span> a point?” GV chốt lỗi thường gặp: nhầm
+hình chiếu đỉnh chóp đều (tâm đáy) với chóp có cạnh bên vuông góc đáy
+(đỉnh đáy).</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+định nghĩa và các trường hợp; HS đọc mẫu câu “The projection of <span
+class="math inline">S</span> onto the base is <span
+class="math inline">A</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> image of a point — hình chiếu của
+một điểm; foot of the perpendicular — chân đường vuông góc; base plane —
+mặt phẳng đáy.</p>
+<p><strong>Definition:</strong> The orthogonal projection onto <span
+class="math inline">(P)</span> sends <span class="math inline">M</span>
+to <span class="math inline">H\in(P)</span> with <span
+class="math inline">MH\perp(P)</span>.</p>
+<p><strong>Facts:</strong> The projection of a segment is the segment
+joining the projections of its endpoints, unless the segment is
+perpendicular to <span class="math inline">(P)</span>, when it is a
+point. The projection of a line not perpendicular to <span
+class="math inline">(P)</span> is a line.</p>
+<p><strong>Example:</strong> <span class="math inline">S\mapsto
+A</span>, segment <span class="math inline">SC\mapsto</span> segment
+<span class="math inline">AC</span>, segment <span
+class="math inline">SA\mapsto</span> point <span
+class="math inline">A</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS xác định hình chiếu và tính độ dài
+hình chiếu trong hình hộp chữ nhật.</p>
+<p><strong>b) Nội dung:</strong> Hình hộp chữ nhật <span
+class="math inline">ABCD.A&#39;B&#39;C&#39;D&#39;</span> với <span
+class="math inline">AB=3\,\mathrm{cm}</span>, <span
+class="math inline">AD=4\,\mathrm{cm}</span>, <span
+class="math inline">AA&#39;=6\,\mathrm{cm}</span>: xác định hình chiếu
+của <span class="math inline">A&#39;</span>, <span
+class="math inline">C&#39;</span>, đoạn <span
+class="math inline">A&#39;C&#39;</span>, đường thẳng <span
+class="math inline">A&#39;B&#39;</span> lên mặt phẳng đáy <span
+class="math inline">(ABCD)</span>; tính độ dài hình chiếu của đoạn <span
+class="math inline">A&#39;C&#39;</span> và của đoạn <span
+class="math inline">A&#39;C</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Hình chiếu của <span
+class="math inline">A&#39;</span> là <span class="math inline">A</span>,
+của <span class="math inline">C&#39;</span> là <span
+class="math inline">C</span>, của đoạn <span
+class="math inline">A&#39;C&#39;</span> là đoạn <span
+class="math inline">AC</span> dài <span
+class="math inline">5\,\mathrm{cm}</span>, của đường thẳng <span
+class="math inline">A&#39;B&#39;</span> là đường thẳng <span
+class="math inline">AB</span>; hình chiếu của đoạn <span
+class="math inline">A&#39;C</span> cũng là đoạn <span
+class="math inline">AC</span> dài <span
+class="math inline">5\,\mathrm{cm}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao đề:
+“Find each projection, then compute its length.” <em>ICQs:</em> “Which
+edges are perpendicular to the base?” (HS: các cạnh bên <span
+class="math inline">AA&#39;</span>, <span
+class="math inline">BB&#39;</span>, <span
+class="math inline">CC&#39;</span>, <span
+class="math inline">DD&#39;</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (7 phút).</strong> HS làm theo
+cặp, vẽ hình hộp đúng nét khuất <span class="math inline">AD</span>,
+<span class="math inline">CD</span>, <span
+class="math inline">DD&#39;</span> nét đứt; GV quan sát, gợi ý song ngữ:
+“The projection of <span class="math inline">A&#39;</span> is which
+vertex?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; GV chốt cách tính <span
+class="math inline">AC=\sqrt{3^{2}+4^{2}}=5\,\mathrm{cm}</span> bằng
+định lí Pythagore trong mặt phẳng đáy.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV nhấn mạnh:
+độ dài hình chiếu tính trong mặt phẳng chiếu, không tính trong không
+gian.</p>
+</div>
+<div>
+<p><strong>Practice:</strong> Box with <span
+class="math inline">AB=3\,\mathrm{cm}</span>, <span
+class="math inline">AD=4\,\mathrm{cm}</span>, <span
+class="math inline">AA&#39;=6\,\mathrm{cm}</span>. Project <span
+class="math inline">A&#39;</span>, <span
+class="math inline">C&#39;</span>, segment <span
+class="math inline">A&#39;C&#39;</span>, line <span
+class="math inline">A&#39;B&#39;</span> onto <span
+class="math inline">(ABCD)</span>.</p>
+<p><strong>Answers:</strong> <span class="math inline">A&#39;\mapsto
+A</span>, <span class="math inline">C&#39;\mapsto C</span>, <span
+class="math inline">A&#39;C&#39;\mapsto AC</span> with <span
+class="math inline">AC=5\,\mathrm{cm}</span>, line <span
+class="math inline">A&#39;B&#39;\mapsto</span> line <span
+class="math inline">AB</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS phân biệt hình chiếu đỉnh của hình
+chóp đều và hình chóp có cạnh bên vuông góc đáy; tự đánh giá qua exit
+ticket.</p>
+<p><strong>b) Nội dung:</strong> Hình chóp tứ giác đều <span
+class="math inline">S.ABCD</span> đáy hình vuông tâm <span
+class="math inline">O</span>: hình chiếu của <span
+class="math inline">S</span> lên đáy là điểm nào? So sánh với hình chóp
+có <span class="math inline">SA\perp(ABCD)</span>. Exit ticket Tiết 1 ở
+Phụ lục 2.</p>
+<p><strong>c) Sản phẩm:</strong> Hình chóp đều: hình chiếu của <span
+class="math inline">S</span> là tâm <span class="math inline">O</span>
+của đáy; hình chóp cạnh bên vuông góc đáy: hình chiếu của <span
+class="math inline">S</span> là <span class="math inline">A</span>. Exit
+ticket nộp cuối giờ.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV đặt câu
+hỏi so sánh: “Regular pyramid or right edge: where does <span
+class="math inline">S</span> project?” <em>ICQs:</em> “Is it the centre
+or a vertex?” (HS: tùy loại hình chóp.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (4 phút).</strong> HS thảo luận
+cặp trong 2 phút, sau đó làm exit ticket cá nhân trong 2 phút.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo so sánh; GV thu exit ticket.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giao bài
+về nhà: bài tập phép chiếu vuông góc trong sách giáo khoa, câu 1–3 phiếu
+học tập; ôn tỉ số lượng giác của góc nhọn cho Tiết 2.</p>
+</div>
+<div>
+<p><strong>Application:</strong> Regular pyramid: <span
+class="math inline">S</span> projects to the centre <span
+class="math inline">O</span> of the base. Pyramid with <span
+class="math inline">SA\perp(ABCD)</span>: <span
+class="math inline">S</span> projects to <span
+class="math inline">A</span>.</p>
+<p><strong>Exit ticket:</strong> 3 questions (Appendix 2, Period 1).</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-góc-giữa-đường-thẳng-và-mặt-phẳng">TIẾT 2
+(Period 2): Góc giữa đường thẳng và mặt phẳng</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS đặt vấn đề đo góc giữa đường thẳng
+nghiêng và mặt phẳng.</p>
+<p><strong>b) Nội dung:</strong> Dây điện nối đỉnh cột đèn xuống một
+điểm trên sân: góc giữa dây và mặt sân là góc nào, đo với đường thẳng
+nào trên sân?</p>
+<p><strong>c) Sản phẩm:</strong> HS dự đoán góc đo với bóng (hình chiếu)
+của dây trên sân, tại điểm dây chạm sân.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, cầm que nghiêng trên tấm bìa: “Which line on the ground do we
+measure the angle with?” <em>ICQs:</em> “Any line, or the shadow of the
+wire?” (HS: hình chiếu của dây.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, chỉ trên mô hình góc dự đoán.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày dự đoán; GV chốt hướng định nghĩa.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ angle between a line and a plane, dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> angle between a line and a plane —
+góc giữa đường thẳng và mặt phẳng; height /haɪt/ — chiều cao.</p>
+<p><strong>Warm-up:</strong> Measure the angle with the shadow
+(projection) of the wire on the ground.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa góc giữa đường
+thẳng và mặt phẳng, các trường hợp đặc biệt và tính được góc qua hình
+chiếu bằng tỉ số lượng giác.</p>
+<p><strong>b) Nội dung:</strong> 2A. Nếu <span
+class="math inline">a\perp(P)</span> góc bằng <span
+class="math inline">90^{\circ}</span>; nếu <span
+class="math inline">a</span> không vuông góc <span
+class="math inline">(P)</span>, góc giữa <span
+class="math inline">a</span> và <span class="math inline">(P)</span> là
+góc giữa <span class="math inline">a</span> và hình chiếu vuông góc
+<span class="math inline">a&#39;</span> của <span
+class="math inline">a</span> trên <span class="math inline">(P)</span>;
+góc luôn từ <span class="math inline">0^{\circ}</span> đến <span
+class="math inline">90^{\circ}</span>, bằng <span
+class="math inline">0^{\circ}</span> khi <span
+class="math inline">a</span> song song hoặc nằm trong <span
+class="math inline">(P)</span>. 2B. Cách xác định: tìm hình chiếu hai
+điểm trên <span class="math inline">a</span>, góc tại giao điểm của
+<span class="math inline">a</span> với <span
+class="math inline">(P)</span> trong tam giác vuông; <span
+class="math inline">\tan</span> của góc bằng chiều cao chia độ dài hình
+chiếu. Ví dụ hình chóp <span class="math inline">S.ABCD</span> đáy hình
+chữ nhật <span class="math inline">AB=3\,\mathrm{cm}</span>, <span
+class="math inline">AD=4\,\mathrm{cm}</span>, <span
+class="math inline">SA\perp(ABCD)</span>, <span
+class="math inline">SA=6\,\mathrm{cm}</span>: tính góc giữa <span
+class="math inline">SC</span> và mặt phẳng đáy, góc giữa <span
+class="math inline">SB</span> và mặt phẳng đáy.</p>
+<p><strong>c) Sản phẩm:</strong> Hình chiếu của <span
+class="math inline">SC</span> là <span
+class="math inline">AC=5\,\mathrm{cm}</span>, góc cần tìm là <span
+class="math inline">\widehat{SCA}</span>, <span
+class="math inline">\tan\widehat{SCA}=\dfrac{SA}{AC}=\dfrac{6}{5}</span>
+nên góc xấp xỉ <span class="math inline">50{,}2^{\circ}</span>. Hình
+chiếu của <span class="math inline">SB</span> là <span
+class="math inline">AB=3\,\mathrm{cm}</span>, <span
+class="math inline">\tan\widehat{SBA}=\dfrac{6}{3}=2</span> nên góc xấp
+xỉ <span class="math inline">63{,}4^{\circ}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (3 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ
+cặp: “Find the projection of <span class="math inline">SC</span> first,
+then name the angle.” <em>ICQs:</em> “What do you find first: the angle
+or the projection?” (HS: hình chiếu trước.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (9 phút).</strong> HS xét các
+trường hợp đặc biệt <span class="math inline">0^{\circ}</span>, <span
+class="math inline">90^{\circ}</span> trong 3 phút. Sau đó GV giảng 2B
+trong 6 phút: tam giác <span class="math inline">SAC</span> vuông tại
+<span class="math inline">A</span>, HS tính <span
+class="math inline">\tan\widehat{SCA}=\dfrac{6}{5}</span> và dùng máy
+tính cầm tay được góc xấp xỉ <span
+class="math inline">50{,}2^{\circ}</span>; tương tự góc giữa <span
+class="math inline">SB</span> và đáy xấp xỉ <span
+class="math inline">63{,}4^{\circ}</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp trình
+bày hai ví dụ; lớp chất vấn: “Why is the angle <span
+class="math inline">\widehat{SCA}</span> and not <span
+class="math inline">\widehat{SCB}</span>?” GV chốt lỗi thường gặp: đo
+góc với đường thẳng bất kì trong mặt phẳng; viết ngược cạnh đối và cạnh
+kề khi tính <span class="math inline">\tan</span>; lấy góc tù.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+trình tự: hình chiếu — gọi tên góc — tỉ số lượng giác; HS đọc mẫu câu
+“The angle between <span class="math inline">SC</span> and the base is
+<span class="math inline">\widehat{SCA}</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> adjacent side — cạnh kề; opposite
+side — cạnh đối; tangent /ˈtændʒənt/ — tang của góc.</p>
+<p><strong>Definition:</strong> If <span
+class="math inline">a\perp(P)</span> the angle is <span
+class="math inline">90^{\circ}</span>. Otherwise it is the angle between
+<span class="math inline">a</span> and its orthogonal projection <span
+class="math inline">a&#39;</span> on <span
+class="math inline">(P)</span>; it lies between <span
+class="math inline">0^{\circ}</span> and <span
+class="math inline">90^{\circ}</span>.</p>
+<p><strong>Example:</strong> Projection of <span
+class="math inline">SC</span> is <span
+class="math inline">AC=5\,\mathrm{cm}</span>; <span
+class="math inline">\tan\widehat{SCA}=\dfrac{6}{5}</span>, angle <span
+class="math inline">\approx 50.2^{\circ}</span>. Projection of <span
+class="math inline">SB</span> is <span
+class="math inline">AB=3\,\mathrm{cm}</span>; <span
+class="math inline">\tan\widehat{SBA}=2</span>, angle <span
+class="math inline">\approx 63.4^{\circ}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tính góc giữa đường thẳng và
+mặt phẳng đáy trong hình chóp đều và hình hộp.</p>
+<p><strong>b) Nội dung:</strong> (1) Hình chóp tứ giác đều <span
+class="math inline">S.ABCD</span> đáy hình vuông cạnh <span
+class="math inline">2\,\mathrm{cm}</span>, chiều cao <span
+class="math inline">SO=2\,\mathrm{cm}</span> với <span
+class="math inline">O</span> là tâm đáy: tính góc giữa <span
+class="math inline">SC</span> và mặt phẳng đáy. (2) Hình hộp chữ nhật
+<span class="math inline">ABCD.A&#39;B&#39;C&#39;D&#39;</span> với <span
+class="math inline">AB=3\,\mathrm{cm}</span>, <span
+class="math inline">AD=4\,\mathrm{cm}</span>, <span
+class="math inline">AA&#39;=12\,\mathrm{cm}</span>: tính góc giữa đường
+chéo <span class="math inline">AC&#39;</span> và mặt phẳng đáy.</p>
+<p><strong>c) Sản phẩm:</strong> Đáp án: (1) hình chiếu của <span
+class="math inline">SC</span> là <span
+class="math inline">OC=\sqrt{2}\,\mathrm{cm}</span>, <span
+class="math inline">\tan</span> của góc bằng <span
+class="math inline">\dfrac{2}{\sqrt{2}}=\sqrt{2}</span>, góc xấp xỉ
+<span class="math inline">54{,}7^{\circ}</span>; (2) hình chiếu của
+<span class="math inline">AC&#39;</span> là <span
+class="math inline">AC=5\,\mathrm{cm}</span>, <span
+class="math inline">\tan</span> của góc bằng <span
+class="math inline">\dfrac{12}{5}</span>, góc xấp xỉ <span
+class="math inline">67{,}4^{\circ}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao đề:
+“Projection first, angle second, tangent third.” <em>ICQs:</em> “In the
+regular pyramid, where does <span class="math inline">S</span> project?”
+(HS: tâm <span class="math inline">O</span> của đáy.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (7 phút).</strong> HS làm theo
+cặp, dùng máy tính cầm tay tính góc; GV quan sát, gợi ý song ngữ: “What
+is the length of the projection?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; GV chốt đáp án, lưu ý <span class="math inline">OC</span> là nửa
+đường chéo đáy.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV nhấn mạnh
+kiểm tra góc thu được không vượt quá <span
+class="math inline">90^{\circ}</span>.</p>
+</div>
+<div>
+<p><strong>Practice:</strong> (1) Regular pyramid, base side <span
+class="math inline">2\,\mathrm{cm}</span>, height <span
+class="math inline">2\,\mathrm{cm}</span>: angle between <span
+class="math inline">SC</span> and the base. (2) Box <span
+class="math inline">3\,\mathrm{cm}</span>, <span
+class="math inline">4\,\mathrm{cm}</span>, <span
+class="math inline">12\,\mathrm{cm}</span>: angle between <span
+class="math inline">AC&#39;</span> and the base.</p>
+<p><strong>Answers:</strong> (1) <span
+class="math inline">\tan=\sqrt{2}</span>, angle <span
+class="math inline">\approx 54.7^{\circ}</span>. (2) <span
+class="math inline">\tan=\dfrac{12}{5}</span>, angle <span
+class="math inline">\approx 67.4^{\circ}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng góc giữa đường thẳng và mặt
+phẳng vào thực tế; tự đánh giá qua exit ticket cuối bài.</p>
+<p><strong>b) Nội dung:</strong> Cột đèn cao <span
+class="math inline">6\,\mathrm{m}</span> vuông góc mặt sân, dây nối đỉnh
+cột tới điểm cách chân cột <span
+class="math inline">8\,\mathrm{m}</span>: tính góc giữa dây và mặt sân.
+Exit ticket Tiết 2 ở Phụ lục 2.</p>
+<p><strong>c) Sản phẩm:</strong> Hình chiếu của dây dài <span
+class="math inline">8\,\mathrm{m}</span>, <span
+class="math inline">\tan</span> của góc bằng <span
+class="math inline">\dfrac{6}{8}=\dfrac{3}{4}</span>, góc xấp xỉ <span
+class="math inline">36{,}9^{\circ}</span>; exit ticket nộp cuối giờ.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu bài
+toán: “Find the angle between the wire and the ground.” <em>ICQs:</em>
+“What is the length of the projection?” (HS: <span
+class="math inline">8\,\mathrm{m}</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (4 phút).</strong> HS giải theo
+cặp trong 2 phút, sau đó làm exit ticket cá nhân trong 2 phút.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo kết quả; GV thu exit ticket.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giao bài
+về nhà: hoàn thành phiếu học tập, bài tập cuối bài trong sách giáo khoa;
+chuẩn bị bài hai mặt phẳng vuông góc.</p>
+</div>
+<div>
+<p><strong>Application:</strong> <span class="math inline">\tan</span>
+of the angle <span
+class="math inline">=\dfrac{6}{8}=\dfrac{3}{4}</span>, angle <span
+class="math inline">\approx 36.9^{\circ}</span>.</p>
+<p><strong>Summary:</strong> Projection first, then the angle, then a
+trigonometric ratio. The angle is never greater than <span
+class="math inline">90^{\circ}</span>.</p>
+<p><strong>Exit ticket:</strong> 3 questions (Appendix 2, Period 2).</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3 id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm">Phụ lục
+1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA</th>
+<th>Tiếng Việt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>orthogonal projection</td>
+<td>/ɔːˈθɒɡənl prəˈdʒekʃn/</td>
+<td>phép chiếu vuông góc</td>
+</tr>
+<tr>
+<td>image of a point</td>
+<td>/ˈɪmɪdʒ ɒv ə pɔɪnt/</td>
+<td>hình chiếu của một điểm</td>
+</tr>
+<tr>
+<td>projecting line</td>
+<td>/prəˈdʒektɪŋ laɪn/</td>
+<td>đường thẳng chiếu</td>
+</tr>
+<tr>
+<td>foot of the perpendicular</td>
+<td>/fʊt ɒv ðə ˌpɜːpənˈdɪkjələ/</td>
+<td>chân đường vuông góc</td>
+</tr>
+<tr>
+<td>angle between a line and a plane</td>
+<td>/ˈæŋɡl bɪˈtwiːn ə laɪn ənd ə pleɪn/</td>
+<td>góc giữa đường thẳng và mặt phẳng</td>
+</tr>
+<tr>
+<td>shadow</td>
+<td>/ˈʃædəʊ/</td>
+<td>bóng</td>
+</tr>
+<tr>
+<td>height</td>
+<td>/haɪt/</td>
+<td>chiều cao</td>
+</tr>
+<tr>
+<td>adjacent side</td>
+<td>/əˈdʒeɪsnt saɪd/</td>
+<td>cạnh kề</td>
+</tr>
+<tr>
+<td>opposite side</td>
+<td>/ˈɒpəzɪt saɪd/</td>
+<td>cạnh đối</td>
+</tr>
+<tr>
+<td>tangent</td>
+<td>/ˈtændʒənt/</td>
+<td>tang của góc</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Cụm từ sư phạm (Classroom phrases)</th>
+<th>Nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Find the projection first.</td>
+<td>Hãy tìm hình chiếu trước.</td>
+</tr>
+<tr>
+<td>Name the angle.</td>
+<td>Hãy gọi tên góc.</td>
+</tr>
+<tr>
+<td>The projection of <span class="math inline">S</span> is <span
+class="math inline">A</span>.</td>
+<td>Hình chiếu của <span class="math inline">S</span> là <span
+class="math inline">A</span>.</td>
+</tr>
+<tr>
+<td>Draw hidden edges dashed.</td>
+<td>Vẽ các cạnh khuất bằng nét đứt.</td>
+</tr>
+<tr>
+<td>The angle is never greater than <span
+class="math inline">90^{\circ}</span>.</td>
+<td>Góc không bao giờ lớn hơn <span
+class="math inline">90^{\circ}</span>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket">Phụ lục 2.
+Phiếu học tập song ngữ và Exit ticket</h3>
+<p><strong>Phiếu học tập (Worksheet)</strong> — đề tiếng Anh, gợi ý
+tiếng Việt trong ngoặc.</p>
+<ol type="1">
+<li>In a rectangular box <span
+class="math inline">ABCD.A&#39;B&#39;C&#39;D&#39;</span>, project
+segment <span class="math inline">B&#39;D&#39;</span> and line <span
+class="math inline">CC&#39;</span> onto <span
+class="math inline">(ABCD)</span>. (Đỉnh trên chiếu xuống đỉnh tương ứng
+ở đáy; đường thẳng vuông góc mặt phẳng chiếu có hình chiếu là một
+điểm.)</li>
+<li>Pyramid <span class="math inline">S.ABCD</span> with <span
+class="math inline">SA\perp(ABCD)</span>: project segments <span
+class="math inline">SB</span>, <span class="math inline">SD</span> and
+line <span class="math inline">SA</span> onto the base. (Hình chiếu của
+<span class="math inline">S</span> là <span
+class="math inline">A</span>.)</li>
+<li>Regular pyramid <span class="math inline">S.ABCD</span> with centre
+<span class="math inline">O</span>: project segment <span
+class="math inline">SC</span> onto the base. (Hình chiếu của <span
+class="math inline">S</span> là <span
+class="math inline">O</span>.)</li>
+<li>Pyramid <span class="math inline">S.ABCD</span>, rectangular base
+<span class="math inline">AB=6\,\mathrm{cm}</span>, <span
+class="math inline">AD=8\,\mathrm{cm}</span>, <span
+class="math inline">SA\perp(ABCD)</span>, <span
+class="math inline">SA=12\,\mathrm{cm}</span>: find the angle between
+<span class="math inline">SC</span> and the base. (Hình chiếu là <span
+class="math inline">AC</span>, tính <span
+class="math inline">\tan</span>.)</li>
+<li>Same pyramid: find the angle between <span
+class="math inline">SD</span> and the base. (Hình chiếu là <span
+class="math inline">AD</span>.)</li>
+<li>True or false: “The angle between a line and a plane can be <span
+class="math inline">120^{\circ}</span>.” Explain. (Góc luôn từ <span
+class="math inline">0^{\circ}</span> đến <span
+class="math inline">90^{\circ}</span>.)</li>
+</ol>
+<p><strong>Exit ticket Tiết 1:</strong> (1) Define the orthogonal
+projection of a point <span class="math inline">M</span> onto <span
+class="math inline">(P)</span>. (2) In a box, what is the projection of
+segment <span class="math inline">A&#39;C&#39;</span> onto the base? (3)
+When is the projection of a segment a point?</p>
+<p><strong>Exit ticket Tiết 2:</strong> (1) State the definition of the
+angle between a line and a plane. (2) Height <span
+class="math inline">5\,\mathrm{cm}</span>, projection <span
+class="math inline">5\,\mathrm{cm}</span>: find the angle. (3) Why must
+the angle not exceed <span class="math inline">90^{\circ}</span>?</p>
+<h3 id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric">Phụ lục 3. Đáp án –
+hướng dẫn chấm và Rubric</h3>
+<p><strong>Đáp án phiếu học tập:</strong> 1. Đoạn <span
+class="math inline">B&#39;D&#39;</span> chiếu thành đoạn <span
+class="math inline">BD</span>; đường thẳng <span
+class="math inline">CC&#39;</span> vuông góc mặt phẳng đáy nên hình
+chiếu là điểm <span class="math inline">C</span>. 2. Đoạn <span
+class="math inline">SB</span> chiếu thành đoạn <span
+class="math inline">AB</span>; đoạn <span class="math inline">SD</span>
+chiếu thành đoạn <span class="math inline">AD</span>; đường thẳng <span
+class="math inline">SA</span> chiếu thành điểm <span
+class="math inline">A</span>. 3. Đoạn <span
+class="math inline">SC</span> chiếu thành đoạn <span
+class="math inline">OC</span>. 4. <span
+class="math inline">AC=10\,\mathrm{cm}</span>, <span
+class="math inline">\tan</span> của góc bằng <span
+class="math inline">\dfrac{12}{10}=\dfrac{6}{5}</span>, góc xấp xỉ <span
+class="math inline">50{,}2^{\circ}</span>. 5. Hình chiếu là <span
+class="math inline">AD=8\,\mathrm{cm}</span>, <span
+class="math inline">\tan</span> của góc bằng <span
+class="math inline">\dfrac{12}{8}=\dfrac{3}{2}</span>, góc xấp xỉ <span
+class="math inline">56{,}3^{\circ}</span>. 6. Sai; góc giữa đường thẳng
+và mặt phẳng luôn từ <span class="math inline">0^{\circ}</span> đến
+<span class="math inline">90^{\circ}</span>.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: (1) điểm <span
+class="math inline">H\in(P)</span> sao cho <span
+class="math inline">MH\perp(P)</span>; (2) đoạn <span
+class="math inline">AC</span>; (3) khi đoạn thẳng vuông góc mặt phẳng
+chiếu. Tiết 2: (1) góc giữa đường thẳng và hình chiếu vuông góc của nó
+trên mặt phẳng, bằng <span class="math inline">90^{\circ}</span> nếu
+đường thẳng vuông góc mặt phẳng; (2) <span
+class="math inline">\tan</span> bằng <span class="math inline">1</span>
+nên góc bằng <span class="math inline">45^{\circ}</span>; (3) vì đó là
+góc nhọn hoặc vuông giữa đường thẳng và hình chiếu của nó.</p>
+<p><strong>Hướng dẫn chấm:</strong> mỗi câu phiếu học tập 1 điểm cho xác
+định đúng hình chiếu và 0,5 điểm cho kết luận hoặc số đo đúng; gọi tên
+góc sai (đo với đường thẳng bất kì) trừ 0,5 điểm; vẽ hình sai đường
+khuất trừ tối đa 0,25 điểm. Exit ticket dùng để điều chỉnh dạy học,
+không lấy điểm số chính thức.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức đạt tốt</th>
+<th>Mức đạt</th>
+<th>Cần hỗ trợ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học</td>
+<td>Xác định đúng hình chiếu, gọi tên góc đúng, chọn tỉ số lượng giác và
+tính đúng, hình vẽ đúng nét khuất</td>
+<td>Đúng hình chiếu, còn lỗi nhỏ khi tính góc</td>
+<td>Chưa xác định được hình chiếu hoặc đo góc với đường thẳng bất
+kì</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL</td>
+<td>Dùng đúng thuật ngữ và mẫu câu tiếng Anh, đọc được đề phiếu</td>
+<td>Dùng được thuật ngữ trọng tâm, còn lỗi phát âm nhỏ</td>
+<td>Chưa dùng được thuật ngữ; cần thẻ thuật ngữ hỗ trợ</td>
+</tr>
+<tr>
+<td>Năng lực số</td>
+<td>Xoay mô hình 3D, bật hình chiếu và chỉ đúng góc, trình bày rõ</td>
+<td>Quan sát mô hình và nhận diện đúng khi được gợi ý</td>
+<td>Chưa quan sát được (HS làm giấy) hoặc cần hướng dẫn thao tác</td>
+</tr>
+</tbody>
+</table>
+<p>Không trừ điểm toán vì lỗi tiếng Anh nhỏ; HS làm bài trên giấy ghi
+năng lực số “chưa quan sát được”.</p>
+<h3 id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo">Phụ lục
+4. Hướng dẫn học liệu số và tài liệu tham khảo</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở GeoGebra 3D, dựng hình
+chóp <span class="math inline">S.ABCD</span> với <span
+class="math inline">SA</span> vuông góc mặt phẳng đáy, vẽ hình chiếu
+<span class="math inline">AC</span> của cạnh <span
+class="math inline">SC</span> và đánh dấu góc <span
+class="math inline">\widehat{SCA}</span>, xoay hình để HS thấy góc đo
+với hình chiếu. Không yêu cầu HS đăng nhập hay gửi dữ liệu cá nhân.</p>
+<p><strong>Tài liệu tham khảo:</strong> Sách giáo khoa Toán 11 tập 2, bộ
+Kết nối tri thức với cuộc sống, Chương VII; Công văn 5512/BGDĐT-GDTrH về
+xây dựng kế hoạch bài dạy; Thông tư 02/2025/TT-BGDĐT về khung năng lực
+số của người học.</p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai24-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai24-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=11">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 11 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

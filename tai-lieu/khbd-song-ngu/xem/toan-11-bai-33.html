@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 33. Đạo hàm cấp hai — KHBD song ngữ Mức 2 Toán 11</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 11 Bài 33. Đạo hàm cấp hai (Second Derivatives): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=11">Danh mục KHBD song ngữ</a> · Toán 11</p>
+<h1>Bài 33. Đạo hàm cấp hai</h1>
+<p class="en">Lesson 33. Second Derivatives — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai33-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai33-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=11">← Các bài Toán 11</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 33. ĐẠO HÀM CẤP HAI</strong> <em>(Lesson 33. The Second
+Derivative)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+11 · <strong>Thời lượng:</strong> 1 tiết (1 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 11,
+tập 2), Chương IX. Đạo hàm. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ một tiết:</strong> định nghĩa đạo hàm cấp hai, cách
+tính bằng cách lấy đạo hàm hai lần, ý nghĩa cơ học là gia tốc tức thời,
+ứng dụng với chuyển động ném và phanh xe.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nêu định nghĩa đạo hàm cấp hai <span
+class="math inline">f&#39;&#39;(x)=\left(f&#39;(x)\right)&#39;</span> và
+kí hiệu <span class="math inline">y&#39;&#39;</span>, <span
+class="math inline">\dfrac{d^2y}{dx^2}</span> ở mức nhận biết.<br>• Tính
+đạo hàm cấp hai của đa thức, hàm lượng giác, mũ, lôgarit, phân thức bằng
+quy tắc Bài 32.<br>• Tính <span
+class="math inline">f&#39;&#39;(x_0)</span>, giải phương trình, bất
+phương trình chứa <span class="math inline">f&#39;&#39;(x)</span> đơn
+giản.<br>• Hiểu ý nghĩa cơ học: nếu <span
+class="math inline">s(t)</span> là quãng đường thì <span
+class="math inline">v(t)=s&#39;(t)</span>, <span
+class="math inline">a(t)=s&#39;&#39;(t)</span> là gia tốc tức thời; dấu
+của gia tốc cho biết vận tốc tăng hay giảm.</td>
+<td>• State the definition <span
+class="math inline">f&#39;&#39;(x)=\left(f&#39;(x)\right)&#39;</span>
+and recognise <span class="math inline">y&#39;&#39;</span>, <span
+class="math inline">\dfrac{d^2y}{dx^2}</span>.<br>• Compute second
+derivatives of polynomial, trigonometric, exponential, logarithmic and
+rational functions.<br>• Evaluate <span
+class="math inline">f&#39;&#39;(x_0)</span> and solve simple equations
+and inequalities with <span
+class="math inline">f&#39;&#39;(x)</span>.<br>• Understand the
+mechanical meaning: <span class="math inline">v(t)=s&#39;(t)</span>,
+<span class="math inline">a(t)=s&#39;&#39;(t)</span> is instantaneous
+acceleration.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: phân biệt <span
+class="math inline">f&#39;(x_0)=0</span> (tiếp tuyến ngang, vận tốc bằng
+<span class="math inline">0</span>) với dấu của <span
+class="math inline">f&#39;&#39;(x_0)</span> (vận tốc đang tăng hay
+giảm).<br>• Mô hình hóa toán học: chuyển bài toán ném vật, phanh xe
+thành hàm quãng đường, vận tốc, gia tốc.<br>• Giải quyết vấn đề toán
+học: lấy đạo hàm hai lần cẩn thận, giải phương trình <span
+class="math inline">f&#39;&#39;(x)=0</span>, xét dấu.<br>• Giao tiếp
+toán học: trình bày bằng tiếng Việt kèm mẫu câu “The second derivative
+is…”.<br>• Sử dụng công cụ, phương tiện học toán: dùng máy tính cầm tay
+kiểm tra giá trị vận tốc, gia tốc tại một thời điểm.</td>
+<td>• Mathematical thinking and reasoning: distinguish <span
+class="math inline">f&#39;(x_0)=0</span> from the sign of <span
+class="math inline">f&#39;&#39;(x_0)</span>.<br>• Mathematical
+modelling: turn projectile and braking problems into position, velocity
+and acceleration.<br>• Problem solving: differentiate twice, solve <span
+class="math inline">f&#39;&#39;(x)=0</span>, study signs.<br>•
+Mathematical communication: explain in Vietnamese with English sentence
+frames.<br>• Using mathematical tools: check velocity and acceleration
+values with a calculator.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự
+kiểm tra bằng exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo
+cặp, phân công người đọc đề tiếng Anh, người lập luận tiếng Việt, người
+trình bày.<br>• Giải quyết vấn đề và sáng tạo: tự đặt một hàm quãng
+đường và mô tả chuyển động qua vận tốc, gia tốc.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term
+cards, check learning with the exit ticket.<br>• Communication and
+collaboration: work in pairs with clear roles — reader, reasoner,
+presenter.<br>• Problem solving and creativity: create a position
+function and describe the motion.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi đúng từng bước lấy đạo hàm, không bỏ qua điều kiện
+xác định.<br>• Trách nhiệm: hoàn thành phiếu học tập, nộp exit ticket
+đúng thời gian.<br>• Chăm chỉ: luyện đọc thuật ngữ và mẫu câu tiếng Anh
+trong giờ và ở nhà.</td>
+<td>• Honesty: show each differentiation step and state domains.<br>•
+Responsibility: finish the worksheet and hand in the exit ticket on
+time.<br>• Diligence: practise the English terms and sentence frames in
+class and at home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 8 thuật ngữ: second derivative,
+acceleration, velocity, position function, differentiate twice,
+instantaneous, projectile, braking. Mẫu câu: “The second derivative of
+<span class="math inline">f</span> is…”; “The acceleration at <span
+class="math inline">t_0</span> is…”; “The velocity is increasing because
+the acceleration is positive.”</td>
+<td>Students read, write and use 8 key terms: second derivative,
+acceleration, velocity, position function, differentiate twice,
+instantaneous, projectile, braking, and use the sentence frames listed
+in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: quan sát đồ thị quãng đường, vận
+tốc, gia tốc trên GeoGebra do GV chiếu, đối chiếu dấu của gia tốc với
+chiều biến thiên của vận tốc.<br>• Giao tiếp và hợp tác trong môi trường
+số: nộp ảnh chụp phiếu qua kênh lớp học nếu nhà trường tổ chức; không
+đăng thông tin cá nhân.<br>• An toàn: không chia sẻ họ tên đầy đủ, số
+điện thoại, địa chỉ, ảnh cá nhân lên các trang công cộng. GV không thu
+thập dữ liệu cá nhân của HS trong bài học này; HS làm bài trên giấy vẫn
+đạt mục tiêu toán và ngôn ngữ, phần năng lực số ghi “chưa quan sát
+được”.</td>
+<td>• Information and data literacy: compare position, velocity and
+acceleration graphs on GeoGebra.<br>• Digital communication and
+collaboration: submit a photo of the worksheet only through the class
+channel, with no personal information.<br>• Safety: do not share
+personal information on public sites. No personal data is collected in
+this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 11 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box, bảng đạo hàm cấp hai thường gặp và đáp án ngắn bằng tiếng Anh;
+phiếu học tập song ngữ in sẵn (Phụ lục 2) và exit ticket; máy chiếu, máy
+tính và máy tính cầm tay dự phòng; đồng hồ bấm giờ hiển thị trên màn
+hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu, máy tính cầm tay, phiếu học tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu GeoGebra vẽ đồng thời <span
+class="math inline">s(t)=t^3-6t^2+9t</span>, <span
+class="math inline">v(t)=3t^2-12t+9</span>, <span
+class="math inline">a(t)=6t-12</span> để HS thấy <span
+class="math inline">a(t)</span> đổi dấu tại <span
+class="math inline">t=2</span> khi vận tốc đạt cực tiểu. HS không cần
+tài khoản cá nhân, không đăng nhập trang lạ, không gửi dữ liệu cá
+nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV lập bảng giá trị <span
+class="math inline">v(t)</span>, <span class="math inline">a(t)</span>
+tại <span class="math inline">t=0;1;2;3;4</span> lên bảng theo cột phải
+của các bảng tổ chức thực hiện; phiếu học tập và exit ticket vẫn dùng
+bản giấy.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong tiết học;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận tiếng
+Việt, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng Anh
+nhỏ không làm mất điểm toán; điều quan trọng là lấy đạo hàm đúng hai lần
+và giải thích đúng ý nghĩa gia tốc.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Vận tốc thay đổi thế nào: nhu cầu gia tốc</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Định nghĩa và cách tính đạo hàm cấp hai; 2B. Ý nghĩa cơ học</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tính <span class="math inline">f&#39;&#39;</span>, giải phương
+trình, vận tốc và gia tốc</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Ném vật, phanh xe, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng tiết học: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3 id="tiết-1-period-1-đạo-hàm-cấp-hai-gia-tốc-tức-thời">TIẾT 1 (Period
+1): Đạo hàm cấp hai — gia tốc tức thời</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS cảm nhận vận tốc cũng thay đổi theo
+thời gian và cần một đại lượng đo tốc độ thay đổi của vận tốc; ôn <span
+class="math inline">v(t)=s&#39;(t)</span>.</p>
+<p><strong>b) Nội dung:</strong> Vật chuyển động <span
+class="math inline">s(t)=t^3-6t^2+9t</span> mét. Biết <span
+class="math inline">v(t)=3t^2-12t+9</span>; tính <span
+class="math inline">v(0)</span>, <span class="math inline">v(1)</span>,
+<span class="math inline">v(2)</span>, <span
+class="math inline">v(3)</span> và nhận xét vận tốc tăng hay giảm.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng <span
+class="math inline">v(0)=9</span>, <span
+class="math inline">v(1)=0</span>, <span
+class="math inline">v(2)=-3</span>, <span
+class="math inline">v(3)=0</span> m/s; nhận xét vận tốc giảm rồi tăng,
+cần gia tốc để mô tả.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, nói tiếng Việt kèm lệnh tiếng Anh: “Compute the velocity at <span
+class="math inline">t=0,1,2,3</span>.” <em>ICQs:</em> “How many values
+do you compute?” (HS trả lời: bốn giá trị.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS tính theo
+cặp; GV gợi ý: “Is the velocity increasing or decreasing?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét vận tốc đổi chiều biến thiên.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới
+thiệu: đạo hàm của vận tốc là gia tốc, tức đạo hàm cấp hai của quãng
+đường.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> second derivative /ˈsekənd
+dɪˈrɪvətɪv/ — đạo hàm cấp hai; acceleration /əkˌseləˈreɪʃn/ — gia tốc;
+velocity /vəˈlɒsəti/ — vận tốc.</p>
+<p><strong>Warm-up:</strong> <span
+class="math inline">s(t)=t^3-6t^2+9t</span>, <span
+class="math inline">v(t)=3t^2-12t+9</span>. <span
+class="math inline">v(0)=9</span>, <span
+class="math inline">v(1)=0</span>, <span
+class="math inline">v(2)=-3</span>, <span
+class="math inline">v(3)=0</span> m/s.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa đạo hàm cấp hai,
+tính được <span class="math inline">f&#39;&#39;(x)</span> cho các hàm
+thường gặp và hiểu ý nghĩa cơ học <span
+class="math inline">a(t)=s&#39;&#39;(t)</span>.</p>
+<p><strong>b) Nội dung:</strong> 2A. <span
+class="math inline">f&#39;&#39;(x)=\left(f&#39;(x)\right)&#39;</span>;
+bảng thường gặp: <span
+class="math inline">(x^n)&#39;&#39;=n(n-1)x^{n-2}</span>; <span
+class="math inline">(\sin x)&#39;&#39;=-\sin x</span>; <span
+class="math inline">(\cos x)&#39;&#39;=-\cos x</span>; <span
+class="math inline">(e^x)&#39;&#39;=e^x</span>; <span
+class="math inline">(\ln x)&#39;&#39;=-\dfrac{1}{x^2}</span> với <span
+class="math inline">x&gt;0</span>; <span
+class="math inline">\left(\dfrac{1}{x}\right)&#39;&#39;=\dfrac{2}{x^3}</span>
+với <span class="math inline">x\ne 0</span>. Ví dụ: <span
+class="math inline">f(x)=x^4-3x^2+2x</span> cho <span
+class="math inline">f&#39;(x)=4x^3-6x+2</span>, <span
+class="math inline">f&#39;&#39;(x)=12x^2-6</span>, <span
+class="math inline">f&#39;&#39;(1)=6</span>; <span
+class="math inline">f(x)=\sin(2x)</span> cho <span
+class="math inline">f&#39;&#39;(x)=-4\sin(2x)</span>. 2B. Ý nghĩa cơ
+học: <span class="math inline">v(t)=s&#39;(t)</span>, <span
+class="math inline">a(t)=v&#39;(t)=s&#39;&#39;(t)</span>; với <span
+class="math inline">s(t)=t^3-6t^2+9t</span>: <span
+class="math inline">a(t)=6t-12</span>, <span
+class="math inline">a(3)=6</span> m/s<span
+class="math inline">^2</span>; <span
+class="math inline">a(t)&lt;0</span> khi <span
+class="math inline">t&lt;2</span> vận tốc giảm, <span
+class="math inline">a(t)&gt;0</span> khi <span
+class="math inline">t&gt;2</span> vận tốc tăng.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa và bảng đạo hàm cấp
+hai song ngữ; tính đúng hai ví dụ 2A; tính đúng gia tốc và giải thích
+dấu của gia tốc trong 2B.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ
+cặp: “Differentiate twice: <span
+class="math inline">f(x)=x^4-3x^2+2x</span>.” <em>ICQs:</em> “How many
+times do you differentiate?” (HS: hai lần.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút: viết riêng <span class="math inline">f&#39;(x)</span> rồi
+mới lấy đạo hàm tiếp, tránh nhầm <span
+class="math inline">f&#39;&#39;(x)</span> với <span
+class="math inline">\left(f(x)\right)^2</span>; tính thêm <span
+class="math inline">f(x)=\sin(2x)</span> chú ý hệ số <span
+class="math inline">2</span> xuất hiện hai lần. Sau đó GV giảng 2B trong
+5 phút: HS tính <span class="math inline">a(t)</span>, <span
+class="math inline">a(3)</span> và xét dấu <span
+class="math inline">a(t)</span> quanh <span
+class="math inline">t=2</span>, đối chiếu bảng vận tốc ở Hoạt động
+1.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “What does positive
+acceleration mean?” GV chốt lỗi thường gặp: quên hệ số hàm hợp ở một
+trong hai lần lấy đạo hàm; nhầm <span
+class="math inline">f&#39;&#39;(x_0)=0</span> với vận tốc bằng <span
+class="math inline">0</span>; thiếu đơn vị gia tốc m/s<span
+class="math inline">^2</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+định nghĩa, bảng thường gặp và chuỗi <span class="math inline">s\to v\to
+a</span>; HS đọc mẫu câu “The acceleration at <span
+class="math inline">t_0</span> is…”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> position function — hàm quãng
+đường; differentiate twice — lấy đạo hàm hai lần; instantaneous — tức
+thời.</p>
+<p><strong>Definition:</strong> <span
+class="math inline">f&#39;&#39;(x)=\left(f&#39;(x)\right)&#39;</span>.</p>
+<p><strong>Common second derivatives:</strong> <span
+class="math inline">(\sin x)&#39;&#39;=-\sin x</span>; <span
+class="math inline">(\cos x)&#39;&#39;=-\cos x</span>; <span
+class="math inline">(e^x)&#39;&#39;=e^x</span>; <span
+class="math inline">(\ln x)&#39;&#39;=-\dfrac{1}{x^2}</span> (<span
+class="math inline">x&gt;0</span>).</p>
+<p><strong>Examples:</strong> <span
+class="math inline">f(x)=x^4-3x^2+2x</span>: <span
+class="math inline">f&#39;&#39;(x)=12x^2-6</span>, <span
+class="math inline">f&#39;&#39;(1)=6</span>. <span
+class="math inline">f(x)=\sin(2x)</span>: <span
+class="math inline">f&#39;&#39;(x)=-4\sin(2x)</span>.</p>
+<p><strong>Mechanics:</strong> <span
+class="math inline">v(t)=s&#39;(t)</span>, <span
+class="math inline">a(t)=s&#39;&#39;(t)</span>. <span
+class="math inline">s(t)=t^3-6t^2+9t</span>: <span
+class="math inline">a(t)=6t-12</span>, <span
+class="math inline">a(3)=6</span> m/s<span
+class="math inline">^2</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tính đạo hàm cấp hai, giải
+phương trình chứa <span class="math inline">f&#39;&#39;(x)</span> và
+tính vận tốc, gia tốc tại một thời điểm.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: <span
+class="math inline">f(x)=x^3-3x^2+2</span>, tính <span
+class="math inline">f&#39;&#39;(x)</span> và giải <span
+class="math inline">f&#39;&#39;(x)=0</span>. Bài 2: <span
+class="math inline">f(x)=e^{2x}+\cos x</span>, tính <span
+class="math inline">f&#39;&#39;(0)</span>. Bài 3: vật chuyển động <span
+class="math inline">s(t)=2t^3-9t^2+12t</span> mét, tính vận tốc và gia
+tốc tại <span class="math inline">t=2</span> giây. Câu mở rộng: giải bất
+phương trình <span class="math inline">f&#39;&#39;(x)&gt;0</span> với
+<span class="math inline">f</span> ở Bài 1.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: Bài 1: <span
+class="math inline">f&#39;(x)=3x^2-6x</span>, <span
+class="math inline">f&#39;&#39;(x)=6x-6=0</span> cho <span
+class="math inline">x=1</span>; Bài 2: <span
+class="math inline">f&#39;&#39;(x)=4e^{2x}-\cos x</span>, <span
+class="math inline">f&#39;&#39;(0)=4-1=3</span>; Bài 3: <span
+class="math inline">v(t)=6t^2-18t+12</span>, <span
+class="math inline">v(2)=0</span> m/s; <span
+class="math inline">a(t)=12t-18</span>, <span
+class="math inline">a(2)=6</span> m/s<span
+class="math inline">^2</span>; mở rộng <span
+class="math inline">f&#39;&#39;(x)&gt;0</span> khi <span
+class="math inline">x&gt;1</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “Write <span class="math inline">f&#39;(x)</span> first,
+then differentiate again.” <em>ICQs:</em> “What do you write first?”
+(HS: đạo hàm cấp một <span class="math inline">f&#39;(x)</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV hỗ trợ Bài 3 phân biệt vận tốc bằng <span
+class="math inline">0</span> tại <span class="math inline">t=2</span>
+nhưng gia tốc dương nên vận tốc sắp tăng. Cặp xong sớm làm câu mở
+rộng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày ba bài; lớp đối chiếu đáp án trên slide, sửa lỗi hệ số và đơn vị nếu
+có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống:
+đạo hàm cấp hai là đạo hàm của đạo hàm cấp một; trong cơ học là gia tốc,
+dấu cho biết vận tốc tăng hay giảm.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">f&#39;&#39;(x)=6x-6</span>; <span
+class="math inline">f&#39;&#39;(x)=0</span> gives <span
+class="math inline">x=1</span>.</p></li>
+<li><p><span class="math inline">f&#39;&#39;(x)=4e^{2x}-\cos x</span>;
+<span class="math inline">f&#39;&#39;(0)=3</span>.</p></li>
+<li><p><span class="math inline">v(2)=0</span> m/s; <span
+class="math inline">a(2)=6</span> m/s<span
+class="math inline">^2</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> <span
+class="math inline">f&#39;&#39;(x)&gt;0</span> when <span
+class="math inline">x&gt;1</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng đạo hàm cấp hai vào chuyển
+động ném và phanh xe; tự đánh giá qua exit ticket; nhận bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống 1: vật được ném lên với độ
+cao <span class="math inline">h(t)=-5t^2+20t</span> mét; tính vận tốc,
+gia tốc, thời điểm vật đạt độ cao lớn nhất và độ cao đó. Tình huống 2:
+xe phanh với quãng đường <span class="math inline">s(t)=20t-2t^2</span>
+mét kể từ lúc phanh; tính gia tốc và giải thích dấu âm. Exit ticket 3
+câu ở Phụ lục 2. Bài về nhà: hoàn thành phiếu học tập, học toàn bộ thuật
+ngữ Phụ lục 1, ôn tập Chương IX chuẩn bị kiểm tra.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng <span
+class="math inline">v(t)=-10t+20</span>, <span
+class="math inline">a(t)=-10</span> m/s<span
+class="math inline">^2</span>, độ cao lớn nhất <span
+class="math inline">20</span> m tại <span class="math inline">t=2</span>
+giây; xe phanh có <span class="math inline">a(t)=-4</span> m/s<span
+class="math inline">^2</span>, vận tốc giảm dần; mỗi HS nộp exit
+ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu hai
+tình huống, lệnh: “Find the velocity and acceleration. Explain the
+sign.” <em>ICQs:</em> “When is the height greatest?” (HS: khi vận tốc
+bằng <span class="math inline">0</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, mỗi cặp làm một tình huống rồi trao đổi kết quả; GV hỗ trợ diễn đạt
+tiếng Anh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Hai cặp báo
+cáo hai tình huống; GV chốt đáp án, phát exit ticket, HS làm cá
+nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết Chương IX: định nghĩa đạo hàm — quy
+tắc tính — đạo hàm cấp hai và gia tốc.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> <span
+class="math inline">h(t)=-5t^2+20t</span>: <span
+class="math inline">v(t)=-10t+20</span>, <span
+class="math inline">a(t)=-10</span> m/s<span
+class="math inline">^2</span>; greatest height <span
+class="math inline">20</span> m at <span class="math inline">t=2</span>
+s. Braking: <span class="math inline">s(t)=20t-2t^2</span>, <span
+class="math inline">a(t)=-4</span> m/s<span
+class="math inline">^2</span>; the velocity decreases.</p>
+<p><strong>Homework:</strong> Finish the worksheet; learn all terms in
+Appendix 1; revise Chapter IX.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>second derivative</td>
+<td>/ˈsekənd dɪˈrɪvətɪv/</td>
+<td>đạo hàm cấp hai</td>
+<td>The second derivative is <span class="math inline">6x-6</span>.</td>
+</tr>
+<tr>
+<td>acceleration</td>
+<td>/əkˌseləˈreɪʃn/</td>
+<td>gia tốc</td>
+<td>The acceleration is <span class="math inline">6</span> m/s<span
+class="math inline">^2</span>.</td>
+</tr>
+<tr>
+<td>velocity</td>
+<td>/vəˈlɒsəti/</td>
+<td>vận tốc</td>
+<td>The velocity is <span class="math inline">0</span> m/s.</td>
+</tr>
+<tr>
+<td>position function</td>
+<td>/pəˈzɪʃn ˈfʌŋkʃn/</td>
+<td>hàm quãng đường</td>
+<td><span class="math inline">s(t)</span> is the position function.</td>
+</tr>
+<tr>
+<td>differentiate twice</td>
+<td>/ˌdɪfəˈrenʃieɪt twaɪs/</td>
+<td>lấy đạo hàm hai lần</td>
+<td>Differentiate twice to get <span
+class="math inline">f&#39;&#39;(x)</span>.</td>
+</tr>
+<tr>
+<td>instantaneous</td>
+<td>/ˌɪnstənˈteɪniəs/</td>
+<td>tức thời</td>
+<td>Instantaneous acceleration at <span
+class="math inline">t=3</span>.</td>
+</tr>
+<tr>
+<td>projectile</td>
+<td>/prəˈdʒektaɪl/</td>
+<td>vật được ném</td>
+<td>The projectile reaches <span class="math inline">20</span> m.</td>
+</tr>
+<tr>
+<td>braking</td>
+<td>/ˈbreɪkɪŋ/</td>
+<td>phanh xe, hãm</td>
+<td>Braking gives negative acceleration.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Write <span
+class="math inline">f&#39;(x)</span> first, then differentiate again.”
+(Viết <span class="math inline">f&#39;(x)</span> trước, rồi lấy đạo hàm
+tiếp.); “Explain the sign of the acceleration.” (Giải thích dấu của gia
+tốc.); “Give a reason for your answer.” (Nêu lí do cho đáp án.); “Check
+your answer with your partner.” (Kiểm tra đáp án với bạn cùng cặp.);
+“Hand in your exit ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-ticket">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+ticket)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 33. Đạo hàm cấp hai (Worksheet — Lesson
+33. The Second Derivative).</strong> Họ tên HS: ………… Lớp: ………… <em>Hướng
+dẫn: đề bài bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc. (Instructions:
+questions in English, Vietnamese hints in brackets.)</em></p>
+<p><strong>Question 1.</strong> Find <span
+class="math inline">f&#39;&#39;(x)</span> for <span
+class="math inline">f(x)=x^4-3x^2+2x</span> and evaluate <span
+class="math inline">f&#39;&#39;(1)</span>. <em>(Tính đạo hàm cấp hai và
+giá trị tại <span class="math inline">x_0=1</span>.)</em></p>
+<p><strong>Question 2.</strong> Find the second derivative of <span
+class="math inline">f(x)=\sin(2x)</span>, <span
+class="math inline">g(x)=e^{2x}</span> and <span
+class="math inline">h(x)=\ln x</span>. State any domain restrictions.
+<em>(Tính đạo hàm cấp hai, nêu điều kiện.)</em></p>
+<p><strong>Question 3.</strong> For <span
+class="math inline">f(x)=x^3-3x^2+2</span>, solve <span
+class="math inline">f&#39;&#39;(x)=0</span> and <span
+class="math inline">f&#39;&#39;(x)&gt;0</span>. <em>(Giải phương trình
+và bất phương trình chứa đạo hàm cấp hai.)</em></p>
+<p><strong>Question 4.</strong> An object moves with position <span
+class="math inline">s(t)=t^3-6t^2+9t</span> metres. Find its velocity
+and acceleration at <span class="math inline">t=3</span> seconds.
+<em>(Tính vận tốc và gia tốc tại <span
+class="math inline">t=3</span>.)</em></p>
+<p><strong>Question 5.</strong> A projectile has height <span
+class="math inline">h(t)=-5t^2+20t</span> metres. Find its velocity and
+acceleration, and the greatest height. <em>(Tính vận tốc, gia tốc và độ
+cao lớn nhất.)</em></p>
+<p><strong>Exit ticket (3 câu, làm cá nhân trong 3 phút):</strong> 1.
+Đạo hàm cấp hai của <span class="math inline">x^3</span> là: A. <span
+class="math inline">3x^2</span> B. <span class="math inline">6x</span>
+C. <span class="math inline">x</span> D. <span
+class="math inline">6</span>. 2. Nếu <span
+class="math inline">s(t)=5t^2</span> thì gia tốc <span
+class="math inline">a(t)</span> bằng: A. <span
+class="math inline">5</span> B. <span class="math inline">10t</span> C.
+<span class="math inline">10</span> D. <span
+class="math inline">2t</span>. 3. Complete the sentence: “The second
+derivative of the position function is the …………” <em>(Điền từ tiếng Anh
+còn thiếu.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: <span
+class="math inline">f&#39;(x)=4x^3-6x+2</span>; <span
+class="math inline">f&#39;&#39;(x)=12x^2-6</span>; <span
+class="math inline">f&#39;&#39;(1)=6</span>. - Question 2: <span
+class="math inline">f&#39;&#39;(x)=-4\sin(2x)</span>; <span
+class="math inline">g&#39;&#39;(x)=4e^{2x}</span>; <span
+class="math inline">h&#39;&#39;(x)=-\dfrac{1}{x^2}</span> với <span
+class="math inline">x&gt;0</span>. - Question 3: <span
+class="math inline">f&#39;&#39;(x)=6x-6</span>; <span
+class="math inline">f&#39;&#39;(x)=0</span> cho <span
+class="math inline">x=1</span>; <span
+class="math inline">f&#39;&#39;(x)&gt;0</span> khi <span
+class="math inline">x&gt;1</span>. - Question 4: <span
+class="math inline">v(t)=3t^2-12t+9</span>, <span
+class="math inline">v(3)=0</span> m/s; <span
+class="math inline">a(t)=6t-12</span>, <span
+class="math inline">a(3)=6</span> m/s<span
+class="math inline">^2</span>. - Question 5: <span
+class="math inline">v(t)=-10t+20</span> m/s; <span
+class="math inline">a(t)=-10</span> m/s<span
+class="math inline">^2</span>; độ cao lớn nhất khi <span
+class="math inline">v(t)=0</span>, tức <span
+class="math inline">t=2</span> giây, <span
+class="math inline">h(2)=20</span> m.</p>
+<p><strong>Đáp án exit ticket:</strong> 1-B; 2-C; 3: acceleration.</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu chấm theo ý: viết đúng đạo
+hàm cấp một trước khi lấy đạo hàm cấp hai, nhân đủ hệ số hàm hợp ở cả
+hai lần, ghi điều kiện xác định và đơn vị vận tốc, gia tốc. Lỗi chính
+tả, phát âm tiếng Anh nhỏ không trừ điểm toán; chỉ ghi nhận ở cột ngôn
+ngữ của rubric. HS viết đáp án bằng tiếng Việt vẫn được điểm toán đầy đủ
+nếu lập luận đúng, phần thuật ngữ tiếng Anh chấm riêng ở cột ngôn
+ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Lấy đạo hàm hai lần đúng mọi dạng hàm, giải đúng phương trình <span
+class="math inline">f&#39;&#39;(x)=0</span>, giải thích đúng dấu gia
+tốc</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như thiếu đơn vị hoặc điều kiện</td>
+<td>Nhầm <span class="math inline">f&#39;&#39;(x)</span> với đạo hàm cấp
+một, quên hệ số hàm hợp hoặc nhầm gia tốc với vận tốc</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 6 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 4–5 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 4 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Đối chiếu đồ thị quãng đường, vận tốc, gia tốc với kết quả tính,
+không chia sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở GeoGebra, vẽ <span
+class="math inline">s(t)=t^3-6t^2+9t</span>, <span
+class="math inline">v(t)=3t^2-12t+9</span> và <span
+class="math inline">a(t)=6t-12</span> trên cùng hệ trục với <span
+class="math inline">t\ge 0</span>; HS quan sát <span
+class="math inline">a(t)</span> đổi dấu tại <span
+class="math inline">t=2</span>, đúng lúc <span
+class="math inline">v(t)</span> đạt giá trị nhỏ nhất <span
+class="math inline">-3</span> m/s. Chỉ GV thao tác trên máy chiếu; HS dự
+đoán trước, quan sát và ghi kết luận, không cần tài khoản, không nhập
+thông tin cá nhân. Nếu không có thiết bị, thay bằng bảng giá trị <span
+class="math inline">v(t)</span>, <span class="math inline">a(t)</span>
+tại <span class="math inline">t=0;1;2;3;4</span> lập trên bảng.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 11, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương IX. Đạo hàm, Bài 33. Đạo hàm
+cấp hai. - Công văn 5512/BGDĐT-GDTrH về xây dựng kế hoạch bài dạy, Phụ
+lục IV. - Thông tư 02/2025/TT-BGDĐT về khung năng lực số của người học.
+- Chương trình giáo dục phổ thông môn Toán (yêu cầu cần đạt về đạo hàm
+cấp hai và ý nghĩa cơ học của đạo hàm).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng tiết
+học 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai33-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai33-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=11">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 11 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

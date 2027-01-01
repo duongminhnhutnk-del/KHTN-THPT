@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 29. Công thức cộng xác suất — KHBD song ngữ Mức 2 Toán 11</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 11 Bài 29. Công thức cộng xác suất (The Addition Rule of Probability): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=11">Danh mục KHBD song ngữ</a> · Toán 11</p>
+<h1>Bài 29. Công thức cộng xác suất</h1>
+<p class="en">Lesson 29. The Addition Rule of Probability — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai29-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai29-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=11">← Các bài Toán 11</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 29. CÔNG THỨC CỘNG XÁC SUẤT</strong> <em>(Lesson 29. The
+Addition Rule for Probability)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+11 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 11,
+tập 2), Chương VIII. Các quy tắc tính xác suất. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — biến cố hợp, biến cố
+giao, biến cố xung khắc và công thức cộng xác suất cho hai biến cố xung
+khắc. Tiết 2 — công thức cộng xác suất trong trường hợp tổng quát, biến
+cố đối và ứng dụng “ít nhất một”.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Mô tả biến cố hợp <span class="math inline">A\cup B</span> (“<span
+class="math inline">A</span> hoặc <span class="math inline">B</span>”),
+biến cố giao <span class="math inline">A\cap B</span> (“<span
+class="math inline">A</span> và <span class="math inline">B</span>”) và
+biến cố đối <span class="math inline">\overline{A}</span>.<br>• Nhận
+biết hai biến cố xung khắc khi <span class="math inline">A\cap
+B=\varnothing</span>; phân biệt xung khắc với biến cố đối.<br>• Vận dụng
+<span class="math inline">P(A\cup B)=P(A)+P(B)</span> khi <span
+class="math inline">A</span>, <span class="math inline">B</span> xung
+khắc.<br>• Vận dụng công thức tổng quát <span
+class="math inline">P(A\cup B)=P(A)+P(B)-P(A\cap B)</span> và giải thích
+phần giao bị tính hai lần.<br>• Dùng <span
+class="math inline">P(\overline{A})=1-P(A)</span> cho bài toán “ít nhất
+một”.</td>
+<td>• Describe the union <span class="math inline">A\cup B</span>
+(“<span class="math inline">A</span> or <span
+class="math inline">B</span>”), the intersection <span
+class="math inline">A\cap B</span> (“<span class="math inline">A</span>
+and <span class="math inline">B</span>”) and the complement <span
+class="math inline">\overline{A}</span>.<br>• Recognise mutually
+exclusive events when <span class="math inline">A\cap
+B=\varnothing</span>; distinguish them from complementary events.<br>•
+Use <span class="math inline">P(A\cup B)=P(A)+P(B)</span> for mutually
+exclusive events.<br>• Use the general addition rule and explain the
+double-counted intersection.<br>• Use <span
+class="math inline">P(\overline{A})=1-P(A)</span> for “at least one”
+problems.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: kiểm tra <span
+class="math inline">A\cap B</span> trước khi chọn công thức cộng; lập
+luận vì sao phải trừ phần giao.<br>• Mô hình hóa toán học: chuyển tình
+huống câu lạc bộ, rút thẻ, lấy bi thành biến cố và xác suất.<br>• Giải
+quyết vấn đề toán học: chọn đếm trực tiếp, cộng xung khắc, công thức
+tổng quát hay biến cố đối tùy cấu trúc đề.<br>• Giao tiếp toán học:
+trình bày bằng tiếng Việt kèm mẫu câu “The events are mutually exclusive
+because…”.<br>• Sử dụng công cụ, phương tiện học toán: dùng máy tính cầm
+tay rút gọn phân số, kiểm tra kết quả thuộc <span
+class="math inline">[0;1]</span>.</td>
+<td>• Mathematical thinking and reasoning: check <span
+class="math inline">A\cap B</span> before choosing a formula; explain
+why the intersection is subtracted.<br>• Mathematical modelling: turn
+club, card and marble situations into events and probabilities.<br>•
+Problem solving: choose direct counting, the exclusive rule, the general
+rule or the complement.<br>• Mathematical communication: explain in
+Vietnamese with English sentence frames.<br>• Using mathematical tools:
+simplify fractions and check that results lie in <span
+class="math inline">[0;1]</span>.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự
+kiểm tra bằng exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo
+cặp, phân công người đọc đề tiếng Anh, người lập luận tiếng Việt, người
+trình bày.<br>• Giải quyết vấn đề và sáng tạo: tự đặt một cặp biến cố
+xung khắc và một cặp không xung khắc trong cùng phép thử.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term
+cards, check learning with the exit ticket.<br>• Communication and
+collaboration: work in pairs with clear roles — reader, reasoner,
+presenter.<br>• Problem solving and creativity: create one mutually
+exclusive pair and one non-exclusive pair.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi đúng số liệu đếm được, không sửa kết quả cho
+“đẹp”.<br>• Trách nhiệm: hoàn thành phiếu học tập, nộp exit ticket đúng
+thời gian.<br>• Chăm chỉ: luyện đọc thuật ngữ và mẫu câu tiếng Anh trong
+giờ và ở nhà.</td>
+<td>• Honesty: record counted data correctly; do not adjust
+results.<br>• Responsibility: finish the worksheet and hand in the exit
+ticket on time.<br>• Diligence: practise the English terms and sentence
+frames in class and at home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 9 thuật ngữ: event, union, intersection,
+mutually exclusive, complementary event, at least one, favourable
+outcome, sample space, addition rule. Mẫu câu: “<span
+class="math inline">A</span> or <span class="math inline">B</span> means
+<span class="math inline">A\cup B</span>.”; “The events are mutually
+exclusive because they cannot happen together.”; “At least one means the
+complement of none.”</td>
+<td>Students read, write and use 9 key terms: event, union,
+intersection, mutually exclusive, complementary event, at least one,
+favourable outcome, sample space, addition rule, and use the sentence
+frames listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng bảng tính hoặc công cụ mô
+phỏng gieo xúc xắc do GV chiếu để đối chiếu tần suất với xác suất lí
+thuyết.<br>• Giao tiếp và hợp tác trong môi trường số: nộp ảnh chụp
+phiếu qua kênh lớp học nếu nhà trường tổ chức; không đăng thông tin cá
+nhân.<br>• An toàn: không chia sẻ họ tên đầy đủ, số điện thoại, địa chỉ,
+ảnh cá nhân lên các trang công cộng. GV không thu thập dữ liệu cá nhân
+của HS trong bài học này; HS làm bài trên giấy vẫn đạt mục tiêu toán và
+ngôn ngữ, phần năng lực số ghi “chưa quan sát được”.</td>
+<td>• Information and data literacy: compare simulated frequencies with
+theoretical probabilities.<br>• Digital communication and collaboration:
+submit a photo of the worksheet only through the class channel, with no
+personal information.<br>• Safety: do not share personal information on
+public sites. No personal data is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 11 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box, sơ đồ Venn hai tập hợp và đáp án ngắn bằng tiếng Anh; phiếu học tập
+song ngữ in sẵn (Phụ lục 2) và exit ticket; một con xúc xắc lớn, một hộp
+bi màu minh họa; máy chiếu, máy tính và máy tính cầm tay dự phòng; đồng
+hồ bấm giờ hiển thị trên màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), máy tính cầm tay, phiếu học tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu mô phỏng gieo xúc xắc nhiều lần để HS thấy tần suất mặt
+chẵn hoặc mặt lớn hơn <span class="math inline">4</span> tiến gần <span
+class="math inline">\dfrac{2}{3}</span>. HS không cần tài khoản cá nhân,
+không đăng nhập trang lạ, không gửi dữ liệu cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV vẽ sơ đồ Venn và Terminology Box lên bảng theo
+cột phải của các bảng tổ chức thực hiện; mô phỏng thay bằng gieo xúc xắc
+thật theo cặp và cộng dồn kết quả của lớp; phiếu học tập và exit ticket
+vẫn dùng bản giấy.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận tiếng
+Việt, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng Anh
+nhỏ không làm mất điểm toán; điều quan trọng là kiểm tra đúng điều kiện
+xung khắc và lập luận đúng.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Gieo xúc xắc: “lẻ hoặc nhỏ hơn <span
+class="math inline">3</span>”</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Hợp, giao, xung khắc; 2B. Cộng xác suất khi xung khắc</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Nhận biết xung khắc, tính <span class="math inline">P(A\cup
+B)</span></td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Tình huống rút thẻ, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn xung khắc; tình huống hai câu lạc bộ</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Công thức tổng quát; 2B. Biến cố đối, “ít nhất một”</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Công thức tổng quát và biến cố đối</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Khảo sát lớp học, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3
+id="tiết-1-period-1-biến-cố-hợp-giao-xung-khắc-cộng-xác-suất-khi-xung-khắc">TIẾT
+1 (Period 1): Biến cố hợp, giao, xung khắc — cộng xác suất khi xung
+khắc</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS cảm nhận ý nghĩa “hoặc”, “và” của
+hai biến cố qua phép thử gieo xúc xắc; làm quen thuật ngữ event, union,
+intersection.</p>
+<p><strong>b) Nội dung:</strong> Gieo một con xúc xắc cân đối. <span
+class="math inline">A</span>: “số chấm là số lẻ”, <span
+class="math inline">B</span>: “số chấm nhỏ hơn <span
+class="math inline">3</span>”. HS liệt kê kết quả thuận lợi cho <span
+class="math inline">A</span>, <span class="math inline">B</span>, cho
+“<span class="math inline">A</span> hoặc <span
+class="math inline">B</span>” và “<span class="math inline">A</span> và
+<span class="math inline">B</span>”.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp liệt kê đúng <span
+class="math inline">A=\{1;3;5\}</span>, <span
+class="math inline">B=\{1;2\}</span>, “<span
+class="math inline">A</span> hoặc <span class="math inline">B</span>”
+<span class="math inline">=\{1;2;3;5\}</span>, “<span
+class="math inline">A</span> và <span class="math inline">B</span>”
+<span class="math inline">=\{1\}</span> và nhận ra mặt <span
+class="math inline">1</span> thuộc cả hai biến cố.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV gieo xúc
+xắc minh họa, nói tiếng Việt kèm lệnh tiếng Anh: “List the favourable
+outcomes for <span class="math inline">A</span>, for <span
+class="math inline">B</span>, for ‘<span class="math inline">A</span> or
+<span class="math inline">B</span>’ and for ‘<span
+class="math inline">A</span> and <span class="math inline">B</span>’.”
+<em>ICQs:</em> “How many lists do you write?” (HS trả lời: bốn danh
+sách.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, viết các tập kết quả; GV đi quanh lớp, gợi ý song ngữ: “Which
+outcome is in both events?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét. GV chốt: “hoặc” gom cả hai tập, “và” chỉ lấy phần
+chung.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài và kí hiệu <span class="math inline">A\cup B</span>, <span
+class="math inline">A\cap B</span>, dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> event /ɪˈvent/ — biến cố; union
+/ˈjuːniən/ — biến cố hợp; intersection /ˌɪntəˈsekʃn/ — biến cố giao;
+favourable outcome — kết quả thuận lợi.</p>
+<p><strong>Warm-up:</strong> Roll a fair die. <span
+class="math inline">A</span>: “the number is odd”, <span
+class="math inline">B</span>: “the number is less than <span
+class="math inline">3</span>”.</p>
+<p><span class="math inline">A=\{1;3;5\}</span>, <span
+class="math inline">B=\{1;2\}</span>; “<span
+class="math inline">A</span> or <span class="math inline">B</span>”
+<span class="math inline">=\{1;2;3;5\}</span>; “<span
+class="math inline">A</span> and <span class="math inline">B</span>”
+<span class="math inline">=\{1\}</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa biến cố hợp,
+biến cố giao, hai biến cố xung khắc; vận dụng công thức cộng xác suất
+cho hai biến cố xung khắc và mở rộng cho nhiều biến cố đôi một xung
+khắc.</p>
+<p><strong>b) Nội dung:</strong> 2A. Định nghĩa <span
+class="math inline">A\cup B</span>, <span class="math inline">A\cap
+B</span>; <span class="math inline">A</span>, <span
+class="math inline">B</span> xung khắc khi <span
+class="math inline">A\cap B=\varnothing</span>; phân biệt với biến cố
+đối (xung khắc và hợp bằng <span class="math inline">\Omega</span>); ví
+dụ mặt chẵn và mặt lẻ xung khắc nhưng mặt chẵn và mặt nguyên tố không
+xung khắc vì cùng chứa mặt <span class="math inline">2</span>. 2B. Công
+thức <span class="math inline">P(A\cup B)=P(A)+P(B)</span> khi xung
+khắc; ví dụ hộp <span class="math inline">4</span> bi đỏ, <span
+class="math inline">5</span> bi xanh, <span class="math inline">3</span>
+bi vàng, lấy một viên, xác suất đỏ hoặc vàng bằng <span
+class="math inline">\dfrac{7}{12}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa song ngữ; xét đúng
+tính xung khắc của hai cặp biến cố 2A; tính đúng ví dụ bi màu kèm bước
+kiểm tra xung khắc.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide, vẽ sơ đồ Venn
+hai trường hợp giao nhau và rời nhau; giao nhiệm vụ cặp: “Are the events
+mutually exclusive? Give a reason.” <em>ICQs:</em> “What must you check
+first?” (HS: kiểm tra <span class="math inline">A\cap B</span> có rỗng
+không.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút: “mặt chẵn” <span class="math inline">\{2;4;6\}</span> và
+“mặt lẻ” <span class="math inline">\{1;3;5\}</span> xung khắc; “mặt
+chẵn” và “mặt nguyên tố” <span class="math inline">\{2;3;5\}</span>
+không xung khắc vì giao là <span class="math inline">\{2\}</span>. Sau
+đó GV giảng 2B trong 5 phút: khi xung khắc, số kết quả thuận lợi của hợp
+bằng tổng hai số, nên xác suất cộng trực tiếp; HS tính ví dụ bi màu:
+<span class="math inline">P(A)=\dfrac{4}{12}=\dfrac{1}{3}</span>, <span
+class="math inline">P(B)=\dfrac{3}{12}=\dfrac{1}{4}</span>, <span
+class="math inline">P(A\cup
+B)=\dfrac{1}{3}+\dfrac{1}{4}=\dfrac{7}{12}</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why can we add the
+probabilities?” GV chốt lỗi thường gặp: cộng trực tiếp khi chưa kiểm tra
+xung khắc; nhầm xung khắc với biến cố đối.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+định nghĩa và công thức; HS đọc đồng thanh thuật ngữ mutually exclusive
+và mẫu câu “The events are mutually exclusive because they cannot happen
+together.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> mutually exclusive /ˈmjuːtʃuəli
+ɪkˈskluːsɪv/ — xung khắc; sample space — không gian mẫu <span
+class="math inline">\Omega</span>; addition rule — công thức cộng xác
+suất.</p>
+<p><strong>Definitions:</strong> <span class="math inline">A\cup
+B</span>: “<span class="math inline">A</span> or <span
+class="math inline">B</span> occurs”. <span class="math inline">A\cap
+B</span>: “<span class="math inline">A</span> and <span
+class="math inline">B</span> both occur”. <span
+class="math inline">A</span> and <span class="math inline">B</span> are
+mutually exclusive if <span class="math inline">A\cap
+B=\varnothing</span>.</p>
+<p><strong>Addition rule (mutually exclusive):</strong> <span
+class="math inline">P(A\cup B)=P(A)+P(B)</span>.</p>
+<p><strong>Example:</strong> A box has <span
+class="math inline">4</span> red, <span class="math inline">5</span>
+blue and <span class="math inline">3</span> yellow marbles. One marble
+is drawn. <span class="math inline">P(\text{red or
+yellow})=\dfrac{4}{12}+\dfrac{3}{12}=\dfrac{7}{12}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện nhận biết biến cố xung khắc và
+tính xác suất biến cố hợp trong các phép thử xúc xắc, rút thẻ.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: gieo xúc xắc, tính xác suất mặt
+xuất hiện là <span class="math inline">2</span> hoặc <span
+class="math inline">5</span>. Bài 2: hộp có <span
+class="math inline">10</span> thẻ đánh số từ <span
+class="math inline">1</span> đến <span class="math inline">10</span>,
+rút một thẻ, tính xác suất thẻ chia hết cho <span
+class="math inline">3</span> hoặc chia hết cho <span
+class="math inline">5</span> sau khi kiểm tra tính xung khắc của hai
+biến cố (giao rỗng vì không số nào trong <span
+class="math inline">1</span> đến <span class="math inline">10</span>
+chia hết cho cả <span class="math inline">3</span> và <span
+class="math inline">5</span>). Câu mở rộng: xác suất mặt chẵn hoặc mặt
+lớn hơn <span class="math inline">4</span> khi gieo xúc xắc, HS tự phát
+hiện hai biến cố không xung khắc và đếm trực tiếp được <span
+class="math inline">\dfrac{2}{3}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: Bài 1 bằng <span
+class="math inline">\dfrac{1}{6}+\dfrac{1}{6}=\dfrac{1}{3}</span>; Bài 2
+bằng <span
+class="math inline">\dfrac{3}{10}+\dfrac{2}{10}=\dfrac{1}{2}</span>; câu
+mở rộng bằng <span class="math inline">\dfrac{4}{6}=\dfrac{2}{3}</span>
+kèm nhận xét không cộng trực tiếp được.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “Check mutually exclusive first, then calculate.”
+<em>ICQs:</em> “What do you check before adding?” (HS: hai biến cố có
+xung khắc không.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc trình bày đủ ba bước: đặt tên biến cố, kiểm tra
+xung khắc, áp dụng công thức và rút gọn. Cặp xong sớm làm câu mở rộng và
+giải thích vì sao <span
+class="math inline">\dfrac{3}{6}+\dfrac{2}{6}=\dfrac{5}{6}</span> là sai
+(mặt <span class="math inline">6</span> bị tính hai lần).</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Đại diện hai
+cặp trình bày; lớp đối chiếu đáp án trên slide, sửa lỗi nếu có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình ba bước và nhấn mạnh: kết quả xác suất luôn thuộc <span
+class="math inline">[0;1]</span>, lớn hơn <span
+class="math inline">1</span> là dấu hiệu cộng trùng phần giao.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">P(2\text{ or
+}5)=\dfrac{1}{6}+\dfrac{1}{6}=\dfrac{1}{3}</span>.</p></li>
+<li><p>Cards <span class="math inline">1</span> to <span
+class="math inline">10</span>: divisible by <span
+class="math inline">3</span>: <span
+class="math inline">\{3;6;9\}</span>; by <span
+class="math inline">5</span>: <span class="math inline">\{5;10\}</span>;
+mutually exclusive, so <span
+class="math inline">P=\dfrac{3}{10}+\dfrac{2}{10}=\dfrac{1}{2}</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> Even or greater than <span
+class="math inline">4</span>: <span
+class="math inline">\{2;4;5;6\}</span>, <span
+class="math inline">P=\dfrac{4}{6}=\dfrac{2}{3}</span>. Not mutually
+exclusive: <span class="math inline">6</span> is in both events.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng công thức cộng xung khắc
+vào tình huống thực tế; hoàn thành exit ticket Tiết 1; nắm bài về
+nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: một túi có <span
+class="math inline">6</span> viên kẹo vị dâu, <span
+class="math inline">4</span> viên vị cam, <span
+class="math inline">5</span> viên vị chanh; lấy ngẫu nhiên một viên,
+tính xác suất được kẹo vị dâu hoặc vị chanh. Exit ticket 3 câu ở Phụ lục
+2 (phần Tiết 1). Bài về nhà: làm các câu 1–3 của phiếu học tập; học 5
+thuật ngữ đầu trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng <span
+class="math inline">\dfrac{6}{15}+\dfrac{5}{15}=\dfrac{11}{15}</span>;
+mỗi HS nộp exit ticket và ghi bài về nhà.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Solve the problem and state why the events are mutually
+exclusive.” <em>ICQs:</em> “How many sweets are there in total?” (HS:
+<span class="math inline">15</span> viên.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp, đổi vở kiểm tra chéo; GV nhắc một viên kẹo chỉ có một vị nên hai
+biến cố xung khắc.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt đáp án, phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 xử lí trường hợp hai biến cố không
+xung khắc.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> <span class="math inline">6</span>
+strawberry, <span class="math inline">4</span> orange and <span
+class="math inline">5</span> lemon sweets. <span
+class="math inline">P(\text{strawberry or
+lemon})=\dfrac{6}{15}+\dfrac{5}{15}=\dfrac{11}{15}</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first 5
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3
+id="tiết-2-period-2-công-thức-tổng-quát-biến-cố-đối-ít-nhất-một">TIẾT 2
+(Period 2): Công thức tổng quát — biến cố đối — “ít nhất một”</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn điều kiện xung khắc và gặp tình
+huống hai biến cố có phần chung trong đời sống lớp học.</p>
+<p><strong>b) Nội dung:</strong> Kiểm tra nhanh: gieo xúc xắc, “mặt
+<span class="math inline">1</span>” và “mặt <span
+class="math inline">6</span>” có xung khắc không? Tình huống: lớp có
+<span class="math inline">40</span> HS, <span
+class="math inline">18</span> HS tham gia câu lạc bộ Toán, <span
+class="math inline">15</span> HS tham gia câu lạc bộ Tiếng Anh, <span
+class="math inline">7</span> HS tham gia cả hai. Hỏi số HS tham gia ít
+nhất một câu lạc bộ có phải <span class="math inline">18+15=33</span>
+không?</p>
+<p><strong>c) Sản phẩm:</strong> HS trả lời đúng hai biến cố mặt <span
+class="math inline">1</span>, mặt <span class="math inline">6</span>
+xung khắc; nêu được <span class="math inline">33</span> là sai vì <span
+class="math inline">7</span> HS tham gia cả hai bị đếm hai lần, đáp số
+đúng là <span class="math inline">26</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu câu
+hỏi nhanh và tình huống câu lạc bộ; lệnh: “Is <span
+class="math inline">18+15</span> correct? Discuss in pairs.”
+<em>ICQs:</em> “Who is counted twice?” (HS: <span
+class="math inline">7</span> bạn tham gia cả hai câu lạc bộ.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, vẽ sơ đồ Venn nháp; GV gợi ý: “Draw a Venn diagram.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo: số HS tham gia ít nhất một câu lạc bộ là <span
+class="math inline">18+15-7=26</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn dắt:
+trừ phần chung một lần chính là ý tưởng của công thức cộng tổng
+quát.</p>
+</div>
+<div>
+<p><strong>Quick review:</strong> “Face <span
+class="math inline">1</span>” and “face <span
+class="math inline">6</span>” are mutually exclusive.</p>
+<p><strong>Clubs:</strong> <span class="math inline">40</span> students;
+<span class="math inline">18</span> in Maths club, <span
+class="math inline">15</span> in English club, <span
+class="math inline">7</span> in both. In at least one club: <span
+class="math inline">18+15-7=26</span> students.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng công thức cộng tổng quát
+<span class="math inline">P(A\cup B)=P(A)+P(B)-P(A\cap B)</span>; hiểu
+biến cố đối và dùng <span
+class="math inline">P(\overline{A})=1-P(A)</span> cho bài toán “ít nhất
+một”.</p>
+<p><strong>b) Nội dung:</strong> 2A. Công thức tổng quát qua sơ đồ Venn
+và ví dụ câu lạc bộ: xác suất một HS ngẫu nhiên tham gia ít nhất một câu
+lạc bộ bằng <span
+class="math inline">\dfrac{18}{40}+\dfrac{15}{40}-\dfrac{7}{40}=\dfrac{13}{20}</span>;
+kiểm tra lại trường hợp xung khắc khi <span class="math inline">P(A\cap
+B)=0</span>. 2B. Biến cố đối <span
+class="math inline">\overline{A}</span>: <span
+class="math inline">A\cap\overline{A}=\varnothing</span>, <span
+class="math inline">A\cup\overline{A}=\Omega</span>, <span
+class="math inline">P(\overline{A})=1-P(A)</span>; đối của “ít nhất một”
+là “không có nào”; ví dụ gieo hai đồng xu, xác suất ít nhất một mặt ngửa
+bằng <span class="math inline">1-\dfrac{1}{4}=\dfrac{3}{4}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi hai công thức song ngữ; tính
+đúng ví dụ câu lạc bộ và ví dụ hai đồng xu; nêu đúng biến cố đối của “ít
+nhất một mặt ngửa” là “cả hai mặt sấp”.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV vẽ sơ đồ
+Venn, tô màu phần giao, nói tiếng Việt kèm câu tiếng Anh: “The
+intersection is counted twice, so we subtract it once.” <em>ICQs:</em>
+“Why do we subtract <span class="math inline">P(A\cap B)</span>?” (HS:
+phần giao bị tính hai lần.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS tính 2A
+trong 5 phút theo cặp và đối chiếu với cách đếm trực tiếp <span
+class="math inline">\dfrac{26}{40}=\dfrac{13}{20}</span>. Sau đó GV
+giảng 2B trong 5 phút: HS xác định biến cố đối của “ít nhất một mặt
+ngửa”, tính <span class="math inline">P(\text{cả hai mặt
+sấp})=\dfrac{1}{4}</span> rồi suy ra <span
+class="math inline">\dfrac{3}{4}</span>; GV nhấn mạnh biến cố đối phải
+thỏa cả hai điều kiện giao rỗng và hợp bằng <span
+class="math inline">\Omega</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: quên trừ phần giao;
+nhầm đối của “ít nhất một” là “ít nhất một không xảy ra”; nhầm xung khắc
+với đối.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+hai công thức và bảng chọn công thức; HS đọc mẫu câu “At least one means
+the complement of none.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> complementary event /ˌkɒmplɪˈmentri
+ɪˈvent/ — biến cố đối; at least one — ít nhất một; none — không có
+nào.</p>
+<p><strong>General addition rule:</strong> <span
+class="math inline">P(A\cup B)=P(A)+P(B)-P(A\cap B)</span>.</p>
+<p><strong>Example:</strong> <span class="math inline">P(\text{at least
+one
+club})=\dfrac{18}{40}+\dfrac{15}{40}-\dfrac{7}{40}=\dfrac{13}{20}</span>.</p>
+<p><strong>Complement:</strong> <span
+class="math inline">P(\overline{A})=1-P(A)</span>. Two coins: <span
+class="math inline">P(\text{at least one head})=1-P(\text{no
+head})=1-\dfrac{1}{4}=\dfrac{3}{4}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện chọn đúng công thức theo cấu
+trúc đề: tổng quát khi có phần giao, biến cố đối khi gặp “ít nhất
+một”.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: gieo xúc xắc, tính xác suất mặt
+chẵn hoặc mặt nguyên tố. Bài 2: cho <span
+class="math inline">P(A)=0{,}4</span>, <span
+class="math inline">P(B)=0{,}3</span>, <span class="math inline">P(A\cap
+B)=0{,}1</span>, tính <span class="math inline">P(A\cup B)</span> và
+<span class="math inline">P(\overline{A})</span>. Bài 3: hộp có <span
+class="math inline">5</span> bi đỏ, <span class="math inline">3</span>
+bi xanh, lấy ngẫu nhiên <span class="math inline">2</span> viên, tính
+xác suất ít nhất một viên đỏ bằng biến cố đối.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: Bài 1 bằng <span
+class="math inline">\dfrac{3}{6}+\dfrac{3}{6}-\dfrac{1}{6}=\dfrac{5}{6}</span>;
+Bài 2: <span class="math inline">P(A\cup B)=0{,}6</span>, <span
+class="math inline">P(\overline{A})=0{,}6</span>; Bài 3: <span
+class="math inline">1-\dfrac{3}{28}=\dfrac{25}{28}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh: “Choose the rule first: general rule or complement?”
+<em>ICQs:</em> “Which question uses the complement?” (HS: Bài 3, vì có
+cụm “ít nhất một”.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV hỗ trợ Bài 3: biến cố đối là “cả hai viên đều xanh”, số cách
+chọn <span class="math inline">2</span> viên xanh từ <span
+class="math inline">3</span> viên là <span class="math inline">3</span>,
+tổng số cách chọn <span class="math inline">2</span> viên từ <span
+class="math inline">8</span> viên là <span
+class="math inline">28</span>. Nhắc đổi số thập phân dấu phẩy khi trình
+bày tiếng Việt, dấu chấm khi viết tiếng Anh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày ba bài; lớp đối chiếu, đặc biệt lí do trừ <span
+class="math inline">\dfrac{1}{6}</span> ở Bài 1 (mặt <span
+class="math inline">2</span> thuộc cả hai biến cố).</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+bảng chọn công thức: xung khắc thì cộng; có phần giao thì cộng rồi trừ
+giao; “ít nhất một” xét biến cố đối.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p>Even or prime: <span
+class="math inline">\dfrac{3}{6}+\dfrac{3}{6}-\dfrac{1}{6}=\dfrac{5}{6}</span>.</p></li>
+<li><p><span class="math inline">P(A\cup B)=0.4+0.3-0.1=0.6</span>;
+<span class="math inline">P(\overline{A})=1-0.4=0.6</span>.</p></li>
+<li><p>At least one red: <span class="math inline">1-P(\text{both
+blue})=1-\dfrac{3}{28}=\dfrac{25}{28}</span>.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng công thức tổng quát và biến
+cố đối vào số liệu khảo sát lớp học; tự đánh giá qua exit ticket Tiết 2;
+nhận bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: trong lớp <span
+class="math inline">40</span> HS ở Hoạt động 1, tính xác suất một HS
+ngẫu nhiên không tham gia câu lạc bộ nào và giải thích bằng biến cố đối
+của “ít nhất một câu lạc bộ”. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết
+2). Bài về nhà: hoàn thành phiếu học tập câu 4–6, học toàn bộ thuật ngữ
+Phụ lục 1, đọc trước Bài 30. Công thức nhân xác suất cho hai biến cố độc
+lập.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng <span
+class="math inline">1-\dfrac{13}{20}=\dfrac{7}{20}</span> (tức <span
+class="math inline">14</span> HS); mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Use the complement to find the probability of no club.”
+<em>ICQs:</em> “What is the complement of ‘at least one club’?” (HS:
+không tham gia câu lạc bộ nào.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết kết luận một câu tiếng Việt kèm mẫu câu tiếng Anh; GV hỗ trợ
+diễn đạt.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt đáp án, phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết hai tiết bằng ba công thức trọng tâm
+trên bảng.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> <span class="math inline">P(\text{no
+club})=1-P(\text{at least one
+club})=1-\dfrac{13}{20}=\dfrac{7}{20}</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 30 in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>event</td>
+<td>/ɪˈvent/</td>
+<td>biến cố</td>
+<td><span class="math inline">A</span> is an event.</td>
+</tr>
+<tr>
+<td>union</td>
+<td>/ˈjuːniən/</td>
+<td>biến cố hợp</td>
+<td><span class="math inline">A\cup B</span> is the union.</td>
+</tr>
+<tr>
+<td>intersection</td>
+<td>/ˌɪntəˈsekʃn/</td>
+<td>biến cố giao</td>
+<td><span class="math inline">A\cap B</span> is the intersection.</td>
+</tr>
+<tr>
+<td>mutually exclusive</td>
+<td>/ˈmjuːtʃuəli ɪkˈskluːsɪv/</td>
+<td>xung khắc</td>
+<td>The events are mutually exclusive.</td>
+</tr>
+<tr>
+<td>complementary event</td>
+<td>/ˌkɒmplɪˈmentri ɪˈvent/</td>
+<td>biến cố đối</td>
+<td><span class="math inline">\overline{A}</span> is the complementary
+event.</td>
+</tr>
+<tr>
+<td>at least one</td>
+<td>/ət liːst wʌn/</td>
+<td>ít nhất một</td>
+<td>At least one head appears.</td>
+</tr>
+<tr>
+<td>favourable outcome</td>
+<td>/ˈfeɪvərəbl ˈaʊtkʌm/</td>
+<td>kết quả thuận lợi</td>
+<td>There are <span class="math inline">3</span> favourable
+outcomes.</td>
+</tr>
+<tr>
+<td>sample space</td>
+<td>/ˈsɑːmpl speɪs/</td>
+<td>không gian mẫu</td>
+<td>The sample space is <span class="math inline">\Omega</span>.</td>
+</tr>
+<tr>
+<td>addition rule</td>
+<td>/əˈdɪʃn ruːl/</td>
+<td>công thức cộng xác suất</td>
+<td>Use the addition rule.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Check mutually exclusive first.”
+(Kiểm tra xung khắc trước.); “The intersection is counted twice.” (Phần
+giao bị tính hai lần.); “Give a reason for your answer.” (Nêu lí do cho
+đáp án.); “Check your answer with your partner.” (Kiểm tra đáp án với
+bạn cùng cặp.); “Hand in your exit ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 29. Công thức cộng xác suất (Worksheet —
+Lesson 29. The Addition Rule for Probability).</strong> Họ tên HS: …………
+Lớp: ………… <em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng Việt trong
+ngoặc. (Instructions: questions in English, Vietnamese hints in
+brackets.)</em></p>
+<p><strong>Question 1.</strong> A fair die is rolled. Let <span
+class="math inline">A</span> be “the number is odd” and <span
+class="math inline">B</span> be “the number is less than <span
+class="math inline">3</span>”. Describe <span class="math inline">A\cup
+B</span>, <span class="math inline">A\cap B</span> and <span
+class="math inline">\overline{A}</span>, and decide whether <span
+class="math inline">A</span> and <span class="math inline">B</span> are
+mutually exclusive. <em>(Mô tả hợp, giao, biến cố đối; xét tính xung
+khắc.)</em></p>
+<p><strong>Question 2.</strong> A box contains <span
+class="math inline">4</span> red, <span class="math inline">5</span>
+blue and <span class="math inline">3</span> yellow marbles. One marble
+is drawn at random. Find the probability that it is red or yellow.
+<em>(Tính xác suất lấy được bi đỏ hoặc bi vàng.)</em></p>
+<p><strong>Question 3.</strong> A fair die is rolled. Find the
+probability that the number is <span class="math inline">2</span> or
+<span class="math inline">5</span>. <em>(Tính xác suất mặt xuất hiện là
+<span class="math inline">2</span> hoặc <span
+class="math inline">5</span>.)</em></p>
+<p><strong>Question 4.</strong> In a class of <span
+class="math inline">40</span> students, <span
+class="math inline">18</span> join the Maths club, <span
+class="math inline">15</span> join the English club and <span
+class="math inline">7</span> join both. A student is chosen at random.
+Find the probability that the student joins at least one club, and the
+probability that the student joins no club. <em>(Tính xác suất tham gia
+ít nhất một câu lạc bộ và không tham gia câu lạc bộ nào.)</em></p>
+<p><strong>Question 5.</strong> Given <span
+class="math inline">P(A)=0.4</span>, <span
+class="math inline">P(B)=0.3</span> and <span
+class="math inline">P(A\cap B)=0.1</span>, find <span
+class="math inline">P(A\cup B)</span> and <span
+class="math inline">P(\overline{A})</span>. <em>(Tính xác suất biến cố
+hợp và biến cố đối.)</em></p>
+<p><strong>Question 6.</strong> Two fair coins are tossed. Find the
+probability that at least one head appears. Explain using the
+complementary event. <em>(Tính xác suất ít nhất một mặt ngửa, giải thích
+bằng biến cố đối.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Hai biến cố <span class="math inline">A</span>, <span
+class="math inline">B</span> xung khắc khi nào? A. <span
+class="math inline">A\cup B=\Omega</span> B. <span
+class="math inline">A\cap B=\varnothing</span> C. <span
+class="math inline">P(A)=P(B)</span> D. <span
+class="math inline">A=B</span>. 2. Gieo xúc xắc, xác suất mặt <span
+class="math inline">2</span> hoặc mặt <span class="math inline">5</span>
+bằng: A. <span class="math inline">\dfrac{1}{6}</span> B. <span
+class="math inline">\dfrac{1}{3}</span> C. <span
+class="math inline">\dfrac{1}{2}</span> D. <span
+class="math inline">\dfrac{2}{3}</span>. 3. Complete the sentence: “If
+<span class="math inline">A</span> and <span
+class="math inline">B</span> are mutually …………, then <span
+class="math inline">P(A\cup B)=P(A)+P(B)</span>.” <em>(Điền từ tiếng Anh
+còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Cho <span class="math inline">P(A)=0{,}5</span>,
+<span class="math inline">P(B)=0{,}4</span>, <span
+class="math inline">P(A\cap B)=0{,}2</span>. Tính <span
+class="math inline">P(A\cup B)</span>. 2. Biến cố đối của “ít nhất một
+mặt ngửa” khi gieo hai đồng xu là: A. “ít nhất một mặt sấp” B. “cả hai
+mặt sấp” C. “cả hai mặt ngửa” D. “đúng một mặt ngửa”. 3. Write in
+English the complement of “at least one”. <em>(Viết bằng tiếng Anh biến
+cố đối của “ít nhất một”.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: <span
+class="math inline">A=\{1;3;5\}</span>, <span
+class="math inline">B=\{1;2\}</span>; <span class="math inline">A\cup
+B=\{1;2;3;5\}</span>; <span class="math inline">A\cap
+B=\{1\}\ne\varnothing</span> nên không xung khắc; <span
+class="math inline">\overline{A}=\{2;4;6\}</span>. - Question 2: Hai
+biến cố xung khắc; <span
+class="math inline">P=\dfrac{4}{12}+\dfrac{3}{12}=\dfrac{7}{12}</span>.
+- Question 3: <span
+class="math inline">P=\dfrac{1}{6}+\dfrac{1}{6}=\dfrac{1}{3}</span>. -
+Question 4: <span class="math inline">P(\text{ít nhất
+một})=\dfrac{18+15-7}{40}=\dfrac{13}{20}</span>; <span
+class="math inline">P(\text{không câu lạc bộ
+nào})=1-\dfrac{13}{20}=\dfrac{7}{20}</span>. - Question 5: <span
+class="math inline">P(A\cup B)=0{,}4+0{,}3-0{,}1=0{,}6</span>; <span
+class="math inline">P(\overline{A})=1-0{,}4=0{,}6</span>. - Question 6:
+Biến cố đối là “không có mặt ngửa nào”, xác suất <span
+class="math inline">\dfrac{1}{4}</span>; đáp số <span
+class="math inline">1-\dfrac{1}{4}=\dfrac{3}{4}</span>.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-B; 3: exclusive.
+Tiết 2: 1: <span class="math inline">0{,}5+0{,}4-0{,}2=0{,}7</span>;
+2-B; 3: none (no … at all).</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu chấm theo ý: đặt đúng biến
+cố, kiểm tra đúng điều kiện xung khắc hoặc xác định đúng phần giao, áp
+dụng đúng công thức, rút gọn kết quả và kiểm tra thuộc <span
+class="math inline">[0;1]</span>. Lỗi chính tả, phát âm tiếng Anh nhỏ
+không trừ điểm toán; chỉ ghi nhận ở cột ngôn ngữ của rubric. HS viết đáp
+án bằng tiếng Việt vẫn được điểm toán đầy đủ nếu lập luận đúng, phần
+thuật ngữ tiếng Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Chọn đúng công thức trong cả ba tình huống, kiểm tra xung khắc và
+phần giao, kết quả rút gọn đúng</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như quên rút gọn</td>
+<td>Cộng trực tiếp khi chưa kiểm tra xung khắc hoặc nhầm biến cố đối của
+“ít nhất một”</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 7 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 4–6 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 4 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Đối chiếu mô phỏng với xác suất lí thuyết, không chia sẻ thông tin
+cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở công cụ mô phỏng gieo
+xúc xắc hoặc bảng tính có hàm sinh số ngẫu nhiên, gieo thử <span
+class="math inline">600</span> lần và đếm số lần mặt chẵn hoặc mặt lớn
+hơn <span class="math inline">4</span>; tần suất thu được xấp xỉ <span
+class="math inline">\dfrac{2}{3}\approx 0{,}667</span>. Chỉ GV thao tác
+trên máy chiếu; HS dự đoán trước, quan sát và ghi kết luận, không cần
+tài khoản, không nhập thông tin cá nhân. Nếu không có thiết bị, thay
+bằng gieo xúc xắc thật theo cặp và cộng dồn kết quả của lớp.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 11, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương VIII. Các quy tắc tính xác
+suất, Bài 29. Công thức cộng xác suất. - Công văn 5512/BGDĐT-GDTrH về
+xây dựng kế hoạch bài dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về
+khung năng lực số của người học. - Chương trình giáo dục phổ thông môn
+Toán (yêu cầu cần đạt về biến cố hợp, giao, xung khắc, biến cố đối và
+công thức cộng xác suất).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai29-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai29-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=11">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 11 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

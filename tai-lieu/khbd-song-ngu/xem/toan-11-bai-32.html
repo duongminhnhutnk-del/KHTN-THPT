@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 32. Các quy tắc tính đạo hàm — KHBD song ngữ Mức 2 Toán 11</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 11 Bài 32. Các quy tắc tính đạo hàm (Differentiation Rules): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=11">Danh mục KHBD song ngữ</a> · Toán 11</p>
+<h1>Bài 32. Các quy tắc tính đạo hàm</h1>
+<p class="en">Lesson 32. Differentiation Rules — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai32-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai32-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=11">← Các bài Toán 11</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 32. CÁC QUY TẮC TÍNH ĐẠO HÀM</strong> <em>(Lesson 32.
+Rules for Computing Derivatives)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+11 · <strong>Thời lượng:</strong> 3 tiết (3 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 11,
+tập 2), Chương IX. Đạo hàm. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ ba tiết:</strong> Tiết 1 — đạo hàm của một số hàm số
+cơ bản và quy tắc tổng, hiệu, tích, thương. Tiết 2 — đạo hàm hàm lượng
+giác và đạo hàm của hàm hợp. Tiết 3 — đạo hàm hàm mũ, lôgarit và ứng
+dụng: tính <span class="math inline">f&#39;(x_0)</span>, giải phương
+trình đạo hàm, tiếp tuyến, vận tốc.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Thuộc bảng đạo hàm cơ bản: <span
+class="math inline">(x^n)&#39;=nx^{n-1}</span>, <span
+class="math inline">(\sqrt{x})&#39;=\dfrac{1}{2\sqrt{x}}</span>, <span
+class="math inline">\left(\dfrac{1}{x}\right)&#39;=-\dfrac{1}{x^2}</span>,
+<span class="math inline">(\sin x)&#39;=\cos x</span>, <span
+class="math inline">(\cos x)&#39;=-\sin x</span>, <span
+class="math inline">(\tan x)&#39;=\dfrac{1}{\cos^2x}</span>, <span
+class="math inline">(e^x)&#39;=e^x</span>, <span
+class="math inline">(a^x)&#39;=a^x\ln a</span>, <span
+class="math inline">(\ln x)&#39;=\dfrac{1}{x}</span>, <span
+class="math inline">(\log_a x)&#39;=\dfrac{1}{x\ln a}</span> kèm điều
+kiện xác định.<br>• Vận dụng quy tắc tổng, hiệu, tích <span
+class="math inline">(uv)&#39;=u&#39;v+uv&#39;</span>, thương <span
+class="math inline">\left(\dfrac{u}{v}\right)&#39;=\dfrac{u&#39;v-uv&#39;}{v^2}</span>.<br>•
+Vận dụng đạo hàm hàm hợp <span class="math inline">y&#39;=y&#39;_u\cdot
+u&#39;_x</span> cho hàm lượng giác, mũ, lôgarit, căn thức.<br>• Ứng dụng
+tính <span class="math inline">f&#39;(x_0)</span>, giải phương trình
+<span class="math inline">f&#39;(x)=0</span>, viết phương trình tiếp
+tuyến, tính vận tốc tức thời.</td>
+<td>• Recall basic derivatives: <span
+class="math inline">(x^n)&#39;=nx^{n-1}</span>, <span
+class="math inline">(\sqrt{x})&#39;=\dfrac{1}{2\sqrt{x}}</span>, <span
+class="math inline">\left(\dfrac{1}{x}\right)&#39;=-\dfrac{1}{x^2}</span>,
+<span class="math inline">(\sin x)&#39;=\cos x</span>, <span
+class="math inline">(\cos x)&#39;=-\sin x</span>, <span
+class="math inline">(\tan x)&#39;=\dfrac{1}{\cos^2x}</span>, <span
+class="math inline">(e^x)&#39;=e^x</span>, <span
+class="math inline">(a^x)&#39;=a^x\ln a</span>, <span
+class="math inline">(\ln x)&#39;=\dfrac{1}{x}</span>, <span
+class="math inline">(\log_a x)&#39;=\dfrac{1}{x\ln a}</span>, with
+domains.<br>• Use sum, difference, product <span
+class="math inline">(uv)&#39;=u&#39;v+uv&#39;</span> and quotient <span
+class="math inline">\left(\dfrac{u}{v}\right)&#39;=\dfrac{u&#39;v-uv&#39;}{v^2}</span>
+rules.<br>• Use the chain rule <span
+class="math inline">y&#39;=y&#39;_u\cdot u&#39;_x</span> for
+trigonometric, exponential, logarithmic and root functions.<br>• Apply
+derivatives to <span class="math inline">f&#39;(x_0)</span>, equations
+<span class="math inline">f&#39;(x)=0</span>, tangent lines and
+velocity.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: nhận diện cấu trúc hàm số (tổng,
+tích, thương, hàm hợp) trước khi chọn quy tắc; kiểm tra điều kiện xác
+định.<br>• Mô hình hóa toán học: chuyển bài toán vận tốc, tốc độ tăng
+trưởng thành đạo hàm của hàm quãng đường, hàm mũ.<br>• Giải quyết vấn đề
+toán học: rút gọn biểu thức đạo hàm, giải phương trình đạo hàm, tìm điểm
+tiếp tuyến thỏa điều kiện.<br>• Giao tiếp toán học: trình bày bằng tiếng
+Việt kèm mẫu câu “By the product rule,…”.<br>• Sử dụng công cụ, phương
+tiện học toán: dùng máy tính cầm tay kiểm tra giá trị đạo hàm tại một
+điểm, GeoGebra đối chiếu đồ thị tiếp tuyến.</td>
+<td>• Mathematical thinking and reasoning: identify the structure (sum,
+product, quotient, composite) before choosing a rule; check
+domains.<br>• Mathematical modelling: turn velocity and growth problems
+into derivatives.<br>• Problem solving: simplify derivatives, solve
+derivative equations, find tangent points.<br>• Mathematical
+communication: explain in Vietnamese with English sentence frames.<br>•
+Using mathematical tools: check derivative values with a calculator or
+GeoGebra.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự lập bảng đạo hàm song ngữ, ghi thẻ thuật ngữ,
+tự kiểm tra bằng exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo
+cặp, phân công người đọc đề tiếng Anh, người lập luận tiếng Việt, người
+trình bày.<br>• Giải quyết vấn đề và sáng tạo: tự đặt một hàm hợp và
+tính đạo hàm của nó.</td>
+<td>• Autonomy and self-study: build a bilingual derivative table, make
+term cards, check learning with the exit ticket.<br>• Communication and
+collaboration: work in pairs with clear roles — reader, reasoner,
+presenter.<br>• Problem solving and creativity: create a composite
+function and differentiate it.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi đúng từng bước biến đổi, không bỏ qua điều kiện
+xác định.<br>• Trách nhiệm: hoàn thành phiếu học tập, nộp exit ticket
+đúng thời gian.<br>• Chăm chỉ: luyện thuộc bảng đạo hàm và mẫu câu tiếng
+Anh trong giờ và ở nhà.</td>
+<td>• Honesty: show each step and state domains correctly.<br>•
+Responsibility: finish the worksheet and hand in the exit ticket on
+time.<br>• Diligence: memorise the derivative table and practise English
+frames.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: derivative, power rule,
+product rule, quotient rule, chain rule, composite function, exponential
+function, logarithmic function, tangent line, velocity. Mẫu câu: “By the
+product rule, the derivative is…”; “Apply the chain rule with <span
+class="math inline">u=\ldots</span>”; “The derivative at <span
+class="math inline">x_0</span> equals…”</td>
+<td>Students read, write and use 10 key terms: derivative, power rule,
+product rule, quotient rule, chain rule, composite function, exponential
+function, logarithmic function, tangent line, velocity, and use the
+sentence frames listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: quan sát đồ thị hàm số và tiếp
+tuyến trên GeoGebra do GV chiếu, đối chiếu hệ số góc với đạo hàm tính
+bằng quy tắc.<br>• Giao tiếp và hợp tác trong môi trường số: nộp ảnh
+chụp phiếu qua kênh lớp học nếu nhà trường tổ chức; không đăng thông tin
+cá nhân.<br>• An toàn: không chia sẻ họ tên đầy đủ, số điện thoại, địa
+chỉ, ảnh cá nhân lên các trang công cộng. GV không thu thập dữ liệu cá
+nhân của HS trong bài học này; HS làm bài trên giấy vẫn đạt mục tiêu
+toán và ngôn ngữ, phần năng lực số ghi “chưa quan sát được”.</td>
+<td>• Information and data literacy: compare tangent slopes on GeoGebra
+with computed derivatives.<br>• Digital communication and collaboration:
+submit a photo of the worksheet only through the class channel, with no
+personal information.<br>• Safety: do not share personal information on
+public sites. No personal data is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 11 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box, bảng đạo hàm cơ bản song ngữ và đáp án ngắn bằng tiếng Anh; phiếu
+học tập song ngữ in sẵn (Phụ lục 2) và exit ticket từng tiết; máy chiếu,
+máy tính và máy tính cầm tay dự phòng; đồng hồ bấm giờ hiển thị trên màn
+hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu, máy tính cầm tay, phiếu học tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu GeoGebra vẽ đồ thị <span
+class="math inline">y=x^3-2x^2+5x-1</span> và tiếp tuyến tại <span
+class="math inline">x_0=1</span> có hệ số góc <span
+class="math inline">f&#39;(1)=4</span> để HS đối chiếu với kết quả tính
+bằng quy tắc. HS không cần tài khoản cá nhân, không đăng nhập trang lạ,
+không gửi dữ liệu cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV viết bảng đạo hàm và Terminology Box lên bảng
+theo cột phải của các bảng tổ chức thực hiện; kiểm tra giá trị đạo hàm
+bằng máy tính cầm tay qua tỉ số <span
+class="math inline">\dfrac{f(x_0+0{,}001)-f(x_0)}{0{,}001}</span>; phiếu
+học tập và exit ticket vẫn dùng bản giấy.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong ba tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận tiếng
+Việt, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng Anh
+nhỏ không làm mất điểm toán; điều quan trọng là nhận diện đúng cấu trúc
+hàm số và áp dụng đúng quy tắc kèm điều kiện.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Từ định nghĩa đến nhu cầu quy tắc tính nhanh</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Đạo hàm cơ bản; 2B. Tổng, hiệu, tích, thương</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Đa thức, tích và thương</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Tính <span class="math inline">f&#39;(x_0)</span>, exit ticket, giao
+bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn quy tắc tích, thương; hàm <span
+class="math inline">\sin(2x+1)</span></td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Đạo hàm lượng giác; 2B. Hàm hợp</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Hàm hợp lượng giác và căn thức</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Dao động điều hòa, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn hàm hợp; hàm <span class="math inline">e^{3x}</span> và <span
+class="math inline">\ln(x^2+1)</span></td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Đạo hàm mũ, lôgarit; 2B. Ứng dụng tổng hợp</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Phương trình đạo hàm, tiếp tuyến, vận tốc</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Tăng trưởng mũ, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3 id="tiết-1-period-1-đạo-hàm-cơ-bản-tổng-hiệu-tích-thương">TIẾT 1
+(Period 1): Đạo hàm cơ bản — tổng, hiệu, tích, thương</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS thấy tính đạo hàm bằng định nghĩa
+tốn thời gian với hàm phức tạp, từ đó cần các quy tắc tính nhanh; ôn
+<span class="math inline">f&#39;(x)</span> của <span
+class="math inline">x^2</span>.</p>
+<p><strong>b) Nội dung:</strong> Nhắc lại ở Bài 31: <span
+class="math inline">f(x)=x^2</span> có <span
+class="math inline">f&#39;(x)=2x</span>; <span
+class="math inline">f(x)=\dfrac{1}{x}</span> có <span
+class="math inline">f&#39;(1)=-1</span>; <span
+class="math inline">f(x)=\sqrt{x}</span> có <span
+class="math inline">f&#39;(4)=\dfrac{1}{4}</span>. Hỏi: tính đạo hàm của
+<span class="math inline">f(x)=x^3-2x^2+5x-1</span> bằng định nghĩa có
+thuận tiện không?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp nêu được định nghĩa cho kết quả
+đúng nhưng dài; cần bảng đạo hàm cơ bản và quy tắc kết hợp.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu ba
+kết quả đã biết, nói tiếng Việt kèm lệnh tiếng Anh: “Recall the
+derivatives from Lesson 31.” <em>ICQs:</em> “How did we compute them?”
+(HS trả lời: bằng định nghĩa, ba bước.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp về hàm đa thức bậc ba; GV gợi ý: “Is the definition convenient
+here?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo; lớp thống nhất cần quy tắc.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài và thuật ngữ power rule, product rule, quotient rule.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> power rule — quy tắc lũy thừa;
+product rule — quy tắc tích; quotient rule — quy tắc thương.</p>
+<p><strong>Warm-up:</strong> <span
+class="math inline">(x^2)&#39;=2x</span>; <span
+class="math inline">\left(\dfrac{1}{x}\right)&#39;</span> at <span
+class="math inline">x=1</span> is <span class="math inline">-1</span>;
+<span class="math inline">(\sqrt{x})&#39;</span> at <span
+class="math inline">x=4</span> is <span
+class="math inline">\dfrac{1}{4}</span>. We need faster rules.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS thuộc đạo hàm cơ bản của lũy thừa,
+căn, nghịch đảo, hằng số; vận dụng quy tắc tổng, hiệu, tích, thương.</p>
+<p><strong>b) Nội dung:</strong> 2A. <span
+class="math inline">(c)&#39;=0</span>; <span
+class="math inline">(x^n)&#39;=nx^{n-1}</span> với <span
+class="math inline">n\in\mathbb{N}</span>, <span
+class="math inline">n\ge 1</span>; <span
+class="math inline">(\sqrt{x})&#39;=\dfrac{1}{2\sqrt{x}}</span> với
+<span class="math inline">x&gt;0</span>; <span
+class="math inline">\left(\dfrac{1}{x}\right)&#39;=-\dfrac{1}{x^2}</span>
+với <span class="math inline">x\ne 0</span>; <span
+class="math inline">(kx)&#39;=k</span>. Ví dụ: <span
+class="math inline">(x^3-2x^2+5x-1)&#39;=3x^2-4x+5</span>. 2B. <span
+class="math inline">(u\pm v)&#39;=u&#39;\pm v&#39;</span>; <span
+class="math inline">(uv)&#39;=u&#39;v+uv&#39;</span>; <span
+class="math inline">\left(\dfrac{u}{v}\right)&#39;=\dfrac{u&#39;v-uv&#39;}{v^2}</span>
+với <span class="math inline">v\ne 0</span>. Ví dụ: <span
+class="math inline">\left((x^2+1)\cos x\right)&#39;=2x\cos x-(x^2+1)\sin
+x</span> (dùng tạm <span class="math inline">(\cos x)&#39;=-\sin
+x</span>, học kĩ Tiết 2); <span
+class="math inline">\left(\dfrac{2x+1}{x-3}\right)&#39;=\dfrac{2(x-3)-(2x+1)}{(x-3)^2}=-\dfrac{7}{(x-3)^2}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi bảng đạo hàm và ba quy tắc song
+ngữ; tính đúng ví dụ đa thức và ví dụ thương, nêu điều kiện <span
+class="math inline">x\ne 3</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc bảng đạo hàm tiếng Anh trên slide; giao nhiệm vụ
+cặp: “Differentiate <span class="math inline">x^3-2x^2+5x-1</span> term
+by term.” <em>ICQs:</em> “What is the derivative of a constant?” (HS:
+bằng <span class="math inline">0</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, kiểm tra <span
+class="math inline">f&#39;(1)=3-4+5=4</span>. Sau đó GV giảng 2B trong 5
+phút, nhấn mạnh quy tắc tích không phải tích hai đạo hàm, quy tắc thương
+tử số là <span class="math inline">u&#39;v-uv&#39;</span> đúng thứ tự;
+HS tính ví dụ thương theo cặp.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why is <span
+class="math inline">(uv)&#39;</span> not <span
+class="math inline">u&#39;v&#39;</span>?” GV chốt lỗi thường gặp: quên
+giảm số mũ; đảo thứ tự tử số quy tắc thương; quên điều kiện mẫu khác
+<span class="math inline">0</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+bảng đạo hàm và ba quy tắc; HS đọc mẫu câu “By the quotient rule, the
+derivative is…”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> term by term — từng hạng tử;
+constant — hằng số.</p>
+<p><strong>Basic derivatives:</strong> <span
+class="math inline">(c)&#39;=0</span>; <span
+class="math inline">(x^n)&#39;=nx^{n-1}</span>; <span
+class="math inline">(\sqrt{x})&#39;=\dfrac{1}{2\sqrt{x}}</span> (<span
+class="math inline">x&gt;0</span>); <span
+class="math inline">\left(\dfrac{1}{x}\right)&#39;=-\dfrac{1}{x^2}</span>
+(<span class="math inline">x\ne 0</span>).</p>
+<p><strong>Rules:</strong> <span class="math inline">(u\pm
+v)&#39;=u&#39;\pm v&#39;</span>; <span
+class="math inline">(uv)&#39;=u&#39;v+uv&#39;</span>; <span
+class="math inline">\left(\dfrac{u}{v}\right)&#39;=\dfrac{u&#39;v-uv&#39;}{v^2}</span>.</p>
+<p><strong>Examples:</strong> <span
+class="math inline">(x^3-2x^2+5x-1)&#39;=3x^2-4x+5</span>; <span
+class="math inline">\left(\dfrac{2x+1}{x-3}\right)&#39;=-\dfrac{7}{(x-3)^2}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện nhận diện cấu trúc tổng, tích,
+thương và tính đạo hàm, rút gọn kết quả.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: <span
+class="math inline">f(x)=2x^4-3x^2+7x-5</span>. Bài 2: <span
+class="math inline">f(x)=(x^2-1)(x+3)</span>, tính bằng quy tắc tích và
+kiểm tra bằng khai triển. Bài 3: <span
+class="math inline">f(x)=\dfrac{x^2+1}{x-1}</span> kèm điều kiện. Câu mở
+rộng: <span class="math inline">f(x)=x\sqrt{x}</span> với <span
+class="math inline">x&gt;0</span> viết thành <span
+class="math inline">x^{\frac{3}{2}}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: Bài 1: <span
+class="math inline">f&#39;(x)=8x^3-6x+7</span>; Bài 2: <span
+class="math inline">f&#39;(x)=2x(x+3)+(x^2-1)=3x^2+6x-1</span>; Bài 3:
+<span
+class="math inline">f&#39;(x)=\dfrac{2x(x-1)-(x^2+1)}{(x-1)^2}=\dfrac{x^2-2x-1}{(x-1)^2}</span>,
+<span class="math inline">x\ne 1</span>; mở rộng <span
+class="math inline">f&#39;(x)=\dfrac{3}{2}\sqrt{x}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “Identify the structure first: sum, product or
+quotient?” <em>ICQs:</em> “What do you identify before differentiating?”
+(HS: cấu trúc của hàm số.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc Bài 2 kiểm tra hai cách cho cùng kết quả, Bài 3
+ghi điều kiện <span class="math inline">x\ne 1</span>. Cặp xong sớm làm
+câu mở rộng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày ba bài; lớp đối chiếu đáp án trên slide, sửa lỗi rút gọn nếu có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình: nhận diện cấu trúc — chọn quy tắc — tính — rút gọn — ghi điều
+kiện.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">f&#39;(x)=8x^3-6x+7</span>.</p></li>
+<li><p><span
+class="math inline">f&#39;(x)=2x(x+3)+(x^2-1)=3x^2+6x-1</span>.</p></li>
+<li><p><span
+class="math inline">f&#39;(x)=\dfrac{x^2-2x-1}{(x-1)^2}</span>, <span
+class="math inline">x\ne 1</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> <span
+class="math inline">(x\sqrt{x})&#39;=\dfrac{3}{2}\sqrt{x}</span> for
+<span class="math inline">x&gt;0</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính giá trị đạo hàm tại một điểm và
+hiểu ý nghĩa hệ số góc; hoàn thành exit ticket Tiết 1; nắm bài về
+nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: đồ thị <span
+class="math inline">y=x^3-2x^2+5x-1</span>, tính hệ số góc tiếp tuyến
+tại <span class="math inline">x_0=1</span> và viết phương trình tiếp
+tuyến tại điểm đó. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 1). Bài về
+nhà: làm các câu 1–2 của phiếu học tập; học bảng đạo hàm cơ bản và 5
+thuật ngữ đầu trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng <span
+class="math inline">f(1)=3</span>, <span
+class="math inline">f&#39;(1)=4</span>, tiếp tuyến <span
+class="math inline">y=4x-1</span>; mỗi HS nộp exit ticket và ghi bài về
+nhà.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Find the slope and the tangent line at <span
+class="math inline">x_0=1</span>.” <em>ICQs:</em> “What three values do
+you need?” (HS: <span class="math inline">x_0</span>, <span
+class="math inline">f(x_0)</span>, <span
+class="math inline">f&#39;(x_0)</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp, đổi vở kiểm tra chéo; GV chiếu đồ thị và tiếp tuyến đối chiếu nếu
+có thiết bị.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt đáp án, phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học đạo hàm lượng giác và hàm
+hợp.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> <span
+class="math inline">y=x^3-2x^2+5x-1</span> at <span
+class="math inline">x_0=1</span>: <span
+class="math inline">f(1)=3</span>, <span
+class="math inline">f&#39;(1)=4</span>, tangent line <span
+class="math inline">y=4x-1</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–2; learn the basic
+table and first 5 terms (Appendix 1).</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-đạo-hàm-lượng-giác-đạo-hàm-của-hàm-hợp">TIẾT 2
+(Period 2): Đạo hàm lượng giác — đạo hàm của hàm hợp</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn quy tắc tích, thương và gặp hàm
+hợp <span class="math inline">\sin(2x+1)</span> chưa tính được bằng bảng
+cơ bản trực tiếp.</p>
+<p><strong>b) Nội dung:</strong> Tính nhanh đạo hàm của <span
+class="math inline">(x^2+1)(x-2)</span> và <span
+class="math inline">\dfrac{x+1}{x+2}</span>. Hỏi: đạo hàm của <span
+class="math inline">\sin(2x+1)</span> có phải <span
+class="math inline">\cos(2x+1)</span> không?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng <span
+class="math inline">3x^2-4x+1</span> và <span
+class="math inline">\dfrac{1}{(x+2)^2}</span>; dự đoán còn thiếu một hệ
+số khi lấy đạo hàm hàm hợp.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu hai
+bài ôn và câu hỏi hàm hợp; lệnh: “Differentiate the first two functions.
+Then predict the third.” <em>ICQs:</em> “Which rule for each function?”
+(HS: quy tắc tích và quy tắc thương.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS tính theo
+cặp; GV gợi ý kiểm tra bằng tỉ số hiệu tại <span
+class="math inline">x=0</span> với bước nhỏ trên máy tính cầm tay.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo; lớp nhận xét dự đoán <span class="math inline">\cos(2x+1)</span>
+chưa đủ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn dắt:
+cần đạo hàm lượng giác và quy tắc hàm hợp.</p>
+</div>
+<div>
+<p><strong>Quick review:</strong> <span
+class="math inline">\left((x^2+1)(x-2)\right)&#39;=3x^2-4x+1</span>;
+<span
+class="math inline">\left(\dfrac{x+1}{x+2}\right)&#39;=\dfrac{1}{(x+2)^2}</span>.</p>
+<p><strong>Question:</strong> Is <span
+class="math inline">\left(\sin(2x+1)\right)&#39;=\cos(2x+1)</span>?</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS thuộc đạo hàm của <span
+class="math inline">\sin x</span>, <span class="math inline">\cos
+x</span>, <span class="math inline">\tan x</span>, <span
+class="math inline">\cot x</span> kèm điều kiện; vận dụng quy tắc hàm
+hợp <span class="math inline">y&#39;=y&#39;_u\cdot u&#39;_x</span>.</p>
+<p><strong>b) Nội dung:</strong> 2A. <span class="math inline">(\sin
+x)&#39;=\cos x</span>; <span class="math inline">(\cos x)&#39;=-\sin
+x</span>; <span class="math inline">(\tan
+x)&#39;=\dfrac{1}{\cos^2x}</span> với <span class="math inline">\cos
+x\ne 0</span>; <span class="math inline">(\cot
+x)&#39;=-\dfrac{1}{\sin^2x}</span> với <span class="math inline">\sin
+x\ne 0</span>; lưu ý <span class="math inline">x</span> đo bằng radian.
+Ví dụ: <span class="math inline">(x\sin x)&#39;=\sin x+x\cos x</span>.
+2B. Hàm hợp <span class="math inline">y=f(u)</span>, <span
+class="math inline">u=u(x)</span>: <span
+class="math inline">y&#39;=f&#39;(u)\cdot u&#39;(x)</span>; các dạng
+thường dùng: <span class="math inline">(\sin u)&#39;=u&#39;\cos
+u</span>, <span class="math inline">(\cos u)&#39;=-u&#39;\sin u</span>,
+<span
+class="math inline">(\sqrt{u})&#39;=\dfrac{u&#39;}{2\sqrt{u}}</span>,
+<span class="math inline">(u^n)&#39;=nu^{n-1}u&#39;</span>. Ví dụ: <span
+class="math inline">(\sin(2x+1))&#39;=2\cos(2x+1)</span>; <span
+class="math inline">\left(\sqrt{2x+1}\right)&#39;=\dfrac{1}{\sqrt{2x+1}}</span>;
+<span
+class="math inline">\left((x^2+1)^3\right)&#39;=6x(x^2+1)^2</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi bảng lượng giác và quy tắc hàm
+hợp song ngữ; tính đúng ba ví dụ 2B, chỉ rõ hàm trong <span
+class="math inline">u</span> và <span
+class="math inline">u&#39;</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc bảng tiếng Anh trên slide; giao nhiệm vụ cặp:
+“Differentiate <span class="math inline">x\sin x</span> by the product
+rule.” <em>ICQs:</em> “What is the derivative of <span
+class="math inline">\sin x</span>?” (HS: <span class="math inline">\cos
+x</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, chú ý dấu trừ của <span class="math inline">(\cos
+x)&#39;</span> và điều kiện của <span class="math inline">\tan x</span>,
+<span class="math inline">\cot x</span>. Sau đó GV giảng 2B trong 5 phút
+bằng sơ đồ hai lớp hàm: đạo hàm lớp ngoài nhân đạo hàm lớp trong; HS
+tính ba ví dụ, luôn viết rõ <span class="math inline">u</span> và <span
+class="math inline">u&#39;</span> trước khi thay vào.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: quên nhân <span
+class="math inline">u&#39;</span>; nhầm dấu <span
+class="math inline">(\cos u)&#39;</span>; quên điều kiện <span
+class="math inline">u&gt;0</span> với căn thức.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+quy tắc hàm hợp và bốn dạng thường dùng; HS đọc mẫu câu “Apply the chain
+rule with <span class="math inline">u=\ldots</span>”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> chain rule /tʃeɪn ruːl/ — quy tắc
+hàm hợp; composite function — hàm hợp; inner function — hàm trong.</p>
+<p><strong>Trigonometric derivatives:</strong> <span
+class="math inline">(\sin x)&#39;=\cos x</span>; <span
+class="math inline">(\cos x)&#39;=-\sin x</span>; <span
+class="math inline">(\tan x)&#39;=\dfrac{1}{\cos^2x}</span>; <span
+class="math inline">(\cot x)&#39;=-\dfrac{1}{\sin^2x}</span>.</p>
+<p><strong>Chain rule:</strong> <span class="math inline">y=f(u)</span>,
+<span class="math inline">u=u(x)</span> gives <span
+class="math inline">y&#39;=f&#39;(u)\cdot u&#39;(x)</span>. Examples:
+<span class="math inline">(\sin(2x+1))&#39;=2\cos(2x+1)</span>; <span
+class="math inline">\left(\sqrt{2x+1}\right)&#39;=\dfrac{1}{\sqrt{2x+1}}</span>;
+<span
+class="math inline">\left((x^2+1)^3\right)&#39;=6x(x^2+1)^2</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện hàm hợp lượng giác, căn thức
+kết hợp quy tắc tích, thương.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: <span
+class="math inline">f(x)=\cos(3x-1)</span>. Bài 2: <span
+class="math inline">f(x)=\sin^2x</span>. Bài 3: <span
+class="math inline">f(x)=\dfrac{\sin x}{x}</span> với <span
+class="math inline">x\ne 0</span>. Câu mở rộng: <span
+class="math inline">f(x)=\tan(2x)</span> kèm điều kiện.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: Bài 1: <span
+class="math inline">f&#39;(x)=-3\sin(3x-1)</span>; Bài 2: <span
+class="math inline">f&#39;(x)=2\sin x\cos x=\sin 2x</span>; Bài 3: <span
+class="math inline">f&#39;(x)=\dfrac{x\cos x-\sin x}{x^2}</span>; mở
+rộng <span class="math inline">f&#39;(x)=\dfrac{2}{\cos^2(2x)}</span>
+với <span class="math inline">\cos 2x\ne 0</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “Write <span class="math inline">u</span> and <span
+class="math inline">u&#39;</span> before applying the chain rule.”
+<em>ICQs:</em> “What is <span class="math inline">u</span> in Question
+1?” (HS: <span class="math inline">u=3x-1</span>, <span
+class="math inline">u&#39;=3</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV hỗ trợ Bài 2 nhận diện <span class="math inline">\sin^2x=(\sin
+x)^2</span> là hàm hợp lũy thừa, Bài 3 dùng quy tắc thương. Cặp xong sớm
+làm câu mở rộng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày ba bài; lớp đối chiếu đáp án trên slide, sửa lỗi dấu và hệ số nếu
+có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống:
+hàm hợp luôn nhân đạo hàm hàm trong; kết hợp nhiều quy tắc thì xử lí lớp
+ngoài cùng trước.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">f&#39;(x)=-3\sin(3x-1)</span>.</p></li>
+<li><p><span class="math inline">f&#39;(x)=2\sin x\cos x=\sin
+2x</span>.</p></li>
+<li><p><span class="math inline">f&#39;(x)=\dfrac{x\cos x-\sin
+x}{x^2}</span>, <span class="math inline">x\ne 0</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> <span class="math inline">(\tan
+2x)&#39;=\dfrac{2}{\cos^2(2x)}</span>, <span class="math inline">\cos
+2x\ne 0</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng đạo hàm lượng giác vào dao
+động điều hòa; hoàn thành exit ticket Tiết 2; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: li độ của vật dao động
+<span class="math inline">x(t)=5\sin(2t)</span> cm; tính vận tốc <span
+class="math inline">v(t)=x&#39;(t)</span> và vận tốc tại <span
+class="math inline">t=0</span>. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết
+2). Bài về nhà: làm các câu 3–4 của phiếu học tập; học toàn bộ thuật ngữ
+Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng <span
+class="math inline">v(t)=10\cos(2t)</span> cm/s, <span
+class="math inline">v(0)=10</span> cm/s; mỗi HS nộp exit ticket và ghi
+bài về nhà.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Find the velocity function and <span
+class="math inline">v(0)</span>.” <em>ICQs:</em> “What is the inner
+function?” (HS: <span class="math inline">u=2t</span>, <span
+class="math inline">u&#39;=2</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp, đổi vở kiểm tra chéo; GV nhắc đơn vị vận tốc cm/s.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt đáp án, phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 3 học đạo hàm mũ, lôgarit và ứng dụng
+tổng hợp.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> <span
+class="math inline">x(t)=5\sin(2t)</span> cm, <span
+class="math inline">v(t)=10\cos(2t)</span> cm/s, <span
+class="math inline">v(0)=10</span> cm/s.</p>
+<p><strong>Homework:</strong> Worksheet Questions 3–4; learn all terms
+in Appendix 1.</p>
+</div>
+</div>
+<h3 id="tiết-3-period-3-đạo-hàm-mũ-lôgarit-ứng-dụng-tổng-hợp">TIẾT 3
+(Period 3): Đạo hàm mũ, lôgarit — ứng dụng tổng hợp</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-2">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn quy tắc hàm hợp và gặp hàm mũ,
+lôgarit của hàm hợp.</p>
+<p><strong>b) Nội dung:</strong> Tính nhanh đạo hàm của <span
+class="math inline">\sin(3x)</span> và <span
+class="math inline">(2x+1)^4</span>. Hỏi: đạo hàm của <span
+class="math inline">e^{3x}</span> và <span
+class="math inline">\ln(x^2+1)</span> tính thế nào?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng <span
+class="math inline">3\cos(3x)</span> và <span
+class="math inline">8(2x+1)^3</span>; dự đoán vẫn dùng hàm hợp với đạo
+hàm cơ bản của <span class="math inline">e^x</span>, <span
+class="math inline">\ln x</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu hai
+bài ôn và câu hỏi mới; lệnh: “Differentiate the first two functions.
+Then predict the next two.” <em>ICQs:</em> “Which rule did you use?”
+(HS: quy tắc hàm hợp.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS tính theo
+cặp; GV gợi ý: “What are the derivatives of <span
+class="math inline">e^x</span> and <span class="math inline">\ln
+x</span>?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo; lớp thống nhất cần bảng đạo hàm mũ, lôgarit.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ exponential function, logarithmic function và nội dung
+tiết.</p>
+</div>
+<div>
+<p><strong>Quick review:</strong> <span class="math inline">(\sin
+3x)&#39;=3\cos 3x</span>; <span
+class="math inline">\left((2x+1)^4\right)&#39;=8(2x+1)^3</span>.</p>
+<p><strong>Question:</strong> How do we differentiate <span
+class="math inline">e^{3x}</span> and <span
+class="math inline">\ln(x^2+1)</span>?</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-2">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS thuộc đạo hàm hàm mũ, lôgarit kèm
+điều kiện và dạng hàm hợp; vận dụng tổng hợp tính <span
+class="math inline">f&#39;(x_0)</span>, giải phương trình đạo hàm.</p>
+<p><strong>b) Nội dung:</strong> 2A. <span
+class="math inline">(e^x)&#39;=e^x</span>; <span
+class="math inline">(a^x)&#39;=a^x\ln a</span> với <span
+class="math inline">a&gt;0</span>, <span class="math inline">a\ne
+1</span>; <span class="math inline">(\ln x)&#39;=\dfrac{1}{x}</span> với
+<span class="math inline">x&gt;0</span>; <span
+class="math inline">(\log_a x)&#39;=\dfrac{1}{x\ln a}</span> với <span
+class="math inline">x&gt;0</span>. Dạng hợp: <span
+class="math inline">(e^u)&#39;=u&#39;e^u</span>; <span
+class="math inline">(a^u)&#39;=u&#39;a^u\ln a</span>; <span
+class="math inline">(\ln u)&#39;=\dfrac{u&#39;}{u}</span> với <span
+class="math inline">u&gt;0</span>. Ví dụ: <span
+class="math inline">(e^{3x})&#39;=3e^{3x}</span>; <span
+class="math inline">\left(\ln(x^2+1)\right)&#39;=\dfrac{2x}{x^2+1}</span>;
+<span class="math inline">(xe^x)&#39;=(x+1)e^x</span>. 2B. Ứng dụng:
+giải <span class="math inline">f&#39;(x)=0</span> với <span
+class="math inline">f(x)=x^3-3x</span> được <span
+class="math inline">x=\pm 1</span>; tính <span
+class="math inline">f&#39;(0)</span> với <span
+class="math inline">f(x)=e^{2x}+\sin x</span> được <span
+class="math inline">2+1=3</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi bảng mũ, lôgarit và dạng hợp
+song ngữ; tính đúng ba ví dụ 2A và hai ứng dụng 2B kèm điều kiện.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc bảng tiếng Anh trên slide; giao nhiệm vụ cặp:
+“Differentiate <span class="math inline">e^{3x}</span> and <span
+class="math inline">\ln(x^2+1)</span>.” <em>ICQs:</em> “What is <span
+class="math inline">u&#39;</span> in each case?” (HS: <span
+class="math inline">3</span> và <span
+class="math inline">2x</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, chú ý <span class="math inline">(\ln u)&#39;</span> cần
+<span class="math inline">u&gt;0</span> và <span
+class="math inline">(a^x)&#39;</span> có thêm <span
+class="math inline">\ln a</span>. Sau đó GV giảng 2B trong 5 phút: HS
+giải <span class="math inline">3x^2-3=0</span> và tính <span
+class="math inline">f&#39;(0)</span>, nhận xét nghiệm của <span
+class="math inline">f&#39;(x)=0</span> là hoành độ điểm tiếp tuyến
+ngang.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: quên <span
+class="math inline">\ln a</span> với <span
+class="math inline">a^x</span>; quên nhân <span
+class="math inline">u&#39;</span>; quên điều kiện <span
+class="math inline">x&gt;0</span> của lôgarit.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+toàn bộ bảng đạo hàm của bài; HS đọc mẫu câu “By the chain rule, the
+derivative is…”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> exponential function — hàm mũ;
+logarithmic function — hàm lôgarit.</p>
+<p><strong>Exponential and logarithmic derivatives:</strong> <span
+class="math inline">(e^x)&#39;=e^x</span>; <span
+class="math inline">(a^x)&#39;=a^x\ln a</span>; <span
+class="math inline">(\ln x)&#39;=\dfrac{1}{x}</span> (<span
+class="math inline">x&gt;0</span>); <span class="math inline">(\log_a
+x)&#39;=\dfrac{1}{x\ln a}</span> (<span
+class="math inline">x&gt;0</span>).</p>
+<p><strong>Composite forms:</strong> <span
+class="math inline">(e^u)&#39;=u&#39;e^u</span>; <span
+class="math inline">(\ln u)&#39;=\dfrac{u&#39;}{u}</span>. Examples:
+<span class="math inline">(e^{3x})&#39;=3e^{3x}</span>; <span
+class="math inline">\left(\ln(x^2+1)\right)&#39;=\dfrac{2x}{x^2+1}</span>;
+<span class="math inline">(xe^x)&#39;=(x+1)e^x</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-2">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tổng hợp: đạo hàm mũ, lôgarit
+hàm hợp, phương trình đạo hàm, tiếp tuyến và vận tốc.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: <span
+class="math inline">f(x)=2^x+\ln(2x+1)</span>, tính <span
+class="math inline">f&#39;(x)</span> kèm điều kiện. Bài 2: <span
+class="math inline">f(x)=x^3-3x^2+2</span>, giải <span
+class="math inline">f&#39;(x)=0</span>. Bài 3: viết phương trình tiếp
+tuyến của <span class="math inline">y=e^x</span> tại <span
+class="math inline">x_0=0</span>. Câu mở rộng: vật chuyển động <span
+class="math inline">s(t)=t^3-6t^2+9t</span>, tìm thời điểm vận tốc bằng
+<span class="math inline">0</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: Bài 1: <span
+class="math inline">f&#39;(x)=2^x\ln 2+\dfrac{2}{2x+1}</span>, <span
+class="math inline">x&gt;-\dfrac{1}{2}</span>; Bài 2: <span
+class="math inline">f&#39;(x)=3x^2-6x=0</span> cho <span
+class="math inline">x=0</span> hoặc <span
+class="math inline">x=2</span>; Bài 3: <span
+class="math inline">f(0)=1</span>, <span
+class="math inline">f&#39;(0)=1</span>, tiếp tuyến <span
+class="math inline">y=x+1</span>; mở rộng <span
+class="math inline">v(t)=3t^2-12t+9=0</span> cho <span
+class="math inline">t=1</span> hoặc <span class="math inline">t=3</span>
+giây.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “State the domain before differentiating.”
+<em>ICQs:</em> “What is the domain in Question 1?” (HS: <span
+class="math inline">x&gt;-\dfrac{1}{2}</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV hỗ trợ Bài 2 đặt nhân tử <span
+class="math inline">3x(x-2)</span>, Bài 3 nhớ ba yếu tố của tiếp tuyến.
+Cặp xong sớm làm câu mở rộng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày ba bài; lớp đối chiếu đáp án trên slide, sửa lỗi điều kiện và hệ số
+nếu có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+toàn bài: bảng cơ bản — tổng, tích, thương — hàm hợp — ứng dụng; nhấn
+mạnh kiểm tra điều kiện và rút gọn.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">f&#39;(x)=2^x\ln
+2+\dfrac{2}{2x+1}</span>, <span
+class="math inline">x&gt;-\dfrac{1}{2}</span>.</p></li>
+<li><p><span class="math inline">f&#39;(x)=3x^2-6x=0</span> gives <span
+class="math inline">x=0</span> or <span
+class="math inline">x=2</span>.</p></li>
+<li><p><span class="math inline">y=e^x</span> at <span
+class="math inline">x_0=0</span>: tangent line <span
+class="math inline">y=x+1</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> <span
+class="math inline">v(t)=3t^2-12t+9=0</span> gives <span
+class="math inline">t=1</span> or <span class="math inline">t=3</span>
+seconds.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-2">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng đạo hàm hàm mũ vào tốc độ
+tăng trưởng; tự đánh giá qua exit ticket Tiết 3; nhận bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: số lượng vi khuẩn sau <span
+class="math inline">t</span> giờ là <span
+class="math inline">N(t)=1000e^{0{,}2t}</span>; tính tốc độ tăng tại
+<span class="math inline">t=0</span> và giải thích ý nghĩa. Exit ticket
+3 câu ở Phụ lục 2 (phần Tiết 3). Bài về nhà: hoàn thành phiếu học tập
+câu 5–6, học thuộc toàn bộ bảng đạo hàm, đọc trước Bài 33. Đạo hàm cấp
+hai.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng <span
+class="math inline">N&#39;(t)=200e^{0{,}2t}</span>, <span
+class="math inline">N&#39;(0)=200</span> vi khuẩn/giờ; mỗi HS nộp exit
+ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Find the growth rate at <span
+class="math inline">t=0</span> and explain its meaning.” <em>ICQs:</em>
+“What is the unit of <span class="math inline">N&#39;(0)</span>?” (HS:
+vi khuẩn trên giờ.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết kết luận một câu tiếng Việt kèm mẫu câu tiếng Anh; GV hỗ trợ
+diễn đạt.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt đáp án, phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết ba tiết bằng bảng đạo hàm hoàn chỉnh
+trên bảng.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> <span
+class="math inline">N(t)=1000e^{0.2t}</span>, <span
+class="math inline">N&#39;(t)=200e^{0.2t}</span>, <span
+class="math inline">N&#39;(0)=200</span> bacteria per hour.</p>
+<p><strong>Homework:</strong> Worksheet Questions 5–6; memorise the full
+derivative table; read Lesson 33 in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>derivative</td>
+<td>/dɪˈrɪvətɪv/</td>
+<td>đạo hàm</td>
+<td>Find the derivative.</td>
+</tr>
+<tr>
+<td>power rule</td>
+<td>/ˈpaʊə(r) ruːl/</td>
+<td>quy tắc lũy thừa</td>
+<td>By the power rule, <span
+class="math inline">(x^3)&#39;=3x^2</span>.</td>
+</tr>
+<tr>
+<td>product rule</td>
+<td>/ˈprɒdʌkt ruːl/</td>
+<td>quy tắc tích</td>
+<td>Use the product rule.</td>
+</tr>
+<tr>
+<td>quotient rule</td>
+<td>/ˈkwəʊʃnt ruːl/</td>
+<td>quy tắc thương</td>
+<td>Use the quotient rule.</td>
+</tr>
+<tr>
+<td>chain rule</td>
+<td>/tʃeɪn ruːl/</td>
+<td>quy tắc hàm hợp</td>
+<td>Apply the chain rule.</td>
+</tr>
+<tr>
+<td>composite function</td>
+<td>/ˈkɒmpəzɪt ˈfʌŋkʃn/</td>
+<td>hàm hợp</td>
+<td><span class="math inline">\sin(2x+1)</span> is a composite
+function.</td>
+</tr>
+<tr>
+<td>exponential function</td>
+<td>/ˌekspəˈnenʃl ˈfʌŋkʃn/</td>
+<td>hàm mũ</td>
+<td><span class="math inline">e^x</span> is an exponential
+function.</td>
+</tr>
+<tr>
+<td>logarithmic function</td>
+<td>/ˌlɒɡəˈrɪðmɪk ˈfʌŋkʃn/</td>
+<td>hàm lôgarit</td>
+<td><span class="math inline">\ln x</span> is a logarithmic
+function.</td>
+</tr>
+<tr>
+<td>tangent line</td>
+<td>/ˈtændʒənt laɪn/</td>
+<td>tiếp tuyến</td>
+<td>The tangent line is <span class="math inline">y=x+1</span>.</td>
+</tr>
+<tr>
+<td>velocity</td>
+<td>/vəˈlɒsəti/</td>
+<td>vận tốc</td>
+<td>The velocity is <span class="math inline">10</span> cm/s.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Identify the structure first.”
+(Nhận diện cấu trúc trước.); “Write <span class="math inline">u</span>
+and <span class="math inline">u&#39;</span> before applying the chain
+rule.” (Viết <span class="math inline">u</span> và <span
+class="math inline">u&#39;</span> trước khi dùng quy tắc hàm hợp.);
+“State the domain.” (Nêu tập xác định.); “Check your answer with your
+partner.” (Kiểm tra đáp án với bạn cùng cặp.); “Hand in your exit
+ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 32. Các quy tắc tính đạo hàm (Worksheet —
+Lesson 32. Rules for Computing Derivatives).</strong> Họ tên HS: …………
+Lớp: ………… <em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng Việt trong
+ngoặc. (Instructions: questions in English, Vietnamese hints in
+brackets.)</em></p>
+<p><strong>Question 1.</strong> Differentiate <span
+class="math inline">f(x)=x^3-2x^2+5x-1</span> and find <span
+class="math inline">f&#39;(1)</span>. <em>(Tính đạo hàm và giá trị tại
+<span class="math inline">x_0=1</span>.)</em></p>
+<p><strong>Question 2.</strong> Differentiate <span
+class="math inline">f(x)=\dfrac{2x+1}{x-3}</span> and <span
+class="math inline">g(x)=(x^2-1)(x+3)</span>. State any domain
+restrictions. <em>(Tính đạo hàm bằng quy tắc thương và quy tắc tích, nêu
+điều kiện.)</em></p>
+<p><strong>Question 3.</strong> Differentiate <span
+class="math inline">f(x)=\sin(2x+1)</span>, <span
+class="math inline">g(x)=\cos(3x-1)</span> and <span
+class="math inline">h(x)=\sin^2x</span>. <em>(Tính đạo hàm hàm hợp lượng
+giác.)</em></p>
+<p><strong>Question 4.</strong> Differentiate <span
+class="math inline">f(x)=\sqrt{2x+1}</span> and <span
+class="math inline">g(x)=(x^2+1)^3</span>. <em>(Tính đạo hàm hàm hợp căn
+thức và lũy thừa.)</em></p>
+<p><strong>Question 5.</strong> Differentiate <span
+class="math inline">f(x)=e^{3x}</span>, <span
+class="math inline">g(x)=\ln(x^2+1)</span> and <span
+class="math inline">h(x)=xe^x</span>. <em>(Tính đạo hàm hàm mũ, lôgarit
+và tích.)</em></p>
+<p><strong>Question 6.</strong> For <span
+class="math inline">f(x)=x^3-3x^2+2</span>, solve <span
+class="math inline">f&#39;(x)=0</span>. Then write the equation of the
+tangent line to <span class="math inline">y=e^x</span> at <span
+class="math inline">x_0=0</span>. <em>(Giải phương trình đạo hàm; viết
+phương trình tiếp tuyến.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Đạo hàm của <span class="math inline">x^4</span> là:
+A. <span class="math inline">x^3</span> B. <span
+class="math inline">4x^3</span> C. <span class="math inline">4x^4</span>
+D. <span class="math inline">\dfrac{x^5}{5}</span>. 2. <span
+class="math inline">(uv)&#39;</span> bằng: A. <span
+class="math inline">u&#39;v&#39;</span> B. <span
+class="math inline">u&#39;v+uv&#39;</span> C. <span
+class="math inline">u&#39;v-uv&#39;</span> D. <span
+class="math inline">\dfrac{u&#39;}{v&#39;}</span>. 3. Complete the
+sentence: “By the ………… rule, <span
+class="math inline">\left(\dfrac{u}{v}\right)&#39;=\dfrac{u&#39;v-uv&#39;}{v^2}</span>.”
+<em>(Điền từ tiếng Anh còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Đạo hàm của <span
+class="math inline">\sin(2x+1)</span> là: A. <span
+class="math inline">\cos(2x+1)</span> B. <span
+class="math inline">2\cos(2x+1)</span> C. <span
+class="math inline">-2\cos(2x+1)</span> D. <span
+class="math inline">2\sin(2x+1)</span>. 2. Đạo hàm của <span
+class="math inline">\cos x</span> là: A. <span class="math inline">\sin
+x</span> B. <span class="math inline">-\sin x</span> C. <span
+class="math inline">\dfrac{1}{\cos^2x}</span> D. <span
+class="math inline">-\cos x</span>. 3. Write in English: “quy tắc hàm
+hợp”. <em>(Viết thuật ngữ bằng tiếng Anh.)</em></p>
+<p><strong>Exit ticket — Tiết 3 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Đạo hàm của <span class="math inline">e^{3x}</span>
+là: A. <span class="math inline">e^{3x}</span> B. <span
+class="math inline">3e^{3x}</span> C. <span
+class="math inline">3xe^{3x}</span> D. <span
+class="math inline">e^{3x}\ln 3</span>. 2. Đạo hàm của <span
+class="math inline">\ln(x^2+1)</span> là: A. <span
+class="math inline">\dfrac{1}{x^2+1}</span> B. <span
+class="math inline">\dfrac{2x}{x^2+1}</span> C. <span
+class="math inline">\dfrac{x}{x^2+1}</span> D. <span
+class="math inline">2x\ln(x^2+1)</span>. 3. Complete the sentence: “The
+derivative of <span class="math inline">2^x</span> is <span
+class="math inline">2^x</span> ………… <span class="math inline">\ln
+2</span>.” <em>(Điền kí hiệu hoặc từ tiếng Anh còn thiếu.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: <span
+class="math inline">f&#39;(x)=3x^2-4x+5</span>; <span
+class="math inline">f&#39;(1)=4</span>. - Question 2: <span
+class="math inline">f&#39;(x)=-\dfrac{7}{(x-3)^2}</span>, <span
+class="math inline">x\ne 3</span>; <span
+class="math inline">g&#39;(x)=2x(x+3)+(x^2-1)=3x^2+6x-1</span>. -
+Question 3: <span class="math inline">f&#39;(x)=2\cos(2x+1)</span>;
+<span class="math inline">g&#39;(x)=-3\sin(3x-1)</span>; <span
+class="math inline">h&#39;(x)=2\sin x\cos x=\sin 2x</span>. - Question
+4: <span class="math inline">f&#39;(x)=\dfrac{1}{\sqrt{2x+1}}</span>,
+<span class="math inline">x&gt;-\dfrac{1}{2}</span>; <span
+class="math inline">g&#39;(x)=6x(x^2+1)^2</span>. - Question 5: <span
+class="math inline">f&#39;(x)=3e^{3x}</span>; <span
+class="math inline">g&#39;(x)=\dfrac{2x}{x^2+1}</span>; <span
+class="math inline">h&#39;(x)=(x+1)e^x</span>. - Question 6: <span
+class="math inline">f&#39;(x)=3x^2-6x=0</span> cho <span
+class="math inline">x=0</span> hoặc <span
+class="math inline">x=2</span>; tiếp tuyến của <span
+class="math inline">y=e^x</span> tại <span
+class="math inline">x_0=0</span> là <span
+class="math inline">y=x+1</span>.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-B; 3: quotient.
+Tiết 2: 1-B; 2-B; 3: chain rule. Tiết 3: 1-B; 2-B; 3: <span
+class="math inline">\times</span> (times).</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu chấm theo ý: nhận diện đúng
+cấu trúc, chọn đúng quy tắc, nhân đủ đạo hàm hàm trong với hàm hợp, rút
+gọn kết quả và ghi điều kiện xác định. Lỗi chính tả, phát âm tiếng Anh
+nhỏ không trừ điểm toán; chỉ ghi nhận ở cột ngôn ngữ của rubric. HS viết
+đáp án bằng tiếng Việt vẫn được điểm toán đầy đủ nếu lập luận đúng, phần
+thuật ngữ tiếng Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Chọn đúng quy tắc cho mọi cấu trúc, hàm hợp nhân đủ <span
+class="math inline">u&#39;</span>, kết quả rút gọn và điều kiện đầy
+đủ</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như thiếu điều kiện hoặc chưa rút
+gọn</td>
+<td>Nhầm <span class="math inline">(uv)&#39;=u&#39;v&#39;</span>, quên
+nhân <span class="math inline">u&#39;</span> hoặc quên <span
+class="math inline">\ln a</span> với <span
+class="math inline">a^x</span></td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Đối chiếu đồ thị, tiếp tuyến trên công cụ số với kết quả tính, không
+chia sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở GeoGebra, vẽ đồ thị
+<span class="math inline">y=x^3-2x^2+5x-1</span>, đặt điểm tại <span
+class="math inline">x_0=1</span> và vẽ tiếp tuyến; hệ số góc hiển thị
+bằng <span class="math inline">4</span>, khớp <span
+class="math inline">f&#39;(1)=4</span> tính bằng quy tắc, tiếp tuyến là
+<span class="math inline">y=4x-1</span>. Chỉ GV thao tác trên máy chiếu;
+HS dự đoán trước, quan sát và ghi kết luận, không cần tài khoản, không
+nhập thông tin cá nhân. Nếu không có thiết bị, thay bằng kiểm tra tỉ số
+<span class="math inline">\dfrac{f(1{,}001)-f(1)}{0{,}001}\approx
+4</span> trên máy tính cầm tay.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 11, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương IX. Đạo hàm, Bài 32. Các quy
+tắc tính đạo hàm. - Công văn 5512/BGDĐT-GDTrH về xây dựng kế hoạch bài
+dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về khung năng lực số của
+người học. - Chương trình giáo dục phổ thông môn Toán (yêu cầu cần đạt
+về các quy tắc tính đạo hàm và đạo hàm của hàm hợp).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai32-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai32-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=11">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 11 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

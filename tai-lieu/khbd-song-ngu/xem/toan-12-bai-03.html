@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 3. Đường tiệm cận của đồ thị hàm số — KHBD song ngữ Mức 2 Toán 12</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 12 Bài 3. Đường tiệm cận của đồ thị hàm số (Asymptotes of a Graph): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=12">Danh mục KHBD song ngữ</a> · Toán 12</p>
+<h1>Bài 3. Đường tiệm cận của đồ thị hàm số</h1>
+<p class="en">Lesson 3. Asymptotes of a Graph — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai03-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai03-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=12">← Các bài Toán 12</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 3. ĐƯỜNG TIỆM CẬN CỦA ĐỒ THỊ HÀM SỐ</strong> <em>(Lesson
+3. Asymptotes of the Graph of a Function)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+12 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 12,
+tập 1), Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số. Theo
+Phụ lục IV Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ các tiết:</strong> Tiết 1 — đường tiệm cận ngang và
+đường tiệm cận đứng qua giới hạn. Tiết 2 — đường tiệm cận xiên bằng phép
+chia đa thức, trường hợp hai tiệm cận ngang và vận dụng tổng hợp.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh. GV đánh giá riêng ba mặt toán học, ngôn ngữ và năng lực
+số theo rubric ở Phụ lục 3, không trừ điểm toán vì lỗi tiếng Anh
+nhỏ.</p>
+<div class="line-block">Thành phần | Nội dung Tiếng Việt | Nội dung
+Tiếng Anh |</div>
+<p>|—|—|—|</p>
+<div class="line-block">Kiến thức (Knowledge) | • Nêu được định nghĩa
+đường tiệm cận ngang, đường tiệm cận đứng, đường tiệm cận xiên bằng ngôn
+ngữ giới hạn; • Tìm được tiệm cận ngang bằng giới hạn khi <span
+class="math inline">x\to +\infty</span> và <span
+class="math inline">x\to -\infty</span> xét riêng hai phía; • Tìm được
+tiệm cận đứng bằng giới hạn một phía, kể cả trường hợp tử và mẫu cùng
+bằng <span class="math inline">0</span> phải rút gọn rồi xét giới hạn; •
+Tìm được tiệm cận xiên của hàm phân thức bằng phép chia đa thức khi bậc
+tử lớn hơn bậc mẫu đúng một bậc; • Nhận biết nhanh tiệm cận của hàm phân
+thức theo quan hệ bậc của tử và mẫu; • Giải thích được ý nghĩa của tiệm
+cận ngang trong tình huống thực tiễn. | • Define horizontal, vertical
+and oblique asymptotes using limits; • Find horizontal asymptotes from
+limits at <span class="math inline">+\infty</span> and <span
+class="math inline">-\infty</span> separately; • Find vertical
+asymptotes from one-sided limits, including the case where numerator and
+denominator both vanish; • Find oblique asymptotes by polynomial
+division; • Recognise asymptotes of rational functions from the degrees;
+• Interpret a horizontal asymptote in a real situation. |</div>
+<div class="line-block">Năng lực Toán học (Mathematical competencies) |
+• Tư duy và lập luận toán học: suy luận từ giới hạn ra phương trình
+đường tiệm cận và bác bỏ khẳng định cứ mẫu bằng <span
+class="math inline">0</span> là có tiệm cận đứng; • Mô hình hóa toán
+học: mô tả một đại lượng tiến về mức ổn định bằng tiệm cận ngang; • Giải
+quyết vấn đề toán học: chọn cách tính giới hạn phù hợp, rút gọn nhân tử
+chung, chia đa thức; • Giao tiếp toán học: trình bày kết luận bằng tiếng
+Việt kèm thuật ngữ và mẫu câu tiếng Anh; • Sử dụng công cụ, phương tiện
+học toán: dùng GeoGebra kiểm chứng dáng điệu đồ thị gần đường tiệm cận.
+| • Mathematical thinking and reasoning: infer asymptote equations from
+limits and disprove the claim that every zero of the denominator gives a
+vertical asymptote; • Mathematical modelling: describe a quantity
+approaching a stable level by a horizontal asymptote; • Problem solving:
+compute limits, cancel common factors and divide polynomials; •
+Mathematical communication: present conclusions with English terms and
+sentence frames; • Using mathematical tools: check graph behaviour near
+asymptotes with GeoGebra. |</div>
+<div class="line-block">Năng lực chung (General competencies) | • Tự chủ
+và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự kiểm tra bằng
+exit ticket cuối mỗi tiết; • Giao tiếp và hợp tác: thảo luận theo cặp,
+phân công người đọc đề tiếng Anh, người tính giới hạn, người trình bày;
+• Giải quyết vấn đề và sáng tạo: tự đặt một hàm phân thức có đủ tiệm cận
+đứng và tiệm cận xiên. | • Autonomy and self-study: read the Terminology
+Box, make term cards, check learning with exit tickets; • Communication
+and collaboration: work in pairs with clear roles — reader, limit
+calculator, presenter; • Problem solving and creativity: create your own
+rational function with both a vertical and an oblique asymptote. |</div>
+<div class="line-block">Phẩm chất (Qualities) | • Trung thực: kết luận
+không có tiệm cận đứng khi giới hạn hữu hạn, dù mẫu bằng <span
+class="math inline">0</span> tại điểm đó; • Trách nhiệm: hoàn thành
+phiếu học tập, nộp exit ticket đúng thời gian; • Chăm chỉ: luyện đọc
+thuật ngữ và mẫu câu tiếng Anh trong giờ và ở nhà. | • Honesty: conclude
+there is no vertical asymptote when the limit is finite, even if the
+denominator vanishes; • Responsibility: finish the worksheet and hand in
+exit tickets on time; • Diligence: practise the English terms and
+sentence frames in class and at home. |</div>
+<div class="line-block">Mục tiêu ngôn ngữ CLIL (CLIL language
+objectives) | HS đọc, viết và dùng đúng 9 thuật ngữ: asymptote,
+horizontal asymptote, vertical asymptote, oblique asymptote, limit,
+one-sided limit, rational function, polynomial division, approach. Mẫu
+câu: “As <span class="math inline">x\to +\infty</span>, <span
+class="math inline">f(x)\to 3</span>, so <span
+class="math inline">y=3</span> is a horizontal asymptote.”; “The line
+<span class="math inline">x=-1</span> is a vertical asymptote.”; “The
+graph approaches the line but does not cross the vertical asymptote.” |
+Students read, write and use 9 key terms: asymptote, horizontal
+asymptote, vertical asymptote, oblique asymptote, limit, one-sided
+limit, rational function, polynomial division, approach, and use the
+sentence frames listed in the Vietnamese column. |</div>
+<div class="line-block">Năng lực số (Digital competence, Thông tư
+02/2025/TT-BGDĐT) | • Khai thác thông tin và dữ liệu: quan sát đồ thị
+động ở nhiều mức phóng đại và đối chiếu với giới hạn tự tính; • Giao
+tiếp và hợp tác trong môi trường số: nộp ảnh chụp phiếu hoặc exit ticket
+qua kênh lớp học nếu nhà trường tổ chức, không đăng thông tin cá nhân; •
+An toàn: không chia sẻ họ tên đầy đủ, số điện thoại, địa chỉ, ảnh cá
+nhân lên các trang công cộng. GV không thu thập dữ liệu cá nhân của HS
+trong bài học này; HS làm bài trên giấy vẫn đạt mục tiêu toán và ngôn
+ngữ, phần năng lực số ghi “chưa quan sát được”. | • Information and data
+literacy: observe a dynamic graph at several zoom levels and compare
+with hand-computed limits; • Digital communication and collaboration:
+submit worksheet photos only through the class channel, with no personal
+information; • Safety: do not share full names, phone numbers, addresses
+or personal photos on public sites. No personal data is collected in
+this lesson. |</div>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 12 tập 1
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, bảng biến thiên mẫu, các ví dụ và đáp án ngắn
+bằng tiếng Anh; phiếu học tập song ngữ in sẵn (Phụ lục 2) và exit ticket
+cho từng tiết; máy chiếu, máy tính, máy tính cầm tay dự phòng; đồng hồ
+bấm giờ hiển thị trên màn hình để HS tự điều tiết thời gian thảo luận.
+GV chuẩn bị sẵn đồ thị hàm số <span
+class="math inline">y=\dfrac{2x+1}{x-1}</span> có vẽ hai đường thẳng đứt
+nét <span class="math inline">x=1</span> và <span
+class="math inline">y=2</span> để mở đầu Tiết 1.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), thước kẻ để lập bảng biến thiên và vẽ đồ thị, máy tính cầm tay,
+phiếu học tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu đồ thị động của hàm số <span
+class="math inline">y=\dfrac{2x+1}{x-1}</span> trên GeoGebra, phóng to
+và thu nhỏ vùng nhìn để HS quan sát hai nhánh đồ thị tiến sát đường
+thẳng <span class="math inline">x=1</span> và <span
+class="math inline">y=2</span> nhưng không nối liền qua đường thẳng
+đứng. HS không cần tài khoản cá nhân, không đăng nhập trang lạ, không
+gửi dữ liệu cá nhân; chỉ GV thao tác trên máy chiếu hoặc HS dùng thiết
+bị của nhà trường theo hướng dẫn.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV viết Terminology Box, bảng biến thiên và ví dụ
+lên bảng theo đúng cột phải của các bảng tổ chức thực hiện; việc kiểm
+chứng bằng công cụ số thay bằng tính tay và máy tính cầm tay; phiếu học
+tập và exit ticket vẫn dùng bản giấy như bình thường, mục tiêu toán và
+ngôn ngữ không thay đổi.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong suốt bài
+học; mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận
+tiếng Việt, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng
+Anh nhỏ không làm mất điểm toán; điều quan trọng là lập luận đúng, trình
+bày đủ bước và dùng đúng thuật ngữ trọng tâm. Khi ghi bảng biến thiên,
+HS dùng thước kẻ, ghi rõ tập xác định, dấu của đạo hàm và các giá trị
+tại mốc.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<div class="line-block">Tiết | Hoạt động | Nội dung chính | Thời lượng
+|</div>
+<p>|—|—|—|—|</p>
+<div class="line-block">1 | Hoạt động 1. Mở đầu (Warm-up) | Hai đường
+thẳng đứt nét mà đồ thị tiến sát | 5 phút |</div>
+<div class="line-block">1 | Hoạt động 2. Hình thành kiến thức mới (New
+knowledge) | 2A. Tiệm cận ngang; 2B. Tiệm cận đứng qua giới hạn một phía
+| 20 phút |</div>
+<div class="line-block">1 | Hoạt động 3. Luyện tập (Practice) | Trường
+hợp tử và mẫu cùng bằng 0 | 13 phút |</div>
+<div class="line-block">1 | Hoạt động 4. Vận dụng (Application) | Tiệm
+cận ngang trong tình huống nồng độ, exit ticket, giao bài về nhà | 7
+phút |</div>
+<div class="line-block">2 | Hoạt động 1. Mở đầu (Warm-up) | Khi bậc tử
+lớn hơn bậc mẫu một bậc | 5 phút |</div>
+<div class="line-block">2 | Hoạt động 2. Hình thành kiến thức mới (New
+knowledge) | 2A. Tiệm cận xiên bằng phép chia đa thức; 2B. Hai tiệm cận
+ngang của hàm chứa căn | 20 phút |</div>
+<div class="line-block">2 | Hoạt động 3. Luyện tập (Practice) | Tìm tất
+cả các đường tiệm cận của hàm phân thức | 13 phút |</div>
+<div class="line-block">2 | Hoạt động 4. Vận dụng (Application) | Đọc
+tiệm cận từ giới hạn cho sẵn, exit ticket, giao bài về nhà | 7 phút
+|</div>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó; GV linh hoạt xê dịch tối đa 1 phút giữa bước thực hiện và
+bước báo cáo nếu lớp cần thêm thời gian thảo luận, nhưng giữ nguyên tổng
+45 phút của tiết.</p>
+<h3
+id="tiết-1-period-1-đường-tiệm-cận-ngang-và-đường-tiệm-cận-đứng">TIẾT 1
+(Period 1): Đường tiệm cận ngang và đường tiệm cận đứng</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS quan sát đồ thị hàm phân thức và
+nhận ra hai đường thẳng mà đồ thị tiến sát dần: một đường nằm ngang, một
+đường thẳng đứng.</p>
+<p><strong>b) Nội dung:</strong> GV chiếu đồ thị <span
+class="math inline">y=\dfrac{2x+1}{x-1}</span> kèm hai đường đứt nét
+<span class="math inline">x=1</span> và <span
+class="math inline">y=2</span> (Hình 1 ở cuối hoạt động này). Câu hỏi:
+khi <span class="math inline">x</span> rất lớn, giá trị <span
+class="math inline">y</span> gần số nào; khi <span
+class="math inline">x</span> tiến gần <span class="math inline">1</span>
+từ phía phải, <span class="math inline">y</span> thay đổi thế nào; đồ
+thị có cắt đường thẳng <span class="math inline">x=1</span> không, có
+cắt đường thẳng <span class="math inline">y=2</span> không.</p>
+<p><strong>c) Sản phẩm:</strong> HS nêu được nhận xét: <span
+class="math inline">y</span> tiến về <span class="math inline">2</span>
+khi <span class="math inline">|x|</span> lớn; <span
+class="math inline">|y|</span> rất lớn khi <span
+class="math inline">x</span> gần <span class="math inline">1</span>; đồ
+thị không cắt đường thẳng đứng <span class="math inline">x=1</span> vì
+hàm số không xác định tại <span class="math inline">x=1</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu đồ
+thị, lệnh: “Look at the two dashed lines. What happens to <span
+class="math inline">y</span> when <span class="math inline">x</span> is
+very large?” <em>ICQs:</em> “Which dashed line is horizontal?” (HS chỉ
+đường <span class="math inline">y=2</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, tính thử <span class="math inline">f(101)</span> và <span
+class="math inline">f(1{,}01)</span> bằng máy tính cầm tay để kiểm chứng
+nhận xét từ đồ thị; GV gợi ý song ngữ: “Is <span
+class="math inline">f(101)</span> close to <span
+class="math inline">2</span>?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo; lớp nhận xét. GV chốt: hai đường thẳng đứt nét gọi là đường tiệm
+cận, một ngang một đứng, và giới hạn là công cụ để xác định chính
+xác.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ asymptote, horizontal asymptote, vertical asymptote và dẫn vào
+định nghĩa ở Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> asymptote /ˈæsɪmptəʊt/ — đường tiệm
+cận; horizontal /ˌhɒrɪˈzɒntl/ — nằm ngang; vertical /ˈvɜːtɪkl/ — thẳng
+đứng; approach /əˈprəʊtʃ/ — tiến sát.</p>
+<p><strong>Warm-up:</strong> For <span
+class="math inline">y=\dfrac{2x+1}{x-1}</span>: <span
+class="math inline">f(101)\approx 2.03</span>, so <span
+class="math inline">y</span> approaches <span
+class="math inline">2</span> for large <span
+class="math inline">x</span>. <span
+class="math inline">f(1.01)=302</span>, so <span
+class="math inline">|y|</span> grows without bound near <span
+class="math inline">x=1</span>.</p>
+</div>
+</div>
+<figure>
+<img alt="Hình 1. Đồ thị hàm số y = (2x+1)/(x-1) với tiệm cận đứng x = 1 và tiệm cận ngang y = 2" src="data:image/png;base64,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O1kjYv16eQBo8AAkr7GxPKxbJwwADR6A5M2aVR7WrBEGgAYPQPKmTCkPxaIwADR4AJI3eXJl9mRWAA0egH3oqaf24H/U1FSZ+/qECKDBA7AP3H13nH56/Ou/7sH/dMyYyrx2rSgBNHhgFNi+fXuxWPzZz362249u27atq6tr69atghoRP/pRzJwZr399rFy5Z19gwoTKvHmzQAH2UEEEQOJ6enq+9a1v/eIXv7jvvvt+/etfP/XUU4VCYd26dSeccEL1p/X397/85S9/+OGHjznmmHvuuWeXj7JXVqyIhQvj7rv39q+cqr9zli6NuXMlC7AnrMEDqevv729qanrLW97y2te+9qmnnhp859prr93l0x555JGHH344In7729+2t7fLbXj8+tcxb17cfHO84Q3x8pfv/ddra5MpgAYP1LrJkyfPnj37/PPPv+mmm97znvcMvvmNb3zjySefrP60Y4899rOf/ewBBxwQEdu3b5fb8Dj88Ljppvg//yc+9KH40peG8Qt3dAgXQIMHRoGrrrrqRS96UUQ8/vjjt99++y4f/eAHP9jR0RERttAMmyOPjIMPLs9HH733X2/OnMrc3y9fAA0eqHVHHXXUm970psH5+9///h9/wp//+Z/X1dWdffbZshqBvzGG4a+MsWMr84YNMgXQ4IFR4C//8i8Hh6VLlz71R6eSr169+mUve9kpp5wiqDRNnVqZt2yRB4AGD4wCZ5111uBGmscee+zf//3fd/nokiVL/uZv/kZKyaqvr8zd3fIA0OCBUVEB62fOnDk4L1u2rPpD27dvX7Jkyd/+7d/u52/x97+PH/0oHnhgNx968sm499547LFR++NraKjM69f74wygwQOjwxve8IbBoaurq/r9r33ta29605vGjRu3H76ngYG49974+Mfj5JPjiCNi1qyYNi12+U8Ed9wREyfGa14TRx+9xw9FqgHNzeVh3Tp/lgE0eGB0OPPMMweHn/70p0Nb4bdt29be3v6xj31s/3xPa9bEd74Tr351XH11+dGj/f1x3XWVT/j2t2P27OjtLX/o3ntH7Y9v2rTysHy5P8sAe8IzWYH8TJ069Ygjjnjssce2bt16//33n3jiiRFxww03vPWtbz3mmGP2z/d04onxv/93ee7picsvj4jo7Cy/s3JlXHpp/PCHccQR8a1vxX//d1x44fP6sg8+GL/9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uW6jdpqBA2PePFUBAAkeEOIBgJagiwaoN2RIlJdnHr71VvTqlfhTmC6aRrWI0EUDkBPMwQP1Hn00SkoyD487LqqrVQUAEsccPJBRWxunnJKZiS8sjHfeiby8BJ/CzME3qkWEOXiAnGAOHsjIy4tHH43CwvqHVVVxyilRW6swACDBAwkO8RUVmRBfXh7nn68qACDBAwlWUBB//nPmYVmZ27UCQILogwc2bd68GDgw8/Cuu2L48OSdwvTBN6pFhD54gJxgDh7YtAED4q67Mg9HjIhFi1QFgK3wwQcfzJ49+7XXXvvyS+vWrXv22Wfff/99VZLggZY0fPgGd3o66STrSwKwBXV1dc8+++y4ceO+/vWvd+nS5YQTTjj88MP/3Lg7M+Kxxx7r2bPnMccc061bt3luIijBAy1rwoTMIvFVVTF8uKVpkvtvphYaIAlefvnl++677xvf+MbEiRP333//iKitrZ08eXLDBjNmzDj11FOrqqrSLz377LOKtrUS3QevwxWHRBLU1kb37lFVVf+wtDTuvtshQaJPFA4JHBJbVFNTk5+f39o/5cYbbxwzZkxEFBQUrFixIiLmzZt35pln/va3v+3Spcvvf//7zz777Morr+zcubM9IsEjwdPCqqtjn30yDydPjosuckggruGQyOoTe3VJScmUKVMGDBjQej/ljTfeOPjgg9PjV199tUuXLkceeeQdd9xx/PHH2wXbQxcNsGUFBTF3bubh6NGhaxEgy0/sBT/72c8GDhx4xBFHtF4n+kEHHZRupImI559//oc//OHIkSPF9xb4vdQcPNl0vDokdqqbborRo+vHhYVRUREFBQ4JkniicEjgkGimMWPG3HjjjRFRXFzcSvPxpaWlv/vd7yLi8MMPr6ure/HFF3fbbTeV307m4IHmuuiiKC2tH7uqFaANuOaaa4qLiyOioqKilebjB/793iIvv/zylClTxPeW+b3UHDzZdLw6JHa22tro2zcqKuofXnVVTJjgkCBxJwqHBA6J5quurt6n8aVOLT0fX1FRccQRR0RE+/btP/vss/R5m+1kDh7YCnl5UV6eeXjllRriAbJbQUHBww8/vFHmbsH5+D59+uy1114RsXbt2iVLlih4y6jbeooGOe/UiLq//+9vEQUqAtAmlZaW1m2fFStWNCwWOW3atDpaQt62hf4dc9D47+M4JBJrzJi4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FU174403nn766Yi44oorDjvsMAVJuDvvzIxPP109cEJAcoA2keDr6urOP//8goKCX/7yl/YTWzRp0qS6uro+ffpcdtllqpF8RUVRWlo/rqiIefOUBCcEJAfI/gR/7bXXPv3003feeecee+xhP9G0+fPnT58+vUuXLg888EC7du0UJEsyVmb8ox+pB04ISA6Q5Qm+oqJi/PjxEyZMOProo+0kmlZbWztq1Kj27ds/+OCDVg3LIr16mYbHCQHJAbbFDr2j0+zZs2+++ebNvdq9e/drr702ItasWTNixIijjjrKTdTavGYeEk0bM2bMSy+9VFZW1r9/fyXNLjfcEGVl9eMf/Sj+vnYIbDsnhNwkOSDBt6Jly5bde++9m3u1T58+6cEtt9zy0ksvnXLKKRdddNHmNv7ggw/Sg2nTps2dOzc9HjRo0PDhw+3ULNLMQ6IJU6ZMueWWW6ZOnXrOOeeoZ9YpKIiLL44bb4z4+zT8gAGqwrZzQshZkgMSfGv+sLy8jh07bu7V3XffPT345JNPIuLRRx9tzns+9dRTTz31VMNDfw+z7Phr3iGxOeXl5WPGjLnhhhu+//3vK2aWGju2PsGHaXi2jxNCLpMckOBb0YgRI0aMGKHotMghsWDBgjPOOOP//t//O3r0aJXMXulu+HQvjWn47VJXl8vf3gkByCmpuuSd9NeuXbtmzZqmtznuuONeeeWViLjtttu++93vpp9s167dFmdtaRsWLVo0ePDgiy66aOLEiaqR7Sor44AD6sclJfHEE1tzCkulIqIut8MrTghIDuSavAR+pvbt27dv377pbXbdddf0ID8/f6+99rIjc8rSpUtPOumkCy64oOl/rZcuXXrvvfdefvnlKpZwjafhy8ujsjJ69VIVnBCQHGCzdlECssvy5ctLSkpOP/30ppepqampGT58+AANGVmi8drwVpLACQGgaXlKQBaprq4uKSnp2bPnmDFjlixZsslt1q1b9+abb06aNGn16tWDBg1StKzQeBq+rCwmTTINjxMCgARP9vv4449PPvnkJUuWLFmypHfv3lvc/rrrrlO0LPLjH2fWhh83Lu6+W0lwQgDYNF00ZIdPP/106NChL7zwQjO379Chw/nnn69uWWTAgCgurh+XlUVlpZLghAAgwZPNRo0aNW/evOZvf/bZZ3fu3FndssuUKZmxCVOcEAA2J2UVNiA5jjgiKirqx6tXR37+lk5hVpMEIPeYgwcSpPE0/PTp6gEAm2AOHkiQ2tro3j2qqiIiCgvjnXcir8nr7c3BA5CDzMEDCZKXF+PH14+rqmLBAiUBgI2ZgweSpaYmOnasHxcXx8KFTZ7CzME3qkVEhFIA5ABz8ECy5OfHxRfXjysqYtEiJQEACR5ItrFjM+Of/Uw9AGADumiAJBoyJMrL68dNLCupi6ZxLSJ00QDkBHPwQBL99KeZ8TXXqAcAZJiDBxKqW7ctLytpDr5xLSLMwQPkBHPwQEI1TL1XVcU996gHANQzBw8kVHOWlTQH37gWEebgAXKCOXggofLz46qr6seWlQQACR7IAqNGZca/+pV6AECELhog4Y44Iioq6sdfXlZSF03jWkToogHICebggURrfEenOXPUAwDMwQPJVlsbu+1WP/7y9azm4DNqajZ74ysA2hZz8ECi5eVtcD1rZaWSbIb4DiDBAyTEGWdkxnfcoR4A5DpdNEAWaHw96/r1mfuz6qIBIAeZgweywGWXZcYLFqgHADnNHDyQBRrfn7WkJJ544u+nMHPwAOQec/BAFsjPj4svrh+Xl0d1tZIAIMEDJNsPfpAZ33KLegCQu3TRAFmjW7eoqoqIKCyMv/0tQhcNADnJHDyQNcaPrx9UVcW8eeoBgAQPkGwjR2bG99yjHgDkKF00QDYZMiTKy+vH69fHbrvpogEg55iDB7LJ2LGZsYXhAZDgAZJu8ODM+Oab1aORVCpSKWUAyIlTvv/6DGSXxo00ER0japzH6hN8RCgFQA4wBw9kmZ/+tPGjwQoCQK4xBw9kmdra2G23hkd/jPi281iEOXiAHGIOHsgyeXlx0UW1ERMjukV8OyJSqdSQIUMqKysVB4BcYA4eyDLV1dWHHVb84YdVX35p8uTJF110Ua6ezs3BA0jwAMlTW1vbt2/fioqKzW1QUVFRVFQkwQPQhumiAbLJpEmTmojvEXHSSSepEgASPEBS3HfffU1vUFVVpSEeAAkeIBFqa2ubnoBPmz9/vloBIMED7Hxr165VBACQ4IGskZ+fX1xcvMXN+vfvr1YASPAAiXD88cdvcZv9998/F0uzerWFaAAkeIDEmTRpUmFhYRMb3HXXXXl5eblYmvx8hweABA+QwJiaf++9927u1dLS0uHDh6sSABI8QIIMGDBgxYoVJSUlGz5d+PWvz7z77rvVB4A2zz1ZgWxVU1PTsWPHiH+J+I+IXhGxerVeEgDaPnPwQLbKr0/rL6fje0TMmaMqAEjwAEm3oGH0pz+pBgBtny4aIJtPYalURJSW1pWV1T+zfn3k5lI0AOQOc/BA1jvvvMx4wQL1AECCB0i2wYMz4yefVA8AJHiAZMvPj4a1JW+5RT0AkOCBZlu3bp0ibE5dXd369etb6c1PP71+UFUVixYpNgASPNAM//3f//2P//iP6rA5L7zwQt++fd94443WePPvfjcztqYkABI8sGVXX331T3/6U/cEbcJRRx01evToAQMGvPjiiy3+5gUFUVxcP546NSfrm0pFKuUwA5DggWa5+eabf/azn/3xj3/s0aNHc7b/7LPP2l4RPv/88y1uc+GFF55yyimnnHLK8uXLW/wDnHlm/aCiIqqrHZUASPDAZsyePfvf/u3fbrjhhr59+zax2UcffTRx4sS+fft26NBhjz322HvvvY8//viysrLWaw3fYZ566qmBAwfeeuutzdl4ypQpXbt2Pf3001v815gzzsiMn3jCgQmABA9synvvvXf22Wcff/zxP/jBD5rY7KGHHjrwwAOvvPLK4uLiv/71rytXrnzwwQfr6uqGDx9+3HHHvfPOO9n728vgwYNPPPHEefPmNfOP7L777vfee+9rr7128cUXt+yHKSqKwsL68fTpjk0AJHhgU8aNG7dy5cpbmlzC8P777//Od76zcuXK8ePHT58+vbi4eK+99ho4cOCTTz554oknPv/880cfffSyZcuy64vPnTv3xBNPPOGEE55++umt/bMHH3zwD3/4w9tvv31BS99+6Zxz6gfl5VFT4/AEQIIHNvT888//+te/Pu+88w4++ODNbfPmm2+OHDmyrq6ud+/eEydObPxSXl7e9OnT27dv/957751xxhnZ0hz/+uuvjxgx4o477vjWt7516KGHbtubjBkzJi8v76KLLvriiy9aI8FHRCtcLgsAEjxkuTFjxtTV1Y0bN66Jbb7//e9//PHHETFu3Lhddtn4b1z37t3/+Z//OSJeeOGF6667Liu+9V577TV9+vT//u//vvTSS2/Z1vsn7b///qWlpc8999yvf/3rFvxsX/96ZuzmrABI8MAGnnnmmXnz5n3zm9885JBDNrfN//zP/8yePTsi2rdv/+1vf3uT25x99tnpwX/913+tXLky+V98n332adeuXXrcrVu3bX6ff//3f4+I66+/vgU/m5uzAiDBA5s1ffr0iEjPoG9OQzwdNGjQnnvuucltjj/++A4dOkTEypUrf/vb32bZGWSXbT+HFBUVHXPMMYsWLfrrX//agh+p8c1ZrSkJgAQP1Fu9evWMGTMiYujQoZvbZu3ateltIuKoo47a3Gbt2rXr06dPenzfffflVBm/+c1vRsTUFr0D0+DBmfGzzzpUAZDggYiIeOihh1avXt2jR4/ChvULv2TBggVr1qxJj4uKipp4t+K/3030mWee+fDDD7+8QW1tbZss46BBgyLinnvuac7doJrpa1/LjO+806EKgAQPREREuru9X79+TWzTeJnFpu/V2r179/Tgiy++WLhwYeOX1q5de84553To0KGoqGjx4sVtrIwDBw5MpVKffPLJRt96e+TlRWlp/biszKEKgAQPRETEM888ExHHHHNME9v85S9/aRg3fcWrNzYAAAAarUlEQVRn41crKioavzRlypQZM2Z8/vnnL7300g9/+MM2VsbOnTv37t17o992tt+wYZlxZWXOHJSrV0ddnb+bABI8sAnvv//+q6++usUEX1VV1TDu0qVLE1sWFBQ0jF977bXGLy1durRh/Prrr7e9Yqb/O0b6N6KWMmRIZjxzZs4cl/n5/m4CSPDApqXje0QcfvjhTQf9hnF6tZnNafxqevH4Bueee+6uu+6aHn/ve99re8VMX0jQUNIWUVAQDZcnPPigAxaAtiZPCWBrvfXWW+nBXnvt1cwE3759+21L8IMGDfrzn//8xz/+saioqGHl+LZk7733jojKlm52OeecuPHGiIjy8qitjTynOgAkeMhl6bjZsWPHvCaDYcP6KrvsskvT66Y3fp+1a9du9OrRRx999NFHt9Vidu7cOSI+/fTTFStW7LPPPi2e4CNiwYIYMMBhC0DboYsGttpHH30UW5qAb8imEfHFF1988cUXTWy5bt26hnF6Tjp3NFTpgw8+aMG3/frXM+Mnn3TMAtCmmIOHrfbpp59GRKdOnbaYTf/3f/83PV67du3uu+++uS0blo2PLV3zukXr169fsmRJTU3Ndn7H3Xbb7ZBDDtncfWRbI8Gnq9pS8vOjuDjS6/rcd19MmOCwBUCChxz22WefRcQW023Xrl1feumlhnjaRIJvHF63cw7+F7/4xRVXXNEiX/Nb3/rWo48+2trFbPhFqGUTfESceWZ9gq+oiOrqaLTeDwBI8JBj2rVr15Djm3DUUUc9+fcGjvfee6+JaP7ee+81jL/W+J6iW+/888/v3Lnz9qfh3XbbbcAOaR5vKGPTF/tugzPOiCuvrB8/+2yceqojFwAJHnLVHnvsERGffPJJ05s1vvz0b3/7W/rWRZvUeOX4gQMHbs9n6969+6hRo7KomCtXrkwP8lt6OfPGvwr96U8SPABthytZYaulr2HdaNnHL0vfqyjtzTffbGLLhlcPOOCA/fbbL6eK2VDGFu+5z8uLkpL68T33OGwBkOAhh/Xs2bM5Cb5Hjx4N0/ALFy5sYssXXnghPTjppJNyrZjpOfi8vLzW+NVl5Mj6QVVVtPSK8wAgwUP2OOCAAyLi888/32Ijzfnnn58e/OUvf9ncNh9++OHrr7+eHv/4xz/OzQTfvXv3hlvPtqD+/TPj+fMduQBI8JCrDj744PSgYamZzTn33HPT7d3PP//822+/vclt/vjHP6ZXiz/xxBOLioq+vMH69esXLVrUssulJ8fSpUsbl7Rl9eqVGc+c2daPy1QqUil/PQEkeGATevTose+++6ZzedNbdunS5cq/r4cybdq0TW5z++23R8Suu+561VVXffnVZcuWHXbYYcXFxV26dPne9763xQVwdrDG/xWirq5uG97hr3/9a0T0bzxb3qJKS+sHs2Y5cgGQ4CGHffOb32xOgo+IsWPHHnnkkRFx7bXXNtzgqcFDDz30zDPPRMR//ud/bnL1xl/+8pcN17necccdEydOTFQdXnvttYZx+la1W+Wzzz5btGhRQz1bw7Bh9YOqqqiuduQCIMFDrho0aFAzE3xeXt5jjz1WVFS0atWqU089tXGInzdv3j//8z9HxAUXXPCTn/xkcxm38cOpU6cmpwgffvjh1Vdf3fBwxowZq1at2qp3eOGFF2pra3fbbbdjjz22lT5k476kZ5915AIgwUOuOu2003bZZZdXXnmlpqZmixvvs88+f/7zny+99NIlS5YceuihI0aM+MlPfnLqqacOGjRo9913v+2226ZPn57aTAfzRRddVNDobqIffPDB6tWrd+53/+ijj0aMGDFkyJD99tvv1VdfbXh+0aJFXbt2/cd//Mezzz57fvOuG0230AwdOjS9xH5r2GhVeABoA1Lb1roKDB069JFHHpkxY8ZZZ53VzD/yySefPPzww0uWLPnwww/33nvvY4455oQTTujQoUPTf+rTTz9dvHjxHnvsMWHChLlz5za+/VO2GzZs2MMPP/zQQw+ddtpp23gKS6ViSy34Q4ZEeXlERGFh/O1vbfh0noqIcEoHkOCBzbn//vv/6Z/+6ayzzpoxY8aO+YknnXRSly5d7r777rZRwOrq6n333Xfvvfdevnx5Xt423h+6OQn+ppti9Oj68erV0dL3fpXgAdjR8pQAts1pp53WvXv3mTNnvv/++126dGntH/fMM8/MmjVri+tXZpG77rqrtrb2xz/+8TbH92YaPDgzfvHF2NQFwwCQTfTBw7b++puX94tf/GLNmjWTJ09u7Z/16quvnnnmmddcc80//MM/tI3qrV+//rrrruvevfsll1zS2j/rwAMz4yefdOQCIMFDDjv33HMHDx48efLkLd6cdXs8+uijgwcPvvTSSy+++OI2U7pf//rXb7/99s9//vPWu4a1QX5+FBfXj++7z2ELgAQPuW3y5MmrVq0aP3586/2I8vLyRx999NJLL20zRfvoo48mTJjQv3//0ob7LbWyM8+sH1RURG2twxaA7OZKVthe119//SWXXDJ//vx+/fqpRnNccMEFjzzyyHPPPdejR4/tPYU140rWiJg3LwYOzIT4xovEt6HTuStZAXKFOXjYXv/2b/92wQUXlJaWrlixQjW26He/+93dd9997733bn98b75DD82M58xpo5Vdv158B8gR5uChBaxbt+70009fuXLlrFmztri+ey6bP3/+kCFDpkyZ8r3vfa9lTmHNm4OPiG7dIr2SfklJPPGEXQFAFjMHDy2gXbt2Dz300IEHHjhixAjV2JylS5eee+6506ZNa6n4vlXOOad+kL67EwBkL3Pw0JKee+65b3zjG+qwSR9//PGKFSsOOeSQljyFNXsO/pFHYujQ+vFbb0WvXnYIABI8wI4/hTU7wVdWxgEH1I/vuiuGD1c8ALKVLhogJzSedJ85Uz0AkOABEq9h9fmyMsUAQIIHSLxhwzLj6mr1AECCB0i2/v0z42efVQ8AJHiAZNt//8z4T39SDwAkeIBky8uLkpL68ezZ6gGABA+QeIMG1Q8qKqK2Vj0AkOABkq3x7baWL1cPACR4gGTr3Tsznj+/bX23VCpSKbsYQIIHaFMa39dpwQL1AECCB0i8hvs6uZgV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">
+<figcaption>
+Hình 1. Đồ thị hàm số y = (2x+1)/(x-1) với tiệm cận đứng x = 1 và tiệm
+cận ngang y = 2
+</figcaption>
+</figure>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa tiệm cận ngang,
+tiệm cận đứng bằng giới hạn và tìm được hai loại tiệm cận của hàm phân
+thức đơn giản.</p>
+<p><strong>b) Nội dung:</strong> 2A. Đường thẳng <span
+class="math inline">y=y_0</span> là tiệm cận ngang nếu <span
+class="math inline">\lim\limits_{x\to +\infty}f(x)=y_0</span> hoặc <span
+class="math inline">\lim\limits_{x\to -\infty}f(x)=y_0</span>; đồ thị có
+thể cắt tiệm cận ngang, điều quan trọng là dáng điệu khi <span
+class="math inline">x</span> ra vô cực. 2B. Đường thẳng <span
+class="math inline">x=x_0</span> là tiệm cận đứng nếu ít nhất một giới
+hạn một phía tại <span class="math inline">x_0</span> bằng <span
+class="math inline">+\infty</span> hoặc <span
+class="math inline">-\infty</span>. Ví dụ mẫu <span
+class="math inline">y=\dfrac{3x-2}{x+4}</span>: giới hạn hai phía vô cực
+đều bằng <span class="math inline">3</span> nên tiệm cận ngang <span
+class="math inline">y=3</span>; tại <span
+class="math inline">x=-4</span>, giới hạn phía trái bằng <span
+class="math inline">+\infty</span>, phía phải bằng <span
+class="math inline">-\infty</span> nên tiệm cận đứng <span
+class="math inline">x=-4</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi hai định nghĩa song ngữ, tính
+đúng các giới hạn của ví dụ mẫu bằng cách chia tử và mẫu cho <span
+class="math inline">x</span> và xét dấu gần điểm <span
+class="math inline">-4</span>, kết luận đúng hai phương trình tiệm
+cận.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide, nhấn mạnh tiệm
+cận ngang gắn với giới hạn tại vô cực và có phương trình dạng <span
+class="math inline">y=y_0</span>. <em>ICQs:</em> “For a horizontal
+asymptote, does <span class="math inline">x</span> go to infinity or to
+a finite point?” (HS: ra vô cực.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> GV giảng 2B
+trong 4 phút: tiệm cận đứng gắn với giới hạn vô cực tại một điểm hữu
+hạn, phương trình dạng <span class="math inline">x=x_0</span>, phải xét
+giới hạn một phía. HS làm ví dụ mẫu theo cặp trong 6 phút: chia tử và
+mẫu cho <span class="math inline">x</span> để tính giới hạn tại vô cực;
+xét dấu tử số gần <span class="math inline">-4</span> tiến về <span
+class="math inline">-14</span> và mẫu đổi dấu qua <span
+class="math inline">-4</span> để kết luận hai giới hạn một phía trái dấu
+nhau. GV hỗ trợ cặp yếu bằng bảng giá trị <span
+class="math inline">x=-4{,}01</span> và <span
+class="math inline">x=-3{,}99</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo
+cáo: tiệm cận ngang; giới hạn một phía; kết luận. GV chốt lỗi thường
+gặp: nhầm phương trình <span class="math inline">y=y_0</span> với <span
+class="math inline">x=x_0</span>; cho rằng đồ thị không bao giờ cắt tiệm
+cận ngang.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+hai định nghĩa cạnh nhau để HS so sánh; HS đọc mẫu câu “As <span
+class="math inline">x\to +\infty</span>, <span
+class="math inline">f(x)\to 3</span>, so <span
+class="math inline">y=3</span> is a horizontal asymptote.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> limit /ˈlɪmɪt/ — giới hạn;
+one-sided limit — giới hạn một phía; rational function — hàm phân
+thức.</p>
+<p><strong>Horizontal asymptote:</strong> <span
+class="math inline">y=y_0</span> if <span
+class="math inline">\lim\limits_{x\to +\infty}f(x)=y_0</span> or <span
+class="math inline">\lim\limits_{x\to -\infty}f(x)=y_0</span>.</p>
+<p><strong>Vertical asymptote:</strong> <span
+class="math inline">x=x_0</span> if a one-sided limit at <span
+class="math inline">x_0</span> is <span
+class="math inline">+\infty</span> or <span
+class="math inline">-\infty</span>.</p>
+<p><strong>Example:</strong> <span
+class="math inline">y=\dfrac{3x-2}{x+4}</span>: <span
+class="math inline">\lim\limits_{x\to\pm\infty}y=3</span>, so <span
+class="math inline">y=3</span> is a horizontal asymptote; <span
+class="math inline">\lim\limits_{x\to -4^-}y=+\infty</span> and <span
+class="math inline">\lim\limits_{x\to -4^+}y=-\infty</span>, so <span
+class="math inline">x=-4</span> is a vertical asymptote.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận biết không phải mọi điểm làm
+mẫu bằng <span class="math inline">0</span> đều cho tiệm cận đứng và
+biết rút gọn nhân tử chung rồi xét giới hạn.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập: tìm các đường tiệm cận
+đứng và tiệm cận ngang của <span
+class="math inline">y=\dfrac{x^2-3x+2}{x^2-1}</span>. HS nêu tập xác
+định <span class="math inline">\mathbb{R}\setminus\{-1;1\}</span>, phân
+tích <span
+class="math inline">y=\dfrac{(x-1)(x-2)}{(x-1)(x+1)}=\dfrac{x-2}{x+1}</span>
+với <span class="math inline">x\ne 1</span>; tại <span
+class="math inline">x=1</span> giới hạn bằng <span
+class="math inline">-\dfrac{1}{2}</span> hữu hạn nên <span
+class="math inline">x=1</span> không là tiệm cận đứng; tại <span
+class="math inline">x=-1</span> giới hạn một phía vô cực nên <span
+class="math inline">x=-1</span> là tiệm cận đứng; bậc tử bằng bậc mẫu
+nên tiệm cận ngang <span class="math inline">y=1</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp kết luận đúng một tiệm cận
+đứng <span class="math inline">x=-1</span>, một tiệm cận ngang <span
+class="math inline">y=1</span> và giải thích được vì sao loại <span
+class="math inline">x=1</span>; HS vẫn giữ điều kiện <span
+class="math inline">x\ne 1</span> trong tập xác định sau khi rút
+gọn.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh: “Check every zero of the denominator. Is the numerator also zero
+there?” <em>ICQs:</em> “At <span class="math inline">x=1</span>, what is
+the numerator?” (HS tính được bằng <span
+class="math inline">0</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc rút gọn không làm thay đổi tập xác định ban đầu
+và phải tính giới hạn tại <span class="math inline">x=1</span> của biểu
+thức đã rút gọn. Cặp xong sớm xét dấu để nêu rõ hai giới hạn một phía
+tại <span class="math inline">x=-1</span> là <span
+class="math inline">+\infty</span> và <span
+class="math inline">-\infty</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án slide. GV chốt: mẫu bằng <span
+class="math inline">0</span> mới chỉ là ứng cử viên, giới hạn vô cực mới
+là điều kiện quyết định của tiệm cận đứng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình tìm tiệm cận đứng ba bước: tập xác định, kiểm tra tử số, xét
+giới hạn một phía khi cần.</p>
+</div>
+<div>
+<p><strong>Practice (answer):</strong> <span
+class="math inline">y=\dfrac{x^2-3x+2}{x^2-1}=\dfrac{x-2}{x+1}</span>
+for <span class="math inline">x\ne 1</span>; domain <span
+class="math inline">\mathbb{R}\setminus\{-1;1\}</span>.</p>
+<p>At <span class="math inline">x=1</span>: <span
+class="math inline">\lim\limits_{x\to 1}y=-\dfrac{1}{2}</span>, finite,
+so <span class="math inline">x=1</span> is <strong>not</strong> a
+vertical asymptote. At <span class="math inline">x=-1</span>: one-sided
+limits are infinite, so <span class="math inline">x=-1</span> is a
+vertical asymptote. Horizontal asymptote: <span
+class="math inline">y=1</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS giải thích được ý nghĩa tiệm cận
+ngang như mức ổn định của một đại lượng theo thời gian; hoàn thành exit
+ticket Tiết 1.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: nồng độ một chất trong bể
+sau <span class="math inline">t</span> phút được mô hình hóa bởi <span
+class="math inline">C(t)=\dfrac{50t}{t+10}</span> (mg/lít), <span
+class="math inline">t\ge 0</span>. HS tính giới hạn khi <span
+class="math inline">t\to +\infty</span> và giải thích: nồng độ tăng dần,
+tiến sát <span class="math inline">50</span> mg/lít nhưng không vượt qua
+mức đó. Câu hỏi thêm: tại <span class="math inline">t=0</span> nồng độ
+bằng bao nhiêu, sau bao lâu nồng độ đạt <span
+class="math inline">25</span> mg/lít. Exit ticket 3 câu ở Phụ lục 2
+(phần Tiết 1). Bài về nhà: làm câu 1 và câu 2 của phiếu học tập; học 5
+thuật ngữ đầu trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp kết luận đúng tiệm cận ngang
+<span class="math inline">y=50</span> với ý nghĩa mức ổn định, <span
+class="math inline">C(0)=0</span> và <span
+class="math inline">t=10</span> phút để đạt <span
+class="math inline">25</span> mg/lít; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “What happens to the concentration after a long time?”
+<em>ICQs:</em> “Does <span class="math inline">t</span> go to infinity
+or to a finite value?” (HS: ra vô cực.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, tính giới hạn bằng cách chia tử và mẫu cho <span
+class="math inline">t</span>, giải phương trình <span
+class="math inline">\dfrac{50t}{t+10}=25</span> được <span
+class="math inline">t=10</span>; GV hỗ trợ diễn đạt ý nghĩa thực tế bằng
+mẫu câu tiếng Anh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt liên hệ tiệm cận ngang với mức bão hòa trong thực tiễn. GV
+phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học tiệm cận xiên bằng phép chia đa
+thức.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> <span
+class="math inline">C(t)=\dfrac{50t}{t+10}</span>, <span
+class="math inline">t\ge 0</span>. As <span class="math inline">t\to
++\infty</span>, <span class="math inline">C(t)\to 50</span>: the
+concentration approaches the stable level <span
+class="math inline">50</span> mg per litre. <span
+class="math inline">C(0)=0</span> and <span
+class="math inline">C(t)=25</span> when <span
+class="math inline">t=10</span> minutes.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–2; learn the first 5
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-đường-tiệm-cận-xiên-và-vận-dụng-tổng-hợp">TIẾT 2
+(Period 2): Đường tiệm cận xiên và vận dụng tổng hợp</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra hàm phân thức có bậc tử lớn
+hơn bậc mẫu đúng một bậc không có tiệm cận ngang nhưng đồ thị tiến sát
+một đường thẳng xiên.</p>
+<p><strong>b) Nội dung:</strong> GV xét <span
+class="math inline">y=\dfrac{x^2+2x+3}{x+1}</span>. HS tính giới hạn khi
+<span class="math inline">x\to +\infty</span> và nhận xét hàm số ra vô
+cực nên không có tiệm cận ngang. Câu hỏi gợi mở: hiệu giữa <span
+class="math inline">y</span> và đường thẳng <span
+class="math inline">y=x+1</span> thay đổi thế nào khi <span
+class="math inline">x</span> rất lớn, kiểm chứng bằng phép trừ trực
+tiếp.</p>
+<p><strong>c) Sản phẩm:</strong> HS tính được <span
+class="math inline">y-(x+1)=\dfrac{2}{x+1}</span> tiến về <span
+class="math inline">0</span> khi <span
+class="math inline">x\to\pm\infty</span> và dự đoán đường thẳng <span
+class="math inline">y=x+1</span> là đường mà đồ thị tiến sát.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu bài
+toán, lệnh: “Is there a horizontal asymptote? What about the line <span
+class="math inline">y=x+1</span>?” <em>ICQs:</em> “What is the degree of
+the numerator and the denominator?” (HS: bậc hai và bậc một.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, thực hiện phép trừ <span class="math inline">y-(x+1)</span> và xét
+giới hạn của hiệu; GV gợi ý quy đồng mẫu <span
+class="math inline">x+1</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo; lớp nhận xét. GV chốt: hiệu tiến về <span
+class="math inline">0</span> là dấu hiệu của tiệm cận xiên, tìm được
+bằng phép chia đa thức.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ oblique asymptote, polynomial division và dẫn vào Hoạt động
+2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> oblique asymptote /əˈbliːk
+ˈæsɪmptəʊt/ — đường tiệm cận xiên; polynomial division — phép chia đa
+thức.</p>
+<p><strong>Warm-up:</strong> <span
+class="math inline">y=\dfrac{x^2+2x+3}{x+1}</span> has no horizontal
+asymptote, but <span class="math inline">y-(x+1)=\dfrac{2}{x+1}\to
+0</span> as <span class="math inline">x\to\pm\infty</span>. The graph
+approaches the line <span class="math inline">y=x+1</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa tiệm cận xiên,
+tìm được tiệm cận xiên bằng phép chia đa thức và nhận biết trường hợp
+hàm chứa căn có hai tiệm cận ngang khác nhau.</p>
+<p><strong>b) Nội dung:</strong> 2A. Đường thẳng <span
+class="math inline">y=ax+b</span> với <span class="math inline">a\ne
+0</span> là tiệm cận xiên nếu <span
+class="math inline">\lim\limits_{x\to +\infty}[f(x)-(ax+b)]=0</span>
+hoặc giới hạn tương tự khi <span class="math inline">x\to
+-\infty</span>. Với hàm phân thức bậc tử lớn hơn bậc mẫu đúng một bậc,
+chia đa thức được <span
+class="math inline">f(x)=ax+b+\dfrac{r(x)}{Q(x)}</span> với bậc của
+<span class="math inline">r</span> nhỏ hơn bậc của <span
+class="math inline">Q</span>, phần dư tiến về <span
+class="math inline">0</span> nên <span class="math inline">y=ax+b</span>
+là tiệm cận xiên và không có tiệm cận ngang. Ví dụ mẫu ở Hoạt động 1 cho
+tiệm cận xiên <span class="math inline">y=x+1</span> và tiệm cận đứng
+<span class="math inline">x=-1</span>. 2B. Hàm số <span
+class="math inline">f(x)=\dfrac{x}{\sqrt{x^2+1}}</span> có giới hạn
+<span class="math inline">1</span> khi <span class="math inline">x\to
++\infty</span> và <span class="math inline">-1</span> khi <span
+class="math inline">x\to -\infty</span> vì <span
+class="math inline">\sqrt{x^2}=|x|</span>, nên có hai tiệm cận ngang
+<span class="math inline">y=1</span> và <span
+class="math inline">y=-1</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa và cách tìm tiệm cận
+xiên song ngữ; thực hiện đúng phép chia đa thức của ví dụ mẫu; giải
+thích được vì sao phải xét riêng hai phía vô cực với hàm chứa căn.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide, nhấn mạnh hệ số
+<span class="math inline">a\ne 0</span> và hiệu <span
+class="math inline">f(x)-(ax+b)</span> tiến về <span
+class="math inline">0</span>. <em>ICQs:</em> “In the division, which
+part gives the oblique asymptote?” (HS: phần thương bậc nhất.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS thực hiện
+phép chia <span class="math inline">(x^2+2x+3):(x+1)</span> theo cặp
+trong 5 phút, được thương <span class="math inline">x+1</span> dư <span
+class="math inline">2</span>, viết lại hàm số và kết luận tiệm cận xiên
+cùng tiệm cận đứng. GV giảng 2B trong 5 phút: chia tử và mẫu cho <span
+class="math inline">|x|</span>, chú ý <span
+class="math inline">\sqrt{x^2}=|x|</span> nên dấu khác nhau ở hai phía
+vô cực; HS tự tính hai giới hạn của <span
+class="math inline">f(x)=\dfrac{x}{\sqrt{x^2+1}}</span>. GV hỗ trợ cặp
+yếu bằng giá trị thử <span class="math inline">x=100</span> và <span
+class="math inline">x=-100</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo
+cáo: phép chia đa thức; kết luận tiệm cận xiên và đứng; hai giới hạn của
+hàm chứa căn. GV chốt lỗi thường gặp: lấy tiệm cận xiên thiếu hạng tử tự
+do; mặc định chỉ có một tiệm cận ngang.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+bảng nhận biết nhanh theo quan hệ bậc của tử và mẫu; HS đọc mẫu câu “The
+oblique asymptote is <span class="math inline">y=x+1</span>.”</p>
+</div>
+<div>
+<p><strong>Oblique asymptote:</strong> <span
+class="math inline">y=ax+b</span> (<span class="math inline">a\ne
+0</span>) if <span class="math inline">\lim\limits_{x\to
++\infty}[f(x)-(ax+b)]=0</span> or the same as <span
+class="math inline">x\to -\infty</span>.</p>
+<p><strong>Example:</strong> <span
+class="math inline">\dfrac{x^2+2x+3}{x+1}=x+1+\dfrac{2}{x+1}</span>.
+Oblique asymptote <span class="math inline">y=x+1</span>; vertical
+asymptote <span class="math inline">x=-1</span>; no horizontal
+asymptote.</p>
+<p><strong>Two horizontal asymptotes:</strong> <span
+class="math inline">f(x)=\dfrac{x}{\sqrt{x^2+1}}</span> satisfies <span
+class="math inline">f(x)\to 1</span> as <span class="math inline">x\to
++\infty</span> and <span class="math inline">f(x)\to -1</span> as <span
+class="math inline">x\to -\infty</span>, because <span
+class="math inline">\sqrt{x^2}=|x|</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tìm đầy đủ tiệm cận đứng, tiệm cận
+xiên của hàm phân thức và dùng bảng quan hệ bậc để kiểm tra không sót,
+không thừa tiệm cận.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập: tìm tất cả các đường
+tiệm cận của <span class="math inline">y=\dfrac{2x^2-x+1}{x-2}</span>.
+HS nêu tập xác định <span
+class="math inline">\mathbb{R}\setminus\{2\}</span>; tử số tại <span
+class="math inline">x=2</span> bằng <span class="math inline">7\ne
+0</span> nên <span class="math inline">x=2</span> là tiệm cận đứng; chia
+đa thức được <span class="math inline">y=2x+3+\dfrac{7}{x-2}</span> nên
+tiệm cận xiên <span class="math inline">y=2x+3</span>; bậc tử lớn hơn
+bậc mẫu một bậc nên không có tiệm cận ngang. Câu hỏi mở rộng: đồ thị có
+cắt tiệm cận xiên không, giải phương trình <span
+class="math inline">\dfrac{7}{x-2}=0</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp kết luận đúng hai đường
+tiệm cận và khẳng định không có tiệm cận ngang kèm lí do bậc; cặp nhanh
+trả lời đồ thị không cắt tiệm cận xiên trong ví dụ này vì phần dư <span
+class="math inline">\dfrac{7}{x-2}</span> không bao giờ bằng <span
+class="math inline">0</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh: “Find all asymptotes. Use degrees to check.” <em>ICQs:</em> “How
+many asymptotes do you expect?” (HS dự đoán hai đường.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát phép chia đa thức, nhắc chia đến khi bậc phần dư nhỏ
+hơn bậc của mẫu và tiệm cận xiên là toàn bộ phần thương bậc nhất <span
+class="math inline">2x+3</span>, không chỉ hạng tử <span
+class="math inline">2x</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án slide và bảng quan hệ bậc. GV chốt quy trình
+tìm tất cả tiệm cận: tập xác định và tiệm cận đứng trước, quan hệ bậc để
+quyết định ngang hay xiên sau.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+bảng nhận biết nhanh bốn trường hợp quan hệ bậc của tử và mẫu, HS ghi
+vào vở làm công cụ kiểm tra.</p>
+</div>
+<div>
+<p><strong>Practice (answer):</strong> <span
+class="math inline">y=\dfrac{2x^2-x+1}{x-2}=2x+3+\dfrac{7}{x-2}</span>.</p>
+<p>Vertical asymptote <span class="math inline">x=2</span>; oblique
+asymptote <span class="math inline">y=2x+3</span>; no horizontal
+asymptote because the numerator degree exceeds the denominator degree by
+one.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS đọc được các đường tiệm cận từ thông
+tin giới hạn, tổng kết bài học, tự đánh giá qua exit ticket Tiết 2.</p>
+<p><strong>b) Nội dung:</strong> Cho hàm số <span
+class="math inline">y=f(x)</span> thỏa mãn <span
+class="math inline">\lim\limits_{x\to +\infty}f(x)=2</span>, <span
+class="math inline">\lim\limits_{x\to -\infty}f(x)=2</span>, <span
+class="math inline">\lim\limits_{x\to 1^-}f(x)=-\infty</span>, <span
+class="math inline">\lim\limits_{x\to 1^+}f(x)=+\infty</span>. HS nêu
+các đường tiệm cận và phác họa dáng điệu đồ thị quanh hai đường thẳng
+đó. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 2). Bài về nhà: hoàn thành
+câu 3 đến câu 6 của phiếu học tập; đọc trước Bài 4. Khảo sát sự biến
+thiên và vẽ đồ thị của hàm số.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp kết luận đúng tiệm cận ngang
+<span class="math inline">y=2</span>, tiệm cận đứng <span
+class="math inline">x=1</span> và phác họa được hai nhánh đồ thị tiến
+sát hai đường thẳng; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+thông tin giới hạn, lệnh: “Name all asymptotes from the limits.”
+<em>ICQs:</em> “Which limit gives the horizontal asymptote?” (HS: giới
+hạn tại vô cực.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết kết luận và phác họa nhanh dáng điệu đồ thị; GV gợi ý chú ý
+dấu vô cực ở hai phía của <span class="math inline">x=1</span> để vẽ
+đúng chiều hai nhánh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt toàn bài bằng sơ đồ ba loại tiệm cận gắn với ba loại giới
+hạn và giới thiệu Bài 4, nơi tiệm cận là một bước của khảo sát hàm số.
+GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket và giao bài về nhà.</p>
+</div>
+<div>
+<p><strong>Reading asymptotes from limits:</strong> <span
+class="math inline">\lim\limits_{x\to\pm\infty}f(x)=2</span> gives the
+horizontal asymptote <span class="math inline">y=2</span>. <span
+class="math inline">\lim\limits_{x\to 1^-}f(x)=-\infty</span> and <span
+class="math inline">\lim\limits_{x\to 1^+}f(x)=+\infty</span> give the
+vertical asymptote <span class="math inline">x=1</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 3–6; read Lesson 4 in
+advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<div class="line-block">English | IPA (Anh–Anh) | Tiếng Việt | Ví dụ
+ngắn (Example) |</div>
+<p>|—|—|—|—|</p>
+<div class="line-block">asymptote | /ˈæsɪmptəʊt/ | đường tiệm cận | The
+line <span class="math inline">y=2</span> is an asymptote. |</div>
+<div class="line-block">horizontal asymptote | /ˌhɒrɪˈzɒntl ˈæsɪmptəʊt/
+| đường tiệm cận ngang | A horizontal asymptote <span
+class="math inline">y=3</span>. |</div>
+<div class="line-block">vertical asymptote | /ˈvɜːtɪkl ˈæsɪmptəʊt/ |
+đường tiệm cận đứng | A vertical asymptote <span
+class="math inline">x=-1</span>. |</div>
+<div class="line-block">oblique asymptote | /əˈbliːk ˈæsɪmptəʊt/ | đường
+tiệm cận xiên | An oblique asymptote <span
+class="math inline">y=x+1</span>. |</div>
+<div class="line-block">limit | /ˈlɪmɪt/ | giới hạn | The limit at
+infinity is <span class="math inline">3</span>. |</div>
+<div class="line-block">one-sided limit | /wʌn ˈsaɪdɪd ˈlɪmɪt/ | giới
+hạn một phía | A one-sided limit at <span
+class="math inline">x=1</span>. |</div>
+<div class="line-block">rational function | /ˈræʃnəl ˈfʌŋkʃn/ | hàm phân
+thức | A rational function of <span class="math inline">x</span>.
+|</div>
+<div class="line-block">polynomial division | /ˌpɒlɪˈnəʊmiəl dɪˈvɪʒn/ |
+phép chia đa thức | Use polynomial division. |</div>
+<div class="line-block">approach | /əˈprəʊtʃ/ | tiến sát | The graph
+approaches the line. |</div>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Check the numerator at that point.” (Kiểm tra tử số tại điểm đó.);
+“Divide the polynomials.” (Thực hiện phép chia đa thức.); “Consider both
+ends separately.” (Xét riêng hai phía vô cực.); “Does the graph cross
+the asymptote?” (Đồ thị có cắt đường tiệm cận không?); “Compare the
+degrees.” (So sánh bậc của tử và mẫu.); “Hand in your exit ticket.” (Nộp
+exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 3. Đường tiệm cận của đồ thị hàm số
+(Worksheet — Lesson 3. Asymptotes).</strong> Họ tên HS: ………… Lớp: …………
+<em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc.
+(Instructions: questions in English, Vietnamese hints in
+brackets.)</em></p>
+<p><strong>Question 1.</strong> Find the horizontal and vertical
+asymptotes of <span class="math inline">y=\dfrac{2x+1}{x-3}</span>.
+<em>(Tìm tiệm cận ngang và tiệm cận đứng.)</em></p>
+<p><strong>Question 2.</strong> Does the graph of <span
+class="math inline">y=\dfrac{x^2-4}{x-2}</span> have a vertical
+asymptote? Explain using a limit. <em>(Đồ thị có tiệm cận đứng không?
+Giải thích bằng giới hạn.)</em></p>
+<p><strong>Question 3.</strong> Find all asymptotes of <span
+class="math inline">y=\dfrac{x^2+1}{x-1}</span>. <em>(Tìm tất cả các
+đường tiệm cận.)</em></p>
+<p><strong>Question 4.</strong> Find the asymptotes of <span
+class="math inline">y=\dfrac{1}{x^2+1}</span> and explain why there is
+no vertical asymptote. <em>(Tìm các đường tiệm cận và giải thích vì sao
+không có tiệm cận đứng.)</em></p>
+<p><strong>Question 5.</strong> Find the horizontal asymptotes of <span
+class="math inline">f(x)=\dfrac{x}{\sqrt{x^2+4}}</span>. <em>(Tìm các
+đường tiệm cận ngang.)</em></p>
+<p><strong>Question 6.</strong> A concentration is modelled by <span
+class="math inline">C(t)=\dfrac{80t}{t+5}</span> for <span
+class="math inline">t\ge 0</span>. Find its horizontal asymptote and
+interpret it. <em>(Tìm tiệm cận ngang và giải thích ý nghĩa.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Đường tiệm cận ngang của đồ thị <span
+class="math inline">y=\dfrac{3x-2}{x+4}</span> là: A. <span
+class="math inline">x=-4</span> B. <span class="math inline">y=3</span>
+C. <span class="math inline">y=-4</span> D. <span
+class="math inline">x=3</span>. 2. Vì sao <span
+class="math inline">x=1</span> không là tiệm cận đứng của <span
+class="math inline">y=\dfrac{x^2-3x+2}{x^2-1}</span>? 3. Complete the
+sentence: “As <span class="math inline">x\to +\infty</span>, <span
+class="math inline">f(x)\to 3</span>, so <span
+class="math inline">y=3</span> is a ………… asymptote.” <em>(Điền từ tiếng
+Anh còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Đường tiệm cận xiên của <span
+class="math inline">y=\dfrac{x^2+2x+3}{x+1}</span> là đường thẳng nào?
+2. Hàm phân thức có bậc tử lớn hơn bậc mẫu đúng một bậc thì có tiệm cận
+ngang không? 3. Write in English: đồ thị tiến sát đường thẳng <span
+class="math inline">y=x+1</span>. <em>(Viết bằng tiếng Anh.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: Tiệm cận ngang
+<span class="math inline">y=2</span> vì giới hạn tại hai phía vô cực
+bằng <span class="math inline">2</span>; tiệm cận đứng <span
+class="math inline">x=3</span> vì tử số tại <span
+class="math inline">x=3</span> bằng <span class="math inline">7\ne
+0</span> và giới hạn một phía vô cực. - Question 2: Không. Với <span
+class="math inline">x\ne 2</span>, <span
+class="math inline">y=x+2</span> nên <span
+class="math inline">\lim\limits_{x\to 2}y=4</span> hữu hạn; điểm <span
+class="math inline">x=2</span> chỉ là điểm gián đoạn bỏ được, đồ thị là
+đường thẳng <span class="math inline">y=x+2</span> khuyết điểm <span
+class="math inline">(2;4)</span>. - Question 3: <span
+class="math inline">y=x+1+\dfrac{2}{x-1}</span>; tiệm cận đứng <span
+class="math inline">x=1</span>, tiệm cận xiên <span
+class="math inline">y=x+1</span>, không có tiệm cận ngang. - Question 4:
+Tiệm cận ngang <span class="math inline">y=0</span> vì giới hạn tại hai
+phía vô cực bằng <span class="math inline">0</span>; không có tiệm cận
+đứng vì mẫu <span class="math inline">x^2+1&gt;0</span> với mọi <span
+class="math inline">x</span>, hàm số xác định và liên tục trên <span
+class="math inline">\mathbb{R}</span>. - Question 5: Hai tiệm cận ngang
+<span class="math inline">y=1</span> khi <span class="math inline">x\to
++\infty</span> và <span class="math inline">y=-1</span> khi <span
+class="math inline">x\to -\infty</span>, vì <span
+class="math inline">\sqrt{x^2+4}</span> tương đương <span
+class="math inline">|x|</span> ở vô cực. - Question 6: Tiệm cận ngang
+<span class="math inline">y=80</span>; nồng độ tăng dần và tiến sát mức
+ổn định <span class="math inline">80</span> đơn vị khi thời gian đủ lớn,
+không vượt qua mức đó.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2: vì giới hạn tại
+<span class="math inline">x=1</span> bằng <span
+class="math inline">-\dfrac{1}{2}</span> hữu hạn sau khi rút gọn nhân tử
+chung; 3: horizontal. Tiết 2: 1: <span class="math inline">y=x+1</span>;
+2: Không, thay vào đó có tiệm cận xiên; 3: “The graph approaches the
+line <span class="math inline">y=x+1</span>.”</p>
+<p><strong>Hướng dẫn chấm:</strong> chấm theo từng ý của lời giải: nêu
+tập xác định, tính đạo hàm, xét dấu hoặc tính giới hạn, kết luận đúng
+kèm điểm đạt được. Lỗi chính tả, phát âm tiếng Anh nhỏ không trừ điểm
+toán; chỉ ghi nhận ở cột ngôn ngữ của rubric. HS viết đáp án bằng tiếng
+Việt vẫn được điểm toán đầy đủ nếu lập luận đúng, phần thuật ngữ tiếng
+Anh chấm riêng ở cột ngôn ngữ. HS làm bài trên giấy thì phần năng lực số
+ghi “chưa quan sát được”, không suy ra là chưa đạt.</p>
+<div class="line-block">Tiêu chí | Mức 3 (Tốt) | Mức 2 (Đạt) | Mức 1
+(Cần hỗ trợ) |</div>
+<p>|—|—|—|—|</p>
+<div class="line-block">Toán học (Mathematics) | Tính đúng giới hạn hai
+phía vô cực và giới hạn một phía, rút gọn đúng trường hợp tử mẫu cùng
+bằng <span class="math inline">0</span>, chia đa thức đúng và kết luận
+đủ các tiệm cận | Đúng phần lớn, còn một lỗi nhỏ như thiếu hạng tử tự do
+của tiệm cận xiên | Nhầm tiệm cận ngang với tiệm cận đứng, hoặc cứ mẫu
+bằng <span class="math inline">0</span> là kết luận tiệm cận đứng
+|</div>
+<div class="line-block">Ngôn ngữ CLIL (Language) | Dùng đúng ít nhất 7
+thuật ngữ và 2 mẫu câu tiếng Anh | Dùng đúng 5–6 thuật ngữ, mẫu câu còn
+lỗi nhỏ không đổi nghĩa | Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu
+câu |</div>
+<div class="line-block">Năng lực số (Digital competence) | Tự đối chiếu
+đồ thị động ở nhiều mức phóng đại với giới hạn tự tính, không chia sẻ
+thông tin cá nhân | Quan sát đồ thị động khi GV hướng dẫn, tuân thủ an
+toàn thông tin | Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc
+về an toàn thông tin |</div>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở GeoGebra, vẽ đồ thị
+<span class="math inline">y=\dfrac{2x+1}{x-1}</span> cùng hai đường đứt
+nét <span class="math inline">x=1</span> và <span
+class="math inline">y=2</span>; thu nhỏ vùng nhìn để HS thấy hai nhánh
+tiến sát đường ngang, phóng to gần <span class="math inline">x=1</span>
+để thấy hai nhánh đi ra vô cực hai phía. HS dự đoán giới hạn trước khi
+GV thay đổi vùng nhìn. Chỉ GV thao tác trên máy chiếu hoặc HS dùng thiết
+bị của nhà trường; không nhập thông tin cá nhân, không đăng nhập tài
+khoản lạ. Nếu không có thiết bị, thay bằng bảng giá trị tính tay trên
+bảng theo phương án dự phòng ở mục II.</p>
+<p><strong>Tài liệu tham khảo:</strong></p>
+<ul>
+<li><p>Sách giáo khoa Toán 12, tập 1, bộ Kết nối tri thức với cuộc sống,
+Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số, Bài 3. Đường
+tiệm cận của đồ thị hàm số.</p></li>
+<li><p>Công văn 5512/BGDĐT-GDTrH về xây dựng kế hoạch bài dạy, Phụ lục
+IV.</p></li>
+<li><p>Thông tư 02/2025/TT-BGDĐT về khung năng lực số của người
+học.</p></li>
+<li><p>Chương trình giáo dục phổ thông môn Toán (yêu cầu cần đạt về ứng
+dụng đạo hàm để khảo sát và vẽ đồ thị hàm số).</p></li>
+</ul>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai03-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai03-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=12">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 12 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

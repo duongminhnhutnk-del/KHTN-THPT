@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 30. Công thức nhân xác suất cho hai biến cố độc lập — KHBD song ngữ Mức 2 Toán 11</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 11 Bài 30. Công thức nhân xác suất cho hai biến cố độc lập (The Multiplication Rule for Independent Events): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=11">Danh mục KHBD song ngữ</a> · Toán 11</p>
+<h1>Bài 30. Công thức nhân xác suất cho hai biến cố độc lập</h1>
+<p class="en">Lesson 30. The Multiplication Rule for Independent Events — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai30-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai30-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=11">← Các bài Toán 11</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 30. CÔNG THỨC NHÂN XÁC SUẤT CHO HAI BIẾN CỐ ĐỘC
+LẬP</strong> <em>(Lesson 30. The Multiplication Rule for Independent
+Events)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+11 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 11,
+tập 2), Chương VIII. Các quy tắc tính xác suất. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — biến cố độc lập và công
+thức nhân xác suất cho hai biến cố độc lập. Tiết 2 — kết hợp công thức
+nhân với biến cố đối, biến cố hợp; phân biệt độc lập với xung khắc; phép
+thử lặp lại.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nhận biết hai biến cố độc lập: việc xảy ra hay không của biến cố
+này không ảnh hưởng xác suất của biến cố kia.<br>• Vận dụng <span
+class="math inline">P(A\cap B)=P(A)\cdot P(B)</span> khi <span
+class="math inline">A</span>, <span class="math inline">B</span> độc
+lập, mở rộng cho nhiều biến cố độc lập và phép thử lặp lại.<br>• Kết hợp
+công thức nhân với biến cố đối cho bài toán “ít nhất một”, “không ai”,
+“đúng một”.<br>• Phân biệt biến cố độc lập với biến cố xung khắc; kiểm
+tra tính độc lập bằng đẳng thức <span class="math inline">P(A\cap
+B)=P(A)\cdot P(B)</span> khi biết số liệu.</td>
+<td>• Recognise independent events: one event does not affect the
+probability of the other.<br>• Use <span class="math inline">P(A\cap
+B)=P(A)\cdot P(B)</span> for independent events, including repeated
+trials.<br>• Combine the multiplication rule with complements for “at
+least one”, “none” and “exactly one”.<br>• Distinguish independent from
+mutually exclusive events; test independence with <span
+class="math inline">P(A\cap B)=P(A)\cdot P(B)</span>.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: lập luận tính độc lập từ cấu trúc
+phép thử (hai đồng xu, hai người bắn độc lập, rút có hoàn lại) trước khi
+nhân xác suất.<br>• Mô hình hóa toán học: chuyển tình huống hai xạ thủ,
+hai máy hoạt động, gieo lặp lại thành biến cố độc lập.<br>• Giải quyết
+vấn đề toán học: chọn nhân trực tiếp, dùng biến cố đối hoặc cộng các
+trường hợp “đúng một” tùy yêu cầu.<br>• Giao tiếp toán học: trình bày
+bằng tiếng Việt kèm mẫu câu “The events are independent because…”.<br>•
+Sử dụng công cụ, phương tiện học toán: dùng máy tính cầm tay tính lũy
+thừa xác suất, kiểm tra kết quả thuộc <span
+class="math inline">[0;1]</span>.</td>
+<td>• Mathematical thinking and reasoning: justify independence from the
+structure of the trial before multiplying.<br>• Mathematical modelling:
+turn shooters, machines and repeated trials into independent
+events.<br>• Problem solving: choose direct multiplication, complements
+or adding “exactly one” cases.<br>• Mathematical communication: explain
+in Vietnamese with English sentence frames.<br>• Using mathematical
+tools: compute powers of probabilities and check results in <span
+class="math inline">[0;1]</span>.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự
+kiểm tra bằng exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo
+cặp, phân công người đọc đề tiếng Anh, người lập luận tiếng Việt, người
+trình bày.<br>• Giải quyết vấn đề và sáng tạo: tự đặt một tình huống hai
+biến cố độc lập và một tình huống không độc lập.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term
+cards, check learning with the exit ticket.<br>• Communication and
+collaboration: work in pairs with clear roles — reader, reasoner,
+presenter.<br>• Problem solving and creativity: create one independent
+and one dependent situation.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi đúng số liệu, không giả định độc lập khi đề không
+cho cơ sở.<br>• Trách nhiệm: hoàn thành phiếu học tập, nộp exit ticket
+đúng thời gian.<br>• Chăm chỉ: luyện đọc thuật ngữ và mẫu câu tiếng Anh
+trong giờ và ở nhà.</td>
+<td>• Honesty: do not assume independence without a basis in the
+problem.<br>• Responsibility: finish the worksheet and hand in the exit
+ticket on time.<br>• Diligence: practise the English terms and sentence
+frames in class and at home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 9 thuật ngữ: independent events,
+multiplication rule, both, neither, exactly one, at least one, repeated
+trial, with replacement, without replacement. Mẫu câu: “The events are
+independent because one does not affect the other.”; “Both events occur
+with probability…”; “Exactly one means…”</td>
+<td>Students read, write and use 9 key terms: independent events,
+multiplication rule, both, neither, exactly one, at least one, repeated
+trial, with replacement, without replacement, and use the sentence
+frames listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng mô phỏng gieo hai đồng xu do
+GV chiếu để đối chiếu tần suất “cả hai mặt ngửa” với <span
+class="math inline">\dfrac{1}{4}</span>.<br>• Giao tiếp và hợp tác trong
+môi trường số: nộp ảnh chụp phiếu qua kênh lớp học nếu nhà trường tổ
+chức; không đăng thông tin cá nhân.<br>• An toàn: không chia sẻ họ tên
+đầy đủ, số điện thoại, địa chỉ, ảnh cá nhân lên các trang công cộng. GV
+không thu thập dữ liệu cá nhân của HS trong bài học này; HS làm bài trên
+giấy vẫn đạt mục tiêu toán và ngôn ngữ, phần năng lực số ghi “chưa quan
+sát được”.</td>
+<td>• Information and data literacy: compare simulated frequencies with
+<span class="math inline">\dfrac{1}{4}</span>.<br>• Digital
+communication and collaboration: submit a photo of the worksheet only
+through the class channel, with no personal information.<br>• Safety: do
+not share personal information on public sites. No personal data is
+collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 11 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box, sơ đồ cây hai phép thử và đáp án ngắn bằng tiếng Anh; phiếu học tập
+song ngữ in sẵn (Phụ lục 2) và exit ticket; hai đồng xu, một con xúc xắc
+lớn, hộp bi minh họa rút có hoàn lại và không hoàn lại; máy chiếu, máy
+tính và máy tính cầm tay dự phòng; đồng hồ bấm giờ hiển thị trên màn
+hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu, máy tính cầm tay, phiếu học tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu mô phỏng gieo hai đồng xu nhiều lần để HS thấy tần suất
+“cả hai mặt ngửa” tiến gần <span
+class="math inline">\dfrac{1}{4}=\dfrac{1}{2}\cdot\dfrac{1}{2}</span>.
+HS không cần tài khoản cá nhân, không đăng nhập trang lạ, không gửi dữ
+liệu cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV vẽ sơ đồ cây và Terminology Box lên bảng theo
+cột phải của các bảng tổ chức thực hiện; mô phỏng thay bằng gieo hai
+đồng xu thật theo cặp và cộng dồn kết quả của lớp; phiếu học tập và exit
+ticket vẫn dùng bản giấy.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận tiếng
+Việt, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng Anh
+nhỏ không làm mất điểm toán; điều quan trọng là lập luận đúng tính độc
+lập trước khi nhân xác suất.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Hai đồng xu: “cả hai mặt ngửa”</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Biến cố độc lập; 2B. Công thức nhân xác suất</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Nhận biết độc lập, tính <span class="math inline">P(A\cap
+B)</span></td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Hai xạ thủ, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn công thức nhân; “ít nhất một người trúng”</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Nhân kết hợp biến cố đối/hợp; 2B. Độc lập khác xung khắc, phép
+thử lặp lại</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>“Không ai”, “đúng một”, kiểm tra độc lập</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Hai máy hoạt động, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3 id="tiết-1-period-1-biến-cố-độc-lập-công-thức-nhân-xác-suất">TIẾT 1
+(Period 1): Biến cố độc lập — công thức nhân xác suất</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS cảm nhận hai phép thử riêng biệt
+không ảnh hưởng lẫn nhau; làm quen thuật ngữ independent events,
+both.</p>
+<p><strong>b) Nội dung:</strong> Gieo hai đồng xu cân đối. Hỏi: xác suất
+đồng xu thứ nhất ngửa có thay đổi khi biết đồng xu thứ hai ngửa không?
+Tính xác suất cả hai mặt ngửa bằng liệt kê <span
+class="math inline">4</span> kết quả.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp trả lời xác suất mặt ngửa của
+một đồng xu luôn là <span class="math inline">\dfrac{1}{2}</span> bất kể
+đồng xu kia; xác suất cả hai mặt ngửa là <span
+class="math inline">\dfrac{1}{4}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV gieo hai
+đồng xu minh họa, nói tiếng Việt kèm lệnh tiếng Anh: “Does the second
+coin affect the first coin?” <em>ICQs:</em> “How many outcomes are there
+in total?” (HS trả lời: <span class="math inline">4</span> kết quả.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, liệt kê các kết quả ngửa–sấp; GV gợi ý song ngữ: “List all
+four outcomes.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét. GV chốt: hai đồng xu không ảnh hưởng nhau.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ independent events và tên bài, dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> independent events /ˌɪndɪˈpendənt
+ɪˈvents/ — biến cố độc lập; both /bəʊθ/ — cả hai.</p>
+<p><strong>Warm-up:</strong> Two fair coins. Outcomes: head–head,
+head–tail, tail–head, tail–tail.</p>
+<p><span class="math inline">P(\text{both
+heads})=\dfrac{1}{4}=\dfrac{1}{2}\cdot\dfrac{1}{2}</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa hai biến cố độc
+lập, nhận biết tính độc lập từ cấu trúc phép thử và vận dụng công thức
+nhân xác suất.</p>
+<p><strong>b) Nội dung:</strong> 2A. Định nghĩa: <span
+class="math inline">A</span>, <span class="math inline">B</span> độc lập
+nếu việc xảy ra hay không của biến cố này không làm thay đổi xác suất
+của biến cố kia; các dấu hiệu thường gặp: hai phép thử riêng biệt, hai
+người hành động độc lập, rút có hoàn lại; ngược lại rút không hoàn lại
+thường không độc lập. 2B. Công thức <span class="math inline">P(A\cap
+B)=P(A)\cdot P(B)</span>; ví dụ gieo một đồng xu và một xúc xắc, xác
+suất mặt ngửa và mặt <span class="math inline">6</span> bằng <span
+class="math inline">\dfrac{1}{2}\cdot\dfrac{1}{6}=\dfrac{1}{12}</span>;
+ví dụ hai xạ thủ bắn độc lập với xác suất trúng <span
+class="math inline">0{,}7</span> và <span
+class="math inline">0{,}6</span>, xác suất cả hai trúng bằng <span
+class="math inline">0{,}42</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa và công thức song
+ngữ; phân loại đúng ba tình huống độc lập/không độc lập; tính đúng hai
+ví dụ 2B kèm lập luận độc lập.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ
+cặp phân loại ba tình huống: gieo hai xúc xắc; rút hai thẻ không hoàn
+lại; hai HS làm bài kiểm tra riêng. <em>ICQs:</em> “Which situations are
+independent?” (HS: gieo hai xúc xắc và hai HS làm bài riêng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, giải thích rút không hoàn lại làm thay đổi thành phần hộp
+nên xác suất lần sau thay đổi. Sau đó GV giảng 2B trong 5 phút bằng sơ
+đồ cây: nhân xác suất dọc theo nhánh “cả hai cùng xảy ra”; HS tính hai
+ví dụ, chú ý viết số thập phân dấu phẩy trong tiếng Việt, dấu chấm trong
+tiếng Anh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why can we multiply?” GV chốt
+lỗi thường gặp: nhân xác suất khi chưa kiểm tra độc lập; nhầm “cả hai”
+(giao, nhân khi độc lập) với “hoặc” (hợp, cộng khi xung khắc).</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+định nghĩa và công thức; HS đọc đồng thanh mẫu câu “The events are
+independent because one does not affect the other.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> multiplication rule
+/ˌmʌltɪplɪˈkeɪʃn ruːl/ — công thức nhân xác suất; with replacement — có
+hoàn lại; without replacement — không hoàn lại.</p>
+<p><strong>Definition:</strong> <span class="math inline">A</span> and
+<span class="math inline">B</span> are independent if one event does not
+affect the probability of the other.</p>
+<p><strong>Multiplication rule:</strong> <span
+class="math inline">P(A\cap B)=P(A)\cdot P(B)</span> for independent
+events.</p>
+<p><strong>Examples:</strong> Coin and die: <span
+class="math inline">P(\text{head and
+}6)=\dfrac{1}{2}\cdot\dfrac{1}{6}=\dfrac{1}{12}</span>. Two shooters:
+<span class="math inline">0.7\times 0.6=0.42</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện nhận biết tính độc lập và tính
+xác suất cả hai biến cố độc lập cùng xảy ra.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: gieo một xúc xắc hai lần, tính
+xác suất cả hai lần đều ra mặt <span class="math inline">6</span>. Bài
+2: hộp có <span class="math inline">4</span> bi đỏ, <span
+class="math inline">6</span> bi xanh, rút một viên, hoàn lại, rút tiếp
+một viên; tính xác suất cả hai lần đều được bi đỏ. Bài 3: hai HS độc lập
+giải một bài toán với xác suất giải đúng lần lượt <span
+class="math inline">0{,}8</span> và <span
+class="math inline">0{,}75</span>; tính xác suất cả hai cùng giải đúng.
+Câu mở rộng: nếu rút không hoàn lại ở Bài 2 thì xác suất cả hai lần đỏ
+thay đổi thế nào?</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: Bài 1 bằng <span
+class="math inline">\dfrac{1}{6}\cdot\dfrac{1}{6}=\dfrac{1}{36}</span>;
+Bài 2 bằng <span
+class="math inline">\dfrac{4}{10}\cdot\dfrac{4}{10}=\dfrac{4}{25}</span>;
+Bài 3 bằng <span class="math inline">0{,}8\cdot 0{,}75=0{,}6</span>; câu
+mở rộng: <span
+class="math inline">\dfrac{4}{10}\cdot\dfrac{3}{9}=\dfrac{2}{15}</span>,
+nhỏ hơn vì không còn độc lập.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “Justify independence first, then multiply.”
+<em>ICQs:</em> “What do you write before multiplying?” (HS: lí do hai
+biến cố độc lập.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc trình bày đủ ba bước: đặt tên biến cố, lập luận
+độc lập, nhân xác suất và rút gọn. Cặp xong sớm làm câu mở rộng và so
+sánh hai kết quả.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Đại diện hai
+cặp trình bày; lớp đối chiếu đáp án trên slide, sửa lỗi nếu có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình ba bước và nhấn mạnh: rút có hoàn lại giữ nguyên xác suất nên
+độc lập; không hoàn lại thì phải tính lại xác suất lần sau.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">P(\text{both
+sixes})=\dfrac{1}{6}\cdot\dfrac{1}{6}=\dfrac{1}{36}</span>.</p></li>
+<li><p>With replacement: <span
+class="math inline">\dfrac{4}{10}\cdot\dfrac{4}{10}=\dfrac{4}{25}</span>.</p></li>
+<li><p><span class="math inline">0.8\times 0.75=0.6</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> Without replacement: <span
+class="math inline">\dfrac{4}{10}\cdot\dfrac{3}{9}=\dfrac{2}{15}</span>
+— not independent.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng công thức nhân vào tình
+huống thực tế; hoàn thành exit ticket Tiết 1; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: hai bạn cùng tham gia một
+trò chơi tung vòng, xác suất tung trúng của mỗi bạn lần lượt là <span
+class="math inline">0{,}6</span> và <span
+class="math inline">0{,}5</span>, hai bạn tung độc lập; tính xác suất cả
+hai cùng tung trúng. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 1). Bài về
+nhà: làm các câu 1–3 của phiếu học tập; học 5 thuật ngữ đầu trong Phụ
+lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng <span
+class="math inline">0{,}6\cdot 0{,}5=0{,}3</span>; mỗi HS nộp exit
+ticket và ghi bài về nhà.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Solve the problem and state why the events are
+independent.” <em>ICQs:</em> “Do the two players affect each other?”
+(HS: không, hai bạn tung độc lập.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp, đổi vở kiểm tra chéo; GV nhắc ghi rõ biến cố và lí do độc lập.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt đáp án, phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 kết hợp công thức nhân với biến cố
+đối.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> <span class="math inline">P(\text{both
+hit})=0.6\times 0.5=0.3</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first 5
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3
+id="tiết-2-period-2-kết-hợp-biến-cố-đối-phân-biệt-độc-lập-và-xung-khắc">TIẾT
+2 (Period 2): Kết hợp biến cố đối — phân biệt độc lập và xung khắc</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn công thức nhân và gặp yêu cầu “ít
+nhất một” trong tình huống hai xạ thủ.</p>
+<p><strong>b) Nội dung:</strong> Hai xạ thủ bắn độc lập, xác suất trúng
+lần lượt <span class="math inline">0{,}8</span> và <span
+class="math inline">0{,}7</span>. Tính nhanh xác suất cả hai trúng; hỏi
+thêm xác suất ít nhất một người trúng có bằng <span
+class="math inline">0{,}8+0{,}7</span> không?</p>
+<p><strong>c) Sản phẩm:</strong> HS tính đúng cả hai trúng bằng <span
+class="math inline">0{,}56</span>; nhận ra <span
+class="math inline">0{,}8+0{,}7=1{,}5&gt;1</span> nên không thể là xác
+suất, cần cách tính khác.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+tình huống; lệnh: “First find <span class="math inline">P(\text{both
+hit})</span>. Then discuss <span class="math inline">P(\text{at least
+one hit})</span>.” <em>ICQs:</em> “Can a probability be greater than
+<span class="math inline">1</span>?” (HS: không.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp; GV gợi ý: “What is the complement of ‘at least one hit’?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo <span class="math inline">0{,}56</span> và biến cố đối “cả hai đều
+trượt”.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn dắt:
+kết hợp nhân xác suất của biến cố đối là nội dung chính của tiết.</p>
+</div>
+<div>
+<p><strong>Quick review:</strong> <span class="math inline">P(\text{both
+hit})=0.8\times 0.7=0.56</span>.</p>
+<p><strong>Question:</strong> <span class="math inline">P(\text{at least
+one hit})</span> is not <span class="math inline">0.8+0.7=1.5</span>.
+Why?</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính được xác suất “ít nhất một”,
+“không ai”, “đúng một” bằng công thức nhân kết hợp biến cố đối, biến cố
+hợp; phân biệt độc lập với xung khắc; mở rộng công thức nhân cho nhiều
+biến cố độc lập và phép thử lặp lại.</p>
+<p><strong>b) Nội dung:</strong> 2A. Với hai xạ thủ <span
+class="math inline">0{,}8</span> và <span
+class="math inline">0{,}7</span>: cả hai trượt bằng <span
+class="math inline">0{,}2\cdot 0{,}3=0{,}06</span>; ít nhất một trúng
+bằng <span class="math inline">1-0{,}06=0{,}94</span>; đúng một trúng
+bằng <span class="math inline">0{,}8\cdot 0{,}3+0{,}2\cdot
+0{,}7=0{,}38</span> (hai trường hợp xung khắc nên cộng). 2B. Phân biệt:
+xung khắc là <span class="math inline">A\cap B=\varnothing</span> trong
+cùng một phép thử; độc lập là không ảnh hưởng xác suất, thường ở hai
+phép thử riêng; hai biến cố vừa xung khắc vừa độc lập chỉ khi một biến
+cố có xác suất <span class="math inline">0</span>. Kiểm tra độc lập bằng
+số liệu: nếu <span class="math inline">P(A)=0{,}5</span>, <span
+class="math inline">P(B)=0{,}4</span>, <span class="math inline">P(A\cap
+B)=0{,}2</span> thì độc lập vì <span class="math inline">0{,}5\cdot
+0{,}4=0{,}2</span>. Phép thử lặp lại: gieo đồng xu <span
+class="math inline">3</span> lần, cả ba lần ngửa bằng <span
+class="math inline">\left(\dfrac{1}{2}\right)^3=\dfrac{1}{8}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi sơ đồ ba yêu cầu “cả hai — không
+ai — ít nhất một — đúng một” song ngữ; tính đúng các xác suất 2A; kết
+luận đúng tính độc lập trong ví dụ số liệu 2B.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV vẽ bảng
+bốn trường hợp trúng–trượt của hai xạ thủ; lệnh: “Fill in the four
+cases: hit–hit, hit–miss, miss–hit, miss–miss.” <em>ICQs:</em> “How many
+cases are there?” (HS: bốn trường hợp.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS tính 2A
+trong 5 phút: bốn xác suất <span class="math inline">0{,}56</span>;
+<span class="math inline">0{,}24</span>; <span
+class="math inline">0{,}14</span>; <span
+class="math inline">0{,}06</span>, tổng bằng <span
+class="math inline">1</span>; từ đó suy ra ít nhất một trúng và đúng một
+trúng. Sau đó GV giảng 2B trong 5 phút: so sánh xung khắc và độc lập
+bằng hai ví dụ gieo xúc xắc một lần (mặt <span
+class="math inline">1</span>, mặt <span class="math inline">6</span>
+xung khắc nhưng không độc lập) và gieo hai đồng xu (độc lập nhưng không
+xung khắc); HS kiểm tra ví dụ số liệu và tính phép thử lặp lại.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: cộng xác suất cho
+“ít nhất một” khi hai biến cố không xung khắc; nhầm độc lập với xung
+khắc; quên trường hợp thứ hai của “đúng một”.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+bảng chọn cách tính theo từ khóa: both nhân, neither nhân biến cố đối,
+at least one dùng <span class="math inline">1</span> trừ neither,
+exactly one cộng hai trường hợp.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> neither /ˈnaɪðə(r)/ — không
+ai/không cái nào; exactly one — đúng một; repeated trial — phép thử lặp
+lại.</p>
+<p><strong>Two shooters</strong> (<span class="math inline">0.8</span>
+and <span class="math inline">0.7</span>): both hit <span
+class="math inline">0.56</span>; neither hits <span
+class="math inline">0.2\times 0.3=0.06</span>; at least one hits <span
+class="math inline">1-0.06=0.94</span>; exactly one hits <span
+class="math inline">0.8\times 0.3+0.2\times 0.7=0.38</span>.</p>
+<p><strong>Independent <span class="math inline">\ne</span> mutually
+exclusive.</strong> Test: <span class="math inline">A</span>, <span
+class="math inline">B</span> independent if <span
+class="math inline">P(A\cap B)=P(A)\cdot P(B)</span>.</p>
+<p><strong>Repeated trial:</strong> <span
+class="math inline">P(\text{three
+heads})=\left(\dfrac{1}{2}\right)^3=\dfrac{1}{8}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tính “không ai”, “ít nhất
+một”, “đúng một” và kiểm tra tính độc lập bằng số liệu.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: hai HS độc lập giải bài toán với
+xác suất đúng <span class="math inline">0{,}7</span> và <span
+class="math inline">0{,}6</span>; tính xác suất cả hai đúng, không ai
+đúng, ít nhất một người đúng, đúng một người đúng. Bài 2: gieo xúc xắc
+hai lần, tính xác suất ít nhất một lần ra mặt <span
+class="math inline">6</span>. Bài 3: cho <span
+class="math inline">P(A)=0{,}5</span>, <span
+class="math inline">P(B)=0{,}4</span>, <span class="math inline">P(A\cap
+B)=0{,}3</span>; hai biến cố có độc lập không?</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: Bài 1 lần lượt <span
+class="math inline">0{,}42</span>; <span
+class="math inline">0{,}12</span>; <span
+class="math inline">0{,}88</span>; <span
+class="math inline">0{,}46</span>; Bài 2 bằng <span
+class="math inline">1-\left(\dfrac{5}{6}\right)^2=\dfrac{11}{36}</span>;
+Bài 3: không độc lập vì <span class="math inline">0{,}5\cdot
+0{,}4=0{,}2\ne 0{,}3</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh: “Use the keyword table: both, neither, at least one, exactly
+one.” <em>ICQs:</em> “Which keyword uses <span
+class="math inline">1</span> minus neither?” (HS: at least one.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV hỗ trợ Bài 2 bằng biến cố đối “cả hai lần đều không ra mặt <span
+class="math inline">6</span>”; nhắc kiểm tra tổng bốn trường hợp ở Bài 1
+bằng <span class="math inline">1</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày ba bài; lớp đối chiếu, đặc biệt cách kiểm tra độc lập ở Bài 3.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống:
+độc lập phải có cơ sở từ cấu trúc phép thử hoặc kiểm chứng bằng đẳng
+thức xác suất, không tự giả định.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p>Both: <span class="math inline">0.42</span>; neither: <span
+class="math inline">0.3\times 0.4=0.12</span>; at least one: <span
+class="math inline">0.88</span>; exactly one: <span
+class="math inline">0.7\times 0.4+0.3\times 0.6=0.46</span>.</p></li>
+<li><p><span
+class="math inline">1-\left(\dfrac{5}{6}\right)^2=\dfrac{11}{36}</span>.</p></li>
+<li><p><span class="math inline">0.5\times 0.4=0.2\ne 0.3</span>, so
+<span class="math inline">A</span> and <span
+class="math inline">B</span> are not independent.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng công thức nhân và biến cố
+đối vào tình huống máy móc; tự đánh giá qua exit ticket Tiết 2; nhận bài
+về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: hai máy hoạt động độc lập,
+xác suất máy thứ nhất chạy tốt trong một ca là <span
+class="math inline">0{,}9</span>, máy thứ hai là <span
+class="math inline">0{,}85</span>; tính xác suất cả hai máy cùng chạy
+tốt và xác suất ít nhất một máy chạy tốt. Exit ticket 3 câu ở Phụ lục 2
+(phần Tiết 2). Bài về nhà: hoàn thành phiếu học tập câu 4–6, học toàn bộ
+thuật ngữ Phụ lục 1, đọc trước Bài 31. Định nghĩa và ý nghĩa của đạo
+hàm.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng cả hai chạy tốt bằng
+<span class="math inline">0{,}9\cdot 0{,}85=0{,}765</span>; ít nhất một
+máy chạy tốt bằng <span class="math inline">1-0{,}1\cdot
+0{,}15=0{,}985</span>; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Find <span class="math inline">P(\text{both work})</span>
+and <span class="math inline">P(\text{at least one works})</span>.”
+<em>ICQs:</em> “What is the complement of ‘at least one works’?” (HS: cả
+hai máy đều hỏng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết kết luận một câu tiếng Việt kèm mẫu câu tiếng Anh; GV hỗ trợ
+diễn đạt.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt đáp án, phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết Chương VIII bằng hai công thức cộng và
+nhân xác suất.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> <span class="math inline">P(\text{both
+work})=0.9\times 0.85=0.765</span>; <span class="math inline">P(\text{at
+least one works})=1-0.1\times 0.15=0.985</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 31 in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>independent events</td>
+<td>/ˌɪndɪˈpendənt ɪˈvents/</td>
+<td>biến cố độc lập</td>
+<td>The two coins give independent events.</td>
+</tr>
+<tr>
+<td>multiplication rule</td>
+<td>/ˌmʌltɪplɪˈkeɪʃn ruːl/</td>
+<td>công thức nhân xác suất</td>
+<td>Use the multiplication rule.</td>
+</tr>
+<tr>
+<td>both</td>
+<td>/bəʊθ/</td>
+<td>cả hai</td>
+<td>Both shooters hit the target.</td>
+</tr>
+<tr>
+<td>neither</td>
+<td>/ˈnaɪðə(r)/</td>
+<td>không ai, không cái nào</td>
+<td>Neither shooter hits.</td>
+</tr>
+<tr>
+<td>exactly one</td>
+<td>/ɪɡˈzæktli wʌn/</td>
+<td>đúng một</td>
+<td>Exactly one coin shows heads.</td>
+</tr>
+<tr>
+<td>at least one</td>
+<td>/ət liːst wʌn/</td>
+<td>ít nhất một</td>
+<td>At least one head appears.</td>
+</tr>
+<tr>
+<td>repeated trial</td>
+<td>/rɪˈpiːtɪd ˈtraɪəl/</td>
+<td>phép thử lặp lại</td>
+<td>Tossing a coin three times is a repeated trial.</td>
+</tr>
+<tr>
+<td>with replacement</td>
+<td>/wɪð rɪˈpleɪsmənt/</td>
+<td>có hoàn lại</td>
+<td>Draw with replacement.</td>
+</tr>
+<tr>
+<td>without replacement</td>
+<td>/wɪðaʊt rɪˈpleɪsmənt/</td>
+<td>không hoàn lại</td>
+<td>Draw without replacement.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Justify independence first.”
+(Lập luận tính độc lập trước.); “One event does not affect the other.”
+(Biến cố này không ảnh hưởng biến cố kia.); “Give a reason for your
+answer.” (Nêu lí do cho đáp án.); “Check your answer with your partner.”
+(Kiểm tra đáp án với bạn cùng cặp.); “Hand in your exit ticket.” (Nộp
+exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 30. Công thức nhân xác suất cho hai biến
+cố độc lập (Worksheet — Lesson 30. The Multiplication Rule for
+Independent Events).</strong> Họ tên HS: ………… Lớp: ………… <em>Hướng dẫn:
+đề bài bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc. (Instructions:
+questions in English, Vietnamese hints in brackets.)</em></p>
+<p><strong>Question 1.</strong> A fair coin and a fair die are tossed
+together. Find the probability of getting a head and a <span
+class="math inline">6</span>. <em>(Tính xác suất được mặt ngửa và mặt
+<span class="math inline">6</span>.)</em></p>
+<p><strong>Question 2.</strong> A fair die is rolled twice. Find the
+probability that both rolls show <span class="math inline">6</span>.
+<em>(Tính xác suất cả hai lần đều ra mặt <span
+class="math inline">6</span>.)</em></p>
+<p><strong>Question 3.</strong> A box contains <span
+class="math inline">4</span> red and <span class="math inline">6</span>
+blue marbles. A marble is drawn, replaced, and another marble is drawn.
+Find the probability that both marbles are red. <em>(Rút có hoàn lại hai
+lần, tính xác suất cả hai lần đều đỏ.)</em></p>
+<p><strong>Question 4.</strong> Two students solve a problem
+independently with success probabilities <span
+class="math inline">0.7</span> and <span class="math inline">0.6</span>.
+Find the probability that both succeed, neither succeeds, at least one
+succeeds, and exactly one succeeds. <em>(Tính xác suất cả hai đúng,
+không ai đúng, ít nhất một người đúng, đúng một người đúng.)</em></p>
+<p><strong>Question 5.</strong> A fair die is rolled twice. Find the
+probability that at least one roll shows <span
+class="math inline">6</span>. <em>(Tính xác suất ít nhất một lần ra mặt
+<span class="math inline">6</span>.)</em></p>
+<p><strong>Question 6.</strong> Given <span
+class="math inline">P(A)=0.5</span>, <span
+class="math inline">P(B)=0.4</span> and <span
+class="math inline">P(A\cap B)=0.3</span>, decide whether <span
+class="math inline">A</span> and <span class="math inline">B</span> are
+independent. Explain. <em>(Xét tính độc lập của hai biến cố và giải
+thích.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Hai biến cố độc lập khi nào? A. <span
+class="math inline">A\cap B=\varnothing</span> B. Biến cố này không ảnh
+hưởng xác suất của biến cố kia C. <span class="math inline">A\cup
+B=\Omega</span> D. <span class="math inline">P(A)=P(B)</span>. 2. Gieo
+đồng xu và xúc xắc, xác suất mặt ngửa và mặt <span
+class="math inline">6</span> bằng: A. <span
+class="math inline">\dfrac{1}{12}</span> B. <span
+class="math inline">\dfrac{2}{3}</span> C. <span
+class="math inline">\dfrac{1}{2}</span> D. <span
+class="math inline">\dfrac{1}{6}</span>. 3. Complete the sentence: “For
+independent events, <span class="math inline">P(A\cap B)=P(A)</span>
+………… <span class="math inline">P(B)</span>.” <em>(Điền kí hiệu hoặc từ
+tiếng Anh còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Hai xạ thủ độc lập với xác suất trúng <span
+class="math inline">0{,}8</span> và <span
+class="math inline">0{,}7</span>. Tính xác suất ít nhất một người trúng.
+2. Cặp biến cố nào sau đây độc lập? A. “mặt <span
+class="math inline">1</span>” và “mặt <span
+class="math inline">6</span>” khi gieo một xúc xắc B. Mặt ngửa của đồng
+xu thứ nhất và mặt ngửa của đồng xu thứ hai C. Rút hai thẻ không hoàn
+lại, cả hai đều là thẻ đỏ D. “mặt chẵn” và “mặt lẻ” khi gieo một xúc
+xắc. 3. Write in English: “đúng một người trúng”. <em>(Viết cụm từ bằng
+tiếng Anh.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: Hai phép thử độc
+lập; <span
+class="math inline">P=\dfrac{1}{2}\cdot\dfrac{1}{6}=\dfrac{1}{12}</span>.
+- Question 2: <span
+class="math inline">P=\dfrac{1}{6}\cdot\dfrac{1}{6}=\dfrac{1}{36}</span>.
+- Question 3: Có hoàn lại nên độc lập; <span
+class="math inline">P=\dfrac{4}{10}\cdot\dfrac{4}{10}=\dfrac{4}{25}</span>.
+- Question 4: Cả hai đúng <span class="math inline">0{,}7\cdot
+0{,}6=0{,}42</span>; không ai đúng <span class="math inline">0{,}3\cdot
+0{,}4=0{,}12</span>; ít nhất một người đúng <span
+class="math inline">1-0{,}12=0{,}88</span>; đúng một người đúng <span
+class="math inline">0{,}7\cdot 0{,}4+0{,}3\cdot 0{,}6=0{,}46</span>. -
+Question 5: <span
+class="math inline">1-\left(\dfrac{5}{6}\right)^2=1-\dfrac{25}{36}=\dfrac{11}{36}</span>.
+- Question 6: Không độc lập vì <span class="math inline">P(A)\cdot
+P(B)=0{,}5\cdot 0{,}4=0{,}2\ne 0{,}3=P(A\cap B)</span>.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-A; 3: <span
+class="math inline">\times</span> (times). Tiết 2: 1: <span
+class="math inline">1-0{,}2\cdot 0{,}3=0{,}94</span>; 2-B; 3: exactly
+one shooter hits.</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu chấm theo ý: lập luận đúng
+tính độc lập, chọn đúng cách tính theo từ khóa both/neither/at least
+one/exactly one, nhân và cộng đúng thứ tự, kết quả thuộc <span
+class="math inline">[0;1]</span>. Lỗi chính tả, phát âm tiếng Anh nhỏ
+không trừ điểm toán; chỉ ghi nhận ở cột ngôn ngữ của rubric. HS viết đáp
+án bằng tiếng Việt vẫn được điểm toán đầy đủ nếu lập luận đúng, phần
+thuật ngữ tiếng Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Lập luận độc lập rõ ràng, tính đúng cả bốn yêu cầu both/neither/at
+least one/exactly one, phân biệt được với xung khắc</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như thiếu một trường hợp của “đúng
+một”</td>
+<td>Nhân xác suất khi chưa kiểm tra độc lập hoặc nhầm độc lập với xung
+khắc</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 7 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 4–6 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 4 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Đối chiếu mô phỏng với xác suất lí thuyết, không chia sẻ thông tin
+cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở công cụ mô phỏng gieo
+hai đồng xu hoặc bảng tính sinh số ngẫu nhiên, gieo thử <span
+class="math inline">400</span> lần và đếm số lần cả hai mặt ngửa; tần
+suất thu được xấp xỉ <span
+class="math inline">\dfrac{1}{4}=0{,}25</span>. Chỉ GV thao tác trên máy
+chiếu; HS dự đoán trước, quan sát và ghi kết luận, không cần tài khoản,
+không nhập thông tin cá nhân. Nếu không có thiết bị, thay bằng gieo hai
+đồng xu thật theo cặp và cộng dồn kết quả của lớp.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 11, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương VIII. Các quy tắc tính xác
+suất, Bài 30. Công thức nhân xác suất cho hai biến cố độc lập. - Công
+văn 5512/BGDĐT-GDTrH về xây dựng kế hoạch bài dạy, Phụ lục IV. - Thông
+tư 02/2025/TT-BGDĐT về khung năng lực số của người học. - Chương trình
+giáo dục phổ thông môn Toán (yêu cầu cần đạt về biến cố độc lập và công
+thức nhân xác suất).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai30-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai30-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=11">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 11 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

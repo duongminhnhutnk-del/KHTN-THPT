@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 23. Đường thẳng vuông góc với mặt phẳng — KHBD song ngữ Mức 2 Toán 11</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 11 Bài 23. Đường thẳng vuông góc với mặt phẳng (A Line Perpendicular to a Plane): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=11">Danh mục KHBD song ngữ</a> · Toán 11</p>
+<h1>Bài 23. Đường thẳng vuông góc với mặt phẳng</h1>
+<p class="en">Lesson 23. A Line Perpendicular to a Plane — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai23-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai23-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=11">← Các bài Toán 11</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 23. ĐƯỜNG THẲNG VUÔNG GÓC VỚI MẶT PHẲNG</strong>
+<em>(Lesson 23. A Line Perpendicular to a Plane)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+11 · <strong>Thời lượng:</strong> 3 tiết (3 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 11,
+tập 2), Chương VII. Quan hệ vuông góc trong không gian. Theo Phụ lục IV
+Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ ba tiết:</strong> Tiết 1 — định nghĩa đường thẳng
+vuông góc với mặt phẳng và điều kiện (dấu hiệu) hai đường thẳng cắt
+nhau. Tiết 2 — tính chất, liên hệ song song – vuông góc và định lí ba
+đường vuông góc. Tiết 3 — luyện chứng minh tổng hợp trong hình chóp,
+tính độ dài đường xiên.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Tiếng Anh chỉ
+dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và đề
+phiếu; giảng giải, lập luận và chữa bài chủ yếu bằng tiếng Việt.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nêu được định nghĩa <span class="math inline">d\perp(P)</span> là
+<span class="math inline">d</span> vuông góc với mọi đường thẳng nằm
+trong <span class="math inline">(P)</span>; • Vận dụng điều kiện: <span
+class="math inline">d</span> vuông góc với hai đường thẳng cắt nhau
+trong <span class="math inline">(P)</span> thì <span
+class="math inline">d\perp(P)</span>; • Vận dụng tính chất duy nhất và
+liên hệ song song – vuông góc; • Vận dụng định lí ba đường vuông góc để
+chứng minh hai đường thẳng vuông góc và tính độ dài đường xiên.</td>
+<td>• Define <span class="math inline">d\perp(P)</span>: <span
+class="math inline">d</span> is perpendicular to every line in <span
+class="math inline">(P)</span>; • Use the criterion with two
+intersecting lines in <span class="math inline">(P)</span>; • Use
+uniqueness and parallel–perpendicular relations; • Use the theorem of
+three perpendiculars to prove perpendicularity and find lengths.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận: giải thích vì sao vuông góc với một đường
+thẳng, hoặc hai đường thẳng song song, trong mặt phẳng là chưa đủ; • Mô
+hình hóa: nhận diện cột cờ vuông góc mặt đất, cạnh bên vuông góc mặt đáy
+trong hình chóp, lăng trụ đứng; • Giải quyết vấn đề: chọn hai đường
+thẳng cắt nhau thuận lợi, thường qua chân đường vuông góc; • Giao tiếp:
+trình bày chứng minh tiếng Việt kèm thuật ngữ và mẫu câu tiếng Anh; • Sử
+dụng công cụ: mô hình hình chóp, thước, ê ke, phần mềm hình học động khi
+có điều kiện.</td>
+<td>• Reasoning: explain why one line, or two parallel lines, is not
+enough; • Modelling: recognise a pole perpendicular to the ground; •
+Problem solving: choose two suitable intersecting lines; •
+Communication: present proofs with English terms; • Tools: pyramid
+models and dynamic geometry.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự ghi thẻ thuật ngữ, tự kiểm tra bằng exit
+ticket; • Giao tiếp và hợp tác: thảo luận theo cặp trên mô hình, đổi vai
+đọc đề và lập luận; • Giải quyết vấn đề và sáng tạo: tự đặt một bài
+chứng minh <span class="math inline">d\perp(P)</span> trong hình
+hộp.</td>
+<td>• Autonomy: term cards and exit tickets; • Collaboration: pair work
+with models; • Creativity: create a proof problem in a box.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: vẽ đúng đường khuất nét đứt, ghi rõ giả thiết đã dùng
+trong chứng minh; • Trách nhiệm: hoàn thành phiếu học tập, nộp exit
+ticket đúng giờ; • Chăm chỉ: luyện đọc thuật ngữ và mẫu câu tiếng
+Anh.</td>
+<td>• Honesty: draw hidden edges dashed and cite given facts; •
+Responsibility: finish the worksheet on time; • Diligence: practise
+English terms.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: plane, perpendicular to a
+plane, foot of the perpendicular, intersecting lines, criterion,
+projection, oblique line, theorem of three perpendiculars, unique,
+parallel. Mẫu câu: “Since <span class="math inline">d</span> is
+perpendicular to two intersecting lines in <span
+class="math inline">(P)</span>, <span
+class="math inline">d\perp(P)</span>.”; “The foot of the perpendicular
+is <span class="math inline">A</span>.”; “Therefore <span
+class="math inline">BC\perp(SAB)</span>.”</td>
+<td>Students use 10 key terms and the sentence frames listed in the
+Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: quan sát mô hình 3D hình chóp có
+cạnh bên vuông góc đáy, xoay hình kiểm tra các quan hệ vuông góc; • Giao
+tiếp và hợp tác trong môi trường số: nộp ảnh phiếu qua kênh lớp học nếu
+nhà trường tổ chức, không đăng thông tin cá nhân; • An toàn: không chia
+sẻ họ tên đầy đủ, số điện thoại, địa chỉ lên trang công cộng. GV không
+thu thập dữ liệu cá nhân của HS; HS làm giấy vẫn đạt mục tiêu toán và
+ngôn ngữ, phần năng lực số ghi “chưa quan sát được”.</td>
+<td>• Information literacy: rotate a 3D pyramid model; • Digital
+collaboration without personal information; • Safety online. No personal
+data is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 11 tập 2
+(Kết nối tri thức với cuộc sống); mô hình hình chóp <span
+class="math inline">S.ABCD</span> và hình hộp chữ nhật bằng khung dây
+hoặc giấy; một que thẳng và một tấm bìa phẳng để minh họa đường thẳng
+vuông góc mặt phẳng; slide hoặc bảng phụ chứa Terminology Box và hình
+vẽ; phiếu học tập song ngữ (Phụ lục 2) và exit ticket từng tiết.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu, thước kẻ, ê ke, máy tính cầm tay, phiếu học tập và exit ticket do
+GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu mô hình 3D hình chóp <span
+class="math inline">S.ABCD</span> có <span
+class="math inline">SA\perp(ABCD)</span> bằng GeoGebra, làm nổi bật các
+cặp đường thẳng vuông góc suy ra từ giả thiết. HS không cần tài khoản cá
+nhân, không đăng nhập trang lạ, không gửi dữ liệu cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV dùng mô hình giấy, que thẳng và tấm bìa; hình vẽ
+trên bảng theo cột phải, đường khuất vẽ nét đứt; phiếu và exit ticket
+dùng bản giấy như bình thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong ba tiết;
+mỗi cặp có một HS đọc đề tiếng Anh, một HS thao tác mô hình và lập luận
+tiếng Việt, đổi vai ở hoạt động tiếp theo. GV nhắc hai lỗi trọng tâm:
+chỉ vuông góc với một đường thẳng đã kết luận vuông góc mặt phẳng; chọn
+hai đường thẳng song song thay vì cắt nhau.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Cột cờ và mặt đất: vuông góc với mọi đường thẳng trên mặt đất?</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Định nghĩa <span class="math inline">d\perp(P)</span>; 2B. Điều
+kiện hai đường thẳng cắt nhau</td>
+<td>22 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Chứng minh <span class="math inline">BC\perp(SAB)</span>, <span
+class="math inline">CD\perp(SAD)</span> trong hình chóp</td>
+<td>12 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Nhận diện lỗi chọn hai đường song song, exit ticket, giao về
+nhà</td>
+<td>6 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn điều kiện và chân đường vuông góc</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Tính chất, liên hệ song song – vuông góc; 2B. Định lí ba đường
+vuông góc</td>
+<td>22 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Chứng minh vuông góc bằng định lí ba đường vuông góc, tính đường
+xiên</td>
+<td>12 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Bài toán cột đèn và bóng nắng, exit ticket, giao về nhà</td>
+<td>6 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Sơ đồ các cách chứng minh vuông góc</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Chứng minh tổng hợp trong hình chóp; 2B. Tính độ dài, kiểm tra
+giả thiết</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Bài chứng minh hai tầng và tính độ dài</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Tổng kết, exit ticket, giao về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: Tiết 1 và 2: <span
+class="math inline">5+22+12+6=45</span> phút; Tiết 3: <span
+class="math inline">5+20+13+7=45</span> phút. Thời lượng từng bước trong
+mỗi hoạt động cộng khớp với thời lượng của hoạt động đó.</p>
+<h3
+id="tiết-1-period-1-định-nghĩa-và-điều-kiện-đường-thẳng-vuông-góc-với-mặt-phẳng">TIẾT
+1 (Period 1): Định nghĩa và điều kiện đường thẳng vuông góc với mặt
+phẳng</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS hình dung đường thẳng vuông góc với
+mặt phẳng qua cột cờ và mặt đất.</p>
+<p><strong>b) Nội dung:</strong> Cột cờ đứng thẳng trên sân phẳng: cột
+có vuông góc với mọi đường thẳng vẽ trên mặt sân qua chân cột không? Chỉ
+kiểm tra vuông góc với một đường thẳng trên sân đã đủ kết luận cột thẳng
+đứng chưa?</p>
+<p><strong>c) Sản phẩm:</strong> HS nhận xét cột vuông góc với mọi đường
+thẳng trên mặt sân; kiểm tra một đường là chưa đủ vì cột vẫn có thể
+nghiêng theo hướng khác.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV cầm que
+thẳng dựng trên tấm bìa, nói tiếng Việt kèm lệnh tiếng Anh: “Is the pole
+perpendicular to every line on the ground?” <em>ICQs:</em> “Is checking
+one line enough?” (HS: chưa đủ.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp; GV nghiêng que nhưng vẫn giữ vuông góc với một đường kẻ trên
+bìa để HS quan sát.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày nhận xét; GV chốt nhu cầu cần điều kiện kiểm tra được.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài, thuật ngữ plane và dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> plane /pleɪn/ — mặt phẳng;
+perpendicular to a plane — vuông góc với mặt phẳng; foot of the
+perpendicular — chân đường vuông góc.</p>
+<p><strong>Warm-up:</strong> A vertical pole is perpendicular to every
+line on the ground. Checking one line is not enough.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-22-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 22 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa <span
+class="math inline">d\perp(P)</span>, hệ quả <span
+class="math inline">d</span> vuông góc mọi đường thẳng trong <span
+class="math inline">(P)</span> và điều kiện hai đường thẳng cắt
+nhau.</p>
+<p><strong>b) Nội dung:</strong> 2A. Định nghĩa: <span
+class="math inline">d\perp(P)</span> nếu <span
+class="math inline">d</span> vuông góc với mọi đường thẳng nằm trong
+<span class="math inline">(P)</span>; giao điểm là chân đường vuông góc;
+hệ quả: <span class="math inline">d\perp(P)</span> và <span
+class="math inline">a\subset(P)</span> thì <span
+class="math inline">d\perp a</span> kể cả khi <span
+class="math inline">a</span> không cắt <span
+class="math inline">d</span>. 2B. Định lí dấu hiệu: <span
+class="math inline">d</span> vuông góc với hai đường thẳng cắt nhau
+trong <span class="math inline">(P)</span> thì <span
+class="math inline">d\perp(P)</span>; hai đường song song là chưa đủ. Ví
+dụ hình chóp <span class="math inline">S.ABCD</span> đáy hình chữ nhật,
+<span class="math inline">SA\perp AB</span>, <span
+class="math inline">SA\perp AD</span> suy ra <span
+class="math inline">SA\perp(ABCD)</span>.</p>
+<figure>
+<img alt="Hình chóp S.ABCD có SA vuông góc mặt phẳng đáy: các cạnh khuất AD, CD, SD vẽ nét đứt" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAtYAAAH0CAIAAACW/v0xAAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR42u3de3gbV53/8RNXSRbsQm9ypwWBVCAFgqeXtCWu1QugmNoujaGmXcnU0IeUJRDLD73BTwW5o4LZlvVSbGXNwxJYvHgMbEo3obZKNL1Rq05ZEhqJXlIMHmLSTK0S0jZuG6wmvz+GnVVzcWTZknV5v/6Sbdmyjm6fOfP9nrPo0KFDAgAAIL8qGAIAAEAEAQAARBAAAAAiCAAAIIIAAAAQQQAAABEEAACACAIAAIggAAAARBAAAEAEAQAARBAAAAAiCAAAIIIAAAAQQQAAABEEAACACAIAAIggAAAARBAAAEAEAQAARBAAAAAiCAAAIIIAAAAQQQAAABEEAACACAIAAIggAAAARBAAAEAEAQAA5cW24P/Bq6+++sADD2zduvX5559fsmSJ3W6/8MILL7300hNPPFEI8cc//vHLX/6yqqqLFy/m0QIAoGQsOnTo0ALe/C9+8Qu/36/ruhDijDPOeNe73jUxMfGnP/1pyZIll1566cknn/zwww+ffPLJO3fu5KECAKCULOQsyLp169avXy+EcLvd69evl2XZ/H4ymezo6BgcHDS/XLVqFY8TAABEkPnx85//3MwfZ5999pYtW970pjdZP7Lb7aqqvvvd777jjjuEECtWrOBxAgCgxCzMiZj9+/e7XK4XXnhBCNHf33/dddcdeZ3p6em3ve1tyWTykUceufTSS3moAAAoJQvTEbNlyxYzfwghzj333KNeZ/HixQ0NDRUVFeeddx6PEwAARJB58OSTT1qXKysrj3W15cuXn3322WZrDAAAIILM1f79+63L8Xj8WFerrq6+4IILeJAAACCCzA+73W5dvuuuu15//fWjXm3lypWf/vSneZAAACg9C1OO+sQTT6RXeNxyyy133XUXDwYAAOVjYWZBzj33XI/HY335rW9967vf/S4PBgAA5WPBVkfVdf28887bt2/f36NQRcUPf/jDtrY2HhIAAMrBgm1T53Q677333iVLlphfHjx48Prrr//pT3/KQwIAABEkty6//PL+/v6KigorhVx33XX333//HP/s1NQUjysAAESQmVx77bXhcNj6cnp6+uqrr47FYnP5mxdccME//MM/9PT0kEUAAChYC7xTrumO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+dGPfjST39q+ffvPf/5z68vvfe97p5566nF/a8uWLfF43OPxsCJIAaqsrIxEIl6v1zCM6urqWCzGmACFI5VKybJsHsJl0gF0mLe97W3pHbyZtz0SQZBD27dvn5ycNC9LkpS+ScGx7Nu379prr7WmQNra2q666qpMbquxsXFkZCQSidhsNka+ANlsNlVVzUo3t9udSYsmgPzkj4aGBsMwPB5PMBjM4i8sXrz4Ix/5CBEEhSX9LMxHP/rRw84XHunQoUPXXXfd2NiY+WVzc/P3vve9zG+urq6O/FHggsGg2bLU2toaCoUoUAUW3E033aRpmsfjiUQiWf+R9IbqJ5544umnn878d7///e+n7wiWczTllolLL73UetB/9KMfzXzlqampa665xrr+9ddfn0qlGMOSZBaoCiE8Hg+7yQDF1YJ7VK+//vry5cutN/BPfOITGf7i7bff7nK58rmnHRGkLLzwwgvpcxI7d+6c4cq/+93vzj33XPOab3rTm7q6ug4ePMgYlrDJyUkzhciyPMf3PgDZsVZRmpfX4MjIyJIlS6z3/Iceemjm6//lL3/xer3veMc78ryGEydiyoKqqunT7IsXLz7q1bZt23bttdfKsmwuH3L11Vc/88wz/+///b/jnrVBUbPb7RMTEx6PJx6Py7Kc9eZYALKTdQvuDKfC+/r6rLfuj33sY/fee+9Rr3nw4MGf/vSn73//+5955pmHHnooz2s4sUdM6du6dWtTU9PevXut71x00UVf+MIXzjzzzNdee+0vf/lLMpncvn37gw8+aNarvv3tb29ra/vMZz7znve8h9ErH6lUqqury1wKaWRkhNVcgPxIJpNmC8zAwEAWLTAz+MUvfvGpT33qpZdeMr+85JJL/vEf//G888479dRTX3zxxd27dz/22GMDAwOGYdx0001f//rX0ydOiCBEkLl69NFHb7jhhp07dx7rCosXLz7ppJNOPvnkU0899QMf+MBFF1104YUX1tTUpG8xgLISDofb29uFEIqiZFeQD2BW0d/cTjxHr7g9e/Z0dXX9+7//+4EDB4786dKlSz/+8Y/7/X5zJckF+LwmggBIF4vFzDlhv9/f3d1NZxOQu/zR0NBgtsCkr9s07/bv3//ggw8++uijhmHs3bv3tNNOczgcZ5111urVqzNZ6okIQgQpRFNTU+lr4KBk6LpeW1trLk7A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iCAAAABEEAAAsDBsDAEAYO7++te/vvLKKzNcobKy8qSTTmKgUFgRZHp62uv1trW1XXXVVTwkAFCM7rvvvv/6r//69a9//fzzzx/rOlVVVQ6H46yzzvrMZz7z8Y9//IQTTmDcyllBnIjp6em55557HnroIR4PAChS11133ebNm5977rmrr776sO//5je/+d3vfheJRDo7O/ft2zc0NPTJT35y2bJlmzZtYtzK2cLvlDs5Ofme97znpZdeWrVq1ZYtW3hIAKCo3X333V/60pfMy6eeeuru3buXLl1q/fSVV1758Ic//PjjjwshTjjhhM2bNzc2NjJo5WnhZ0Fuu+22l156SQjx1FNP8XgAQLH785//bF2ur69Pzx9CiDe/+c3f/e53zcuvv/762rVrDx48yKARQRbA9u3bf/CDH5iXd+/evW/fPh4SAChq5gyH6YorrjjyCueee+6JJ55oXt61a9fWrVsZNCLIAujo6EjPv0yEAEBRm5qa+vWvf21eXrRoUX19/VGv5nK5rMtjY2OMGxEk337yk5+MjIwsX76cCAIApeGhhx7629/+Zl4+55xzJEk66tXS57zf8pa3MG5EkLx65ZVXbr311nPPPfeOO+6wvvnkk0/ykABA8br//vuty0c9CyOE2Lt37+7du60vL7jgAsatPC3YuiB33XXXxMTEf/7nf7797W+3vsksCAAUtV/+8pfW5Y9+9KNHvc6Pf/zj119/3bx88cUXp38KoKwsTFPurl273vve91555ZU/+9nPDh48eOKJJ5pr6r3tbW9LL6UGABSRP/7xj+9617vMy1VVVXv37l28ePGR1zn//PNffPFFIcQpp5zy29/+9h3veAdDV54W5kTMLbfccujQobvuuksIUVFR8d73vtf8/u7du83nJQCg6KSfhfnwhz98ZP544IEH3G63+T5fW1v76KOPkj/K2QKciPnVr371s5/97Gtf+5rT6TS/s3z58u3bt5uXn3rqqdraWh4YACg66WdhVq5cuWfPngMHDuzdu/e555777W9/Ozw8vHXr1kWLFq1cufKGG274zGc+U1HBVqllLd8nYg4ePLhixYpkMrlz587Kykrzm3feeedXvvIV8/L3v//9z372szwwAFBcpqenTz311JdffnmG63z4wx/+wQ9+8M53vpPhgsj/LMiGDRueeOKJgYEBK38IIdL7cmmKAYBiFIvFrPxx9tlnr1+/fnp6+uWXX37++eeffPLJe+65J5lMPvjggxdddNE3vvGNNWvWMGLIawR58cUXb7vttpUrV3q93vTvszQIABS79LMwV1xxxUc+8pH0n37jG99obW29//77Jycnb7jhhu3bt69fv37RokWMWznL63k4RVFeeOGFnp6ew552TqfTmhRhFgQAij2CHJY/hBCnnHLKT3/6U6v4tK+v7z/+4z8YNCJInuzcuTMcDn/605++8MILD/vRokWL3ve+95mX//znP9MUAwDF5fnnn3/iiSfMy4sXL7788suPvM5b3vKWz3/+89aXt9566/T0NENXzvJ3IuZLN4wwiwAAA1NJREFUX/rS9PT08PBw+tYA6U9f6/LTTz+9cuVKHhsAKBZbtmyxmhsuvvhiaxe6w1xyySXW5RdeeOHZZ59NPxEPIkhODA0NRSKRj3zkIw6H46hX+N3vfveb3/zGvPzkk08SQQCgiGSyKKoQ4owzzkj/8umnnyaCEEFya3p6+sYbbzz99NM3b9785je/+ajXGRwc9Pl85mUqUgGgiBw6dCgajVpfNjQ0HOuah51nZ4M6IkjO9fT0PPvss//6r/96rPwhhLAWSBVUpAJAUdm+ffvk5KR5+fTTTz/nnHOOdc3DjjCXLVvG6JWznJejGoYRCoUkSUqvQjrSsmXLrDYZZkEAoIgc1gszQ6vtvffea11euXKltUY2iCA5cdNNN7300ktf/vKX3/SmN81wtcrKSmuzxImJiZdeeonHBgCKLoIctRfGtG3btvQIcvvttzN0RJAcevDBB1VVlSTpn/7pn4575fRzMUyEAEBR+Mtf/vLYY49ZX1500UVHvdquXbs+8YlPWF0zN9988wxVqyCCzNWrr75qnnxZt27dzFMgpvT9Eq1d6wAAhUxV1VQqZX155Bz2K6+8cscddyxfvnzXrl1CiIqKimAw+K1vfYuhQw7LUW+99dbf//73QoiLL744k+unb5j36KOPfuELX+DhAYBCtnXr1sPOp7S2tt58883Lli3bu3fvs88++/vf//7hhx9+7rnnzJ9efvnl//Iv/7JixQqGDiJ3O+V+/etf/9rXvmZe7u/vv+6662a+/jPPPPOhD33IMAzzyyVLljz22GM8TQGgMD366KM33HDDzp07Z7jOCSec8Na3vvWUU06pqan54Ac/+IlPfOI973kPQ4ccRpC9e/d+8IMfHBsb+7/bWLSopqbmU5/61C233HLk9Ts6OqLR6NNPP33kc/f888+/4447OF8IAAARBAAAYB5UMAQAAIAIAgAAiCAAAABEEAAAQAQBAAAgggAAACIIAAAAEQQAABBBAAAAiCAAAIAIAgAAiCAAAABEEAAAQAQBAAAgggAAACIIAAAAEQQAABBBAAAAiCAAAIAIAgAAiCAAAABEEAAAQAQBAAAgggAAACIIAAAAEQQAABBBAAAAiCAAAIAIAgAAiCAAAABEEAAAUHr+P4sZY43SAAeUAAAAAElFTkSuQmCC">
+<figcaption>
+Hình chóp S.ABCD có SA vuông góc mặt phẳng đáy: các cạnh khuất AD, CD,
+SD vẽ nét đứt
+</figcaption>
+</figure>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa và định lí song ngữ;
+chỉ rõ trong ví dụ hai đường <span class="math inline">AB</span>, <span
+class="math inline">AD</span> cắt nhau tại <span
+class="math inline">A</span>; vẽ hình chóp đúng nét khuất <span
+class="math inline">AD</span>, <span class="math inline">CD</span>,
+<span class="math inline">SD</span> nét đứt, các cạnh thấy <span
+class="math inline">AB</span>, <span class="math inline">BC</span>,
+<span class="math inline">SA</span>, <span
+class="math inline">SB</span>, <span class="math inline">SC</span> nét
+liền.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (3 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ
+cặp: “If <span class="math inline">SA\perp(ABCD)</span>, which lines is
+<span class="math inline">SA</span> perpendicular to?” <em>ICQs:</em>
+“Only lines through <span class="math inline">A</span>, or every line in
+the plane?” (HS: mọi đường thẳng trong mặt phẳng đáy.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (11 phút).</strong> HS ghi định
+nghĩa, liệt kê các quan hệ <span class="math inline">SA\perp AB</span>,
+<span class="math inline">SA\perp BC</span>, <span
+class="math inline">SA\perp CD</span>, <span class="math inline">SA\perp
+BD</span> trong 5 phút. Sau đó GV giảng 2B trong 6 phút: vì sao hai
+đường thẳng phải cắt nhau, minh họa bằng que và bìa trường hợp hai đường
+song song; HS áp dụng ngược lại: từ <span class="math inline">SA\perp
+AB</span> và <span class="math inline">SA\perp AD</span> kết luận <span
+class="math inline">SA\perp(ABCD)</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp trình
+bày; lớp chất vấn: “Why must the two lines intersect?” GV chốt lỗi
+thường gặp: chọn hai cạnh đối diện của hình chữ nhật (song song) để
+chứng minh vuông góc mặt phẳng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+định nghĩa và dấu hiệu; HS đọc mẫu câu “Since <span
+class="math inline">d</span> is perpendicular to two intersecting lines
+in <span class="math inline">(P)</span>, <span
+class="math inline">d\perp(P)</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> intersecting lines — hai đường
+thẳng cắt nhau; criterion /kraɪˈtɪəriən/ — điều kiện, dấu hiệu; every
+line in the plane — mọi đường thẳng trong mặt phẳng.</p>
+<p><strong>Definition:</strong> <span
+class="math inline">d\perp(P)</span> means <span
+class="math inline">d</span> is perpendicular to every line lying in
+<span class="math inline">(P)</span>.</p>
+<p><strong>Criterion:</strong> If <span class="math inline">d</span> is
+perpendicular to two intersecting lines in <span
+class="math inline">(P)</span>, then <span
+class="math inline">d\perp(P)</span>.</p>
+<p><strong>Example:</strong> <span class="math inline">SA\perp AB</span>
+and <span class="math inline">SA\perp AD</span>, with <span
+class="math inline">AB</span> meeting <span
+class="math inline">AD</span> at <span class="math inline">A</span>, so
+<span class="math inline">SA\perp(ABCD)</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-12-phút">Hoạt động 3. Luyện tập
+(Practice) — 12 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS chứng minh được đường thẳng vuông
+góc mặt phẳng bằng cách chọn hai đường thẳng cắt nhau thích hợp.</p>
+<p><strong>b) Nội dung:</strong> Hình chóp <span
+class="math inline">S.ABCD</span> đáy <span
+class="math inline">ABCD</span> là hình chữ nhật, <span
+class="math inline">SA\perp(ABCD)</span>: chứng minh (1) <span
+class="math inline">BC\perp(SAB)</span>; (2) <span
+class="math inline">CD\perp(SAD)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> (1) <span class="math inline">BC\perp
+AB</span> (hình chữ nhật), <span class="math inline">BC\perp SA</span>
+(vì <span class="math inline">SA\perp(ABCD)</span>), <span
+class="math inline">AB</span> cắt <span class="math inline">SA</span>
+tại <span class="math inline">A</span> nên <span
+class="math inline">BC\perp(SAB)</span>. (2) <span
+class="math inline">CD\perp AD</span>, <span class="math inline">CD\perp
+SA</span>, <span class="math inline">AD</span> cắt <span
+class="math inline">SA</span> tại <span class="math inline">A</span> nên
+<span class="math inline">CD\perp(SAD)</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao đề:
+“Prove the two statements. Choose two intersecting lines each time.”
+<em>ICQs:</em> “What must the two lines do?” (HS: cắt nhau và nằm trong
+mặt phẳng đích.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp, vẽ hình đúng nét khuất; GV quan sát, gợi ý song ngữ: “Which two
+lines in <span class="math inline">(SAB)</span> meet at <span
+class="math inline">A</span>?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày hai câu; GV chốt mẫu trình bày ba ý: hai quan hệ vuông góc, hai
+đường cắt nhau, kết luận.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV nhấn mạnh
+một trong hai quan hệ thường lấy từ giả thiết vuông góc mặt phẳng đã
+cho.</p>
+</div>
+<div>
+<p><strong>Practice:</strong> Pyramid <span
+class="math inline">S.ABCD</span>, rectangular base, <span
+class="math inline">SA\perp(ABCD)</span>. Prove (1) <span
+class="math inline">BC\perp(SAB)</span>; (2) <span
+class="math inline">CD\perp(SAD)</span>.</p>
+<p><strong>Answers:</strong> (1) <span class="math inline">BC\perp
+AB</span> and <span class="math inline">BC\perp SA</span>; <span
+class="math inline">AB</span> meets <span class="math inline">SA</span>
+at <span class="math inline">A</span>. (2) <span
+class="math inline">CD\perp AD</span> and <span
+class="math inline">CD\perp SA</span>; <span
+class="math inline">AD</span> meets <span class="math inline">SA</span>
+at <span class="math inline">A</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-6-phút">Hoạt động 4. Vận dụng
+(Application) — 6 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS phát hiện lỗi chọn hai đường thẳng
+song song; tự đánh giá qua exit ticket.</p>
+<p><strong>b) Nội dung:</strong> Một lời giải sai: “<span
+class="math inline">SA\perp AB</span> và <span
+class="math inline">SA\perp CD</span> nên <span
+class="math inline">SA\perp(ABCD)</span>”. Chỉ ra lỗi và sửa. Exit
+ticket Tiết 1 ở Phụ lục 2.</p>
+<p><strong>c) Sản phẩm:</strong> Lỗi: <span
+class="math inline">AB\parallel CD</span> nên chỉ là một hướng; sửa bằng
+cách thay <span class="math inline">CD</span> bởi <span
+class="math inline">AD</span> (cắt <span class="math inline">AB</span>
+tại <span class="math inline">A</span>). Exit ticket nộp cuối giờ.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu lời
+giải sai: “Find the mistake and fix it.” <em>ICQs:</em> “Are <span
+class="math inline">AB</span> and <span class="math inline">CD</span>
+intersecting or parallel?” (HS: song song.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp tìm lỗi, sau đó làm exit ticket cá nhân.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo lỗi và cách sửa; GV thu exit ticket.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giao bài
+về nhà: bài tập chứng minh vuông góc mặt phẳng trong sách giáo khoa, câu
+1–2 phiếu học tập.</p>
+</div>
+<div>
+<p><strong>Find the mistake:</strong> <span
+class="math inline">AB\parallel CD</span>, so they give only one
+direction. Use <span class="math inline">AB</span> and <span
+class="math inline">AD</span>, which intersect at <span
+class="math inline">A</span>.</p>
+<p><strong>Exit ticket:</strong> 3 questions (Appendix 2, Period 1).</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-tính-chất-và-định-lí-ba-đường-vuông-góc">TIẾT 2
+(Period 2): Tính chất và định lí ba đường vuông góc</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn điều kiện chứng minh <span
+class="math inline">d\perp(P)</span> và khái niệm chân đường vuông
+góc.</p>
+<p><strong>b) Nội dung:</strong> Đúng hay sai: (i) Qua một điểm có đúng
+một đường thẳng vuông góc với một mặt phẳng cho trước; (ii) Nếu <span
+class="math inline">d\perp a</span> với <span
+class="math inline">a\subset(P)</span> thì <span
+class="math inline">d\perp(P)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> (i) đúng (tính duy nhất); (ii) sai, cần
+hai đường thẳng cắt nhau trong <span class="math inline">(P)</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu hai
+khẳng định: “True or false? Give a reason.” <em>ICQs:</em> “How many
+lines through one point are perpendicular to <span
+class="math inline">(P)</span>?” (HS: đúng một đường.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, dùng que và bìa kiểm tra khẳng định (i).</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo; GV chốt tính duy nhất.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn vào
+các tính chất và định lí ba đường vuông góc.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> unique /juˈniːk/ — duy nhất;
+projection /prəˈdʒekʃn/ — hình chiếu; oblique line — đường xiên.</p>
+<p><strong>Warm-up answers:</strong> (i) True. (ii) False: two
+intersecting lines are needed.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng liên hệ song song – vuông
+góc và định lí ba đường vuông góc.</p>
+<p><strong>b) Nội dung:</strong> 2A. Tính chất: qua một điểm có một và
+chỉ một đường thẳng vuông góc mặt phẳng cho trước, một và chỉ một mặt
+phẳng vuông góc đường thẳng cho trước; hai đường thẳng phân biệt cùng
+vuông góc một mặt phẳng thì song song; <span
+class="math inline">a\parallel b</span> và <span
+class="math inline">b\perp(P)</span> thì <span
+class="math inline">a\perp(P)</span>; hai mặt phẳng phân biệt cùng vuông
+góc một đường thẳng thì song song; <span
+class="math inline">(P)\parallel(Q)</span> và <span
+class="math inline">d\perp(P)</span> thì <span
+class="math inline">d\perp(Q)</span>. 2B. Định lí ba đường vuông góc:
+<span class="math inline">a\subset(P)</span>, <span
+class="math inline">S\notin(P)</span>, <span
+class="math inline">H</span> là hình chiếu vuông góc của <span
+class="math inline">S</span> trên <span class="math inline">(P)</span>,
+<span class="math inline">K\in a</span>; khi đó <span
+class="math inline">SK\perp a\iff HK\perp a</span>. Ví dụ: hình chóp
+<span class="math inline">S.ABCD</span> đáy hình chữ nhật <span
+class="math inline">AB=3\,\mathrm{cm}</span>, <span
+class="math inline">AD=4\,\mathrm{cm}</span>, <span
+class="math inline">SA\perp(ABCD)</span>, <span
+class="math inline">SA=6\,\mathrm{cm}</span>; chứng minh <span
+class="math inline">CD\perp SD</span> và tính <span
+class="math inline">SD</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Ví dụ 2B: hình chiếu của <span
+class="math inline">S</span> là <span class="math inline">A</span>, hình
+chiếu của đường xiên <span class="math inline">SD</span> là <span
+class="math inline">AD</span>; <span class="math inline">CD\perp
+AD</span> nên theo định lí ba đường vuông góc <span
+class="math inline">CD\perp SD</span>. Tam giác <span
+class="math inline">SAD</span> vuông tại <span
+class="math inline">A</span> nên <span
+class="math inline">SD=\sqrt{SA^{2}+AD^{2}}=\sqrt{36+16}=\sqrt{52}=2\sqrt{13}\,\mathrm{cm}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (3 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc các tính chất tiếng Anh trên slide; giao nhiệm
+vụ cặp: “In a box, which edges are perpendicular to the base?”
+<em>ICQs:</em> “Are those edges parallel to each other?” (HS: có, chúng
+song song.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS đối chiếu
+tính chất 2A với hình hộp trong 4 phút. Sau đó GV giảng 2B trong 6 phút:
+xác định chân đường vuông góc <span class="math inline">A</span>, đường
+xiên <span class="math inline">SD</span>, hình chiếu <span
+class="math inline">AD</span>; HS chứng minh <span
+class="math inline">CD\perp SD</span> và tính <span
+class="math inline">SD</span> bằng định lí Pythagore.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (4 phút).</strong> Hai cặp trình
+bày; lớp chất vấn: “What is the projection of <span
+class="math inline">SD</span>?” GV chốt lỗi thường gặp: áp dụng định lí
+ba đường vuông góc khi chưa chỉ rõ chân đường vuông góc <span
+class="math inline">H</span> và đường thẳng xét không nằm trong mặt
+phẳng chiếu.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+định lí ba đường vuông góc; HS đọc mẫu câu “The projection of <span
+class="math inline">SD</span> is <span
+class="math inline">AD</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> theorem of three perpendiculars —
+định lí ba đường vuông góc; projection of an oblique line — hình chiếu
+của đường xiên.</p>
+<p><strong>Properties:</strong> Two distinct lines perpendicular to the
+same plane are parallel. If <span class="math inline">a\parallel
+b</span> and <span class="math inline">b\perp(P)</span> then <span
+class="math inline">a\perp(P)</span>.</p>
+<p><strong>Theorem of three perpendiculars:</strong> <span
+class="math inline">a\subset(P)</span>, <span
+class="math inline">H</span> the projection of <span
+class="math inline">S</span> on <span class="math inline">(P)</span>,
+<span class="math inline">K\in a</span>: <span
+class="math inline">SK\perp a\iff HK\perp a</span>.</p>
+<p><strong>Example:</strong> <span class="math inline">CD\perp
+AD</span>, so <span class="math inline">CD\perp SD</span>; <span
+class="math inline">SD=\sqrt{6^{2}+4^{2}}=2\sqrt{13}\,\mathrm{cm}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện định lí ba đường vuông góc và
+liên hệ song song – vuông góc.</p>
+<p><strong>b) Nội dung:</strong> Hình chóp <span
+class="math inline">S.ABCD</span> đáy hình chữ nhật, <span
+class="math inline">SA\perp(ABCD)</span>, <span
+class="math inline">AB=3\,\mathrm{cm}</span>, <span
+class="math inline">AD=4\,\mathrm{cm}</span>, <span
+class="math inline">SA=6\,\mathrm{cm}</span>: (1) chứng minh <span
+class="math inline">BC\perp SB</span>; (2) tính <span
+class="math inline">SB</span> và <span class="math inline">SC</span>;
+(3) đường thẳng qua <span class="math inline">B</span> song song <span
+class="math inline">SA</span> có vuông góc mặt phẳng đáy không, vì
+sao?</p>
+<p><strong>c) Sản phẩm:</strong> Đáp án: (1) hình chiếu của <span
+class="math inline">SB</span> là <span class="math inline">AB</span>,
+<span class="math inline">BC\perp AB</span> nên <span
+class="math inline">BC\perp SB</span>; (2) <span
+class="math inline">SB=\sqrt{6^{2}+3^{2}}=3\sqrt{5}\,\mathrm{cm}</span>;
+<span class="math inline">AC=5\,\mathrm{cm}</span> nên <span
+class="math inline">SC=\sqrt{6^{2}+5^{2}}=\sqrt{61}\,\mathrm{cm}</span>;
+(3) có, vì đường thẳng đó song song <span class="math inline">SA</span>
+mà <span class="math inline">SA\perp(ABCD)</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao đề:
+“Name the projection before you conclude.” <em>ICQs:</em> “What is the
+projection of <span class="math inline">SB</span>?” (HS: đoạn <span
+class="math inline">AB</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (7 phút).</strong> HS làm theo
+cặp; GV quan sát, gợi ý song ngữ: “Which right triangle gives <span
+class="math inline">SC</span>?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày mỗi cặp một câu; GV chốt đáp án và cách tính đường xiên qua tam giác
+vuông.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV nhấn mạnh:
+chỉ rõ chân đường vuông góc trước khi dùng định lí ba đường vuông
+góc.</p>
+</div>
+<div>
+<p><strong>Practice:</strong> Same pyramid. (1) Prove <span
+class="math inline">BC\perp SB</span>. (2) Find <span
+class="math inline">SB</span> and <span class="math inline">SC</span>.
+(3) Is the line through <span class="math inline">B</span> parallel to
+<span class="math inline">SA</span> perpendicular to the base?</p>
+<p><strong>Answers:</strong> (1) Projection of <span
+class="math inline">SB</span> is <span class="math inline">AB</span> and
+<span class="math inline">BC\perp AB</span>. (2) <span
+class="math inline">SB=3\sqrt{5}\,\mathrm{cm}</span>, <span
+class="math inline">SC=\sqrt{61}\,\mathrm{cm}</span>. (3) Yes, by the
+parallel property.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng quan hệ vuông góc mặt phẳng
+vào thực tế; tự đánh giá qua exit ticket.</p>
+<p><strong>b) Nội dung:</strong> Cột đèn vuông góc mặt sân, bóng của
+đỉnh cột trên sân là đoạn thẳng từ chân cột tới đầu bóng; dây điện nối
+đỉnh cột tới một điểm trên sân là đường xiên. Giải thích vì sao dây điện
+vuông góc với một đường kẻ trên sân khi và chỉ khi bóng vuông góc đường
+kẻ đó. Exit ticket Tiết 2 ở Phụ lục 2.</p>
+<p><strong>c) Sản phẩm:</strong> HS giải thích bằng định lí ba đường
+vuông góc với chân đường vuông góc là chân cột; exit ticket nộp cuối
+giờ.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống: “The shadow is the projection. What does the theorem say?”
+<em>ICQs:</em> “What is the foot of the perpendicular?” (HS: chân
+cột.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (4 phút).</strong> HS thảo luận
+cặp trong 2 phút, sau đó làm exit ticket cá nhân trong 2 phút.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo giải thích; GV thu exit ticket.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giao bài
+về nhà: bài tập tính chất và định lí ba đường vuông góc trong sách giáo
+khoa, câu 3–4 phiếu học tập.</p>
+</div>
+<div>
+<p><strong>Application:</strong> The shadow is the projection of the
+wire; the theorem of three perpendiculars compares the wire and its
+shadow.</p>
+<p><strong>Exit ticket:</strong> 3 questions (Appendix 2, Period 2).</p>
+</div>
+</div>
+<h3 id="tiết-3-period-3-chứng-minh-tổng-hợp-và-tính-độ-dài">TIẾT 3
+(Period 3): Chứng minh tổng hợp và tính độ dài</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-2">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS hệ thống các cách chứng minh đường
+thẳng vuông góc mặt phẳng và hai đường thẳng vuông góc.</p>
+<p><strong>b) Nội dung:</strong> Liệt kê: chứng minh <span
+class="math inline">d\perp(P)</span> bằng hai đường cắt nhau hoặc bằng
+đường thẳng song song; suy ra <span class="math inline">d\perp a</span>
+từ <span class="math inline">d\perp(P)</span>; chứng minh hai đường
+vuông góc bằng định lí ba đường vuông góc.</p>
+<p><strong>c) Sản phẩm:</strong> Sơ đồ bốn mũi tên ghi vào vở, mỗi mũi
+tên kèm điều kiện áp dụng.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giao
+nhiệm vụ sơ đồ: “Make a map of the proof methods.” <em>ICQs:</em> “How
+many methods are on your map?” (HS: bốn cách chính.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS lập sơ đồ
+theo cặp, ghi điều kiện cạnh mỗi mũi tên.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp trình
+bày sơ đồ; GV bổ sung chỗ thiếu.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn vào
+bài chứng minh tổng hợp hai tầng.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> proof method — phương pháp chứng
+minh; given facts — giả thiết; therefore — do đó, vậy.</p>
+<p><strong>Warm-up:</strong> Two intersecting lines; parallel line; from
+<span class="math inline">d\perp(P)</span> to <span
+class="math inline">d\perp a</span>; three perpendiculars.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS thực hiện chứng minh hai tầng: từ
+vuông góc mặt phẳng suy ra vuông góc đường thẳng rồi lại kết luận vuông
+góc mặt phẳng khác; tính độ dài đường xiên.</p>
+<p><strong>b) Nội dung:</strong> 2A. Hình chóp <span
+class="math inline">S.ABCD</span> đáy hình vuông cạnh <span
+class="math inline">a</span>, <span
+class="math inline">SA\perp(ABCD)</span>, <span
+class="math inline">SA=a</span>: chứng minh <span
+class="math inline">BD\perp(SAC)</span>. 2B. Tính <span
+class="math inline">SC</span> và <span class="math inline">SB</span>;
+kiểm tra giả thiết nào đã dùng ở từng bước.</p>
+<p><strong>c) Sản phẩm:</strong> 2A: <span class="math inline">BD\perp
+AC</span> (hai đường chéo hình vuông); <span class="math inline">BD\perp
+SA</span> (vì <span class="math inline">SA\perp(ABCD)</span>); <span
+class="math inline">AC</span> cắt <span class="math inline">SA</span>
+tại <span class="math inline">A</span> nên <span
+class="math inline">BD\perp(SAC)</span>. 2B: <span
+class="math inline">AC=a\sqrt{2}</span> nên <span
+class="math inline">SC=\sqrt{a^{2}+2a^{2}}=a\sqrt{3}</span>; <span
+class="math inline">SB=\sqrt{a^{2}+a^{2}}=a\sqrt{2}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (3 phút).</strong> GV trình bày
+đề 2A, giao nhiệm vụ cặp: “Find two intersecting lines in <span
+class="math inline">(SAC)</span> perpendicular to <span
+class="math inline">BD</span>.” <em>ICQs:</em> “Which plane is the
+target plane?” (HS: mặt phẳng <span
+class="math inline">(SAC)</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (9 phút).</strong> HS chứng minh
+2A trong 5 phút, vẽ hình đúng nét khuất <span
+class="math inline">AD</span>, <span class="math inline">CD</span>,
+<span class="math inline">SD</span>. Sau đó GV hướng dẫn 2B trong 4
+phút: chọn tam giác vuông chứa <span class="math inline">SC</span>,
+<span class="math inline">SB</span>; HS tính và ghi giả thiết đã dùng
+cạnh mỗi dòng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp trình
+bày 2A và 2B; lớp chất vấn: “Where did you use <span
+class="math inline">SA\perp(ABCD)</span>?” GV chốt lỗi thường gặp: kết
+luận <span class="math inline">BD\perp(SAC)</span> chỉ từ <span
+class="math inline">BD\perp AC</span>; tính <span
+class="math inline">SC</span> bằng tam giác không vuông.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+trình tự chứng minh hai tầng; HS đọc mẫu câu “Therefore <span
+class="math inline">BD\perp(SAC)</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> square base — đáy hình vuông;
+diagonal — đường chéo; right triangle — tam giác vuông.</p>
+<p><strong>Example:</strong> Square base of side <span
+class="math inline">a</span>, <span
+class="math inline">SA\perp(ABCD)</span>, <span
+class="math inline">SA=a</span>. <span class="math inline">BD\perp
+AC</span> and <span class="math inline">BD\perp SA</span>, so <span
+class="math inline">BD\perp(SAC)</span>. <span
+class="math inline">SC=a\sqrt{3}</span>, <span
+class="math inline">SB=a\sqrt{2}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện chứng minh tổng hợp và tính độ
+dài trong hình chóp đáy hình chữ nhật.</p>
+<p><strong>b) Nội dung:</strong> Hình chóp <span
+class="math inline">S.ABCD</span> đáy hình chữ nhật <span
+class="math inline">AB=6\,\mathrm{cm}</span>, <span
+class="math inline">AD=8\,\mathrm{cm}</span>, <span
+class="math inline">SA\perp(ABCD)</span>, <span
+class="math inline">SA=12\,\mathrm{cm}</span>: (1) chứng minh <span
+class="math inline">CD\perp(SAD)</span> và suy ra <span
+class="math inline">CD\perp SD</span>; (2) tính <span
+class="math inline">SD</span>, <span class="math inline">SC</span>; (3)
+chứng minh <span class="math inline">BC\perp(SAB)</span> và suy ra <span
+class="math inline">BC\perp SB</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Đáp án: (1) <span
+class="math inline">CD\perp AD</span>, <span class="math inline">CD\perp
+SA</span> nên <span class="math inline">CD\perp(SAD)</span>, do đó <span
+class="math inline">CD\perp SD</span>; (2) <span
+class="math inline">SD=\sqrt{12^{2}+8^{2}}=4\sqrt{13}\,\mathrm{cm}</span>;
+<span class="math inline">AC=10\,\mathrm{cm}</span> nên <span
+class="math inline">SC=\sqrt{12^{2}+10^{2}}=2\sqrt{61}\,\mathrm{cm}</span>;
+(3) <span class="math inline">BC\perp AB</span>, <span
+class="math inline">BC\perp SA</span> nên <span
+class="math inline">BC\perp(SAB)</span>, do đó <span
+class="math inline">BC\perp SB</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao đề:
+“Prove first, then compute the lengths.” <em>ICQs:</em> “Which right
+triangle contains <span class="math inline">SC</span>?” (HS: tam giác
+<span class="math inline">SAC</span> vuông tại <span
+class="math inline">A</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (7 phút).</strong> HS làm theo
+cặp; GV quan sát, gợi ý song ngữ: “From <span
+class="math inline">CD\perp(SAD)</span>, what follows about <span
+class="math inline">SD</span>?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày mỗi cặp một câu; GV chốt đáp án, nhấn mạnh bước suy ra vuông góc
+đường thẳng từ vuông góc mặt phẳng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV nhắc trình
+tự: chọn mặt phẳng đích, hai đường cắt nhau, kết luận, hệ quả.</p>
+</div>
+<div>
+<p><strong>Practice:</strong> Rectangular base <span
+class="math inline">AB=6\,\mathrm{cm}</span>, <span
+class="math inline">AD=8\,\mathrm{cm}</span>, <span
+class="math inline">SA=12\,\mathrm{cm}</span>, <span
+class="math inline">SA\perp(ABCD)</span>.</p>
+<p><strong>Answers:</strong> <span
+class="math inline">CD\perp(SAD)</span> so <span
+class="math inline">CD\perp SD</span>; <span
+class="math inline">SD=4\sqrt{13}\,\mathrm{cm}</span>; <span
+class="math inline">SC=2\sqrt{61}\,\mathrm{cm}</span>; <span
+class="math inline">BC\perp(SAB)</span> so <span
+class="math inline">BC\perp SB</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tổng kết bài và tự đánh giá qua exit
+ticket cuối bài.</p>
+<p><strong>b) Nội dung:</strong> Viết ba câu tóm tắt: định nghĩa, dấu
+hiệu, định lí ba đường vuông góc, mỗi câu kèm một thuật ngữ tiếng Anh.
+Exit ticket Tiết 3 ở Phụ lục 2.</p>
+<p><strong>c) Sản phẩm:</strong> Ba câu tóm tắt ghi vào vở; exit ticket
+nộp cuối giờ.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giao
+nhiệm vụ tóm tắt: “Write three summary sentences with English terms.”
+<em>ICQs:</em> “How many sentences?” (HS: ba câu.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (4 phút).</strong> HS viết tóm
+tắt theo cặp trong 2 phút, sau đó làm exit ticket cá nhân trong 2
+phút.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp đọc
+tóm tắt; GV bổ sung và thu exit ticket.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giao bài
+về nhà: hoàn thành phiếu học tập, bài tập cuối bài trong sách giáo khoa;
+chuẩn bị bài phép chiếu vuông góc và góc giữa đường thẳng với mặt
+phẳng.</p>
+</div>
+<div>
+<p><strong>Summary:</strong> Definition: perpendicular to every line in
+the plane. Criterion: two intersecting lines. Three perpendiculars:
+compare an oblique line with its projection.</p>
+<p><strong>Exit ticket:</strong> 3 questions (Appendix 2, Period 3).</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3 id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm">Phụ lục
+1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA</th>
+<th>Tiếng Việt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plane</td>
+<td>/pleɪn/</td>
+<td>mặt phẳng</td>
+</tr>
+<tr>
+<td>perpendicular to a plane</td>
+<td>/ˌpɜːpənˈdɪkjələ tuː ə pleɪn/</td>
+<td>vuông góc với mặt phẳng</td>
+</tr>
+<tr>
+<td>foot of the perpendicular</td>
+<td>/fʊt ɒv ðə ˌpɜːpənˈdɪkjələ/</td>
+<td>chân đường vuông góc</td>
+</tr>
+<tr>
+<td>intersecting lines</td>
+<td>/ˌɪntəˈsektɪŋ laɪnz/</td>
+<td>hai đường thẳng cắt nhau</td>
+</tr>
+<tr>
+<td>criterion</td>
+<td>/kraɪˈtɪəriən/</td>
+<td>điều kiện, dấu hiệu</td>
+</tr>
+<tr>
+<td>projection</td>
+<td>/prəˈdʒekʃn/</td>
+<td>hình chiếu</td>
+</tr>
+<tr>
+<td>oblique line</td>
+<td>/əˈbliːk laɪn/</td>
+<td>đường xiên</td>
+</tr>
+<tr>
+<td>theorem of three perpendiculars</td>
+<td>/ˈθɪərəm ɒv θriː ˌpɜːpənˈdɪkjələz/</td>
+<td>định lí ba đường vuông góc</td>
+</tr>
+<tr>
+<td>unique</td>
+<td>/juˈniːk/</td>
+<td>duy nhất</td>
+</tr>
+<tr>
+<td>diagonal</td>
+<td>/daɪˈæɡənl/</td>
+<td>đường chéo</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Cụm từ sư phạm (Classroom phrases)</th>
+<th>Nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Choose two intersecting lines.</td>
+<td>Hãy chọn hai đường thẳng cắt nhau.</td>
+</tr>
+<tr>
+<td>Name the foot of the perpendicular.</td>
+<td>Hãy nêu chân đường vuông góc.</td>
+</tr>
+<tr>
+<td>What is the projection of this line?</td>
+<td>Hình chiếu của đường thẳng này là gì?</td>
+</tr>
+<tr>
+<td>Draw hidden edges dashed.</td>
+<td>Vẽ các cạnh khuất bằng nét đứt.</td>
+</tr>
+<tr>
+<td>Therefore the line is perpendicular to the plane.</td>
+<td>Do đó đường thẳng vuông góc với mặt phẳng.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket">Phụ lục 2.
+Phiếu học tập song ngữ và Exit ticket</h3>
+<p><strong>Phiếu học tập (Worksheet)</strong> — đề tiếng Anh, gợi ý
+tiếng Việt trong ngoặc. Câu 1–4 dùng hình chóp <span
+class="math inline">S.ABCD</span> đáy hình chữ nhật, <span
+class="math inline">SA\perp(ABCD)</span>.</p>
+<ol type="1">
+<li>Prove <span class="math inline">AB\perp(SAD)</span>. (Chọn hai đường
+thẳng cắt nhau trong <span class="math inline">(SAD)</span> cùng vuông
+góc với <span class="math inline">AB</span>.)</li>
+<li>Prove <span class="math inline">CD\perp(SAD)</span>. (Chọn hai đường
+cắt nhau trong <span class="math inline">(SAD)</span>.)</li>
+<li>With <span class="math inline">AB=3\,\mathrm{cm}</span>, <span
+class="math inline">AD=4\,\mathrm{cm}</span>, <span
+class="math inline">SA=12\,\mathrm{cm}</span>, find <span
+class="math inline">SC</span>. (Tính <span class="math inline">AC</span>
+trước.)</li>
+<li>Prove <span class="math inline">BD\perp SA</span>. (Dùng hệ quả của
+định nghĩa.)</li>
+<li>In a rectangular box <span
+class="math inline">ABCD.A&#39;B&#39;C&#39;D&#39;</span>, prove <span
+class="math inline">AA&#39;\perp(ABCD)</span> from <span
+class="math inline">AA&#39;\perp AB</span> and <span
+class="math inline">AA&#39;\perp AD</span>. (Hai đường <span
+class="math inline">AB</span>, <span class="math inline">AD</span> cắt
+nhau tại <span class="math inline">A</span>.)</li>
+<li>True or false: “If <span class="math inline">d</span> is
+perpendicular to two parallel lines in <span
+class="math inline">(P)</span> then <span
+class="math inline">d\perp(P)</span>.” Explain. (Hai đường song song chỉ
+cho một hướng.)</li>
+</ol>
+<p><strong>Exit ticket Tiết 1:</strong> (1) State the criterion for
+<span class="math inline">d\perp(P)</span>. (2) If <span
+class="math inline">SA\perp(ABCD)</span>, is <span
+class="math inline">SA\perp BD</span>? Why? (3) Why are two parallel
+lines not enough?</p>
+<p><strong>Exit ticket Tiết 2:</strong> (1) State the theorem of three
+perpendiculars in one sentence. (2) Two distinct lines perpendicular to
+the same plane are … (3) In the pyramid of Period 2, what is the
+projection of <span class="math inline">SC</span>?</p>
+<p><strong>Exit ticket Tiết 3:</strong> (1) In a square-base pyramid
+with <span class="math inline">SA\perp(ABCD)</span>, prove <span
+class="math inline">BD\perp SA</span>. (2) With <span
+class="math inline">SA=6\,\mathrm{cm}</span> and <span
+class="math inline">AC=8\,\mathrm{cm}</span>, find <span
+class="math inline">SC</span>. (3) Write one sentence with the term
+“foot of the perpendicular”.</p>
+<h3 id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric">Phụ lục 3. Đáp án –
+hướng dẫn chấm và Rubric</h3>
+<p><strong>Đáp án phiếu học tập:</strong> 1. <span
+class="math inline">AB\perp AD</span> (hình chữ nhật), <span
+class="math inline">AB\perp SA</span> (vì <span
+class="math inline">SA\perp(ABCD)</span>), <span
+class="math inline">AD</span> cắt <span class="math inline">SA</span>
+tại <span class="math inline">A</span> nên <span
+class="math inline">AB\perp(SAD)</span>. 2. <span
+class="math inline">CD\perp AD</span>, <span class="math inline">CD\perp
+SA</span>, <span class="math inline">AD</span> cắt <span
+class="math inline">SA</span> tại <span class="math inline">A</span> nên
+<span class="math inline">CD\perp(SAD)</span>. 3. <span
+class="math inline">AC=5\,\mathrm{cm}</span>, <span
+class="math inline">SC=\sqrt{12^{2}+5^{2}}=13\,\mathrm{cm}</span>. 4.
+<span class="math inline">BD\subset(ABCD)</span> và <span
+class="math inline">SA\perp(ABCD)</span> nên <span
+class="math inline">SA\perp BD</span>. 5. <span
+class="math inline">AB</span> cắt <span class="math inline">AD</span>
+tại <span class="math inline">A</span>, <span
+class="math inline">AA&#39;</span> vuông góc cả hai nên <span
+class="math inline">AA&#39;\perp(ABCD)</span>. 6. Sai; hai đường song
+song chỉ xác định một hướng, đường thẳng vẫn có thể nghiêng theo hướng
+còn lại.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: (1) <span
+class="math inline">d</span> vuông góc hai đường thẳng cắt nhau trong
+<span class="math inline">(P)</span>; (2) có, vì <span
+class="math inline">BD\subset(ABCD)</span>; (3) vì chúng chỉ cho một
+hướng. Tiết 2: (1) đường xiên vuông góc đường thẳng trong mặt phẳng
+chiếu khi và chỉ khi hình chiếu của nó vuông góc đường thẳng đó; (2)
+song song; (3) đoạn <span class="math inline">AC</span>. Tiết 3: (1)
+<span class="math inline">BD\subset(ABCD)</span> và <span
+class="math inline">SA\perp(ABCD)</span>; (2) <span
+class="math inline">SC=\sqrt{36+64}=10\,\mathrm{cm}</span>; (3) câu đúng
+ngữ pháp chứa thuật ngữ, ví dụ “The foot of the perpendicular from <span
+class="math inline">S</span> is <span class="math inline">A</span>.”</p>
+<p><strong>Hướng dẫn chấm:</strong> mỗi câu phiếu học tập 1 điểm cho lập
+luận đúng (chọn hai đường cắt nhau, nêu chân đường vuông góc) và 0,5
+điểm cho kết luận đúng; chọn hai đường song song trừ 0,5 điểm; vẽ hình
+sai đường khuất trừ tối đa 0,25 điểm. Exit ticket dùng để điều chỉnh dạy
+học, không lấy điểm số chính thức.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức đạt tốt</th>
+<th>Mức đạt</th>
+<th>Cần hỗ trợ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học</td>
+<td>Chọn đúng hai đường cắt nhau, dùng đúng định lí ba đường vuông góc,
+tính độ dài đúng, hình vẽ đúng nét khuất</td>
+<td>Đúng phương pháp, còn lỗi nhỏ về trình bày hoặc tính toán</td>
+<td>Chưa chọn được hai đường cắt nhau hoặc áp dụng định lí thiếu giả
+thiết</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL</td>
+<td>Dùng đúng thuật ngữ và mẫu câu tiếng Anh, đọc được đề phiếu</td>
+<td>Dùng được thuật ngữ trọng tâm, còn lỗi phát âm nhỏ</td>
+<td>Chưa dùng được thuật ngữ; cần thẻ thuật ngữ hỗ trợ</td>
+</tr>
+<tr>
+<td>Năng lực số</td>
+<td>Xoay mô hình 3D, chỉ đúng quan hệ vuông góc, trình bày rõ</td>
+<td>Quan sát mô hình và nhận diện đúng khi được gợi ý</td>
+<td>Chưa quan sát được (HS làm giấy) hoặc cần hướng dẫn thao tác</td>
+</tr>
+</tbody>
+</table>
+<p>Không trừ điểm toán vì lỗi tiếng Anh nhỏ; HS làm bài trên giấy ghi
+năng lực số “chưa quan sát được”.</p>
+<h3 id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo">Phụ lục
+4. Hướng dẫn học liệu số và tài liệu tham khảo</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở GeoGebra 3D, dựng hình
+chóp <span class="math inline">S.ABCD</span> với <span
+class="math inline">SA</span> vuông góc mặt phẳng đáy, tô màu các cặp
+đường thẳng vuông góc suy ra từ giả thiết và xoay hình để HS kiểm tra
+đường khuất. Không yêu cầu HS đăng nhập hay gửi dữ liệu cá nhân.</p>
+<p><strong>Tài liệu tham khảo:</strong> Sách giáo khoa Toán 11 tập 2, bộ
+Kết nối tri thức với cuộc sống, Chương VII; Công văn 5512/BGDĐT-GDTrH về
+xây dựng kế hoạch bài dạy; Thông tư 02/2025/TT-BGDĐT về khung năng lực
+số của người học.</p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai23-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai23-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=11">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 11 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>
