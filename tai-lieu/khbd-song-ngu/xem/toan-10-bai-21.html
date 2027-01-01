@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 21. Đường tròn trong mặt phẳng tọa độ — KHBD song ngữ Mức 2 Toán 10</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 10 Bài 21. Đường tròn trong mặt phẳng tọa độ (Circles in the Coordinate Plane): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=10">Danh mục KHBD song ngữ</a> · Toán 10</p>
+<h1>Bài 21. Đường tròn trong mặt phẳng tọa độ</h1>
+<p class="en">Lesson 21. Circles in the Coordinate Plane — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai21-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai21-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=10">← Các bài Toán 10</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 21. ĐƯỜNG TRÒN TRONG MẶT PHẲNG TỌA ĐỘ</strong>
+<em>(Lesson 21. Circles in the coordinate plane)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+10 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 10,
+tập 2), Chương VII. Phương pháp tọa độ trong mặt phẳng. Theo Phụ lục IV
+Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ các tiết:</strong> Tiết 1 — phương trình đường tròn
+dạng tâm–bán kính và dạng tổng quát, nhận diện tâm, bán kính, lập phương
+trình đường tròn. Tiết 2 — vị trí tương đối của điểm, đường thẳng với
+đường tròn, tiếp tuyến, độ dài dây cung và ứng dụng vùng phủ sóng.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Tiếng Anh dùng ở
+thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và đề phiếu; giảng
+giải, lập luận chủ yếu bằng tiếng Việt. Đáp án toán đúng bằng tiếng Việt
+vẫn được ghi nhận đầy đủ ở tiêu chí toán học.</p>
+<div class="line-block">Thành phần | Nội dung Tiếng Việt | Nội dung
+Tiếng Anh |</div>
+<p>|—|—|—|</p>
+<div class="line-block">Kiến thức (Knowledge) | • Viết phương trình
+đường tròn tâm <span class="math inline">I(a;b)</span>, bán kính <span
+class="math inline">R&gt;0</span> dạng <span
+class="math inline">(x-a)^2+(y-b)^2=R^2</span> và dạng tổng quát <span
+class="math inline">x^2+y^2-2ax-2by+c=0</span> với điều kiện <span
+class="math inline">a^2+b^2-c&gt;0</span>.<br>• Nhận diện phương trình
+đường tròn, tìm tâm và bán kính, chú ý dấu tọa độ tâm và phân biệt <span
+class="math inline">R</span> với <span class="math inline">R^2</span>;
+tìm tham số để phương trình là phương trình đường tròn.<br>• Lập phương
+trình đường tròn khi biết tâm và bán kính, tâm và một điểm thuộc đường
+tròn, hoặc đường kính.<br>• Xét vị trí tương đối của điểm, đường thẳng
+với đường tròn bằng cách so sánh khoảng cách với bán kính; viết phương
+trình tiếp tuyến tại một điểm thuộc đường tròn và tính độ dài dây cung.
+| • Write circle equations in centre–radius form <span
+class="math inline">(x-a)^2+(y-b)^2=R^2</span> and general form with
+<span class="math inline">a^2+b^2-c&gt;0</span>.<br>• Recognise circle
+equations, find centre and radius, and find parameters for a circle
+equation.<br>• Write equations given centre and radius, centre and a
+point, or a diameter.<br>• Determine positions of points and lines
+relative to a circle; write tangent equations and calculate chord
+lengths. |</div>
+<div class="line-block">Năng lực Toán học (Mathematical competencies) |
+• Tư duy và lập luận toán học: giải thích vì sao điều kiện <span
+class="math inline">a^2+b^2-c&gt;0</span> quyết định phương trình có là
+đường tròn hay không, vì sao tiếp tuyến vuông góc với bán kính tại tiếp
+điểm.<br>• Mô hình hóa toán học: mô tả vùng phủ sóng, vùng tưới hình
+tròn trên bản đồ tọa độ bằng phương trình đường tròn.<br>• Giải quyết
+vấn đề toán học: chọn cách so sánh khoảng cách với bán kính để xét vị
+trí tương đối, kiểm tra điểm thuộc đường tròn trước khi viết tiếp tuyến
+tại điểm đó.<br>• Giao tiếp toán học: trình bày bằng tiếng Việt, kèm
+thuật ngữ và mẫu câu tiếng Anh như “The centre is <span
+class="math inline">I(2;-3)</span> and the radius is <span
+class="math inline">R=4</span>.”<br>• Sử dụng công cụ, phương tiện học
+toán: dùng GeoGebra vẽ đường tròn, tiếp tuyến và dây cung để kiểm chứng
+kết quả. | • Mathematical thinking and reasoning: explain the condition
+<span class="math inline">a^2+b^2-c&gt;0</span> and why a tangent is
+perpendicular to the radius.<br>• Mathematical modelling: describe
+circular coverage areas with circle equations.<br>• Problem solving:
+compare distances with the radius and check points before writing
+tangents.<br>• Mathematical communication: present in Vietnamese with
+English terms and sentence frames.<br>• Using mathematical tools: draw
+circles, tangents and chords in GeoGebra to check results. |</div>
+<div class="line-block">Năng lực chung (General competencies) | • Tự chủ
+và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự kiểm tra bằng
+exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo cặp, phân công
+người đọc đề tiếng Anh, người tính toán, người kiểm tra dấu tọa độ
+tâm.<br>• Giải quyết vấn đề và sáng tạo: tự đặt một đường tròn và một
+điểm, xét vị trí của điểm so với đường tròn. | • Autonomy and
+self-study: read the Terminology Box, make term cards and use the exit
+ticket.<br>• Communication and collaboration: work in pairs with clear
+roles.<br>• Problem solving and creativity: create a circle and a point
+and decide their relative position. |</div>
+<div class="line-block">Phẩm chất (Qualities) | • Trung thực: kiểm tra
+lại tâm, bán kính bằng hoàn thiện bình phương hoặc thay điểm, sửa lỗi
+dấu khi phát hiện.<br>• Trách nhiệm: hoàn thành phiếu học tập, nộp exit
+ticket đúng thời gian.<br>• Chăm chỉ: luyện đọc thuật ngữ và mẫu câu
+tiếng Anh trong giờ và ở nhà. | • Honesty: check centre and radius by
+completing the square or substituting a point.<br>• Responsibility:
+finish the worksheet and hand in the exit ticket on time.<br>•
+Diligence: practise the English terms and sentence frames. |</div>
+<div class="line-block">Mục tiêu ngôn ngữ CLIL (CLIL language
+objectives) | • HS đọc, viết và dùng đúng 10 thuật ngữ: circle, centre,
+radius, diameter, tangent, chord, inside, on, outside, coverage
+area.<br>• Mẫu câu: “The centre is <span
+class="math inline">I(2;-3)</span> and the radius is <span
+class="math inline">R=4</span>.”; “Point <span
+class="math inline">M</span> lies on the circle because…”; “The line is
+tangent to the circle.”; “The chord has length…”. | • Students read,
+write and use 10 key terms: circle, centre, radius, diameter, tangent,
+chord, inside, on, outside, coverage area.<br>• Sentence frames: “The
+centre is… and the radius is…”; “Point <span
+class="math inline">M</span> lies on the circle because…”; “The line is
+tangent to the circle.” |</div>
+<div class="line-block">Năng lực số (Digital competence, Thông tư
+02/2025/TT-BGDĐT) | • Khai thác thông tin và dữ liệu: dùng GeoGebra vẽ
+đường tròn theo phương trình, đo bán kính, dây cung và đối chiếu với
+tính toán trên giấy.<br>• Sáng tạo nội dung số: tạo hình đường tròn kèm
+tiếp tuyến hoặc vùng phủ sóng theo hướng dẫn của GV, không chứa thông
+tin cá nhân.<br>• An toàn: không chia sẻ thông tin cá nhân lên các trang
+công cộng; chỉ dùng công cụ và tài khoản học tập do nhà trường cho phép.
+| • Information and data literacy: draw circles in GeoGebra, measure
+radius and chords, and compare with calculations.<br>• Digital content
+creation: create a circle diagram as guided, with no personal
+information.<br>• Safety: do not share personal information on public
+sites. |</div>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 10 tập 2
+(Kết nối tri thức với cuộc sống); slide/bảng phụ chứa Terminology Box,
+hình đường tròn với tiếp tuyến và dây cung, đáp án ngắn tiếng Anh; phiếu
+học tập (Phụ lục 2), exit ticket; compa, thước kẻ, giấy kẻ ô phóng to;
+máy chiếu, máy tính có GeoGebra, máy tính cầm tay.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu, compa, thước kẻ, giấy kẻ ô, máy tính cầm tay, phiếu học tập và exit
+ticket.</p>
+<p><strong>Học liệu số (Digital materials):</strong> GeoGebra vẽ đường
+tròn <span class="math inline">(x-2)^2+(y+1)^2=25</span>, điểm <span
+class="math inline">M(5;3)</span> và tiếp tuyến <span
+class="math inline">3x+4y-27=0</span>; kéo điểm trên đường tròn quan sát
+tiếp tuyến luôn vuông góc với bán kính. Không cần tài khoản cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu, GV vẽ hình trên giấy kẻ ô phóng to bằng compa, HS vẽ theo;
+Terminology Box viết theo cột phải của các bảng tổ chức thực hiện.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định, đổi vai đọc đề
+tiếng Anh và lập luận tiếng Việt ở mỗi hoạt động. Lỗi phát âm tiếng Anh
+nhỏ không làm mất điểm toán. GV không thu thập dữ liệu cá nhân của HS;
+HS làm bài trên giấy, phần năng lực số ghi “chưa quan sát được”.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<div class="line-block">Tiết | Hoạt động | Nội dung chính | Thời lượng
+|</div>
+<p>|—|—|—|—|</p>
+<div class="line-block">1 | HĐ1. Mở đầu (Warm-up) | Điểm cách <span
+class="math inline">I(1;2)</span> một khoảng bằng <span
+class="math inline">3</span> | 5 phút |</div>
+<div class="line-block">1 | HĐ2. Hình thành kiến thức mới (New
+knowledge) | 2A. Hai dạng phương trình, nhận diện tâm–bán kính; 2B. Lập
+phương trình đường tròn | 20 phút |</div>
+<div class="line-block">1 | HĐ3. Luyện tập (Practice) | Nhận diện đường
+tròn và lập phương trình | 13 phút |</div>
+<div class="line-block">1 | HĐ4. Vận dụng (Application) | Vùng tưới hình
+tròn, exit ticket, giao bài về nhà | 7 phút |</div>
+<div class="line-block">2 | HĐ1. Mở đầu (Warm-up) | So sánh khoảng cách
+<span class="math inline">IM</span> với bán kính | 5 phút |</div>
+<div class="line-block">2 | HĐ2. Hình thành kiến thức mới (New
+knowledge) | 2A. Vị trí tương đối và dây cung; 2B. Tiếp tuyến tại một
+điểm | 20 phút |</div>
+<div class="line-block">2 | HĐ3. Luyện tập (Practice) | Vị trí tương
+đối, tiếp tuyến và dây cung | 13 phút |</div>
+<div class="line-block">2 | HĐ4. Vận dụng (Application) | Vùng phủ sóng,
+exit ticket, giao bài về nhà | 7 phút |</div>
+<p>Tổng thời lượng: Tiết 1: 5+20+13+7=45 phút; Tiết 2: 5+20+13+7=45
+phút. Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng
+của hoạt động đó.</p>
+<h3 id="tiết-1-period-1-phương-trình-đường-tròn-tâm-và-bán-kính">TIẾT 1
+(Period 1): Phương trình đường tròn, tâm và bán kính</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS liên hệ định nghĩa đường tròn là tập
+hợp điểm cách tâm một khoảng không đổi với điều kiện tọa độ; làm quen
+thuật ngữ circle, centre, radius.</p>
+<p><strong>b) Nội dung:</strong> Cho tâm <span
+class="math inline">I(1;2)</span> và bán kính <span
+class="math inline">R=3</span>. HS kiểm tra các điểm <span
+class="math inline">A(4;2)</span>, <span
+class="math inline">B(1;5)</span>, <span
+class="math inline">C(4;6)</span> điểm nào nằm trên đường tròn bằng cách
+tính khoảng cách <span class="math inline">IA</span>, <span
+class="math inline">IB</span>, <span class="math inline">IC</span>; viết
+điều kiện cho điểm <span class="math inline">M(x;y)</span> thuộc đường
+tròn.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng <span
+class="math inline">IA=3</span>, <span class="math inline">IB=3</span>
+nên <span class="math inline">A</span>, <span
+class="math inline">B</span> nằm trên đường tròn; <span
+class="math inline">IC=5&gt;3</span> nên <span
+class="math inline">C</span> nằm ngoài; điều kiện <span
+class="math inline">(x-1)^2+(y-2)^2=9</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu tâm
+và ba điểm, lệnh: “Which points lie on the circle?” <em>ICQs:</em> “What
+distance do you compare with the radius?” (HS: khoảng cách từ điểm đến
+tâm.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS tính khoảng
+cách theo cặp, vẽ hình trên giấy kẻ ô; GV gợi ý dùng công thức khoảng
+cách hai điểm. HS làm theo cặp (đọc đề tiếng Anh — lập luận tiếng Việt —
+kiểm tra kết luận); GV gợi ý song ngữ, giao câu mở rộng cho cặp
+nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét điểm nằm trên, nằm ngoài đường tròn. HS còn lại đối
+chiếu, nhận xét; GV chốt lỗi thường gặp, lỗi phát âm nhỏ không trừ điểm
+toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+phương trình đường tròn và dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> circle /ˈsɜːkl/ — đường tròn;
+centre /ˈsentə(r)/ — tâm; radius /ˈreɪdiəs/ — bán kính.</p>
+<p><strong>Warm-up:</strong> Centre <span
+class="math inline">I(1;2)</span>, radius <span
+class="math inline">R=3</span>. <span class="math inline">IA=3</span>
+and <span class="math inline">IB=3</span>, so <span
+class="math inline">A(4;2)</span> and <span
+class="math inline">B(1;5)</span> lie on the circle. <span
+class="math inline">IC=5&gt;3</span>, so <span
+class="math inline">C(4;6)</span> is outside. Points <span
+class="math inline">M(x;y)</span> on the circle satisfy <span
+class="math inline">(x-1)^2+(y-2)^2=9</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS viết và nhận diện được hai dạng
+phương trình đường tròn, tìm tâm, bán kính, kiểm tra điều kiện <span
+class="math inline">a^2+b^2-c&gt;0</span> và lập phương trình đường tròn
+từ tâm, bán kính, điểm thuộc đường tròn hoặc đường kính.</p>
+<p><strong>b) Nội dung:</strong> 2A. Dạng tâm–bán kính <span
+class="math inline">(x-a)^2+(y-b)^2=R^2</span> và dạng tổng quát <span
+class="math inline">x^2+y^2-2ax-2by+c=0</span>, là đường tròn khi <span
+class="math inline">a^2+b^2-c&gt;0</span>, tâm <span
+class="math inline">I(a;b)</span>, <span
+class="math inline">R=\sqrt{a^2+b^2-c}</span>. Ví dụ <span
+class="math inline">x^2+y^2-4x+6y-3=0</span> có tâm <span
+class="math inline">I(2;-3)</span>, <span
+class="math inline">R=4</span>; ví dụ <span
+class="math inline">(x+3)^2+(y-2)^2=16</span> có tâm <span
+class="math inline">(-3;2)</span>, <span class="math inline">R=4</span>.
+2B. Lập phương trình: biết tâm và bán kính viết trực tiếp; biết đường
+kính <span class="math inline">AB</span> với <span
+class="math inline">A(-2;1)</span>, <span
+class="math inline">B(4;3)</span> thì tâm là trung điểm <span
+class="math inline">I(1;2)</span>, <span
+class="math inline">R=\sqrt{10}</span>, phương trình <span
+class="math inline">(x-1)^2+(y-2)^2=10</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi hai dạng phương trình song ngữ;
+tìm đúng tâm, bán kính của hai ví dụ 2A, không nhầm dấu tọa độ tâm và
+không lấy <span class="math inline">R^2</span> làm <span
+class="math inline">R</span>; lập đúng phương trình ở 2B.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A, giao nhiệm vụ cặp tìm tâm, bán kính của <span
+class="math inline">x^2+y^2-4x+6y-3=0</span> và <span
+class="math inline">(x+3)^2+(y-2)^2=16</span>. <em>ICQs:</em> “In <span
+class="math inline">(x+3)^2</span>, what is the <span
+class="math inline">x</span>-coordinate of the centre?” (HS: <span
+class="math inline">-3</span>, ngược dấu trong ngoặc.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 6 phút; GV chốt điều kiện <span
+class="math inline">a^2+b^2-c&gt;0</span> và cách hoàn thiện bình phương
+để kiểm tra. Sau đó GV hướng dẫn 2B, HS tự tìm tâm, bán kính từ đường
+kính <span class="math inline">AB</span> và viết phương trình. HS làm
+theo cặp (đọc đề tiếng Anh — lập luận tiếng Việt — kiểm tra kết luận);
+GV gợi ý song ngữ, giao câu mở rộng cho cặp nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo
+cáo; lớp chất vấn về dấu tọa độ tâm. GV chốt lỗi thường gặp: nhầm dấu
+tâm, lấy <span class="math inline">R^2</span> làm <span
+class="math inline">R</span>, quên kiểm tra điều kiện <span
+class="math inline">a^2+b^2-c&gt;0</span>, lấy <span
+class="math inline">R=AB</span> thay vì <span
+class="math inline">R=\dfrac{AB}{2}</span>. HS còn lại đối chiếu, nhận
+xét; GV chốt lỗi thường gặp, lỗi phát âm nhỏ không trừ điểm toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+hai dạng phương trình; HS đọc mẫu câu “The centre is <span
+class="math inline">I(2;-3)</span> and the radius is <span
+class="math inline">R=4</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> diameter /daɪˈæmɪtə(r)/ — đường
+kính; general form — dạng tổng quát.</p>
+<p><strong>Centre–radius form:</strong> <span
+class="math inline">(x-a)^2+(y-b)^2=R^2</span>, centre <span
+class="math inline">I(a;b)</span>, radius <span
+class="math inline">R&gt;0</span>.</p>
+<p><strong>General form:</strong> <span
+class="math inline">x^2+y^2-2ax-2by+c=0</span> is a circle exactly when
+<span class="math inline">a^2+b^2-c&gt;0</span>; then <span
+class="math inline">R=\sqrt{a^2+b^2-c}</span>.</p>
+<p><strong>Examples:</strong> <span
+class="math inline">x^2+y^2-4x+6y-3=0</span>: centre <span
+class="math inline">I(2;-3)</span>, <span
+class="math inline">R=4</span>. <span
+class="math inline">(x+3)^2+(y-2)^2=16</span>: centre <span
+class="math inline">(-3;2)</span>, <span
+class="math inline">R=4</span>.</p>
+<p><strong>Diameter <span class="math inline">AB</span></strong>, <span
+class="math inline">A(-2;1)</span>, <span
+class="math inline">B(4;3)</span>: centre <span
+class="math inline">I(1;2)</span>, <span
+class="math inline">R=\sqrt{10}</span>, equation <span
+class="math inline">(x-1)^2+(y-2)^2=10</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện nhận diện phương trình đường
+tròn, tìm tham số và lập phương trình từ tâm, điểm thuộc đường tròn.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập: a) Tìm tâm, bán kính của
+đường tròn <span class="math inline">x^2+y^2+6x-2y+6=0</span>. b) Tìm
+<span class="math inline">m</span> để <span
+class="math inline">x^2+y^2-2x+4y+m=0</span> là phương trình đường tròn.
+c) Lập phương trình đường tròn tâm <span
+class="math inline">I(1;-2)</span> đi qua điểm <span
+class="math inline">A(4;2)</span>. Câu mở rộng: phương trình <span
+class="math inline">x^2+2y^2-4x+1=0</span> có là phương trình đường tròn
+không, vì sao?</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: a) tâm <span
+class="math inline">(-3;1)</span>, <span class="math inline">R=2</span>;
+b) tâm <span class="math inline">(1;-2)</span>, điều kiện <span
+class="math inline">1+4-m&gt;0</span> nên <span
+class="math inline">m&lt;5</span>; c) <span
+class="math inline">R=IA=5</span>, phương trình <span
+class="math inline">(x-1)^2+(y+2)^2=25</span>; mở rộng: không, vì hệ số
+của <span class="math inline">x^2</span> và <span
+class="math inline">y^2</span> khác nhau.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+câu, lệnh: “Find the centre and radius. Check the condition.”
+<em>ICQs:</em> “What condition must hold in part b?” (HS: <span
+class="math inline">a^2+b^2-c&gt;0</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc đối chiếu <span class="math inline">-2a</span>, <span
+class="math inline">-2b</span> với hệ số của <span
+class="math inline">x</span>, <span class="math inline">y</span> để
+tránh nhầm dấu tâm. Cặp nhanh làm câu mở rộng. HS làm theo cặp (đọc đề
+tiếng Anh — lập luận tiếng Việt — kiểm tra kết luận); GV gợi ý song ngữ,
+giao câu mở rộng cho cặp nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày ba câu; lớp đối chiếu đáp án và điều kiện tham số. HS còn lại đối
+chiếu, nhận xét; GV chốt lỗi thường gặp, lỗi phát âm nhỏ không trừ điểm
+toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+cách nhận diện nhanh: hệ số <span class="math inline">x^2</span>, <span
+class="math inline">y^2</span> bằng nhau, không có số hạng <span
+class="math inline">xy</span>, kiểm tra <span
+class="math inline">a^2+b^2-c&gt;0</span>.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="a">
+<li><p><span class="math inline">x^2+y^2+6x-2y+6=0</span>: centre <span
+class="math inline">(-3;1)</span>, <span
+class="math inline">R=\sqrt{9+1-6}=2</span>.</p></li>
+<li><p><span class="math inline">x^2+y^2-2x+4y+m=0</span>: centre <span
+class="math inline">(1;-2)</span>; circle exactly when <span
+class="math inline">1+4-m&gt;0</span>, that is <span
+class="math inline">m&lt;5</span>.</p></li>
+<li><p>Centre <span class="math inline">I(1;-2)</span> through <span
+class="math inline">A(4;2)</span>: <span
+class="math inline">R=IA=5</span>, equation <span
+class="math inline">(x-1)^2+(y+2)^2=25</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> <span
+class="math inline">x^2+2y^2-4x+1=0</span> is not a circle: coefficients
+of <span class="math inline">x^2</span> and <span
+class="math inline">y^2</span> differ.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng phương trình đường tròn mô
+tả vùng tưới, hoàn thành exit ticket Tiết 1 và nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: một vòi tưới đặt tại vị trí
+<span class="math inline">I(2;3)</span> trên bản đồ tọa độ, tưới được
+trong bán kính <span class="math inline">5</span> m. Viết phương trình
+đường tròn biên của vùng tưới và xét điểm <span
+class="math inline">P(5;7)</span> có nằm trên biên vùng tưới không, điểm
+<span class="math inline">Q(8;3)</span> có được tưới không. Exit ticket
+3 câu ở Phụ lục 2 (phần Tiết 1). Bài về nhà: làm các câu 1–3 của phiếu
+học tập; học 6 thuật ngữ đầu trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp viết đúng <span
+class="math inline">(x-2)^2+(y-3)^2=25</span>, kết luận <span
+class="math inline">P</span> nằm trên biên vì <span
+class="math inline">3^2+4^2=25</span>, <span
+class="math inline">Q</span> cách tâm <span
+class="math inline">6&gt;5</span> nên không được tưới; mỗi HS nộp exit
+ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Write the equation of the boundary circle.” <em>ICQs:</em>
+“Which point is the centre?” (HS: vị trí vòi tưới <span
+class="math inline">I(2;3)</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết phương trình và thay hai điểm kiểm tra; GV hỗ trợ diễn đạt
+tiếng Anh. HS làm theo cặp (đọc đề tiếng Anh — lập luận tiếng Việt —
+kiểm tra kết luận); GV gợi ý song ngữ, giao câu mở rộng cho cặp
+nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt ý nghĩa điểm trong, trên, ngoài đường tròn trong mô hình
+vùng tưới. GV phát exit ticket, HS làm cá nhân. HS còn lại đối chiếu,
+nhận xét; GV chốt lỗi thường gặp, lỗi phát âm nhỏ không trừ điểm
+toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học tiếp tuyến và vị trí tương
+đối.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> A sprinkler at <span
+class="math inline">I(2;3)</span> waters within radius <span
+class="math inline">5</span> m. Boundary: <span
+class="math inline">(x-2)^2+(y-3)^2=25</span>. Point <span
+class="math inline">P(5;7)</span> is on the boundary; <span
+class="math inline">Q(8;3)</span> is <span class="math inline">6</span>
+m from <span class="math inline">I</span>, outside the watered area.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-tiếp-tuyến-vị-trí-tương-đối-và-dây-cung">TIẾT 2
+(Period 2): Tiếp tuyến, vị trí tương đối và dây cung</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn cách xét điểm trong, trên, ngoài
+đường tròn và dự đoán quan hệ đường thẳng–đường tròn qua khoảng cách từ
+tâm đến đường thẳng.</p>
+<p><strong>b) Nội dung:</strong> Cho đường tròn <span
+class="math inline">(C):x^2+y^2=25</span> và các điểm <span
+class="math inline">A(3;4)</span>, <span
+class="math inline">B(1;1)</span>, <span
+class="math inline">C(6;0)</span>; HS xét vị trí từng điểm. Sau đó dự
+đoán đường thẳng <span class="math inline">3x+4y-10=0</span> cắt, tiếp
+xúc hay không cắt <span class="math inline">(C)</span> bằng hình vẽ.</p>
+<p><strong>c) Sản phẩm:</strong> HS kết luận <span
+class="math inline">A</span> nằm trên, <span
+class="math inline">B</span> nằm trong, <span
+class="math inline">C</span> nằm ngoài <span
+class="math inline">(C)</span>; dự đoán đường thẳng cắt đường tròn tại
+hai điểm.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+đường tròn và ba điểm, lệnh: “Inside, on or outside?” <em>ICQs:</em>
+“What do you compare with <span class="math inline">R=5</span>?” (HS:
+khoảng cách từ điểm đến tâm.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS tính khoảng
+cách theo cặp, vẽ đường thẳng trên giấy kẻ ô; GV gợi ý khoảng cách từ
+tâm <span class="math inline">O</span> đến đường thẳng. HS làm theo cặp
+(đọc đề tiếng Anh — lập luận tiếng Việt — kiểm tra kết luận); GV gợi ý
+song ngữ, giao câu mở rộng cho cặp nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo vị trí ba điểm, một cặp nêu dự đoán về đường thẳng; lớp nhận xét. HS
+còn lại đối chiếu, nhận xét; GV chốt lỗi thường gặp, lỗi phát âm nhỏ
+không trừ điểm toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tiêu chuẩn so sánh khoảng cách với bán kính và dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> inside /ɪnˈsaɪd/ — nằm trong;
+outside /aʊtˈsaɪd/ — nằm ngoài; chord /kɔːd/ — dây cung; tangent
+/ˈtændʒənt/ — tiếp tuyến.</p>
+<p><strong>Warm-up:</strong> <span
+class="math inline">(C):x^2+y^2=25</span>, centre <span
+class="math inline">O</span>, <span class="math inline">R=5</span>.
+<span class="math inline">A(3;4)</span> is on <span
+class="math inline">(C)</span>; <span class="math inline">B(1;1)</span>
+is inside; <span class="math inline">C(6;0)</span> is outside.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS xét vị trí tương đối của đường thẳng
+với đường tròn bằng khoảng cách từ tâm, tính độ dài dây cung và viết
+phương trình tiếp tuyến tại điểm thuộc đường tròn, tiếp tuyến song song
+với đường thẳng cho trước ở mức cơ bản.</p>
+<p><strong>b) Nội dung:</strong> 2A. Gọi <span
+class="math inline">d</span> là khoảng cách từ tâm <span
+class="math inline">I</span> đến đường thẳng: <span
+class="math inline">d&lt;R</span> cắt tại hai điểm, <span
+class="math inline">d=R</span> tiếp xúc, <span
+class="math inline">d&gt;R</span> không cắt; độ dài dây cung <span
+class="math inline">2\sqrt{R^2-d^2}</span>. Ví dụ <span
+class="math inline">(C):x^2+y^2=25</span>, <span
+class="math inline">\Delta:3x+4y-10=0</span> có <span
+class="math inline">d=2&lt;5</span> nên cắt tại hai điểm, dây cung dài
+<span class="math inline">2\sqrt{21}</span>. 2B. Tiếp tuyến tại <span
+class="math inline">M_0(x_0;y_0)</span> thuộc đường tròn tâm <span
+class="math inline">I(a;b)</span> có phương trình <span
+class="math inline">(x_0-a)(x-x_0)+(y_0-b)(y-y_0)=0</span>. Ví dụ <span
+class="math inline">(C):(x-2)^2+(y+1)^2=25</span>, <span
+class="math inline">M(5;3)</span> thuộc <span
+class="math inline">(C)</span>, tiếp tuyến <span
+class="math inline">3x+4y-27=0</span>. Mở rộng: tiếp tuyến song song với
+<span class="math inline">3x+4y+1=0</span> có dạng <span
+class="math inline">3x+4y+m=0</span>, điều kiện khoảng cách bằng <span
+class="math inline">5</span> cho <span class="math inline">m=23</span>
+hoặc <span class="math inline">m=-27</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi tiêu chuẩn song ngữ; xét đúng ví
+dụ 2A và tính đúng độ dài dây cung; kiểm tra <span
+class="math inline">M</span> thuộc <span class="math inline">(C)</span>
+trước khi viết đúng tiếp tuyến ở 2B.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+tiêu chuẩn 2A, giao nhiệm vụ cặp xét <span
+class="math inline">\Delta:3x+4y-10=0</span> với <span
+class="math inline">(C):x^2+y^2=25</span> và tính dây cung.
+<em>ICQs:</em> “Do you compare <span class="math inline">d</span> with
+<span class="math inline">R</span> or with <span
+class="math inline">R^2</span>?” (HS: so <span
+class="math inline">d</span> với <span
+class="math inline">R</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 6 phút; GV chốt <span class="math inline">d=2&lt;5</span> và dây
+cung <span class="math inline">2\sqrt{21}</span>. Sau đó GV giảng 2B, HS
+tự kiểm tra <span class="math inline">M(5;3)</span> thuộc <span
+class="math inline">(C)</span> rồi viết tiếp tuyến; cặp nhanh xét tiếp
+tuyến song song. HS làm theo cặp (đọc đề tiếng Anh — lập luận tiếng Việt
+— kiểm tra kết luận); GV gợi ý song ngữ, giao câu mở rộng cho cặp
+nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo
+cáo; lớp chất vấn: “Why must you check that <span
+class="math inline">M</span> lies on the circle first?” GV chốt lỗi
+thường gặp: so <span class="math inline">d</span> với <span
+class="math inline">R^2</span>; viết tiếp tuyến tại điểm chưa thuộc
+đường tròn; bỏ sót một trong hai tiếp tuyến song song. HS còn lại đối
+chiếu, nhận xét; GV chốt lỗi thường gặp, lỗi phát âm nhỏ không trừ điểm
+toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+tiêu chuẩn vị trí tương đối và công thức tiếp tuyến; HS đọc mẫu câu “The
+line is tangent to the circle at <span
+class="math inline">M</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> tangent line — đường thẳng tiếp
+tuyến; point of tangency — tiếp điểm.</p>
+<p><strong>Line and circle:</strong> Let <span
+class="math inline">d</span> be the distance from centre <span
+class="math inline">I</span> to the line. <span
+class="math inline">d&lt;R</span>: two points. <span
+class="math inline">d=R</span>: tangent. <span
+class="math inline">d&gt;R</span>: no point. Chord length <span
+class="math inline">=2\sqrt{R^2-d^2}</span>.</p>
+<p><strong>Example:</strong> <span
+class="math inline">(C):x^2+y^2=25</span>, <span
+class="math inline">\Delta:3x+4y-10=0</span>: <span
+class="math inline">d=\dfrac{10}{5}=2&lt;5</span>, chord length <span
+class="math inline">2\sqrt{25-4}=2\sqrt{21}</span>.</p>
+<p><strong>Tangent at <span
+class="math inline">M_0(x_0;y_0)</span></strong> on circle centre <span
+class="math inline">I(a;b)</span>: <span
+class="math inline">(x_0-a)(x-x_0)+(y_0-b)(y-y_0)=0</span>.</p>
+<p><strong>Example:</strong> <span
+class="math inline">(C):(x-2)^2+(y+1)^2=25</span>, <span
+class="math inline">M(5;3)</span> lies on <span
+class="math inline">(C)</span>; tangent: <span
+class="math inline">3x+4y-27=0</span>.</p>
+</div>
+</div>
+<figure>
+<img alt="Hình 1. Đường tròn tâm O bán kính 5 vẽ thu nhỏ một nửa và đường thẳng cắt đường tròn tạo dây cung." src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkQAAAJVCAIAAACwCH0zAAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR42u3da3xU1b3/8W80CBqtqCQOSEqi8VIwI0q9lKDUOmAJKHgpNoOHo1U8aiFo01ab9kDDqfC3HvRFgpcevLTYTI4craAQFKKAEpSiKBO5qNSkIjVNBKwkKmRw/g9mmL1nyGWSzGXPzOf94sGeyYRM1t6Z716/vdbaaV6vVwAAJLKjaAIAAGEGAABhBgAAYQYAIMwAACDMAAAgzAAAIMwAAIQZAACEGQAAhBkAAIQZAIAwAwCAMAMAgDADAIAwAwAQZgAAEGYAABBmAAAQZgAAwgwAAMIMAADCDAAAwgwAQJgBAECYAQBAmAEAQJgBAAgzdF99PW0AAIRZImtrU2Gh9u+nJQCAMEtYlZXasUN//jMtAQBxlOb1emmFHvJ6NWyYtm9Xfr7cbtoDAOiZJaAXXtD27ZJUV6cNG2gPACDMEtD/+3/G9mOP0R4AEC+UGXvqtdc0erTxsG9f7d6tU06hYQCAnlmidcvS0vwPDxzQH/9IqwAAPbPE4XbrvPN02WU68US9+KL/ybw8ffCBEW8AAHpmlnb//ZJ07726807jyZ079cortI3VHDhwwO12v/XWW+1+9euvv96wYUNLSwsNBdAzSzENDcrL09Chcrvl9SovTx995P/StdfquedoIQvsooZnnnnmnXfe2bJly4cffnjo0KH09PQdO3acccYZ5pd5PJ7TTz99165dgwYNeu2110K+CoCeWVL77//WoUO65x5JSkvT7bcbX3rhBf3jH7RQ3Hk8nvz8/GuuueaSSy45dOiQ75ny8vKQl3366ae7du2S9I9//GP+/Pm0G0CYpYzmZj35pIYM0Q03+J/5yU/Ut2/gQ1SPP04jxV1eXl5hYeENN9zw1FNP/cd//IfvyaeffvrgwYPml2VnZz/wwANHHXWUpAMHDtBuAGGWMsrL9dVXKilRerr/mVNO0eTJxgsWLdKhQ7STdZSVlfXr10/Svn37Vq5cGfLVn//851VVVZKoMQKEWcpoadHDD+uUU3TLLUHPm4eBfPKJli+nqazj1FNPvfrqq33bS5cuPfIFV111VVpa2pVXXklbAYRZavif/9G+fZoxQ8cdF/T8JZdo+HDj4aOP0lSW8uMf/9i3sXz58kNH9Jvfe++9b3/72yNGjKChAMIsBbS16cEHddxxmj69na+aO2erVhnjG2EBY8eO9VUaP/vsszfeeCPkq0uWLLnttttoJYAwSw1//rN279att7a/ZpXTqRNP9G97vfrDH2gw68jIyBh9eO2x1atXm7904MCBJUuW3G4ekgqAMEtaXq9+/3ulp+tnP+vo81JTpxoPn3xSwQPnEF8//OEPfRsbgu9v8OSTT1599dUnn3wyTQQkNCZNh2fpUl1zjW68UU8/3eFrtm/X0KHGw8pKOZ20nEVs3br13HPPlXT88cd//vnnRx99tKSvv/763HPPfe211wYNGkQTAfTMUoBvWeFf/rKz13znO/r+942H3BTGSoYOHTpgwABJLS0t2313oZMefvjha6+9liQDCLPUsG6dNm5UYaHy87t4pXkYyOuv6733aDyrlCDS0kaNGuXbrqurk7R3795HHnnk3nvvpXEAwiyVumW+9as6N2mSBg40HjIMxEpGjhxpDrNZs2bdcccdXC0DCLPUsGWLXnpJl1yiyy7r+sV9+ujWW42HixertZUmtIiLL744EGbvvffe+vXr77rrLpoFIMxSg+9uL+F0y3xuu01HH+3f/uILVVXRhBYxYsQI3zKMbrf7rrvuKi8vTw+sSQaAMEtm9fVaskTnnKOJE8P9lsGDddVVxkNWA7GMjIyMs88+W9LHH3982mmnXRZOVxtAguDMtFO+u71Mndq9G7tMmqTAGoCbN2vTJl14IW1pBcOHD9++fXv//v0feOABWgMgzFJDU5OeekqSSktVWtrz/+fRRwkzi8jNzZX0u9/9Lisri9YAkgllxo757vbSe//7v9q3j+a0gvfff9/hcNxpnkEBICmwAghSxcaNG6+++up33313oHn6BAB6ZkCi+Pzzz6dMmfLUU0+RZAA9MyAheb3eiRMnFhQU3BP+FAsAhBlgKbNmzWpoaFi8eDFNASQryoxINn/5y18uvPDCO++88/PPP5c0b948t9v95JNP0jIAPTMgYWRnZ3/yySeSTjnllJNOOmnEiBF/+tOf+vbtS8sA9MyAhJGXl+fbaGlp+fd///eqqiqSDKBnBiSYL7744oknnjh48OD1119/xhln0CAAYQYAQAKgzAgAIMwAACDMAAAgzAAAhBkAAIQZAACEGQAAhBkAgDADAIAwAwCAMAMAgDADABBmAAAQZkCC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ebn6jkxuaQlnLcd//vOf7777rm87IyPje9/7Xuev37x58549e3zbAwcOzKcu4W86ORz+bcY0EmYJIzAonxoj4iInJ6fYvCbIkd0yae6XX4azluOqVasC40RGjx59zDHHhN+No1tmdvfdxjaL6BNmCaC11SiOU2NEvMyfP98R6AuEJFl6+irJX2Hsai3HbtUYfeFHmLXLXGnsamoDCDMLWLfO2L7iCnY34iM9PX316tWVlZUhzxcVFe387LP8jtdyNPN6vea5aF2G2f79+wO3fUlLS+soTVOTudL46KO0B2FmeaYTWeZKI86cTqfX621qanK73fX19V6v1+VyZZx4Ypi3j9m8eXNTU5Nve9CgQcOGDev8x61du7atrc23ff7552cF5lpCkunevI2N6s4CLCDMYs7jUXl54BSY2SSwhMzMzPz8/NApZWHcPsZcYwynm8UFs86ZB5kuX057EGYWtn27sX3jjexrxFpra+t5551XG+Ytp7u6fQwXzCIrJ8e4I4x57VYQZpZjvmB24YXsa8TapEmT3G73kvCnMnV8x+o9//znhg0bAk//4Ac/6Px/2rZt24cffujb7tevXwETg9sTWHOce08TZpZmXvgjvNUVgIhZuHBhTU2N3W6fP39+976zvZKja/Roz+FLaH379u3yhmQPPvhgYHvQoEFdDuJP8TCTdHj+Hggzi2ltZeEPxE1dXd2MGTMk1dTUpPfgam1wyfFN6bfvvx/44oEDB5577rmOvnX//v2zZ89+4oknAs988sknr7/+OjvlSMOHG9sM0CfMLMp8nsWgfMT2RKrVd41qxYoVmT2uCaSna8GC13//+3Ok70l7g794/fXXDxo0yOl0mp90u90XXXTRqaeeOmfOHPPzBw8evOyyy4YMGTJ27Ngvv/ySHRSQkWF0gDs+PUBiSNpbwJjvj97SovDWvUMKHPHRvwXMmDFjampqiouLF0Tk/iKmO1b7ORxyuSidR8TChZoxgw8KemYWFjjPsts5QBHLD8eeXirrSFejHNEb5qVAuGxGmFmO+YLZddexlxEjvb1U1pGORzmySm4vnX66sc1lM8LMcrhghnicQkXiUlknwphYje7ishlhZmmm+xEGDVgComfSpEmNjY3FxcWFhYXR+hmUHKMgULxxu+noEmYWE5hdarNxwQyx4PF4Lr300kheKusIJcdIMxdvzMsGIbEk52jGtDT/RnGxIjKgDEl0bERxNKPH40mP2RqgjHKMXEMGFmGurFTwfAfQM4sf8wLYrJSPWEqP5WrWlBwj15CBRRpZcZgws5Bt24ztMG5YDyRweFJyjIjLL/dvVFXRGISZZbz1lrE9eDC7GMmOUY69Zr4dDCsOE2ZWEViFzm7nHmZIDZQceyc/39j+6CPagzCzhpoa/8b3v8/+Rcqg5NgLgWtmkurqaA/CzALMlRVGfyDlUHLsac82gDEghJklfPCBsc3oD6ToBzMlx+4rKvJvbN1KYxBmFvD3v7d/tgWkEEqO3Rc49zXP3ANhFjfmEgFrfyDiWltbBw4cWF1dnQDvlZJjd5x8srFtnqsKwiw+AiWCQNEAiCDfAowvv/xyYrxdSo7d75lJ2r2b9iDM4i1QIjjnHHYuIizy9yqLAUqOYed+gPlqBQizODCXT/Ly2LmIpGjdqyw2KDl2xXxVggGNhFmcmafum2dBAr0+tKJ8r7LYdD0oOXaKaxOEmVUE7vwi6YQT2LmImFjcqywGKDl2Ffc+rNBImMXZ3r3Gdk4OOxeRkZCXyjpBybED5mUWCHfCzCo9MyAiEvtSWSd9EEqOR+jf39j+5BOOfcLMAqh9IyKS4VJZRyg5HmHoUGN7/34Of8Isfqh0I7KS5FJZJyg5dtgj5/AnzCzAfHcioMcmTpyYPJfKOkLJ8TAutBNmlsCEGUTc9OnTt2zZkp70t8Wj5HgEppoRZnFjnmQ2ZAh7FugmSo5cbifMrOa009izQPdRcjyMSg9hFjeMywcigJLj4RAHYRZ/gwezZ4FeSNWSI2PHCDPLnVwC6JWULzmyCAhhFh8bN7I3gUifFaZwyZFFQAiz+AjUP8ylEQC9lUolR+62QZhZyLBh7FZ0j4eKUudSpuTI3TYIMyBRtba2ZmdnL1y4kKboTOqVHFmeMXx79uxZu3btBx98cOSXDh48uGnTps8++4wwC9eaNRxR6AnfAowffvghTdG1VCo5sjxj57xe76ZNm0pLS4cPHz5gwIDLL7982LBhb7zxhvk1L7300pAhQy666KKBAwfWRrkfnzxh1tjI0YVuS7Z7lcVAUpccMzLYweHaunXrc889993vfnfOnDmDBw+W5PF4KioqAi/4v//7v8LCwsbGRt+XNm3aFNX3k+b1epOjZdPS/BtlZZo1iyMNHR0nab6TSkl1dXV2u11SU1NTst3hJQaqqzV+fNAzZWUqLU30mTGBT5LKSjmdCb+XmpubY3Bsl5eXz5w5U1JmZmZTU5Ok2tra66677umnnx4wYMAzzzzz1VdfzZ49++STT45uVzE5SP5/lZVeIER9fX1RUZHNZvMd9g6HY/78+b6HK1asoH16qKnJa7cbf3uS1+HwNjXxSWIdFRUVRUVF9fX1Uf0pO3fuDGTKjh07Pvvss+zs7DVr1sR0xxFmSHrm0keIadOm0T690tbmLS4OyjObzbt+PZ8k1uFwOCRFO9IGH154qbKy8vrrr581a1aMf01GMyLpi2HVM2bM6OirL774IuPye4W1HC1v6dKlNputqqoqNzfX6XQ2NDRE46eMGjXKtzF37txt27b95je/ifGvSZghmbW2tt5yyy2dvKCxsXHu3Lk0VG9x+xgLy8jIWLVqlW87epEWCLOtW7c+8sgjffr0IcyAiFm3bl1jV+NcZ8+eTUNFALePsbD8/HxzsT0akXbppZf6Nvr27XvZZZfF/nckzJDM3nrrrXBe1kwHIiIoOVrY9OnTfRfPohRp55577oknnijpwIED77//fhx+wx5dILWmwJVbJwcuEM9OmrTFPCREWi0lztSHlPsksdlsvR8b0tTUFBh5/+STT8Zh5A6jGZHEysrKwvljbmlpoa0Y5ZjcnyRtbW32I1Zht9lslZWVbW1tvf//J06ceNxxx/n+25/85Cex/wUpMyKZXXHFFeGclmaw8AMlx2RXUlLidrtDYmzXrl1OpzO91/PcH3/88U2bNj399NO+h6+99lpilBk5n0ICnY0GJkp3pJIjJqoSbWJ1Un6SrDCdVUSwN+azc+fOE088ce3atQcOHDj22GN9P+WTTz6hZwZEsHuQHhiU3C6Hw+F0cpE1qhfQGOUYZ83NzePHj494b8zn0KFDN95447333jt69Ohjjjnmkksu8T2/bt26wGuWLl26b9++aP+ahBmSXH5+vtvtbrd/VlxcvHLlSpqIkmMS83g8DocjGjHmc++9937729++9957fQ+///3v+zbWrl3r23j99dcff/zxk046iTIjZUZEpt5YWVlZVFTkO+zLysrWJ/KSS5Qc+SQJfwxUZIuKLpfrxhtvfPrppz///POKiorzzz+/tbU18NVAh+zEE09samqqq6s766yzdu3aFYPfNAlXzS8u1oIFnJCho+PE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">
+<figcaption>
+Hình 1. Đường tròn tâm O bán kính 5 vẽ thu nhỏ một nửa và đường thẳng
+cắt đường tròn tạo dây cung.
+</figcaption>
+</figure>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện xét vị trí đường thẳng–đường
+tròn, viết tiếp tuyến tại điểm và tính độ dài đoạn tiếp tuyến từ điểm
+ngoài.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập: cho <span
+class="math inline">(C):(x-1)^2+(y-2)^2=25</span>. a) Xét vị trí của
+đường thẳng <span class="math inline">3x+4y-20=0</span> so với <span
+class="math inline">(C)</span>. b) Điểm <span
+class="math inline">M(4;6)</span> có thuộc <span
+class="math inline">(C)</span> không? Viết phương trình tiếp tuyến tại
+<span class="math inline">M</span> nếu có. c) Từ điểm <span
+class="math inline">P(7;2)</span> kẻ tiếp tuyến đến <span
+class="math inline">(C)</span>, tính độ dài đoạn tiếp tuyến. Câu mở
+rộng: tìm tọa độ tiếp điểm của một tiếp tuyến ở câu c bằng hình vẽ hoặc
+lập luận.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: a) tâm <span
+class="math inline">I(1;2)</span>, <span class="math inline">R=5</span>,
+khoảng cách <span
+class="math inline">\dfrac{|3+8-20|}{5}=\dfrac{9}{5}&lt;5</span> nên
+đường thẳng cắt <span class="math inline">(C)</span> tại hai điểm, dây
+cung dài <span
+class="math inline">2\sqrt{25-\dfrac{81}{25}}=\dfrac{8\sqrt{34}}{5}</span>;
+b) <span class="math inline">M</span> thuộc <span
+class="math inline">(C)</span> vì <span
+class="math inline">3^2+4^2=25</span>, tiếp tuyến <span
+class="math inline">3x+4y-36=0</span>; c) <span
+class="math inline">IP=6</span>, độ dài đoạn tiếp tuyến <span
+class="math inline">\sqrt{36-25}=\sqrt{11}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+câu, lệnh: “Compare the distance with the radius. Check the point before
+writing the tangent.” <em>ICQs:</em> “What do you check before part b?”
+(HS: <span class="math inline">M</span> có thuộc <span
+class="math inline">(C)</span> không.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc công thức dây cung và định lí Pythagore cho đoạn tiếp tuyến
+từ điểm ngoài. Cặp nhanh thử tìm tiếp điểm ở câu mở rộng. HS làm theo
+cặp (đọc đề tiếng Anh — lập luận tiếng Việt — kiểm tra kết luận); GV gợi
+ý song ngữ, giao câu mở rộng cho cặp nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày ba câu; lớp đối chiếu đáp án và cách rút gọn căn thức. HS còn lại
+đối chiếu, nhận xét; GV chốt lỗi thường gặp, lỗi phát âm nhỏ không trừ
+điểm toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+ba tiêu chuẩn của tiết và ghi mẫu câu “The chord has length <span
+class="math inline">2\sqrt{21}</span>.”</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong> <span
+class="math inline">(C):(x-1)^2+(y-2)^2=25</span>, centre <span
+class="math inline">I(1;2)</span>, <span
+class="math inline">R=5</span>.</p>
+<ol type="a">
+<li><p>Distance from <span class="math inline">I</span> to <span
+class="math inline">3x+4y-20=0</span> is <span
+class="math inline">\dfrac{9}{5}&lt;5</span>: the line cuts <span
+class="math inline">(C)</span> at two points; chord length <span
+class="math inline">\dfrac{8\sqrt{34}}{5}</span>.</p></li>
+<li><p><span class="math inline">M(4;6)</span> lies on <span
+class="math inline">(C)</span>; tangent at <span
+class="math inline">M</span>: <span
+class="math inline">3x+4y-36=0</span>.</p></li>
+<li><p><span class="math inline">IP=6</span> for <span
+class="math inline">P(7;2)</span>; tangent length <span
+class="math inline">\sqrt{IP^2-R^2}=\sqrt{11}</span>.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng đường tròn tọa độ vào bài
+toán vùng phủ sóng, hoàn thành exit ticket Tiết 2 và nhận bài về nhà,
+hướng chuẩn bị bài tiếp theo.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: một trạm phát sóng đặt tại
+gốc tọa độ <span class="math inline">O</span>, phủ sóng trong bán kính
+<span class="math inline">5</span> km. Viết phương trình đường tròn biên
+vùng phủ sóng; xét vị trí <span class="math inline">A(3;4)</span> và
+<span class="math inline">B(4;4)</span> có nhận được sóng không. Exit
+ticket 3 câu ở Phụ lục 2 (phần Tiết 2). Bài về nhà: hoàn thành phiếu học
+tập câu 4–6, học toàn bộ thuật ngữ Phụ lục 1, đọc trước Bài 22. Ba đường
+conic.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp viết đúng <span
+class="math inline">x^2+y^2=25</span>, kết luận <span
+class="math inline">A</span> nằm trên biên nên nhận được sóng, <span
+class="math inline">B</span> cách <span class="math inline">O</span>
+khoảng <span class="math inline">\sqrt{32}&gt;5</span> nên ngoài vùng
+phủ sóng; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Which locations receive the signal?” <em>ICQs:</em> “What
+distance do you compare with <span class="math inline">5</span> km?”
+(HS: khoảng cách từ vị trí đến trạm <span
+class="math inline">O</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết phương trình và so sánh khoảng cách của <span
+class="math inline">A</span>, <span class="math inline">B</span> với bán
+kính; GV hỗ trợ diễn đạt tiếng Anh. HS làm theo cặp (đọc đề tiếng Anh —
+lập luận tiếng Việt — kiểm tra kết luận); GV gợi ý song ngữ, giao câu mở
+rộng cho cặp nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt mô hình vùng phủ sóng hình tròn. GV phát exit ticket, HS
+làm cá nhân. HS còn lại đối chiếu, nhận xét; GV chốt lỗi thường gặp, lỗi
+phát âm nhỏ không trừ điểm toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết bài bằng sơ đồ: centre — radius —
+tangent — chord.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> A station at <span
+class="math inline">O</span> covers radius <span
+class="math inline">5</span> km: boundary <span
+class="math inline">x^2+y^2=25</span>. <span
+class="math inline">A(3;4)</span> is on the boundary and receives the
+signal. <span class="math inline">B(4;4)</span> is <span
+class="math inline">\sqrt{32}</span> km from <span
+class="math inline">O</span>, outside the coverage area.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 22 in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<div class="line-block">English | IPA (Anh–Anh) | Tiếng Việt | Ví dụ
+ngắn (Example) |</div>
+<p>|—|—|—|—|</p>
+<div class="line-block">circle | /ˈsɜːkl/ | đường tròn | The circle has
+centre <span class="math inline">I(1;2)</span>. |</div>
+<div class="line-block">centre | /ˈsentə(r)/ | tâm | The centre is <span
+class="math inline">I(2;-3)</span>. |</div>
+<div class="line-block">radius | /ˈreɪdiəs/ | bán kính | The radius is
+<span class="math inline">R=4</span>. |</div>
+<div class="line-block">diameter | /daɪˈæmɪtə(r)/ | đường kính | <span
+class="math inline">AB</span> is a diameter of the circle. |</div>
+<div class="line-block">tangent | /ˈtændʒənt/ | tiếp tuyến | The line is
+tangent to the circle at <span class="math inline">M</span>. |</div>
+<div class="line-block">chord | /kɔːd/ | dây cung | The chord has length
+<span class="math inline">2\sqrt{21}</span>. |</div>
+<div class="line-block">inside | /ɪnˈsaɪd/ | nằm trong | Point <span
+class="math inline">B</span> is inside the circle. |</div>
+<div class="line-block">on the circle | /ɒn ðə ˈsɜːkl/ | nằm trên đường
+tròn | Point <span class="math inline">A</span> lies on the circle.
+|</div>
+<div class="line-block">outside | /aʊtˈsaɪd/ | nằm ngoài | Point <span
+class="math inline">C</span> is outside the circle. |</div>
+<div class="line-block">coverage area | /ˈkʌvərɪdʒ ˈeəriə/ | vùng phủ
+sóng | <span class="math inline">B</span> is outside the coverage area.
+|</div>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Find the centre and radius.” (Tìm tâm và bán kính.); “Inside, on or
+outside?” (Trong, trên hay ngoài?); “Check that the point lies on the
+circle.” (Kiểm tra điểm thuộc đường tròn.); “Write the tangent
+equation.” (Viết phương trình tiếp tuyến.); “Compare the distance with
+the radius.” (So sánh khoảng cách với bán kính.); “Hand in your exit
+ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 21. Đường tròn trong mặt phẳng tọa độ
+(Worksheet — Lesson 21. Circles in the coordinate plane).</strong> Họ
+tên HS: ………… Lớp: ………… <em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng
+Việt trong ngoặc. (Instructions: questions in English, Vietnamese hints
+in brackets.)</em></p>
+<p><strong>Question 1.</strong> Find the centre and radius of <span
+class="math inline">(x-3)^2+(y+4)^2=36</span>. <em>(Tìm tâm và bán
+kính.)</em></p>
+<p><strong>Question 2.</strong> Show that <span
+class="math inline">x^2+y^2-6x+2y-6=0</span> is a circle equation and
+find its centre and radius. <em>(Chứng tỏ là phương trình đường tròn,
+tìm tâm và bán kính.)</em></p>
+<p><strong>Question 3.</strong> Write the equation of the circle with
+diameter <span class="math inline">AB</span>, where <span
+class="math inline">A(0;1)</span> and <span
+class="math inline">B(6;5)</span>. <em>(Viết phương trình đường tròn
+đường kính <span class="math inline">AB</span>.)</em></p>
+<p><strong>Question 4.</strong> For <span
+class="math inline">(C):(x-2)^2+(y-1)^2=25</span>, decide whether points
+<span class="math inline">M(5;5)</span> and <span
+class="math inline">N(8;1)</span> are inside, on or outside <span
+class="math inline">(C)</span>. <em>(Xét vị trí hai điểm.)</em></p>
+<p><strong>Question 5.</strong> For <span
+class="math inline">(C):x^2+y^2=25</span> and line <span
+class="math inline">\Delta:4x+3y-15=0</span>, decide the relative
+position and find the chord length if the line cuts <span
+class="math inline">(C)</span>. <em>(Xét vị trí tương đối và tính dây
+cung.)</em></p>
+<p><strong>Question 6.</strong> A station at <span
+class="math inline">I(1;1)</span> covers radius <span
+class="math inline">5</span> km. Write the boundary equation and decide,
+in one English sentence, whether <span class="math inline">P(4;5)</span>
+receives the signal. <em>(Viết phương trình biên và kết luận bằng một
+câu tiếng Anh.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong></p>
+<ol type="1">
+<li><p>Tìm tâm và bán kính của đường tròn <span
+class="math inline">(x+2)^2+(y-5)^2=9</span>.</p></li>
+<li><p>Phương trình <span class="math inline">x^2+y^2-4x+6y-3=0</span>
+là phương trình đường tròn có bán kính: A. <span
+class="math inline">3</span> B. <span class="math inline">4</span> C.
+<span class="math inline">16</span> D. <span
+class="math inline">\sqrt{3}</span>.</p></li>
+<li><p>Complete the sentence: “The ………… is <span
+class="math inline">I(2;-3)</span> and the radius is <span
+class="math inline">R=4</span>.” <em>(Điền từ tiếng Anh còn
+thiếu.)</em></p></li>
+</ol>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong></p>
+<ol type="1">
+<li><p>Cho <span class="math inline">(C):x^2+y^2=25</span>. Đường thẳng
+<span class="math inline">3x+4y-25=0</span> cắt, tiếp xúc hay không cắt
+<span class="math inline">(C)</span>? Vì sao?</p></li>
+<li><p>Tiếp tuyến của đường tròn tại một điểm thuộc đường tròn thì: A.
+song song với bán kính qua tiếp điểm B. vuông góc với bán kính qua tiếp
+điểm C. đi qua tâm D. trùng với đường kính.</p></li>
+<li><p>Write in English one sentence saying that point <span
+class="math inline">A(3;4)</span> lies on the circle <span
+class="math inline">x^2+y^2=25</span>. <em>(Viết một câu tiếng
+Anh.)</em></p></li>
+</ol>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong></p>
+<ul>
+<li><p>Question 1: Tâm <span class="math inline">(3;-4)</span>, bán kính
+<span class="math inline">R=6</span> vì <span
+class="math inline">36=6^2</span>.</p></li>
+<li><p>Question 2: Đối chiếu dạng tổng quát: <span
+class="math inline">a=3</span>, <span class="math inline">b=-1</span>,
+<span class="math inline">c=-6</span>; <span
+class="math inline">a^2+b^2-c=9+1+6=16&gt;0</span> nên là phương trình
+đường tròn tâm <span class="math inline">I(3;-1)</span>, bán kính <span
+class="math inline">R=4</span>.</p></li>
+<li><p>Question 3: Tâm là trung điểm của <span
+class="math inline">AB</span>: <span class="math inline">I(3;3)</span>.
+<span class="math inline">AB=\sqrt{6^2+4^2}=\sqrt{52}=2\sqrt{13}</span>
+nên <span class="math inline">R=\sqrt{13}</span>. Phương trình: <span
+class="math inline">(x-3)^2+(y-3)^2=13</span>.</p></li>
+<li><p>Question 4: Tâm <span class="math inline">I(2;1)</span>, <span
+class="math inline">R=5</span>. <span
+class="math inline">IM=\sqrt{3^2+4^2}=5</span> nên <span
+class="math inline">M</span> nằm trên <span
+class="math inline">(C)</span>. <span
+class="math inline">IN=6&gt;5</span> nên <span
+class="math inline">N</span> nằm ngoài <span
+class="math inline">(C)</span>.</p></li>
+<li><p>Question 5: Khoảng cách từ <span class="math inline">O</span> đến
+<span class="math inline">\Delta</span> bằng <span
+class="math inline">\dfrac{|-15|}{\sqrt{16+9}}=3&lt;5</span> nên <span
+class="math inline">\Delta</span> cắt <span
+class="math inline">(C)</span> tại hai điểm; độ dài dây cung <span
+class="math inline">2\sqrt{25-9}=8</span>.</p></li>
+<li><p>Question 6: Phương trình biên: <span
+class="math inline">(x-1)^2+(y-1)^2=25</span>. Khoảng cách từ <span
+class="math inline">I(1;1)</span> đến <span
+class="math inline">P(4;5)</span> bằng <span
+class="math inline">\sqrt{3^2+4^2}=5</span> nên <span
+class="math inline">P</span> nằm trên biên. Câu tiếng Anh mẫu: “Point
+<span class="math inline">P(4;5)</span> is on the boundary and receives
+the signal.”</p></li>
+</ul>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1: tâm <span
+class="math inline">(-2;5)</span>, <span class="math inline">R=3</span>;
+2-B; 3: centre. Tiết 2: 1: khoảng cách từ <span
+class="math inline">O</span> đến đường thẳng bằng <span
+class="math inline">\dfrac{25}{5}=5=R</span> nên đường thẳng tiếp xúc
+với <span class="math inline">(C)</span>; 2-B; 3: “Point <span
+class="math inline">A(3;4)</span> lies on the circle <span
+class="math inline">x^2+y^2=25</span>.”</p>
+<p><strong>Hướng dẫn chấm:</strong> Chấm theo ý: dữ kiện/điều kiện đúng,
+biến đổi đúng, kết luận đúng, có kiểm tra lại. Lỗi tiếng Anh nhỏ không
+trừ điểm toán, chỉ ghi ở cột ngôn ngữ; đáp án tiếng Việt đúng lập luận
+vẫn đủ điểm toán.</p>
+<div class="line-block">Tiêu chí | Mức 3 (Tốt) | Mức 2 (Đạt) | Mức 1
+(Cần hỗ trợ) |</div>
+<p>|—|—|—|—|</p>
+<div class="line-block">Toán học (Mathematics) | Tìm đúng tâm, bán kính,
+lập đúng phương trình, xét đúng vị trí tương đối và viết đúng tiếp tuyến
+kèm kiểm tra điểm thuộc đường tròn | Đúng phần lớn, còn một lỗi nhỏ về
+dấu tọa độ tâm hoặc rút gọn căn thức nhưng cách làm đúng | Nhầm dấu tâm,
+lấy <span class="math inline">R^2</span> làm <span
+class="math inline">R</span>, so khoảng cách với <span
+class="math inline">R^2</span>, hoặc viết tiếp tuyến tại điểm chưa thuộc
+đường tròn |</div>
+<div class="line-block">Ngôn ngữ CLIL (Language) | Dùng đúng ít nhất 8
+thuật ngữ và 2 mẫu câu tiếng Anh | Dùng đúng 5–7 thuật ngữ, mẫu câu còn
+lỗi nhỏ không đổi nghĩa | Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu
+câu |</div>
+<div class="line-block">Năng lực số (Digital competence) | Tự kiểm chứng
+kết quả bằng công cụ số được phép, trình bày được cách kiểm tra và không
+chia sẻ thông tin cá nhân | Dùng công cụ khi GV hướng dẫn, tuân thủ an
+toàn thông tin | Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc
+về an toàn thông tin |</div>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở GeoGebra, nhập đường
+tròn <span class="math inline">(x-2)^2+(y+1)^2=25</span>, điểm <span
+class="math inline">M(5;3)</span> và tiếp tuyến <span
+class="math inline">3x+4y-27=0</span>; kéo <span
+class="math inline">M</span> trên đường tròn để HS quan sát tiếp tuyến
+luôn vuông góc với bán kính <span class="math inline">IM</span>, đo độ
+dài dây cung của đường thẳng <span class="math inline">3x+4y-10=0</span>
+với đường tròn <span class="math inline">x^2+y^2=25</span> để đối chiếu
+<span class="math inline">2\sqrt{21}</span>. HS thao tác trên thiết bị
+được nhà trường cho phép, không cần tài khoản cá nhân. Nếu không có
+thiết bị, thay bằng hình vẽ compa trên giấy kẻ ô.</p>
+<p><strong>Tài liệu tham khảo:</strong></p>
+<ul>
+<li><p>Sách giáo khoa Toán 10, tập 2, bộ Kết nối tri thức với cuộc sống,
+Chương VII. Phương pháp tọa độ trong mặt phẳng, Bài 21. Đường tròn trong
+mặt phẳng tọa độ.</p></li>
+<li><p>Công văn 5512/BGDĐT-GDTrH về xây dựng kế hoạch bài dạy, Phụ lục
+IV.</p></li>
+<li><p>Thông tư 02/2025/TT-BGDĐT về khung năng lực số của người
+học.</p></li>
+<li><p>Chương trình giáo dục phổ thông môn Toán (yêu cầu cần đạt liên
+quan: lập phương trình đường tròn khi biết tâm và bán kính hoặc đường
+kính; xác định tâm, bán kính; viết phương trình tiếp tuyến tại một điểm
+thuộc đường tròn).</p></li>
+</ul>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai21-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai21-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=10">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 10 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

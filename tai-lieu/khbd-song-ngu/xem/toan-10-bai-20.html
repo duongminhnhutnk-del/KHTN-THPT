@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách — KHBD song ngữ Mức 2 Toán 10</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 10 Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách (Relative Positions of Two Lines. Angles and Distances): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=10">Danh mục KHBD song ngữ</a> · Toán 10</p>
+<h1>Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách</h1>
+<p class="en">Lesson 20. Relative Positions of Two Lines. Angles and Distances — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai20-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai20-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=10">← Các bài Toán 10</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 20. VỊ TRÍ TƯƠNG ĐỐI GIỮA HAI ĐƯỜNG THẲNG. GÓC VÀ KHOẢNG
+CÁCH</strong> <em>(Lesson 20. Relative positions of two lines. Angle and
+distance)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+10 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 10,
+tập 2), Chương VII. Phương pháp tọa độ trong mặt phẳng. Theo Phụ lục IV
+Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ các tiết:</strong> Tiết 1 — vị trí tương đối của hai
+đường thẳng (cắt nhau, song song, trùng nhau, vuông góc) và bài toán
+tham số. Tiết 2 — góc giữa hai đường thẳng, khoảng cách từ một điểm đến
+một đường thẳng, khoảng cách hai đường thẳng song song và diện tích tam
+giác.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Tiếng Anh dùng ở
+thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và đề phiếu; giảng
+giải, lập luận chủ yếu bằng tiếng Việt. Đáp án toán đúng bằng tiếng Việt
+vẫn được ghi nhận đầy đủ ở tiêu chí toán học.</p>
+<div class="line-block">Thành phần | Nội dung Tiếng Việt | Nội dung
+Tiếng Anh |</div>
+<p>|—|—|—|</p>
+<div class="line-block">Kiến thức (Knowledge) | • Xét vị trí tương đối
+của hai đường thẳng bằng hệ phương trình, tỉ lệ hệ số khi mẫu khác <span
+class="math inline">0</span>, hoặc điều kiện <span
+class="math inline">a_1b_2-a_2b_1</span> và kiểm tra một điểm để phân
+biệt song song với trùng nhau.<br>• Tìm giao điểm của hai đường thẳng
+cắt nhau; nhận biết hai đường thẳng vuông góc qua điều kiện <span
+class="math inline">a_1a_2+b_1b_2=0</span>; tìm tham số để hai đường
+thẳng song song, trùng nhau hoặc vuông góc.<br>• Tính góc <span
+class="math inline">\varphi</span> giữa hai đường thẳng bằng công thức
+<span
+class="math inline">\cos\varphi=\dfrac{|a_1a_2+b_1b_2|}{\sqrt{a_1^2+b_1^2}\,\sqrt{a_2^2+b_2^2}}</span>
+với <span class="math inline">0^{\circ}\le\varphi\le
+90^{\circ}</span>.<br>• Tính khoảng cách từ một điểm đến một đường
+thẳng, khoảng cách giữa hai đường thẳng song song và diện tích tam giác
+qua độ dài đường cao. | • Determine relative positions of two lines
+using systems, coefficient ratios or <span
+class="math inline">a_1b_2-a_2b_1</span>, checking a point to
+distinguish parallel from coincident.<br>• Find intersection points;
+recognise perpendicular lines by <span
+class="math inline">a_1a_2+b_1b_2=0</span>; find parameters for
+parallel, coincident or perpendicular lines.<br>• Calculate the angle
+<span class="math inline">\varphi</span> between two lines with the
+cosine formula, <span class="math inline">0^{\circ}\le\varphi\le
+90^{\circ}</span>.<br>• Calculate distances from a point to a line,
+between parallel lines, and triangle areas using altitudes. |</div>
+<div class="line-block">Năng lực Toán học (Mathematical competencies) |
+• Tư duy và lập luận toán học: giải thích vì sao VTPT cùng phương chưa
+đủ kết luận song song, vì sao công thức góc cần dấu giá trị tuyệt
+đối.<br>• Mô hình hóa toán học: mô tả hai tuyến đường cắt nhau, khoảng
+cách từ nhà đến đường thẳng bằng phương trình tọa độ.<br>• Giải quyết
+vấn đề toán học: chọn cách xét vị trí tương đối phù hợp khi hệ số bằng
+<span class="math inline">0</span>, chuẩn hóa hệ số trước khi tính
+khoảng cách hai đường song song.<br>• Giao tiếp toán học: trình bày bằng
+tiếng Việt, kèm thuật ngữ và mẫu câu tiếng Anh như “The two lines
+intersect at…”.<br>• Sử dụng công cụ, phương tiện học toán: dùng
+GeoGebra vẽ hai đường thẳng, đo góc và khoảng cách để kiểm chứng kết quả
+tính toán. | • Mathematical thinking and reasoning: explain why parallel
+normal vectors do not yet imply parallel lines, and why the angle
+formula needs absolute value.<br>• Mathematical modelling: describe
+intersecting routes and distances on a coordinate map.<br>• Problem
+solving: handle zero coefficients and normalise equations before
+distance calculations.<br>• Mathematical communication: present in
+Vietnamese with English terms and sentence frames.<br>• Using
+mathematical tools: draw lines in GeoGebra and check angles and
+distances. |</div>
+<div class="line-block">Năng lực chung (General competencies) | • Tự chủ
+và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự kiểm tra bằng
+exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo cặp, phân công
+người đọc đề tiếng Anh, người tính toán, người kiểm tra kết luận hình
+học.<br>• Giải quyết vấn đề và sáng tạo: tự đặt hai đường thẳng song
+song và hai đường thẳng vuông góc, giải thích cách nhận biết. | •
+Autonomy and self-study: read the Terminology Box, make term cards and
+use the exit ticket.<br>• Communication and collaboration: work in pairs
+with clear roles.<br>• Problem solving and creativity: create parallel
+and perpendicular lines and explain how to recognise them. |</div>
+<div class="line-block">Phẩm chất (Qualities) | • Trung thực: kiểm tra
+lại kết luận song song, trùng nhau bằng thay điểm, sửa lỗi khi phát
+hiện.<br>• Trách nhiệm: hoàn thành phiếu học tập, nộp exit ticket đúng
+thời gian.<br>• Chăm chỉ: luyện đọc thuật ngữ và mẫu câu tiếng Anh trong
+giờ và ở nhà. | • Honesty: check parallel and coincident conclusions by
+substituting a point.<br>• Responsibility: finish the worksheet and hand
+in the exit ticket on time.<br>• Diligence: practise the English terms
+and sentence frames. |</div>
+<div class="line-block">Mục tiêu ngôn ngữ CLIL (CLIL language
+objectives) | • HS đọc, viết và dùng đúng 10 thuật ngữ: relative
+position, intersect, parallel, coincident, perpendicular, angle,
+distance, intersection point, altitude, area.<br>• Mẫu câu: “The two
+lines intersect at <span class="math inline">(1;3)</span>.”; “The lines
+are parallel, not coincident, because…”; “The angle between the lines is
+about <span class="math inline">71.6^{\circ}</span>.”; “The distance
+from <span class="math inline">M</span> to the line is…”. | • Students
+read, write and use 10 key terms: relative position, intersect,
+parallel, coincident, perpendicular, angle, distance, intersection
+point, altitude, area.<br>• Sentence frames: “The two lines intersect
+at…”; “The lines are parallel, not coincident, because…”; “The angle
+between the lines is about…”; “The distance from <span
+class="math inline">M</span> to the line is…”. |</div>
+<div class="line-block">Năng lực số (Digital competence, Thông tư
+02/2025/TT-BGDĐT) | • Khai thác thông tin và dữ liệu: dùng GeoGebra vẽ
+hai đường thẳng, đo góc và khoảng cách, đối chiếu với kết quả tính trên
+giấy.<br>• Sáng tạo nội dung số: tạo hình hai đường thẳng kèm giao điểm
+và góc theo hướng dẫn của GV, không chứa thông tin cá nhân.<br>• An
+toàn: không chia sẻ thông tin cá nhân lên các trang công cộng; chỉ dùng
+công cụ và tài khoản học tập do nhà trường cho phép. | • Information and
+data literacy: draw lines in GeoGebra, measure angles and distances, and
+compare with calculations.<br>• Digital content creation: create a
+diagram of two lines as guided, with no personal information.<br>•
+Safety: do not share personal information on public sites. |</div>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 10 tập 2
+(Kết nối tri thức với cuộc sống); slide/bảng phụ chứa Terminology Box,
+hình hai đường thẳng cắt nhau, công thức góc và khoảng cách, đáp án ngắn
+tiếng Anh; phiếu học tập (Phụ lục 2), exit ticket; thước kẻ, thước đo
+góc, giấy kẻ ô phóng to; máy chiếu, máy tính có GeoGebra, máy tính cầm
+tay.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu, thước kẻ, thước đo góc, giấy kẻ ô, máy tính cầm tay, phiếu học tập
+và exit ticket.</p>
+<p><strong>Học liệu số (Digital materials):</strong> GeoGebra vẽ <span
+class="math inline">d_1:2x-y+1=0</span> và <span
+class="math inline">d_2:x+y-4=0</span>, hiện giao điểm <span
+class="math inline">(1;3)</span>, đo góc giữa hai đường thẳng và khoảng
+cách từ một điểm đến một đường thẳng để kiểm chứng. Không cần tài khoản
+cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu, GV vẽ hình trên giấy kẻ ô phóng to, HS đo góc bằng thước đo góc
+và tính khoảng cách bằng công thức; Terminology Box viết theo cột phải
+của các bảng tổ chức.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định, đổi vai đọc đề
+tiếng Anh và lập luận tiếng Việt ở mỗi hoạt động. Lỗi phát âm tiếng Anh
+nhỏ không làm mất điểm toán. GV không thu thập dữ liệu cá nhân của HS;
+HS làm bài trên giấy, phần năng lực số ghi “chưa quan sát được”.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<div class="line-block">Tiết | Hoạt động | Nội dung chính | Thời lượng
+|</div>
+<p>|—|—|—|—|</p>
+<div class="line-block">1 | HĐ1. Mở đầu (Warm-up) | Dự đoán giao điểm
+của <span class="math inline">d_1:2x-y+1=0</span> và <span
+class="math inline">d_2:x+y-4=0</span> | 5 phút |</div>
+<div class="line-block">1 | HĐ2. Hình thành kiến thức mới (New
+knowledge) | 2A. Cắt nhau, song song, trùng nhau, vuông góc; 2B. Bài
+toán tham số | 20 phút |</div>
+<div class="line-block">1 | HĐ3. Luyện tập (Practice) | Xét vị trí tương
+đối và tìm tham số | 13 phút |</div>
+<div class="line-block">1 | HĐ4. Vận dụng (Application) | Hai tuyến
+đường cắt nhau, exit ticket, giao bài về nhà | 7 phút |</div>
+<div class="line-block">2 | HĐ1. Mở đầu (Warm-up) | Góc vuông và khoảng
+cách từ gốc tọa độ | 5 phút |</div>
+<div class="line-block">2 | HĐ2. Hình thành kiến thức mới (New
+knowledge) | 2A. Góc giữa hai đường thẳng; 2B. Khoảng cách và diện tích
+tam giác | 20 phút |</div>
+<div class="line-block">2 | HĐ3. Luyện tập (Practice) | Tính góc và
+khoảng cách | 13 phút |</div>
+<div class="line-block">2 | HĐ4. Vận dụng (Application) | Khoảng cách từ
+nhà đến tuyến đường, exit ticket, giao bài về nhà | 7 phút |</div>
+<p>Tổng thời lượng: Tiết 1: 5+20+13+7=45 phút; Tiết 2: 5+20+13+7=45
+phút. Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng
+của hoạt động đó.</p>
+<h3 id="tiết-1-period-1-vị-trí-tương-đối-của-hai-đường-thẳng">TIẾT 1
+(Period 1): Vị trí tương đối của hai đường thẳng</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS bước đầu liên hệ giao điểm của hai
+đường thẳng với nghiệm chung của hai phương trình; làm quen thuật ngữ
+intersect, intersection point.</p>
+<p><strong>b) Nội dung:</strong> Cho <span
+class="math inline">d_1:2x-y+1=0</span> và <span
+class="math inline">d_2:x+y-4=0</span>. HS vẽ hai đường thẳng trên giấy
+kẻ ô, dự đoán tọa độ giao điểm, sau đó kiểm tra điểm dự đoán có thỏa mãn
+cả hai phương trình không.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp vẽ đúng hai đường thẳng, tìm
+giao điểm <span class="math inline">(1;3)</span> và kiểm tra <span
+class="math inline">2-3+1=0</span>, <span
+class="math inline">1+3-4=0</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu hai
+phương trình, lệnh: “Draw the two lines and predict the intersection
+point.” <em>ICQs:</em> “Must the point satisfy one equation or both?”
+(HS: cả hai phương trình.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS vẽ theo cặp
+trên giấy kẻ ô; GV gợi ý tìm giao điểm với trục tọa độ của từng đường
+thẳng trước khi vẽ. HS làm theo cặp (đọc đề tiếng Anh — lập luận tiếng
+Việt — kiểm tra kết luận); GV gợi ý song ngữ, giao câu mở rộng cho cặp
+nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày hình vẽ và điểm dự đoán; lớp kiểm tra bằng thay tọa độ. HS còn lại
+đối chiếu, nhận xét; GV chốt lỗi thường gặp, lỗi phát âm nhỏ không trừ
+điểm toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+vị trí tương đối của hai đường thẳng và dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> intersect /ˌɪntəˈsekt/ — cắt nhau;
+intersection point — giao điểm; relative position — vị trí tương
+đối.</p>
+<p><strong>Warm-up:</strong> <span
+class="math inline">d_1:2x-y+1=0</span>, <span
+class="math inline">d_2:x+y-4=0</span>. The lines intersect at <span
+class="math inline">(1;3)</span>: <span class="math inline">2\cdot
+1-3+1=0</span> and <span class="math inline">1+3-4=0</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS xét được vị trí tương đối của hai
+đường thẳng bằng hệ phương trình và điều kiện hệ số, phân biệt song song
+với trùng nhau, nhận biết vuông góc và giải bài toán tham số cơ bản.</p>
+<p><strong>b) Nội dung:</strong> 2A. Tọa độ giao điểm là nghiệm của hệ
+hai phương trình: một nghiệm thì cắt nhau, vô nghiệm thì song song, vô
+số nghiệm thì trùng nhau. Điều kiện <span
+class="math inline">a_1b_2-a_2b_1\ne 0</span> cho cắt nhau; bằng <span
+class="math inline">0</span> cho song song hoặc trùng nhau, kiểm tra
+thêm một điểm. Ví dụ <span class="math inline">d_1:2x-y+1=0</span> song
+song <span class="math inline">4x-2y+5=0</span>, trùng với <span
+class="math inline">4x-2y+2=0</span>; đường thẳng đứng <span
+class="math inline">x-2=0</span> cắt và vuông góc đường thẳng ngang
+<span class="math inline">y+3=0</span> tại <span
+class="math inline">(2;-3)</span>. Vuông góc khi <span
+class="math inline">a_1a_2+b_1b_2=0</span>. 2B. Với <span
+class="math inline">d_1:mx+2y-3=0</span>, <span
+class="math inline">d_2:2x+y+1=0</span>: song song khi <span
+class="math inline">m=4</span>, vuông góc khi <span
+class="math inline">m=-1</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi tiêu chuẩn song ngữ; xét đúng
+các ví dụ 2A kèm căn cứ kiểm tra điểm; tìm đúng <span
+class="math inline">m=4</span> cho song song và <span
+class="math inline">m=-1</span> cho vuông góc ở 2B.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A, giao nhiệm vụ cặp xét <span class="math inline">d_1:2x-y+1=0</span>
+với <span class="math inline">4x-2y+5=0</span> và với <span
+class="math inline">4x-2y+2=0</span>. <em>ICQs:</em> “Parallel normal
+vectors: parallel or coincident? What else do you check?” (HS: kiểm tra
+thêm một điểm hoặc hệ số tự do.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 6 phút; GV chốt cách phân biệt song song, trùng nhau và trường hợp
+hệ số bằng <span class="math inline">0</span> không viết tỉ lệ. Sau đó
+GV hướng dẫn 2B, HS tự lập điều kiện <span class="math inline">m\cdot
+1-2\cdot 2=0</span> và <span class="math inline">m\cdot 2+2\cdot
+1=0</span>, kiểm tra lại trường hợp song song. HS làm theo cặp (đọc đề
+tiếng Anh — lập luận tiếng Việt — kiểm tra kết luận); GV gợi ý song ngữ,
+giao câu mở rộng cho cặp nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo
+cáo; lớp chất vấn: “Why are they not coincident?” GV chốt lỗi thường
+gặp: viết tỉ lệ khi hệ số bằng <span class="math inline">0</span>; kết
+luận song song khi thực ra trùng nhau; quên kiểm tra lại giá trị tham
+số. HS còn lại đối chiếu, nhận xét; GV chốt lỗi thường gặp, lỗi phát âm
+nhỏ không trừ điểm toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+tiêu chuẩn vị trí tương đối; HS đọc mẫu câu “The lines are parallel, not
+coincident, because point <span class="math inline">(0;1)</span> is not
+on the second line.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> parallel /ˈpærəlel/ — song song;
+coincident /kəʊˈɪnsɪdənt/ — trùng nhau; perpendicular
+/ˌpɜːpənˈdɪkjələ(r)/ — vuông góc.</p>
+<p><strong>Relative positions:</strong> Solve the system of the two
+equations. One solution: intersect. No solution: parallel. Infinitely
+many solutions: coincident.</p>
+<p><span class="math inline">a_1b_2-a_2b_1\ne 0</span>: intersect. <span
+class="math inline">a_1b_2-a_2b_1=0</span>: parallel or coincident —
+check one point.</p>
+<p><strong>Perpendicular:</strong> <span
+class="math inline">a_1a_2+b_1b_2=0</span>.</p>
+<p><strong>Example:</strong> <span
+class="math inline">d_1:2x-y+1=0</span> is parallel to <span
+class="math inline">4x-2y+5=0</span> and coincident with <span
+class="math inline">4x-2y+2=0</span>. Lines <span
+class="math inline">x-2=0</span> and <span
+class="math inline">y+3=0</span> intersect at <span
+class="math inline">(2;-3)</span> and are perpendicular.</p>
+<p><strong>Parameter:</strong> <span
+class="math inline">d_1:mx+2y-3=0</span>, <span
+class="math inline">d_2:2x+y+1=0</span>: parallel when <span
+class="math inline">m=4</span>; perpendicular when <span
+class="math inline">m=-1</span>.</p>
+</div>
+</div>
+<figure>
+<img alt="Hình 1. Hai đường thẳng d1 và d2 cắt nhau tại (1;3), góc giữa hai đường thẳng khoảng 71,6 độ." src="data:image/png;base64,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URxwgPMEVD73EEG1Nnt2tG8fgwbFxRfHsmXx1FPx5pvRoEHccEPxBdq3lyxApnAPEVRfd90V110XderE1Klx3HFb39+nT5x2WvHxKac4T0CmsLVANXXrrXHVVVFYGA899LVkiYjdd9963KvXd3ydSZPillucTkC1AOVj1Ki4/vqIiKuuit69t/1oXl7xQZ060b37t36R556LLl3i9NPj1VedUaAiuIcIqp033oirroqIaNly+zPJ8uXFByecELVrb+cCU6bEXXfFrFnxxRdOJ1BxbC1QvRQUxE9/Gps2RUQMHRq1am3nMrNnFx+cccb2v0KdOvH00/HWW04noFqAcvPnP8cHH0REtG8fF164/cvMmFF8sN0HtdSpE8ceG7vtFi1aRJ06ziigWoBy8PnncdttxccDB27/zzjPnh0ffxwRccgh0bLld/0L4p8QQLUA5WHs2Fi7trg2vvkg3JQxY4oPTj3VCQNUC1BJHn20+KB792jSZDsXWLkyHnmk+NgrtQCqBagcn30Wr79efPxf/7X9y9xyS3z5ZURErVo7es4zgGoBytH77289Puig7Vxg/vwYOXJr1tSt65wBqgWoDMuWbT1u0WLbj27cGL/6VXToUPzm8ccXH6xZExMnOnmAagEqUIMGW48/++xrH9q0KXr3jksvjdWri9+Teo3/TZuiT59o3NjJA1QLUIHat4+srOLju++ODRuKjxctilNPjXbtok+f4pdyiYiWLWPDhujdOy64II480skDVAtQgZo0iYsuKj5+/fU47LAYODB69YqOHePoo+NPf4r8/NiypfgCZ58dHTrEj34U/fs7c0Cm8HeIoBr5059i5cp4+umIiHffjXffjebNY9SouPjiiIh99okjjog334yIWL06Ro2Ks85yzgDVAlSG/faLf/4z5syJuXOjsDDatImuXWOPPbZeYPz4ePTRaN06zjor9trLCQMyS1ZRUZGzQIbeOrOyIsJNNJPttVfk58c558STTzoZQLnzuBYAQLUAVdpXX8X69RGx9TG8AKoFyETTp8fmzRERH3wQ7scDKoDHtZDBt06Pa8lUI0bEvHnx+OOxalXxe449Nrp1i+7d44wznB5AtaBaAKje3EMEAKgWAADVAgCoFgAA1QIAoFoAANUCAKBaAABUCwCgWgAAVAsAgGoBAFQLAIBqAQCIyCoqKkrQj1tUVDRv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I0v5XV588cVu3brdd9995Xdu5s+f379//wMOOKBWrVp16tTp0KFD3759586du+PPqlu37hNPPDFnzpwrrrjC7QtUC5C54VKGoeXTTz89//zzjz/++EsuuaSUidOjR4+TTjppRrk9Z3vdunW//e1vDz/88Icffvjjjz8uKiratGnT/Pnzx48ff8QRRwwaNKioqGgHn37wwQc/8MAD99577yOPPOL2BaoFyNBwKcPQMnjw4NWrV997773fecnp06efdNJJJ5xwwiuvvFJ+J2PTpk2nnXbabbfd1qpVq0svvfTWW2+9/PLLjzrqqNRHt2zZcs899zz88MM7/iI//elPjz766GuvvXbt2rVuX6BagIwLlzIMLXPmzPnrX/964YUXtmnTZgcXe++99/r16zd27NjTTjvthz/8YbmeiYEDB7711ltjx45duHDhvffe+5vf/Gb48OGvv/76mDFjatWqlbrMXXfd9dlnn+3461x77bUrVqwYOnSoGxeoFiDjwqUMQ8sVV1xRVFQ0ePDgHV9sn332GT169P/+7/9ed911pVllymz27NkTJkx47rnnfvazn+2229f+2enfv/+QIUNSx4WFha+99tqOv1Tv3r1btWp19913v/POO25coFqADAqXMgwt06ZNmzFjRvfu3du2bbvjSzZq1Ci9czRt2rT8TsCf/vSnkSNHdv2Wn/7qq6+uUaNG6vg7H5Zbo0aNq6++urCw8J577nHLAtUCZFC4lGFoGT16dET87Gc/27l/C3Yrr38Nvvrqq6ZNm/bv3//bLrDnnnum75/ab7/9vvMLDhgwoGbNmn/72982bNjglgWqBciIcCnD0JKfn//4449HxBlnnJEh13v33XcfMWLEji+TfnRt9+7dv/ML7rXXXp06dVq1atUTTzzhZgWqBciIcCnD0PL000/n5+e3aNGiSZMmFXCFCgsLv/8XWbFixfLlyyPilFNOOfTQQ0vzKccdd1xEjB8/3m0KVAtQ+eFSthfDfemllyKic+fO5X09Nm7c+JOf/KR27dodO3ZcsGDB9/lS999/f0QcddRRw4YNK+WnpKpl+vTpW7ZscZsC1QJUdLgUFhbm5uaOGzfut7/97X333XfppRMj8lIfL/1fHZo2bVpEHHPMMeV9JUaNGvX4449v3rx53rx5l156aZm/Tk5Ozu9///vevXu/8MILderUKeVndevWLSLWrFmTk5PjBgXV6J9PpwAqLVx69YopU1LvWNKt21mtW+e+/37JMIiIiMs7dryja9dS/af6+eefv/322xVTLYsWLUofv/fee2X7IhMnTuzfv/9+++131VVX7b333qX/xIYNGx500EEffPDBtGnTOnXq5AYF1YStBSo1XHr2jIhxEa0ivp4saXcvX948Ly+vNF8ylSwRUcpHh3wfF1xwQfrpygMGDNjZT//4448vu+yyH/3oRytXrvz000+7det29tln79Qr3qYeuJO+ykC1+IfTKYDKDZclxx/fb4fPJPriixV9+/Z9/vnnv/PrLV68OHWwzz77lPfPftxxx82aNeuZZ57p2LHj+eefX/pPnD59+vDhw59++ulNmzaVfP/TTz+dk5Pz2muvNWzYsDRfZ//994+IJUuWuB2BagEqKFzOLsXAMGXKlHHjxvXt23fHF0v9T3i9evVq1qyI/7SPPvroo48+emc/q06dOv369Tv33HOXLFkybdq0yZMnpx9Ru2TJksGDBz/wwAOl+TqpV3ZJhxqgWoDylZeXl5ObW5pL/utf//rOalm1alVUyNDyfRxxxBFHHHFE+s2cnJwrrrgi9dSniHjooYcuvfTSI488spTVsnLlSrciqD48rgUq07vvvlvKS5bmtUkKCgoion79+gk6A9nZ2f/+979PPvnk1JtbtmxJvUpeKasldZWBaiKRW0tu6f6/aRVTPa91lb/iqScql9LLL7+84xe8//jjjyOiRo0aZThpJe9qWb58eQWf9ptuumnWrFn5+fkR8eqrr5bmu6d6Zd26dVXjFuI/cKiy1dKxY8dq+B929bzWVf7XvWzZstJfuEePHju+QOPGjSMiKyurDCct/WcUI+KAAw6o+NN++eWX/+EPf0g1U2m++7///e+ISL3Mndu5Ky7Uqgn3EEFlat++fSkv2bPkq9J9i9SrtO3U84czR8k7iUpz+dWrV0dE3bp13YpAtQAVoWXLlqX8g0Gp17DfsdTjcNesWZPEU9G2bdvUQdOmTUtz+dTV3GuvvdyKQLUAFeQvf/nLd16mScTg44//zov94Ac/SG61rFu3LnVw7LHHlubyqa0ldZUB1QJUhNNPP71Pnz47vszkiJo9esQOX4wuIlq1ahURmzdvTuKdROk7+3v37l36akldZUC1ABXkgQfGRYzY7oc61qu3OKL48Yrf8teh09q0aZM6mDdvXgX82F999VVubu6uesWUF154ISJ69epVyj+ilPpDSOmrDKgWoCLccUdEDIpYHDGiZ88+EbH//vv36dPnkUceeTMvr+U3/jr0t32dFi1aNGvWLCLmzJmzsz9DyXmmqKjoOy+/dOnSdu3aZWdnN2jQYMCAAevXr99x3+Tk5GzzEv4lLViw4IEHHth7773vvvGVsVcAAB6pSURBVPvu0vy0q1evTr3UTSnvTgJUC7ALrFsXN96YOmyZnT3o+efH5eTkTJ06NfUS/jVr107/kcXShEv37t3LVi0lX+8u9Rq7O/anP/3pgw8+SB2PHTt22LBh33bJwsLCH/7wh4cddljTpk1vv/32b/bN8uXL+/fvX7t27ZEjR5ZyO3njjTeKiopq1arVuXNnNyFQLUAFueOOrcejRm3vEiX+OvR3hkvqqUY7Wy1ffPHFzTffnH7z8ccf//LLL3f8KdvExw7+eNDnn3++dOnS1Hf5zW9+07Zt2wceeCB1v9LSpUv/+te/Hn744XXr1p07d26nTp1K+QO/9tprEXH00UfvueeebkKgWoCKUGJoiezs6Nr1Wy5X6nA588wzd9ttt4ULF6afkrMDq1at6tev38knn3zAAQe8/fbb6ffn5uY2btz4xBNPPP/882fOnLndzx00aFDJP868cuXK1CvbflOTJk1uuummrKys1JvLly//5S9/2aBBg3r16rVr1+6pp54aP378yy+/fNBBB5X+vKWqZaf+1jRQBfjriVCZvnto2SZcevWKKVO2hsv06duUTvPmzU877bSJEydOmjTpvPPO2/F333fffR955JGy/eSdOnVasmTJggUL6tSpM2TIkOnTp9erV+/bLjxkyJBLLrlk4sSJH3744erVq+vXr9+wYcPDDjusc+fOe+yxx85+602bNr3yyiu1atXq16+fmxCoFqAilHZo2clwSfXBY4899p3V8j3VqVPnqKOOioi1a9eeeOKJO75ws2bNLrnkkl3yfZ999tlVq1add955DRo0cCuCasU9RFBpdmJo2SZcdnhX0Zlnntm8efN//etfn3/+eQVci2nTpk2dOvXGdH+VvzFjxkTEZZdd5iYEqgWoCDs9tJQ6XGrWrHnbbbdt2LBhxIgR5X0t3n777d69e99xxx0HH3xwxZy3hQsXPvPMM7179049WwpQLUC5K8vQUupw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/CP9J4rKla2FbYLd0AJUUrhYXMqqYcOGu/D+oD333LNp06ap46ZNm06ePPmAAw74+q+r5mWXXZY63rx58/3335/+c9Dlfkvxy6YkQwtQmeFicckANWrUyMnJ+fe//71q1arzzz+/fv3637zMTTfdlJ2d/fnnn/fs2bN169YVdzPx6yHN0AIIFyKiXr1655133g4ukJWVlXrVlgrmHiK2MrQAGREu7ipCtbBjhhZAuKBaSAZDCyBcUC0kgKEFEC4k4HbhFBC7Ymh5++23Z8yYsWzZsuXLl++9994HHnhgz549q+FfwgN2cbh4cC6qhZK+z9Dy5Zdfjhw58tFHH83Jyaldu3br1q333nvvefPmffnllxFx6KGH3nbbbaeffrqTDAgXvj/3EFHGoaWwsPC+++5r06bN4MGD69ev//TTT69bt27evHkzZ85cs2bN7Nmz27VrN3/+/DPOOOMXv/hFYWGh8wyUPVzcVYRqIco6tCxbtqxr166//vWvv/jii5EjR7788stnnnnmbrsV35yysrI6d+78xhtvdO3aNSIefPDBCy+80KkGhAuqhe+lDEPLiy++eOSRR7722mu1a9d+7rnn/vu//3u7F6tbt+6dd96ZOn7ssccq5g9rAcIF1ULVVIah5V//+tepp56al5cXEQ888MCJJ564gwsfc8wx6QvccMMNBQUFzjkgXFAtlMXODi0zZ878yU9+knqQyjXXXFOa+33STyNauXLl2LFjnXNAuKBa2Gk7O7QsWLDgzDPPXL9+fUQceOCBw4YNK813adu2bfp48uTJTjsgXFAt7LSdGlo2bNhw9tlnf/HFF6k3//jHP9apU6c036V27drp41dffdVpB4QLqoWds7NDyx//+MdFixaljo888sh+/fqV8ht98skn6eN09AAIF1QLpbVTQ8t777136623pt+85pprsrKyylAtGzdudOYB4YJqYSfs7NBy1VVXpYNj//33//GPf1z677V8+fL0cfPmzZ18QLigWtgJOzW0LFu2bNKkSek3+/fvv8cee5T+e82ePTt9fPDBBzv5gHBBtVBaOzu0jBs3bsuWLek3L7rootJ/r4ULF3766afpN9u1a+f8A8IF1UJp7exrtDz88MPp4yZNmmRnZ5f+e7300ksl3+zqD54BwgXVQint7NCyfPny+fPnp9/sWfIfhVIo+QIte+2111lnneVXAAgXVAulsrNDy5IlS0q+efLJJ5f+e+Xl5T377LPpN88999w999zTrwAQLqgWvlsZ/urQNtVyxBFHlP7b/fWvf/3qq6/Sb15yySV+BYBwQbVQKmX4884ffvhhyTd36qnLDz74YPr4nHPOOe644/wKAOGCauG7lWFoiYgaNWqkj+vWrbvPPvuU8ts988wz7777buq4Vq1at99+u18BIFxQLZRKGYaWiGjYsGH6eN999y3lZ3311VfXXXdd+s3rrruuTZs2fgWAcEG18N3KNrRERKdOndLHK1asKPnCLTswatSod955J3V82mmnDR061K8AEC6oFkqlbENLqloaNGiQOi4sLFyxYsV3fsry5cvTmdK2bdvx48eXvJsJQLigWvhWZR5aIiIrK+sXv/hF+s0333xzx5ffsGHDOeecs2rVqoho3br1pEmT6tev71cACBdUC6VS5qEl5corr0yXx5133rmDSxYWFl500UVvvPFGRHTp0mXWrFmtW7d2/gHhgmqhVL7P0JLSqFGjhx56KHU8derUki8cV9LKlStPOeWUxx57LCIuuuiiF198seQjeQGEC6qF7/A9h5aUc88996GHHqpZs2ZEnHPOOcOHD9+8eXP6o/n5+X/+85+zs7OnTp2anZ09bdq00aNHexlcQLigWtgJ339oSbv44ounT5/epUuXwsLCK6+8cu+99+7atev5559/1FFHNWnS5De/+c1hhx02bty4N998s1u3bs48IFwol9+hU1CF7ZKhJa1z586zZs168803n3nmmffff3/lypV77bXXmWeeecUVV5x66qmNGjVywoFkhEuvXjFlytZwmT49/EV61ULl2oVDS0lHHHHETv01IgDhwq7iHqIqa9cOLQBVLVzcVaRayBDlNLQACBdUC7uYoQVAuKgWEsDQAiBcVAvJYGgBEC6qhQQwtAAIF9VCMhhaAISLaiEBDC0AwkW1kAyGFgDholpIAEMLgHBRLSSDoQVAuKgWEsDQAiBcVAvJYGgBEC6qhQQwtAAIF9VCMhhaAISLaiEBDC0AwkW1kAyGFgDholpIAEMLgHBRLSSDoQVAuKgWEsDQAiBcVAvJYGgBEC6qhQQwtAAIF9VCMhhaAISLaiEBDC0AwkW1kAyGFgDholpIAEMLgHBRLSSDoQVAuKgWEsDQAiBcVAvJYGgBEC6qhQQwtAAIF9VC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">
+<figcaption>
+Hình 1. Hai đường thẳng d1 và d2 cắt nhau tại (1;3), góc giữa hai đường
+thẳng khoảng 71,6 độ.
+</figcaption>
+</figure>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện xét vị trí tương đối, tìm giao
+điểm, nhận biết vuông góc và tìm tham số trong các bài mới, gồm trường
+hợp tham số cho đường thẳng trùng nhau phải loại khỏi đáp án song
+song.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập: a) Xét vị trí tương đối
+của <span class="math inline">d_1:3x+4y-5=0</span> và <span
+class="math inline">d_2:6x+8y+2=0</span>. b) Xét vị trí tương đối và tìm
+giao điểm của <span class="math inline">d_1:x-2y+1=0</span>, <span
+class="math inline">d_2:2x+y-3=0</span>; hai đường thẳng có vuông góc
+không? c) Cho <span class="math inline">d_1:mx+y-2=0</span>, <span
+class="math inline">d_2:x+my-2=0</span>: tìm <span
+class="math inline">m</span> để hai đường thẳng song song (không trùng
+nhau), trùng nhau, vuông góc.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: a) VTPT cùng phương, điểm
+thuộc <span class="math inline">d_1</span> không thuộc <span
+class="math inline">d_2</span> nên song song; b) cắt nhau tại <span
+class="math inline">(1;1)</span> và vuông góc vì <span
+class="math inline">1\cdot 2+(-2)\cdot 1=0</span>; c) song song khi
+<span class="math inline">m=-1</span>, trùng nhau khi <span
+class="math inline">m=1</span>, vuông góc khi <span
+class="math inline">m=0</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+câu, lệnh: “Decide the relative position and give a reason.”
+<em>ICQs:</em> “For the parameter question, what must you check after
+finding <span class="math inline">m</span>?” (HS: kiểm tra song song hay
+trùng nhau.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc ở câu c điều kiện <span class="math inline">m^2-1=0</span>
+cho cả hai trường hợp song song và trùng nhau, phải thay từng giá trị
+kiểm tra. HS làm theo cặp (đọc đề tiếng Anh — lập luận tiếng Việt — kiểm
+tra kết luận); GV gợi ý song ngữ, giao câu mở rộng cho cặp nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày ba câu; lớp đối chiếu đáp án, đặc biệt việc loại <span
+class="math inline">m=1</span> khỏi đáp án song song. HS còn lại đối
+chiếu, nhận xét; GV chốt lỗi thường gặp, lỗi phát âm nhỏ không trừ điểm
+toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình xét vị trí tương đối và ghi mẫu câu “The two lines intersect
+at <span class="math inline">(1;1)</span> and are perpendicular.”</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="a">
+<li><p><span class="math inline">3x+4y-5=0</span> and <span
+class="math inline">6x+8y+2=0</span> are parallel, not
+coincident.</p></li>
+<li><p><span class="math inline">x-2y+1=0</span> and <span
+class="math inline">2x+y-3=0</span> intersect at <span
+class="math inline">(1;1)</span> and are perpendicular.</p></li>
+<li><p><span class="math inline">d_1:mx+y-2=0</span>, <span
+class="math inline">d_2:x+my-2=0</span>: parallel when <span
+class="math inline">m=-1</span>; coincident when <span
+class="math inline">m=1</span>; perpendicular when <span
+class="math inline">m=0</span>.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng vị trí tương đối vào bài
+toán hai tuyến đường, hoàn thành exit ticket Tiết 1 và nắm bài về
+nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: hai tuyến đường thẳng trên
+bản đồ tọa độ có phương trình <span class="math inline">x+y-5=0</span>
+và <span class="math inline">x-y-1=0</span> (đơn vị km). Tìm tọa độ điểm
+hai tuyến đường giao nhau và xét hai tuyến đường có vuông góc không.
+Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 1). Bài về nhà: làm các câu 1–2
+của phiếu học tập; học 6 thuật ngữ đầu trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp giải hệ được giao điểm <span
+class="math inline">(3;2)</span> và kết luận hai tuyến đường vuông góc
+vì <span class="math inline">1\cdot 1+1\cdot(-1)=0</span>; mỗi HS nộp
+exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Find where the two roads meet.” <em>ICQs:</em> “Which
+system do you solve?” (HS: hệ hai phương trình tuyến đường.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, giải hệ và kiểm tra điều kiện vuông góc; GV hỗ trợ diễn đạt tiếng
+Anh. HS làm theo cặp (đọc đề tiếng Anh — lập luận tiếng Việt — kiểm tra
+kết luận); GV gợi ý song ngữ, giao câu mở rộng cho cặp nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt ý nghĩa giao điểm trong mô hình bản đồ. GV phát exit
+ticket, HS làm cá nhân. HS còn lại đối chiếu, nhận xét; GV chốt lỗi
+thường gặp, lỗi phát âm nhỏ không trừ điểm toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học góc và khoảng cách.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Two straight roads are <span
+class="math inline">x+y-5=0</span> and <span
+class="math inline">x-y-1=0</span>. They meet at <span
+class="math inline">(3;2)</span> and are perpendicular.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–2; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-góc-giữa-hai-đường-thẳng-và-khoảng-cách">TIẾT 2
+(Period 2): Góc giữa hai đường thẳng và khoảng cách</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn điều kiện vuông góc, bước đầu cảm
+nhận khoảng cách từ một điểm đến một đường thẳng là độ dài đoạn vuông
+góc.</p>
+<p><strong>b) Nội dung:</strong> Hai yêu cầu nhanh: xét góc giữa hai
+đường thẳng <span class="math inline">x-y=0</span> và <span
+class="math inline">x+y=0</span>; dự đoán khoảng cách từ gốc tọa độ
+<span class="math inline">O</span> đến đường thẳng <span
+class="math inline">3x-4y+10=0</span> bằng hình vẽ hoặc lập luận, GV
+chưa cho công thức.</p>
+<p><strong>c) Sản phẩm:</strong> HS kết luận hai đường thẳng vuông góc
+nên góc bằng <span class="math inline">90^{\circ}</span>; nêu dự đoán
+khoảng cách và nhận ra cần một công thức tính nhanh, chính xác.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu hai
+yêu cầu, lệnh: “Find the angle. Then predict the distance from <span
+class="math inline">O</span> to the line.” <em>ICQs:</em> “Is the
+distance measured along a perpendicular segment?” (HS: đúng, đoạn vuông
+góc ngắn nhất.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, vẽ hai đường thẳng qua gốc tọa độ và đường thẳng thứ ba trên giấy
+kẻ ô; GV gợi ý đoạn vuông góc từ <span class="math inline">O</span>. HS
+làm theo cặp (đọc đề tiếng Anh — lập luận tiếng Việt — kiểm tra kết
+luận); GV gợi ý song ngữ, giao câu mở rộng cho cặp nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo góc, một cặp nêu dự đoán khoảng cách; lớp nhận xét. HS còn lại đối
+chiếu, nhận xét; GV chốt lỗi thường gặp, lỗi phát âm nhỏ không trừ điểm
+toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+công thức góc và khoảng cách ở Hoạt động 2, hứa kiểm chứng dự đoán
+khoảng cách bằng <span class="math inline">2</span>.</p>
+</div>
+<div>
+<p><strong>Quick review:</strong> Lines <span
+class="math inline">x-y=0</span> and <span
+class="math inline">x+y=0</span> are perpendicular, so the angle is
+<span class="math inline">90^{\circ}</span>.</p>
+<p><strong>Predict:</strong> What is the distance from <span
+class="math inline">O(0;0)</span> to the line <span
+class="math inline">3x-4y+10=0</span>?</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính được góc giữa hai đường thẳng
+bằng công thức côsin có dấu giá trị tuyệt đối; tính khoảng cách từ điểm
+đến đường thẳng, khoảng cách hai đường song song và diện tích tam giác
+qua đường cao.</p>
+<p><strong>b) Nội dung:</strong> 2A. Góc <span
+class="math inline">\varphi</span> giữa hai đường thẳng là góc nhọn hoặc
+vuông, <span class="math inline">0^{\circ}\le\varphi\le
+90^{\circ}</span>, <span
+class="math inline">\cos\varphi=\dfrac{|a_1a_2+b_1b_2|}{\sqrt{a_1^2+b_1^2}\,\sqrt{a_2^2+b_2^2}}</span>.
+Ví dụ <span class="math inline">d_1:2x-y+1=0</span>, <span
+class="math inline">d_2:x+y-4=0</span> cho <span
+class="math inline">\cos\varphi=\dfrac{1}{\sqrt{10}}</span>, <span
+class="math inline">\varphi\approx 71{,}6^{\circ}</span>. 2B. Khoảng
+cách <span
+class="math inline">\mathrm{d}(M,d)=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}</span>;
+ví dụ <span class="math inline">M(2;3)</span> đến <span
+class="math inline">3x+4y-10=0</span> bằng <span
+class="math inline">\dfrac{8}{5}=1{,}6</span>; khoảng cách hai đường
+song song <span class="math inline">3x+4y-5=0</span> và <span
+class="math inline">6x+8y+20=0</span> bằng <span
+class="math inline">3</span> sau khi chuẩn hóa; diện tích tam giác <span
+class="math inline">A(1;2)</span>, <span
+class="math inline">B(5;2)</span>, <span
+class="math inline">C(3;6)</span> bằng <span
+class="math inline">8</span> qua đáy <span
+class="math inline">AB=4</span> và đường cao <span
+class="math inline">4</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi hai công thức song ngữ; tính
+đúng góc của ví dụ 2A kèm dấu giá trị tuyệt đối; tính đúng ba kết quả
+khoảng cách, diện tích ở 2B và kiểm chứng dự đoán ở phần mở đầu bằng
+<span class="math inline">2</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+công thức góc 2A, giao nhiệm vụ cặp tính góc giữa <span
+class="math inline">d_1:2x-y+1=0</span> và <span
+class="math inline">d_2:x+y-4=0</span>. <em>ICQs:</em> “Why is there an
+absolute value in the formula?” (HS: để góc là góc nhọn hoặc vuông.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút; GV chốt <span
+class="math inline">\cos\varphi=\dfrac{1}{\sqrt{10}}</span>, <span
+class="math inline">\varphi\approx 71{,}6^{\circ}</span>. Sau đó GV
+giảng 2B, HS tự tính khoảng cách từ <span
+class="math inline">M(2;3)</span>, khoảng cách hai đường song song sau
+chuẩn hóa và diện tích tam giác. HS làm theo cặp (đọc đề tiếng Anh — lập
+luận tiếng Việt — kiểm tra kết luận); GV gợi ý song ngữ, giao câu mở
+rộng cho cặp nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo
+cáo; lớp chất vấn về dấu giá trị tuyệt đối, căn ở mẫu và việc chuẩn hóa
+hệ số. GV chốt lỗi thường gặp: quên giá trị tuyệt đối ra góc tù; thay số
+khi chưa đưa về dạng tổng quát; tính khoảng cách hai đường song song khi
+hệ số chưa bằng nhau. HS còn lại đối chiếu, nhận xét; GV chốt lỗi thường
+gặp, lỗi phát âm nhỏ không trừ điểm toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+hai công thức; HS đọc mẫu câu “The distance from <span
+class="math inline">M</span> to the line is <span
+class="math inline">1.6</span>.” và kiểm chứng khoảng cách từ <span
+class="math inline">O</span> ở phần mở đầu bằng <span
+class="math inline">2</span>.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> angle /ˈæŋɡl/ — góc; distance
+/ˈdɪstəns/ — khoảng cách; altitude /ˈæltɪtjuːd/ — đường cao; area
+/ˈeəriə/ — diện tích.</p>
+<p><strong>Angle between two lines:</strong> <span
+class="math inline">\cos\varphi=\dfrac{|a_1a_2+b_1b_2|}{\sqrt{a_1^2+b_1^2}\,\sqrt{a_2^2+b_2^2}}</span>,
+<span class="math inline">0^{\circ}\le\varphi\le 90^{\circ}</span>.</p>
+<p><strong>Example:</strong> <span
+class="math inline">d_1:2x-y+1=0</span>, <span
+class="math inline">d_2:x+y-4=0</span>: <span
+class="math inline">\cos\varphi=\dfrac{|2-1|}{\sqrt{5}\,\sqrt{2}}=\dfrac{1}{\sqrt{10}}</span>,
+so <span class="math inline">\varphi\approx 71.6^{\circ}</span>.</p>
+<p><strong>Distance:</strong> <span
+class="math inline">\mathrm{d}(M,d)=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}</span>.
+For <span class="math inline">M(2;3)</span> and <span
+class="math inline">3x+4y-10=0</span>: <span
+class="math inline">\mathrm{d}=\dfrac{|6+12-10|}{5}=\dfrac{8}{5}=1.6</span>.</p>
+<p>Parallel lines <span class="math inline">3x+4y-5=0</span> and <span
+class="math inline">3x+4y+10=0</span> are at distance <span
+class="math inline">\dfrac{15}{5}=3</span>. Triangle <span
+class="math inline">A(1;2)</span>, <span
+class="math inline">B(5;2)</span>, <span
+class="math inline">C(3;6)</span> has area <span
+class="math inline">\dfrac{1}{2}\cdot 4\cdot 4=8</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tính góc, khoảng cách từ điểm
+đến đường thẳng và khoảng cách hai đường song song trong các bài
+mới.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập: a) Tính góc giữa <span
+class="math inline">d_1:3x+4y-5=0</span> và <span
+class="math inline">d_2:4x-3y+1=0</span>; góc giữa <span
+class="math inline">x-1=0</span> và <span
+class="math inline">x+y-2=0</span>. b) Tính khoảng cách từ <span
+class="math inline">P(1;-1)</span> đến đường thẳng <span
+class="math inline">3x+4y+5=0</span>. c) Tính khoảng cách giữa hai đường
+thẳng song song <span class="math inline">x+y-1=0</span> và <span
+class="math inline">x+y+3=0</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: a) <span
+class="math inline">90^{\circ}</span> vì <span
+class="math inline">3\cdot 4+4\cdot(-3)=0</span>; <span
+class="math inline">45^{\circ}</span> vì <span
+class="math inline">\cos\varphi=\dfrac{1}{\sqrt{2}}</span>; b) <span
+class="math inline">\dfrac{|3-4+5|}{5}=\dfrac{4}{5}</span>; c) <span
+class="math inline">\dfrac{4}{\sqrt{2}}=2\sqrt{2}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+câu, lệnh: “Calculate the angle and the distances. Show the formula
+first.” <em>ICQs:</em> “What do you write before substituting numbers?”
+(HS: công thức và các hệ số <span class="math inline">a</span>, <span
+class="math inline">b</span>, <span class="math inline">c</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp, dùng máy tính cầm tay cho góc; GV nhắc đường thẳng đứng <span
+class="math inline">x-1=0</span> có VTPT <span
+class="math inline">(1;0)</span>. HS làm theo cặp (đọc đề tiếng Anh —
+lập luận tiếng Việt — kiểm tra kết luận); GV gợi ý song ngữ, giao câu mở
+rộng cho cặp nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày ba câu; lớp đối chiếu đáp án và cách rút gọn kết quả. HS còn lại đối
+chiếu, nhận xét; GV chốt lỗi thường gặp, lỗi phát âm nhỏ không trừ điểm
+toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+hai công thức của tiết và ghi mẫu câu “The angle between the lines is
+<span class="math inline">45^{\circ}</span>.”</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="a">
+<li><p><span class="math inline">3x+4y-5=0</span> and <span
+class="math inline">4x-3y+1=0</span> are perpendicular: angle <span
+class="math inline">90^{\circ}</span>. Lines <span
+class="math inline">x-1=0</span> and <span
+class="math inline">x+y-2=0</span>: <span
+class="math inline">\cos\varphi=\dfrac{1}{\sqrt{2}}</span>, angle <span
+class="math inline">45^{\circ}</span>.</p></li>
+<li><p><span
+class="math inline">\mathrm{d}(P,d)=\dfrac{|3-4+5|}{5}=\dfrac{4}{5}</span>.</p></li>
+<li><p>Distance between <span class="math inline">x+y-1=0</span> and
+<span class="math inline">x+y+3=0</span> is <span
+class="math inline">\dfrac{4}{\sqrt{2}}=2\sqrt{2}</span>.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng khoảng cách từ điểm đến
+đường thẳng vào bài toán thực tế, hoàn thành exit ticket Tiết 2 và nhận
+bài về nhà, hướng chuẩn bị bài tiếp theo.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: một ngôi nhà ở vị trí <span
+class="math inline">M(4;1)</span> trên bản đồ tọa độ, tuyến đường thẳng
+có phương trình <span class="math inline">3x+4y-10=0</span> (đơn vị km).
+Tính khoảng cách ngắn nhất từ nhà đến tuyến đường. Exit ticket 3 câu ở
+Phụ lục 2 (phần Tiết 2). Bài về nhà: hoàn thành phiếu học tập câu 3–6,
+học toàn bộ thuật ngữ Phụ lục 1, đọc trước Bài 21. Đường tròn trong mặt
+phẳng tọa độ.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng khoảng cách <span
+class="math inline">\dfrac{|12+4-10|}{5}=\dfrac{6}{5}=1{,}2</span> km và
+giải thích đó là độ dài đoạn vuông góc; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Find the shortest distance from the house to the road.”
+<em>ICQs:</em> “Why is the perpendicular segment the shortest?” (HS:
+đoạn vuông góc ngắn nhất từ điểm đến đường thẳng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, áp dụng công thức khoảng cách và ghi đơn vị km; GV hỗ trợ diễn đạt
+tiếng Anh. HS làm theo cặp (đọc đề tiếng Anh — lập luận tiếng Việt —
+kiểm tra kết luận); GV gợi ý song ngữ, giao câu mở rộng cho cặp
+nhanh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt ý nghĩa thực tế của khoảng cách. GV phát exit ticket, HS
+làm cá nhân. HS còn lại đối chiếu, nhận xét; GV chốt lỗi thường gặp, lỗi
+phát âm nhỏ không trừ điểm toán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết bài bằng sơ đồ: relative position —
+angle — distance.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> A house is at <span
+class="math inline">M(4;1)</span> and a straight road is <span
+class="math inline">3x+4y-10=0</span> (km). Shortest distance <span
+class="math inline">=\dfrac{|12+4-10|}{5}=\dfrac{6}{5}=1.2</span>
+km.</p>
+<p><strong>Homework:</strong> Worksheet Questions 3–6; learn all terms
+in Appendix 1; read Lesson 21 in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<div class="line-block">English | IPA (Anh–Anh) | Tiếng Việt | Ví dụ
+ngắn (Example) |</div>
+<p>|—|—|—|—|</p>
+<div class="line-block">relative position | /ˈrelətɪv pəˈzɪʃn/ | vị trí
+tương đối | Find the relative position of the two lines. |</div>
+<div class="line-block">intersect | /ˌɪntəˈsekt/ | cắt nhau | The two
+lines intersect at <span class="math inline">(1;3)</span>. |</div>
+<div class="line-block">parallel | /ˈpærəlel/ | song song | The lines
+are parallel, not coincident. |</div>
+<div class="line-block">coincident | /kəʊˈɪnsɪdənt/ | trùng nhau |
+Coincident lines have infinitely many common points. |</div>
+<div class="line-block">perpendicular | /ˌpɜːpənˈdɪkjələ(r)/ | vuông góc
+| Perpendicular lines form a <span class="math inline">90^{\circ}</span>
+angle. |</div>
+<div class="line-block">intersection point | /ˌɪntəˈsekʃn pɔɪnt/ | giao
+điểm | The intersection point is <span class="math inline">(3;2)</span>.
+|</div>
+<div class="line-block">angle | /ˈæŋɡl/ | góc | The angle between the
+lines is <span class="math inline">45^{\circ}</span>. |</div>
+<div class="line-block">distance | /ˈdɪstəns/ | khoảng cách | The
+distance from <span class="math inline">M</span> to the line is <span
+class="math inline">1.6</span>. |</div>
+<div class="line-block">altitude | /ˈæltɪtjuːd/ | đường cao | The
+altitude from <span class="math inline">C</span> has length <span
+class="math inline">4</span>. |</div>
+<div class="line-block">area | /ˈeəriə/ | diện tích | The area of the
+triangle is <span class="math inline">8</span>. |</div>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Decide the relative position.” (Xét vị trí tương đối.); “Parallel or
+coincident?” (Song song hay trùng nhau?); “Find the intersection point.”
+(Tìm giao điểm.); “Calculate the angle.” (Tính góc.); “Show the formula
+first.” (Viết công thức trước.); “Hand in your exit ticket.” (Nộp exit
+ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 20. Vị trí tương đối giữa hai đường
+thẳng. Góc và khoảng cách (Worksheet — Lesson 20. Relative positions of
+two lines. Angle and distance).</strong> Họ tên HS: ………… Lớp: …………
+<em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc.
+(Instructions: questions in English, Vietnamese hints in
+brackets.)</em></p>
+<p><strong>Question 1.</strong> Decide the relative positions: <span
+class="math inline">d_1:x+2y-4=0</span> with <span
+class="math inline">d_2:2x+4y+2=0</span>, and <span
+class="math inline">d_1</span> with <span
+class="math inline">d_3:2x-y-3=0</span>. Find any intersection point.
+<em>(Xét vị trí tương đối và tìm giao điểm.)</em></p>
+<p><strong>Question 2.</strong> Given <span
+class="math inline">d_1:mx+3y-1=0</span> and <span
+class="math inline">d_2:x+my+2=0</span>, find <span
+class="math inline">m</span> so that the lines are parallel or
+coincident, and so that they are perpendicular. <em>(Tìm tham
+số.)</em></p>
+<p><strong>Question 3.</strong> Calculate the angle between <span
+class="math inline">d_1:3x-y+2=0</span> and <span
+class="math inline">d_2:x+y-1=0</span>. Give <span
+class="math inline">\cos\varphi</span> and <span
+class="math inline">\varphi</span> to one decimal place. <em>(Tính góc,
+làm tròn đến hàng phần mười.)</em></p>
+<p><strong>Question 4.</strong> Calculate the distance from <span
+class="math inline">M(3;-2)</span> to the line <span
+class="math inline">5x-12y+3=0</span>. <em>(Tính khoảng cách từ điểm đến
+đường thẳng.)</em></p>
+<p><strong>Question 5.</strong> Calculate the distance between the
+parallel lines <span class="math inline">5x-12y+3=0</span> and <span
+class="math inline">5x-12y-10=0</span>. <em>(Tính khoảng cách hai đường
+thẳng song song.)</em></p>
+<p><strong>Question 6.</strong> Triangle <span
+class="math inline">ABC</span> has <span
+class="math inline">A(0;0)</span>, <span
+class="math inline">B(6;0)</span>, <span
+class="math inline">C(2;4)</span>. Find its area using a distance, and
+write one English sentence giving the answer. <em>(Tính diện tích bằng
+khoảng cách, viết một câu tiếng Anh.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong></p>
+<ol type="1">
+<li><p>Tìm giao điểm của hai đường thẳng <span
+class="math inline">x+y-3=0</span> và <span
+class="math inline">x-y-1=0</span>.</p></li>
+<li><p>Hai đường thẳng có VTPT cùng phương thì: A. luôn song song B.
+song song hoặc trùng nhau C. luôn cắt nhau D. luôn vuông góc.</p></li>
+<li><p>Complete the sentence: “Lines with infinitely many common points
+are ………… lines.” <em>(Điền từ tiếng Anh còn thiếu.)</em></p></li>
+</ol>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong></p>
+<ol type="1">
+<li><p>Tính khoảng cách từ gốc tọa độ <span class="math inline">O</span>
+đến đường thẳng <span class="math inline">3x+4y-10=0</span>.</p></li>
+<li><p>Góc giữa hai đường thẳng song song bằng: A. <span
+class="math inline">0^{\circ}</span> B. <span
+class="math inline">45^{\circ}</span> C. <span
+class="math inline">90^{\circ}</span> D. <span
+class="math inline">180^{\circ}</span>.</p></li>
+<li><p>Write in English one sentence giving the distance from <span
+class="math inline">M(2;3)</span> to the line <span
+class="math inline">3x+4y-10=0</span>, which is <span
+class="math inline">1.6</span>. <em>(Viết một câu tiếng
+Anh.)</em></p></li>
+</ol>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong></p>
+<ul>
+<li><p>Question 1: <span class="math inline">d_1</span> và <span
+class="math inline">d_2</span>: VTPT <span
+class="math inline">(1;2)</span> và <span
+class="math inline">(2;4)</span> cùng phương; điểm <span
+class="math inline">(0;2)</span> thuộc <span
+class="math inline">d_1</span> nhưng <span
+class="math inline">0+8+2=10\ne 0</span> nên hai đường thẳng song song,
+không trùng nhau. <span class="math inline">d_1</span> và <span
+class="math inline">d_3</span>: <span
+class="math inline">1\cdot(-1)-2\cdot 2=-5\ne 0</span> nên cắt nhau;
+giải hệ được giao điểm <span class="math inline">(2;1)</span>; ngoài ra
+<span class="math inline">1\cdot 2+2\cdot(-1)=0</span> nên hai đường
+thẳng vuông góc.</p></li>
+<li><p>Question 2: Song song hoặc trùng nhau khi <span
+class="math inline">m\cdot m-3\cdot 1=0</span>, tức là <span
+class="math inline">m=\sqrt{3}</span> hoặc <span
+class="math inline">m=-\sqrt{3}</span>; kiểm tra hệ số tự do thấy không
+trùng nhau trong cả hai trường hợp nên hai đường thẳng song song. Vuông
+góc khi <span class="math inline">m\cdot 1+3m=0</span>, tức là <span
+class="math inline">m=0</span>.</p></li>
+<li><p>Question 3: <span class="math inline">\cos\varphi=\dfrac{|3\cdot
+1+(-1)\cdot
+1|}{\sqrt{10}\,\sqrt{2}}=\dfrac{2}{\sqrt{20}}=\dfrac{1}{\sqrt{5}}\approx
+0{,}447</span>, suy ra <span class="math inline">\varphi\approx
+63{,}4^{\circ}</span>.</p></li>
+<li><p>Question 4: <span
+class="math inline">\mathrm{d}(M,d)=\dfrac{|5\cdot
+3-12\cdot(-2)+3|}{\sqrt{25+144}}=\dfrac{42}{13}</span>.</p></li>
+<li><p>Question 5: Hai phương trình đã có cùng hệ số <span
+class="math inline">a=5</span>, <span class="math inline">b=-12</span>
+nên khoảng cách bằng <span
+class="math inline">\dfrac{|3-(-10)|}{\sqrt{25+144}}=\dfrac{13}{13}=1</span>.</p></li>
+<li><p>Question 6: Đường thẳng <span class="math inline">AB</span> là
+trục hoành <span class="math inline">y=0</span>, khoảng cách từ <span
+class="math inline">C(2;4)</span> đến <span
+class="math inline">AB</span> bằng <span class="math inline">4</span>,
+đáy <span class="math inline">AB=6</span> nên diện tích <span
+class="math inline">S=\dfrac{1}{2}\cdot 6\cdot 4=12</span>. Câu tiếng
+Anh mẫu: “The area of triangle <span class="math inline">ABC</span> is
+<span class="math inline">12</span>.”</p></li>
+</ul>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1: giao điểm <span
+class="math inline">(2;1)</span>; 2-B; 3: coincident. Tiết 2: 1: <span
+class="math inline">\dfrac{|-10|}{5}=2</span>; 2-A; 3: “The distance
+from <span class="math inline">M(2;3)</span> to the line <span
+class="math inline">3x+4y-10=0</span> is <span
+class="math inline">1.6</span>.”</p>
+<p><strong>Hướng dẫn chấm:</strong> Chấm theo ý: dữ kiện/điều kiện đúng,
+biến đổi đúng, kết luận đúng, có kiểm tra lại. Lỗi tiếng Anh nhỏ không
+trừ điểm toán, chỉ ghi ở cột ngôn ngữ; đáp án tiếng Việt đúng lập luận
+vẫn đủ điểm toán.</p>
+<div class="line-block">Tiêu chí | Mức 3 (Tốt) | Mức 2 (Đạt) | Mức 1
+(Cần hỗ trợ) |</div>
+<p>|—|—|—|—|</p>
+<div class="line-block">Toán học (Mathematics) | Xét đúng vị trí tương
+đối kèm kiểm tra điểm, tính đúng góc có dấu giá trị tuyệt đối và khoảng
+cách có chuẩn hóa hệ số | Đúng phần lớn, còn một lỗi nhỏ như làm tròn
+góc hoặc quên kiểm tra trùng nhau nhưng kết luận chính đúng | Kết luận
+song song khi trùng nhau, quên giá trị tuyệt đối trong công thức góc,
+hoặc thay số khoảng cách khi chưa về dạng tổng quát |</div>
+<div class="line-block">Ngôn ngữ CLIL (Language) | Dùng đúng ít nhất 8
+thuật ngữ và 2 mẫu câu tiếng Anh | Dùng đúng 5–7 thuật ngữ, mẫu câu còn
+lỗi nhỏ không đổi nghĩa | Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu
+câu |</div>
+<div class="line-block">Năng lực số (Digital competence) | Tự kiểm chứng
+kết quả bằng công cụ số được phép, trình bày được cách kiểm tra và không
+chia sẻ thông tin cá nhân | Dùng công cụ khi GV hướng dẫn, tuân thủ an
+toàn thông tin | Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc
+về an toàn thông tin |</div>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở GeoGebra, vẽ <span
+class="math inline">d_1:2x-y+1=0</span> và <span
+class="math inline">d_2:x+y-4=0</span>, dùng công cụ giao điểm và góc để
+hiện giao điểm <span class="math inline">(1;3)</span> và góc khoảng
+<span class="math inline">71{,}6^{\circ}</span>; vẽ thêm điểm <span
+class="math inline">M(2;3)</span> và đường thẳng <span
+class="math inline">3x+4y-10=0</span>, đo khoảng cách để đối chiếu <span
+class="math inline">1{,}6</span>. HS thao tác trên thiết bị được nhà
+trường cho phép, không cần tài khoản cá nhân. Nếu không có thiết bị,
+thay bằng hình vẽ giấy kẻ ô và thước đo góc.</p>
+<p><strong>Tài liệu tham khảo:</strong></p>
+<ul>
+<li><p>Sách giáo khoa Toán 10, tập 2, bộ Kết nối tri thức với cuộc sống,
+Chương VII. Phương pháp tọa độ trong mặt phẳng, Bài 20. Vị trí tương đối
+giữa hai đường thẳng. Góc và khoảng cách.</p></li>
+<li><p>Công văn 5512/BGDĐT-GDTrH về xây dựng kế hoạch bài dạy, Phụ lục
+IV.</p></li>
+<li><p>Thông tư 02/2025/TT-BGDĐT về khung năng lực số của người
+học.</p></li>
+<li><p>Chương trình giáo dục phổ thông môn Toán (yêu cầu cần đạt liên
+quan: xét vị trí tương đối của hai đường thẳng; tính góc giữa hai đường
+thẳng và khoảng cách từ một điểm đến một đường thẳng).</p></li>
+</ul>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai20-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai20-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=10">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 10 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

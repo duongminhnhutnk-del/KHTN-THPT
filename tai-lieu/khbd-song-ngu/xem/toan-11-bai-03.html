@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 3. Hàm số lượng giác — KHBD song ngữ Mức 2 Toán 11</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 11 Bài 3. Hàm số lượng giác (Trigonometric Functions): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=11">Danh mục KHBD song ngữ</a> · Toán 11</p>
+<h1>Bài 3. Hàm số lượng giác</h1>
+<p class="en">Lesson 3. Trigonometric Functions — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai03-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai03-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=11">← Các bài Toán 11</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 3. HÀM SỐ LƯỢNG GIÁC</strong> <em>(Lesson 3.
+Trigonometric Functions)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+11 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 11,
+tập 1), Chương I. Hàm số lượng giác và phương trình lượng giác. Theo Phụ
+lục IV Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — định nghĩa bốn hàm số
+lượng giác, tập xác định, tính chẵn lẻ và tính tuần hoàn, chu kì. Tiết 2
+— đồ thị của <span class="math inline">y=\sin x</span>, <span
+class="math inline">y=\cos x</span>, <span class="math inline">y=\tan
+x</span>, <span class="math inline">y=\cot x</span>; tập giá trị, giá
+trị lớn nhất, nhỏ nhất; mô hình dao động thực tiễn.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Hiểu định nghĩa hàm số <span class="math inline">y=\sin x</span>,
+<span class="math inline">y=\cos x</span> xác định trên <span
+class="math inline">\mathbb{R}</span>; <span class="math inline">y=\tan
+x=\dfrac{\sin x}{\cos x}</span> xác định khi <span
+class="math inline">x\ne\dfrac{\pi}{2}+k\pi</span>; <span
+class="math inline">y=\cot x=\dfrac{\cos x}{\sin x}</span> xác định khi
+<span class="math inline">x\ne k\pi</span>, <span
+class="math inline">k\in\mathbb{Z}</span>.<br>• Nhận biết tính chẵn của
+<span class="math inline">y=\cos x</span>, tính lẻ của <span
+class="math inline">y=\sin x</span>, <span class="math inline">y=\tan
+x</span>, <span class="math inline">y=\cot x</span>; tính tuần hoàn với
+chu kì <span class="math inline">2\pi</span> của sin, cos và chu kì
+<span class="math inline">\pi</span> của tan, cot.<br>• Vẽ, đọc đồ thị
+bốn hàm số lượng giác trên một chu kì; nhận biết tính đối xứng, tiệm cận
+đứng của đồ thị tan, cot.<br>• Tìm tập giá trị, giá trị lớn nhất, nhỏ
+nhất của biểu thức dạng <span class="math inline">a\sin x+b</span>,
+<span class="math inline">a\cos x+b</span> và hàm hợp đơn giản như <span
+class="math inline">y=2\sin x+1</span>, <span
+class="math inline">y=\sin^2x</span>.</td>
+<td>• Understand <span class="math inline">y=\sin x</span> and <span
+class="math inline">y=\cos x</span> defined on <span
+class="math inline">\mathbb{R}</span>; <span class="math inline">y=\tan
+x=\dfrac{\sin x}{\cos x}</span> defined for <span
+class="math inline">x\ne\dfrac{\pi}{2}+k\pi</span>; <span
+class="math inline">y=\cot x=\dfrac{\cos x}{\sin x}</span> defined for
+<span class="math inline">x\ne k\pi</span>, <span
+class="math inline">k\in\mathbb{Z}</span>.<br>• Recognise that <span
+class="math inline">y=\cos x</span> is even while <span
+class="math inline">y=\sin x</span>, <span class="math inline">y=\tan
+x</span>, <span class="math inline">y=\cot x</span> are odd; sine and
+cosine have period <span class="math inline">2\pi</span>, tangent and
+cotangent have period <span class="math inline">\pi</span>.<br>• Sketch
+and read the graphs of the four trigonometric functions over one period;
+recognise symmetry and the vertical asymptotes of tangent and
+cotangent.<br>• Find the range, maximum and minimum values of
+expressions such as <span class="math inline">a\sin x+b</span>, <span
+class="math inline">a\cos x+b</span>, <span class="math inline">y=2\sin
+x+1</span> and <span class="math inline">y=\sin^2x</span>.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: chứng minh tính chẵn, lẻ bằng định
+nghĩa <span class="math inline">f(-x)=f(x)</span>, <span
+class="math inline">f(-x)=-f(x)</span>; giải thích chu kì từ điểm biểu
+diễn trên đường tròn lượng giác.<br>• Mô hình hóa toán học: mô tả dao
+động, mực nước, nhiệt độ trong ngày bằng hàm sin, cos và đọc biên độ,
+chu kì từ mô hình.<br>• Giải quyết vấn đề toán học: tìm tập xác định
+bằng cách giải <span class="math inline">\cos x\ne 0</span>, <span
+class="math inline">\sin x\ne 0</span> ở mức nhận biết; chặn biểu thức
+bằng <span class="math inline">-1\le\sin x\le 1</span>.<br>• Giao tiếp
+toán học: trình bày ngắn gọn bằng tiếng Việt kèm thuật ngữ và mẫu câu
+tiếng Anh như “The function is odd because <span
+class="math inline">f(-x)=-f(x)</span>.”<br>• Sử dụng công cụ, phương
+tiện học toán: vẽ đồ thị bằng giấy kẻ ô hoặc công cụ số GV cho phép, đối
+chiếu đồ thị vẽ tay với đồ thị máy.</td>
+<td>• Mathematical thinking and reasoning: prove evenness and oddness
+from <span class="math inline">f(-x)=f(x)</span> and <span
+class="math inline">f(-x)=-f(x)</span>; explain the period from the
+point on the unit circle.<br>• Mathematical modelling: describe
+oscillations, water level or daily temperature with sine and cosine;
+read amplitude and period from the model.<br>• Problem solving: find
+domains from <span class="math inline">\cos x\ne 0</span> and <span
+class="math inline">\sin x\ne 0</span> at recognition level; bound
+expressions using <span class="math inline">-1\le\sin x\le
+1</span>.<br>• Mathematical communication: explain briefly in Vietnamese
+with English terms and sentence frames.<br>• Using mathematical tools:
+sketch graphs on squared paper or with approved digital tools and
+compare with the machine graph.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự lập bảng hệ thống bốn hàm số, tự kiểm tra
+bằng exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo cặp, phân
+công người đọc đề tiếng Anh, người vẽ đồ thị, người trình bày.<br>• Giải
+quyết vấn đề và sáng tạo: tự đề xuất một hiện tượng tuần hoàn trong đời
+sống và phác họa đồ thị của nó.</td>
+<td>• Autonomy and self-study: make a summary table of the four
+functions and check learning with the exit ticket.<br>• Communication
+and collaboration: work in pairs with clear roles — reader, graph
+sketcher, presenter.<br>• Problem solving and creativity: propose your
+own periodic phenomenon in real life and sketch its graph.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: vẽ đồ thị đúng các điểm đặc biệt đã tính, không nối
+điểm tùy tiện qua tiệm cận.<br>• Trách nhiệm: hoàn thành phiếu học tập,
+nộp exit ticket đúng thời gian.<br>• Chăm chỉ: luyện vẽ đồ thị một chu
+kì và đọc thuật ngữ tiếng Anh trong giờ và ở nhà.</td>
+<td>• Honesty: plot the special points you computed; do not join points
+across an asymptote.<br>• Responsibility: finish the worksheet and hand
+in the exit ticket on time.<br>• Diligence: practise sketching one
+period and the English terms in class and at home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: domain, range, even
+function, odd function, periodic, period, graph, asymptote, maximum
+value, amplitude. Mẫu câu: “The domain of <span
+class="math inline">y=\tan x</span> excludes <span
+class="math inline">x=\dfrac{\pi}{2}+k\pi</span>.”; “The function is
+periodic with period <span class="math inline">2\pi</span>.”; “The
+maximum value is <span class="math inline">3</span>, attained at <span
+class="math inline">x=\dfrac{\pi}{2}+k2\pi</span>.”; “The graph is
+symmetric about the origin.”</td>
+<td>Students read, write and use 10 key terms: domain, range, even
+function, odd function, periodic, period, graph, asymptote, maximum
+value, amplitude, and use the sentence frames listed in the Vietnamese
+column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: quan sát đồ thị bốn hàm số bằng
+công cụ số GV chiếu, đọc chu kì, tiệm cận và đối chiếu đồ thị vẽ
+tay.<br>• Giao tiếp và hợp tác trong môi trường số: nộp ảnh chụp phiếu
+hoặc exit ticket qua kênh lớp học nếu nhà trường tổ chức; không đăng
+thông tin cá nhân.<br>• An toàn: không chia sẻ họ tên đầy đủ, số điện
+thoại, địa chỉ, ảnh cá nhân lên các trang công cộng; chỉ dùng tài khoản
+học tập do nhà trường cấp. GV không thu thập dữ liệu cá nhân của HS
+trong bài học này; HS làm bài trên giấy vẫn đạt mục tiêu toán và ngôn
+ngữ, phần năng lực số ghi “chưa quan sát được”.</td>
+<td>• Information and data literacy: observe the four graphs with a
+digital tool shown by the teacher, read periods and asymptotes, and
+compare with hand-drawn graphs.<br>• Digital communication and
+collaboration: submit a photo of the worksheet only through the class
+channel, with no personal information.<br>• Safety: do not share full
+names, phone numbers, addresses or personal photos on public sites. No
+personal data is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 11 tập 1
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, bảng hệ thống bốn hàm số và đồ thị mẫu bằng
+tiếng Anh; phiếu học tập song ngữ in sẵn (Phụ lục 2) và exit ticket;
+giấy kẻ ô khổ lớn hoặc bảng phụ có sẵn hệ trục tọa độ; máy chiếu, máy
+tính và máy tính cầm tay dự phòng; đồng hồ bấm giờ hiển thị trên màn
+hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, giấy kẻ
+ô, bút hai màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật
+ngữ tiếng Anh), thước kẻ, máy tính cầm tay, phiếu học tập và exit ticket
+do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu công cụ vẽ đồ thị: vẽ lần lượt <span
+class="math inline">y=\sin x</span>, <span class="math inline">y=\cos
+x</span>, <span class="math inline">y=\tan x</span>, <span
+class="math inline">y=\cot x</span>, phóng to quanh tiệm cận đứng <span
+class="math inline">x=\dfrac{\pi}{2}</span> của đồ thị tan để HS thấy đồ
+thị tiến ra vô cực hai phía. HS không cần tài khoản cá nhân, không đăng
+nhập trang lạ, không gửi dữ liệu cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV vẽ đồ thị lên bảng phụ kẻ ô theo đúng cột phải
+của các bảng tổ chức thực hiện, đánh dấu các điểm đặc biệt <span
+class="math inline">\left(0;0\right)</span>, <span
+class="math inline">\left(\dfrac{\pi}{2};1\right)</span>, <span
+class="math inline">\left(\pi;0\right)</span>, <span
+class="math inline">\left(\dfrac{3\pi}{2};-1\right)</span>, <span
+class="math inline">\left(2\pi;0\right)</span> của đồ thị sin; phiếu học
+tập và exit ticket vẫn dùng bản giấy như bình thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận tiếng
+Việt, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng Anh
+nhỏ không làm mất điểm toán; điều quan trọng là đúng tập xác định, chu
+kì, điểm đặc biệt và không nối đồ thị qua tiệm cận.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Hiện tượng lặp lại: mực nước, nhiệt độ theo giờ</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Định nghĩa, tập xác định; 2B. Chẵn lẻ, tuần hoàn, chu kì</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tìm tập xác định, xét chẵn lẻ, xác định chu kì</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Nhận diện hiện tượng tuần hoàn, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn điểm đặc biệt; dự đoán hình dạng đồ thị sin</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Đồ thị sin, cos; 2B. Đồ thị tan, cot, tập giá trị</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Đọc đồ thị, tìm giá trị lớn nhất, nhỏ nhất</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Mô hình dao động, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3 id="tiết-1-period-1-định-nghĩa-tập-xác-định-chẵn-lẻ-tuần-hoàn">TIẾT
+1 (Period 1): Định nghĩa — tập xác định — chẵn lẻ — tuần hoàn</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra các đại lượng trong đời sống
+biến thiên lặp lại theo chu kì và cần một hàm số mô tả sự lặp lại
+đó.</p>
+<p><strong>b) Nội dung:</strong> Bảng số liệu giả định mực nước tại một
+bến sông theo giờ trong một ngày chiếu trên màn hình: mực nước cao nhất
+lúc <span class="math inline">6</span> giờ và <span
+class="math inline">18</span> giờ, thấp nhất lúc <span
+class="math inline">0</span> giờ và <span class="math inline">12</span>
+giờ, các giờ còn lại biến thiên đều đặn giữa hai mức. Câu hỏi: mực nước
+có lặp lại không, sau bao lâu thì lặp lại?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp nêu được mực nước lặp lại sau
+<span class="math inline">12</span> giờ, đồ thị mực nước theo thời gian
+có dạng sóng lên xuống đều đặn; dự đoán hàm sin, cos mô tả được hiện
+tượng này.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+bảng số liệu, nói tiếng Việt kèm câu hỏi tiếng Anh: “Does the water
+level repeat? After how many hours?” <em>ICQs:</em> “Do you look at one
+value or at the whole pattern?” (HS trả lời: nhìn toàn bộ quy luật lặp
+lại.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, phác họa nhanh đồ thị mực nước theo giờ; GV gợi ý song ngữ:
+“Where are the highest and lowest points?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày chu kì <span class="math inline">12</span> giờ và hình dạng sóng;
+lớp nhận xét.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài, thuật ngữ periodic và period, dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> periodic /ˌpɪəriˈɒdɪk/ — tuần hoàn;
+period /ˈpɪəriəd/ — chu kì; graph /ɡrɑːf/ — đồ thị.</p>
+<p><strong>Warm-up:</strong> The water level is highest at <span
+class="math inline">6</span> and <span class="math inline">18</span>
+o’clock, lowest at <span class="math inline">0</span> and <span
+class="math inline">12</span> o’clock. Does it repeat? After how many
+hours?</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa bốn hàm số lượng
+giác và tập xác định của từng hàm; chứng minh tính chẵn của cos, tính lẻ
+của sin, tan, cot; nêu tính tuần hoàn và chu kì <span
+class="math inline">2\pi</span> (sin, cos), <span
+class="math inline">\pi</span> (tan, cot).</p>
+<p><strong>b) Nội dung:</strong> 2A. Định nghĩa và tập xác định: với mỗi
+<span class="math inline">x\in\mathbb{R}</span>, điểm biểu diễn của góc
+<span class="math inline">x</span> trên đường tròn lượng giác có tọa độ
+<span class="math inline">(\cos x;\sin x)</span> nên <span
+class="math inline">y=\sin x</span>, <span class="math inline">y=\cos
+x</span> xác định trên <span class="math inline">\mathbb{R}</span>;
+<span class="math inline">y=\tan x=\dfrac{\sin x}{\cos x}</span> xác
+định khi <span class="math inline">\cos x\ne 0</span>, tức <span
+class="math inline">x\ne\dfrac{\pi}{2}+k\pi</span>; <span
+class="math inline">y=\cot x=\dfrac{\cos x}{\sin x}</span> xác định khi
+<span class="math inline">\sin x\ne 0</span>, tức <span
+class="math inline">x\ne k\pi</span>, <span
+class="math inline">k\in\mathbb{Z}</span>. 2B. Chẵn lẻ và tuần hoàn:
+<span class="math inline">\cos(-x)=\cos x</span> nên <span
+class="math inline">y=\cos x</span> là hàm chẵn, đồ thị đối xứng qua
+trục <span class="math inline">Oy</span>; <span
+class="math inline">\sin(-x)=-\sin x</span>, <span
+class="math inline">\tan(-x)=-\tan x</span>, <span
+class="math inline">\cot(-x)=-\cot x</span> nên ba hàm còn lại là hàm
+lẻ, đồ thị đối xứng qua gốc tọa độ; <span
+class="math inline">\sin(x+2\pi)=\sin x</span>, <span
+class="math inline">\cos(x+2\pi)=\cos x</span> nên sin, cos tuần hoàn
+chu kì <span class="math inline">2\pi</span>; <span
+class="math inline">\tan(x+\pi)=\tan x</span>, <span
+class="math inline">\cot(x+\pi)=\cot x</span> nên tan, cot tuần hoàn chu
+kì <span class="math inline">\pi</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi bảng hệ thống bốn hàm số song
+ngữ vào vở; chỉ ra <span class="math inline">x=\dfrac{\pi}{2}</span>
+không thuộc tập xác định của <span class="math inline">y=\tan x</span>
+nhưng thuộc tập xác định của <span class="math inline">y=\sin x</span>,
+<span class="math inline">y=\cos x</span>; chứng minh được <span
+class="math inline">y=\cos x</span> chẵn và <span
+class="math inline">y=\sin x</span> lẻ bằng công thức góc đối của Bài
+1.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ
+cặp: “For which <span class="math inline">x</span> is <span
+class="math inline">\tan x</span> undefined? For which <span
+class="math inline">x</span> is <span class="math inline">\cot x</span>
+undefined?” <em>ICQs:</em> “Which denominator must not be zero?” (HS:
+<span class="math inline">\cos x</span> với tan, <span
+class="math inline">\sin x</span> với cot.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút: liệt kê các điểm bị loại khỏi tập xác định của tan, cot
+trong <span class="math inline">\left[0;2\pi\right)</span> là <span
+class="math inline">\dfrac{\pi}{2}</span>, <span
+class="math inline">\dfrac{3\pi}{2}</span> (tan) và <span
+class="math inline">0</span>, <span class="math inline">\pi</span> (cot,
+xét trong khoảng nửa mở). Sau đó GV giảng 2B trong 5 phút: HS tự kiểm
+tra <span class="math inline">f(-x)</span> cho bốn hàm bằng công thức
+góc đối và giải thích chu kì bằng điểm biểu diễn quay đủ một vòng (<span
+class="math inline">2\pi</span>) hoặc nửa vòng (<span
+class="math inline">\pi</span> với tan, cot vì điểm đối xứng qua tâm cho
+cùng tỉ số <span class="math inline">\dfrac{\sin x}{\cos x}</span>).</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why is the period of tangent
+<span class="math inline">\pi</span>, not <span
+class="math inline">2\pi</span>?” GV chốt lỗi thường gặp: cho rằng cả
+bốn hàm đều xác định trên <span class="math inline">\mathbb{R}</span>;
+nhầm chu kì của tan là <span class="math inline">2\pi</span>; kết luận
+hàm chẵn, lẻ mà không kiểm tra tập xác định đối xứng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+bảng hệ thống bốn hàm số. HS đọc đồng thanh thuật ngữ domain, even
+function, odd function và mẫu câu “The function is periodic with period
+<span class="math inline">2\pi</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> domain /dəˈmeɪn/ — tập xác định;
+range /reɪndʒ/ — tập giá trị; even function /ˈiːvn ˈfʌŋkʃn/ — hàm chẵn;
+odd function /ɒd ˈfʌŋkʃn/ — hàm lẻ.</p>
+<p><strong>Definitions:</strong> <span class="math inline">y=\sin
+x</span>, <span class="math inline">y=\cos x</span> are defined on <span
+class="math inline">\mathbb{R}</span>. <span class="math inline">y=\tan
+x=\dfrac{\sin x}{\cos x}</span> is defined for <span
+class="math inline">x\ne\dfrac{\pi}{2}+k\pi</span>. <span
+class="math inline">y=\cot x=\dfrac{\cos x}{\sin x}</span> is defined
+for <span class="math inline">x\ne k\pi</span> (<span
+class="math inline">k\in\mathbb{Z}</span>).</p>
+<p><strong>Even and odd:</strong> <span
+class="math inline">\cos(-x)=\cos x</span> (even); <span
+class="math inline">\sin(-x)=-\sin x</span>, <span
+class="math inline">\tan(-x)=-\tan x</span>, <span
+class="math inline">\cot(-x)=-\cot x</span> (odd).</p>
+<p><strong>Periods:</strong> <span class="math inline">\sin x</span>,
+<span class="math inline">\cos x</span> have period <span
+class="math inline">2\pi</span>; <span class="math inline">\tan
+x</span>, <span class="math inline">\cot x</span> have period <span
+class="math inline">\pi</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tìm tập xác định của hàm số
+lượng giác đơn giản, xét tính chẵn lẻ và xác định chu kì của hàm hợp
+dạng <span class="math inline">\sin(ax)</span>, <span
+class="math inline">\cos(ax)</span> ở mức nhận biết.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập trên slide: a) tìm tập
+xác định của <span
+class="math inline">y=\tan\left(x-\dfrac{\pi}{4}\right)</span> và <span
+class="math inline">y=\dfrac{1}{\sin x}</span>; b) xét tính chẵn, lẻ của
+<span class="math inline">y=\sin x\cos x</span> và <span
+class="math inline">y=\cos^2x</span>; c) xác định chu kì của <span
+class="math inline">y=\sin 2x</span> và <span
+class="math inline">y=\tan\dfrac{x}{2}</span>. Câu mở rộng cho cặp
+nhanh: hàm <span class="math inline">y=\sin x+\cos x</span> có phải hàm
+chẵn hay hàm lẻ không, vì sao?</p>
+<p><strong>c) Sản phẩm:</strong> Phiếu nháp của mỗi cặp có đáp án kèm lí
+do: a) <span
+class="math inline">x-\dfrac{\pi}{4}\ne\dfrac{\pi}{2}+k\pi</span> nên
+<span class="math inline">x\ne\dfrac{3\pi}{4}+k\pi</span>; <span
+class="math inline">\sin x\ne 0</span> nên <span
+class="math inline">x\ne k\pi</span>. b) <span
+class="math inline">y=\sin x\cos x</span> là hàm lẻ vì <span
+class="math inline">f(-x)=-\sin x\cos x=-f(x)</span>; <span
+class="math inline">y=\cos^2x</span> là hàm chẵn vì <span
+class="math inline">f(-x)=\cos^2x=f(x)</span>. c) <span
+class="math inline">y=\sin 2x</span> có chu kì <span
+class="math inline">\pi</span>; <span
+class="math inline">y=\tan\dfrac{x}{2}</span> có chu kì <span
+class="math inline">2\pi</span>. Câu mở rộng: <span
+class="math inline">y=\sin x+\cos x</span> không chẵn cũng không lẻ vì
+<span class="math inline">f(-x)=-\sin x+\cos x</span> khác <span
+class="math inline">f(x)</span> và khác <span
+class="math inline">-f(x)</span> nói chung.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “Work in pairs. Always check the domain first.”
+<em>ICQs:</em> “Before testing even or odd, what must you check?” (HS:
+tập xác định đối xứng qua <span class="math inline">0</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc chu kì của <span
+class="math inline">\sin(ax)</span> là <span
+class="math inline">\dfrac{2\pi}{\lvert a\rvert}</span> và của <span
+class="math inline">\tan(ax)</span> là <span
+class="math inline">\dfrac{\pi}{\lvert a\rvert}</span> ở mức nhận biết
+qua ví dụ. Cặp xong sớm làm câu mở rộng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Đại diện ba
+cặp trình bày ba phần; lớp đối chiếu đáp án trên slide, sửa lỗi tập xác
+định nếu có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình: tập xác định — chẵn lẻ bằng <span
+class="math inline">f(-x)</span> — chu kì theo hệ số của <span
+class="math inline">x</span>. HS ghi mẫu câu “The function is odd
+because <span class="math inline">f(-x)=-f(x)</span>.”</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="a">
+<li><p><span
+class="math inline">y=\tan\left(x-\dfrac{\pi}{4}\right)</span>: <span
+class="math inline">x\ne\dfrac{3\pi}{4}+k\pi</span>. <span
+class="math inline">y=\dfrac{1}{\sin x}</span>: <span
+class="math inline">x\ne k\pi</span> (<span
+class="math inline">k\in\mathbb{Z}</span>).</p></li>
+<li><p><span class="math inline">y=\sin x\cos x</span> is odd; <span
+class="math inline">y=\cos^2x</span> is even.</p></li>
+<li><p><span class="math inline">y=\sin 2x</span> has period <span
+class="math inline">\pi</span>; <span
+class="math inline">y=\tan\dfrac{x}{2}</span> has period <span
+class="math inline">2\pi</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> <span class="math inline">y=\sin x+\cos
+x</span> is neither even nor odd.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận diện hiện tượng tuần hoàn trong
+đời sống và gắn với chu kì, biên độ ở mức định tính; hoàn thành exit
+ticket Tiết 1; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Ba hiện tượng: nhịp tim của một người
+đang nghỉ, nhiệt độ ngoài trời trong một ngày, vị trí của một điểm trên
+vành bánh xe đang lăn đều. Mỗi cặp chọn một hiện tượng, nêu chu kì ước
+lượng và phác họa đồ thị một chu kì. Exit ticket 3 câu ở Phụ lục 2 (phần
+Tiết 1). Bài về nhà: làm các câu 1–3 của phiếu học tập; học 6 thuật ngữ
+đầu trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp trình bày được một hiện tượng
+kèm chu kì hợp lí (nhịp tim khoảng <span class="math inline">1</span>
+giây, nhiệt độ <span class="math inline">24</span> giờ, bánh xe một vòng
+quay) và phác họa đồ thị dạng sóng; mỗi HS nộp exit ticket và ghi bài về
+nhà vào vở.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu ba
+hiện tượng, lệnh: “Choose one phenomenon. What is its period?”
+<em>ICQs:</em> “Do you give an exact period or an estimate?” (HS: ước
+lượng hợp lí.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, phác họa đồ thị; GV nhắc ghi đơn vị thời gian trên trục hoành.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Hai cặp báo
+cáo; lớp nhận xét. GV phát exit ticket, HS làm cá nhân trong thời gian
+còn lại của bước này và đầu bước 4 theo hướng dẫn của GV.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 vẽ đồ thị bốn hàm số và tìm giá trị
+lớn nhất, nhỏ nhất.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Heartbeat (period about <span
+class="math inline">1</span> second), daily temperature (period <span
+class="math inline">24</span> hours) and a point on a rolling wheel are
+periodic phenomena.</p>
+<p><strong>Your turn:</strong> Choose one phenomenon, estimate its
+period and sketch one period of its graph.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-đồ-thị-tập-giá-trị-mô-hình-dao-động">TIẾT 2
+(Period 2): Đồ thị — tập giá trị — mô hình dao động</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn các giá trị đặc biệt của <span
+class="math inline">\sin x</span>, <span class="math inline">\cos
+x</span> và dự đoán hình dạng đồ thị trên <span
+class="math inline">\left[0;2\pi\right]</span>.</p>
+<p><strong>b) Nội dung:</strong> Bảng giá trị của <span
+class="math inline">\sin x</span> tại <span
+class="math inline">x=0</span>, <span
+class="math inline">\dfrac{\pi}{6}</span>, <span
+class="math inline">\dfrac{\pi}{4}</span>, <span
+class="math inline">\dfrac{\pi}{3}</span>, <span
+class="math inline">\dfrac{\pi}{2}</span>, <span
+class="math inline">\pi</span>, <span
+class="math inline">\dfrac{3\pi}{2}</span>, <span
+class="math inline">2\pi</span> chiếu trên màn hình với vài ô trống. Câu
+hỏi: điền các ô trống và nối các điểm, đồ thị có hình dạng thế nào?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp điền đúng <span
+class="math inline">\sin 0=0</span>, <span
+class="math inline">\sin\dfrac{\pi}{6}=\dfrac{1}{2}</span>, <span
+class="math inline">\sin\dfrac{\pi}{4}=\dfrac{\sqrt{2}}{2}</span>, <span
+class="math inline">\sin\dfrac{\pi}{3}=\dfrac{\sqrt{3}}{2}</span>, <span
+class="math inline">\sin\dfrac{\pi}{2}=1</span>, <span
+class="math inline">\sin\pi=0</span>, <span
+class="math inline">\sin\dfrac{3\pi}{2}=-1</span>, <span
+class="math inline">\sin 2\pi=0</span> và mô tả đồ thị đi lên tới đỉnh
+<span class="math inline">1</span> rồi xuống đáy <span
+class="math inline">-1</span> và trở về <span
+class="math inline">0</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+bảng giá trị, lệnh: “Complete the table and describe the shape of the
+graph.” <em>ICQs:</em> “Where is the highest point?” (HS: tại <span
+class="math inline">x=\dfrac{\pi}{2}</span>, giá trị <span
+class="math inline">1</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, chấm điểm lên giấy kẻ ô; GV gợi ý: “What happens between <span
+class="math inline">\pi</span> and <span
+class="math inline">2\pi</span>?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo bảng giá trị và hình dạng sóng; lớp bổ sung.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn dắt:
+nối các điểm đặc biệt bằng đường cong trơn ta được đồ thị sin một chu kì
+— nội dung đầu tiên của tiết.</p>
+</div>
+<div>
+<p><strong>Quick review:</strong> <span class="math inline">\sin
+0=0</span>, <span class="math inline">\sin\dfrac{\pi}{2}=1</span>, <span
+class="math inline">\sin\pi=0</span>, <span
+class="math inline">\sin\dfrac{3\pi}{2}=-1</span>, <span
+class="math inline">\sin 2\pi=0</span>.</p>
+<p><strong>Question:</strong> Plot these points. What shape is the graph
+on <span class="math inline">\left[0;2\pi\right]</span>?</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vẽ, đọc được đồ thị <span
+class="math inline">y=\sin x</span>, <span class="math inline">y=\cos
+x</span> trên một chu kì và suy ra toàn bộ đồ thị nhờ tính tuần hoàn;
+nhận biết đồ thị <span class="math inline">y=\tan x</span>, <span
+class="math inline">y=\cot x</span> với tiệm cận đứng; nêu tập giá trị
+của bốn hàm số.</p>
+<p><strong>b) Nội dung:</strong> 2A. Đồ thị sin, cos: điểm đặc biệt của
+sin <span class="math inline">\left(0;0\right)</span>, <span
+class="math inline">\left(\dfrac{\pi}{2};1\right)</span>, <span
+class="math inline">\left(\pi;0\right)</span>, <span
+class="math inline">\left(\dfrac{3\pi}{2};-1\right)</span>, <span
+class="math inline">\left(2\pi;0\right)</span>; điểm đặc biệt của cos
+<span class="math inline">\left(0;1\right)</span>, <span
+class="math inline">\left(\dfrac{\pi}{2};0\right)</span>, <span
+class="math inline">\left(\pi;-1\right)</span>, <span
+class="math inline">\left(\dfrac{3\pi}{2};0\right)</span>, <span
+class="math inline">\left(2\pi;1\right)</span>; tập giá trị <span
+class="math inline">\left[-1;1\right]</span>; đồ thị cos là đồ thị sin
+dịch trái <span class="math inline">\dfrac{\pi}{2}</span> vì <span
+class="math inline">\cos x=\sin\left(x+\dfrac{\pi}{2}\right)</span>. 2B.
+Đồ thị tan, cot: tan đồng biến trên từng khoảng xác định, tiệm cận đứng
+<span class="math inline">x=\dfrac{\pi}{2}+k\pi</span>, đi qua <span
+class="math inline">\left(0;0\right)</span>, <span
+class="math inline">\left(\dfrac{\pi}{4};1\right)</span>, <span
+class="math inline">\left(-\dfrac{\pi}{4};-1\right)</span>; cot nghịch
+biến trên từng khoảng xác định, tiệm cận đứng <span
+class="math inline">x=k\pi</span>, đi qua <span
+class="math inline">\left(\dfrac{\pi}{2};0\right)</span>, <span
+class="math inline">\left(\dfrac{\pi}{4};1\right)</span>; tập giá trị
+của tan, cot là <span class="math inline">\mathbb{R}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS vẽ đúng đồ thị sin, cos trên <span
+class="math inline">\left[0;2\pi\right]</span> vào giấy kẻ ô, ghi chú
+chu kì và tập giá trị; chỉ ra tiệm cận đứng của đồ thị tan trong <span
+class="math inline">\left[0;2\pi\right]</span> là <span
+class="math inline">x=\dfrac{\pi}{2}</span> và <span
+class="math inline">x=\dfrac{3\pi}{2}</span>; kết luận phương trình
+<span class="math inline">\sin x=2</span> vô nghiệm vì <span
+class="math inline">2\notin\left[-1;1\right]</span> còn <span
+class="math inline">\tan x=2</span> có nghiệm vì tập giá trị của tan là
+<span class="math inline">\mathbb{R}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV vẽ mẫu đồ
+thị sin trên bảng phụ kẻ ô, đọc tên tiếng Anh của các yếu tố; giao nhiệm
+vụ cặp: “Sketch <span class="math inline">y=\cos x</span> on <span
+class="math inline">\left[0;2\pi\right]</span> using its special
+points.” <em>ICQs:</em> “Which five points do you plot first?” (HS: năm
+điểm đặc biệt của cos.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS vẽ đồ thị
+cos trong 5 phút và so sánh với đồ thị sin. Sau đó GV giảng 2B trong 5
+phút: chiếu hoặc vẽ đồ thị tan, cot, HS tự đánh dấu tiệm cận đứng và
+kiểm tra tính đồng biến, nghịch biến trên một khoảng xác định; GV nhấn
+mạnh không nối đồ thị qua tiệm cận.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo đồ thị cos, hai cặp báo cáo tiệm cận và tập giá trị của tan, cot;
+lớp chất vấn: “Why does <span class="math inline">\sin x=2</span> have
+no solution?” GV chốt lỗi thường gặp: vẽ đồ thị sin thành đường gấp khúc
+nối thẳng các điểm đặc biệt; nối hai nhánh đồ thị tan qua tiệm cận; cho
+rằng tập giá trị của tan cũng là <span
+class="math inline">\left[-1;1\right]</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+bảng hệ thống đồ thị bốn hàm số. HS đọc mẫu câu “The graph is symmetric
+about the origin” (sin, tan, cot) và “The graph is symmetric about the
+<span class="math inline">y</span>-axis” (cos).</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> asymptote /ˈæsɪmptəʊt/ — tiệm cận;
+maximum value /ˈmæksɪməm ˈvæljuː/ — giá trị lớn nhất; amplitude
+/ˈæmplɪtjuːd/ — biên độ.</p>
+<p><strong>Graphs of sine and cosine:</strong> <span
+class="math inline">y=\sin x</span> passes through <span
+class="math inline">(0;0)</span>, <span
+class="math inline">\left(\dfrac{\pi}{2};1\right)</span>, <span
+class="math inline">(\pi;0)</span>, <span
+class="math inline">\left(\dfrac{3\pi}{2};-1\right)</span>, <span
+class="math inline">(2\pi;0)</span>. <span class="math inline">y=\cos
+x</span> passes through <span class="math inline">(0;1)</span>, <span
+class="math inline">\left(\dfrac{\pi}{2};0\right)</span>, <span
+class="math inline">(\pi;-1)</span>, <span
+class="math inline">\left(\dfrac{3\pi}{2};0\right)</span>, <span
+class="math inline">(2\pi;1)</span>. Range: <span
+class="math inline">\left[-1;1\right]</span>; period <span
+class="math inline">2\pi</span>.</p>
+<p><strong>Graphs of tangent and cotangent:</strong> <span
+class="math inline">y=\tan x</span> is increasing on each interval of
+its domain, with vertical asymptotes <span
+class="math inline">x=\dfrac{\pi}{2}+k\pi</span>. <span
+class="math inline">y=\cot x</span> is decreasing on each interval, with
+vertical asymptotes <span class="math inline">x=k\pi</span>. Range:
+<span class="math inline">\mathbb{R}</span>; period <span
+class="math inline">\pi</span>.</p>
+</div>
+</div>
+<p>Đồ thị <span class="math inline">y=\sin x</span> và <span
+class="math inline">y=\cos x</span> trên <span
+class="math inline">\left[0;2\pi\right]</span> dùng trong Hoạt động
+2:</p>
+<figure>
+<img alt="Hình 1. Đồ thị y = sin x và y = cos x trên một chu kì" src="data:image/png;base64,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37M3LvrXv2SzHf2dhYW6+27176+PPw7ScPP992W369AhqcOYya9/rXnzJOmee/S73wX/5r/4hR57zLf997/rqquML40bp/XrlZiozz4zpzd79uj007V3r/mSENQnnyglxbf94YcaMkTf/a4WL9bll3OQkvZw407aA6vFWOFrdwtQt29XVZUqK/WLX+i224K8YedOPfusqqpks+m55yTp00919916+ml99ZVOPVVpafrzn43rWldQ4wqg102bpqVLJen//l898YT5q998o4QEbdigsWOP/q2+/lrPPdeToz1nnKEpU44+WvL550pOVlubrr9eVVXB3/PHP+qhhzRunB57zOjttnu3kpLU1iZJGzYEv7xJevttXXyxb/uSS/TGG8aX7HY1NEhSeXmQa8O11+ovfzHPqetMUpJvnltFhZ57TqNHq7iYwxPyICRED921bZvn/vs906Z5zj3X06+fR/LEx3u2bjW/7eBBT1KSR/IMHx7kqxGostIzcKBn/HjPhx96PB7PoUOedes855zjkTwnnxzwzi++8CxY4LnsMk9cnEfySJ7y8oA3/Otfnrvv9nz/+8Ybpk71eDyev/7Vc8opvlfa/xs82LN+/VF+tsOHPW+95fntbz0XXOD7VHy8Z926gPesXu2x2XxfqqvjOAVwDJYv951rhgzxuN3mr771luessyL9V1i0yPcr3H139z749NPGCfrzz4/0zgsv9L0tLs6zc6fxem6u8R1+9zvPvn2h/xbXX+/7Puef7xk92nPgAMcmPB4PndwAi7jdSk3Vtdfq0kt9swPcbpWWBhno8BaL/utfvskCkWzLFs2YoYED9dxzOuccSTruOKWl6fXXdcopAdWnO3YoN1dr1mjTJnU2Srp3r5KT9aMfGW/wePSnP+mGG/Tzn+ull7R2rX71K9/Dyj179OtfH+XH27xZf/2rLrpIJSUaMcIX87Iy4w3PPqusLDU3+760YQPHKYBjkJmpgQN9YyamNmKSli7VL34R6b9CTY1vo1vj6ZJeecW3MXCgTjvtSO/8/veNU3xdnfH6//t/Ru+Ee+/V+edr1aoQf4uMDOMy8PDDrP8DL5YrBSySkuK7iEybpgEDfIWvS5bowQcDCl+TkvTgg77C1846fHYYsw1b4etDD6mtTZdfHtB0R1JiokpKlJcnj8eXpYwYodWrJWnVKl19dfDvds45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8DUaOY+kq66K2d906tSpppynuLi4tbW1sLAwISHhWL7z448/vmHDhiVLlnh3X3vtNet/O1oahBo4VutD2A+/9n0WykU4jkDvMWi3a+NGmmuglzU0yG73HX7eg4/rL6wSOMody7d/5eXleX7pnXeE5xizHa9PPvlk7NixK1euTEtLGzx48DfffCNpx44dZ5xxhpW/IKM9QPTLy1NDA2FAWLhcKiggDOhNbW3KzCQMCJeCAnWY8xWTzxYa2nOenhrh8Tp06NANN9xw5513jh8/vn///pdeeqn39VdffbX9PStWrNi9ezdpD4BOVFQY25mZTHWDxWw230ZpqXptXW9AmjHDgUXLXQAAIABJREFUuOvMySEesFJNjUpLzSe9WHy20JaZmdnjCY/XnXfeeeaZZ955553e3csvv9y78corr3g3Xn/99ccff/yUU07p7V+TSW6hBo5JboiEw8/pVFWVcTfA+hWw8AisrvZMnmzcDbhcNNdAL/j3emW+46ypKe7447n+whqB65Wprk4ZGbF5+zdx4sQf/OAHPTWlraqqqqam5oorrrj66quXLFmyaNGiurq6b33rW96vvvbaa+PHj5d08sknf/zxx5999tl111334osvjhgxgrSHtAfo/PBra1NKivEctKJC9NmAhUfg7NnGc1CHQ2vpaI2e1diokSONXZdLqalcf2ENt1uTJqm21rfrXZs+Jg+/trY2ST01vNPa2pqYmOjt2BYXFzd8+PA333zTv4bH7XYPHTrUO6UtISHh4MGDy5cvn9z+FK03MckNiGYJCea+Wi0tRAWWmTfPmPVRW6vyckKCHr3rnDLF2C0rUypL9cA6CxYYOY/dHstr0yckJPTglLZBgwYNGzbMuz1s2LA1a9aY+hbEx8e3FxEdOnTo0UcftSbnEaM9oQeOp02InMOvpERFRca5mb5asPAIND2O37ZNyclECD3BNJi4erX3zMb1Fxbw6x0YcGbj8OuK1tbW559/fvfu3T/5yU8GDx7c8Q0ej2f58uWff/65w+EYNWqUdRcv/nKkPYh6ppH44mKxih8s1KH4grwbx8xvXWZKx2D9RdWvYzXzx2Po7p0bd9IexAJT3aXLxWwQWGniRPMMeCB0pqrF6mplZREVWIZuQaQ9IO1BZKupkX9fra1b1XNTdQFuU0Eajb7ANHzNtZS0B6Q9iEj+T6joqwVr+U9KkrRrF5OSEJLycrWvE8+kSViLmROxjU5uQAxZvDigrxYD87BQerry8wNycFbQRbc1Nho5j6T168l5YBm3Ww6HsVtcTM4Ta/rEaM+HH35YX1/f1NT06aefnnTSSSNGjHA4HKnHdiwz2oMI1Vn3GcCSm4axY+Vy+XbLyjRrFlFBdw4g/0JyDiBYy78rql/vQJD2RIOvv/66vLz86aefdrlcAwcOHDVq1EknnbRp06avv/5a0vnnn/+HP/whK9Tp56Q9iFz+U0ToZw1rMUUEoWP5W4SP6Zkh03RjUmxOcnO73QsWLEhJSZkzZ87gwYP/9re/tbW1bdq0ad26dV999dUbb7xx7rnnbt68efLkyTNmzHAzDwMxZtYsY5ze5VJBASGBZRITVVFh7GZmqq2NqKALamqMnMdm04oVhASWaWtTZqaxW11NzhObYnC0p6mpKTs7+6233oqPj//zn/982223BTu+26644or6+npJ06ZNe/rpp7sdOEZ7EMlaWmS301cL4UL7V3T7lOU/SlhXp/R0ogLL+PcO5JRF2hM1Xnrppeuvv76lpWXgwIHV1dU/+tGPOnvnW2+9dckll3i3H3nkkZkzZ5L2IKaY+lmz2B8sZOpnzWJ/OBLTgst0rIa1WHCZtCcqrVq16tprr/VOWluyZMkNN9xw5PdPmDDhpZdeknTaaadt3779W9/6FmkPYgoT5RE+TJRHV1GOiPBpbNTIkcYu5YixLXZqe9atW/fTn/7Um/MUFBQcNeeR1N7M7Ysvvli8eDFHA2LNvHnGjWdtrcrLCQksk5qqsjJj1+GgnzU6yY/9O1bX1pLzwDJut9LSjN2yMnIe0p5o8P7771999dXffPONpBEjRpSUlHTlU2effXb79po1azgaEGvi47VypbGbl6eGBqICy8ycSXMNHJGpkLyigjFBWKmgwJiL63DQL520Jxrs27dvypQpX375pXf3vvvu6+J0tYEDB7Zvv/nmmxwNiEHJyea+Wjxyh4V5t39lcGmp6uuJCvzMmNF+13nw+usPTZtGSGAZ/96Bp59+YPFiLo6xLxZqe4qKitqHd8aOHbthwwZv4c1R3XPPPb///e/bUyDvYFFXA0dtDyzkcrmeeuqpLVu2tLa2Hj58uIufqqioGD58uESTGoTz8DM119i6VQkJBBW+QvLN0gPSi8cdt9PjOf74488++2y73X7HHXdccMEFRAi959/tTldJT0kvx8W1xMXFnXHGGRMmTPjNb34zevRoQhSbPFHuo48+GjBggN9ZtLLrn7311lv905hu/buxET1EvsOHD//2t7/tYibvb8CAAW632/ddWls9NptH8v1XUUFgYd3h5/Hk5xtHn8NBXOHxbNvWKv0/6fhgx89xxx132223HT58mDihNxw86Lnssp3S5UFPX/379y8qKtq/fz+Bij1RP8nt9ttv379/v3f7tNNO+/GPf9z1z3766aft20lJSeTAiEC/+c1v7rvvvhDGFc8777x+/fr5dhIS5F+9lpurlhZiC4sOP2nePNlsvm2aa0Bu9/5rrrlS+oM0UpqZkfHAAw/k5+dfdNFF3q8fPnz4oYce+q//+i9Chd5w//07XnvtUumVoF89cOBAcXHxNKZcMtoTabZv337cccf5p0Dd+vjpp5/e/tmJEycy2oNI8+CDD3qPtH79+p188smDBw/2Pnc/8cQTB/9beyXbt771rcF+ZsyYYf52xcXGI3e73XPwIBGGZYfftm3G0Sd5tm0jwH1Yfv5NUoK0WDo0YYL/uejJJ5/s37+/96A6/vjjP/vsM6KFnvXee4elCZIkh7TmH//Y3tLS8vLLL8+dO/ekk07yv0NeuHAh4Yox0X3jfv/99/sfoO+9917XP/v+++/7fzYvL4+0BxFly5Yt/fv3v/rqq//xj38cOnTI4/F89tlncXFx/fv3b21tbX/b3LlzvUfju+++e5TvePCgx+Ewbjzz8wkyrDv8PJ6KCuPos9nIu/uq6ur10olSnfc42LXL9PV77rmn/dL897//nYChB7W2ek46ydvH4J6OM7537Ngxfvz49sPvhBNO2L17N0GLJdE9yW3JkiXt2zabze6/Nt7RvPJKwOBmeno6Q3+IKIWFhTfeeOPKlSsvvPBC76jmCy+84PF40tLSEvxKwmtqaiSdfvrpRz/+6auFMB5+ktNp9LNubtb06YS572lp0U03/VEql9IlLVzYsWP1r371q/YZku+99x4xQw+6+eZDe/f+QcqWfpeTI6cz4KtnnHHG008/fcopp3h3W1tbq6urCVosieK059NPP928eXP7rqP9cto1/gv1nHjiiddccw1HAyLH/v37x4wZ89BDD/lXkz///POmQ33Pnj3r16+X9MMf/rBLdeeJifI/iWdnU+QD6w4/acUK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">
+<figcaption>
+Hình 1. Đồ thị y = sin x và y = cos x trên một chu kì
+</figcaption>
+</figure>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện đọc đồ thị, xét dấu và tính
+đơn điệu trên một khoảng, tìm giá trị lớn nhất, nhỏ nhất của biểu thức
+chứa sin, cos.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: dựa vào đồ thị, cho biết trên
+<span class="math inline">\left[0;2\pi\right]</span> hàm <span
+class="math inline">y=\sin x</span> đồng biến, nghịch biến trên các
+khoảng nào và <span class="math inline">\sin x&gt;0</span> trên khoảng
+nào. Bài 2: tìm giá trị lớn nhất, nhỏ nhất của <span
+class="math inline">y=2\sin x+1</span> và <span
+class="math inline">y=3-2\cos x</span>, nêu giá trị <span
+class="math inline">x</span> đạt được. Bài 3: tìm tập giá trị của <span
+class="math inline">y=\sin^2x+2</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp có đáp án kèm lí do: Bài 1:
+sin đồng biến trên <span
+class="math inline">\left[0;\dfrac{\pi}{2}\right]</span> và <span
+class="math inline">\left[\dfrac{3\pi}{2};2\pi\right]</span>, nghịch
+biến trên <span
+class="math inline">\left[\dfrac{\pi}{2};\dfrac{3\pi}{2}\right]</span>,
+<span class="math inline">\sin x&gt;0</span> trên <span
+class="math inline">(0;\pi)</span>. Bài 2: <span
+class="math inline">-1\le\sin x\le 1</span> nên <span
+class="math inline">-1\le 2\sin x+1\le 3</span>, giá trị lớn nhất <span
+class="math inline">3</span> tại <span
+class="math inline">x=\dfrac{\pi}{2}+k2\pi</span>, nhỏ nhất <span
+class="math inline">-1</span> tại <span
+class="math inline">x=\dfrac{3\pi}{2}+k2\pi</span>; <span
+class="math inline">1\le 3-2\cos x\le 5</span>, lớn nhất <span
+class="math inline">5</span> tại <span
+class="math inline">x=\pi+k2\pi</span>, nhỏ nhất <span
+class="math inline">1</span> tại <span
+class="math inline">x=k2\pi</span>. Bài 3: <span
+class="math inline">0\le\sin^2x\le 1</span> nên tập giá trị là <span
+class="math inline">\left[2;3\right]</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh: “Use <span class="math inline">-1\le\sin x\le 1</span> and
+<span class="math inline">-1\le\cos x\le 1</span> to bound each
+expression.” <em>ICQs:</em> “In Exercise 2, when is <span
+class="math inline">2\sin x+1</span> largest?” (HS: khi <span
+class="math inline">\sin x=1</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc nêu cả giá trị <span class="math inline">x</span> đạt giá
+trị lớn nhất, nhỏ nhất theo chu kì <span
+class="math inline">2\pi</span>, không chỉ nêu con số.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày ba bài; lớp đối chiếu đáp án slide, đặc biệt khoảng đơn điệu của
+sin.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình chặn biểu thức: chặn <span class="math inline">\sin x</span>,
+<span class="math inline">\cos x</span> — nhân hệ số (đổi chiều bất đẳng
+thức nếu hệ số âm) — cộng hằng số — nêu <span
+class="math inline">x</span> đạt biên. HS ghi mẫu câu “The maximum value
+is <span class="math inline">3</span>, attained at <span
+class="math inline">x=\dfrac{\pi}{2}+k2\pi</span>.”</p>
+</div>
+<div>
+<p><strong>Practice 1:</strong> On <span
+class="math inline">\left[0;2\pi\right]</span>, <span
+class="math inline">\sin x</span> increases on <span
+class="math inline">\left[0;\dfrac{\pi}{2}\right]</span> and <span
+class="math inline">\left[\dfrac{3\pi}{2};2\pi\right]</span>, decreases
+on <span
+class="math inline">\left[\dfrac{\pi}{2};\dfrac{3\pi}{2}\right]</span>;
+<span class="math inline">\sin x&gt;0</span> on <span
+class="math inline">(0;\pi)</span>.</p>
+<p><strong>Practice 2:</strong> <span class="math inline">y=2\sin
+x+1</span>: maximum <span class="math inline">3</span> at <span
+class="math inline">x=\dfrac{\pi}{2}+k2\pi</span>, minimum <span
+class="math inline">-1</span> at <span
+class="math inline">x=\dfrac{3\pi}{2}+k2\pi</span>. <span
+class="math inline">y=3-2\cos x</span>: maximum <span
+class="math inline">5</span> at <span
+class="math inline">x=\pi+k2\pi</span>, minimum <span
+class="math inline">1</span> at <span
+class="math inline">x=k2\pi</span>.</p>
+<p><strong>Practice 3:</strong> <span
+class="math inline">y=\sin^2x+2</span> has range <span
+class="math inline">\left[2;3\right]</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng hàm sin vào mô hình dao
+động, đọc biên độ, chu kì, giá trị lớn nhất, nhỏ nhất từ mô hình; tự
+đánh giá qua exit ticket Tiết 2; nhận bài về nhà và hướng chuẩn bị Bài
+4.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: độ cao của một cabin vòng
+quay so với mặt đất được mô hình hóa bởi <span
+class="math inline">h(t)=20+15\sin\left(\dfrac{\pi}{10}t\right)</span>
+mét, <span class="math inline">t</span> tính bằng phút. Tìm độ cao lớn
+nhất, nhỏ nhất của cabin và chu kì quay của vòng quay. Exit ticket 3 câu
+ở Phụ lục 2 (phần Tiết 2). Bài về nhà: hoàn thành phiếu học tập câu 4–6,
+học toàn bộ thuật ngữ Phụ lục 1, đọc trước Bài 4. Phương trình lượng
+giác cơ bản.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp kết luận đúng: <span
+class="math inline">-1\le\sin\left(\dfrac{\pi}{10}t\right)\le 1</span>
+nên <span class="math inline">5\le h(t)\le 35</span>, độ cao lớn nhất
+<span class="math inline">35</span> m, nhỏ nhất <span
+class="math inline">5</span> m; chu kì của <span
+class="math inline">\sin\left(\dfrac{\pi}{10}t\right)</span> là <span
+class="math inline">\dfrac{2\pi}{\pi/10}=20</span> phút. Mỗi HS nộp exit
+ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu mô
+hình vòng quay, lệnh: “Find the maximum and minimum height and the
+period.” <em>ICQs:</em> “Which number is the amplitude?” (HS: <span
+class="math inline">15</span> m.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết kết luận một câu tiếng Việt kèm một mẫu câu tiếng Anh; GV hỗ
+trợ diễn đạt.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt ý nghĩa các hệ số: <span class="math inline">20</span> là
+độ cao trung bình, <span class="math inline">15</span> là biên độ. GV
+phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết hai tiết bằng bảng hệ thống bốn hàm
+số: tập xác định — chẵn lẻ — chu kì — đồ thị — tập giá trị.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> The height of a Ferris wheel cabin is
+<span
+class="math inline">h(t)=20+15\sin\left(\dfrac{\pi}{10}t\right)</span>
+metres. Maximum height <span class="math inline">35</span> m, minimum
+height <span class="math inline">5</span> m, period <span
+class="math inline">20</span> minutes, amplitude <span
+class="math inline">15</span> m.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 4 (Basic trigonometric equations) in
+advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>domain</td>
+<td>/dəˈmeɪn/</td>
+<td>tập xác định</td>
+<td>The domain of <span class="math inline">y=\sin x</span> is <span
+class="math inline">\mathbb{R}</span>.</td>
+</tr>
+<tr>
+<td>range</td>
+<td>/reɪndʒ/</td>
+<td>tập giá trị</td>
+<td>The range of <span class="math inline">y=\cos x</span> is <span
+class="math inline">\left[-1;1\right]</span>.</td>
+</tr>
+<tr>
+<td>even function</td>
+<td>/ˈiːvn ˈfʌŋkʃn/</td>
+<td>hàm chẵn</td>
+<td><span class="math inline">y=\cos x</span> is an even function.</td>
+</tr>
+<tr>
+<td>odd function</td>
+<td>/ɒd ˈfʌŋkʃn/</td>
+<td>hàm lẻ</td>
+<td><span class="math inline">y=\sin x</span> is an odd function.</td>
+</tr>
+<tr>
+<td>periodic</td>
+<td>/ˌpɪəriˈɒdɪk/</td>
+<td>tuần hoàn</td>
+<td>The function is periodic.</td>
+</tr>
+<tr>
+<td>period</td>
+<td>/ˈpɪəriəd/</td>
+<td>chu kì</td>
+<td>The period of <span class="math inline">\tan x</span> is <span
+class="math inline">\pi</span>.</td>
+</tr>
+<tr>
+<td>graph</td>
+<td>/ɡrɑːf/</td>
+<td>đồ thị</td>
+<td>Sketch the graph on <span
+class="math inline">\left[0;2\pi\right]</span>.</td>
+</tr>
+<tr>
+<td>asymptote</td>
+<td>/ˈæsɪmptəʊt/</td>
+<td>tiệm cận</td>
+<td><span class="math inline">x=\dfrac{\pi}{2}</span> is a vertical
+asymptote.</td>
+</tr>
+<tr>
+<td>maximum value</td>
+<td>/ˈmæksɪməm ˈvæljuː/</td>
+<td>giá trị lớn nhất</td>
+<td>The maximum value is <span class="math inline">3</span>.</td>
+</tr>
+<tr>
+<td>amplitude</td>
+<td>/ˈæmplɪtjuːd/</td>
+<td>biên độ</td>
+<td>The amplitude is <span class="math inline">15</span> metres.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Check the domain first.” (Kiểm
+tra tập xác định trước.); “Plot the special points.” (Chấm các điểm đặc
+biệt.); “Do not join points across an asymptote.” (Không nối điểm qua
+tiệm cận.); “Check your graph with your partner.” (Kiểm tra đồ thị với
+bạn cùng cặp.); “Hand in your exit ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 3. Hàm số lượng giác (Worksheet — Lesson
+3. Trigonometric Functions).</strong> Họ tên HS: ………… Lớp: …………
+<em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc.
+(Instructions: questions in English, Vietnamese hints in
+brackets.)</em></p>
+<p><strong>Question 1.</strong> Find the domain of each function: a)
+<span class="math inline">y=\cot\left(x+\dfrac{\pi}{3}\right)</span>; b)
+<span class="math inline">y=\dfrac{2}{\cos x-1}</span>. <em>(Tìm tập xác
+định.)</em></p>
+<p><strong>Question 2.</strong> Decide whether each function is even,
+odd or neither: a) <span class="math inline">y=\tan x\sin x</span>; b)
+<span class="math inline">y=\sin x+x</span>. <em>(Xét tính chẵn,
+lẻ.)</em></p>
+<p><strong>Question 3.</strong> State the period of each function: a)
+<span class="math inline">y=\cos 3x</span>; b) <span
+class="math inline">y=\cot 2x</span>; c) <span
+class="math inline">y=\sin\dfrac{x}{3}</span>. <em>(Nêu chu
+kì.)</em></p>
+<p><strong>Question 4.</strong> Sketch the graph of <span
+class="math inline">y=\sin x</span> on <span
+class="math inline">\left[-\pi;\pi\right]</span> and mark its special
+points. On which intervals is the function increasing? <em>(Vẽ đồ thị,
+đánh dấu điểm đặc biệt, nêu khoảng đồng biến.)</em></p>
+<p><strong>Question 5.</strong> Find the maximum and minimum values of
+<span class="math inline">y=4\cos x-1</span> and the values of <span
+class="math inline">x</span> where they are attained. <em>(Tìm giá trị
+lớn nhất, nhỏ nhất và <span class="math inline">x</span> đạt
+được.)</em></p>
+<p><strong>Question 6.</strong> The temperature during a day is modelled
+by <span
+class="math inline">T(t)=25+5\sin\left(\dfrac{\pi}{12}(t-9)\right)</span>
+degrees, where <span class="math inline">t</span> is the time in hours.
+Find the maximum and minimum temperature and the period of the model.
+Explain in one English sentence what the number <span
+class="math inline">5</span> means. <em>(Mô hình nhiệt độ; giải thích ý
+nghĩa số <span class="math inline">5</span> bằng một câu tiếng
+Anh.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Tập xác định của <span class="math inline">y=\tan
+x</span> là: A. <span class="math inline">\mathbb{R}</span> B. <span
+class="math inline">\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\pi\right\}</span>
+C. <span
+class="math inline">\mathbb{R}\setminus\left\{k\pi\right\}</span> D.
+<span class="math inline">\left[-1;1\right]</span>. 2. Hàm số nào sau
+đây là hàm chẵn? A. <span class="math inline">y=\sin x</span> B. <span
+class="math inline">y=\tan x</span> C. <span class="math inline">y=\cos
+x</span> D. <span class="math inline">y=\cot x</span>. 3. Complete the
+sentence: “The period of <span class="math inline">y=\cot x</span> is
+………… .” <em>(Điền chu kì.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Tập giá trị của <span class="math inline">y=\tan
+x</span> là: A. <span class="math inline">\left[-1;1\right]</span> B.
+<span class="math inline">\mathbb{R}</span> C. <span
+class="math inline">\left[0;1\right]</span> D. <span
+class="math inline">\mathbb{R}\setminus\left\{0\right\}</span>. 2. Giá
+trị lớn nhất của <span class="math inline">y=2\cos x+3</span> là: A.
+<span class="math inline">2</span> B. <span class="math inline">3</span>
+C. <span class="math inline">5</span> D. <span
+class="math inline">1</span>. 3. Write in English one sentence about a
+vertical asymptote of <span class="math inline">y=\tan x</span>.
+<em>(Viết một câu tiếng Anh về một tiệm cận đứng của đồ thị
+tan.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: a) <span
+class="math inline">x+\dfrac{\pi}{3}\ne k\pi</span> nên <span
+class="math inline">x\ne-\dfrac{\pi}{3}+k\pi</span>, <span
+class="math inline">k\in\mathbb{Z}</span>. b) Điều kiện <span
+class="math inline">\cos x\ne 1</span>, tức <span
+class="math inline">x\ne k2\pi</span>, <span
+class="math inline">k\in\mathbb{Z}</span>. - Question 2: a) <span
+class="math inline">f(-x)=\tan(-x)\sin(-x)=(-\tan x)(-\sin
+x)=f(x)</span> nên hàm chẵn (tập xác định đối xứng). b) <span
+class="math inline">f(-x)=-\sin x-x=-f(x)</span> nên hàm lẻ. - Question
+3: a) Chu kì <span class="math inline">\dfrac{2\pi}{3}</span>. b) Chu kì
+<span class="math inline">\dfrac{\pi}{2}</span>. c) Chu kì <span
+class="math inline">6\pi</span>. - Question 4: Đồ thị đi qua <span
+class="math inline">\left(-\pi;0\right)</span>, <span
+class="math inline">\left(-\dfrac{\pi}{2};-1\right)</span>, <span
+class="math inline">\left(0;0\right)</span>, <span
+class="math inline">\left(\dfrac{\pi}{2};1\right)</span>, <span
+class="math inline">\left(\pi;0\right)</span>; đồng biến trên <span
+class="math inline">\left[-\dfrac{\pi}{2};\dfrac{\pi}{2}\right]</span>.
+- Question 5: <span class="math inline">-5\le 4\cos x-1\le 3</span>; giá
+trị lớn nhất <span class="math inline">3</span> tại <span
+class="math inline">x=k2\pi</span>, nhỏ nhất <span
+class="math inline">-5</span> tại <span
+class="math inline">x=\pi+k2\pi</span>, <span
+class="math inline">k\in\mathbb{Z}</span>. - Question 6: <span
+class="math inline">20\le T(t)\le 30</span> nên nhiệt độ cao nhất <span
+class="math inline">30</span> độ, thấp nhất <span
+class="math inline">20</span> độ; chu kì <span
+class="math inline">\dfrac{2\pi}{\pi/12}=24</span> giờ. Câu tiếng Anh
+mẫu: “The number <span class="math inline">5</span> is the amplitude,
+half the difference between the maximum and minimum temperature.”</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-C; 3: <span
+class="math inline">\pi</span>. Tiết 2: 1-B; 2-C; 3: một câu đúng bất
+kì, chẳng hạn “<span class="math inline">x=\dfrac{\pi}{2}</span> is a
+vertical asymptote of <span class="math inline">y=\tan x</span>.”</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu phiếu học tập chấm theo ý:
+tập xác định đúng điều kiện mẫu khác <span class="math inline">0</span>,
+xét chẵn lẻ có kiểm tra <span class="math inline">f(-x)</span> và tập
+xác định đối xứng, chu kì đúng theo hệ số của <span
+class="math inline">x</span>, đồ thị đúng điểm đặc biệt và không nối qua
+tiệm cận, chặn biểu thức đúng chiều bất đẳng thức và nêu <span
+class="math inline">x</span> đạt biên. Lỗi chính tả, phát âm tiếng Anh
+nhỏ không trừ điểm toán; chỉ ghi nhận ở cột ngôn ngữ của rubric. HS viết
+đáp án bằng tiếng Việt vẫn được điểm toán đầy đủ nếu lập luận đúng, phần
+thuật ngữ tiếng Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Tập xác định, chẵn lẻ, chu kì, đồ thị, tập giá trị và giá trị lớn
+nhất, nhỏ nhất đều đúng, có nêu <span class="math inline">x</span> đạt
+biên</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như quên nêu <span
+class="math inline">x</span> đạt biên</td>
+<td>Cho rằng bốn hàm đều xác định trên <span
+class="math inline">\mathbb{R}</span>, nhầm chu kì tan, hoặc nối đồ thị
+qua tiệm cận</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự đối chiếu đồ thị vẽ tay với đồ thị công cụ số được phép, đọc đúng
+tiệm cận, không chia sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở công cụ vẽ đồ thị, vẽ
+lần lượt <span class="math inline">y=\sin x</span>, <span
+class="math inline">y=\cos x</span> trên <span
+class="math inline">\left[-2\pi;2\pi\right]</span> để HS thấy tính tuần
+hoàn và đối xứng; sau đó vẽ <span class="math inline">y=\tan x</span>,
+<span class="math inline">y=\cot x</span> và phóng to quanh <span
+class="math inline">x=\dfrac{\pi}{2}</span> để HS quan sát hai nhánh đồ
+thị tiến ra vô cực. Chỉ GV thao tác trên máy chiếu; HS quan sát, dự đoán
+và ghi kết luận, không cần tài khoản, không nhập thông tin cá nhân. Nếu
+không có thiết bị, thay bằng đồ thị vẽ bảng phụ kẻ ô và bảng giá trị đặc
+biệt.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 11, tập 1,
+bộ Kết nối tri thức với cuộc sống, Chương I. Hàm số lượng giác và phương
+trình lượng giác, Bài 3. Hàm số lượng giác. - Công văn 5512/BGDĐT-GDTrH
+về xây dựng kế hoạch bài dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về
+khung năng lực số của người học. - Chương trình giáo dục phổ thông môn
+Toán (yêu cầu cần đạt về hàm số lượng giác, tập xác định, tính chẵn lẻ,
+tính tuần hoàn và đồ thị).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai03-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai03-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=11">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 11 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

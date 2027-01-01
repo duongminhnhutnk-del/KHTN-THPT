@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 23. Quy tắc đếm — KHBD song ngữ Mức 2 Toán 10</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 10 Bài 23. Quy tắc đếm (Counting Rules): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=10">Danh mục KHBD song ngữ</a> · Toán 10</p>
+<h1>Bài 23. Quy tắc đếm</h1>
+<p class="en">Lesson 23. Counting Rules — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai23-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai23-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=10">← Các bài Toán 10</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 23. QUY TẮC ĐẾM</strong> <em>(Lesson 23. Counting
+Rules)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+10 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 10,
+tập 2), Chương VIII. Đại số tổ hợp. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ các tiết:</strong> Tiết 1 — quy tắc cộng, quy tắc
+nhân và sơ đồ cây. Tiết 2 — đếm số tự nhiên, mã có điều kiện và phối hợp
+hai quy tắc theo trường hợp.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh. GV không trừ điểm toán vì lỗi phát âm hoặc lỗi tiếng Anh
+nhỏ không làm đổi nghĩa toán học.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Hiểu quy tắc cộng: một công việc thực hiện bằng một trong các
+phương án rời nhau thì số cách bằng tổng số cách của các phương án.<br>•
+Hiểu quy tắc nhân: một công việc gồm các công đoạn liên tiếp thì số cách
+bằng tích số cách của từng công đoạn.<br>• Vẽ và đọc sơ đồ cây để liệt
+kê, kiểm chứng kết quả đếm khi số cách không quá lớn.<br>• Phân biệt khi
+nào cộng, khi nào nhân; chia trường hợp rời nhau rồi cộng, trong mỗi
+trường hợp nhân các công đoạn.<br>• Đếm số tự nhiên, mã số có điều kiện
+về chữ số đầu, tính chẵn lẻ, chữ số khác nhau.</td>
+<td>• Understand the addition rule for disjoint alternatives: add the
+numbers of ways.<br>• Understand the multiplication rule for successive
+stages: multiply the numbers of ways.<br>• Draw and read a tree diagram
+to list and check a count.<br>• Decide when to add and when to multiply;
+split into disjoint cases, then multiply within each case.<br>• Count
+natural numbers and codes with conditions on digits.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: giải thích vì sao cộng hay nhân dựa
+trên cấu trúc phương án rời nhau hay công đoạn liên tiếp.<br>• Mô hình
+hóa toán học: chuyển bài toán chọn trang phục, lập mã, chọn thực đơn
+thành mô hình đếm.<br>• Giải quyết vấn đề toán học: chia trường hợp
+không trùng, không sót; xử lí điều kiện chữ số đầu khác <span
+class="math inline">0</span>.<br>• Giao tiếp toán học: trình bày bằng
+tiếng Việt kèm thuật ngữ addition rule, multiplication rule, tree
+diagram, case.<br>• Sử dụng công cụ, phương tiện học toán: dùng máy tính
+cầm tay kiểm tra phép nhân lớn, bảng tính liệt kê kiểm chứng trường hợp
+nhỏ.</td>
+<td>• Mathematical thinking and reasoning: explain addition versus
+multiplication from the structure of the task.<br>• Mathematical
+modelling: turn outfits, codes and menus into counting models.<br>•
+Problem solving: split into cases with no overlap and no omission;
+handle the first-digit condition.<br>• Mathematical communication:
+explain in Vietnamese with the English terms addition rule,
+multiplication rule, tree diagram, case.<br>• Using mathematical tools:
+check large products with a calculator and list small cases in a
+spreadsheet.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, đối
+chiếu đáp án và tự kiểm tra bằng exit ticket cuối mỗi tiết.<br>• Giao
+tiếp và hợp tác: thảo luận theo cặp hoặc nhóm nhỏ với vai rõ ràng —
+người đọc đề tiếng Anh, người lập luận tiếng Việt, người trình bày và
+người kiểm tra.<br>• Giải quyết vấn đề và sáng tạo: tự đặt một bài toán
+đếm trong đời sống lớp học, trao đổi với cặp khác để giải và kiểm tra
+xem cộng hay nhân.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term
+cards, check answers and use the exit ticket.<br>• Communication and
+collaboration: work in pairs or small groups with clear roles — reader,
+reasoner, presenter and checker.<br>• Problem solving and creativity:
+create your own counting problem from school life, exchange it with
+another pair and decide: add or multiply?</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: trình bày đúng kết quả tính toán, ghi rõ bước suy
+luận, không sửa số liệu để ép ra đáp số đẹp.<br>• Trách nhiệm: hoàn
+thành phiếu học tập, nộp exit ticket đúng thời gian, giữ vai trò đã phân
+công trong nhóm.<br>• Chăm chỉ: luyện đọc thuật ngữ, mẫu câu tiếng Anh
+và làm bài tập về nhà theo hướng dẫn.</td>
+<td>• Honesty: show the real calculation and reasoning; do not change
+the data to force a nice answer.<br>• Responsibility: finish the
+worksheet, hand in the exit ticket on time and keep your group
+role.<br>• Diligence: practise the English terms and sentence frames and
+complete the homework.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: counting, addition rule,
+multiplication rule, tree diagram, stage, case, disjoint, digit, code,
+choice. Mẫu câu: “There are … ways.”; “By the multiplication rule, …”;
+“Split into cases: …”; “The first digit cannot be zero.”.</td>
+<td>Students read, write and use 10 key terms: counting, addition rule,
+multiplication rule, tree diagram, stage, case, disjoint, digit, code,
+choice, and use the sentence frames listed in the Vietnamese
+column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng bảng tính liệt kê các lựa
+chọn của trường hợp nhỏ để kiểm chứng kết quả đếm bằng quy tắc.<br>•
+Giao tiếp và hợp tác trong môi trường số: chia sẻ sơ đồ cây của nhóm qua
+kênh lớp học nếu nhà trường tổ chức, không kèm thông tin cá nhân.<br>•
+An toàn: không chia sẻ họ tên đầy đủ, số điện thoại, địa chỉ, ảnh cá
+nhân lên các trang công cộng; chỉ dùng tài khoản học tập do nhà trường
+cấp. GV không thu thập dữ liệu cá nhân của HS trong bài học này; HS làm
+bài trên giấy vẫn đạt mục tiêu toán và ngôn ngữ, phần năng lực số ghi
+“chưa quan sát được”.</td>
+<td>• Information and data literacy: list small cases in a spreadsheet
+to check the counting rule.<br>• Digital communication and
+collaboration: share the group tree diagram through the class channel
+with no personal information.<br>• Safety: do not share full names,
+phone numbers, addresses or personal photos on public sites. No personal
+data is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 10 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, ví dụ và đáp án ngắn bằng tiếng Anh; phiếu học
+tập song ngữ in sẵn (Phụ lục 2) và exit ticket; thẻ màu, thẻ chữ số
+<span class="math inline">0</span> đến <span
+class="math inline">9</span>, bảng phụ sơ đồ cây; máy chiếu, máy tính và
+đồng hồ bấm giờ hiển thị trên màn hình để HS tự điều tiết thời gian thảo
+luận.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), máy tính cầm tay, thẻ chữ số tự làm bằng giấy, giấy nháp kẻ ô;
+phiếu học tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu bảng tính liệt kê <span class="math inline">12</span> bộ
+trang phục của ví dụ mở đầu để HS đối chiếu với kết quả <span
+class="math inline">3\times4=12</span>; HS dự đoán trước, quan sát và
+kết luận, không cần tài khoản. HS không cần tài khoản cá nhân, không
+đăng nhập trang lạ, không gửi dữ liệu cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV viết Terminology Box, công thức và ví dụ lên
+bảng theo đúng cột phải của các bảng tổ chức thực hiện; sơ đồ cây vẽ
+trực tiếp trên bảng, liệt kê bằng thẻ màu và thẻ chữ số; phiếu học tập
+và exit ticket vẫn dùng bản giấy như bình thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong các tiết
+của bài; mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận
+tiếng Việt, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng
+Anh nhỏ không làm mất điểm toán; điều quan trọng là lập luận đúng, tính
+toán kiểm chứng được và dùng đúng thuật ngữ trọng tâm.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Chọn trang phục: liệt kê và dự đoán cách đếm nhanh</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Quy tắc cộng; 2B. Quy tắc nhân và sơ đồ cây</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Phân biệt cộng và nhân trong tình huống mới</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Thiết kế thực đơn lớp, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn hai quy tắc; số có hai chữ số</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Đếm số và mã có điều kiện; 2B. Chia trường hợp phối hợp cộng,
+nhân</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Đếm số, mã và chọn đồ vật có điều kiện</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Ước lượng độ an toàn mật mã, exit ticket, tổng kết</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết bằng <span class="math inline">45</span> phút; thời
+lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của hoạt
+động đó. GV linh hoạt chuyển tối đa <span class="math inline">2</span>
+phút giữa Hoạt động 2 và Hoạt động 3 nếu lớp cần thêm thời gian thảo
+luận, nhưng giữ nguyên exit ticket ở cuối tiết.</p>
+<h3
+id="tiết-1-period-1-quy-tắc-cộng-quy-tắc-nhân-sơ-đồ-cây-addition-and-multiplication-rules">TIẾT
+1 (Period 1): Quy tắc cộng, quy tắc nhân, sơ đồ cây (Addition and
+multiplication rules)</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS cảm nhận nhu cầu đếm nhanh thay vì
+liệt kê khi số lựa chọn tăng.</p>
+<p><strong>b) Nội dung:</strong> Bạn An có <span
+class="math inline">3</span> áo khác nhau và <span
+class="math inline">4</span> quần khác nhau. Một bộ trang phục gồm một
+áo và một quần. Có bao nhiêu bộ? HS liệt kê nhanh theo cặp rồi dự đoán
+công thức. GV tăng số liệu: <span class="math inline">10</span> áo,
+<span class="math inline">12</span> quần thì liệt kê có còn khả thi
+không?</p>
+<p><strong>c) Sản phẩm:</strong> HS liệt kê được <span
+class="math inline">12</span> bộ và dự đoán phép nhân <span
+class="math inline">3\times4=12</span>; nhận ra cần quy tắc đếm tổng
+quát.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “List the outfits. How many are there?” <em>ICQs:</em> “One
+outfit has how many items?” (HS: một áo và một quần.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS liệt kê
+theo cặp bằng kí hiệu <span class="math inline">A_1Q_1</span>, <span
+class="math inline">A_1Q_2</span>…; GV gợi ý xếp thành bảng hoặc sơ đồ
+cây.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo <span class="math inline">12</span> bộ; GV hỏi cách tính nhanh khi
+số áo, quần lớn hơn.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+bài: hai quy tắc đếm cơ bản và sơ đồ cây giúp đếm không liệt kê.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> counting /ˈkaʊntɪŋ/ — đếm; choice —
+lựa chọn; outfit — bộ trang phục.</p>
+<p><strong>Warm-up:</strong> <span class="math inline">3</span> shirts
+and <span class="math inline">4</span> pairs of trousers. One outfit =
+one shirt + one pair of trousers. How many outfits? — <span
+class="math inline">12</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS phát biểu được quy tắc cộng, quy tắc
+nhân, vẽ sơ đồ cây và phân biệt hai quy tắc qua cấu trúc bài toán.</p>
+<p><strong>b) Nội dung:</strong> 2A. Quy tắc cộng: chọn một quyển sách
+từ <span class="math inline">5</span> sách Toán hoặc <span
+class="math inline">4</span> sách Văn (hai nhóm rời nhau) có <span
+class="math inline">5+4=9</span> cách. Nhấn mạnh điều kiện các phương án
+không giao nhau, nếu giao nhau sẽ đếm trùng. 2B. Quy tắc nhân: chọn bộ
+trang phục <span class="math inline">3</span> áo, <span
+class="math inline">4</span> quần có <span
+class="math inline">3\times4=12</span> cách, minh họa bằng sơ đồ cây
+<span class="math inline">3</span> nhánh áo, mỗi nhánh <span
+class="math inline">4</span> nhánh quần. Mở rộng ba công đoạn: chọn áo,
+quần, giày (<span class="math inline">2</span> đôi) có <span
+class="math inline">3\times4\times2=24</span> cách. Câu hỏi phân biệt:
+chọn một món ăn trong thực đơn gồm hai nhóm rời nhau thì cộng; chọn một
+bữa gồm món chính và món tráng miệng thì nhân.</p>
+<figure>
+<img alt="Hình 1. Sơ đồ cây chọn áo và quần (tree diagram)" src="data:image/png;base64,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">
+<figcaption>
+Hình 1. Sơ đồ cây chọn áo và quần (tree diagram)
+</figcaption>
+</figure>
+<p><strong>c) Sản phẩm:</strong> HS ghi hai quy tắc song ngữ, vẽ sơ đồ
+cây cho ví dụ trang phục và giải thích đúng vì sao một tình huống cộng,
+tình huống kia nhân.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giới
+thiệu hai tình huống song song, lệnh: “Add or multiply? Decide and
+explain.” <em>ICQs:</em> “Do you choose one item or one of each kind?”
+(HS phân biệt hai cấu trúc.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (11 phút).</strong> GV giảng 2A
+trong 5 phút với ví dụ chọn sách, nhấn mạnh từ khóa hoặc và điều kiện
+rời nhau. HS làm 2B theo cặp trong 6 phút: vẽ sơ đồ cây trang phục, đếm
+số lá <span class="math inline">12</span>, rút ra phép nhân; thử thêm
+công đoạn giày. GV quan sát, nhắc sơ đồ cây chỉ tiện khi số cách nhỏ,
+quy tắc nhân dùng cho số lớn.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (4 phút).</strong> Hai cặp báo
+cáo; lớp chất vấn tình huống biên: chọn một áo hoặc một quần để tặng thì
+cộng <span class="math inline">3+4=7</span>, chọn một bộ gồm áo và quần
+thì nhân <span class="math inline">12</span>. GV chốt dấu hiệu nhận
+diện.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+hai quy tắc và sơ đồ cây; HS đọc addition rule, multiplication rule,
+tree diagram và mẫu câu There are <span class="math inline">12</span>
+ways.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> addition rule — quy tắc cộng;
+multiplication rule — quy tắc nhân; tree diagram — sơ đồ cây; disjoint —
+rời nhau; stage — công đoạn.</p>
+<p><strong>Addition rule:</strong> If a task can be done by one of
+several disjoint alternatives, add the numbers of ways. Example: <span
+class="math inline">5+4=9</span> ways to choose one book.</p>
+<p><strong>Multiplication rule:</strong> If a task has successive
+stages, multiply the numbers of ways. Example: <span
+class="math inline">3\times4=12</span> outfits; <span
+class="math inline">3\times4\times2=24</span> with shoes.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng hai quy tắc vào chọn thực
+đơn, lập mã đơn giản và đếm đường đi.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: thực đơn có <span
+class="math inline">6</span> món chính, <span
+class="math inline">5</span> món tráng miệng, <span
+class="math inline">4</span> đồ uống; chọn một bữa gồm một món mỗi loại,
+có bao nhiêu bữa? Bài 2: mã gồm một chữ cái trong <span
+class="math inline">26</span> chữ cái tiếng Anh và một chữ số, có bao
+nhiêu mã? Bài 3: từ nhà đến trường có <span class="math inline">3</span>
+đường, từ trường đến thư viện có <span class="math inline">2</span>
+đường; đi từ nhà qua trường đến thư viện có bao nhiêu cách? Nếu chỉ đi
+một chặng nhà–trường hoặc trường–thư viện thì có bao nhiêu cách? Câu mở
+rộng: biển số đơn giản gồm hai chữ số khác nhau, chữ số đầu khác <span
+class="math inline">0</span>, có bao nhiêu biển?</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: <span
+class="math inline">6\times5\times4=120</span> bữa. Bài 2: <span
+class="math inline">26\times10=260</span> mã. Bài 3: <span
+class="math inline">3\times2=6</span> cách đi hai chặng; một chặng có
+<span class="math inline">3+2=5</span> cách. Mở rộng: <span
+class="math inline">9\times9=81</span> biển.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh: “For each problem, say: add or multiply, and why.” <em>ICQs:</em>
+“Must you explain why?” (HS: có, nêu cấu trúc công đoạn hay phương
+án.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp, ghi rõ số cách từng công đoạn trước khi nhân; GV nhắc Bài 3 hai câu
+hỏi khác cấu trúc nên đáp án khác nhau; cặp nhanh làm câu mở rộng và
+giải thích chữ số đầu có <span class="math inline">9</span> lựa
+chọn.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày; lớp đối chiếu đáp án, sửa lỗi cộng thay vì nhân ở bài nhiều công
+đoạn.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+câu hỏi tự kiểm tra: chọn một trong các phương án hay thực hiện đủ các
+công đoạn?</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li>Menu: <span class="math inline">6\times5\times4=120</span>
+meals.</li>
+<li>Code: <span class="math inline">26\times10=260</span> codes.</li>
+<li>Two stages: <span class="math inline">3\times2=6</span> routes. One
+stage only: <span class="math inline">3+2=5</span> routes.</li>
+</ol>
+<p><strong>Extension:</strong> Two different digits, first digit not
+zero: <span class="math inline">9\times9=81</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tự tạo tình huống đếm trong đời sống
+và tự đánh giá qua exit ticket Tiết 1.</p>
+<p><strong>b) Nội dung:</strong> Mỗi cặp thiết kế thực đơn căng tin gồm
+<span class="math inline">a</span> món chính, <span
+class="math inline">b</span> món tráng miệng sao cho số bữa đúng bằng
+<span class="math inline">36</span>, nêu hai phương án số liệu khác nhau
+và kiểm chứng bằng quy tắc nhân. Exit ticket Tiết 1 ở Phụ lục 2. Bài về
+nhà: phiếu học tập câu 1–2, học thuật ngữ quy tắc đếm.</p>
+<p><strong>c) Sản phẩm:</strong> Ví dụ <span
+class="math inline">a=6</span>, <span class="math inline">b=6</span>
+hoặc <span class="math inline">a=9</span>, <span
+class="math inline">b=4</span> đều cho <span
+class="math inline">36</span> bữa; HS giải thích được tích không đổi.
+Mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu nhiệm
+vụ, lệnh: “Design a menu with exactly <span
+class="math inline">36</span> meals. Give two options.” <em>ICQs:</em>
+“How many options do you give?” (HS: hai phương án.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, tìm các cặp thừa số của <span class="math inline">36</span> và chọn
+hai phương án hợp lí cho căng tin.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Hai cặp chia
+sẻ; GV chốt mối liên hệ thừa số và quy tắc nhân, phát exit ticket.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 đếm số có điều kiện và chia trường
+hợp.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Design a canteen menu with exactly
+<span class="math inline">36</span> meals.</p>
+<p>Options: <span class="math inline">6\times6=36</span> or <span
+class="math inline">9\times4=36</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–2; learn the
+counting terms (Appendix 1).</p>
+</div>
+</div>
+<h3
+id="tiết-2-period-2-đếm-có-điều-kiện-và-chia-trường-hợp-counting-with-conditions">TIẾT
+2 (Period 2): Đếm có điều kiện và chia trường hợp (Counting with
+conditions)</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn quy tắc nhân và phát hiện điều
+kiện chữ số đầu khác <span class="math inline">0</span> khi đếm số tự
+nhiên.</p>
+<p><strong>b) Nội dung:</strong> Ôn nhanh: chọn một trong <span
+class="math inline">5</span> sách Toán hoặc <span
+class="math inline">4</span> sách Văn có bao nhiêu cách; chọn một bộ gồm
+một sách Toán và một sách Văn có bao nhiêu cách? Tình huống mới: có bao
+nhiêu số tự nhiên có hai chữ số? Vì sao không phải <span
+class="math inline">10\times10=100</span>?</p>
+<p><strong>c) Sản phẩm:</strong> HS trả lời <span
+class="math inline">9</span> cách và <span class="math inline">20</span>
+cách; chỉ ra chữ số hàng chục không thể bằng <span
+class="math inline">0</span> nên có <span
+class="math inline">9\times10=90</span> số.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu câu
+ôn và tình huống, lệnh: “Review first. Then count two-digit numbers.”
+<em>ICQs:</em> “Can the first digit be zero?” (HS: không.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp; GV gợi ý đếm theo hàng chục trước, hàng đơn vị sau.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo; GV chốt điều kiện chữ số đầu là điểm khác biệt của bài toán đếm
+số.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+mục tiêu tiết: đếm số, mã có điều kiện và phối hợp cộng–nhân theo trường
+hợp.</p>
+</div>
+<div>
+<p><strong>Quick review:</strong> One book: <span
+class="math inline">5+4=9</span>. One Maths book and one Literature
+book: <span class="math inline">5\times4=20</span>.</p>
+<p><strong>New question:</strong> Two-digit numbers: <span
+class="math inline">9\times10=90</span>, because the first digit cannot
+be zero.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS đếm được số tự nhiên, mã có điều
+kiện chữ số khác nhau, chẵn lẻ; chia trường hợp rời nhau rồi cộng, trong
+mỗi trường hợp nhân các công đoạn.</p>
+<p><strong>b) Nội dung:</strong> 2A. Số có ba chữ số khác nhau: hàng
+trăm <span class="math inline">9</span> cách, hàng chục <span
+class="math inline">9</span> cách (trừ chữ số đã dùng, được dùng <span
+class="math inline">0</span>), hàng đơn vị <span
+class="math inline">8</span> cách, tổng <span
+class="math inline">9\times9\times8=648</span> số. Mã gồm hai chữ cái
+khác nhau và ba chữ số: <span
+class="math inline">26\times25\times10\times10\times10=650000</span> mã.
+2B. Đếm số có hai chữ số chia hết cho <span class="math inline">5</span>
+bằng chia trường hợp chữ số đơn vị bằng <span
+class="math inline">0</span> hoặc <span class="math inline">5</span>:
+mỗi trường hợp <span class="math inline">9</span> số, tổng <span
+class="math inline">9+9=18</span>. Đếm số có ba chữ số khác nhau và
+chẵn: chia trường hợp chữ số đơn vị bằng <span
+class="math inline">0</span> (<span
+class="math inline">9\times8=72</span> số) và chữ số đơn vị thuộc <span
+class="math inline">\{2;4;6;8\}</span> (<span
+class="math inline">4\times8\times8=256</span> số), tổng <span
+class="math inline">328</span> số. Nhấn mạnh trường hợp phải rời nhau và
+phủ hết.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi quy trình song ngữ; tính đúng
+<span class="math inline">648</span>, <span
+class="math inline">650000</span>, <span class="math inline">18</span>
+và <span class="math inline">328</span> kèm giải thích chia trường
+hợp.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV đặt vấn
+đề, lệnh: “Count stage by stage. Which digit do you choose first?”
+<em>ICQs:</em> “For even numbers, which digit is special?” (HS: chữ số
+đơn vị.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (11 phút).</strong> GV giảng 2A
+trong 5 phút, HS tự tính mã theo cặp. Sau đó HS làm 2B trong 6 phút: đầu
+tiên đếm số chia hết cho <span class="math inline">5</span>, rồi thử số
+chẵn ba chữ số khác nhau; GV gợi ý chọn chữ số đơn vị trước vì nó chịu
+điều kiện chẵn và liên quan tới chữ số <span
+class="math inline">0</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (4 phút).</strong> Hai cặp báo
+cáo; lớp kiểm tra trường hợp có trùng hoặc sót không, đặc biệt trường
+hợp chữ số đơn vị bằng <span class="math inline">0</span> phải tách
+riêng vì hàng trăm không bị cấm thêm.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+quy trình: xác định điều kiện, chọn vị trí đặc biệt trước, chia trường
+hợp rời nhau, nhân trong trường hợp, cộng giữa các trường hợp.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> digit — chữ số; case — trường hợp;
+even — chẵn; different digits — các chữ số khác nhau.</p>
+<p><strong>Example A:</strong> Three-digit numbers with different
+digits: <span class="math inline">9\times9\times8=648</span>.</p>
+<p><strong>Example B:</strong> Two-digit multiples of <span
+class="math inline">5</span>: units digit <span
+class="math inline">0</span> or <span class="math inline">5</span>, so
+<span class="math inline">9+9=18</span>.</p>
+<p><strong>Example C:</strong> Even three-digit numbers with different
+digits: units digit <span class="math inline">0</span>: <span
+class="math inline">9\times8=72</span>; units digit in <span
+class="math inline">\{2;4;6;8\}</span>: <span
+class="math inline">4\times8\times8=256</span>; total <span
+class="math inline">72+256=328</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện đếm có điều kiện và chia
+trường hợp trong các bài toán đa dạng.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: có bao nhiêu số tự nhiên có bốn
+chữ số khác nhau? Bài 2: mật mã gồm ba chữ số khác nhau, chữ số đầu khác
+<span class="math inline">0</span>; có bao nhiêu mật mã? Bài 3: một hộp
+có <span class="math inline">5</span> bi đỏ, <span
+class="math inline">4</span> bi xanh, <span class="math inline">3</span>
+bi vàng; chọn một bi hoặc chọn một bộ ba bi gồm một bi mỗi màu, mỗi yêu
+cầu có bao nhiêu cách? Câu mở rộng: đếm số có hai chữ số mà hai chữ số
+giống nhau.</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: <span
+class="math inline">9\times9\times8\times7=4536</span>. Bài 2: <span
+class="math inline">9\times9\times8=648</span>. Bài 3: chọn một bi <span
+class="math inline">5+4+3=12</span> cách; bộ ba bi <span
+class="math inline">5\times4\times3=60</span> cách. Mở rộng: <span
+class="math inline">9</span> số (<span
+class="math inline">11,22,\ldots,99</span>).</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh: “Write the number of choices for each stage.” <em>ICQs:</em> “What
+do you write before multiplying?” (HS: số cách của từng công đoạn.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc phân biệt mật mã bắt đầu bằng <span
+class="math inline">0</span> có được phép hay không theo đề, ở bài này
+chữ số đầu khác <span class="math inline">0</span>; cặp nhanh làm câu mở
+rộng bằng liệt kê hoặc quy tắc nhân.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày; lớp đối chiếu, sửa lỗi quên giảm số lựa chọn khi chữ số phải khác
+nhau.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+lỗi thường gặp: quên điều kiện chữ số đầu, đếm trùng trường hợp, cộng
+khi phải nhân và ngược lại.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li>Four-digit numbers, different digits: <span
+class="math inline">9\times9\times8\times7=4536</span>.</li>
+<li>Three-digit codes, different digits, first digit not zero: <span
+class="math inline">9\times9\times8=648</span>.</li>
+<li>One ball: <span class="math inline">5+4+3=12</span>. One ball of
+each colour: <span class="math inline">5\times4\times3=60</span>.</li>
+</ol>
+<p><strong>Extension:</strong> Two-digit numbers with equal digits:
+<span class="math inline">9</span> numbers.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng đếm để so sánh số lượng mật
+mã và tự đánh giá cuối bài.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: mật mã <span
+class="math inline">4</span> chữ số (được bắt đầu bằng <span
+class="math inline">0</span>, chữ số có thể lặp) có bao nhiêu khả năng?
+Nếu yêu cầu bốn chữ số khác nhau và chữ số đầu khác <span
+class="math inline">0</span> thì còn bao nhiêu? Nhận xét về độ an toàn.
+Exit ticket Tiết 2 ở Phụ lục 2. Bài về nhà: hoàn thành phiếu học tập câu
+3–6, học toàn bộ thuật ngữ, đọc trước Bài 24. Hoán vị, chỉnh hợp và tổ
+hợp.</p>
+<p><strong>c) Sản phẩm:</strong> Mật mã <span
+class="math inline">4</span> chữ số tùy ý: <span
+class="math inline">10^4=10000</span> khả năng. Bốn chữ số khác nhau,
+đầu khác <span class="math inline">0</span>: <span
+class="math inline">9\times9\times8\times7=4536</span> khả năng, ít hơn
+một nửa nên dễ đoán hơn. Mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Compare the two numbers of codes.” <em>ICQs:</em> “Which
+code is safer? Why?” (HS: mã có nhiều khả năng hơn.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp, tính hai số lượng và viết nhận xét một câu tiếng Việt kèm thuật ngữ
+code.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt ý nghĩa thực tiễn của đếm, phát exit ticket.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, tổng kết hai quy tắc, giao bài về nhà và hướng chuẩn bị Bài
+24.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Four-digit codes: <span
+class="math inline">10^4=10000</span> codes.</p>
+<p>Different digits, first digit not zero: <span
+class="math inline">9\times9\times8\times7=4536</span> codes — fewer
+codes, so less safe.</p>
+<p><strong>Homework:</strong> Worksheet Questions 3–6; learn all terms
+in Appendix 1; read Lesson 24 in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>counting</td>
+<td>/ˈkaʊntɪŋ/</td>
+<td>đếm</td>
+<td>Counting is easier with rules.</td>
+</tr>
+<tr>
+<td>addition rule</td>
+<td>/əˈdɪʃn ruːl/</td>
+<td>quy tắc cộng</td>
+<td>Use the addition rule for separate choices.</td>
+</tr>
+<tr>
+<td>multiplication rule</td>
+<td>/ˌmʌltɪplɪˈkeɪʃn ruːl/</td>
+<td>quy tắc nhân</td>
+<td>Use the multiplication rule for stages.</td>
+</tr>
+<tr>
+<td>tree diagram</td>
+<td>/triː ˈdaɪəɡræm/</td>
+<td>sơ đồ cây</td>
+<td>Draw a tree diagram.</td>
+</tr>
+<tr>
+<td>stage</td>
+<td>/steɪdʒ/</td>
+<td>công đoạn</td>
+<td>The task has three stages.</td>
+</tr>
+<tr>
+<td>case</td>
+<td>/keɪs/</td>
+<td>trường hợp</td>
+<td>Split the problem into two cases.</td>
+</tr>
+<tr>
+<td>disjoint</td>
+<td>/dɪsˈdʒɔɪnt/</td>
+<td>rời nhau, không giao nhau</td>
+<td>The cases are disjoint.</td>
+</tr>
+<tr>
+<td>digit</td>
+<td>/ˈdɪdʒɪt/</td>
+<td>chữ số</td>
+<td>The first digit cannot be zero.</td>
+</tr>
+<tr>
+<td>code</td>
+<td>/kəʊd/</td>
+<td>mã số</td>
+<td>How many codes are there?</td>
+</tr>
+<tr>
+<td>choice</td>
+<td>/tʃɔɪs/</td>
+<td>lựa chọn, cách chọn</td>
+<td>There are twelve choices.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Add or multiply?” (Cộng hay
+nhân?); “Explain why.” (Giải thích vì sao.); “Draw a tree diagram.” (Vẽ
+sơ đồ cây.); “Hand in your exit ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 23. Quy tắc đếm (Worksheet — Lesson 23.
+Counting Rules).</strong> Họ tên HS: ………… Lớp: ………… <em>Hướng dẫn: đề
+bài bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc. Trình bày lời giải có
+bước suy luận; có thể viết lập luận bằng tiếng Việt và dùng thuật ngữ
+tiếng Anh. (Instructions: questions in English, Vietnamese hints in
+brackets.)</em></p>
+<p><strong>Question 1.</strong> A student chooses one book from <span
+class="math inline">7</span> Mathematics books or <span
+class="math inline">6</span> Literature books. How many choices are
+there? If the student chooses one book of each kind, how many choices
+are there? <em>(Chọn một quyển hoặc một bộ hai quyển.)</em></p>
+<p><strong>Question 2.</strong> A menu has <span
+class="math inline">8</span> main dishes, <span
+class="math inline">5</span> desserts and <span
+class="math inline">6</span> drinks. How many meals with one item of
+each kind are there? <em>(Đếm số bữa ăn.)</em></p>
+<p><strong>Question 3.</strong> How many three-digit numbers have all
+digits different? <em>(Đếm số có ba chữ số khác nhau.)</em></p>
+<p><strong>Question 4.</strong> A code consists of two different letters
+followed by two digits. How many codes are there? <em>(Mã gồm hai chữ
+cái khác nhau và hai chữ số.)</em></p>
+<p><strong>Question 5.</strong> How many two-digit numbers are even?
+Split into cases or count directly and explain. <em>(Đếm số có hai chữ
+số chẵn.)</em></p>
+<p><strong>Question 6.</strong> From town A to town B there are <span
+class="math inline">4</span> roads, from B to C there are <span
+class="math inline">3</span> roads. How many routes from A to C through
+B are there? Draw a tree diagram for a smaller case to check your
+method. <em>(Đếm đường đi, vẽ sơ đồ cây kiểm chứng.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Chọn một áo trong <span class="math inline">3</span>
+áo hoặc một quần trong <span class="math inline">4</span> quần có bao
+nhiêu cách? A. <span class="math inline">7</span> B. <span
+class="math inline">12</span> C. <span class="math inline">24</span> D.
+<span class="math inline">1</span>. 2. Chọn một bộ gồm một áo và một
+quần có bao nhiêu cách? Giải thích vì sao nhân. 3. Complete the
+sentence: By the multiplication rule, there are <span
+class="math inline">3\times4=\ldots</span> outfits. <em>(Điền kết
+quả.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Số tự nhiên có hai chữ số khác nhau có bao nhiêu số?
+A. <span class="math inline">90</span> B. <span
+class="math inline">81</span> C. <span class="math inline">100</span> D.
+<span class="math inline">72</span>. 2. Vì sao khi đếm số chẵn có ba chữ
+số khác nhau nên chọn chữ số đơn vị trước? 3. Write in English: Chữ số
+đầu tiên không thể bằng <span class="math inline">0</span>. <em>(Viết
+câu tiếng Anh.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: chọn một quyển
+<span class="math inline">7+6=13</span> cách; chọn một bộ hai quyển
+<span class="math inline">7\times6=42</span> cách. - Question 2: <span
+class="math inline">8\times5\times6=240</span> bữa. - Question 3: <span
+class="math inline">9\times9\times8=648</span> số. - Question 4: <span
+class="math inline">26\times25\times10\times10=65000</span> mã. -
+Question 5: hàng chục <span class="math inline">9</span> cách, hàng đơn
+vị chẵn <span class="math inline">5</span> cách (<span
+class="math inline">0,2,4,6,8</span>), tổng <span
+class="math inline">9\times5=45</span> số. - Question 6: <span
+class="math inline">4\times3=12</span> tuyến đường; sơ đồ cây trường hợp
+nhỏ kiểm chứng nguyên lí nhân các công đoạn.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-A; 2: <span
+class="math inline">12</span> cách vì chọn áo rồi chọn quần là hai công
+đoạn liên tiếp; 3: <span class="math inline">12</span>. Tiết 2: 1-B
+(<span class="math inline">9\times9=81</span>); 2: vì chữ số đơn vị chịu
+điều kiện chẵn và trường hợp bằng <span class="math inline">0</span> ảnh
+hưởng số cách chọn hàng trăm; 3: The first digit cannot be zero.</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu chấm theo ý: xác định đúng
+cấu trúc cộng hay nhân, ghi số cách từng công đoạn hoặc từng trường hợp,
+kết quả đúng. Câu chia trường hợp phải thể hiện các trường hợp rời nhau
+và phủ hết; thiếu giải thích cấu trúc chỉ đạt mức đạt. Lỗi chính tả,
+phát âm tiếng Anh nhỏ không trừ điểm toán; chỉ ghi nhận ở cột ngôn ngữ
+của rubric. HS viết lập luận bằng tiếng Việt vẫn được điểm toán đầy đủ
+nếu đúng, phần thuật ngữ tiếng Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Phân biệt chắc cộng và nhân, đếm có điều kiện và chia trường hợp
+không trùng, không sót</td>
+<td>Đúng phần lớn, còn một lỗi điều kiện như quên chữ số đầu khác <span
+class="math inline">0</span></td>
+<td>Cộng khi phải nhân hoặc ngược lại, trường hợp đếm trùng</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm chứng bằng công cụ số được phép, giải thích được kết quả,
+không chia sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở bảng tính, liệt kê các
+cặp lựa chọn của ví dụ trang phục <span class="math inline">3</span> áo,
+<span class="math inline">4</span> quần thành <span
+class="math inline">12</span> dòng và yêu cầu HS dự đoán số dòng trước
+khi hiện. Sau đó thay số liệu lớn hơn để HS thấy liệt kê không khả thi,
+cần quy tắc nhân. Chỉ GV thao tác trên máy chiếu; HS quan sát, dự đoán,
+không nhập thông tin cá nhân. Nếu không có thiết bị, thay bằng sơ đồ cây
+vẽ trên bảng.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 10, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương VIII. Đại số tổ hợp, Bài 23.
+Quy tắc đếm. - Công văn 5512/BGDĐT-GDTrH về xây dựng kế hoạch bài dạy,
+Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về khung năng lực số của người
+học. - Chương trình giáo dục phổ thông môn Toán (yêu cầu cần đạt tương
+ứng với bài học).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai23-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai23-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=10">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 10 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

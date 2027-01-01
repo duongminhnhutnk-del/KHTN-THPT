@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 24. Hoán vị, chỉnh hợp và tổ hợp — KHBD song ngữ Mức 2 Toán 10</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 10 Bài 24. Hoán vị, chỉnh hợp và tổ hợp (Permutations, Arrangements and Combinations): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=10">Danh mục KHBD song ngữ</a> · Toán 10</p>
+<h1>Bài 24. Hoán vị, chỉnh hợp và tổ hợp</h1>
+<p class="en">Lesson 24. Permutations, Arrangements and Combinations — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai24-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai24-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=10">← Các bài Toán 10</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 24. HOÁN VỊ, CHỈNH HỢP VÀ TỔ HỢP</strong> <em>(Lesson 24.
+Permutations and Combinations)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+10 · <strong>Thời lượng:</strong> 3 tiết (3 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 10,
+tập 2), Chương VIII. Đại số tổ hợp. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ các tiết:</strong> Tiết 1 — giai thừa và hoán vị.
+Tiết 2 — chỉnh hợp: chọn và sắp xếp. Tiết 3 — tổ hợp, phân biệt ba khái
+niệm và đếm có điều kiện.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh. GV không trừ điểm toán vì lỗi phát âm hoặc lỗi tiếng Anh
+nhỏ không làm đổi nghĩa toán học.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Hiểu giai thừa <span class="math inline">n!=1\cdot2\cdots
+n</span>, quy ước <span class="math inline">0!=1</span> và hoán vị <span
+class="math inline">P_n=n!</span> là số cách xếp thứ tự <span
+class="math inline">n</span> phần tử phân biệt.<br>• Hiểu chỉnh hợp
+<span class="math inline">A_n^k=\dfrac{n!}{(n-k)!}</span> là số cách
+chọn <span class="math inline">k</span> phần tử từ <span
+class="math inline">n</span> phần tử rồi sắp xếp thứ tự, với <span
+class="math inline">1\le k\le n</span>.<br>• Hiểu tổ hợp <span
+class="math inline">C_n^k=\dfrac{n!}{k!(n-k)!}</span> là số cách chọn
+<span class="math inline">k</span> phần tử từ <span
+class="math inline">n</span> phần tử không xét thứ tự.<br>• Nắm tính
+chất <span class="math inline">C_n^k=C_n^{n-k}</span> và <span
+class="math inline">C_n^k=C_{n-1}^{k-1}+C_{n-1}^{k}</span>; quan hệ
+<span class="math inline">A_n^k=k!\,C_n^k</span>.<br>• Phân biệt hoán
+vị, chỉnh hợp, tổ hợp theo hai câu hỏi: có dùng hết phần tử không, thứ
+tự có quan trọng không; đếm có điều kiện bằng chia trường hợp và phần
+bù.</td>
+<td>• Understand factorial <span class="math inline">n!=1\cdot2\cdots
+n</span>, <span class="math inline">0!=1</span> and permutations <span
+class="math inline">P_n=n!</span>.<br>• Understand arrangements <span
+class="math inline">A_n^k=\dfrac{n!}{(n-k)!}</span>: choose <span
+class="math inline">k</span> of <span class="math inline">n</span> and
+order them.<br>• Understand combinations <span
+class="math inline">C_n^k=\dfrac{n!}{k!(n-k)!}</span>: choose <span
+class="math inline">k</span> of <span class="math inline">n</span> with
+no order.<br>• Use <span class="math inline">C_n^k=C_n^{n-k}</span>,
+<span class="math inline">C_n^k=C_{n-1}^{k-1}+C_{n-1}^{k}</span> and
+<span class="math inline">A_n^k=k!\,C_n^k</span>.<br>• Distinguish the
+three concepts and count with conditions using cases and
+complements.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: suy ra công thức chỉnh hợp, tổ hợp từ
+quy tắc nhân và việc chia cho số cách sắp xếp trùng.<br>• Mô hình hóa
+toán học: mô tả xếp hàng, phân công nhiệm vụ, chọn đội bằng hoán vị,
+chỉnh hợp, tổ hợp.<br>• Giải quyết vấn đề toán học: nhận diện đúng mô
+hình, xử lí điều kiện ít nhất một bằng phần bù.<br>• Giao tiếp toán học:
+trình bày bằng tiếng Việt kèm thuật ngữ permutation, arrangement,
+combination, order matters.<br>• Sử dụng công cụ, phương tiện học toán:
+dùng máy tính cầm tay tính giai thừa, chỉnh hợp, tổ hợp và kiểm chứng
+bằng tính tay trường hợp nhỏ.</td>
+<td>• Mathematical thinking and reasoning: derive the formulas from the
+multiplication rule.<br>• Mathematical modelling: model queues, duty
+assignments and team selection.<br>• Problem solving: choose the right
+model; use complements for at least one.<br>• Mathematical
+communication: explain in Vietnamese with permutation, arrangement,
+combination, order matters.<br>• Using mathematical tools: compute
+factorials and combinations with a calculator and check small cases by
+hand.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, đối
+chiếu đáp án và tự kiểm tra bằng exit ticket cuối mỗi tiết.<br>• Giao
+tiếp và hợp tác: thảo luận theo cặp hoặc nhóm nhỏ với vai rõ ràng —
+người đọc đề tiếng Anh, người lập luận tiếng Việt, người trình bày và
+người kiểm tra.<br>• Giải quyết vấn đề và sáng tạo: tự đặt ba tình huống
+đếm tương ứng hoán vị, chỉnh hợp, tổ hợp và trao đổi với cặp khác để
+nhận diện mô hình.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term
+cards, check answers and use the exit ticket.<br>• Communication and
+collaboration: work in pairs or small groups with clear roles — reader,
+reasoner, presenter and checker.<br>• Problem solving and creativity:
+create three situations for permutation, arrangement and combination,
+then exchange and identify the models.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: trình bày đúng kết quả tính toán, ghi rõ bước suy
+luận, không sửa số liệu để ép ra đáp số đẹp.<br>• Trách nhiệm: hoàn
+thành phiếu học tập, nộp exit ticket đúng thời gian, giữ vai trò đã phân
+công trong nhóm.<br>• Chăm chỉ: luyện đọc thuật ngữ, mẫu câu tiếng Anh
+và làm bài tập về nhà theo hướng dẫn.</td>
+<td>• Honesty: show the real calculation and reasoning; do not change
+the data to force a nice answer.<br>• Responsibility: finish the
+worksheet, hand in the exit ticket on time and keep your group
+role.<br>• Diligence: practise the English terms and sentence frames and
+complete the homework.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: factorial, permutation,
+arrangement, combination, order, arrange, choose / select, committee,
+distinct, complement. Mẫu câu: “Order matters.”; “Order does not
+matter.”; “There are <span class="math inline">P_n=n!</span>
+permutations.”; “Choose <span class="math inline">k</span> from <span
+class="math inline">n</span>: <span
+class="math inline">C_n^k</span>.”.</td>
+<td>Students read, write and use 10 key terms: factorial, permutation,
+arrangement, combination, order, arrange, choose / select, committee,
+distinct, complement, and use the sentence frames listed in the
+Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng máy tính cầm tay hoặc bảng
+tính tính và so sánh <span class="math inline">P_n</span>, <span
+class="math inline">A_n^k</span>, <span class="math inline">C_n^k</span>
+khi <span class="math inline">n</span> tăng.<br>• Sáng tạo nội dung số:
+lập bảng so sánh ba khái niệm kèm ví dụ song ngữ trong sản phẩm
+nhóm.<br>• An toàn: không chia sẻ họ tên đầy đủ, số điện thoại, địa chỉ,
+ảnh cá nhân lên các trang công cộng; chỉ dùng tài khoản học tập do nhà
+trường cấp. GV không thu thập dữ liệu cá nhân của HS trong bài học này;
+HS làm bài trên giấy vẫn đạt mục tiêu toán và ngôn ngữ, phần năng lực số
+ghi “chưa quan sát được”.</td>
+<td>• Information and data literacy: compare <span
+class="math inline">P_n</span>, <span class="math inline">A_n^k</span>,
+<span class="math inline">C_n^k</span> as <span
+class="math inline">n</span> grows with a calculator or
+spreadsheet.<br>• Digital content creation: make a bilingual comparison
+table with examples.<br>• Safety: do not share full names, phone
+numbers, addresses or personal photos on public sites. No personal data
+is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 10 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, ví dụ và đáp án ngắn bằng tiếng Anh; phiếu học
+tập song ngữ in sẵn (Phụ lục 2) và exit ticket; thẻ tên, thẻ chữ cái,
+bảng phụ ba khái niệm; máy chiếu, máy tính và đồng hồ bấm giờ hiển thị
+trên màn hình để HS tự điều tiết thời gian thảo luận.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), máy tính cầm tay, thẻ chữ cái tự làm, máy tính cầm tay; phiếu học
+tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu bảng tính tính <span class="math inline">n!</span> với
+<span class="math inline">n</span> từ <span class="math inline">1</span>
+đến <span class="math inline">10</span> để HS thấy giai thừa tăng rất
+nhanh; HS dự đoán trước, quan sát và kết luận, không cần tài khoản. HS
+không cần tài khoản cá nhân, không đăng nhập trang lạ, không gửi dữ liệu
+cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV viết Terminology Box, công thức và ví dụ lên
+bảng theo đúng cột phải của các bảng tổ chức thực hiện; xếp thẻ chữ cái
+trực tiếp trên bàn, liệt kê trường hợp nhỏ bằng tay; phiếu học tập và
+exit ticket vẫn dùng bản giấy như bình thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong các tiết
+của bài; mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận
+tiếng Việt, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng
+Anh nhỏ không làm mất điểm toán; điều quan trọng là lập luận đúng, tính
+toán kiểm chứng được và dùng đúng thuật ngữ trọng tâm.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Xếp ba bạn thành hàng: liệt kê</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Giai thừa; 2B. Hoán vị và bài toán xếp thứ tự</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tính giai thừa, xếp thứ tự có điều kiện</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Xếp lịch trực, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Chọn đội trưởng và đội phó: thứ tự có quan trọng không</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Định nghĩa và công thức chỉnh hợp; 2B. Bài toán phân công, xếp
+chỗ một phần</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tính chỉnh hợp và nhận diện mô hình</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Phân công ban cán sự, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Chọn đội ba người: thứ tự có quan trọng không</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Tổ hợp và tính chất; 2B. Bảng phân biệt hoán vị, chỉnh hợp, tổ
+hợp</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Chọn nhóm có điều kiện, phần bù ít nhất một</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Chọn đội thi đấu, exit ticket, tổng kết bài</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết bằng <span class="math inline">45</span> phút; thời
+lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của hoạt
+động đó. GV linh hoạt chuyển tối đa <span class="math inline">2</span>
+phút giữa Hoạt động 2 và Hoạt động 3 nếu lớp cần thêm thời gian thảo
+luận, nhưng giữ nguyên exit ticket ở cuối tiết.</p>
+<h3
+id="tiết-1-period-1-giai-thừa-và-hoán-vị-factorial-and-permutations">TIẾT
+1 (Period 1): Giai thừa và hoán vị (Factorial and permutations)</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS liệt kê các cách xếp thứ tự và dự
+đoán quy luật nhân.</p>
+<p><strong>b) Nội dung:</strong> Ba bạn An, Bình, Chi xếp thành một hàng
+ngang chụp ảnh. Có bao nhiêu cách xếp? HS liệt kê bằng kí hiệu <span
+class="math inline">A</span>, <span class="math inline">B</span>, <span
+class="math inline">C</span>. Nếu thêm bạn thứ tư thì số cách thay đổi
+thế nào?</p>
+<p><strong>c) Sản phẩm:</strong> HS liệt kê <span
+class="math inline">6</span> cách: <span class="math inline">ABC</span>,
+<span class="math inline">ACB</span>, <span
+class="math inline">BAC</span>, <span class="math inline">BCA</span>,
+<span class="math inline">CAB</span>, <span
+class="math inline">CBA</span>; dự đoán bốn bạn có <span
+class="math inline">24</span> cách.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “List all the orders of three students.” <em>ICQs:</em>
+“Does <span class="math inline">ABC</span> differ from <span
+class="math inline">ACB</span>?” (HS: có, thứ tự khác nhau.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS liệt kê
+theo cặp, sắp xếp hệ thống theo bạn đứng đầu để không sót, không
+trùng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo <span class="math inline">6</span> cách; GV hỏi cách tính nhanh với
+<span class="math inline">5</span>, <span class="math inline">10</span>
+bạn.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+giai thừa và hoán vị là công cụ đếm xếp thứ tự toàn bộ phần tử.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> order /ˈɔːdə(r)/ — thứ tự; arrange
+— sắp xếp; distinct — phân biệt.</p>
+<p><strong>Warm-up:</strong> Orders of <span
+class="math inline">A</span>, <span class="math inline">B</span>, <span
+class="math inline">C</span>: <span class="math inline">ABC</span>,
+<span class="math inline">ACB</span>, <span
+class="math inline">BAC</span>, <span class="math inline">BCA</span>,
+<span class="math inline">CAB</span>, <span
+class="math inline">CBA</span> — <span class="math inline">6</span>
+orders.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính được giai thừa, nêu <span
+class="math inline">P_n=n!</span>, giải bài toán xếp thứ tự toàn bộ phần
+tử kể cả điều kiện hai phần tử kề nhau hoặc không kề nhau ở mức đơn
+giản.</p>
+<p><strong>b) Nội dung:</strong> 2A. Giai thừa <span
+class="math inline">n!=1\cdot2\cdots n</span>, <span
+class="math inline">0!=1</span>; tính <span
+class="math inline">4!=24</span>, <span
+class="math inline">5!=120</span>, rút gọn <span
+class="math inline">\dfrac{7!}{5!}=42</span>. 2B. Hoán vị của <span
+class="math inline">n</span> phần tử phân biệt: <span
+class="math inline">P_n=n!</span> theo quy tắc nhân (<span
+class="math inline">n</span> cách chọn vị trí đầu, <span
+class="math inline">n-1</span> cách vị trí tiếp theo…). Ví dụ xếp <span
+class="math inline">5</span> quyển sách khác nhau lên kệ: <span
+class="math inline">5!=120</span> cách. Xếp <span
+class="math inline">5</span> bạn thành hàng sao cho hai bạn An, Bình
+luôn kề nhau: coi hai bạn là một khối, xếp <span
+class="math inline">4</span> đối tượng có <span
+class="math inline">4!</span> cách, trong khối có <span
+class="math inline">2!</span> cách, tổng <span
+class="math inline">48</span> cách.</p>
+<figure>
+<img alt="Hình 1. Xếp thứ tự và chọn nhóm (arrangement and selection)" src="data:image/png;base64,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8+bNovHl+fPnAwIClA/T6biK1r17999///3QoUPKrg3nz58vUsyQkJB8fxseHi53NvvBBx9o9JGpcfjRppwg3+RVOYFhSduOHTvk9gYhISEaj6sr94YFPaopWkYXRMxE4xxauXVv27ZN4+CkDHuNE0IXFxfRUPjatWvKg7rytovuhTdyxRlTcHFC0q5du9dff93T01PjFqH+jC+FyIR09L5bo0YN0VzkxYsX77//vnYWGx4eLjocUb4Szc/Pz8/PT/y2U6dO27dv1wjUiIiINm3aJCYmKl+fo//i6WbMwhtfycYUv6D3WomWvsrLn/qc2BscrkaGmZ4brP57wqLdVRq8I9KnaMoJNAJbnsCYCDF+6zD2HMLMRLjk+8JvYcKECeJKoT6z7dChgyjU4MGDC5pM2Tb2888/1zHDn376SVlRx48f15ggKytr3rx54nBrb28/d+5cHTNUvnnd2dk537ezK4WEhIiwdnZ2zvetjvLrwDdt2lS5cuUmTZrcunWraNeCFTl//rzyOrGXl9e6deu032IuS01N/eyzz0qXLu3l5XXmzBntCf7880/RuGflypUaYzMyMuQdd8uWLZ8+faoxdubMmcqbAtozVx4V8l2tygsJa9eu1RirfCRr5syZ2j+/evWqHOdffvml9ljlLfLp06fnWz9i76/9kni5+CIy+/btqxylbNRlb2+/cOHCtLS0u3fvrl+/vmnTpp06dRL3qkaPHq1SqSIiIiIjI+Xfips75cuXv3nzpryJ9e7de+vWrfovvDErzpiCy5Rv+mratKnBwWxkKcTpsZ+fn45/efTokbKxTYcOHaKjo+VReXl569evd3d3F5dDSpQoMWvWrF9//TU2NlZe0Ronk/Xr1x8/fvz8+fMnTJgg3wWrWLFiTEyMwYunmzELb3wlG1Z8+QnIAwcOaBdHvqrUtWvXQlWCkeFqZJjps8HqZrpdpTE7In2KprwT/cMPP2hPYPAGUiRbh8EsNCOcP3++qMfff//9pfOMiYkRpzvyda9//vkn3ymVN+x11PipU6c0uizy8vJavHjxvn37QkNDP/vssyFDhijzj44dOxb0j8L+/fuVM9y3b99Ly7V7925lk9h27dr9/PPPERER165dO3PmzM6dOz/66KMqVarIz+u8ePGiyPNy6/LgwYPx48cr+wavUqXKiBEjVq5cuWvXrgMHDvz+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">
+<figcaption>
+Hình 1. Xếp thứ tự và chọn nhóm (arrangement and selection)
+</figcaption>
+</figure>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa song ngữ; tính đúng
+<span class="math inline">5!=120</span>, <span
+class="math inline">\dfrac{7!}{5!}=42</span> và bài toán kề nhau <span
+class="math inline">48</span> cách kèm giải thích khối.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giới
+thiệu kí hiệu giai thừa, lệnh: “Compute <span
+class="math inline">4!</span> and <span class="math inline">5!</span>.”
+<em>ICQs:</em> “Is <span class="math inline">0!</span> equal to <span
+class="math inline">0</span> or <span class="math inline">1</span>?”
+(HS: quy ước bằng <span class="math inline">1</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (11 phút).</strong> GV giảng 2A
+trong 5 phút, HS tính nhanh và rút gọn giai thừa. HS làm 2B theo cặp
+trong 6 phút: suy ra <span class="math inline">P_5</span> bằng quy tắc
+nhân trước khi dùng công thức, rồi thử bài toán hai bạn kề nhau bằng
+phương pháp khối; GV gợi ý khi bí.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (4 phút).</strong> Hai cặp báo
+cáo; lớp kiểm tra vì sao nhân thêm <span class="math inline">2!</span>
+trong khối và điều kiện phần tử phải phân biệt.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+giai thừa, hoán vị; HS đọc factorial, permutation và mẫu câu Order
+matters.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> factorial /fækˈtɔːriəl/ — giai
+thừa; permutation /ˌpɜːmjʊˈteɪʃn/ — hoán vị.</p>
+<p><strong>Factorial:</strong> <span
+class="math inline">n!=1\cdot2\cdots n</span>, <span
+class="math inline">0!=1</span>. Examples: <span
+class="math inline">4!=24</span>, <span
+class="math inline">5!=120</span>, <span
+class="math inline">\dfrac{7!}{5!}=6\cdot7=42</span>.</p>
+<p><strong>Permutation:</strong> <span class="math inline">P_n=n!</span>
+orders of <span class="math inline">n</span> distinct objects. Five
+different books: <span class="math inline">5!=120</span> orders. Two
+students always together: <span
+class="math inline">4!\cdot2!=48</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tính, rút gọn giai thừa và xếp
+thứ tự toàn bộ phần tử với điều kiện đơn giản.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: tính <span
+class="math inline">\dfrac{8!}{6!}</span> và <span
+class="math inline">\dfrac{10!}{7!\,3!}</span>. Bài 2: xếp <span
+class="math inline">6</span> bạn thành hàng ngang, có bao nhiêu cách?
+Nếu hai bạn đầu hàng và cuối hàng đã cố định vị trí thì còn bao nhiêu
+cách? Bài 3: xếp <span class="math inline">4</span> quyển sách Toán và
+<span class="math inline">3</span> quyển sách Văn khác nhau lên kệ sao
+cho sách cùng môn kề nhau. Câu mở rộng: xếp <span
+class="math inline">5</span> bạn thành hàng sao cho An không đứng đầu
+hàng.</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: <span
+class="math inline">56</span> và <span class="math inline">120</span>.
+Bài 2: <span class="math inline">6!=720</span> cách; cố định hai đầu còn
+<span class="math inline">4!=24</span> cách. Bài 3: hai khối môn học xếp
+<span class="math inline">2!</span> cách, trong khối <span
+class="math inline">4!</span> và <span class="math inline">3!</span>
+cách, tổng <span class="math inline">2!\cdot4!\cdot3!=288</span> cách.
+Mở rộng: <span class="math inline">5!-4!=96</span> cách.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh: “Simplify factorials before computing.” <em>ICQs:</em> “Do you
+expand <span class="math inline">10!</span> fully?” (HS: không, rút gọn
+trước.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc Bài 3 có ba lớp nhân: xếp khối, xếp trong từng khối; cặp
+nhanh làm câu mở rộng bằng phần bù.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày; lớp đối chiếu, sửa lỗi quên nhân hoán vị trong khối.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống:
+hoán vị dùng khi xếp thứ tự toàn bộ phần tử phân biệt; điều kiện kề nhau
+dùng phương pháp khối, điều kiện phủ định dùng phần bù.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><span class="math inline">\dfrac{8!}{6!}=56</span>; <span
+class="math inline">\dfrac{10!}{7!\,3!}=120</span>.</li>
+<li>Six students: <span class="math inline">6!=720</span>. Fixed ends:
+<span class="math inline">4!=24</span>.</li>
+<li>Books by subject together: <span
+class="math inline">2!\cdot4!\cdot3!=288</span>.</li>
+</ol>
+<p><strong>Extension:</strong> An not first: <span
+class="math inline">5!-4!=96</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng hoán vị vào xếp thứ tự công
+việc và tự đánh giá qua exit ticket Tiết 1.</p>
+<p><strong>b) Nội dung:</strong> Một tổ có <span
+class="math inline">5</span> bạn, mỗi bạn trực một ngày từ thứ Hai đến
+thứ Sáu, mỗi ngày một bạn. Có bao nhiêu cách phân lịch? Nếu bạn An chỉ
+trực được thứ Hai hoặc thứ Sáu thì còn bao nhiêu cách? Exit ticket Tiết
+1 ở Phụ lục 2. Bài về nhà: phiếu học tập câu 1–2.</p>
+<p><strong>c) Sản phẩm:</strong> Phân lịch tùy ý: <span
+class="math inline">5!=120</span> cách. An ở một trong hai ngày biên:
+<span class="math inline">2\cdot4!=48</span> cách. Mỗi HS nộp exit
+ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Arrange the duty schedule.” <em>ICQs:</em> “Does each
+student take exactly one day?” (HS: đúng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp, chọn vị trí cho An trước rồi xếp bốn bạn còn lại.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt chiến lược chọn phần tử bị ràng buộc trước, phát exit
+ticket.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học chỉnh hợp khi chỉ chọn một phần
+rồi sắp xếp.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Five students, five duty days: <span
+class="math inline">5!=120</span> schedules.</p>
+<p>An on Monday or Friday only: <span
+class="math inline">2\cdot4!=48</span> schedules.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–2.</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-chỉnh-hợp-arrangements">TIẾT 2 (Period 2): Chỉnh
+hợp (Arrangements)</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS phân biệt chọn có thứ tự với xếp
+toàn bộ và dự đoán mô hình mới.</p>
+<p><strong>b) Nội dung:</strong> Từ <span class="math inline">7</span>
+bạn, chọn một bạn làm đội trưởng và một bạn khác làm đội phó. Chọn An
+làm trưởng, Bình làm phó có khác chọn Bình làm trưởng, An làm phó không?
+Có bao nhiêu cách chọn? So sánh với hoán vị <span
+class="math inline">7!</span> của Tiết 1.</p>
+<p><strong>c) Sản phẩm:</strong> HS kết luận thứ tự, vai trò quan trọng;
+số cách <span class="math inline">7\times6=42</span>, ít hơn hẳn <span
+class="math inline">7!=5040</span> vì chỉ chọn <span
+class="math inline">2</span> trong <span class="math inline">7</span>
+bạn.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Leader and deputy: does order matter?” <em>ICQs:</em> “Are
+the two roles the same?” (HS: khác nhau.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, đếm theo công đoạn chọn trưởng trước, phó sau.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo <span class="math inline">42</span> cách; GV dẫn dắt tên gọi chỉnh
+hợp.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+mục tiêu tiết: chỉnh hợp là chọn một phần rồi sắp xếp thứ tự.</p>
+</div>
+<div>
+<p><strong>Warm-up:</strong> Choose a leader and a deputy from <span
+class="math inline">7</span> students: <span
+class="math inline">7\times6=42</span> ways. Order matters because the
+roles are different.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được <span
+class="math inline">A_n^k=\dfrac{n!}{(n-k)!}</span>, tính chỉnh hợp và
+giải bài toán phân công nhiệm vụ khác nhau, xếp chỗ một phần.</p>
+<p><strong>b) Nội dung:</strong> 2A. Chỉnh hợp chập <span
+class="math inline">k</span> của <span class="math inline">n</span> phần
+tử: chọn <span class="math inline">k</span> phần tử phân biệt từ <span
+class="math inline">n</span> phần tử và sắp xếp thứ tự; theo quy tắc
+nhân <span
+class="math inline">A_n^k=n(n-1)\cdots(n-k+1)=\dfrac{n!}{(n-k)!}</span>.
+Ví dụ <span class="math inline">A_7^3=7\cdot6\cdot5=210</span>, <span
+class="math inline">A_6^2=30</span>. Trường hợp đặc biệt <span
+class="math inline">A_n^n=P_n=n!</span>, <span
+class="math inline">A_n^1=n</span>. 2B. Phân công <span
+class="math inline">3</span> nhiệm vụ khác nhau cho <span
+class="math inline">3</span> trong <span class="math inline">8</span>
+bạn: <span class="math inline">A_8^3=336</span> cách. Xếp <span
+class="math inline">4</span> bạn vào <span class="math inline">4</span>
+trong <span class="math inline">6</span> ghế trống thành hàng: <span
+class="math inline">A_6^4=360</span> cách. Nhấn mạnh dấu hiệu: nhiệm vụ,
+vị trí, giải thưởng khác nhau thì thứ tự quan trọng.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi công thức song ngữ; tính đúng
+<span class="math inline">A_7^3=210</span>, <span
+class="math inline">A_8^3=336</span>, <span
+class="math inline">A_6^4=360</span> và giải thích vai trò thứ tự.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giới
+thiệu định nghĩa, lệnh: “Choose and order <span
+class="math inline">k</span> from <span class="math inline">n</span>.”
+<em>ICQs:</em> “How many factors are in <span
+class="math inline">A_7^3</span>?” (HS: ba thừa số <span
+class="math inline">7</span>, <span class="math inline">6</span>, <span
+class="math inline">5</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (11 phút).</strong> GV giảng 2A
+trong 5 phút, suy ra công thức từ quy tắc nhân và liên hệ hoán vị. HS
+làm 2B theo cặp trong 6 phút, tự nhận diện mô hình trước khi tính; GV
+nhắc kiểm tra điều kiện <span class="math inline">k\le n</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (4 phút).</strong> Hai cặp báo
+cáo; lớp chất vấn vì sao phân công nhiệm vụ khác nhau không phải tổ
+hợp.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+chỉnh hợp; HS đọc arrangement và mẫu câu Choose and order.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> arrangement /əˈreɪndʒmənt/ — chỉnh
+hợp; role — vai trò, nhiệm vụ.</p>
+<p><strong>Definition:</strong> <span
+class="math inline">A_n^k=n(n-1)\cdots(n-k+1)=\dfrac{n!}{(n-k)!}</span>:
+choose <span class="math inline">k</span> of <span
+class="math inline">n</span> distinct objects and order them.</p>
+<p><strong>Examples:</strong> <span
+class="math inline">A_7^3=7\cdot6\cdot5=210</span>; three different
+duties for <span class="math inline">8</span> students: <span
+class="math inline">A_8^3=336</span>; seat <span
+class="math inline">4</span> students in <span
+class="math inline">6</span> chairs: <span
+class="math inline">A_6^4=360</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tính chỉnh hợp, giải phương
+trình đơn giản và nhận diện tình huống chỉnh hợp.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: tính <span
+class="math inline">A_9^2</span>, <span
+class="math inline">A_{10}^3</span>. Bài 2: từ <span
+class="math inline">9</span> vận động viên, trao huy chương vàng, bạc,
+đồng cho ba người khác nhau, có bao nhiêu cách trao? Bài 3: tìm <span
+class="math inline">n</span> biết <span
+class="math inline">A_n^2=72</span>. Câu mở rộng: mã gồm ba chữ số khác
+nhau lập từ các chữ số <span class="math inline">1</span> đến <span
+class="math inline">9</span>, có bao nhiêu mã? Liên hệ với chỉnh
+hợp.</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: <span
+class="math inline">72</span> và <span class="math inline">720</span>.
+Bài 2: <span class="math inline">A_9^3=504</span> cách. Bài 3: <span
+class="math inline">n(n-1)=72</span> nên <span
+class="math inline">n=9</span> (loại nghiệm âm). Mở rộng: <span
+class="math inline">A_9^3=504</span> mã.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh: “Identify the model before computing.” <em>ICQs:</em> “Do gold,
+silver and bronze differ?” (HS: khác nhau nên thứ tự quan trọng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV hỗ trợ Bài 3 lập phương trình bậc hai và loại nghiệm không thỏa
+điều kiện; cặp nhanh liên hệ mã số với chỉnh hợp.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày; lớp đối chiếu, sửa lỗi dùng <span class="math inline">P_n</span>
+khi chỉ chọn một phần.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+dấu hiệu chỉnh hợp: chọn một phần, vị trí hoặc vai trò khác nhau.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><span class="math inline">A_9^2=72</span>; <span
+class="math inline">A_{10}^3=720</span>.</li>
+<li>Gold, silver, bronze from <span class="math inline">9</span>
+athletes: <span class="math inline">A_9^3=504</span>.</li>
+<li><span class="math inline">A_n^2=n(n-1)=72</span>, so <span
+class="math inline">n=9</span>.</li>
+</ol>
+<p><strong>Extension:</strong> Three different digits from <span
+class="math inline">1</span> to <span class="math inline">9</span>:
+<span class="math inline">A_9^3=504</span> codes.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng chỉnh hợp vào phân công vai
+trò và tự đánh giá qua exit ticket Tiết 2.</p>
+<p><strong>b) Nội dung:</strong> Lớp chọn từ <span
+class="math inline">10</span> ứng viên một lớp trưởng, một lớp phó học
+tập, một lớp phó lao động, mỗi người một chức vụ. Có bao nhiêu cách
+chọn? Nếu một ứng viên nhất định phải giữ một trong ba chức vụ thì còn
+bao nhiêu cách? Exit ticket Tiết 2 ở Phụ lục 2. Bài về nhà: phiếu học
+tập câu 3–4.</p>
+<p><strong>c) Sản phẩm:</strong> Chọn tùy ý: <span
+class="math inline">A_{10}^3=720</span> cách. Ứng viên cố định giữ một
+chức vụ: chọn chức vụ cho bạn đó <span class="math inline">3</span>
+cách, hai chức vụ còn lại <span class="math inline">A_9^2=72</span>
+cách, tổng <span class="math inline">216</span> cách. Mỗi HS nộp exit
+ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Three different roles from ten candidates.” <em>ICQs:</em>
+“Is this a permutation of all ten?” (HS: không, chỉ chọn ba người rồi
+phân vai.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp, xử lí điều kiện ứng viên cố định bằng cách chọn chức vụ trước.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt chiến lược phần tử bị ràng buộc, phát exit ticket.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 3 học tổ hợp khi thứ tự không quan
+trọng.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Three different class roles from <span
+class="math inline">10</span> candidates: <span
+class="math inline">A_{10}^3=720</span> ways.</p>
+<p>One fixed candidate must take a role: <span
+class="math inline">3\cdot A_9^2=216</span> ways.</p>
+<p><strong>Homework:</strong> Worksheet Questions 3–4.</p>
+</div>
+</div>
+<h3
+id="tiết-3-period-3-tổ-hợp-và-phân-biệt-ba-khái-niệm-combinations">TIẾT
+3 (Period 3): Tổ hợp và phân biệt ba khái niệm (Combinations)</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-2">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra chọn nhóm không xét thứ tự
+khác với phân công vai trò.</p>
+<p><strong>b) Nội dung:</strong> Từ <span class="math inline">10</span>
+bạn, chọn một đội <span class="math inline">3</span> bạn đi thi, không
+phân vai trò trong đội. Đội gồm An, Bình, Chi có khác đội gồm Chi, An,
+Bình không? So sánh với bài toán phân công ba nhiệm vụ khác nhau ở Tiết
+2 và dự đoán số cách sẽ lớn hơn hay nhỏ hơn <span
+class="math inline">A_{10}^3=720</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS kết luận hai cách liệt kê là cùng
+một đội; số cách nhỏ hơn <span class="math inline">720</span> vì mỗi đội
+bị đếm trùng nhiều lần theo thứ tự.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Choose a team of three. Does order matter?” <em>ICQs:</em>
+“Is <span class="math inline">\{A,B,C\}</span> the same team as <span
+class="math inline">\{C,A,B\}</span>?” (HS: cùng một đội.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, liệt kê các thứ tự của một đội cố định để thấy số lần đếm
+trùng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp chia
+sẻ; GV dẫn dắt phép chia cho <span class="math inline">3!</span> để khử
+trùng lặp.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tổ hợp và mục tiêu phân biệt chắc ba khái niệm cuối bài.</p>
+</div>
+<div>
+<p><strong>Warm-up:</strong> Choose a team of <span
+class="math inline">3</span> from <span class="math inline">10</span>
+students. <span class="math inline">\{A,B,C\}</span> and <span
+class="math inline">\{C,A,B\}</span> are the same team. Order does not
+matter.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-2">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được <span
+class="math inline">C_n^k=\dfrac{n!}{k!(n-k)!}</span>, tính tổ hợp, dùng
+tính chất đối xứng và Pascal, phân biệt ba khái niệm.</p>
+<p><strong>b) Nội dung:</strong> 2A. Tổ hợp chập <span
+class="math inline">k</span> của <span class="math inline">n</span> phần
+tử: chọn <span class="math inline">k</span> phần tử không xét thứ tự.
+Mỗi tổ hợp <span class="math inline">k</span> phần tử tạo <span
+class="math inline">k!</span> chỉnh hợp nên <span
+class="math inline">C_n^k=\dfrac{A_n^k}{k!}=\dfrac{n!}{k!(n-k)!}</span>.
+Ví dụ <span class="math inline">C_{10}^3=120</span>, <span
+class="math inline">C_8^2=28</span>. Tính chất <span
+class="math inline">C_n^k=C_n^{n-k}</span> (chọn <span
+class="math inline">k</span> phần tử tương đương bỏ <span
+class="math inline">n-k</span> phần tử), chẳng hạn <span
+class="math inline">C_{10}^8=C_{10}^2=45</span>; hệ thức Pascal <span
+class="math inline">C_n^k=C_{n-1}^{k-1}+C_{n-1}^{k}</span>. 2B. Bảng
+phân biệt theo hai câu hỏi: dùng hết phần tử không, thứ tự có quan trọng
+không. Ba tình huống cùng từ <span class="math inline">8</span> bạn: xếp
+cả <span class="math inline">8</span> bạn thành hàng <span
+class="math inline">8!</span>; phân công <span
+class="math inline">3</span> nhiệm vụ khác nhau <span
+class="math inline">A_8^3=336</span>; chọn đội <span
+class="math inline">3</span> bạn <span
+class="math inline">C_8^3=56</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi công thức song ngữ; tính đúng
+<span class="math inline">C_{10}^3=120</span>, <span
+class="math inline">C_{10}^8=45</span> và phân loại đúng ba tình huống
+từ <span class="math inline">8</span> bạn.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giới
+thiệu định nghĩa, lệnh: “Choose <span class="math inline">k</span> from
+<span class="math inline">n</span>, order does not matter.”
+<em>ICQs:</em> “Why do we divide by <span
+class="math inline">k!</span>?” (HS: khử số thứ tự trùng của cùng một
+nhóm.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (11 phút).</strong> GV giảng 2A
+trong 6 phút, suy ra công thức từ chỉnh hợp và giới thiệu tính chất đối
+xứng. HS làm 2B theo cặp trong 5 phút: phân loại ba tình huống, tính kết
+quả và lập bảng phân biệt; GV quan sát, nhắc kiểm tra từ khóa đội, nhóm,
+ban không phân vai.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (4 phút).</strong> Hai cặp báo
+cáo; lớp chất vấn tình huống biên như chọn ban cán sự có chức vụ thì là
+chỉnh hợp, chọn ban không chức vụ thì là tổ hợp.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+tổ hợp và bảng phân biệt; HS đọc combination, committee và mẫu câu Order
+does not matter.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> combination /ˌkɒmbɪˈneɪʃn/ — tổ
+hợp; committee — ban, đội được chọn; complement — phần bù.</p>
+<p><strong>Definition:</strong> <span
+class="math inline">C_n^k=\dfrac{A_n^k}{k!}=\dfrac{n!}{k!(n-k)!}</span>:
+choose <span class="math inline">k</span> of <span
+class="math inline">n</span> with no order.</p>
+<p><strong>Examples:</strong> <span
+class="math inline">C_{10}^3=120</span>; <span
+class="math inline">C_{10}^8=C_{10}^2=45</span>.</p>
+<p><strong>Compare from <span class="math inline">8</span>
+students:</strong> arrange all <span class="math inline">8</span>: <span
+class="math inline">8!</span>; three different duties: <span
+class="math inline">A_8^3=336</span>; team of <span
+class="math inline">3</span>: <span
+class="math inline">C_8^3=56</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-2">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện chọn nhóm theo thành phần và
+dùng phần bù cho yêu cầu ít nhất một.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: một lớp có <span
+class="math inline">12</span> nam, <span class="math inline">10</span>
+nữ; chọn đội <span class="math inline">4</span> bạn gồm <span
+class="math inline">2</span> nam, <span class="math inline">2</span> nữ,
+có bao nhiêu cách? Bài 2: chọn <span class="math inline">3</span> bạn từ
+<span class="math inline">10</span> bạn sao cho có ít nhất một bạn nữ,
+biết trong <span class="math inline">10</span> bạn có <span
+class="math inline">4</span> nữ, <span class="math inline">6</span> nam.
+Bài 3: một đa giác lồi có <span class="math inline">8</span> đỉnh, có
+bao nhiêu đường chéo? Câu mở rộng: tính <span
+class="math inline">C_{12}^5</span> bằng tính chất đối xứng hoặc rút
+gọn.</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: <span
+class="math inline">C_{12}^2\cdot C_{10}^2=66\cdot45=2970</span> cách.
+Bài 2: tổng <span class="math inline">C_{10}^3=120</span> trừ chọn toàn
+nam <span class="math inline">C_6^3=20</span>, còn <span
+class="math inline">100</span> cách. Bài 3: <span
+class="math inline">C_8^2-8=28-8=20</span> đường chéo. Mở rộng: <span
+class="math inline">C_{12}^5=792</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh: “At least one: think about the complement.” <em>ICQs:</em> “What
+is the opposite of at least one girl?” (HS: không có bạn nữ nào.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc Bài 1 nhân hai tổ hợp vì chọn nam và chọn nữ là hai công
+đoạn, Bài 3 trừ các cạnh khỏi mọi cặp đỉnh; cặp nhanh tính câu mở
+rộng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày; lớp đối chiếu, sửa lỗi cộng thay vì nhân ở Bài 1.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống:
+chọn theo thành phần thì nhân các tổ hợp; ít nhất một thì dùng phần bù;
+mọi cặp đỉnh trừ cạnh cho đường chéo.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li>Team of <span class="math inline">2</span> boys and <span
+class="math inline">2</span> girls: <span
+class="math inline">C_{12}^2\cdot C_{10}^2=2970</span>.</li>
+<li>At least one girl: <span
+class="math inline">C_{10}^3-C_6^3=120-20=100</span>.</li>
+<li>Diagonals of an octagon: <span
+class="math inline">C_8^2-8=20</span>.</li>
+</ol>
+<p><strong>Extension:</strong> <span
+class="math inline">C_{12}^5=792</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-2">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng tổ hợp vào chọn đội có điều
+kiện và tổng kết ba tiết.</p>
+<p><strong>b) Nội dung:</strong> Một câu lạc bộ có <span
+class="math inline">9</span> thành viên, cần chọn đội <span
+class="math inline">5</span> người thi đấu, trong đó hai thành viên A và
+B không thể cùng tham gia vì trùng lịch. Có bao nhiêu cách chọn đội?
+Exit ticket Tiết 3 ở Phụ lục 2. Bài về nhà: hoàn thành phiếu học tập câu
+5–6, học toàn bộ thuật ngữ, đọc trước Bài 25. Nhị thức Newton.</p>
+<p><strong>c) Sản phẩm:</strong> Tổng số đội <span
+class="math inline">C_9^5=126</span>; đội chứa cả A và B: chọn thêm
+<span class="math inline">3</span> từ <span class="math inline">7</span>
+người còn lại, <span class="math inline">C_7^3=35</span> đội; số đội hợp
+lệ <span class="math inline">126-35=91</span> cách. Mỗi HS nộp exit
+ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Use the complement: teams with both A and B.”
+<em>ICQs:</em> “What do you subtract?” (HS: số đội chứa cả hai
+người.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp bằng phần bù hoặc chia trường hợp, kiểm chứng hai cách cho cùng kết
+quả nếu thời gian cho phép.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt tư duy phần bù, phát exit ticket.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, tổng kết bảng phân biệt ba khái niệm, giao bài về nhà và hướng
+chuẩn bị Bài 25.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Choose a team of <span
+class="math inline">5</span> from <span class="math inline">9</span>
+members; A and B cannot both play.</p>
+<p>Total <span class="math inline">C_9^5=126</span>; with both A and B:
+<span class="math inline">C_7^3=35</span>; valid teams: <span
+class="math inline">126-35=91</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 5–6; learn all terms
+in Appendix 1; read Lesson 25 in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>factorial</td>
+<td>/fækˈtɔːriəl/</td>
+<td>giai thừa</td>
+<td><span class="math inline">5!=120</span>.</td>
+</tr>
+<tr>
+<td>permutation</td>
+<td>/ˌpɜːmjʊˈteɪʃn/</td>
+<td>hoán vị</td>
+<td><span class="math inline">P_5=5!=120</span>.</td>
+</tr>
+<tr>
+<td>arrangement</td>
+<td>/əˈreɪndʒmənt/</td>
+<td>chỉnh hợp</td>
+<td><span class="math inline">A_7^3=210</span>.</td>
+</tr>
+<tr>
+<td>combination</td>
+<td>/ˌkɒmbɪˈneɪʃn/</td>
+<td>tổ hợp</td>
+<td><span class="math inline">C_{10}^3=120</span>.</td>
+</tr>
+<tr>
+<td>order</td>
+<td>/ˈɔːdə(r)/</td>
+<td>thứ tự</td>
+<td>Order matters here.</td>
+</tr>
+<tr>
+<td>arrange</td>
+<td>/əˈreɪndʒ/</td>
+<td>sắp xếp</td>
+<td>Arrange five students in a row.</td>
+</tr>
+<tr>
+<td>choose / select</td>
+<td>/tʃuːz/ — /sɪˈlekt/</td>
+<td>chọn</td>
+<td>Choose three students.</td>
+</tr>
+<tr>
+<td>committee</td>
+<td>/kəˈmɪti/</td>
+<td>ban, đội, nhóm được chọn</td>
+<td>Choose a committee of three.</td>
+</tr>
+<tr>
+<td>distinct</td>
+<td>/dɪˈstɪŋkt/</td>
+<td>phân biệt, khác nhau</td>
+<td>Five distinct books.</td>
+</tr>
+<tr>
+<td>complement</td>
+<td>/ˈkɒmplɪment/</td>
+<td>phần bù, biến cố đối trong đếm</td>
+<td>Use the complement.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Does order matter?” (Thứ tự có
+quan trọng không?); “Identify the model first.” (Nhận diện mô hình
+trước.); “Use the complement.” (Dùng phần bù.); “Hand in your exit
+ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 24. Hoán vị, chỉnh hợp và tổ hợp
+(Worksheet — Lesson 24. Permutations and Combinations).</strong> Họ tên
+HS: ………… Lớp: ………… <em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng
+Việt trong ngoặc. Trình bày lời giải có bước suy luận; có thể viết lập
+luận bằng tiếng Việt và dùng thuật ngữ tiếng Anh. (Instructions:
+questions in English, Vietnamese hints in brackets.)</em></p>
+<p><strong>Question 1.</strong> Compute <span
+class="math inline">\dfrac{9!}{7!}</span> and arrange <span
+class="math inline">7</span> different books on a shelf. How many orders
+are there? <em>(Tính và xếp sách.)</em></p>
+<p><strong>Question 2.</strong> Six students stand in a row. How many
+orders are there if two fixed students must stand next to each other?
+<em>(Hai bạn luôn kề nhau.)</em></p>
+<p><strong>Question 3.</strong> From <span class="math inline">12</span>
+students, choose a leader, a deputy and a secretary, all different
+students. How many ways are there? <em>(Phân công ba chức vụ khác
+nhau.)</em></p>
+<p><strong>Question 4.</strong> Compute <span
+class="math inline">A_{11}^3</span> and find <span
+class="math inline">n</span> such that <span
+class="math inline">A_n^2=110</span>. <em>(Tính chỉnh hợp và tìm <span
+class="math inline">n</span>.)</em></p>
+<p><strong>Question 5.</strong> A class has <span
+class="math inline">15</span> boys and <span
+class="math inline">13</span> girls. Choose a team of <span
+class="math inline">5</span> students with <span
+class="math inline">3</span> boys and <span class="math inline">2</span>
+girls. How many teams are there? <em>(Chọn đội theo thành
+phần.)</em></p>
+<p><strong>Question 6.</strong> From <span class="math inline">10</span>
+students including <span class="math inline">4</span> girls, choose a
+committee of <span class="math inline">4</span> with at least one girl.
+How many committees are there? <em>(Ít nhất một bạn nữ, dùng phần
+bù.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. <span class="math inline">P_5</span> bằng: A. <span
+class="math inline">25</span> B. <span class="math inline">60</span> C.
+<span class="math inline">120</span> D. <span
+class="math inline">720</span>. 2. Xếp <span
+class="math inline">4</span> quyển sách khác nhau lên kệ có bao nhiêu
+cách? Giải thích một dòng. 3. Complete the sentence: Order <span
+class="math inline">\ldots</span> in a permutation. <em>(Điền từ tiếng
+Anh.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. <span class="math inline">A_8^3</span> bằng: A. <span
+class="math inline">56</span> B. <span class="math inline">336</span> C.
+<span class="math inline">512</span> D. <span
+class="math inline">40320</span>. 2. Vì sao trao huy chương vàng, bạc,
+đồng là chỉnh hợp mà không phải tổ hợp? 3. Write in English: Thứ tự quan
+trọng. <em>(Viết câu tiếng Anh.)</em></p>
+<p><strong>Exit ticket — Tiết 3 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. <span class="math inline">C_{10}^3</span> bằng: A.
+<span class="math inline">720</span> B. <span
+class="math inline">120</span> C. <span class="math inline">30</span> D.
+<span class="math inline">1000</span>. 2. Nêu điểm khác nhau cơ bản giữa
+chỉnh hợp và tổ hợp. 3. Complete the sentence: Order does not <span
+class="math inline">\ldots</span> in a combination. <em>(Điền từ tiếng
+Anh.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: <span
+class="math inline">\dfrac{9!}{7!}=72</span>; xếp <span
+class="math inline">7</span> quyển sách có <span
+class="math inline">7!=5040</span> cách. - Question 2: coi hai bạn kề
+nhau là một khối: <span class="math inline">5!\cdot2!=240</span> cách. -
+Question 3: <span
+class="math inline">A_{12}^3=12\cdot11\cdot10=1320</span> cách. -
+Question 4: <span class="math inline">A_{11}^3=990</span>; <span
+class="math inline">n(n-1)=110</span> nên <span
+class="math inline">n=11</span>. - Question 5: <span
+class="math inline">C_{15}^3\cdot C_{13}^2=455\cdot78=35490</span> đội.
+- Question 6: tổng <span class="math inline">C_{10}^4=210</span> trừ
+chọn toàn nam <span class="math inline">C_6^4=15</span>, còn <span
+class="math inline">195</span> ban.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-C; 2: <span
+class="math inline">4!=24</span> cách vì xếp thứ tự toàn bộ bốn quyển
+sách phân biệt; 3: matters. Tiết 2: 1-B; 2: vì ba huy chương khác nhau
+nên đổi người nhận huy chương tạo kết quả khác; 3: Order matters. Tiết
+3: 1-B; 2: chỉnh hợp xét thứ tự, tổ hợp không xét thứ tự; 3: matter.</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu chấm theo ý: nhận diện đúng
+mô hình hoán vị, chỉnh hợp hay tổ hợp kèm lí do về thứ tự, viết đúng
+công thức và kết quả. Câu điều kiện phải thể hiện phương pháp khối, phần
+bù hoặc chia trường hợp; chỉ ghi đáp số không có mô hình đạt tối đa mức
+đạt. Lỗi chính tả, phát âm tiếng Anh nhỏ không trừ điểm toán; chỉ ghi
+nhận ở cột ngôn ngữ của rubric. HS viết lập luận bằng tiếng Việt vẫn
+được điểm toán đầy đủ nếu đúng, phần thuật ngữ tiếng Anh chấm riêng ở
+cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Phân biệt chắc ba khái niệm, tính đúng và xử lí điều kiện kề nhau,
+ít nhất một bằng khối hoặc phần bù</td>
+<td>Đúng phần lớn, còn một lỗi mô hình ở tình huống biên</td>
+<td>Dùng hoán vị cho mọi bài toán chọn, hoặc nhầm chỉnh hợp với tổ
+hợp</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm chứng bằng công cụ số được phép, giải thích được kết quả,
+không chia sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở bảng tính, lập cột
+<span class="math inline">n</span> từ <span class="math inline">1</span>
+đến <span class="math inline">10</span> và cột <span
+class="math inline">n!</span> để HS dự đoán độ lớn trước khi hiện kết
+quả; sau đó so sánh <span class="math inline">A_{10}^3</span> và <span
+class="math inline">C_{10}^3</span> để thấy vai trò của phép chia cho
+<span class="math inline">3!</span>. Chỉ GV thao tác trên máy chiếu; HS
+quan sát, dự đoán, không nhập thông tin cá nhân. Nếu không có thiết bị,
+thay bằng tính tay và máy tính cầm tay.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 10, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương VIII. Đại số tổ hợp, Bài 24.
+Hoán vị, chỉnh hợp và tổ hợp. - Công văn 5512/BGDĐT-GDTrH về xây dựng kế
+hoạch bài dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về khung năng lực
+số của người học. - Chương trình giáo dục phổ thông môn Toán (yêu cầu
+cần đạt tương ứng với bài học).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai24-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai24-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=10">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 10 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

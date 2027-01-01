@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 16. Hàm số bậc hai — KHBD song ngữ Mức 2 Toán 10</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 10 Bài 16. Hàm số bậc hai (Quadratic Functions): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=10">Danh mục KHBD song ngữ</a> · Toán 10</p>
+<h1>Bài 16. Hàm số bậc hai</h1>
+<p class="en">Lesson 16. Quadratic Functions — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai16-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai16-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=10">← Các bài Toán 10</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 16. HÀM SỐ BẬC HAI</strong> <em>(Lesson 16. Quadratic
+Functions)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+10 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 10,
+tập 1), Chương VI. Hàm số, đồ thị và ứng dụng. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — định nghĩa hàm số bậc
+hai, đồ thị parabol: đỉnh, trục đối xứng, hướng bề lõm, giao điểm với
+hai trục tọa độ. Tiết 2 — bảng biến thiên, tính đơn điệu, giá trị lớn
+nhất, nhỏ nhất trên <span class="math inline">\mathbb{R}</span> và trên
+một đoạn, xác định parabol, ứng dụng thực tiễn.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để HS nắm chắc bản chất toán học trước khi diễn đạt bằng
+tiếng Anh.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nhận biết hàm số bậc hai <span
+class="math inline">y=ax^2+bx+c</span> (<span
+class="math inline">a\ne0</span>), tập xác định <span
+class="math inline">\mathbb{R}</span>; viết dạng đỉnh <span
+class="math inline">y=a\left(x+\dfrac{b}{2a}\right)^2-\dfrac{\Delta}{4a}</span>.<br>•
+Xác định đỉnh <span
+class="math inline">I\left(-\dfrac{b}{2a};-\dfrac{\Delta}{4a}\right)</span>,
+trục đối xứng <span class="math inline">x=-\dfrac{b}{2a}</span>, hướng
+bề lõm theo dấu của <span class="math inline">a</span>, giao điểm với
+trục tung <span class="math inline">(0;c)</span> và với trục hoành qua
+nghiệm của <span class="math inline">ax^2+bx+c=0</span>.<br>• Lập bảng
+biến thiên, nêu khoảng đồng biến, nghịch biến; vẽ parabol qua đỉnh, trục
+đối xứng và các điểm đối xứng.<br>• Tìm giá trị lớn nhất, nhỏ nhất trên
+<span class="math inline">\mathbb{R}</span> và trên một đoạn, xét cả hai
+đầu mút và đỉnh nếu thuộc đoạn.<br>• Xác định parabol từ điều kiện cho
+trước và giải bài toán thực tiễn tối ưu bằng đỉnh parabol.</td>
+<td>• Recognise a quadratic function <span
+class="math inline">y=ax^2+bx+c</span> (<span
+class="math inline">a\ne0</span>) with domain <span
+class="math inline">\mathbb{R}</span>.<br>• Find the vertex, axis of
+symmetry, opening direction and intercepts of the parabola.<br>• Make a
+variation table, state monotonic intervals and sketch the parabola.<br>•
+Find maximum and minimum values on <span
+class="math inline">\mathbb{R}</span> and on a segment.<br>• Determine a
+parabola from given conditions and solve an optimisation problem.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: suy ra tính đơn điệu và giá trị tại
+đỉnh từ dấu của <span class="math inline">a</span> và dạng bình phương;
+phân biệt hoành độ đỉnh với giá trị lớn nhất, nhỏ nhất.<br>• Mô hình hóa
+toán học: mô hình độ cao vật ném, doanh thu, diện tích bằng hàm số bậc
+hai kèm miền có nghĩa.<br>• Giải quyết vấn đề toán học: chọn điểm xét
+giá trị lớn nhất, nhỏ nhất trên đoạn gồm hai đầu mút và đỉnh nếu thuộc
+đoạn.<br>• Giao tiếp toán học: trình bày bằng tiếng Việt kèm thuật ngữ
+và mẫu câu tiếng Anh như “The vertex is…”, “The parabola opens
+upwards.”<br>• Sử dụng công cụ, phương tiện học toán: dùng phần mềm vẽ
+đồ thị được GV cho phép để kiểm chứng đỉnh, giao điểm và hình dạng
+parabol.</td>
+<td>• Mathematical thinking and reasoning: deduce monotonicity and
+extreme values from the sign of <span class="math inline">a</span>.<br>•
+Mathematical modelling: model height, revenue and area with quadratic
+functions.<br>• Problem solving: check endpoints and the vertex on a
+segment.<br>• Mathematical communication: explain in Vietnamese with
+English terms and sentence frames.<br>• Using mathematical tools: check
+the graph with an approved graphing tool.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự
+kiểm tra bằng exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo
+cặp, phân công người đọc đề tiếng Anh, người tính toán, người vẽ hình và
+trình bày.<br>• Giải quyết vấn đề và sáng tạo: đề xuất tình huống thực
+tiễn có giá trị tối ưu tại đỉnh parabol.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term
+cards, check learning with the exit ticket.<br>• Communication and
+collaboration: work in pairs with clear roles — reader, calculator,
+sketcher, presenter.<br>• Problem solving and creativity: propose a real
+situation with an optimum at the vertex.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: vẽ parabol đúng tọa độ các điểm đã tính, không vẽ ước
+lượng tùy tiện.<br>• Trách nhiệm: hoàn thành phiếu học tập, nộp exit
+ticket đúng thời gian.<br>• Chăm chỉ: luyện đọc thuật ngữ và mẫu câu
+tiếng Anh trong giờ và ở nhà.</td>
+<td>• Honesty: sketch the parabola through the calculated points.<br>•
+Responsibility: finish the worksheet and hand in the exit ticket on
+time.<br>• Diligence: practise the English terms and sentence frames in
+class and at home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: quadratic function,
+parabola, vertex, axis of symmetry, coefficient, intercept, maximum
+value, minimum value, variation table, opens upwards/downwards. Mẫu câu:
+“The vertex is <span class="math inline">I(1;-8)</span>.”; “The axis of
+symmetry is <span class="math inline">x=1</span>.”; “The parabola opens
+upwards because <span class="math inline">a&gt;0</span>.”; “The maximum
+value is <span class="math inline">5</span>, attained at <span
+class="math inline">x=2</span>.”</td>
+<td>Students read, write and use 10 key terms: quadratic function,
+parabola, vertex, axis of symmetry, coefficient, intercept, maximum
+value, minimum value, variation table, opens upwards/downwards, and use
+the sentence frames listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng công cụ vẽ đồ thị được GV cho
+phép để kiểm chứng đỉnh, trục đối xứng, giao điểm sau khi đã tính
+tay.<br>• Giao tiếp và hợp tác trong môi trường số: nộp ảnh chụp phiếu
+hoặc exit ticket qua kênh lớp học nếu nhà trường tổ chức; không đăng
+thông tin cá nhân.<br>• An toàn: không chia sẻ họ tên đầy đủ, số điện
+thoại, địa chỉ, ảnh cá nhân lên các trang công cộng. GV không thu thập
+dữ liệu cá nhân của HS trong bài học này; HS làm bài trên giấy vẫn đạt
+mục tiêu toán và ngôn ngữ, phần năng lực số ghi “chưa quan sát
+được”.</td>
+<td>• Information and data literacy: check the vertex and intercepts
+with an approved graphing tool after hand calculation.<br>• Digital
+communication and collaboration: submit work only through the class
+channel, with no personal information.<br>• Safety: do not share
+personal information on public sites. No personal data is collected in
+this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 10 tập 1
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box, bảng biến thiên mẫu, đồ thị parabol và đáp án ngắn bằng tiếng Anh;
+phiếu học tập song ngữ in sẵn (Phụ lục 2) và exit ticket; thước kẻ, phấn
+màu; máy chiếu, máy tính và máy tính cầm tay dự phòng; đồng hồ bấm giờ
+hiển thị trên màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, giấy kẻ
+ô để vẽ parabol, bút hai màu (một màu ghi nội dung tiếng Việt, một màu
+gạch chân thuật ngữ tiếng Anh), thước kẻ, máy tính cầm tay, phiếu học
+tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu parabol bằng phần mềm vẽ đồ thị, thay đổi dấu của hệ số
+<span class="math inline">a</span> để HS quan sát bề lõm quay lên hoặc
+quay xuống và vị trí đỉnh thay đổi. HS không cần tài khoản cá nhân,
+không đăng nhập trang lạ, không gửi dữ liệu cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV vẽ parabol lên bảng theo đúng tọa độ đỉnh và các
+giao điểm đã tính trong kế hoạch, viết Terminology Box theo cột phải của
+các bảng tổ chức thực hiện; phiếu học tập và exit ticket vẫn dùng bản
+giấy như bình thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp đổi vai đọc đề tiếng Anh, tính toán và vẽ hình sau mỗi hoạt
+động. GV nhắc HS: lỗi phát âm tiếng Anh nhỏ không làm mất điểm toán;
+hình vẽ phải đúng tọa độ các điểm trọng yếu.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Quỹ đạo vật ném, nhận diện dạng bậc hai</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Hàm số bậc hai và dạng đỉnh; 2B. Đỉnh, trục đối xứng, bề lõm,
+giao điểm</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Xác định đỉnh, trục, giao điểm của các parabol</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Đọc parabol từ điều kiện đỉnh, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn đỉnh và bề lõm; dự đoán bảng biến thiên</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Bảng biến thiên, đơn điệu, vẽ parabol; 2B. Giá trị lớn nhất, nhỏ
+nhất</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Giá trị lớn nhất, nhỏ nhất trên đoạn; xác định parabol</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Bài toán độ cao vật ném, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3 id="tiết-1-period-1-hàm-số-bậc-hai-đồ-thị-parabol">TIẾT 1 (Period
+1): Hàm số bậc hai — đồ thị parabol</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra đại lượng biến thiên theo
+quy luật bậc hai trong tình huống thực tiễn và nhu cầu tìm điểm cao nhất
+của quỹ đạo.</p>
+<p><strong>b) Nội dung:</strong> Vật được ném lên, độ cao <span
+class="math inline">h</span> (mét) sau <span
+class="math inline">t</span> giây là <span
+class="math inline">h(t)=-5t^2+30t</span>. Câu hỏi: độ cao lúc <span
+class="math inline">t=0</span>, <span class="math inline">t=3</span>,
+<span class="math inline">t=6</span> bằng bao nhiêu? Vật đạt độ cao lớn
+nhất vào lúc nào, vì sao không phải lúc <span
+class="math inline">t=6</span>?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng <span
+class="math inline">h(0)=0</span>, <span
+class="math inline">h(3)=45</span>, <span
+class="math inline">h(6)=0</span> và nêu được độ cao tăng rồi giảm, điểm
+cao nhất nằm giữa hai thời điểm chạm đất.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống ném vật, lệnh tiếng Anh: “Calculate the height at <span
+class="math inline">t=0</span>, <span class="math inline">t=3</span> and
+<span class="math inline">t=6</span>.” <em>ICQs:</em> “Is the height
+still increasing at <span class="math inline">t=6</span>?” (HS trả lời:
+không, vật đã chạm đất.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS tính theo
+cặp; GV gợi ý song ngữ: “The height goes up, then down.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét hình dạng quỹ đạo cong, đối xứng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài và thuật ngữ quadratic function, parabola, dẫn vào Hoạt động
+2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> quadratic function /kwɒˈdrætɪk
+ˈfʌŋkʃn/ — hàm số bậc hai; parabola /pəˈræbələ/ — parabol; height /haɪt/
+— độ cao.</p>
+<p><strong>Warm-up:</strong> <span
+class="math inline">h(t)=-5t^2+30t</span> metres after <span
+class="math inline">t</span> seconds.</p>
+<p><span class="math inline">h(0)=0</span>, <span
+class="math inline">h(3)=45</span>, <span
+class="math inline">h(6)=0</span>. When is the height greatest?</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa hàm số bậc hai,
+dạng đỉnh; xác định đỉnh, trục đối xứng, hướng bề lõm và giao điểm của
+parabol với hai trục tọa độ.</p>
+<p><strong>b) Nội dung:</strong> 2A. <span
+class="math inline">y=ax^2+bx+c</span> (<span
+class="math inline">a\ne0</span>), tập xác định <span
+class="math inline">\mathbb{R}</span>; biến đổi <span
+class="math inline">y=a\left(x+\dfrac{b}{2a}\right)^2-\dfrac{\Delta}{4a}</span>
+với <span class="math inline">\Delta=b^2-4ac</span>. 2B. Đỉnh <span
+class="math inline">I\left(-\dfrac{b}{2a};-\dfrac{\Delta}{4a}\right)</span>,
+trục đối xứng <span class="math inline">x=-\dfrac{b}{2a}</span>, bề lõm
+quay lên khi <span class="math inline">a&gt;0</span>, quay xuống khi
+<span class="math inline">a&lt;0</span>; giao điểm với trục tung <span
+class="math inline">(0;c)</span>; giao điểm với trục hoành ứng với
+nghiệm của <span class="math inline">ax^2+bx+c=0</span>, số giao điểm
+theo dấu của <span class="math inline">\Delta</span>. Ví dụ <span
+class="math inline">y=2x^2-4x-6</span>: đỉnh <span
+class="math inline">I(1;-8)</span>, trục <span
+class="math inline">x=1</span>, bề lõm quay lên, cắt trục tung tại <span
+class="math inline">(0;-6)</span>, cắt trục hoành tại <span
+class="math inline">(-1;0)</span> và <span
+class="math inline">(3;0)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi công thức song ngữ vào vở; xác
+định đúng mọi yếu tố của parabol ví dụ kèm cách tính.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ
+cặp: “Identify <span class="math inline">a</span>, <span
+class="math inline">b</span>, <span class="math inline">c</span> with
+their signs for <span class="math inline">y=2x^2-4x-6</span>.”
+<em>ICQs:</em> “What is the sign of <span class="math inline">b</span>
+here?” (HS: <span class="math inline">b=-4</span>, phải giữ dấu
+trừ.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút: nhận diện hàm số bậc hai trong các hàm số <span
+class="math inline">y=2x+1</span>, <span
+class="math inline">y=x^2-3x+2</span>, <span
+class="math inline">y=\dfrac{1}{x}+2</span>. Sau đó GV giảng 2B trong 5
+phút, HS tự xác định đỉnh, trục, bề lõm, giao điểm của ví dụ <span
+class="math inline">y=2x^2-4x-6</span> theo trình tự đã nêu.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why is the vertex <span
+class="math inline">I(1;-8)</span> and not <span
+class="math inline">I(-1;-8)</span>?” GV chốt lỗi thường gặp: quên dấu
+trừ trong hoành độ đỉnh <span class="math inline">-\dfrac{b}{2a}</span>;
+nhầm giao điểm hai trục; ghi giao điểm với trục hoành khi <span
+class="math inline">\Delta&lt;0</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+các công thức; HS đọc đồng thanh thuật ngữ vertex, axis of symmetry và
+mẫu câu “The parabola opens upwards because <span
+class="math inline">a&gt;0</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> vertex /ˈvɜːteks/ — đỉnh; axis of
+symmetry — trục đối xứng; coefficient /ˌkəʊɪˈfɪʃnt/ — hệ số; intercept
+/ˈɪntəsept/ — giao điểm với trục tọa độ.</p>
+<p><strong>Definition:</strong> <span
+class="math inline">y=ax^2+bx+c</span> (<span
+class="math inline">a\ne0</span>), domain <span
+class="math inline">\mathbb{R}</span>.</p>
+<p>Vertex <span
+class="math inline">I\left(-\dfrac{b}{2a};-\dfrac{\Delta}{4a}\right)</span>,
+axis <span class="math inline">x=-\dfrac{b}{2a}</span>, <span
+class="math inline">\Delta=b^2-4ac</span>.</p>
+<p><span class="math inline">a&gt;0</span>: opens upwards. <span
+class="math inline">a&lt;0</span>: opens downwards. <span
+class="math inline">y</span>-intercept <span
+class="math inline">(0;c)</span>.</p>
+<p><strong>Example:</strong> <span
+class="math inline">y=2x^2-4x-6</span>: <span
+class="math inline">I(1;-8)</span>, axis <span
+class="math inline">x=1</span>, opens upwards, intercepts <span
+class="math inline">(0;-6)</span>, <span
+class="math inline">(-1;0)</span>, <span
+class="math inline">(3;0)</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng công thức đỉnh, trục đối
+xứng, giao điểm vào các parabol có hệ số âm và trường hợp không cắt trục
+hoành.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: <span
+class="math inline">y=x^2-4x+1</span>, tìm đỉnh và trục đối xứng. Bài 2:
+<span class="math inline">y=2x^2+8x-1</span>, tìm trục đối xứng và giao
+điểm với trục tung. Bài 3: <span class="math inline">y=x^2-5x+6</span>,
+tìm giao điểm với hai trục; <span class="math inline">y=x^2+2x+5</span>
+có cắt trục hoành không, vì sao?</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: đỉnh <span
+class="math inline">(2;-3)</span>, trục <span
+class="math inline">x=2</span>. Bài 2: trục <span
+class="math inline">x=-2</span>, giao điểm với trục tung <span
+class="math inline">(0;-1)</span>. Bài 3: cắt trục hoành tại <span
+class="math inline">(2;0)</span>, <span
+class="math inline">(3;0)</span>, cắt trục tung tại <span
+class="math inline">(0;6)</span>; <span
+class="math inline">y=x^2+2x+5</span> có <span
+class="math inline">\Delta=4-20=-16&lt;0</span> nên không cắt trục
+hoành.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh tiếng Anh: “Write <span class="math inline">a</span>, <span
+class="math inline">b</span>, <span class="math inline">c</span> with
+signs before you use the formula.” <em>ICQs:</em> “What decides the
+number of <span class="math inline">x</span>-intercepts?” (HS: dấu của
+<span class="math inline">\Delta</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc tính tung độ đỉnh bằng cách thay hoành độ đỉnh
+vào hàm số để kiểm chứng. Cặp xong sớm xét thêm parabol <span
+class="math inline">y=-x^2+2x+3</span>: đỉnh <span
+class="math inline">(1;4)</span>, cắt trục hoành tại <span
+class="math inline">(-1;0)</span>, <span
+class="math inline">(3;0)</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Đại diện ba
+cặp trình bày; lớp đối chiếu đáp án trên slide.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+trình tự: hệ số kèm dấu, hoành độ đỉnh, tung độ đỉnh, trục, bề lõm, giao
+điểm hai trục.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">y=x^2-4x+1</span>: vertex <span
+class="math inline">(2;-3)</span>, axis <span
+class="math inline">x=2</span>.</p></li>
+<li><p><span class="math inline">y=2x^2+8x-1</span>: axis <span
+class="math inline">x=-2</span>, <span
+class="math inline">y</span>-intercept <span
+class="math inline">(0;-1)</span>.</p></li>
+<li><p><span class="math inline">y=x^2-5x+6</span>: <span
+class="math inline">x</span>-intercepts <span
+class="math inline">(2;0)</span>, <span
+class="math inline">(3;0)</span>; <span
+class="math inline">y</span>-intercept <span
+class="math inline">(0;6)</span>. <span
+class="math inline">y=x^2+2x+5</span>: <span
+class="math inline">\Delta=-16&lt;0</span>, no <span
+class="math inline">x</span>-intercept.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS xác định được parabol từ đỉnh và một
+điểm thuộc parabol; hoàn thành exit ticket Tiết 1; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Parabol có đỉnh <span
+class="math inline">I(1;-4)</span> và đi qua điểm <span
+class="math inline">A(0;-3)</span>. Viết phương trình parabol bằng dạng
+<span class="math inline">y=a(x-1)^2-4</span>. Exit ticket 3 câu ở Phụ
+lục 2 (phần Tiết 1). Bài về nhà: làm các câu 1–3 của phiếu học tập; học
+6 thuật ngữ đầu trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Thay <span
+class="math inline">A(0;-3)</span> được <span
+class="math inline">-3=a-4</span> nên <span
+class="math inline">a=1</span>; parabol là <span
+class="math inline">y=(x-1)^2-4=x^2-2x-3</span>, kiểm tra lại đỉnh và
+điểm <span class="math inline">A</span> đều đúng. Mỗi HS nộp exit
+ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu bài
+toán, lệnh: “Use the vertex form <span
+class="math inline">y=a(x-x_0)^2+y_0</span>.” <em>ICQs:</em> “How many
+unknowns are left after using the vertex?” (HS: một ẩn <span
+class="math inline">a</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp, thay điểm <span class="math inline">A</span> tìm <span
+class="math inline">a</span>, khai triển và kiểm tra lại; GV hỗ trợ diễn
+đạt.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt ưu điểm của dạng đỉnh khi biết đỉnh. GV phát exit ticket,
+HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 lập bảng biến thiên và tìm giá trị
+lớn nhất, nhỏ nhất.</p>
+</div>
+<div>
+<p><strong>In real life / Application:</strong> Vertex <span
+class="math inline">I(1;-4)</span>, through <span
+class="math inline">A(0;-3)</span>.</p>
+<p><span class="math inline">y=a(x-1)^2-4</span>; <span
+class="math inline">-3=a-4</span> gives <span
+class="math inline">a=1</span>.</p>
+<p>Parabola: <span class="math inline">y=x^2-2x-3</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3
+id="tiết-2-period-2-bảng-biến-thiên-giá-trị-lớn-nhất-nhỏ-nhất-ứng-dụng">TIẾT
+2 (Period 2): Bảng biến thiên — giá trị lớn nhất, nhỏ nhất — ứng
+dụng</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn đỉnh, bề lõm và dự đoán chiều
+biến thiên của hàm số bậc hai ở hai phía của đỉnh.</p>
+<p><strong>b) Nội dung:</strong> Cho <span
+class="math inline">y=-x^2+2x+3</span>. Nhắc lại đỉnh <span
+class="math inline">(1;4)</span>, bề lõm quay xuống. Câu hỏi: khi <span
+class="math inline">x</span> tăng từ <span class="math inline">-1</span>
+đến <span class="math inline">1</span>, giá trị <span
+class="math inline">y</span> thay đổi thế nào? Khi <span
+class="math inline">x</span> tăng từ <span class="math inline">1</span>
+đến <span class="math inline">3</span> thì sao? Biết <span
+class="math inline">y(-1)=0</span>, <span
+class="math inline">y(1)=4</span>, <span
+class="math inline">y(3)=0</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS nêu được <span
+class="math inline">y</span> tăng từ <span class="math inline">0</span>
+đến <span class="math inline">4</span> rồi giảm từ <span
+class="math inline">4</span> xuống <span class="math inline">0</span>;
+đỉnh là điểm cao nhất.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+parabol ví dụ, lệnh: “As <span class="math inline">x</span> increases to
+<span class="math inline">1</span>, does <span
+class="math inline">y</span> go up or down?” <em>ICQs:</em> “Where is
+the highest point of this parabola?” (HS: đỉnh <span
+class="math inline">(1;4)</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, tính kiểm chứng ba giá trị; GV gợi ý song ngữ: “Increasing,
+then decreasing.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét mối liên hệ bề lõm quay xuống với chiều biến
+thiên.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn dắt:
+bảng biến thiên ghi lại đúng hai chiều biến thiên này, đó là nội dung
+2A.</p>
+</div>
+<div>
+<p><strong>Quick review:</strong> <span
+class="math inline">y=-x^2+2x+3</span>: vertex <span
+class="math inline">(1;4)</span>, opens downwards.</p>
+<p><span class="math inline">y(-1)=0</span>, <span
+class="math inline">y(1)=4</span>, <span
+class="math inline">y(3)=0</span>: up, then down.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS lập được bảng biến thiên, nêu khoảng
+đồng biến, nghịch biến, vẽ parabol; tìm giá trị lớn nhất, nhỏ nhất trên
+<span class="math inline">\mathbb{R}</span> và trên một đoạn.</p>
+<p><strong>b) Nội dung:</strong> 2A. Với <span
+class="math inline">x_0=-\dfrac{b}{2a}</span>, <span
+class="math inline">y_0=f(x_0)</span>: nếu <span
+class="math inline">a&gt;0</span> hàm số nghịch biến trên <span
+class="math inline">(-\infty;x_0)</span>, đồng biến trên <span
+class="math inline">(x_0;+\infty)</span>, đạt giá trị nhỏ nhất <span
+class="math inline">y_0</span>; nếu <span
+class="math inline">a&lt;0</span> thì ngược lại, đạt giá trị lớn nhất
+<span class="math inline">y_0</span>. Ví dụ <span
+class="math inline">y=-x^2+2x+3</span>: đồng biến trên <span
+class="math inline">(-\infty;1)</span>, nghịch biến trên <span
+class="math inline">(1;+\infty)</span>, vẽ parabol qua <span
+class="math inline">(-1;0)</span>, <span
+class="math inline">(0;3)</span>, <span
+class="math inline">(1;4)</span>, <span class="math inline">(3;0)</span>
+(Hình 1). 2B. Trên đoạn <span class="math inline">[m;n]</span>: tính
+<span class="math inline">f(m)</span>, <span
+class="math inline">f(n)</span> và <span
+class="math inline">f(x_0)</span> nếu <span
+class="math inline">x_0\in[m;n]</span>, so sánh các giá trị. Ví dụ <span
+class="math inline">y=-2x^2+8x-3</span> trên <span
+class="math inline">[0;5]</span>: <span
+class="math inline">x_0=2</span>, <span
+class="math inline">f(2)=5</span>, <span
+class="math inline">f(0)=-3</span>, <span
+class="math inline">f(5)=-13</span> nên giá trị lớn nhất <span
+class="math inline">5</span> tại <span class="math inline">x=2</span>,
+nhỏ nhất <span class="math inline">-13</span> tại <span
+class="math inline">x=5</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi bảng biến thiên song ngữ, vẽ
+đúng parabol ví dụ 2A và kết luận đúng giá trị lớn nhất, nhỏ nhất của ví
+dụ 2B kèm vị trí đạt được.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc thuật ngữ tiếng Anh; giao nhiệm vụ cặp: “Make
+the variation table for <span class="math inline">y=-x^2+2x+3</span> and
+sketch it.” <em>ICQs:</em> “Which points do you mark before drawing the
+curve?” (HS: đỉnh, giao điểm hai trục, điểm đối xứng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút: bảng biến thiên, khoảng đơn điệu, vẽ parabol trên giấy kẻ
+ô. Sau đó GV giảng 2B trong 5 phút, HS tự tính ba giá trị <span
+class="math inline">f(2)</span>, <span class="math inline">f(0)</span>,
+<span class="math inline">f(5)</span> của ví dụ và so sánh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A kèm hình vẽ, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: nhầm
+hoành độ đỉnh với giá trị lớn nhất; kết luận ngược khi <span
+class="math inline">a&lt;0</span>; quên xét hai đầu mút trên đoạn; mũi
+tên bảng biến thiên không khớp bề lõm.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+quy tắc đơn điệu và quy trình xét trên đoạn; HS đọc mẫu câu “The maximum
+value is <span class="math inline">5</span>, attained at <span
+class="math inline">x=2</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> variation table — bảng biến thiên;
+maximum value — giá trị lớn nhất; minimum value — giá trị nhỏ nhất;
+segment — đoạn.</p>
+<p><strong>Variation:</strong> <span class="math inline">a&gt;0</span>:
+decreasing then increasing, minimum <span class="math inline">y_0</span>
+at <span class="math inline">x_0</span>. <span
+class="math inline">a&lt;0</span>: increasing then decreasing, maximum
+<span class="math inline">y_0</span> at <span
+class="math inline">x_0</span>.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th><span class="math inline">x</span></th>
+<th><span class="math inline">-\infty</span></th>
+<th></th>
+<th><span class="math inline">1</span></th>
+<th></th>
+<th><span class="math inline">+\infty</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">y=-x^2+2x+3</span></td>
+<td><span class="math inline">-\infty</span></td>
+<td><span class="math inline">\nearrow</span></td>
+<td><span class="math inline">4</span></td>
+<td><span class="math inline">\searrow</span></td>
+<td><span class="math inline">-\infty</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>On a segment:</strong> compare <span
+class="math inline">f(m)</span>, <span class="math inline">f(n)</span>
+and <span class="math inline">f(x_0)</span> if <span
+class="math inline">x_0\in[m;n]</span>. Example: maximum <span
+class="math inline">5</span> at <span class="math inline">x=2</span>,
+minimum <span class="math inline">-13</span> at <span
+class="math inline">x=5</span> on <span
+class="math inline">[0;5]</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tìm giá trị lớn nhất, nhỏ nhất
+trên <span class="math inline">\mathbb{R}</span> và trên đoạn có đỉnh
+nằm ngoài đoạn, cùng xác định parabol từ điều kiện.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: giá trị nhỏ nhất của <span
+class="math inline">y=x^2+2x+5</span> và giá trị lớn nhất của <span
+class="math inline">y=-2x^2+4x+1</span> trên <span
+class="math inline">\mathbb{R}</span>. Bài 2: giá trị lớn nhất của <span
+class="math inline">y=-x^2+6x-5</span> trên <span
+class="math inline">[0;2]</span> và giá trị nhỏ nhất của <span
+class="math inline">y=x^2-4x+3</span> trên <span
+class="math inline">[3;5]</span>. Bài 3: parabol có đỉnh <span
+class="math inline">I(2;3)</span> và đi qua <span
+class="math inline">(0;7)</span>, viết phương trình.</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: nhỏ nhất <span
+class="math inline">4</span> tại <span class="math inline">x=-1</span>;
+lớn nhất <span class="math inline">3</span> tại <span
+class="math inline">x=1</span>. Bài 2: đỉnh <span
+class="math inline">x_0=3</span> nằm ngoài <span
+class="math inline">[0;2]</span>, hàm số đồng biến trên đoạn nên lớn
+nhất <span class="math inline">f(2)=3</span>; đỉnh <span
+class="math inline">x_0=2</span> nằm ngoài <span
+class="math inline">[3;5]</span>, hàm số đồng biến trên đoạn nên nhỏ
+nhất <span class="math inline">f(3)=0</span>. Bài 3: <span
+class="math inline">y=(x-2)^2+3=x^2-4x+7</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh: “First check: is the vertex inside the segment?”
+<em>ICQs:</em> “If the vertex is outside, where can the extreme values
+occur?” (HS: tại hai đầu mút.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc nêu cả giá trị và vị trí <span
+class="math inline">x</span> đạt được. Cặp xong sớm xét doanh thu <span
+class="math inline">R(x)=-2x^2+80x</span> đạt lớn nhất khi bán <span
+class="math inline">20</span> sản phẩm.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày; lớp đối chiếu đáp án slide, đặc biệt hai trường hợp đỉnh ngoài
+đoạn.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống:
+trên <span class="math inline">\mathbb{R}</span> xét dấu <span
+class="math inline">a</span> và đỉnh; trên đoạn xét thêm hai đầu mút;
+luôn kiểm tra đỉnh có thuộc đoạn không.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p>Minimum of <span class="math inline">y=x^2+2x+5</span> is <span
+class="math inline">4</span> at <span class="math inline">x=-1</span>.
+Maximum of <span class="math inline">y=-2x^2+4x+1</span> is <span
+class="math inline">3</span> at <span
+class="math inline">x=1</span>.</p></li>
+<li><p>On <span class="math inline">[0;2]</span>, maximum of <span
+class="math inline">y=-x^2+6x-5</span> is <span
+class="math inline">f(2)=3</span> (vertex <span
+class="math inline">x_0=3</span> outside). On <span
+class="math inline">[3;5]</span>, minimum of <span
+class="math inline">y=x^2-4x+3</span> is <span
+class="math inline">f(3)=0</span> (vertex <span
+class="math inline">x_0=2</span> outside).</p></li>
+<li><p><span class="math inline">y=(x-2)^2+3=x^2-4x+7</span>.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS giải trọn bài toán thực tiễn tối ưu
+bằng đỉnh parabol kèm miền có nghĩa; hoàn thành exit ticket Tiết 2; nhận
+bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Vật ném lên với <span
+class="math inline">h(t)=-5t^2+30t</span> (mét, <span
+class="math inline">t</span> giây, <span
+class="math inline">t\ge0</span>) như mở đầu Tiết 1. Tìm độ cao lớn
+nhất, thời điểm đạt được và thời điểm vật chạm đất. Exit ticket 3 câu ở
+Phụ lục 2 (phần Tiết 2). Bài về nhà: hoàn thành phiếu học tập câu 4–6,
+học toàn bộ thuật ngữ Phụ lục 1, đọc trước Bài 17. Dấu của tam thức bậc
+hai.</p>
+<p><strong>c) Sản phẩm:</strong> Đỉnh tại <span
+class="math inline">t_0=3</span> giây, độ cao lớn nhất <span
+class="math inline">h(3)=45</span> mét; chạm đất khi <span
+class="math inline">h(t)=0</span> với <span
+class="math inline">t&gt;0</span>, tức là <span
+class="math inline">t=6</span> giây. Mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV quay lại
+tình huống mở đầu, lệnh: “Find the greatest height and the landing
+time.” <em>ICQs:</em> “Which equation gives the landing time?” (HS:
+<span class="math inline">h(t)=0</span> với <span
+class="math inline">t&gt;0</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết kết luận kèm đơn vị và kiểm tra <span
+class="math inline">t_0</span> thuộc miền có nghĩa; GV hỗ trợ diễn
+đạt.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt quy trình ứng dụng: mô hình, miền có nghĩa, đỉnh, diễn
+giải. GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết hai tiết bằng sơ đồ: parabola — vertex
+— axis — variation table — maximum/minimum.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> <span
+class="math inline">h(t)=-5t^2+30t</span>, <span
+class="math inline">t\ge0</span>.</p>
+<p>Vertex at <span class="math inline">t_0=3</span> s; greatest height
+<span class="math inline">h(3)=45</span> m.</p>
+<p>Landing: <span class="math inline">h(t)=0</span>, <span
+class="math inline">t&gt;0</span> gives <span
+class="math inline">t=6</span> s.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 17 (Sign of a quadratic trinomial) in
+advance.</p>
+</div>
+</div>
+<figure>
+<img alt="Hình 1. Parabol y = -x^2 + 2x + 3 với đỉnh I(1;4), trục đối xứng x = 1" src="data:image/png;base64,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YD2dTlQ3Hufpp59erXVtbr/99up2Pp+/+mQHgO4jMQEAiKKXX365up1IJJZKCurW01nxCjLRdPz48drxONu2bVutR7755ptrd998801vOQDqSEwAACKnbtrXr3/960u1rO2KUrtobhcoFou7du2q7h4+fHgVH7xudpWXXnrJuw6AOhITAIDIqZv29f7771+qZbFYXCoF6HTpdLq6PTU1teqvrjZgevfdd73rAKgjMQEAiJwWp30NIdRO+xqFxCSbzS7WWPEooWw2W31pyWSyNj1ZLV0WMAGw6iQmAACRc/bs2drdpaZ9rbPuC+WslrrxOLXLJ6+Rt99+27sOgDoSEwCAyHnllVeq2w2mfS2Xy1358mt7lBw5cmSNprOt7WNSnV8WAKokJgAA0VIul2s/wDeY9rVuaeHuUDce59FHH12jJ+qaLjkArBGJCQBAtNTlIJs3b16qZffNxFE3HufZZ5+NxWJr9Fznzp3zZgOggZgSAAA08P3vf/+jjz5q5zOeOXOmdvf2229fquVSo3U61759+6rbe/fubTDl7dWrXR8nkUh4qwNQR2ICANDIdddd1+ZnrJv29eabb27xjl3QaWJ6erq6/c477zReIufll1+u3a1tvHnz5t27d7f+vA2GPgHQsyQmAADRUjvta2g29CaZTFYnPantNNEFahdObkVt2hJCWFZiAgCXM48JAECE1E37Ojo62rj91772NUVbmdqEpftmhAHg6klMAAAipPVpXy9vUNfJggZKpVLt7n333acmANQxKgcAIEJan/b1ig2KxWJHd5c4f/58640feeSR2pE7tfdtOifu+++/X7t75513eu8BUEdiAgDQSCaTqW6Pj4+v9dPVzd7adNrX2267rXb3tdde27ZtW+dWe3BwsPXGddnQsu47NzdX3U4kEkblAHA5iQkAQIS8+uqrDUKBy8Xj8drJX19//fX1TUyOHj1a203m8OHD0QwjXnjhher2zp07vfEAuJzEBAAgQmqHmTSd9rXiz/7sz6qJSV3g0n5nzpypnU7l4MGD0UxMan9Ik5gAcEVmfgUAiIr5+fna3T/6oz9q5V4PPfRQdXtmZqZYLDa9Szab7buS2jbT09NN23So2iE5IYR77rnHew+Ay0lMAACi4p133qnd/eM//uNW7jU4OJhMJqu7P/nJT1Sysb/5m7+pbmcymabTxALQmyQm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">
+<figcaption>
+Hình 1. Parabol y = -x^2 + 2x + 3 với đỉnh I(1;4), trục đối xứng x = 1
+</figcaption>
+</figure>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>quadratic function</td>
+<td>/kwɒˈdrætɪk ˈfʌŋkʃn/</td>
+<td>hàm số bậc hai</td>
+<td><span class="math inline">y=x^2-3x+2</span> is a quadratic
+function.</td>
+</tr>
+<tr>
+<td>parabola</td>
+<td>/pəˈræbələ/</td>
+<td>parabol</td>
+<td>The graph is a parabola.</td>
+</tr>
+<tr>
+<td>vertex</td>
+<td>/ˈvɜːteks/</td>
+<td>đỉnh</td>
+<td>The vertex is <span class="math inline">I(1;-8)</span>.</td>
+</tr>
+<tr>
+<td>axis of symmetry</td>
+<td>/ˈæksɪs əv ˈsɪmətri/</td>
+<td>trục đối xứng</td>
+<td>The axis of symmetry is <span class="math inline">x=1</span>.</td>
+</tr>
+<tr>
+<td>coefficient</td>
+<td>/ˌkəʊɪˈfɪʃnt/</td>
+<td>hệ số</td>
+<td>The coefficient <span class="math inline">a</span> is positive.</td>
+</tr>
+<tr>
+<td>intercept</td>
+<td>/ˈɪntəsept/</td>
+<td>giao điểm với trục tọa độ</td>
+<td>The <span class="math inline">y</span>-intercept is <span
+class="math inline">(0;-6)</span>.</td>
+</tr>
+<tr>
+<td>maximum value</td>
+<td>/ˈmæksɪməm ˈvæljuː/</td>
+<td>giá trị lớn nhất</td>
+<td>The maximum value is <span class="math inline">5</span>.</td>
+</tr>
+<tr>
+<td>minimum value</td>
+<td>/ˈmɪnɪməm ˈvæljuː/</td>
+<td>giá trị nhỏ nhất</td>
+<td>The minimum value is <span class="math inline">4</span>.</td>
+</tr>
+<tr>
+<td>variation table</td>
+<td>/ˌveəriˈeɪʃn ˈteɪbl/</td>
+<td>bảng biến thiên</td>
+<td>Make the variation table first.</td>
+</tr>
+<tr>
+<td>opens upwards</td>
+<td>/ˈəʊpənz ˈʌpwədz/</td>
+<td>bề lõm quay lên trên</td>
+<td>The parabola opens upwards because <span
+class="math inline">a&gt;0</span>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Write the coefficients with
+signs.” (Viết hệ số kèm dấu.); “Is the vertex inside the segment?” (Đỉnh
+có nằm trong đoạn không?); “Sketch the parabola through the marked
+points.” (Vẽ parabol qua các điểm đã đánh dấu.); “Check your answer with
+your partner.” (Kiểm tra đáp án với bạn cùng cặp.); “Hand in your exit
+ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 16. Hàm số bậc hai (Worksheet — Lesson
+16. Quadratic Functions).</strong> Họ tên HS: ………… Lớp: ………… <em>Hướng
+dẫn: đề bài bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc. (Instructions:
+questions in English, Vietnamese hints in brackets.)</em></p>
+<p><strong>Question 1.</strong> For <span
+class="math inline">y=x^2-4x-5</span>, find the vertex, the axis of
+symmetry, the opening direction and the intercepts. <em>(Tìm đỉnh, trục
+đối xứng, hướng bề lõm và các giao điểm.)</em></p>
+<p><strong>Question 2.</strong> Make the variation table for <span
+class="math inline">y=-2x^2+8x-6</span> and state the intervals where
+the function is increasing or decreasing. <em>(Lập bảng biến thiên và
+nêu khoảng đồng biến, nghịch biến.)</em></p>
+<p><strong>Question 3.</strong> Find the maximum value of <span
+class="math inline">y=-x^2+6x-2</span> on <span
+class="math inline">\mathbb{R}</span> and the minimum value of <span
+class="math inline">y=2x^2-8x+5</span> on the segment <span
+class="math inline">[0;1]</span>. <em>(Tìm giá trị lớn nhất trên <span
+class="math inline">\mathbb{R}</span> và giá trị nhỏ nhất trên đoạn
+<span class="math inline">[0;1]</span>.)</em></p>
+<p><strong>Question 4.</strong> A parabola <span
+class="math inline">y=ax^2+bx+c</span> passes through <span
+class="math inline">(0;-2)</span>, <span
+class="math inline">(1;0)</span> and <span
+class="math inline">(3;10)</span>. Find <span
+class="math inline">a</span>, <span class="math inline">b</span>, <span
+class="math inline">c</span> and the vertex. <em>(Xác định các hệ số và
+đỉnh của parabol.)</em></p>
+<p><strong>Question 5.</strong> A rectangle has perimeter <span
+class="math inline">36\,\mathrm{cm}</span>. Express its area as a
+function of one side and find the greatest possible area. <em>(Biểu diễn
+diện tích theo một cạnh và tìm diện tích lớn nhất.)</em></p>
+<p><strong>Question 6.</strong> Profit is modelled by <span
+class="math inline">L(x)=-2x^2+120x-1000</span> (thousand dong) when
+<span class="math inline">x</span> items are sold, <span
+class="math inline">x\ge0</span>. How many items give the greatest
+profit, and what is that profit? Write one English sentence with your
+answer. <em>(Tìm số sản phẩm cho lợi nhuận lớn nhất và viết một câu
+tiếng Anh.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Đỉnh của parabol <span
+class="math inline">y=x^2-4x+1</span> là: A. <span
+class="math inline">(-2;-3)</span> B. <span
+class="math inline">(2;3)</span> C. <span
+class="math inline">(2;-3)</span> D. <span
+class="math inline">(4;1)</span>. 2. Trục đối xứng của parabol <span
+class="math inline">y=2x^2+8x-1</span> là: A. <span
+class="math inline">x=2</span> B. <span class="math inline">x=-4</span>
+C. <span class="math inline">x=4</span> D. <span
+class="math inline">x=-2</span>. 3. Complete the sentence: “If <span
+class="math inline">a&lt;0</span>, the parabola opens …………” <em>(Điền từ
+tiếng Anh còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Giá trị nhỏ nhất của hàm số <span
+class="math inline">y=x^2+2x+5</span> trên <span
+class="math inline">\mathbb{R}</span> bằng: A. <span
+class="math inline">5</span> B. <span class="math inline">4</span> C.
+<span class="math inline">-1</span> D. <span
+class="math inline">6</span>. 2. Hàm số <span
+class="math inline">y=-x^2+4x+1</span> nghịch biến trên khoảng: A. <span
+class="math inline">(-\infty;2)</span> B. <span
+class="math inline">(-2;+\infty)</span> C. <span
+class="math inline">\mathbb{R}</span> D. <span
+class="math inline">(2;+\infty)</span>. 3. Write in English one sentence
+giving the maximum value of <span class="math inline">y=-x^2+2x+3</span>
+and where it is attained. <em>(Viết một câu tiếng Anh nêu giá trị lớn
+nhất và vị trí đạt được.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: <span
+class="math inline">a=1</span>, <span class="math inline">b=-4</span>,
+<span class="math inline">c=-5</span>; đỉnh <span
+class="math inline">(2;-9)</span>, trục <span
+class="math inline">x=2</span>, bề lõm quay lên; cắt trục tung tại <span
+class="math inline">(0;-5)</span>, cắt trục hoành tại <span
+class="math inline">(-1;0)</span> và <span
+class="math inline">(5;0)</span> vì <span
+class="math inline">x^2-4x-5=(x+1)(x-5)</span>. - Question 2: Đỉnh <span
+class="math inline">x_0=2</span>, <span
+class="math inline">y_0=2</span>; <span
+class="math inline">a=-2&lt;0</span> nên hàm số đồng biến trên <span
+class="math inline">(-\infty;2)</span>, nghịch biến trên <span
+class="math inline">(2;+\infty)</span>, giá trị lớn nhất <span
+class="math inline">2</span> tại <span class="math inline">x=2</span>. -
+Question 3: <span class="math inline">y=-x^2+6x-2</span> đạt giá trị lớn
+nhất <span class="math inline">7</span> tại <span
+class="math inline">x=3</span>. <span
+class="math inline">y=2x^2-8x+5</span> có đỉnh <span
+class="math inline">x_0=2</span> nằm ngoài <span
+class="math inline">[0;1]</span> và nghịch biến trên đoạn nên giá trị
+nhỏ nhất là <span class="math inline">f(1)=-1</span>. - Question 4:
+<span class="math inline">c=-2</span>; <span
+class="math inline">a+b-2=0</span> và <span
+class="math inline">9a+3b-2=10</span> cho <span
+class="math inline">a=1</span>, <span class="math inline">b=1</span>;
+parabol <span class="math inline">y=x^2+x-2</span>, đỉnh <span
+class="math inline">\left(-\dfrac{1}{2};-\dfrac{9}{4}\right)</span>. -
+Question 5: Gọi một cạnh là <span class="math inline">x</span> cm (<span
+class="math inline">0&lt;x&lt;18</span>), cạnh còn lại <span
+class="math inline">18-x</span> cm, diện tích <span
+class="math inline">S(x)=x(18-x)=-x^2+18x</span>; đỉnh tại <span
+class="math inline">x=9</span> cho diện tích lớn nhất <span
+class="math inline">81\,\mathrm{cm}^2</span> (hình vuông cạnh <span
+class="math inline">9</span> cm). - Question 6: Đỉnh tại <span
+class="math inline">x_0=-\dfrac{120}{2\cdot(-2)}=30</span> sản phẩm, lợi
+nhuận lớn nhất <span
+class="math inline">L(30)=-1800+3600-1000=800</span> nghìn đồng. Câu
+tiếng Anh mẫu: “The greatest profit is <span
+class="math inline">800</span> thousand dong, attained when <span
+class="math inline">30</span> items are sold.”</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-C; 2-D; 3: downwards.
+Tiết 2: 1-B; 2-D; 3: một câu đúng ý, chẳng hạn “The maximum value is
+<span class="math inline">4</span>, attained at <span
+class="math inline">x=1</span>.”</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu phiếu học tập chấm theo ý:
+hệ số kèm dấu, đỉnh và trục đúng, bảng biến thiên khớp bề lõm, giá trị
+lớn nhất, nhỏ nhất kèm vị trí đạt được và xét đầu mút trên đoạn, kết quả
+thực tiễn kèm đơn vị. Lỗi chính tả, phát âm tiếng Anh nhỏ không trừ điểm
+toán; chỉ ghi nhận ở cột ngôn ngữ của rubric. HS viết đáp án bằng tiếng
+Việt vẫn được điểm toán đầy đủ nếu lập luận đúng, phần thuật ngữ tiếng
+Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Xác định đúng đỉnh, trục, giao điểm, bảng biến thiên, giá trị lớn
+nhất, nhỏ nhất kể cả trên đoạn và bài toán tối ưu</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như thiếu vị trí đạt giá trị tối
+ưu</td>
+<td>Quên dấu trừ ở hoành độ đỉnh, nhầm hoành độ đỉnh với giá trị tối ưu,
+quên đầu mút trên đoạn</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm chứng parabol bằng công cụ được phép, không chia sẻ thông
+tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở phần mềm vẽ đồ thị,
+nhập <span class="math inline">y=-x^2+2x+3</span> và cho HS dự đoán
+đỉnh, giao điểm trước khi hiện đồ thị; sau đó đổi thành <span
+class="math inline">y=x^2-2x-3</span> để HS quan sát bề lõm đổi chiều và
+đỉnh chuyển thành điểm thấp nhất. Chỉ GV thao tác trên máy chiếu; HS
+quan sát, dự đoán và ghi kết luận, không cần tài khoản, không nhập thông
+tin cá nhân. Nếu không có thiết bị, thay bằng bảng giá trị tại <span
+class="math inline">x=-1;0;1;2;3</span> và vẽ các điểm lên giấy kẻ
+ô.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 10, tập 1,
+bộ Kết nối tri thức với cuộc sống, Chương VI. Hàm số, đồ thị và ứng
+dụng, Bài 16. Hàm số bậc hai. - Công văn 5512/BGDĐT-GDTrH về xây dựng kế
+hoạch bài dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về khung năng lực
+số của người học. - Chương trình giáo dục phổ thông môn Toán (yêu cầu
+cần đạt về đồ thị, bảng biến thiên, tính đơn điệu và giá trị lớn nhất,
+nhỏ nhất của hàm số bậc hai).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh tình huống thực tiễn
+cho phù hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời
+lượng mỗi tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai16-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai16-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=10">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 10 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>
