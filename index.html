@@ -175,16 +175,6 @@ a.sub-card:hover,button.sub-card:hover{border-color:var(--gold2);transform:trans
 .status-info{background:var(--gold-bg);color:#7a5810}
 .chapter-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .chapter-list li{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:600;color:var(--navy)}
-.prog{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
-.prog-hk{font-weight:900;color:var(--navy);font-size:1.02rem;border-bottom:2.5px solid var(--gold2);padding-bottom:5px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em}
-.prog-ch{font-weight:800;color:var(--ink);margin:14px 0 6px;font-size:.95rem}
-.prog-ch:first-of-type{margin-top:0}
-.prog-bai{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-.prog-bai a{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:.9rem;line-height:1.35}
-.prog-bai a:hover{border-color:var(--gold2);background:var(--gold-bg)}
-.prog-bai .bn{flex:0 0 auto;font-weight:900;color:#fff;background:var(--navy);border-radius:7px;min-width:30px;text-align:center;padding:2px 6px;font-size:.8rem}
-.prog-bai .pdf{margin-left:auto;flex:0 0 auto;font-weight:800;font-size:.72rem;color:#a33;border:1.5px solid #d9a3a3;border-radius:6px;padding:1px 6px;background:#fff}
-@media(max-width:760px){.prog{grid-template-columns:1fr}}
 .mini-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;padding-top:8px}
 .mini-links a{border:1.5px solid var(--navy);color:var(--navy);font-weight:800;text-decoration:none;border-radius:10px;min-height:46px;padding:10px 16px;display:inline-flex;align-items:center}
 .mini-links a:hover{background:var(--navy);color:#fff}
@@ -192,7 +182,34 @@ a.sub-card:hover,button.sub-card:hover{border-color:var(--gold2);transform:trans
 .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .tools-grid .tool-card{grid-template-columns:1fr;align-content:start;scroll-margin-top:178px}
 .trig-vals{font-weight:700;color:var(--navy);margin:12px 0 0;overflow-wrap:anywhere}
-.tools-intro{color:var(--muted);max-width:52rem;margin:-6px 0 20px}
+.tools-intro{color:var(--muted);max-width:52rem;margin:-6px 0 16px}
+.tools-toolbar{margin:0 0 18px}
+.tool-search{position:relative;max-width:560px}
+.tool-search-box{display:flex;gap:8px;background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:5px;box-shadow:var(--shadow-sm)}
+.tool-search-box:focus-within{border-color:var(--gold2)}
+.tool-search-box input{flex:1;min-width:0;border:0;outline:none;padding:10px 8px 10px 14px;font-size:1rem;color:var(--ink);background:transparent;min-height:46px}
+.tool-search-clear{border:1.5px solid var(--line2);background:var(--surface);color:var(--navy);font-weight:700;border-radius:9px;min-height:46px;padding:0 16px;flex:0 0 auto}
+.tool-search-clear:hover{border-color:var(--gold2);background:var(--gold-bg)}
+.tool-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;display:none;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.tool-suggest.show{display:block}
+.tool-suggest button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 16px;min-height:48px;color:var(--ink)}
+.tool-suggest button:last-child{border-bottom:0}
+.tool-suggest button:hover,.tool-suggest button:focus-visible{background:var(--surface2)}
+.tool-suggest small{color:var(--muted);font-weight:600}
+.tool-suggest .none{padding:14px 16px;color:var(--muted)}
+.tool-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.tool-chips .lab{font-weight:700;color:var(--muted);font-size:.88rem;margin-right:2px}
+.tool-chip{border:1.5px solid var(--line2);background:var(--surface);color:var(--ink);font-weight:700;border-radius:999px;padding:9px 17px;min-height:44px}
+.tool-chip:hover{border-color:var(--gold2)}
+.tool-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tools-count{margin:12px 2px 0;color:var(--muted);font-size:.9rem;font-weight:600}
+.tools-empty{border:1px dashed var(--line2);border-radius:12px;padding:22px;text-align:center;color:var(--muted);background:var(--surface)}
+.tools-empty[hidden]{display:none}
+.tools-more{display:flex;justify-content:center;margin-top:20px}
+.tools-more[hidden]{display:none}
+.tools-more button{border:1.5px solid var(--navy);background:var(--surface);color:var(--navy);font-weight:800;border-radius:10px;min-height:50px;padding:12px 28px}
+.tools-more button:hover{background:var(--navy);color:#fff}
+.tool-card.tool-hidden{display:none}
 .tool-tag{align-self:flex-start;font-weight:800;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--green-bg);color:var(--green)}
 .tool-readout{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:14px 0 0;font-weight:600;color:var(--navy);overflow-wrap:anywhere}
 .tool-readout .katex{font-size:1.02em}
@@ -408,10 +425,31 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
 
   <div id="cong-cu">
     <h3 class="sub-h">Công cụ Toán tương tác</h3>
-    <p class="tools-intro">Tám công cụ kéo-thả ngay trong trang, phủ chương trình Toán 10 – 11 – 12: parabol, đường tròn lượng giác, đồ thị hàm sin, hàm mũ – lôgarit, đạo hàm – tiếp tuyến, diện tích bằng tích phân, mô phỏng xác suất và cấp số. Kéo thanh trượt hoặc bấm nút, đồ thị và kết quả cập nhật ngay.</p>
-    <div class="tools-grid">
+    <p class="tools-intro">Tám công cụ kéo-thả ngay trong trang, phủ chương trình Toán 10 – 11 – 12. Tìm theo tên (gõ không dấu cũng được) hoặc lọc theo danh mục để mở đúng công cụ cần dùng; kéo thanh trượt hoặc bấm nút, đồ thị và kết quả cập nhật ngay.</p>
+    <div class="tools-toolbar">
+      <div class="tool-search">
+        <div class="tool-search-box">
+          <input type="search" id="toolSearchInput" placeholder="Tìm công cụ: đạo hàm, tích phân, xác suất…" aria-label="Tìm công cụ Toán tương tác" autocomplete="off">
+          <button type="button" class="tool-search-clear" id="toolSearchClear" hidden>Xóa tìm kiếm</button>
+        </div>
+        <div class="tool-suggest" id="toolSuggest" role="listbox" aria-label="Gợi ý công cụ"></div>
+      </div>
+      <div class="tool-chips" role="group" aria-label="Lọc công cụ theo danh mục">
+        <span class="lab">Danh mục:</span>
+        <button type="button" class="tool-chip on" data-tool-chip="all" aria-pressed="true">Tất cả</button>
+        <button type="button" class="tool-chip" data-tool-chip="10" aria-pressed="false">Toán 10</button>
+        <button type="button" class="tool-chip" data-tool-chip="11" aria-pressed="false">Toán 11</button>
+        <button type="button" class="tool-chip" data-tool-chip="12" aria-pressed="false">Toán 12</button>
+        <button type="button" class="tool-chip" data-tool-chip="giai-tich" aria-pressed="false">Giải tích</button>
+        <button type="button" class="tool-chip" data-tool-chip="luong-giac" aria-pressed="false">Lượng giác</button>
+        <button type="button" class="tool-chip" data-tool-chip="xac-suat" aria-pressed="false">Xác suất – Thống kê</button>
+      </div>
+      <p class="tools-count" id="toolsCount" aria-live="polite">Đang hiện 4/8 công cụ</p>
+    </div>
+    <div class="tools-grid" id="toolsGrid">
       <div class="tool-card" id="cong-cu-parabol">
         <div>
+          <span class="tool-tag">Toán 10 · Hàm số bậc hai</span>
           <h3>Đồ thị parabol <span class="math">y = ax<sup>2</sup></span></h3>
           <p>Kéo thanh trượt để thay đổi hệ số <span class="math">a</span> và quan sát parabol đổi chiều mở, độ hẹp của đồ thị.</p>
           <ul>
@@ -430,6 +468,7 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
       </div>
       <div class="tool-card" id="cong-cu-duong-tron">
         <div>
+          <span class="tool-tag">Toán 11 · Lượng giác</span>
           <h3>Đường tròn lượng giác</h3>
           <p>Kéo góc <span class="math">α</span> và đọc các giá trị lượng giác của góc lượng giác trên đường tròn đơn vị: \(\sin^{2}\alpha+\cos^{2}\alpha=1\).</p>
           <ul>
@@ -495,7 +534,7 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
         </div>
       </div>
 
-      <div class="tool-card" id="cong-cu-dao-ham">
+      <div class="tool-card tool-hidden" id="cong-cu-dao-ham">
         <div>
           <span class="tool-tag">Toán 12 · Đạo hàm</span>
           <h3>Đạo hàm và tiếp tuyến</h3>
@@ -515,7 +554,7 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
         </div>
       </div>
 
-      <div class="tool-card" id="cong-cu-tich-phan">
+      <div class="tool-card tool-hidden" id="cong-cu-tich-phan">
         <div>
           <span class="tool-tag">Toán 12 · Tích phân</span>
           <h3>Diện tích hình phẳng bằng tích phân</h3>
@@ -535,7 +574,7 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
         </div>
       </div>
 
-      <div class="tool-card" id="cong-cu-xac-suat">
+      <div class="tool-card tool-hidden" id="cong-cu-xac-suat">
         <div>
           <span class="tool-tag">Toán 10 – 11 · Xác suất</span>
           <h3>Mô phỏng xác suất</h3>
@@ -561,7 +600,7 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
         </div>
       </div>
 
-      <div class="tool-card" id="cong-cu-cap-so">
+      <div class="tool-card tool-hidden" id="cong-cu-cap-so">
         <div>
           <span class="tool-tag">Toán 11 · Dãy số</span>
           <h3>Cấp số cộng và cấp số nhân</h3>
@@ -592,6 +631,13 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
           <p class="tool-readout" id="seqReadout"></p>
         </div>
       </div>
+    </div>
+    <div class="tools-empty" id="toolsEmpty" hidden>
+      <p style="margin:0 0 12px">Không thấy công cụ nào khớp. Thử gõ: parabol, lượng giác, đạo hàm, tích phân, xác suất, cấp số…</p>
+      <button type="button" class="tool-search-clear" id="toolsEmptyClear">Xóa tìm kiếm</button>
+    </div>
+    <div class="tools-more" id="toolsMore">
+      <button type="button" id="toolsToggle" aria-expanded="false">Xem thêm 4 công cụ</button>
     </div>
   </div>
 
@@ -883,10 +929,10 @@ var BRANCHES = [
      {title:'Trò chơi tương tác Toán 10', meta:'Toán 10 · Trò chơi trắc nghiệm theo bài', status:'open',
       desc:'Mỗi bài một trò chơi, ngân hàng 30 câu/bài, bốc ngẫu nhiên 10 câu mỗi lượt, có nhạc và điểm số.',
       url:URL_GAME10, external:true, keywords:'tro choi tuong tac toan 10 trac nghiem'},
-     {title:'Chương trình Học kì I & II — Toán 10', meta:'Toán 10 · Kết nối tri thức · Tóm tắt PDF từng bài', status:'info', wide:true,
-      desc:'Toàn bộ chương trình Toán 10 theo sách Kết nối tri thức, xếp theo học kì và chương. Bấm tên bài để mở file PDF tóm tắt: lý thuyết, phương pháp giải từng dạng toán, ví dụ minh họa và bài tập áp dụng 20 trắc nghiệm nhiều lựa chọn + 5 đúng sai + 5 trả lời ngắn + 5 tự luận.',
-      groups:[{hk:'Học kì I',chapters:[{name:"Chương I. Mệnh đề và tập hợp",lessons:[{n:1,name:"Mệnh đề",url:'tai-lieu/toan-10/Toan10-Bai01-Tom-tat-bai-hoc.pdf'},{n:2,name:"Tập hợp và các phép toán trên tập hợp",url:'tai-lieu/toan-10/Toan10-Bai02-Tom-tat-bai-hoc.pdf'}]},{name:"Chương II. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",lessons:[{n:3,name:"Bất phương trình bậc nhất hai ẩn",url:'tai-lieu/toan-10/Toan10-Bai03-Tom-tat-bai-hoc.pdf'},{n:4,name:"Hệ bất phương trình bậc nhất hai ẩn",url:'tai-lieu/toan-10/Toan10-Bai04-Tom-tat-bai-hoc.pdf'}]},{name:"Chương III. Hệ thức lượng trong tam giác",lessons:[{n:5,name:"Giá trị lượng giác của một góc từ 0° đến 180°",url:'tai-lieu/toan-10/Toan10-Bai05-Tom-tat-bai-hoc.pdf'},{n:6,name:"Hệ thức lượng trong tam giác",url:'tai-lieu/toan-10/Toan10-Bai06-Tom-tat-bai-hoc.pdf'}]},{name:"Chương IV. Vectơ",lessons:[{n:7,name:"Các khái niệm mở đầu",url:'tai-lieu/toan-10/Toan10-Bai07-Tom-tat-bai-hoc.pdf'},{n:8,name:"Tổng và hiệu của hai vectơ",url:'tai-lieu/toan-10/Toan10-Bai08-Tom-tat-bai-hoc.pdf'},{n:9,name:"Tích của một vectơ với một số",url:'tai-lieu/toan-10/Toan10-Bai09-Tom-tat-bai-hoc.pdf'},{n:10,name:"Vectơ trong mặt phẳng tọa độ",url:'tai-lieu/toan-10/Toan10-Bai10-Tom-tat-bai-hoc.pdf'},{n:11,name:"Tích vô hướng của hai vectơ",url:'tai-lieu/toan-10/Toan10-Bai11-Tom-tat-bai-hoc.pdf'}]},{name:"Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm",lessons:[{n:12,name:"Số gần đúng và sai số",url:'tai-lieu/toan-10/Toan10-Bai12-Tom-tat-bai-hoc.pdf'},{n:13,name:"Các số đặc trưng đo xu thế trung tâm",url:'tai-lieu/toan-10/Toan10-Bai13-Tom-tat-bai-hoc.pdf'},{n:14,name:"Các số đặc trưng đo độ phân tán",url:'tai-lieu/toan-10/Toan10-Bai14-Tom-tat-bai-hoc.pdf'}]}]},{hk:'Học kì II',chapters:[{name:"Chương VI. Hàm số, đồ thị và ứng dụng",lessons:[{n:15,name:"Hàm số",url:'tai-lieu/toan-10/Toan10-Bai15-Tom-tat-bai-hoc.pdf'},{n:16,name:"Hàm số bậc hai",url:'tai-lieu/toan-10/Toan10-Bai16-Tom-tat-bai-hoc.pdf'},{n:17,name:"Dấu của tam thức bậc hai",url:'tai-lieu/toan-10/Toan10-Bai17-Tom-tat-bai-hoc.pdf'},{n:18,name:"Phương trình quy về phương trình bậc hai",url:'tai-lieu/toan-10/Toan10-Bai18-Tom-tat-bai-hoc.pdf'}]},{name:"Chương VII. Phương pháp tọa độ trong mặt phẳng",lessons:[{n:19,name:"Phương trình đường thẳng",url:'tai-lieu/toan-10/Toan10-Bai19-Tom-tat-bai-hoc.pdf'},{n:20,name:"Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",url:'tai-lieu/toan-10/Toan10-Bai20-Tom-tat-bai-hoc.pdf'},{n:21,name:"Đường tròn trong mặt phẳng tọa độ",url:'tai-lieu/toan-10/Toan10-Bai21-Tom-tat-bai-hoc.pdf'},{n:22,name:"Ba đường conic",url:'tai-lieu/toan-10/Toan10-Bai22-Tom-tat-bai-hoc.pdf'}]},{name:"Chương VIII. Đại số tổ hợp",lessons:[{n:23,name:"Quy tắc đếm",url:'tai-lieu/toan-10/Toan10-Bai23-Tom-tat-bai-hoc.pdf'},{n:24,name:"Hoán vị, chỉnh hợp và tổ hợp",url:'tai-lieu/toan-10/Toan10-Bai24-Tom-tat-bai-hoc.pdf'},{n:25,name:"Nhị thức Newton",url:'tai-lieu/toan-10/Toan10-Bai25-Tom-tat-bai-hoc.pdf'}]},{name:"Chương IX. Tính xác suất theo định nghĩa cổ điển",lessons:[{n:26,name:"Biến cố và định nghĩa cổ điển của xác suất",url:'tai-lieu/toan-10/Toan10-Bai26-Tom-tat-bai-hoc.pdf'},{n:27,name:"Thực hành tính xác suất theo định nghĩa cổ điển",url:'tai-lieu/toan-10/Toan10-Bai27-Tom-tat-bai-hoc.pdf'}]}]}],
-      keywords:'chuong trinh hoc ki 1 2 toan 10 tom tat bai hoc pdf tai lieu dang toan bai tap chuong'},
+     {title:'Chương trình Học kì I & II — Toán 10', meta:'Toán 10 · Các chương trong năm học', status:'info', wide:true,
+      desc:'Toàn bộ chương trình Toán 10 theo sách Kết nối tri thức:',
+      list:['Mệnh đề & Tập hợp','Bất phương trình bậc nhất hai ẩn','Hệ thức lượng','Vectơ','Thống kê','Hàm số','Phương pháp tọa độ','Tổ hợp – Xác suất'],
+      keywords:'chuong trinh hoc ki 1 2 toan 10 chuong'},
      {title:'Kiểm tra & Đề thi Toán 10', meta:'Toán 10 · Web đề Toán · 4 chế độ mỗi đề', status:'open',
       desc:'Hiện có 3 đề Toán 10 (Giữa kì 1, Cuối kì 1) tại web đề Toán; đề Học kì 2 sắp cập nhật. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
       url:URL_DE, external:true, keywords:'kiem tra de thi toan 10 giua ki cuoi ki'}
@@ -905,10 +951,10 @@ var BRANCHES = [
      {title:'Trò chơi tương tác Toán 11', meta:'Toán 11 · Trò chơi trắc nghiệm theo bài', status:'open',
       desc:'Mỗi bài một trò chơi, ngân hàng 30 câu/bài, bốc ngẫu nhiên 10 câu mỗi lượt, có nhạc và điểm số.',
       url:URL_GAME11, external:true, keywords:'tro choi tuong tac toan 11 trac nghiem'},
-     {title:'Chương trình Học kì I & II — Toán 11', meta:'Toán 11 · Kết nối tri thức · Tóm tắt PDF từng bài', status:'info', wide:true,
-      desc:'Toàn bộ chương trình Toán 11 theo sách Kết nối tri thức, xếp theo học kì và chương. Bấm tên bài để mở file PDF tóm tắt: lý thuyết, phương pháp giải từng dạng toán, ví dụ minh họa và bài tập áp dụng 20 trắc nghiệm nhiều lựa chọn + 5 đúng sai + 5 trả lời ngắn + 5 tự luận.',
-      groups:[{hk:'Học kì I',chapters:[{name:"Chương I. Hàm số lượng giác và phương trình lượng giác",lessons:[{n:1,name:"Giá trị lượng giác của góc lượng giác",url:'tai-lieu/toan-11/Toan11-Bai01-Tom-tat-bai-hoc.pdf'},{n:2,name:"Công thức lượng giác",url:'tai-lieu/toan-11/Toan11-Bai02-Tom-tat-bai-hoc.pdf'},{n:3,name:"Hàm số lượng giác",url:'tai-lieu/toan-11/Toan11-Bai03-Tom-tat-bai-hoc.pdf'},{n:4,name:"Phương trình lượng giác cơ bản",url:'tai-lieu/toan-11/Toan11-Bai04-Tom-tat-bai-hoc.pdf'}]},{name:"Chương II. Dãy số. Cấp số cộng và cấp số nhân",lessons:[{n:5,name:"Dãy số",url:'tai-lieu/toan-11/Toan11-Bai05-Tom-tat-bai-hoc.pdf'},{n:6,name:"Cấp số cộng",url:'tai-lieu/toan-11/Toan11-Bai06-Tom-tat-bai-hoc.pdf'},{n:7,name:"Cấp số nhân",url:'tai-lieu/toan-11/Toan11-Bai07-Tom-tat-bai-hoc.pdf'}]},{name:"Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",lessons:[{n:8,name:"Mẫu số liệu ghép nhóm",url:'tai-lieu/toan-11/Toan11-Bai08-Tom-tat-bai-hoc.pdf'},{n:9,name:"Các số đặc trưng đo xu thế trung tâm",url:'tai-lieu/toan-11/Toan11-Bai09-Tom-tat-bai-hoc.pdf'}]},{name:"Chương IV. Quan hệ song song trong không gian",lessons:[{n:10,name:"Đường thẳng và mặt phẳng trong không gian",url:'tai-lieu/toan-11/Toan11-Bai10-Tom-tat-bai-hoc.pdf'},{n:11,name:"Hai đường thẳng song song",url:'tai-lieu/toan-11/Toan11-Bai11-Tom-tat-bai-hoc.pdf'},{n:12,name:"Đường thẳng và mặt phẳng song song",url:'tai-lieu/toan-11/Toan11-Bai12-Tom-tat-bai-hoc.pdf'},{n:13,name:"Hai mặt phẳng song song",url:'tai-lieu/toan-11/Toan11-Bai13-Tom-tat-bai-hoc.pdf'},{n:14,name:"Phép chiếu song song",url:'tai-lieu/toan-11/Toan11-Bai14-Tom-tat-bai-hoc.pdf'}]},{name:"Chương V. Giới hạn. Hàm số liên tục",lessons:[{n:15,name:"Giới hạn của dãy số",url:'tai-lieu/toan-11/Toan11-Bai15-Tom-tat-bai-hoc.pdf'},{n:16,name:"Giới hạn của hàm số",url:'tai-lieu/toan-11/Toan11-Bai16-Tom-tat-bai-hoc.pdf'},{n:17,name:"Hàm số liên tục",url:'tai-lieu/toan-11/Toan11-Bai17-Tom-tat-bai-hoc.pdf'}]}]},{hk:'Học kì II',chapters:[{name:"Chương VI. Hàm số mũ và hàm số lôgarit",lessons:[{n:18,name:"Lũy thừa với số mũ thực",url:'tai-lieu/toan-11/Toan11-Bai18-Tom-tat-bai-hoc.pdf'},{n:19,name:"Lôgarit",url:'tai-lieu/toan-11/Toan11-Bai19-Tom-tat-bai-hoc.pdf'},{n:20,name:"Hàm số mũ và hàm số lôgarit",url:'tai-lieu/toan-11/Toan11-Bai20-Tom-tat-bai-hoc.pdf'},{n:21,name:"Phương trình, bất phương trình mũ và lôgarit",url:'tai-lieu/toan-11/Toan11-Bai21-Tom-tat-bai-hoc.pdf'}]},{name:"Chương VII. Quan hệ vuông góc trong không gian",lessons:[{n:22,name:"Hai đường thẳng vuông góc",url:'tai-lieu/toan-11/Toan11-Bai22-Tom-tat-bai-hoc.pdf'},{n:23,name:"Đường thẳng vuông góc với mặt phẳng",url:'tai-lieu/toan-11/Toan11-Bai23-Tom-tat-bai-hoc.pdf'},{n:24,name:"Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng",url:'tai-lieu/toan-11/Toan11-Bai24-Tom-tat-bai-hoc.pdf'},{n:25,name:"Hai mặt phẳng vuông góc",url:'tai-lieu/toan-11/Toan11-Bai25-Tom-tat-bai-hoc.pdf'},{n:26,name:"Khoảng cách",url:'tai-lieu/toan-11/Toan11-Bai26-Tom-tat-bai-hoc.pdf'},{n:27,name:"Thể tích",url:'tai-lieu/toan-11/Toan11-Bai27-Tom-tat-bai-hoc.pdf'}]},{name:"Chương VIII. Các quy tắc tính xác suất",lessons:[{n:28,name:"Biến cố hợp, biến cố giao, biến cố độc lập",url:'tai-lieu/toan-11/Toan11-Bai28-Tom-tat-bai-hoc.pdf'},{n:29,name:"Công thức cộng xác suất",url:'tai-lieu/toan-11/Toan11-Bai29-Tom-tat-bai-hoc.pdf'},{n:30,name:"Công thức nhân xác suất cho hai biến cố độc lập",url:'tai-lieu/toan-11/Toan11-Bai30-Tom-tat-bai-hoc.pdf'}]},{name:"Chương IX. Đạo hàm",lessons:[{n:31,name:"Định nghĩa và ý nghĩa của đạo hàm",url:'tai-lieu/toan-11/Toan11-Bai31-Tom-tat-bai-hoc.pdf'},{n:32,name:"Các quy tắc tính đạo hàm",url:'tai-lieu/toan-11/Toan11-Bai32-Tom-tat-bai-hoc.pdf'},{n:33,name:"Đạo hàm cấp hai",url:'tai-lieu/toan-11/Toan11-Bai33-Tom-tat-bai-hoc.pdf'}]}]}],
-      keywords:'chuong trinh hoc ki 1 2 toan 11 tom tat bai hoc pdf tai lieu dang toan bai tap chuong'},
+     {title:'Chương trình Học kì I & II — Toán 11', meta:'Toán 11 · Các chương trong năm học', status:'info', wide:true,
+      desc:'Toàn bộ chương trình Toán 11 theo sách Kết nối tri thức:',
+      list:['Lượng giác','Dãy số – Cấp số cộng – Cấp số nhân','Thống kê ghép nhóm','Quan hệ song song','Giới hạn – Liên tục','Mũ & Lôgarit','Quan hệ vuông góc','Xác suất','Đạo hàm'],
+      keywords:'chuong trinh hoc ki 1 2 toan 11 chuong'},
      {title:'Kiểm tra & Đề thi Toán 11', meta:'Toán 11 · Web đề Toán · 4 chế độ mỗi đề', status:'open',
       desc:'Hiện có 4 đề Toán 11 tại web đề Toán. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
       url:URL_DE, external:true, keywords:'kiem tra de thi toan 11 giua ki cuoi ki'}
@@ -927,10 +973,10 @@ var BRANCHES = [
      {title:'Trò chơi tương tác Toán 12', meta:'Toán 12 · Trò chơi trắc nghiệm theo bài', status:'open',
       desc:'Mỗi bài một trò chơi, ngân hàng 30 câu/bài, bốc ngẫu nhiên 10 câu mỗi lượt, có nhạc và điểm số.',
       url:URL_GAME12, external:true, keywords:'tro choi tuong tac toan 12 trac nghiem'},
-     {title:'Chương trình Học kì I & II — Toán 12', meta:'Toán 12 · Kết nối tri thức · Tóm tắt PDF từng bài', status:'info', wide:true,
-      desc:'Toàn bộ chương trình Toán 12 theo sách Kết nối tri thức, xếp theo học kì và chương. Bấm tên bài để mở file PDF tóm tắt: lý thuyết, phương pháp giải từng dạng toán, ví dụ minh họa và bài tập áp dụng 20 trắc nghiệm nhiều lựa chọn + 5 đúng sai + 5 trả lời ngắn + 5 tự luận.',
-      groups:[{hk:'Học kì I',chapters:[{name:"Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số",lessons:[{n:1,name:"Tính đơn điệu và cực trị của hàm số",url:'tai-lieu/toan-12/Toan12-Bai01-Tom-tat-bai-hoc.pdf'},{n:2,name:"Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",url:'tai-lieu/toan-12/Toan12-Bai02-Tom-tat-bai-hoc.pdf'},{n:3,name:"Đường tiệm cận của đồ thị hàm số",url:'tai-lieu/toan-12/Toan12-Bai03-Tom-tat-bai-hoc.pdf'},{n:4,name:"Khảo sát sự biến thiên và vẽ đồ thị của hàm số",url:'tai-lieu/toan-12/Toan12-Bai04-Tom-tat-bai-hoc.pdf'},{n:5,name:"Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",url:'tai-lieu/toan-12/Toan12-Bai05-Tom-tat-bai-hoc.pdf'}]},{name:"Chương II. Vectơ và hệ trục tọa độ trong không gian",lessons:[{n:6,name:"Vectơ trong không gian",url:'tai-lieu/toan-12/Toan12-Bai06-Tom-tat-bai-hoc.pdf'},{n:7,name:"Hệ trục tọa độ trong không gian",url:'tai-lieu/toan-12/Toan12-Bai07-Tom-tat-bai-hoc.pdf'},{n:8,name:"Biểu thức tọa độ của các phép toán vectơ",url:'tai-lieu/toan-12/Toan12-Bai08-Tom-tat-bai-hoc.pdf'}]},{name:"Chương III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",lessons:[{n:9,name:"Khoảng biến thiên và khoảng tứ phân vị của mẫu số liệu ghép nhóm",url:'tai-lieu/toan-12/Toan12-Bai09-Tom-tat-bai-hoc.pdf'},{n:10,name:"Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm",url:'tai-lieu/toan-12/Toan12-Bai10-Tom-tat-bai-hoc.pdf'}]}]},{hk:'Học kì II',chapters:[{name:"Chương IV. Nguyên hàm và tích phân",lessons:[{n:11,name:"Nguyên hàm",url:'tai-lieu/toan-12/Toan12-Bai11-Tom-tat-bai-hoc.pdf'},{n:12,name:"Tích phân",url:'tai-lieu/toan-12/Toan12-Bai12-Tom-tat-bai-hoc.pdf'},{n:13,name:"Ứng dụng hình học của tích phân",url:'tai-lieu/toan-12/Toan12-Bai13-Tom-tat-bai-hoc.pdf'}]},{name:"Chương V. Phương pháp tọa độ trong không gian",lessons:[{n:14,name:"Phương trình mặt phẳng",url:'tai-lieu/toan-12/Toan12-Bai14-Tom-tat-bai-hoc.pdf'},{n:15,name:"Phương trình đường thẳng trong không gian",url:'tai-lieu/toan-12/Toan12-Bai15-Tom-tat-bai-hoc.pdf'},{n:16,name:"Công thức tính góc trong không gian",url:'tai-lieu/toan-12/Toan12-Bai16-Tom-tat-bai-hoc.pdf'},{n:17,name:"Phương trình mặt cầu",url:'tai-lieu/toan-12/Toan12-Bai17-Tom-tat-bai-hoc.pdf'}]},{name:"Chương VI. Xác suất có điều kiện",lessons:[{n:18,name:"Xác suất có điều kiện",url:'tai-lieu/toan-12/Toan12-Bai18-Tom-tat-bai-hoc.pdf'},{n:19,name:"Công thức xác suất toàn phần và công thức Bayes",url:'tai-lieu/toan-12/Toan12-Bai19-Tom-tat-bai-hoc.pdf'}]}]}],
-      keywords:'chuong trinh hoc ki 1 2 toan 12 tom tat bai hoc pdf tai lieu dang toan bai tap chuong oxyz tich phan'},
+     {title:'Chương trình Học kì I & II — Toán 12', meta:'Toán 12 · Các chương trong năm học', status:'info', wide:true,
+      desc:'Toàn bộ chương trình Toán 12 theo sách Kết nối tri thức:',
+      list:['Ứng dụng đạo hàm','Vectơ & Tọa độ Oxyz','Nguyên hàm – Tích phân','Thống kê & Xác suất'],
+      keywords:'chuong trinh hoc ki 1 2 toan 12 chuong oxyz tich phan'},
      {title:'Kiểm tra & Đề thi Toán 12', meta:'Toán 12 · Web đề Toán · 4 chế độ mỗi đề', status:'open',
       desc:'Hiện có 12 đề Toán 12 tại web đề Toán, chuẩn cấu trúc thi Tốt nghiệp THPT. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
       url:URL_DE, external:true, keywords:'kiem tra de thi toan 12 giua ki cuoi ki'}
@@ -1040,13 +1086,6 @@ function statusHtml(it){
 function itemInner(it){
   var h = statusHtml(it) + '<span class="smeta">' + it.meta + '</span><h3>' + it.title + '</h3><p>' + it.desc + '</p>';
   if (it.list) h += '<ul class="chapter-list">' + it.list.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>';
-  if (it.groups) h += '<div class="prog">' + it.groups.map(function(g){
-    return '<div><p class="prog-hk">' + g.hk + '</p>' + g.chapters.map(function(ch){
-      return '<p class="prog-ch">' + ch.name + '</p><ul class="prog-bai">' + ch.lessons.map(function(l){
-        return '<li><a href="' + l.url + '" target="_blank" rel="noopener"><span class="bn">' + l.n + '</span><span>' + l.name + '</span><span class="pdf">PDF</span></a></li>';
-      }).join('') + '</ul>';
-    }).join('') + '</div>';
-  }).join('') + '</div>';
   if (it.links) h += '<span class="mini-links">' + it.links.map(function(l){
     return '<a href="' + l.url + '" target="_blank" rel="noopener">' + l.label + '</a>';
   }).join('') + '</span>';
@@ -1284,7 +1323,10 @@ function runSearchItem(it){
   else if (it.action === 'pitfalls'){ openPitfalls(); }
   else if (it.action === 'stem'){ openStem(); }
   else if (it.action === 'tool'){ scrollToId('cong-cu'); }
-  else if (it.goto){ scrollToId(it.goto); }
+  else if (it.goto){
+    if (it.goto.indexOf('cong-cu-') === 0 && window.revealTool) window.revealTool(it.goto);
+    scrollToId(it.goto);
+  }
 }
 function searchHits(q){
   var nq = norm(q.trim());
@@ -1790,6 +1832,150 @@ function makePlot(cv, xmin, xmax, ymin, ymax){
     img.src = 'https://hits.sh/duongminhnhutnk-del.github.io/KHTN-THPT.svg?view=today-total&style=for-the-badge&label=L%C6%B0%E1%BB%A3t%20v%C3%A0o%20h%C3%B4m%20nay%20%2F%20T%E1%BB%95ng&color=0e7490&labelColor=12355b';
     img.hidden = false;
   }
+})();
+
+/* Công cụ tương tác: mặc định hiện 4/8, tìm kiếm + lọc danh mục */
+(function(){
+  var TOOLS = [
+    {id:'cong-cu-parabol', name:'Đồ thị parabol y = ax²', cat:'Toán 10 · Hàm số bậc hai', grades:['10'], cats:[], kw:'parabol he so a do thi ham so bac hai'},
+    {id:'cong-cu-duong-tron', name:'Đường tròn lượng giác', cat:'Toán 11 · Lượng giác', grades:['11'], cats:['luong-giac'], kw:'duong tron luong giac goc alpha sin cos tan'},
+    {id:'cong-cu-sin', name:'Biến đổi đồ thị y = a·sin(bx + c)', cat:'Toán 11 · Hàm số lượng giác', grades:['11'], cats:['luong-giac'], kw:'do thi sin bien do chu ki pha ham so luong giac'},
+    {id:'cong-cu-mu-log', name:'Hàm mũ và hàm lôgarit', cat:'Toán 11 – 12 · Mũ và lôgarit', grades:['11','12'], cats:['giai-tich'], kw:'ham mu logarit log co so do thi mu'},
+    {id:'cong-cu-dao-ham', name:'Đạo hàm và tiếp tuyến', cat:'Toán 12 · Đạo hàm', grades:['12'], cats:['giai-tich'], kw:'dao ham tiep tuyen he so goc cuc tri'},
+    {id:'cong-cu-tich-phan', name:'Diện tích hình phẳng bằng tích phân', cat:'Toán 12 · Tích phân', grades:['12'], cats:['giai-tich'], kw:'tich phan dien tich hinh phang parabol nguyen ham'},
+    {id:'cong-cu-xac-suat', name:'Mô phỏng xác suất', cat:'Toán 10 – 11 · Xác suất', grades:['10','11'], cats:['xac-suat'], kw:'xac suat thong ke mo phong tung dong xu gieo xuc xac tan suat'},
+    {id:'cong-cu-cap-so', name:'Cấp số cộng và cấp số nhân', cat:'Toán 11 · Dãy số', grades:['11'], cats:[], kw:'cap so cong cap so nhan cong sai cong boi tong day so'}
+  ];
+  var input = document.getElementById('toolSearchInput');
+  var clearBtn = document.getElementById('toolSearchClear');
+  var suggest = document.getElementById('toolSuggest');
+  var countEl = document.getElementById('toolsCount');
+  var emptyEl = document.getElementById('toolsEmpty');
+  var moreEl = document.getElementById('toolsMore');
+  var toggleBtn = document.getElementById('toolsToggle');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('[data-tool-chip]'));
+  var expanded = false;
+
+  function refreshCard(card){
+    card.querySelectorAll('input[type=range]').forEach(function(r){
+      r.dispatchEvent(new Event('input', {bubbles:true}));
+    });
+  }
+  function applyVisible(ids, countText, showToggle){
+    TOOLS.forEach(function(t){
+      var card = document.getElementById(t.id);
+      var show = ids.indexOf(t.id) !== -1;
+      var wasHidden = card.classList.contains('tool-hidden');
+      card.classList.toggle('tool-hidden', !show);
+      if (show && wasHidden) refreshCard(card);
+    });
+    countEl.textContent = countText;
+    emptyEl.hidden = ids.length !== 0;
+    moreEl.hidden = !showToggle;
+  }
+  function setChips(activeKey){
+    chips.forEach(function(c){
+      var on = c.dataset.toolChip === activeKey;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function hideSuggest(){ suggest.classList.remove('show'); suggest.innerHTML = ''; }
+  function resetDefault(){
+    expanded = false;
+    input.value = '';
+    clearBtn.hidden = true;
+    hideSuggest();
+    setChips('all');
+    toggleBtn.textContent = 'Xem thêm 4 công cụ';
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    applyVisible(TOOLS.slice(0,4).map(function(t){ return t.id; }), 'Đang hiện 4/8 công cụ', true);
+  }
+  function showSingle(tool, scroll){
+    setChips(null);
+    clearBtn.hidden = false;
+    hideSuggest();
+    applyVisible([tool.id], 'Đang hiện 1/8 công cụ · ' + tool.name, false);
+    if (scroll) scrollToId(tool.id);
+  }
+  function matches(q){
+    var tokens = norm(q.trim()).split(/\s+/).filter(Boolean);
+    if (!tokens.length) return [];
+    return TOOLS.filter(function(t){
+      var hay = norm(t.name + ' ' + t.cat + ' ' + t.kw);
+      return tokens.every(function(tok){ return hay.indexOf(tok) !== -1; });
+    });
+  }
+  function onSearch(){
+    var q = input.value.trim();
+    if (!q){ resetDefault(); return; }
+    clearBtn.hidden = false;
+    setChips(null);
+    var hits = matches(q);
+    applyVisible(hits.map(function(t){ return t.id; }),
+      hits.length ? 'Đang hiện ' + hits.length + '/8 công cụ khớp “' + q + '”' : 'Đang hiện 0/8 công cụ', false);
+    if (!hits.length){
+      suggest.innerHTML = '<div class="none">Không thấy công cụ nào khớp. Thử: đạo hàm, tích phân, xác suất, cấp số…</div>';
+    } else {
+      suggest.innerHTML = hits.map(function(t, i){
+        return '<button type="button" role="option" data-tool-suggest="' + i + '"><span class="dot"></span><span><b>' +
+          t.name + '</b><br><small>' + t.cat + '</small></span></button>';
+      }).join('');
+      suggest.querySelectorAll('[data-tool-suggest]').forEach(function(b){
+        b.addEventListener('click', function(){
+          var tool = hits[parseInt(b.dataset.toolSuggest, 10)];
+          input.value = tool.name;
+          showSingle(tool, true);
+        });
+      });
+    }
+    suggest.classList.add('show');
+  }
+  input.addEventListener('input', onSearch);
+  input.addEventListener('focus', function(){ if (input.value.trim()) onSearch(); });
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ hideSuggest(); }
+    if (e.key === 'Enter'){
+      e.preventDefault();
+      var hits = matches(input.value);
+      if (hits.length){ input.value = hits[0].name; showSingle(hits[0], true); }
+    }
+  });
+  document.addEventListener('click', function(e){
+    if (!e.target.closest || !e.target.closest('.tool-search')) hideSuggest();
+  });
+  clearBtn.addEventListener('click', function(){ resetDefault(); input.focus(); });
+  document.getElementById('toolsEmptyClear').addEventListener('click', function(){ resetDefault(); input.focus(); });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var key = chip.dataset.toolChip;
+      if (key === 'all'){ resetDefault(); return; }
+      input.value = '';
+      clearBtn.hidden = false;
+      hideSuggest();
+      setChips(key);
+      var hits = TOOLS.filter(function(t){
+        return t.grades.indexOf(key) !== -1 || t.cats.indexOf(key) !== -1;
+      });
+      applyVisible(hits.map(function(t){ return t.id; }),
+        'Đang hiện ' + hits.length + '/8 công cụ · danh mục ' + chip.textContent.trim(), false);
+    });
+  });
+  toggleBtn.addEventListener('click', function(){
+    expanded = !expanded;
+    toggleBtn.textContent = expanded ? 'Thu gọn' : 'Xem thêm 4 công cụ';
+    toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    var ids = (expanded ? TOOLS : TOOLS.slice(0,4)).map(function(t){ return t.id; });
+    applyVisible(ids, 'Đang hiện ' + ids.length + '/8 công cụ', true);
+  });
+  /* Tìm kiếm toàn trang ở header: hiện công cụ đang ẩn trước khi cuộn tới */
+  window.revealTool = function(id){
+    var tool = null;
+    TOOLS.forEach(function(t){ if (t.id === id) tool = t; });
+    if (!tool) return;
+    input.value = tool.name;
+    showSingle(tool, false);
+  };
 })();
 
 renderMath(document.body);
