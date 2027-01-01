@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 6. Hệ thức lượng trong tam giác — KHBD song ngữ Mức 2 Toán 10</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 10 Bài 6. Hệ thức lượng trong tam giác (Trigonometric Relations in a Triangle): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=10">Danh mục KHBD song ngữ</a> · Toán 10</p>
+<h1>Bài 6. Hệ thức lượng trong tam giác</h1>
+<p class="en">Lesson 6. Trigonometric Relations in a Triangle — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai06-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai06-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=10">← Các bài Toán 10</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 6. HỆ THỨC LƯỢNG TRONG TAM GIÁC</strong> <em>(Lesson 6.
+Metric Relations in a Triangle)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+10 · <strong>Thời lượng:</strong> 3 tiết (3 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 10,
+tập 1), Chương III. Hệ thức lượng trong tam giác. Theo Phụ lục IV Công
+văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ ba tiết:</strong> Tiết 1 — định lí côsin, hệ quả tìm
+góc, định lí sin và bán kính đường tròn ngoại tiếp. Tiết 2 — các công
+thức diện tích, công thức Heron, trung tuyến, đường cao và bán kính
+đường tròn nội tiếp. Tiết 3 — giải tam giác và ứng dụng đo đạc thực
+tiễn. Quy ước dùng suốt bài: tam giác <span
+class="math inline">ABC</span> có <span class="math inline">a=BC</span>,
+<span class="math inline">b=CA</span>, <span
+class="math inline">c=AB</span>, nửa chu vi <span
+class="math inline">p=\dfrac{a+b+c}{2}</span>, diện tích <span
+class="math inline">S</span>, bán kính đường tròn ngoại tiếp <span
+class="math inline">R</span>, bán kính đường tròn nội tiếp <span
+class="math inline">r</span>, trung tuyến <span
+class="math inline">m_a</span> và đường cao <span
+class="math inline">h_a</span> kẻ từ đỉnh <span
+class="math inline">A</span>.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học, chọn đúng công thức
+theo dữ kiện trước khi diễn đạt bằng tiếng Anh.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Vận dụng định lí côsin <span
+class="math inline">a^2=b^2+c^2-2bc\cos A</span> và hệ quả <span
+class="math inline">\cos A=\dfrac{b^2+c^2-a^2}{2bc}</span> tìm cạnh, tìm
+góc, nhận biết góc nhọn, vuông, tù; • Vận dụng định lí sin <span
+class="math inline">\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin
+C}=2R</span> tìm cạnh, góc, bán kính <span class="math inline">R</span>;
+• Chọn đúng công thức diện tích theo dữ kiện: <span
+class="math inline">S=\dfrac{1}{2}bc\sin A</span>, <span
+class="math inline">S=\dfrac{abc}{4R}</span>, <span
+class="math inline">S=pr</span>, Heron, <span
+class="math inline">S=\dfrac{1}{2}ah_a</span>; • Tính trung tuyến <span
+class="math inline">m_a</span>, đường cao <span
+class="math inline">h_a</span>, bán kính nội tiếp <span
+class="math inline">r=\dfrac{S}{p}</span>; • Giải tam giác và ứng dụng
+đo khoảng cách không tới trực tiếp được.</td>
+<td>• Use the cosine rule and its consequence to find sides, angles and
+angle types; • Use the sine rule to find sides, angles and <span
+class="math inline">R</span>; • Choose the area formula matching the
+data, including Heron’s formula; • Find a median, altitude and inradius;
+• Solve a triangle and apply the rules to measurement.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận: giải thích dấu trừ trong định lí côsin, khả
+năng hai góc bù nhau khi tìm góc bằng định lí sin; • Mô hình hóa: chuyển
+tình huống đo khoảng cách thành tam giác có cạnh, góc ghi rõ; • Giải
+quyết vấn đề: phân loại dữ kiện để chọn định lí, công thức; kiểm tra bất
+đẳng thức tam giác, tổng ba góc; • Giao tiếp: trình bày tiếng Việt kèm
+thuật ngữ, mẫu câu tiếng Anh; • Sử dụng công cụ: máy tính cầm tay, kiểm
+chứng bằng công thức thứ hai.</td>
+<td>• Reasoning: explain the minus sign and the two possible angles; •
+Modelling: turn measurement into a labelled triangle; • Problem solving:
+classify data and choose a rule; • Communication: Vietnamese explanation
+with English terms; • Tools: calculator and a second-formula check.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự lập bảng chọn công thức theo dữ kiện, tự kiểm
+tra bằng exit ticket; • Giao tiếp và hợp tác: thảo luận theo cặp, phân
+công người vẽ hình, người tính, người đọc đề tiếng Anh, người trình bày;
+• Giải quyết vấn đề và sáng tạo: đề xuất cách đo một khoảng cách trong
+sân trường bằng một cạnh đo được và hai góc.</td>
+<td>• Autonomy and self-study: make a formula-choice table, check
+learning with exit tickets; • Communication and collaboration: pair work
+with clear roles; • Problem solving and creativity: suggest how to
+measure a distance in the school yard.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi kết quả đo, tính như thực tế; • Trách nhiệm: hoàn
+thành phiếu, nộp exit ticket đúng hạn, kiểm tra đơn vị và làm tròn; •
+Chăm chỉ: luyện thuật ngữ và mẫu câu tiếng Anh.</td>
+<td>• Honesty: report values as they are; • Responsibility: finish work
+on time, check units and rounding; • Diligence: practise English terms
+and frames.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: cosine rule, sine rule,
+opposite side, included angle, circumradius, inradius, semiperimeter,
+median, altitude, Heron’s formula. Mẫu câu: “By the cosine rule, <span
+class="math inline">a^2=b^2+c^2-2bc\cos A</span>.”; “Side <span
+class="math inline">a</span> is opposite angle <span
+class="math inline">A</span>.”; “The included angle is …”; “By the sine
+rule, <span class="math inline">\dfrac{a}{\sin A}=2R</span>.”; “The area
+is … square units.”</td>
+<td>Students read, write and use 10 key terms: cosine rule, sine rule,
+opposite side, included angle, circumradius, inradius, semiperimeter,
+median, altitude, Heron’s formula, and use the sentence frames listed in
+the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng phần mềm hình học động hoặc
+máy tính cầm tay kiểm chứng cạnh, góc, diện tích, đối chiếu kết quả tính
+tay; • Giao tiếp và hợp tác trong môi trường số: nộp ảnh phiếu qua kênh
+lớp học nếu nhà trường tổ chức, không đăng thông tin cá nhân; • An toàn:
+không chia sẻ họ tên đầy đủ, số điện thoại, địa chỉ, ảnh cá nhân; chỉ
+dùng tài khoản học tập do nhà trường cấp. GV không thu thập dữ liệu cá
+nhân của HS; HS làm giấy vẫn đạt mục tiêu toán và ngôn ngữ, năng lực số
+ghi “chưa quan sát được”.</td>
+<td>• Information and data literacy: check a side, angle or area with
+dynamic geometry software or a calculator; • Digital communication:
+submit worksheet photos only through the class channel; • Safety: do not
+share personal information. No personal data is collected.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 10 tập 1
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, hình tam giác có ghi quy ước <span
+class="math inline">a</span>, <span class="math inline">b</span>, <span
+class="math inline">c</span>, <span class="math inline">m_a</span>,
+<span class="math inline">h_a</span>, các ví dụ và đáp án ngắn bằng
+tiếng Anh; thước thẳng, thước đo góc, compa; phiếu học tập song ngữ in
+sẵn (Phụ lục 2) và exit ticket của ba tiết; máy chiếu, máy tính, máy
+tính cầm tay dự phòng; đồng hồ bấm giờ hiển thị trên màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), thước thẳng, thước đo góc, máy tính cầm tay có phím lượng giác,
+phiếu học tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu hình tam giác động nội tiếp đường tròn cố định, kéo một
+đỉnh để HS kiểm chứng tỉ số <span class="math inline">\dfrac{a}{\sin
+A}</span> không đổi và diện tích tính bằng hai công thức cho cùng kết
+quả. HS không cần tài khoản cá nhân, không gửi dữ liệu cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV vẽ hình tam giác và viết Terminology Box lên
+bảng theo đúng cột phải của các bảng tổ chức thực hiện; các phép tính
+lượng giác thực hiện bằng máy tính cầm tay; phiếu học tập và exit ticket
+vẫn dùng bản giấy như bình thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong ba tiết,
+đổi vai đọc đề tiếng Anh và lập luận tiếng Việt ở mỗi hoạt động. Lỗi
+phát âm tiếng Anh nhỏ không làm mất điểm toán; quan trọng là xác định
+đúng cạnh đối diện góc, góc xen giữa và chọn đúng công thức.</p>
+<figure>
+<img alt="Hình 1. Tam giác ABC với trung tuyến AM và đường cao AH (Triangle ABC with median AM and altitude AH)" src="data:image/png;base64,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kQtAo6OjHXJnTk4OVZ+HBQUFZWdny+RnNpu5bheeT34e29Vl7dq19h/Wse3Lzc2dOXNmQECA2oV37do1MjKSlw8QtH0a0bZt29dee+3YsWObN28eNWpUx44d77jjjh9++OHAgQMvvviidzfKUmd45VbA0smTJ5944on+/furjyxYsIDX0TOio6Ozs7PZkxleTH4e6PwuXLiwamLf8OYAACAASURBVNWqkJAQ9ZG6tH3l5eXjx493+Hk1cuRIXjhAou3TUgb397/xxhs9f6dd5zIyMuSBurBvx44dd9xxx9GjRysrK9XT9u3bd+utt/Iieiz50a3Cu8nP3Z3funXrLl68OGnSpDfeeEM+Upe2LyUlZfv27a+88oo6ESGEkBsRABC0fXDOYrHIq+fatm07YMAAIcS2bdvi4uLGjBlz55132p+5e/duhgvwqeTn1s4vPT1dCPHggw+qa0tqbft++umnV1999aabbnrooYdycnLkg02bNh06dCgvGSDR9sEZteobOnSov7+/xWK54447Fi9e3L9/f3WvPqn6NcgADJ/8qnd+e/fu3bZt28aNG4UQUVFRt956a58+fRoW+9q1azdgwIAuXbrs3btX1Nb2Xbx4cfz48U2aNPnoo4+ysrLUxyMjI1u2bMnrBRD7UDv7rVusVuvdd9+9cOHCu+66q/qVBFqbmzYGRVGEEMznQi/Jr0uXLpcuXVJPkDOtSUlJixYtCgoKqvuffODAgX379j344IP+/v5q7Dt58uSFCxcud1/KGTNm7NmzZ968eb169Zo7d676ODO8gD0meXFZVVVV9rFv0qRJkydPvuuuu+z36pOaNWs2aNAgRszlmS8mJiYmJkaGP0CzyU+d7bXPfPbh79prr63XHpNyhnf48OFCiLCwMPXxy83zrlu37q233oqMjHz66aerqqrUnVCJfQCxD3WVk5MjF+t0795906ZNlZWVjz76qPj9Xn1S9b1d0EgWi0Xdny8mJsZisTAm0HLyc37Hs+PHj0+bNq2+sU9eRlZr7Dt37tz/+3//r3nz5h999JG/v39OTs6JEyfkU+3bt5eLkgEQ+1ALterr06fPggUL3n//ffH723Kosy013rQNjREeHm42m+Wx2WwODw9nTKBZe/furbHns7dgwYI6XvNx8eLFtWvX9urVq0uXLkII+V+pxuV9Tz/9dF5e3ty5cyMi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">
+<figcaption>
+Hình 1. Tam giác ABC với trung tuyến AM và đường cao AH (Triangle ABC
+with median AM and altitude AH)
+</figcaption>
+</figure>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Tam giác không vuông: Pythagore chưa đủ</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Định lí côsin và hệ quả; 2B. Định lí sin và bán kính <span
+class="math inline">R</span></td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tìm cạnh, tìm góc, tìm <span class="math inline">R</span></td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Khoảng cách hai điểm, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Diện tích khi chỉ biết ba cạnh</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Công thức diện tích và Heron; 2B. Trung tuyến, đường cao, bán
+kính <span class="math inline">r</span></td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Chọn công thức diện tích, tính <span class="math inline">m_a</span>,
+<span class="math inline">h_a</span>, <span
+class="math inline">r</span></td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Mảnh đất hình tam giác, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ba kiểu dữ kiện của bài toán giải tam giác</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Giải tam giác theo từng kiểu dữ kiện; 2B. Đo đạc thực tiễn</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Giải tam giác, đo khoảng cách</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Thiết kế phép đo, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3 id="tiết-1-period-1-định-lí-côsin-định-lí-sin">TIẾT 1 (Period 1):
+Định lí côsin — định lí sin</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra định lí Pythagore chỉ dùng
+được cho tam giác vuông và cần một hệ thức tổng quát cho tam giác bất
+kì; làm quen thuật ngữ opposite side, included angle.</p>
+<p><strong>b) Nội dung:</strong> Tam giác <span
+class="math inline">ABC</span> có <span class="math inline">b=6</span>,
+<span class="math inline">c=10</span>, <span
+class="math inline">A=60^{\circ}</span>. Câu hỏi: cạnh <span
+class="math inline">a</span> bằng bao nhiêu, có dùng được <span
+class="math inline">a^2=b^2+c^2</span> không? HS dự đoán, thử tính <span
+class="math inline">b^2+c^2=136</span> và nhận xét góc <span
+class="math inline">A</span> không vuông nên chưa kết luận được.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp nêu được lí do không dùng trực
+tiếp định lí Pythagore và dự đoán cạnh <span
+class="math inline">a</span> nhỏ hơn <span
+class="math inline">\sqrt{136}</span> vì góc <span
+class="math inline">A</span> nhọn “kéo” hai đầu <span
+class="math inline">B</span>, <span class="math inline">C</span> lại gần
+nhau hơn trường hợp vuông.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+hình và dữ kiện, nói tiếng Việt kèm lệnh tiếng Anh: “Can we use
+Pythagoras’ theorem here? Why or why not?” <em>ICQs:</em> “Is angle
+<span class="math inline">A</span> a right angle?” (HS trả lời: không,
+<span class="math inline">A=60^{\circ}</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, ghi dự đoán và lí do; GV đi quanh lớp, gợi ý song ngữ: “Which
+side is opposite angle <span class="math inline">A</span>?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày dự đoán; lớp nhận xét. GV chốt: cần một công thức dùng được cho mọi
+tam giác, đó là định lí côsin.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+quy ước <span class="math inline">a=BC</span>, <span
+class="math inline">b=CA</span>, <span class="math inline">c=AB</span>
+và thuật ngữ opposite side, included angle, dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> opposite side /ˈɒpəzɪt saɪd/ — cạnh
+đối diện; included angle /ɪnˈkluːdɪd ˈæŋɡl/ — góc xen giữa.</p>
+<p><strong>Warm-up:</strong> In triangle <span
+class="math inline">ABC</span>, <span class="math inline">b=6</span>,
+<span class="math inline">c=10</span> and <span
+class="math inline">A=60^{\circ}</span>. Find side <span
+class="math inline">a</span>.</p>
+<p>Pythagoras’ theorem needs a right angle, so <span
+class="math inline">a^2=b^2+c^2</span> does not apply directly.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS phát biểu được định lí côsin và hệ
+quả tìm góc, nhận biết góc nhọn, vuông, tù từ dấu của <span
+class="math inline">\cos A</span>; phát biểu được định lí sin và dùng nó
+tìm cạnh, góc, bán kính <span class="math inline">R</span>.</p>
+<p><strong>b) Nội dung:</strong> 2A. Định lí côsin <span
+class="math inline">a^2=b^2+c^2-2bc\cos A</span> và hai công thức tương
+tự; hệ quả <span class="math inline">\cos
+A=\dfrac{b^2+c^2-a^2}{2bc}</span>; trường hợp <span
+class="math inline">A=90^{\circ}</span> trở thành định lí Pythagore; góc
+<span class="math inline">A</span> nhọn khi <span
+class="math inline">b^2+c^2&gt;a^2</span>, vuông khi bằng nhau, tù khi
+<span class="math inline">b^2+c^2&lt;a^2</span>. Ví dụ mở đầu: <span
+class="math inline">b=6</span>, <span class="math inline">c=10</span>,
+<span class="math inline">A=60^{\circ}</span> cho <span
+class="math inline">a^2=36+100-60=76</span>, <span
+class="math inline">a=2\sqrt{19}</span>. 2B. Định lí sin <span
+class="math inline">\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin
+C}=2R</span>; ví dụ <span class="math inline">a=6</span>, <span
+class="math inline">A=30^{\circ}</span>, <span
+class="math inline">B=90^{\circ}</span> cho <span
+class="math inline">2R=12</span>, <span class="math inline">R=6</span>,
+<span class="math inline">b=12</span>; lưu ý khi tìm góc từ giá trị sin
+phải xét hai góc bù nhau.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi hai định lí song ngữ vào vở;
+tính đúng cạnh <span class="math inline">a=2\sqrt{19}</span> của ví dụ
+mở đầu; tính đúng <span class="math inline">R=6</span> và <span
+class="math inline">b=12</span> ở ví dụ định lí sin; nêu được điều kiện
+nhận biết góc tù.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc công thức tiếng Anh trên slide; giao nhiệm vụ
+cặp: “Use the cosine rule to find side <span
+class="math inline">a</span> in the warm-up.” <em>ICQs:</em> “Which
+angle is the included angle?” (HS: góc <span
+class="math inline">A</span>, xen giữa hai cạnh <span
+class="math inline">b</span> và <span class="math inline">c</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS tính ví dụ
+2A trong 5 phút, kiểm tra dấu trừ và lấy căn dương; GV chốt hệ quả tìm
+góc và cách nhận biết góc nhọn, vuông, tù, nhấn mạnh góc tù làm <span
+class="math inline">\cos A&lt;0</span> nên <span
+class="math inline">a^2</span> lớn hơn <span
+class="math inline">b^2+c^2</span>. Sau đó GV giảng 2B trong 5 phút, HS
+tự tính <span class="math inline">2R</span> và cạnh <span
+class="math inline">b</span> của ví dụ, đối chiếu hệ số <span
+class="math inline">2R</span> chứ không phải <span
+class="math inline">R</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why is there a minus sign?”
+GV chốt lỗi thường gặp: sai dấu trong định lí côsin; nhầm cạnh đối diện
+góc trong tỉ số <span class="math inline">\dfrac{a}{\sin A}</span>; quên
+hệ số <span class="math inline">2R</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+hai định lí; HS đọc đồng thanh thuật ngữ cosine rule, sine rule,
+circumradius và mẫu câu “By the cosine rule, …” và “Side <span
+class="math inline">a</span> is opposite angle <span
+class="math inline">A</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> cosine rule /ˈkəʊsaɪn ruːl/ — định
+lí côsin; sine rule /saɪn ruːl/ — định lí sin; circumradius
+/ˌsɜːkəmˈreɪdiəs/ — bán kính đường tròn ngoại tiếp.</p>
+<p><strong>Cosine rule:</strong> <span
+class="math inline">a^2=b^2+c^2-2bc\cos A</span>, so <span
+class="math inline">\cos A=\dfrac{b^2+c^2-a^2}{2bc}</span>.</p>
+<p>Example: <span class="math inline">b=6</span>, <span
+class="math inline">c=10</span>, <span
+class="math inline">A=60^{\circ}</span> gives <span
+class="math inline">a^2=36+100-2\cdot 6\cdot
+10\cdot\dfrac{1}{2}=76</span>, so <span
+class="math inline">a=2\sqrt{19}</span>.</p>
+<p>Angle <span class="math inline">A</span> is acute if <span
+class="math inline">b^2+c^2&gt;a^2</span>, right if <span
+class="math inline">b^2+c^2=a^2</span>, obtuse if <span
+class="math inline">b^2+c^2&lt;a^2</span>.</p>
+<p><strong>Sine rule:</strong> <span class="math inline">\dfrac{a}{\sin
+A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R</span>.</p>
+<p>Example: <span class="math inline">a=6</span>, <span
+class="math inline">A=30^{\circ}</span>, <span
+class="math inline">B=90^{\circ}</span> gives <span
+class="math inline">2R=\dfrac{6}{1/2}=12</span>, so <span
+class="math inline">R=6</span> and <span class="math inline">b=2R\sin
+B=12</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng định lí côsin tìm cạnh và
+góc, định lí sin tìm cạnh và bán kính <span
+class="math inline">R</span>, phân biệt đúng kiểu dữ kiện của từng định
+lí.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập trên slide: a) <span
+class="math inline">b=5</span>, <span class="math inline">c=8</span>,
+<span class="math inline">A=60^{\circ}</span>, tìm <span
+class="math inline">a</span>; b) <span class="math inline">a=7</span>,
+<span class="math inline">b=8</span>, <span
+class="math inline">c=5</span>, tìm góc <span
+class="math inline">A</span>; c) <span class="math inline">a=10</span>,
+<span class="math inline">A=30^{\circ}</span>, tìm <span
+class="math inline">R</span>; d) <span class="math inline">a=8</span>,
+<span class="math inline">A=30^{\circ}</span>, <span
+class="math inline">B=45^{\circ}</span>, tìm <span
+class="math inline">b</span>. Câu mở rộng cho cặp nhanh: tam giác có ba
+cạnh <span class="math inline">5</span>, <span
+class="math inline">7</span>, <span class="math inline">8</span>, tính
+<span class="math inline">\cos</span> của góc lớn nhất.</p>
+<p><strong>c) Sản phẩm:</strong> Phiếu nháp của mỗi cặp có đáp án kèm
+một dòng nêu định lí đã dùng: a) <span class="math inline">a=7</span>;
+b) <span class="math inline">A=60^{\circ}</span>; c) <span
+class="math inline">R=10</span>; d) <span
+class="math inline">b=8\sqrt{2}</span>; cặp nhanh nêu được <span
+class="math inline">\cos</span> của góc lớn nhất bằng <span
+class="math inline">\dfrac{1}{7}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “Work in pairs. Say which rule you use for each
+question.” <em>ICQs:</em> “Do you only write the answer, or also the
+rule?” (HS: ghi cả tên định lí đã dùng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc kiểm tra cạnh đối diện góc và góc xen giữa trước
+khi thay số. Cặp xong sớm làm câu mở rộng, chú ý góc lớn nhất đối diện
+cạnh dài nhất là cạnh <span class="math inline">8</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Đại diện hai
+cặp trình bày; lớp đối chiếu đáp án trên slide, sửa lỗi dấu và lỗi hệ số
+<span class="math inline">2R</span> nếu có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+cách chọn định lí: biết hai cạnh và góc xen giữa hoặc ba cạnh thì dùng
+định lí côsin; biết một cạnh và góc đối diện thì dùng định lí sin. HS
+ghi mẫu câu “By the sine rule, <span class="math inline">\dfrac{a}{\sin
+A}=2R</span>.”</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="a">
+<li><p><span class="math inline">a^2=25+64-2\cdot 5\cdot
+8\cdot\dfrac{1}{2}=49</span>, so <span
+class="math inline">a=7</span>.</p></li>
+<li><p><span class="math inline">\cos A=\dfrac{64+25-49}{2\cdot 8\cdot
+5}=\dfrac{1}{2}</span>, so <span
+class="math inline">A=60^{\circ}</span>.</p></li>
+<li><p><span class="math inline">2R=\dfrac{10}{1/2}=20</span>, so <span
+class="math inline">R=10</span>.</p></li>
+<li><p><span class="math inline">\dfrac{b}{\sin
+45^{\circ}}=\dfrac{8}{\sin 30^{\circ}}=16</span>, so <span
+class="math inline">b=16\cdot\dfrac{\sqrt{2}}{2}=8\sqrt{2}</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> the largest angle is opposite the side of
+length <span class="math inline">8</span>; its cosine is <span
+class="math inline">\dfrac{25+49-64}{2\cdot 5\cdot
+7}=\dfrac{1}{7}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng định lí côsin vào khoảng
+cách giữa hai điểm trong thực tế; hoàn thành exit ticket Tiết 1; nắm bài
+về nhà.</p>
+<p><strong>b) Nội dung:</strong> Hai điểm <span
+class="math inline">A</span>, <span class="math inline">B</span> cùng
+cách một điểm <span class="math inline">O</span> lần lượt <span
+class="math inline">60\,\mathrm{m}</span> và <span
+class="math inline">80\,\mathrm{m}</span>, góc <span
+class="math inline">\widehat{AOB}=90^{\circ}</span>. Tính khoảng cách
+<span class="math inline">AB</span>. Exit ticket 3 câu ở Phụ lục 2 (phần
+Tiết 1). Bài về nhà: làm các câu 1–2 của phiếu học tập; học 5 thuật ngữ
+đầu trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng <span
+class="math inline">AB=100\,\mathrm{m}</span> và nhận xét đây là trường
+hợp riêng của định lí côsin khi góc xen giữa bằng <span
+class="math inline">90^{\circ}</span>; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Draw the triangle first. Then find the distance <span
+class="math inline">AB</span>.” <em>ICQs:</em> “Which angle is between
+the two known sides?” (HS: góc <span
+class="math inline">\widehat{AOB}=90^{\circ}</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS vẽ hình và
+tính theo cặp, đổi vở kiểm tra chéo; GV nhắc ghi đơn vị mét và lí do
+dùng định lí côsin.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt mối liên hệ với định lí Pythagore. GV phát exit ticket, HS
+làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học các công thức diện tích và công
+thức Heron.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> <span
+class="math inline">OA=60\,\mathrm{m}</span>, <span
+class="math inline">OB=80\,\mathrm{m}</span>, <span
+class="math inline">\widehat{AOB}=90^{\circ}</span>.</p>
+<p><span class="math inline">AB^2=60^2+80^2-2\cdot 60\cdot 80\cos
+90^{\circ}=10000</span>, so <span
+class="math inline">AB=100\,\mathrm{m}</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–2; learn the first 5
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3
+id="tiết-2-period-2-diện-tích-trung-tuyến-đường-cao-bán-kính-nội-tiếp">TIẾT
+2 (Period 2): Diện tích — trung tuyến — đường cao — bán kính nội
+tiếp</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra công thức <span
+class="math inline">S=\dfrac{1}{2}ah_a</span> khó dùng khi chưa biết
+đường cao và cần công thức diện tích theo các yếu tố khác; làm quen
+thuật ngữ semiperimeter, area.</p>
+<p><strong>b) Nội dung:</strong> Một mảnh đất hình tam giác có ba cạnh
+<span class="math inline">13\,\mathrm{m}</span>, <span
+class="math inline">14\,\mathrm{m}</span>, <span
+class="math inline">15\,\mathrm{m}</span>. Câu hỏi: tính diện tích mảnh
+đất bằng cách nào nếu không đo được đường cao? HS thảo luận, nhắc lại
+<span class="math inline">S=\dfrac{1}{2}ah_a</span> và vướng mắc chưa
+biết <span class="math inline">h_a</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp nêu được vướng mắc và dự đoán
+cần một công thức chỉ dùng ba cạnh; GV ghi nhận dự đoán để dẫn vào công
+thức Heron.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+tình huống mảnh đất, lệnh tiếng Anh: “The three sides are <span
+class="math inline">13</span>, <span class="math inline">14</span> and
+<span class="math inline">15</span> metres. How can we find the area?”
+<em>ICQs:</em> “Do we know the altitude?” (HS trả lời: chưa biết đường
+cao.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, đề xuất hướng tính; GV gợi ý song ngữ: “Which quantities do we
+know: sides, angles or altitude?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày hướng nghĩ; lớp nhận xét. GV chốt: chọn công thức diện tích theo
+đúng dữ kiện đã biết là kĩ năng chính của tiết.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ semiperimeter và kí hiệu <span class="math inline">p</span>,
+dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> area /ˈeəriə/ — diện tích;
+semiperimeter /ˌsemipəˈrɪmɪtə(r)/ — nửa chu vi, <span
+class="math inline">p=\dfrac{a+b+c}{2}</span>.</p>
+<p><strong>Warm-up:</strong> A triangular plot has sides <span
+class="math inline">13\,\mathrm{m}</span>, <span
+class="math inline">14\,\mathrm{m}</span> and <span
+class="math inline">15\,\mathrm{m}</span>. Find its area without
+measuring an altitude.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được các công thức diện tích và
+chọn đúng công thức theo dữ kiện; tính được trung tuyến, đường cao và
+bán kính đường tròn nội tiếp.</p>
+<p><strong>b) Nội dung:</strong> 2A. Các công thức diện tích: <span
+class="math inline">S=\dfrac{1}{2}bc\sin A=\dfrac{1}{2}ca\sin
+B=\dfrac{1}{2}ab\sin C</span> (góc phải xen giữa hai cạnh đã nhân),
+<span class="math inline">S=\dfrac{abc}{4R}</span>, <span
+class="math inline">S=pr</span>, công thức Heron <span
+class="math inline">S=\sqrt{p(p-a)(p-b)(p-c)}</span>, <span
+class="math inline">S=\dfrac{1}{2}ah_a</span>. Ví dụ: ba cạnh <span
+class="math inline">13</span>, <span class="math inline">14</span>,
+<span class="math inline">15</span> cho <span
+class="math inline">p=21</span> và <span
+class="math inline">S=\sqrt{21\cdot 8\cdot 7\cdot 6}=84</span>. 2B.
+Trung tuyến <span
+class="math inline">m_a^2=\dfrac{2b^2+2c^2-a^2}{4}</span>; đường cao
+<span class="math inline">h_a=b\sin C=c\sin B=\dfrac{2S}{a}</span>; bán
+kính nội tiếp <span class="math inline">r=\dfrac{S}{p}</span>. Ví dụ:
+<span class="math inline">a=6</span>, <span
+class="math inline">b=8</span>, <span class="math inline">c=10</span>
+cho <span class="math inline">m_c=5</span>, <span
+class="math inline">S=24</span>, <span class="math inline">p=12</span>,
+<span class="math inline">r=2</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi bảng chọn công thức diện tích
+theo dữ kiện; tính đúng diện tích <span class="math inline">84</span>
+đơn vị diện tích của ví dụ Heron; tính đúng <span
+class="math inline">m_c=5</span> và <span class="math inline">r=2</span>
+của ví dụ 2B.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc các công thức tiếng Anh trên slide; giao nhiệm
+vụ cặp: “Which area formula fits three known sides?” <em>ICQs:</em> “Is
+<span class="math inline">p</span> the perimeter or the semiperimeter?”
+(HS: <span class="math inline">p</span> là nửa chu vi.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS tính ví dụ
+Heron trong 5 phút, kiểm tra <span class="math inline">p=21</span> trước
+khi thay vào căn; GV chốt bảng chọn công thức theo dữ kiện và cảnh báo
+góc trong <span class="math inline">S=\dfrac{1}{2}ab\sin C</span> phải
+là góc xen giữa hai cạnh <span class="math inline">a</span> và <span
+class="math inline">b</span>. Sau đó GV giảng 2B trong 5 phút, HS tự
+tính <span class="math inline">m_c</span> và <span
+class="math inline">r</span> của ví dụ, chú ý chỉ số của trung tuyến
+khớp cạnh đối diện.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why is the angle the included
+angle?” GV chốt lỗi thường gặp: nhầm <span class="math inline">p</span>
+với chu vi; dùng <span class="math inline">S=\dfrac{1}{2}ab\sin C</span>
+khi góc không xen giữa; nhầm chỉ số <span class="math inline">m_a</span>
+với <span class="math inline">m_b</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+bảng công thức; HS đọc đồng thanh thuật ngữ median, altitude, inradius
+và mẫu câu “The area is … square units.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> median /ˈmiːdiən/ — trung tuyến;
+altitude /ˈæltɪtjuːd/ — đường cao; inradius /ˈɪnreɪdiəs/ — bán kính
+đường tròn nội tiếp.</p>
+<p><strong>Area formulas:</strong> <span
+class="math inline">S=\dfrac{1}{2}bc\sin A=\dfrac{1}{2}ab\sin C</span>;
+<span class="math inline">S=\dfrac{abc}{4R}</span>; <span
+class="math inline">S=pr</span>; <span
+class="math inline">S=\dfrac{1}{2}ah_a</span>.</p>
+<p><strong>Heron’s formula:</strong> <span
+class="math inline">S=\sqrt{p(p-a)(p-b)(p-c)}</span> where <span
+class="math inline">p=\dfrac{a+b+c}{2}</span>.</p>
+<p>Example: sides <span class="math inline">13</span>, <span
+class="math inline">14</span>, <span class="math inline">15</span> give
+<span class="math inline">p=21</span> and <span
+class="math inline">S=\sqrt{21\cdot 8\cdot 7\cdot 6}=84</span>.</p>
+<p><strong>Median, altitude, inradius:</strong> <span
+class="math inline">m_a^2=\dfrac{2b^2+2c^2-a^2}{4}</span>; <span
+class="math inline">h_a=\dfrac{2S}{a}</span>; <span
+class="math inline">r=\dfrac{S}{p}</span>.</p>
+<p>Example: <span class="math inline">a=6</span>, <span
+class="math inline">b=8</span>, <span class="math inline">c=10</span>
+gives <span class="math inline">m_c^2=\dfrac{72+128-100}{4}=25</span>,
+so <span class="math inline">m_c=5</span>; <span
+class="math inline">S=24</span>, <span class="math inline">p=12</span>,
+so <span class="math inline">r=2</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện chọn công thức diện tích theo
+dữ kiện và tính trung tuyến, đường cao, bán kính nội tiếp trong các tình
+huống mới.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập trên slide: a) <span
+class="math inline">b=6</span>, <span class="math inline">c=8</span>,
+<span class="math inline">A=30^{\circ}</span>, tính <span
+class="math inline">S</span>; b) ba cạnh <span
+class="math inline">5</span>, <span class="math inline">12</span>, <span
+class="math inline">13</span>, tính <span class="math inline">S</span>
+và <span class="math inline">r</span>; c) <span
+class="math inline">a=4</span>, <span class="math inline">b=6</span>,
+<span class="math inline">c=8</span>, tính <span
+class="math inline">m_a</span>; d) <span
+class="math inline">S=24</span>, <span class="math inline">a=8</span>,
+tính <span class="math inline">h_a</span>. Câu mở rộng cho cặp nhanh:
+tam giác đều cạnh <span class="math inline">6</span>, tính diện
+tích.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp có đáp án kèm tên công thức
+đã chọn: a) <span class="math inline">S=12</span>; b) <span
+class="math inline">S=30</span>, <span class="math inline">r=2</span>;
+c) <span class="math inline">m_a=\sqrt{46}</span>; d) <span
+class="math inline">h_a=6</span>; cặp nhanh nêu được diện tích tam giác
+đều cạnh <span class="math inline">6</span> bằng <span
+class="math inline">9\sqrt{3}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “Choose the formula first. Then calculate.”
+<em>ICQs:</em> “What do you write before calculating?” (HS: tên công
+thức phù hợp với dữ kiện.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc kiểm tra góc xen giữa ở câu a và nửa chu vi ở câu
+b. Cặp xong sớm làm câu mở rộng bằng công thức <span
+class="math inline">S=\dfrac{1}{2}\cdot 6\cdot 6\sin
+60^{\circ}</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án slide, đặc biệt cách tính <span
+class="math inline">r=\dfrac{S}{p}</span> sau khi có diện tích.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+bảng chọn công thức diện tích theo dữ kiện: hai cạnh và góc xen giữa; ba
+cạnh; ba cạnh kèm <span class="math inline">R</span> hoặc <span
+class="math inline">r</span>; một cạnh và đường cao tương ứng.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="a">
+<li><p><span class="math inline">S=\dfrac{1}{2}\cdot 6\cdot 8\sin
+30^{\circ}=12</span>.</p></li>
+<li><p><span class="math inline">p=15</span>, <span
+class="math inline">S=\sqrt{15\cdot 10\cdot 3\cdot 2}=30</span>, so
+<span class="math inline">r=\dfrac{30}{15}=2</span>.</p></li>
+<li><p><span class="math inline">m_a^2=\dfrac{2\cdot 36+2\cdot
+64-16}{4}=46</span>, so <span
+class="math inline">m_a=\sqrt{46}</span>.</p></li>
+<li><p><span
+class="math inline">h_a=\dfrac{2S}{a}=\dfrac{48}{8}=6</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> an equilateral triangle of side <span
+class="math inline">6</span> has area <span
+class="math inline">\dfrac{1}{2}\cdot 6\cdot 6\sin
+60^{\circ}=9\sqrt{3}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng công thức Heron vào diện
+tích mảnh đất thực tế và diễn giải kết quả kèm đơn vị; hoàn thành exit
+ticket Tiết 2; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Mảnh đất hình tam giác ở Hoạt động 1 có
+ba cạnh <span class="math inline">13\,\mathrm{m}</span>, <span
+class="math inline">14\,\mathrm{m}</span>, <span
+class="math inline">15\,\mathrm{m}</span>; tính diện tích và cho biết
+nếu lát cỏ toàn bộ mảnh đất với giá <span
+class="math inline">50000</span> đồng mỗi mét vuông thì chi phí là bao
+nhiêu. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 2). Bài về nhà: làm các
+câu 3–4 của phiếu học tập; học tiếp các thuật ngữ còn lại trong Phụ lục
+1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng diện tích <span
+class="math inline">84\,\mathrm{m}^2</span> và chi phí <span
+class="math inline">84\times 50000=4200000</span> đồng; mỗi HS nộp exit
+ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Find the area. Then find the total cost.” <em>ICQs:</em>
+“How many steps are there?” (HS: hai bước, diện tích rồi chi phí.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS tính theo
+cặp, ghi đơn vị diện tích và đơn vị tiền; GV nhắc không nhầm <span
+class="math inline">p</span> với chu vi.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt cách trình bày kết quả thực tiễn kèm đơn vị. GV phát exit
+ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 3 giải tam giác và đo khoảng cách
+không tới được.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> sides <span
+class="math inline">13\,\mathrm{m}</span>, <span
+class="math inline">14\,\mathrm{m}</span>, <span
+class="math inline">15\,\mathrm{m}</span>; <span
+class="math inline">p=21\,\mathrm{m}</span>.</p>
+<p><span class="math inline">S=\sqrt{21\cdot 8\cdot 7\cdot
+6}=84\,\mathrm{m}^2</span>. Total cost: <span
+class="math inline">84\times 50000=4200000</span> dong.</p>
+<p><strong>Homework:</strong> Worksheet Questions 3–4; learn the
+remaining terms (Appendix 1).</p>
+</div>
+</div>
+<h3 id="tiết-3-period-3-giải-tam-giác-ứng-dụng-đo-đạc">TIẾT 3 (Period
+3): Giải tam giác — ứng dụng đo đạc</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-2">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS phân loại được ba kiểu dữ kiện
+thường gặp của bài toán giải tam giác và dự đoán định lí mở đầu cho từng
+kiểu.</p>
+<p><strong>b) Nội dung:</strong> Ba thẻ dữ kiện: thẻ 1 biết hai cạnh và
+góc xen giữa; thẻ 2 biết một cạnh và hai góc; thẻ 3 biết ba cạnh. Câu
+hỏi: với mỗi thẻ, dùng định lí nào trước để tìm yếu tố còn lại?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp ghép đúng: thẻ 1 dùng định lí
+côsin trước, thẻ 2 dùng tổng ba góc rồi định lí sin, thẻ 3 dùng hệ quả
+định lí côsin tìm từng góc.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu ba
+thẻ dữ kiện, lệnh tiếng Anh: “Match each card with the first rule you
+would use.” <em>ICQs:</em> “Do you solve the whole triangle now, or only
+choose the first rule?” (HS: chỉ chọn định lí mở đầu.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, ghi lựa chọn và lí do một dòng; GV gợi ý song ngữ: “Do you
+know a side and its opposite angle?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Ba cặp báo cáo
+ba thẻ; lớp nhận xét, bổ sung.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ solve a triangle, dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> solve a triangle /sɒlv ə ˈtraɪæŋɡl/
+— giải tam giác; given data /ˈɡɪvn ˈdeɪtə/ — dữ kiện đã biết.</p>
+<p><strong>Warm-up:</strong> Card 1: two sides and the included angle.
+Card 2: one side and two angles. Card 3: three sides. Which rule comes
+first for each card?</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-2">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS giải được tam giác theo từng kiểu dữ
+kiện, kiểm tra kết quả bằng tổng ba góc và bất đẳng thức tam giác; mô
+hình hóa bài toán đo khoảng cách thành tam giác và tính được khoảng cách
+cần đo.</p>
+<p><strong>b) Nội dung:</strong> 2A. Giải tam giác: biết hai cạnh và góc
+xen giữa thì định lí côsin tìm cạnh thứ ba rồi tìm góc; biết một cạnh và
+hai góc thì góc thứ ba bằng <span class="math inline">180^{\circ}</span>
+trừ tổng hai góc đã biết rồi định lí sin tìm hai cạnh còn lại; biết ba
+cạnh thì hệ quả định lí côsin tìm từng góc. Ví dụ: <span
+class="math inline">a=10</span>, <span
+class="math inline">B=60^{\circ}</span>, <span
+class="math inline">C=90^{\circ}</span> cho <span
+class="math inline">A=30^{\circ}</span>, <span
+class="math inline">b=10\sqrt{3}</span>, <span
+class="math inline">c=20</span>. Lưu ý khi dùng định lí sin tìm góc, ưu
+tiên góc đối diện cạnh nhỏ hơn để tránh hai nghiệm bù nhau. 2B. Đo đạc:
+từ hai điểm <span class="math inline">A</span>, <span
+class="math inline">B</span> cách nhau <span
+class="math inline">100\,\mathrm{m}</span> trên bờ, đo góc tới một chiếc
+thuyền tại <span class="math inline">C</span> được <span
+class="math inline">\widehat{CAB}=60^{\circ}</span> và <span
+class="math inline">\widehat{CBA}=90^{\circ}</span>; khoảng cách từ
+<span class="math inline">B</span> đến thuyền bằng <span
+class="math inline">100\sqrt{3}\,\mathrm{m}</span>, xấp xỉ <span
+class="math inline">173\,\mathrm{m}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi quy trình giải tam giác theo ba
+kiểu dữ kiện; giải đúng ví dụ 2A; vẽ hình mô hình và tính đúng khoảng
+cách xấp xỉ <span class="math inline">173\,\mathrm{m}</span> ở 2B, làm
+tròn đến hàng đơn vị của mét.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+quy trình 2A bằng tiếng Việt, đọc mẫu tiếng Anh trên slide; giao nhiệm
+vụ cặp: “Solve the triangle with <span class="math inline">a=10</span>,
+<span class="math inline">B=60^{\circ}</span>, <span
+class="math inline">C=90^{\circ}</span>.” <em>ICQs:</em> “Which angle do
+you find first?” (HS: góc <span class="math inline">A</span> bằng tổng
+ba góc.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS giải ví dụ
+2A trong 5 phút, kiểm tra tổng ba góc bằng <span
+class="math inline">180^{\circ}</span>; GV chốt lưu ý hai nghiệm bù nhau
+khi tìm góc bằng định lí sin. Sau đó GV nêu tình huống đo đạc 2B, HS vẽ
+hình mô hình, ghi cạnh và góc đã biết, tính khoảng cách trong 5 phút và
+làm tròn theo yêu cầu.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “How do you check your
+answer?” GV chốt lỗi thường gặp: quên kiểm tra bất đẳng thức tam giác;
+đổi sai góc đo thành góc trong tam giác mô hình; quên đơn vị và yêu cầu
+làm tròn.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+quy trình bốn bước: vẽ hình, ghi dữ kiện, chọn định lí, tính và kiểm
+tra. HS đọc mẫu câu “The distance is about <span
+class="math inline">173</span> metres.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> measurement /ˈmeʒəmənt/ — đo đạc;
+approximately /əˈprɒksɪmətli/ — xấp xỉ.</p>
+<p><strong>Solving a triangle:</strong> two sides and the included
+angle: cosine rule first; one side and two angles: angle sum, then sine
+rule; three sides: cosine rule for each angle.</p>
+<p>Example: <span class="math inline">a=10</span>, <span
+class="math inline">B=60^{\circ}</span>, <span
+class="math inline">C=90^{\circ}</span> gives <span
+class="math inline">A=30^{\circ}</span>, <span
+class="math inline">\dfrac{a}{\sin A}=20</span>, so <span
+class="math inline">b=20\sin 60^{\circ}=10\sqrt{3}</span> and <span
+class="math inline">c=20</span>.</p>
+<p><strong>Measurement example:</strong> <span
+class="math inline">AB=100\,\mathrm{m}</span>, <span
+class="math inline">\widehat{CAB}=60^{\circ}</span>, <span
+class="math inline">\widehat{CBA}=90^{\circ}</span>, so <span
+class="math inline">\widehat{ACB}=30^{\circ}</span> and <span
+class="math inline">\dfrac{BC}{\sin 60^{\circ}}=\dfrac{100}{\sin
+30^{\circ}}=200</span>. Hence <span
+class="math inline">BC=100\sqrt{3}\,\mathrm{m}</span>, approximately
+<span class="math inline">173\,\mathrm{m}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-2">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện giải tam giác với các kiểu dữ
+kiện khác nhau và tính khoảng cách trong tình huống đo đạc đơn giản.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập trên slide: a) giải tam
+giác biết <span class="math inline">b=8</span>, <span
+class="math inline">c=8</span>, <span
+class="math inline">A=60^{\circ}</span>; b) tam giác có ba cạnh <span
+class="math inline">a=6</span>, <span class="math inline">b=8</span>,
+<span class="math inline">c=10</span>, tính <span
+class="math inline">\cos A</span>, diện tích <span
+class="math inline">S</span>, bán kính <span
+class="math inline">R</span> và <span class="math inline">r</span>; c)
+hai vị trí <span class="math inline">A</span>, <span
+class="math inline">B</span> cách một điểm <span
+class="math inline">O</span> lần lượt <span
+class="math inline">30\,\mathrm{m}</span> và <span
+class="math inline">40\,\mathrm{m}</span>, góc <span
+class="math inline">\widehat{AOB}=90^{\circ}</span>, tính khoảng cách
+<span class="math inline">AB</span>. Câu mở rộng cho cặp nhanh: tam giác
+có <span class="math inline">a=9</span> và <span
+class="math inline">R=3\sqrt{3}</span>, tính <span
+class="math inline">\sin A</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp có đáp án kèm kiểm tra: a)
+<span class="math inline">a=8</span>, <span
+class="math inline">B=C=60^{\circ}</span>; b) <span
+class="math inline">\cos A=\dfrac{4}{5}</span>, góc <span
+class="math inline">A</span> nhọn, <span
+class="math inline">S=24</span>, <span class="math inline">R=5</span>,
+<span class="math inline">r=2</span>; c) <span
+class="math inline">AB=50\,\mathrm{m}</span>; cặp nhanh nêu được <span
+class="math inline">\sin A=\dfrac{\sqrt{3}}{2}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “Draw a diagram for each question. Check the angle sum
+at the end.” <em>ICQs:</em> “What do you check at the end?” (HS: tổng ba
+góc và tính hợp lí của cạnh.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc câu a là tam giác cân có góc xen giữa <span
+class="math inline">60^{\circ}</span> nên là tam giác đều, câu b kiểm
+tra <span class="math inline">6^2+8^2=10^2</span>. Cặp xong sớm làm câu
+mở rộng bằng <span class="math inline">\sin A=\dfrac{a}{2R}</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án slide, sửa lỗi chọn định lí hoặc lỗi đơn vị
+nếu có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+lại ba kiểu dữ kiện và định lí mở đầu tương ứng, nhấn mạnh bước kiểm tra
+cuối lời giải.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="a">
+<li><p><span class="math inline">a^2=64+64-2\cdot 8\cdot
+8\cdot\dfrac{1}{2}=64</span>, so <span class="math inline">a=8</span>
+and <span class="math inline">B=C=60^{\circ}</span>.</p></li>
+<li><p><span class="math inline">\cos A=\dfrac{64+100-36}{2\cdot 8\cdot
+10}=\dfrac{4}{5}</span>, angle <span class="math inline">A</span> is
+acute; <span class="math inline">S=24</span>, <span
+class="math inline">R=\dfrac{abc}{4S}=5</span>, <span
+class="math inline">r=\dfrac{S}{p}=2</span>.</p></li>
+<li><p><span class="math inline">AB^2=30^2+40^2=2500</span>, so <span
+class="math inline">AB=50\,\mathrm{m}</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> <span class="math inline">\sin
+A=\dfrac{a}{2R}=\dfrac{9}{6\sqrt{3}}=\dfrac{\sqrt{3}}{2}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-2">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS thiết kế được một phép đo khoảng
+cách trong sân trường bằng một cạnh đo được và hai góc; hoàn thành exit
+ticket Tiết 3; nhận bài về nhà và hướng chuẩn bị Bài 7.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: cần đo khoảng cách từ một
+vị trí trên sân tới một vật không tới trực tiếp được, chỉ đo được một
+đoạn thẳng trên sân và các góc bằng thước đo góc. Mỗi cặp đề xuất hình
+mô hình, ghi rõ cạnh đo được, hai góc cần đo và định lí sẽ dùng. Exit
+ticket 3 câu ở Phụ lục 2 (phần Tiết 3). Bài về nhà: hoàn thành phiếu học
+tập câu 5–6, học toàn bộ thuật ngữ Phụ lục 1, đọc trước Bài 7. Các khái
+niệm mở đầu (vectơ).</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp trình bày được sơ đồ phép đo
+gồm tam giác mô hình, dữ kiện cần đo và định lí sin để tính khoảng cách;
+mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Design a measurement. Draw your triangle and label the
+data.” <em>ICQs:</em> “Which quantities will you measure?” (HS: một cạnh
+và hai góc.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, vẽ sơ đồ và ghi định lí sẽ dùng; GV hỗ trợ diễn đạt tiếng Anh cho
+các nhãn trên hình.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo sơ đồ; GV chốt điều kiện để phép đo khả thi: cạnh đo được phải là
+cạnh của tam giác mô hình và hai góc phải đổi đúng thành góc trong tam
+giác. GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết ba tiết bằng sơ đồ bốn nhóm công thức:
+côsin, sin, diện tích, giải tam giác.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Measure one side on the ground and two
+angles. Model the situation with a triangle, then use the sine rule to
+find the distance you cannot measure directly.</p>
+<p><strong>Homework:</strong> Worksheet Questions 5–6; learn all terms
+in Appendix 1; read Lesson 7 (Introduction to vectors) in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cosine rule</td>
+<td>/ˈkəʊsaɪn ruːl/</td>
+<td>định lí côsin</td>
+<td>By the cosine rule, <span class="math inline">a^2=b^2+c^2-2bc\cos
+A</span>.</td>
+</tr>
+<tr>
+<td>sine rule</td>
+<td>/saɪn ruːl/</td>
+<td>định lí sin</td>
+<td>By the sine rule, <span class="math inline">\dfrac{a}{\sin
+A}=2R</span>.</td>
+</tr>
+<tr>
+<td>opposite side</td>
+<td>/ˈɒpəzɪt saɪd/</td>
+<td>cạnh đối diện</td>
+<td>Side <span class="math inline">a</span> is opposite angle <span
+class="math inline">A</span>.</td>
+</tr>
+<tr>
+<td>included angle</td>
+<td>/ɪnˈkluːdɪd ˈæŋɡl/</td>
+<td>góc xen giữa</td>
+<td>Angle <span class="math inline">A</span> is the included angle.</td>
+</tr>
+<tr>
+<td>circumradius</td>
+<td>/ˌsɜːkəmˈreɪdiəs/</td>
+<td>bán kính đường tròn ngoại tiếp</td>
+<td>The circumradius is <span class="math inline">R=10</span>.</td>
+</tr>
+<tr>
+<td>inradius</td>
+<td>/ˈɪnreɪdiəs/</td>
+<td>bán kính đường tròn nội tiếp</td>
+<td>The inradius is <span
+class="math inline">r=\dfrac{S}{p}</span>.</td>
+</tr>
+<tr>
+<td>semiperimeter</td>
+<td>/ˌsemipəˈrɪmɪtə(r)/</td>
+<td>nửa chu vi</td>
+<td>The semiperimeter is <span class="math inline">p=21</span>.</td>
+</tr>
+<tr>
+<td>median</td>
+<td>/ˈmiːdiən/</td>
+<td>trung tuyến</td>
+<td>The median <span class="math inline">m_c</span> has length <span
+class="math inline">5</span>.</td>
+</tr>
+<tr>
+<td>altitude</td>
+<td>/ˈæltɪtjuːd/</td>
+<td>đường cao</td>
+<td>The altitude <span class="math inline">h_a</span> has length <span
+class="math inline">6</span>.</td>
+</tr>
+<tr>
+<td>Heron’s formula</td>
+<td>/ˈhɪərɒnz ˈfɔːmjələ/</td>
+<td>công thức Heron</td>
+<td>Use Heron’s formula for three known sides.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Which rule do you use?” (Em dùng
+định lí nào?); “Draw a diagram first.” (Hãy vẽ hình trước.); “Check the
+angle sum.” (Kiểm tra tổng ba góc.); “Give the unit in your answer.”
+(Ghi đơn vị trong đáp án.); “Hand in your exit ticket.” (Nộp exit
+ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 6. Hệ thức lượng trong tam giác
+(Worksheet — Lesson 6. Metric Relations in a Triangle).</strong> Họ tên
+HS: ………… Lớp: ………… <em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng
+Việt trong ngoặc. (Instructions: questions in English, Vietnamese hints
+in brackets.)</em></p>
+<p><strong>Question 1.</strong> In triangle <span
+class="math inline">ABC</span>, <span class="math inline">b=8</span>,
+<span class="math inline">c=3</span> and <span
+class="math inline">A=60^{\circ}</span>. Find side <span
+class="math inline">a</span>. <em>(Tìm cạnh <span
+class="math inline">a</span>.)</em></p>
+<p><strong>Question 2.</strong> In triangle <span
+class="math inline">ABC</span>, <span class="math inline">a=12</span>
+and <span class="math inline">A=30^{\circ}</span>. Find the circumradius
+<span class="math inline">R</span>. <em>(Tìm bán kính đường tròn ngoại
+tiếp.)</em></p>
+<p><strong>Question 3.</strong> In triangle <span
+class="math inline">ABC</span>, <span class="math inline">b=10</span>,
+<span class="math inline">c=6</span> and <span
+class="math inline">A=30^{\circ}</span>. Find the area of the triangle.
+<em>(Tính diện tích tam giác.)</em></p>
+<p><strong>Question 4.</strong> A triangle has sides <span
+class="math inline">5</span>, <span class="math inline">12</span> and
+<span class="math inline">13</span>. Find its area and its inradius
+<span class="math inline">r</span>. <em>(Tính diện tích và bán kính
+đường tròn nội tiếp.)</em></p>
+<p><strong>Question 5.</strong> Solve triangle <span
+class="math inline">ABC</span> given <span
+class="math inline">b=8</span>, <span class="math inline">c=8</span> and
+<span class="math inline">A=60^{\circ}</span>. <em>(Giải tam
+giác.)</em></p>
+<p><strong>Question 6.</strong> From two points <span
+class="math inline">A</span> and <span class="math inline">B</span> on a
+river bank, <span class="math inline">50\,\mathrm{m}</span> apart, the
+angles to a marker <span class="math inline">C</span> on the other bank
+are <span class="math inline">\widehat{CAB}=60^{\circ}</span> and <span
+class="math inline">\widehat{CBA}=60^{\circ}</span>. Find angle <span
+class="math inline">\widehat{ACB}</span> and the distance from <span
+class="math inline">A</span> to the marker, to the nearest metre.
+<em>(Tìm góc tại <span class="math inline">C</span> và khoảng cách từ
+<span class="math inline">A</span> đến cột mốc, làm tròn đến hàng đơn vị
+của mét.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Tam giác <span class="math inline">ABC</span> có
+<span class="math inline">b=7</span>, <span
+class="math inline">c=5</span>, <span
+class="math inline">A=60^{\circ}</span>. Độ dài cạnh <span
+class="math inline">a</span> bằng: A. <span class="math inline">6</span>
+B. <span class="math inline">\sqrt{39}</span> C. <span
+class="math inline">7</span> D. <span
+class="math inline">\sqrt{109}</span>. 2. Tam giác <span
+class="math inline">ABC</span> có <span class="math inline">a=6</span>,
+<span class="math inline">A=90^{\circ}</span>. Bán kính <span
+class="math inline">R</span> bằng: A. <span class="math inline">3</span>
+B. <span class="math inline">6</span> C. <span
+class="math inline">12</span> D. <span
+class="math inline">\sqrt{3}</span>. 3. Complete the sentence: “Side
+<span class="math inline">a</span> is ………… angle <span
+class="math inline">A</span>.” <em>(Điền từ tiếng Anh còn
+thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Diện tích tam giác có ba cạnh <span
+class="math inline">13</span>, <span class="math inline">14</span>,
+<span class="math inline">15</span> bằng: A. <span
+class="math inline">42</span> B. <span class="math inline">84</span> C.
+<span class="math inline">168</span> D. <span
+class="math inline">21</span>. 2. Tam giác có diện tích <span
+class="math inline">S=24</span> và nửa chu vi <span
+class="math inline">p=12</span>. Bán kính <span
+class="math inline">r</span> bằng: A. <span class="math inline">4</span>
+B. <span class="math inline">1</span> C. <span
+class="math inline">2</span> D. <span class="math inline">6</span>. 3.
+Write in English the name of the formula <span
+class="math inline">S=\sqrt{p(p-a)(p-b)(p-c)}</span>. <em>(Viết tên
+tiếng Anh của công thức.)</em></p>
+<p><strong>Exit ticket — Tiết 3 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Giải tam giác <span class="math inline">ABC</span>
+biết <span class="math inline">a=10</span>, <span
+class="math inline">B=60^{\circ}</span>, <span
+class="math inline">C=90^{\circ}</span>: góc <span
+class="math inline">A</span> và cạnh <span class="math inline">c</span>
+bằng bao nhiêu? 2. Hai vị trí <span class="math inline">A</span>, <span
+class="math inline">B</span> cách một điểm <span
+class="math inline">O</span> lần lượt <span
+class="math inline">30\,\mathrm{m}</span> và <span
+class="math inline">40\,\mathrm{m}</span>, góc <span
+class="math inline">\widehat{AOB}=90^{\circ}</span>. Khoảng cách <span
+class="math inline">AB</span> bằng: A. <span
+class="math inline">50\,\mathrm{m}</span> B. <span
+class="math inline">70\,\mathrm{m}</span> C. <span
+class="math inline">10\,\mathrm{m}</span> D. <span
+class="math inline">35\,\mathrm{m}</span>. 3. Complete the sentence: “To
+solve a triangle with three known sides, we use the ………… rule first.”
+<em>(Điền từ tiếng Anh còn thiếu.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: <span
+class="math inline">a^2=64+9-2\cdot 8\cdot 3\cdot\dfrac{1}{2}=49</span>,
+vậy <span class="math inline">a=7</span>. - Question 2: <span
+class="math inline">2R=\dfrac{12}{1/2}=24</span>, vậy <span
+class="math inline">R=12</span>. - Question 3: <span
+class="math inline">S=\dfrac{1}{2}\cdot 10\cdot 6\sin
+30^{\circ}=15</span> (đơn vị diện tích). - Question 4: <span
+class="math inline">p=15</span>, <span
+class="math inline">S=\sqrt{15\cdot 10\cdot 3\cdot 2}=30</span>; <span
+class="math inline">r=\dfrac{S}{p}=\dfrac{30}{15}=2</span>. - Question
+5: <span class="math inline">a^2=64+64-64=64</span> nên <span
+class="math inline">a=8</span>; tam giác có ba cạnh bằng nhau nên <span
+class="math inline">B=C=60^{\circ}</span>. - Question 6: <span
+class="math inline">\widehat{ACB}=180^{\circ}-60^{\circ}-60^{\circ}=60^{\circ}</span>;
+tam giác đều cạnh <span class="math inline">50\,\mathrm{m}</span> nên
+khoảng cách từ <span class="math inline">A</span> đến cột mốc bằng <span
+class="math inline">50\,\mathrm{m}</span>.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-A; 3: opposite.
+Tiết 2: 1-B; 2-C; 3: Heron’s formula. Tiết 3: 1: <span
+class="math inline">A=30^{\circ}</span>, <span
+class="math inline">c=20</span>; 2-A; 3: cosine.</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu phiếu học tập chấm theo ý:
+xác định đúng cạnh đối diện góc và góc xen giữa, chọn đúng định lí hoặc
+công thức diện tích, thay số và tính đúng, ghi đơn vị và làm tròn theo
+yêu cầu. Lỗi chính tả, phát âm tiếng Anh nhỏ không trừ điểm toán; chỉ
+ghi nhận ở cột ngôn ngữ của rubric. HS viết đáp án bằng tiếng Việt vẫn
+được điểm toán đầy đủ nếu lập luận đúng, phần thuật ngữ tiếng Anh chấm
+riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Chọn đúng định lí, công thức theo dữ kiện, tính đúng cạnh, góc, diện
+tích, kiểm tra tổng ba góc và đơn vị</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như quên đơn vị hoặc làm tròn</td>
+<td>Nhầm cạnh đối diện góc, sai dấu định lí côsin, hoặc nhầm <span
+class="math inline">p</span> với chu vi</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm chứng kết quả bằng máy tính cầm tay hoặc phần mềm hình học
+động được phép, không chia sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở hình tam giác động nội
+tiếp đường tròn cố định, kéo một đỉnh, cho HS dự đoán trước khi hiện số
+đo <span class="math inline">\dfrac{a}{\sin A}</span>, <span
+class="math inline">\dfrac{b}{\sin B}</span>, <span
+class="math inline">\dfrac{c}{\sin C}</span> để thấy ba tỉ số bằng <span
+class="math inline">2R</span>. Chỉ GV thao tác; HS không cần tài khoản,
+không nhập thông tin cá nhân. Không có thiết bị thì tính ba tỉ số bằng
+máy tính cầm tay.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 10, tập 1,
+bộ Kết nối tri thức với cuộc sống, Chương III. Hệ thức lượng trong tam
+giác, Bài 6. Hệ thức lượng trong tam giác. - Công văn 5512/BGDĐT-GDTrH
+về xây dựng kế hoạch bài dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về
+khung năng lực số của người học. - Chương trình giáo dục phổ thông môn
+Toán (yêu cầu cần đạt về định lí côsin, định lí sin, công thức diện
+tích, giải tam giác và ứng dụng đo đạc).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đo đạc cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai06-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai06-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=10">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 10 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

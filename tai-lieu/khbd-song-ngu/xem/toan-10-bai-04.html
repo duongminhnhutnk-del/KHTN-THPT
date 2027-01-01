@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 4. Hệ bất phương trình bậc nhất hai ẩn — KHBD song ngữ Mức 2 Toán 10</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 10 Bài 4. Hệ bất phương trình bậc nhất hai ẩn (Systems of Linear Inequalities in Two Variables): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=10">Danh mục KHBD song ngữ</a> · Toán 10</p>
+<h1>Bài 4. Hệ bất phương trình bậc nhất hai ẩn</h1>
+<p class="en">Lesson 4. Systems of Linear Inequalities in Two Variables — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai04-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai04-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=10">← Các bài Toán 10</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 4. HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN</strong>
+<em>(Lesson 4. Systems of Linear Inequalities in Two Variables)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+10 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 10,
+tập 1), Chương II. Bất phương trình và hệ bất phương trình bậc nhất hai
+ẩn. Theo Phụ lục IV Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — khái niệm hệ bất phương
+trình bậc nhất hai ẩn, nghiệm của hệ, biểu diễn miền nghiệm của hệ là
+phần giao của các nửa mặt phẳng. Tiết 2 — miền nghiệm dạng đa giác, tìm
+giá trị lớn nhất, nhỏ nhất của biểu thức <span
+class="math inline">F=ax+by</span> trên miền nghiệm bằng cách xét các
+đỉnh, ứng dụng tối ưu đơn giản.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Hiểu hệ bất phương trình bậc nhất hai ẩn gồm hai hay nhiều bất
+phương trình bậc nhất hai ẩn; nghiệm của hệ là cặp số thỏa mãn đồng thời
+mọi bất phương trình trong hệ.<br>• Biết miền nghiệm của hệ là phần giao
+của các miền nghiệm thành phần trên mặt phẳng tọa độ.<br>• Biểu diễn
+được miền nghiệm của hệ, xác định các đỉnh của miền nghiệm dạng đa
+giác.<br>• Biết biểu thức <span class="math inline">F=ax+by</span> trên
+một miền nghiệm đa giác đạt giá trị lớn nhất, nhỏ nhất tại một đỉnh của
+miền nghiệm; tính được các giá trị này.<br>• Mô hình hóa bài toán thực
+tiễn có nhiều điều kiện ràng buộc và mục tiêu tối ưu đơn giản.</td>
+<td>• Understand a system of linear inequalities in two variables; a
+solution of the system satisfies every inequality at the same time.<br>•
+Know that the solution set of the system is the intersection of the
+half-planes.<br>• Graph the solution set of a system and find the
+vertices of a polygonal solution set.<br>• Know that <span
+class="math inline">F=ax+by</span> attains its maximum and minimum on a
+polygonal solution set at a vertex; compute these values.<br>• Model a
+real-life problem with several constraints and a simple optimisation
+goal.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: giải thích vì sao nghiệm của hệ phải
+thỏa mãn đồng thời mọi điều kiện; lập luận việc chỉ cần xét các đỉnh khi
+tìm giá trị lớn nhất, nhỏ nhất của <span
+class="math inline">F</span>.<br>• Mô hình hóa toán học: chuyển các ràng
+buộc nguyên liệu, thời gian, ngân sách thành hệ bất phương trình và hàm
+mục tiêu.<br>• Giải quyết vấn đề toán học: vẽ từng miền nghiệm, lấy phần
+giao, tìm đỉnh bằng giao điểm hai đường biên, lập bảng giá trị của <span
+class="math inline">F</span>.<br>• Giao tiếp toán học: trình bày bằng
+tiếng Việt, kèm thuật ngữ và mẫu câu tiếng Anh như “The maximum value of
+<span class="math inline">F</span> is <span
+class="math inline">10</span>, attained at <span
+class="math inline">(2;2)</span>.”.<br>• Sử dụng công cụ, phương tiện
+học toán: vẽ, tô miền nghiệm bằng thước và màu; dùng công cụ vẽ đồ thị
+được GV cho phép để kiểm tra phần giao và các đỉnh.</td>
+<td>• Mathematical thinking and reasoning: explain why a solution must
+satisfy all conditions at once; justify checking only the vertices for
+the maximum and minimum of <span class="math inline">F</span>.<br>•
+Mathematical modelling: turn material, time and budget constraints into
+a system and an objective function.<br>• Problem solving: graph each
+half-plane, take the intersection, find vertices and tabulate values of
+<span class="math inline">F</span>.<br>• Mathematical communication:
+explain in Vietnamese with English terms and sentence frames.<br>• Using
+mathematical tools: draw and shade solution sets; check intersections
+and vertices with approved graphing tools.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự
+kiểm tra bằng exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo
+cặp, phân công người đọc đề tiếng Anh, người vẽ hình, người trình
+bày.<br>• Giải quyết vấn đề và sáng tạo: đề xuất phương án sản xuất, chi
+tiêu tối ưu trong các ràng buộc cho trước và bảo vệ phương án bằng số
+liệu.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term
+cards, check learning with the exit ticket.<br>• Communication and
+collaboration: work in pairs with clear roles — reader, drawer,
+presenter.<br>• Problem solving and creativity: propose an optimal plan
+under given constraints and defend it with numbers.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi đúng giá trị của <span
+class="math inline">F</span> tại từng đỉnh, không chọn đáp án theo cảm
+tính.<br>• Trách nhiệm: hoàn thành phiếu học tập, nộp exit ticket đúng
+thời gian.<br>• Chăm chỉ: luyện đọc thuật ngữ và mẫu câu tiếng Anh trong
+giờ và ở nhà.</td>
+<td>• Honesty: record the values of <span class="math inline">F</span>
+at all vertices truthfully.<br>• Responsibility: finish the worksheet
+and hand in the exit ticket on time.<br>• Diligence: practise the
+English terms and sentence frames in class and at home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: system of inequalities,
+constraint, intersection, vertex, polygon, objective function, maximum
+value, minimum value, feasible region, optimal solution. Mẫu câu: “The
+feasible region is the intersection of the half-planes.”; “The vertices
+are…”; “The maximum value of <span class="math inline">F</span> is…,
+attained at…”.</td>
+<td>Students read, write and use 10 key terms: system of inequalities,
+constraint, intersection, vertex, polygon, objective function, maximum
+value, minimum value, feasible region, optimal solution, and use the
+sentence frames listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng công cụ vẽ đồ thị được GV cho
+phép để vẽ đồng thời các miền nghiệm, quan sát phần giao và kiểm tra tọa
+độ các đỉnh.<br>• Sáng tạo nội dung số: lập bảng giá trị của <span
+class="math inline">F</span> tại các đỉnh bằng bảng tính khi GV tổ chức,
+chỉ dùng số liệu của bài toán.<br>• An toàn: không chia sẻ họ tên đầy
+đủ, số điện thoại, địa chỉ, ảnh cá nhân lên các trang công cộng; không
+thu thập dữ liệu cá nhân của HS trong bài học này; HS làm bài trên giấy
+vẫn đạt mục tiêu toán và ngôn ngữ, phần năng lực số ghi “chưa quan sát
+được”.</td>
+<td>• Information and data literacy: graph several half-planes at once
+with approved tools and check the vertices.<br>• Digital content
+creation: tabulate values of <span class="math inline">F</span> at the
+vertices in a spreadsheet, using only problem data.<br>• Safety: do not
+share personal information on public sites. No personal data is
+collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 10 tập 1
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, mặt phẳng tọa độ kẻ ô sẵn, hình miền nghiệm đa
+giác mẫu và đáp án ngắn bằng tiếng Anh; phiếu học tập song ngữ in sẵn
+(Phụ lục 2) và exit ticket; bút màu nhiều màu để tô từng miền nghiệm
+thành phần; máy chiếu, máy tính dự phòng; đồng hồ bấm giờ hiển thị trên
+màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, giấy kẻ
+ô hoặc vở ô li để vẽ mặt phẳng tọa độ, bút ba màu (mỗi màu một miền
+nghiệm thành phần, miền giao tô đậm hoặc gạch chéo), thước kẻ, máy tính
+cầm tay, phiếu học tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu công cụ vẽ đồ thị để vẽ lần lượt từng bất phương trình
+của hệ, cho HS dự đoán phần giao trước khi hiện miền nghiệm cuối cùng;
+di chuyển một điểm trong miền nghiệm để quan sát giá trị <span
+class="math inline">F=ax+by</span> thay đổi và đạt lớn nhất tại đỉnh. HS
+không cần tài khoản cá nhân, không đăng nhập trang lạ, không gửi dữ liệu
+cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV vẽ mặt phẳng tọa độ lên bảng theo đúng cột phải
+của các bảng tổ chức thực hiện, dùng phấn màu phân biệt từng miền
+nghiệm; phiếu học tập và exit ticket vẫn dùng bản giấy như bình
+thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS vẽ hình và lập
+luận tiếng Việt, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm
+tiếng Anh nhỏ không làm mất điểm toán; điều quan trọng là lấy đúng phần
+giao và xét đủ các đỉnh.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Hai điều kiện đồng thời khi mua sắm</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Khái niệm hệ, nghiệm của hệ; 2B. Miền nghiệm của hệ là phần
+giao</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Kiểm tra nghiệm của hệ, biểu diễn miền nghiệm</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Kế hoạch mua sắm hai ràng buộc, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn miền nghiệm đa giác và các đỉnh</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Giá trị lớn nhất, nhỏ nhất của <span
+class="math inline">F=ax+by</span> tại các đỉnh; 2B. Ứng dụng tối
+ưu</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tìm đỉnh, lập bảng giá trị của <span class="math inline">F</span>,
+bài toán sản xuất</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Đề xuất phương án tối ưu, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3
+id="tiết-1-period-1-hệ-bất-phương-trình-miền-nghiệm-là-phần-giao">TIẾT 1
+(Period 1): Hệ bất phương trình — miền nghiệm là phần giao</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS cảm nhận nhu cầu xét đồng thời nhiều
+điều kiện; làm quen thuật ngữ system, constraint.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: mua <span
+class="math inline">x</span> quyển vở và <span
+class="math inline">y</span> cây bút phải thỏa mãn đồng thời hai điều
+kiện: tổng số món không quá <span class="math inline">10</span> và số vở
+nhiều hơn số bút. Phương án <span class="math inline">(6;3)</span> có
+thỏa mãn cả hai không? Phương án <span class="math inline">(6;5)</span>
+thì sao? Phương án <span class="math inline">(4;5)</span> thì sao?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp viết được hệ gồm <span
+class="math inline">x+y\le 10</span> và <span
+class="math inline">x&gt;y</span> (kèm <span class="math inline">x\ge
+0</span>, <span class="math inline">y\ge 0</span>); kiểm tra <span
+class="math inline">(6;3)</span> thỏa mãn cả hai; <span
+class="math inline">(6;5)</span> vi phạm điều kiện tổng số món vì <span
+class="math inline">11&gt;10</span>; <span
+class="math inline">(4;5)</span> vi phạm điều kiện số vở nhiều hơn số
+bút.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, nói tiếng Việt kèm lệnh tiếng Anh: “Check the three plans against
+both conditions.” <em>ICQs:</em> “Must a plan satisfy one condition or
+both?” (HS trả lời: cả hai điều kiện đồng thời.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, kiểm tra từng phương án; GV đi quanh lớp, gợi ý song ngữ:
+“Which condition fails?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét mỗi phương án sai chỉ cần vi phạm một điều kiện là bị
+loại.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài: nhiều bất phương trình xét đồng thời tạo thành một hệ bất
+phương trình.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> system /ˈsɪstəm/ — hệ; constraint
+/kənˈstreɪnt/ — điều kiện ràng buộc.</p>
+<p><strong>Warm-up:</strong> Buy <span class="math inline">x</span>
+notebooks and <span class="math inline">y</span> pens with two
+conditions: <span class="math inline">x+y\le 10</span> and <span
+class="math inline">x&gt;y</span>.</p>
+<p><span class="math inline">(6;3)</span> satisfies both. <span
+class="math inline">(6;5)</span> fails the first condition. <span
+class="math inline">(4;5)</span> fails the second condition.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa hệ bất phương
+trình bậc nhất hai ẩn, nghiệm của hệ; biểu diễn miền nghiệm của hệ bằng
+cách lấy phần giao của các nửa mặt phẳng.</p>
+<p><strong>b) Nội dung:</strong> 2A. Định nghĩa và nghiệm: cặp số là
+nghiệm của hệ nếu thỏa mãn mọi bất phương trình trong hệ. Ví dụ hệ gồm
+<span class="math inline">x\ge 0</span>, <span class="math inline">y\ge
+0</span>, <span class="math inline">x+y\le 4</span>: điểm <span
+class="math inline">(1;2)</span> là nghiệm; điểm <span
+class="math inline">(3;2)</span> không là nghiệm vì <span
+class="math inline">3+2=5&gt;4</span>; điểm <span
+class="math inline">(-1;2)</span> không là nghiệm vì <span
+class="math inline">x&lt;0</span>. 2B. Miền nghiệm của hệ là phần giao:
+vẽ miền nghiệm của từng bất phương trình bằng màu khác nhau, phần được
+tô bởi mọi màu là miền nghiệm của hệ. Với hệ trên, miền nghiệm là tam
+giác có các đỉnh <span class="math inline">(0;0)</span>, <span
+class="math inline">(4;0)</span>, <span
+class="math inline">(0;4)</span>, gồm cả biên vì các bất phương trình
+đều có dấu bằng.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa song ngữ vào vở; xét
+đúng ba điểm của 2A; vẽ đúng tam giác miền nghiệm và nêu tên ba
+đỉnh.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ
+cặp: “Check the three points. Which point is a solution of the system?”
+<em>ICQs:</em> “How many inequalities must the point satisfy?” (HS: tất
+cả các bất phương trình của hệ.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 4 phút. Sau đó GV hướng dẫn 2B trong 6 phút: HS vẽ lần lượt ba
+miền nghiệm <span class="math inline">x\ge 0</span>, <span
+class="math inline">y\ge 0</span>, <span class="math inline">x+y\le
+4</span> bằng ba màu, gạch chéo phần giao và xác định ba đỉnh của tam
+giác.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp treo hình 2B; lớp chất vấn: “Is <span
+class="math inline">(4;0)</span> in the solution set?” GV chốt lỗi
+thường gặp: lấy phần hợp thay vì phần giao; quên điều kiện <span
+class="math inline">x\ge 0</span>, <span class="math inline">y\ge
+0</span> khi vẽ; bỏ sót biên khi các bất phương trình có dấu bằng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+định nghĩa và nguyên tắc phần giao; HS đọc đồng thanh thuật ngữ
+intersection, feasible region và mẫu câu “The feasible region is the
+intersection of the half-planes.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> system of inequalities — hệ bất
+phương trình; intersection /ˌɪntəˈsekʃn/ — phần giao; feasible region —
+miền nghiệm (miền khả thi); vertex /ˈvɜːteks/ — đỉnh.</p>
+<p><strong>Definition:</strong> A solution of a system satisfies every
+inequality in the system at the same time.</p>
+<p><strong>Example:</strong> <span class="math inline">x\ge 0</span>,
+<span class="math inline">y\ge 0</span>, <span
+class="math inline">x+y\le 4</span>. The point <span
+class="math inline">(1;2)</span> is a solution; <span
+class="math inline">(3;2)</span> and <span
+class="math inline">(-1;2)</span> are not.</p>
+<p><strong>Key idea:</strong> The solution set of the system is the
+intersection of the half-planes — here a triangle with vertices <span
+class="math inline">(0;0)</span>, <span class="math inline">(4;0)</span>
+and <span class="math inline">(0;4)</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện kiểm tra nghiệm của hệ và biểu
+diễn miền nghiệm của hệ gồm ba, bốn bất phương trình.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: Cho hệ gồm <span
+class="math inline">x\ge 0</span>, <span class="math inline">y\ge
+0</span>, <span class="math inline">x+2y\le 6</span>, xét các điểm <span
+class="math inline">(2;2)</span>, <span
+class="math inline">(0;3)</span>, <span
+class="math inline">(4;2)</span>, <span
+class="math inline">(6;0)</span>. Bài 2: Biểu diễn miền nghiệm của hệ
+gồm <span class="math inline">x\ge 0</span>, <span
+class="math inline">y\ge 0</span>, <span class="math inline">x+y\le
+5</span>, <span class="math inline">y\le 3</span> và nêu các đỉnh. Câu
+mở rộng cho cặp nhanh: hệ gồm <span class="math inline">x+y\le 2</span>
+và <span class="math inline">x+y\ge 5</span> có nghiệm không, vì
+sao?</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp có đáp án kèm lí do: Bài 1:
+<span class="math inline">(2;2)</span> là nghiệm vì <span
+class="math inline">2+4=6\le 6</span>; <span
+class="math inline">(0;3)</span> là nghiệm vì <span
+class="math inline">0+6=6</span>; <span class="math inline">(4;2)</span>
+không là nghiệm vì <span class="math inline">4+4=8&gt;6</span>; <span
+class="math inline">(6;0)</span> là nghiệm vì <span
+class="math inline">6\le 6</span>. Bài 2: miền nghiệm là tứ giác có các
+đỉnh <span class="math inline">(0;0)</span>, <span
+class="math inline">(5;0)</span>, <span
+class="math inline">(2;3)</span>, <span
+class="math inline">(0;3)</span>. Câu mở rộng: hệ vô nghiệm vì không có
+cặp số nào có tổng vừa không quá <span class="math inline">2</span> vừa
+ít nhất <span class="math inline">5</span>, hai nửa mặt phẳng không giao
+nhau.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao hai
+bài, lệnh tiếng Anh: “Check every inequality for each point.”
+<em>ICQs:</em> “Can you stop after the first inequality?” (HS: không,
+phải kiểm tra đủ, trừ khi đã thấy một điều kiện bị vi phạm.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp trên giấy kẻ ô; GV quan sát, nhắc vẽ từng miền bằng màu riêng rồi
+mới lấy phần giao. Cặp xong sớm làm câu mở rộng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án slide, đặc biệt đỉnh <span
+class="math inline">(2;3)</span> là giao điểm của hai đường thẳng <span
+class="math inline">x+y=5</span> và <span
+class="math inline">y=3</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình: vẽ từng miền, lấy phần giao, tìm đỉnh là giao điểm của các
+đường biên. HS ghi mẫu câu “The vertices are <span
+class="math inline">(0;0)</span>, <span
+class="math inline">(5;0)</span>, <span class="math inline">(2;3)</span>
+and <span class="math inline">(0;3)</span>.”</p>
+</div>
+<div>
+<p><strong>Practice 1:</strong> For <span class="math inline">x\ge
+0</span>, <span class="math inline">y\ge 0</span>, <span
+class="math inline">x+2y\le 6</span>: <span
+class="math inline">(2;2)</span>, <span class="math inline">(0;3)</span>
+and <span class="math inline">(6;0)</span> are solutions; <span
+class="math inline">(4;2)</span> is not, because <span
+class="math inline">4+4=8&gt;6</span>.</p>
+<p><strong>Practice 2:</strong> The solution set of <span
+class="math inline">x\ge 0</span>, <span class="math inline">y\ge
+0</span>, <span class="math inline">x+y\le 5</span>, <span
+class="math inline">y\le 3</span> is a quadrilateral with vertices <span
+class="math inline">(0;0)</span>, <span
+class="math inline">(5;0)</span>, <span class="math inline">(2;3)</span>
+and <span class="math inline">(0;3)</span>.</p>
+<p><strong>Extension:</strong> The system <span
+class="math inline">x+y\le 2</span>, <span class="math inline">x+y\ge
+5</span> has no solution: the two half-planes do not intersect.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng hệ bất phương trình vào kế
+hoạch mua sắm có hai ràng buộc; hoàn thành exit ticket Tiết 1; nắm bài
+về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: mua <span
+class="math inline">x</span> quyển vở giá <span
+class="math inline">10</span> nghìn đồng và <span
+class="math inline">y</span> cây bút giá <span
+class="math inline">5</span> nghìn đồng, ngân sách <span
+class="math inline">80</span> nghìn đồng, tổng số món tối đa <span
+class="math inline">12</span>. Viết hệ điều kiện, xét phương án <span
+class="math inline">(6;4)</span> và <span
+class="math inline">(5;8)</span>, đề xuất một phương án dùng hết ngân
+sách mà không vượt quá tổng số món. Exit ticket 3 câu ở Phụ lục 2 (phần
+Tiết 1). Bài về nhà: làm câu 1–3 của phiếu học tập; học 6 thuật ngữ đầu
+trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi HS viết đúng hệ gồm <span
+class="math inline">10x+5y\le 80</span>, <span
+class="math inline">x+y\le 12</span>, <span class="math inline">x\ge
+0</span>, <span class="math inline">y\ge 0</span>, <span
+class="math inline">x</span>, <span class="math inline">y</span> nguyên;
+<span class="math inline">(6;4)</span> tốn <span
+class="math inline">80</span> nghìn đồng, tổng <span
+class="math inline">10</span> món nên thỏa mãn; <span
+class="math inline">(5;8)</span> tốn <span class="math inline">90</span>
+nghìn đồng nên vi phạm ngân sách dù tổng <span
+class="math inline">13</span> món cũng vượt giới hạn; phương án dùng hết
+ngân sách chẳng hạn <span class="math inline">(8;0)</span> hoặc <span
+class="math inline">(6;4)</span>. HS nộp exit ticket, ghi bài về
+nhà.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Write the system and check the two plans.” <em>ICQs:</em>
+“How many constraints are there?” (HS: hai ràng buộc chính, cộng điều
+kiện không âm và nguyên.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS viết cá
+nhân, đổi vở kiểm tra chéo theo cặp; GV nhắc kiểm tra đủ mọi điều
+kiện.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Hai HS báo
+cáo; lớp nhận xét. GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 tìm giá trị lớn nhất, nhỏ nhất trên
+miền nghiệm.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> The conditions are <span
+class="math inline">10x+5y\le 80</span>, <span
+class="math inline">x+y\le 12</span>, <span class="math inline">x\ge
+0</span>, <span class="math inline">y\ge 0</span>. The plan <span
+class="math inline">(6;4)</span> costs <span
+class="math inline">80</span> thousand dong with <span
+class="math inline">10</span> items — it works. The plan <span
+class="math inline">(5;8)</span> costs <span
+class="math inline">90</span> thousand dong — over budget.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3
+id="tiết-2-period-2-giá-trị-lớn-nhất-nhỏ-nhất-của-faxby-trên-miền-nghiệm">TIẾT
+2 (Period 2): Giá trị lớn nhất, nhỏ nhất của <span
+class="math inline">F=ax+by</span> trên miền nghiệm</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn miền nghiệm đa giác, các đỉnh và
+bước đầu dự đoán điểm làm cho một biểu thức đạt giá trị lớn nhất.</p>
+<p><strong>b) Nội dung:</strong> Chiếu lại miền nghiệm tam giác đỉnh
+<span class="math inline">(0;0)</span>, <span
+class="math inline">(4;0)</span>, <span class="math inline">(0;4)</span>
+của Tiết 1. Xét biểu thức <span class="math inline">F=2x+3y</span>: tính
+<span class="math inline">F</span> tại ba đỉnh và tại điểm trong <span
+class="math inline">(1;1)</span>; dự đoán <span
+class="math inline">F</span> lớn nhất tại điểm nào trong miền
+nghiệm?</p>
+<p><strong>c) Sản phẩm:</strong> HS tính được <span
+class="math inline">F(0;0)=0</span>, <span
+class="math inline">F(4;0)=8</span>, <span
+class="math inline">F(0;4)=12</span>, <span
+class="math inline">F(1;1)=5</span> và dự đoán giá trị lớn nhất đạt tại
+đỉnh <span class="math inline">(0;4)</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+hình tam giác, lệnh: “Compute <span class="math inline">F=2x+3y</span>
+at the three vertices and at <span class="math inline">(1;1)</span>.”
+<em>ICQs:</em> “How many points do you compute?” (HS: bốn điểm.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS tính theo
+cặp, so sánh các giá trị; GV gợi ý: “Which point gives the largest
+value?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo; lớp biểu quyết dự đoán.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn dắt:
+giá trị lớn nhất, nhỏ nhất của biểu thức bậc nhất trên miền đa giác luôn
+đạt tại một đỉnh, đó là nội dung chính của tiết.</p>
+</div>
+<div>
+<p><strong>Quick review:</strong> For <span
+class="math inline">F=2x+3y</span> on the triangle <span
+class="math inline">(0;0)</span>, <span
+class="math inline">(4;0)</span>, <span
+class="math inline">(0;4)</span>: <span
+class="math inline">F(0;0)=0</span>, <span
+class="math inline">F(4;0)=8</span>, <span
+class="math inline">F(0;4)=12</span>, <span
+class="math inline">F(1;1)=5</span>.</p>
+<p><strong>Prediction:</strong> The maximum is attained at a vertex.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tìm được giá trị lớn nhất, nhỏ nhất
+của <span class="math inline">F=ax+by</span> trên miền nghiệm đa giác
+bằng cách xét các đỉnh; vận dụng vào bài toán tối ưu đơn giản.</p>
+<p><strong>b) Nội dung:</strong> 2A. Nguyên tắc: trên miền nghiệm là một
+đa giác (gồm cả biên), biểu thức <span
+class="math inline">F=ax+by</span> đạt giá trị lớn nhất và nhỏ nhất tại
+một đỉnh của đa giác. Quy trình bốn bước: vẽ miền nghiệm, tìm tọa độ các
+đỉnh, tính <span class="math inline">F</span> tại từng đỉnh, kết luận.
+Ví dụ: hệ gồm <span class="math inline">x\ge 0</span>, <span
+class="math inline">y\ge 0</span>, <span class="math inline">x+y\le
+4</span>, <span class="math inline">x+2y\le 6</span> có miền nghiệm tứ
+giác đỉnh <span class="math inline">O(0;0)</span>, <span
+class="math inline">A(4;0)</span>, <span
+class="math inline">B(2;2)</span>, <span
+class="math inline">C(0;3)</span>; với <span
+class="math inline">F=2x+3y</span> ta có <span
+class="math inline">F(O)=0</span>, <span
+class="math inline">F(A)=8</span>, <span
+class="math inline">F(B)=10</span>, <span
+class="math inline">F(C)=9</span> nên giá trị lớn nhất là <span
+class="math inline">10</span> tại <span
+class="math inline">B(2;2)</span>, giá trị nhỏ nhất là <span
+class="math inline">0</span> tại <span
+class="math inline">O(0;0)</span>. 2B. Ứng dụng: một xưởng sản xuất
+<span class="math inline">x</span> sản phẩm loại một và <span
+class="math inline">y</span> sản phẩm loại hai mỗi ngày, ràng buộc <span
+class="math inline">x\ge 0</span>, <span class="math inline">y\ge
+0</span>, <span class="math inline">x+y\le 40</span>, <span
+class="math inline">2x+y\le 60</span>, lợi nhuận <span
+class="math inline">F=3x+2y</span> (triệu đồng); các đỉnh là <span
+class="math inline">(0;0)</span>, <span
+class="math inline">(30;0)</span>, <span
+class="math inline">(20;20)</span>, <span
+class="math inline">(0;40)</span> với <span class="math inline">F</span>
+lần lượt <span class="math inline">0</span>, <span
+class="math inline">90</span>, <span class="math inline">100</span>,
+<span class="math inline">80</span> nên lợi nhuận lớn nhất <span
+class="math inline">100</span> triệu đồng khi sản xuất <span
+class="math inline">20</span> sản phẩm mỗi loại.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi quy trình bốn bước song ngữ; tìm
+đúng bốn đỉnh và bảng giá trị <span class="math inline">F</span> của ví
+dụ 2A, kết luận giá trị lớn nhất <span class="math inline">10</span> tại
+<span class="math inline">(2;2)</span>; giải đúng bài toán xưởng sản
+xuất ở 2B.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giới
+thiệu nguyên tắc xét đỉnh, đọc mẫu tiếng Anh trên slide; giao nhiệm vụ
+cặp: “Find the vertices, then compute <span class="math inline">F</span>
+at each vertex.” <em>ICQs:</em> “Do you compute <span
+class="math inline">F</span> at every point of the region?” (HS: không,
+chỉ tại các đỉnh.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 6 phút: vẽ miền nghiệm, tìm đỉnh <span
+class="math inline">B</span> là giao điểm của hai đường thẳng <span
+class="math inline">x+y=4</span> và <span
+class="math inline">x+2y=6</span> bằng cách giải hệ phương trình được
+<span class="math inline">x=2</span>, <span
+class="math inline">y=2</span>, lập bảng giá trị <span
+class="math inline">F</span>. Sau đó GV hướng dẫn 2B trong 4 phút: HS
+lập hệ ràng buộc, tìm đỉnh <span class="math inline">(20;20)</span> và
+kết luận phương án tối ưu, chú ý đơn vị triệu đồng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, một cặp báo cáo 2B; lớp chất vấn: “Why is it enough to check the
+vertices?” GV chốt lỗi thường gặp: bỏ sót một đỉnh; tính <span
+class="math inline">F</span> tại điểm trong miền thay vì tại đỉnh; kết
+luận giá trị lớn nhất mà không nêu điểm đạt được; quên điều kiện nguyên
+khi bài toán thực tiễn yêu cầu số lượng nguyên.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+quy trình bốn bước; HS đọc mẫu câu “The maximum value of <span
+class="math inline">F</span> is <span class="math inline">10</span>,
+attained at <span class="math inline">(2;2)</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> objective function — hàm mục tiêu;
+maximum value — giá trị lớn nhất; minimum value — giá trị nhỏ nhất;
+optimal solution — phương án tối ưu; polygon /ˈpɒlɪɡɒn/ — đa giác.</p>
+<p><strong>Key principle:</strong> On a polygonal feasible region, <span
+class="math inline">F=ax+by</span> attains its maximum and minimum at a
+vertex.</p>
+<p><strong>Example:</strong> <span class="math inline">x\ge 0</span>,
+<span class="math inline">y\ge 0</span>, <span
+class="math inline">x+y\le 4</span>, <span class="math inline">x+2y\le
+6</span> gives vertices <span class="math inline">O(0;0)</span>, <span
+class="math inline">A(4;0)</span>, <span
+class="math inline">B(2;2)</span>, <span
+class="math inline">C(0;3)</span>. For <span
+class="math inline">F=2x+3y</span>: <span
+class="math inline">F(O)=0</span>, <span
+class="math inline">F(A)=8</span>, <span
+class="math inline">F(B)=10</span>, <span
+class="math inline">F(C)=9</span>. Maximum <span
+class="math inline">10</span> at <span
+class="math inline">B(2;2)</span>; minimum <span
+class="math inline">0</span> at <span
+class="math inline">O(0;0)</span>.</p>
+<p><strong>Application:</strong> Maximise <span
+class="math inline">F=3x+2y</span> subject to <span
+class="math inline">x\ge 0</span>, <span class="math inline">y\ge
+0</span>, <span class="math inline">x+y\le 40</span>, <span
+class="math inline">2x+y\le 60</span>. The maximum is <span
+class="math inline">100</span> at <span
+class="math inline">(20;20)</span>.</p>
+</div>
+</div>
+<p>Hình miền nghiệm tứ giác <span class="math inline">OABC</span> của ví
+dụ 2A với các đỉnh <span class="math inline">O(0;0)</span>, <span
+class="math inline">A(4;0)</span>, <span
+class="math inline">B(2;2)</span>, <span
+class="math inline">C(0;3)</span>:</p>
+<figure>
+<img alt="Miền nghiệm tứ giác OABC; biểu thức F đạt giá trị lớn nhất tại đỉnh B." src="data:image/png;base64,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nA8LQJQApInWPHr0SHmAiLm5edu2bfMco9zeYGVlld9GgqCgICFEixYtiviUlM/HwsKic+fOuQesXLly165d2dnZt27dGjVqVHHPLgdpd09SUlJoaCgfE4AoAUgTrVHdd9OxY0dDQ8McA06cOOHm5paUlCSEaN26dVBQUJ7XsomPj797965WouTGjRvShJeXl5mZmZqMEEI8ePCguGeXg42NTe3atZURBoAoAUgT7VDdd9OqVavnz59HRERcvXr14MGDP/30U+vWrT08PGJiYlq1arV+/frg4GAnJ6c8H0cqEiFEgwYNiviUNm7cKIQwMjKaMGFCngMGDhyoPNv9kCFDint2uUkHzSgXGYDmDFgFgBbTJPcp17Zt27Zt27bSeMq1rKyskydPKn+cMWPGjBkzcozp2LGjv79/gUeAPn78WJqoWLFiUZ7Sw4cPz5w5I4SYOXNm/fr18xzj7u5+/vz5AwcOODs79+/fv7hnl1vlypWFEFxoGngLbCkBtJ8mZWOrydmzZ1+/fi1N16tX7/jx44cPH965c+eyZctGjRplY2MjhPjnn39atGixbt069Q8lLbW5ubmBQZH+IzRv3jyFQtGwYcOpU6eqGda8efPZs2cXsUg0n10OVlZWqh0GgCgBSJOiUt13061bt06dOnXr1q1///7ffvvtqlWr7t69K31D+MWLFyNHjvz666/VXLMiISFBFHkzyblz5zZs2GBtbf33339r8RLBWp+dFCUvX77kgwAQJQBpov0o6dSpU+4/vTt27FAe1rpq1ao//vgjv4dKS0sTQhTlOjUymWz06NHGxsb79u3T5Ku5RVSU2UlRIi0yAKIEIE2KKjY29vr169K0oaFhhw4dco+pUKGC6ndup0yZkpWVleejpaenCyGU18d5C+PGjbt169aff/7Zpk0bHSx+UWYntRdRAhAlAGmiHYGBgcrdMW3atMmvJ6RzhUni4+Pv37+f5zBp94eUJm9h5cqVq1at+v333wcMGKCDZS/i7KTFNDY25m0PECUAaaIFmpzIVQiR44yod+7cyXOYqampECI5Ofktnsnx48fHjRu3ZMmS4cOH62DBiz476TJAmpzUBABRApAmBVAoFMeOHVP+2L179/xGSqdNU8rzUnzi/w9xzTFYExcuXPD09Pzpp5/GjBmjgwXXyuykxSzKviqAKAFAmvzH1atXX7x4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">
+<figcaption>
+Miền nghiệm tứ giác OABC; biểu thức F đạt giá trị lớn nhất tại đỉnh B.
+</figcaption>
+</figure>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tìm đỉnh của miền nghiệm, lập
+bảng giá trị của <span class="math inline">F</span> và giải bài toán sản
+xuất có ràng buộc.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: Cho hệ gồm <span
+class="math inline">x\ge 0</span>, <span class="math inline">y\ge
+0</span>, <span class="math inline">x+y\le 5</span>, <span
+class="math inline">2x+y\le 8</span>, tìm giá trị lớn nhất và nhỏ nhất
+của <span class="math inline">F=3x+2y</span> trên miền nghiệm. Bài 2
+(thực tiễn): một hộ sản xuất làm <span class="math inline">x</span> hộp
+bánh loại một và <span class="math inline">y</span> hộp bánh loại hai,
+ràng buộc <span class="math inline">x\ge 0</span>, <span
+class="math inline">y\ge 0</span>, <span class="math inline">x+2y\le
+30</span>, <span class="math inline">2x+y\le 30</span>, lợi nhuận <span
+class="math inline">F=2x+2y</span> (trăm nghìn đồng); tìm phương án cho
+lợi nhuận lớn nhất.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp có hình vẽ, danh sách đỉnh
+và bảng giá trị: Bài 1 các đỉnh <span class="math inline">(0;0)</span>,
+<span class="math inline">(4;0)</span>, <span
+class="math inline">(3;2)</span>, <span class="math inline">(0;5)</span>
+với <span class="math inline">F</span> lần lượt <span
+class="math inline">0</span>, <span class="math inline">12</span>, <span
+class="math inline">13</span>, <span class="math inline">10</span> nên
+giá trị lớn nhất là <span class="math inline">13</span> tại <span
+class="math inline">(3;2)</span>, nhỏ nhất là <span
+class="math inline">0</span> tại <span class="math inline">(0;0)</span>.
+Bài 2 các đỉnh <span class="math inline">(0;0)</span>, <span
+class="math inline">(15;0)</span>, <span
+class="math inline">(10;10)</span>, <span
+class="math inline">(0;15)</span> với <span class="math inline">F</span>
+lần lượt <span class="math inline">0</span>, <span
+class="math inline">30</span>, <span class="math inline">40</span>,
+<span class="math inline">30</span> nên lợi nhuận lớn nhất <span
+class="math inline">40</span> trăm nghìn đồng, tức <span
+class="math inline">4</span> triệu đồng, khi làm <span
+class="math inline">10</span> hộp mỗi loại.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao hai
+bài, lệnh: “Draw the feasible region, list the vertices, then tabulate
+<span class="math inline">F</span>.” <em>ICQs:</em> “What do you draw
+first?” (HS: miền nghiệm và các đỉnh.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp trên giấy kẻ ô; GV quan sát, nhắc tìm đỉnh giao nhau bằng cách giải
+hệ hai phương trình đường biên, chẳng hạn <span
+class="math inline">x+y=5</span> và <span
+class="math inline">2x+y=8</span> cho <span
+class="math inline">x=3</span>, <span
+class="math inline">y=2</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày hai bài; lớp đối chiếu đáp án slide, đặc biệt cách đổi đơn vị lợi
+nhuận ở Bài 2.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình bốn bước và nhắc luôn nêu điểm đạt giá trị lớn nhất, nhỏ nhất
+kèm đơn vị.</p>
+</div>
+<div>
+<p><strong>Practice 1:</strong> Vertices <span
+class="math inline">(0;0)</span>, <span
+class="math inline">(4;0)</span>, <span
+class="math inline">(3;2)</span>, <span
+class="math inline">(0;5)</span>; <span
+class="math inline">F=3x+2y</span> takes values <span
+class="math inline">0</span>, <span class="math inline">12</span>, <span
+class="math inline">13</span>, <span class="math inline">10</span>.
+Maximum <span class="math inline">13</span> at <span
+class="math inline">(3;2)</span>; minimum <span
+class="math inline">0</span> at <span
+class="math inline">(0;0)</span>.</p>
+<p><strong>Practice 2:</strong> Vertices <span
+class="math inline">(0;0)</span>, <span
+class="math inline">(15;0)</span>, <span
+class="math inline">(10;10)</span>, <span
+class="math inline">(0;15)</span>; <span
+class="math inline">F=2x+2y</span> takes values <span
+class="math inline">0</span>, <span class="math inline">30</span>, <span
+class="math inline">40</span>, <span class="math inline">30</span>. The
+maximum profit is <span class="math inline">40</span> hundred thousand
+dong at <span class="math inline">(10;10)</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS đề xuất và bảo vệ phương án tối ưu
+trong tình huống thực tế; tự đánh giá qua exit ticket Tiết 2; nhận bài
+về nhà và hướng chuẩn bị Bài 5.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: một nhóm học sinh bán hai
+loại đồ uống tại hội chợ, <span class="math inline">x</span> ly loại một
+lãi <span class="math inline">6</span> nghìn đồng một ly, <span
+class="math inline">y</span> ly loại hai lãi <span
+class="math inline">4</span> nghìn đồng một ly; ràng buộc <span
+class="math inline">x\ge 0</span>, <span class="math inline">y\ge
+0</span>, <span class="math inline">x+y\le 50</span>, <span
+class="math inline">x\le 30</span>, <span class="math inline">y\le
+35</span>. Tìm phương án lãi lớn nhất và số tiền lãi. Exit ticket 3 câu
+ở Phụ lục 2 (phần Tiết 2). Bài về nhà: hoàn thành phiếu học tập câu 4–6,
+học toàn bộ thuật ngữ Phụ lục 1, đọc trước Bài 5. Giá trị lượng giác của
+một góc từ <span class="math inline">0^{\circ}</span> đến <span
+class="math inline">180^{\circ}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp xác định các đỉnh <span
+class="math inline">(0;0)</span>, <span
+class="math inline">(30;0)</span>, <span
+class="math inline">(30;20)</span>, <span
+class="math inline">(15;35)</span>, <span
+class="math inline">(0;35)</span>; với <span
+class="math inline">F=6x+4y</span> (nghìn đồng) các giá trị lần lượt là
+<span class="math inline">0</span>, <span
+class="math inline">180</span>, <span class="math inline">260</span>,
+<span class="math inline">230</span>, <span
+class="math inline">140</span> nên phương án tối ưu là <span
+class="math inline">30</span> ly loại một và <span
+class="math inline">20</span> ly loại hai, lãi <span
+class="math inline">260</span> nghìn đồng. Mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Find the optimal plan and the maximum profit.”
+<em>ICQs:</em> “Which expression do you maximise?” (HS: biểu thức tiền
+lãi <span class="math inline">F=6x+4y</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, vẽ miền nghiệm, liệt kê đỉnh và tính <span
+class="math inline">F</span>; GV hỗ trợ diễn đạt kết luận bằng một câu
+tiếng Anh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo phương án tối ưu; GV chốt cách kiểm tra tính khả thi của phương án.
+GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết hai tiết: system — feasible region —
+vertices — maximum and minimum of <span
+class="math inline">F</span>.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Maximise <span
+class="math inline">F=6x+4y</span> subject to <span
+class="math inline">x\ge 0</span>, <span class="math inline">y\ge
+0</span>, <span class="math inline">x+y\le 50</span>, <span
+class="math inline">x\le 30</span>, <span class="math inline">y\le
+35</span>. The vertices give <span class="math inline">F</span> values
+<span class="math inline">0</span>, <span
+class="math inline">180</span>, <span class="math inline">260</span>,
+<span class="math inline">230</span>, <span
+class="math inline">140</span>, so the optimal plan is <span
+class="math inline">30</span> drinks of type one and <span
+class="math inline">20</span> of type two, with a profit of <span
+class="math inline">260</span> thousand dong.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 5 (Trigonometric values of angles from <span
+class="math inline">0^{\circ}</span> to <span
+class="math inline">180^{\circ}</span>) in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>system of inequalities</td>
+<td>/ˈsɪstəm əv ˌɪnɪˈkwɒlətiz/</td>
+<td>hệ bất phương trình</td>
+<td>Solve the system of inequalities.</td>
+</tr>
+<tr>
+<td>constraint</td>
+<td>/kənˈstreɪnt/</td>
+<td>điều kiện ràng buộc</td>
+<td>There are four constraints.</td>
+</tr>
+<tr>
+<td>intersection</td>
+<td>/ˌɪntəˈsekʃn/</td>
+<td>phần giao</td>
+<td>Take the intersection of the half-planes.</td>
+</tr>
+<tr>
+<td>feasible region</td>
+<td>/ˈfiːzəbl ˈriːdʒən/</td>
+<td>miền nghiệm, miền khả thi</td>
+<td>Shade the feasible region.</td>
+</tr>
+<tr>
+<td>vertex</td>
+<td>/ˈvɜːteks/</td>
+<td>đỉnh</td>
+<td>The maximum is at a vertex.</td>
+</tr>
+<tr>
+<td>polygon</td>
+<td>/ˈpɒlɪɡɒn/</td>
+<td>đa giác</td>
+<td>The feasible region is a polygon.</td>
+</tr>
+<tr>
+<td>objective function</td>
+<td>/əbˈdʒektɪv ˈfʌŋkʃn/</td>
+<td>hàm mục tiêu</td>
+<td>The objective function is <span
+class="math inline">F=2x+3y</span>.</td>
+</tr>
+<tr>
+<td>maximum value</td>
+<td>/ˈmæksɪməm ˈvæljuː/</td>
+<td>giá trị lớn nhất</td>
+<td>The maximum value of <span class="math inline">F</span> is <span
+class="math inline">10</span>.</td>
+</tr>
+<tr>
+<td>minimum value</td>
+<td>/ˈmɪnɪməm ˈvæljuː/</td>
+<td>giá trị nhỏ nhất</td>
+<td>The minimum value of <span class="math inline">F</span> is <span
+class="math inline">0</span>.</td>
+</tr>
+<tr>
+<td>optimal solution</td>
+<td>/ˈɒptɪməl səˈluːʃn/</td>
+<td>phương án tối ưu</td>
+<td>The optimal solution is <span class="math inline">(2;2)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Check every inequality.” (Kiểm
+tra mọi bất phương trình.); “Shade the intersection.” (Tô phần giao.);
+“List the vertices.” (Liệt kê các đỉnh.); “Where is the maximum
+attained?” (Giá trị lớn nhất đạt tại đâu?); “Hand in your exit ticket.”
+(Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 4. Hệ bất phương trình bậc nhất hai ẩn
+(Worksheet — Lesson 4. Systems of Linear Inequalities in Two
+Variables).</strong> Họ tên HS: ………… Lớp: ………… <em>Hướng dẫn: đề bài
+bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc. (Instructions: questions
+in English, Vietnamese hints in brackets.)</em></p>
+<p><strong>Question 1.</strong> For the system <span
+class="math inline">x\ge 0</span>, <span class="math inline">y\ge
+0</span>, <span class="math inline">2x+y\le 8</span>, decide whether
+each point is a solution of the system. <em>(Xét mỗi điểm có là nghiệm
+của hệ không.)</em> a) <span class="math inline">(2;3)</span>. b) <span
+class="math inline">(3;3)</span>. c) <span
+class="math inline">(4;0)</span>. d) <span
+class="math inline">(-1;5)</span>.</p>
+<p><strong>Question 2.</strong> Graph the feasible region of the system
+<span class="math inline">x\ge 0</span>, <span class="math inline">y\ge
+0</span>, <span class="math inline">x+y\le 6</span>, <span
+class="math inline">x\le 4</span> and list its vertices. <em>(Biểu diễn
+miền nghiệm và liệt kê các đỉnh.)</em></p>
+<p><strong>Question 3.</strong> Does the system <span
+class="math inline">x+y\le 3</span>, <span class="math inline">x+y\ge
+7</span> have a solution? Explain. <em>(Hệ có nghiệm không? Giải
+thích.)</em></p>
+<p><strong>Question 4.</strong> For the system <span
+class="math inline">x\ge 0</span>, <span class="math inline">y\ge
+0</span>, <span class="math inline">x+y\le 6</span>, <span
+class="math inline">2x+y\le 10</span>, find the maximum and minimum
+values of <span class="math inline">F=4x+3y</span> on the feasible
+region. <em>(Tìm giá trị lớn nhất và nhỏ nhất của <span
+class="math inline">F</span> trên miền nghiệm.)</em></p>
+<p><strong>Question 5.</strong> A workshop makes <span
+class="math inline">x</span> products of type A and <span
+class="math inline">y</span> products of type B each day, with
+constraints <span class="math inline">x\ge 0</span>, <span
+class="math inline">y\ge 0</span>, <span class="math inline">x+y\le
+30</span>, <span class="math inline">3x+2y\le 72</span>. The profit is
+<span class="math inline">F=5x+4y</span> (million dong). Find the plan
+with the maximum profit. <em>(Tìm phương án cho lợi nhuận lớn
+nhất.)</em></p>
+<p><strong>Question 6.</strong> A student buys <span
+class="math inline">x</span> notebooks at <span
+class="math inline">10</span> thousand dong each and <span
+class="math inline">y</span> pens at <span class="math inline">5</span>
+thousand dong each, with a budget of <span class="math inline">90</span>
+thousand dong and at most <span class="math inline">14</span> items in
+total. Write the system of conditions and check the plans <span
+class="math inline">(7;4)</span> and <span
+class="math inline">(6;9)</span>. <em>(Viết hệ điều kiện và kiểm tra hai
+phương án.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Điểm nào là nghiệm của hệ <span
+class="math inline">x\ge 0</span>, <span class="math inline">y\ge
+0</span>, <span class="math inline">x+y\le 5</span>? A. <span
+class="math inline">(3;3)</span> B. <span
+class="math inline">(2;2)</span> C. <span
+class="math inline">(-1;2)</span> D. <span
+class="math inline">(6;0)</span>. 2. Miền nghiệm của một hệ bất phương
+trình là: A. Phần hợp của các miền nghiệm B. Phần giao của các miền
+nghiệm C. Chỉ gồm các đường biên D. Toàn bộ mặt phẳng. 3. Complete the
+sentence: “A solution of the system must satisfy ………… inequality in the
+system.” <em>(Điền từ tiếng Anh còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Trên miền nghiệm đa giác, biểu thức <span
+class="math inline">F=ax+by</span> đạt giá trị lớn nhất tại đâu? 2. Miền
+nghiệm có các đỉnh <span class="math inline">(0;0)</span>, <span
+class="math inline">(3;0)</span>, <span
+class="math inline">(0;4)</span>. Giá trị lớn nhất của <span
+class="math inline">F=x+2y</span> là: A. <span
+class="math inline">3</span> B. <span class="math inline">8</span> C.
+<span class="math inline">11</span> D. <span
+class="math inline">0</span>. 3. Write in English: “The maximum value of
+<span class="math inline">F</span> is…, attained at…” with your own
+numbers. <em>(Viết câu tiếng Anh với số liệu của em.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: a) <span
+class="math inline">(2;3)</span>: <span class="math inline">4+3=7\le
+8</span>, là nghiệm. b) <span class="math inline">(3;3)</span>: <span
+class="math inline">6+3=9&gt;8</span>, không là nghiệm. c) <span
+class="math inline">(4;0)</span>: <span class="math inline">8\le
+8</span>, là nghiệm. d) <span class="math inline">(-1;5)</span>: <span
+class="math inline">x&lt;0</span>, không là nghiệm. - Question 2: Miền
+nghiệm là tứ giác có các đỉnh <span class="math inline">(0;0)</span>,
+<span class="math inline">(4;0)</span>, <span
+class="math inline">(4;2)</span>, <span
+class="math inline">(0;6)</span>. - Question 3: Hệ vô nghiệm, vì tổng
+<span class="math inline">x+y</span> không thể vừa không quá <span
+class="math inline">3</span> vừa ít nhất <span
+class="math inline">7</span>; hai nửa mặt phẳng tương ứng không giao
+nhau. - Question 4: Các đỉnh của miền nghiệm là <span
+class="math inline">(0;0)</span>, <span
+class="math inline">(5;0)</span>, <span
+class="math inline">(4;2)</span>, <span
+class="math inline">(0;6)</span>; <span
+class="math inline">F=4x+3y</span> nhận các giá trị <span
+class="math inline">0</span>, <span class="math inline">20</span>, <span
+class="math inline">22</span>, <span class="math inline">18</span> nên
+giá trị lớn nhất là <span class="math inline">22</span> tại <span
+class="math inline">(4;2)</span>, giá trị nhỏ nhất là <span
+class="math inline">0</span> tại <span class="math inline">(0;0)</span>.
+- Question 5: Các đỉnh là <span class="math inline">(0;0)</span>, <span
+class="math inline">(24;0)</span>, <span
+class="math inline">(12;18)</span>, <span
+class="math inline">(0;30)</span>; <span
+class="math inline">F=5x+4y</span> nhận các giá trị <span
+class="math inline">0</span>, <span class="math inline">120</span>,
+<span class="math inline">132</span>, <span
+class="math inline">120</span> nên lợi nhuận lớn nhất là <span
+class="math inline">132</span> triệu đồng khi làm <span
+class="math inline">12</span> sản phẩm loại A và <span
+class="math inline">18</span> sản phẩm loại B. - Question 6: Hệ điều
+kiện gồm <span class="math inline">10x+5y\le 90</span>, <span
+class="math inline">x+y\le 14</span>, <span class="math inline">x\ge
+0</span>, <span class="math inline">y\ge 0</span>, <span
+class="math inline">x</span>, <span class="math inline">y</span> nguyên.
+Phương án <span class="math inline">(7;4)</span> tốn <span
+class="math inline">90</span> nghìn đồng, tổng <span
+class="math inline">11</span> món nên thỏa mãn. Phương án <span
+class="math inline">(6;9)</span> tốn <span
+class="math inline">105</span> nghìn đồng và tổng <span
+class="math inline">15</span> món nên vi phạm cả hai ràng buộc.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-B; 3: every (hoặc
+each). Tiết 2: 1: tại một đỉnh của miền nghiệm; 2-B vì <span
+class="math inline">F(0;4)=8</span> là lớn nhất trong ba giá trị <span
+class="math inline">0</span>, <span class="math inline">3</span>, <span
+class="math inline">8</span>; 3: một câu đúng với số liệu tự chọn.</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu phiếu học tập chấm theo ý:
+kiểm tra đủ mọi bất phương trình của hệ, vẽ đúng phần giao, tìm đủ các
+đỉnh, lập bảng giá trị của <span class="math inline">F</span> và nêu
+điểm đạt giá trị lớn nhất, nhỏ nhất kèm đơn vị. Lỗi chính tả, phát âm
+tiếng Anh nhỏ không trừ điểm toán; chỉ ghi nhận ở cột ngôn ngữ của
+rubric. HS viết đáp án bằng tiếng Việt vẫn được điểm toán đầy đủ nếu lập
+luận đúng, phần thuật ngữ tiếng Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Biểu diễn đúng miền nghiệm, tìm đủ đỉnh, tính đúng giá trị lớn nhất,
+nhỏ nhất của <span class="math inline">F</span> kèm điểm đạt được</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như thiếu đơn vị hoặc sót một đỉnh
+phụ</td>
+<td>Lấy phần hợp thay phần giao, bỏ sót đỉnh, hoặc kết luận tối ưu không
+có bảng giá trị</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm chứng phần giao và các đỉnh bằng công cụ vẽ đồ thị được
+phép, không chia sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở công cụ vẽ đồ thị, nhập
+lần lượt từng bất phương trình của hệ ví dụ ở Hoạt động 2, cho HS dự
+đoán phần giao và các đỉnh trước khi hiện miền nghiệm cuối cùng; di
+chuyển một điểm trong miền nghiệm để quan sát giá trị <span
+class="math inline">F=2x+3y</span> và xác nhận giá trị lớn nhất tại đỉnh
+<span class="math inline">B(2;2)</span>. Chỉ GV thao tác trên máy chiếu;
+HS quan sát, dự đoán và ghi kết luận, không cần tài khoản, không nhập
+thông tin cá nhân. Nếu không có thiết bị, thay bằng hình vẽ tay nhiều
+màu trên bảng.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 10, tập 1,
+bộ Kết nối tri thức với cuộc sống, Chương II. Bất phương trình và hệ bất
+phương trình bậc nhất hai ẩn, Bài 4. Hệ bất phương trình bậc nhất hai
+ẩn. - Công văn 5512/BGDĐT-GDTrH về xây dựng kế hoạch bài dạy, Phụ lục
+IV. - Thông tư 02/2025/TT-BGDĐT về khung năng lực số của người học. -
+Chương trình giáo dục phổ thông môn Toán (yêu cầu cần đạt về hệ bất
+phương trình bậc nhất hai ẩn, biểu diễn miền nghiệm và ứng dụng).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai04-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai04-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=10">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 10 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

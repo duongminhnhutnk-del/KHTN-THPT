@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 10. Vectơ trong mặt phẳng tọa độ — KHBD song ngữ Mức 2 Toán 10</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 10 Bài 10. Vectơ trong mặt phẳng tọa độ (Vectors in the Coordinate Plane): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=10">Danh mục KHBD song ngữ</a> · Toán 10</p>
+<h1>Bài 10. Vectơ trong mặt phẳng tọa độ</h1>
+<p class="en">Lesson 10. Vectors in the Coordinate Plane — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai10-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai10-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=10">← Các bài Toán 10</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 10. VECTƠ TRONG MẶT PHẲNG TỌA ĐỘ</strong> <em>(Lesson 10.
+Vectors in the Coordinate Plane)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+10 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 10,
+tập 1), Chương IV. Vectơ. Theo Phụ lục IV Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — hệ trục tọa độ, tọa độ
+của điểm và của vectơ, liên hệ <span
+class="math inline">\overrightarrow{AB}=(x_B-x_A;\,y_B-y_A)</span>, các
+phép toán vectơ theo tọa độ. Tiết 2 — độ dài vectơ và khoảng cách hai
+điểm, trung điểm và trọng tâm, điều kiện hai vectơ cùng phương, ba điểm
+thẳng hàng, phân tích một vectơ theo hai vectơ không cùng phương và ứng
+dụng dịch chuyển.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh. Điểm xuyên suốt của bài là chuyển một bài toán hình học
+về các phép tính trên từng tọa độ: mọi đẳng thức vectơ đều trở thành hệ
+hai đẳng thức số.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nêu được hệ trục tọa độ <span class="math inline">Oxy</span>,
+vectơ đơn vị <span class="math inline">\vec{i}</span>, <span
+class="math inline">\vec{j}</span>; điểm <span
+class="math inline">M(x;y)</span> khi và chỉ khi <span
+class="math inline">\overrightarrow{OM}=x\vec{i}+y\vec{j}</span>; vectơ
+<span class="math inline">\vec{a}=(a_1;a_2)</span> khi và chỉ khi <span
+class="math inline">\vec{a}=a_1\vec{i}+a_2\vec{j}</span>.<br>• Tính tọa
+độ <span
+class="math inline">\overrightarrow{AB}=(x_B-x_A;\,y_B-y_A)</span> (điểm
+cuối trừ điểm đầu) và tìm điểm còn lại khi biết một điểm cùng một
+vectơ.<br>• Thực hiện phép cộng, trừ vectơ và nhân vectơ với một số theo
+tọa độ; tìm vectơ hoặc điểm thỏa mãn một đẳng thức vectơ.<br>• Tính độ
+dài <span
+class="math inline">\lvert\vec{a}\rvert=\sqrt{a_1^2+a_2^2}</span>,
+khoảng cách hai điểm, tọa độ trung điểm, trọng tâm và đỉnh thứ tư của
+hình bình hành.<br>• Nhận biết hai vectơ cùng phương bằng điều kiện
+<span class="math inline">a_1b_2-a_2b_1=0</span>, xét ba điểm thẳng
+hàng, phân tích một vectơ theo hai vectơ không cùng phương.</td>
+<td>• Describe the coordinate system <span
+class="math inline">Oxy</span> and the unit vectors <span
+class="math inline">\vec{i}</span>, <span
+class="math inline">\vec{j}</span>; <span
+class="math inline">M(x;y)</span> if and only if <span
+class="math inline">\overrightarrow{OM}=x\vec{i}+y\vec{j}</span>; <span
+class="math inline">\vec{a}=(a_1;a_2)</span> if and only if <span
+class="math inline">\vec{a}=a_1\vec{i}+a_2\vec{j}</span>.<br>• Find
+<span class="math inline">\overrightarrow{AB}=(x_B-x_A;\,y_B-y_A)</span>
+(end point minus start point) and recover a point from a point and a
+vector.<br>• Add, subtract vectors and multiply a vector by a number in
+coordinates; solve vector equations.<br>• Compute <span
+class="math inline">\lvert\vec{a}\rvert=\sqrt{a_1^2+a_2^2}</span>,
+distances, midpoints, centroids and the fourth vertex of a
+parallelogram.<br>• Test collinear vectors with <span
+class="math inline">a_1b_2-a_2b_1=0</span>, test three collinear points,
+and express a vector in terms of two non-collinear vectors.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: giải thích vì sao tọa độ vectơ bằng
+điểm cuối trừ điểm đầu, vì sao cùng phương chưa chắc bằng nhau.<br>• Mô
+hình hóa toán học: biểu diễn vị trí và dịch chuyển trong mặt phẳng bằng
+tọa độ, cộng các chặng dịch chuyển để được dịch chuyển tổng.<br>• Giải
+quyết vấn đề toán học: chuyển đẳng thức vectơ thành hệ hai phương trình
+theo hai tọa độ rồi giải và kiểm tra lại.<br>• Giao tiếp toán học: trình
+bày ngắn gọn bằng tiếng Việt, kèm thuật ngữ và mẫu câu tiếng Anh như
+“The coordinates of <span class="math inline">\overrightarrow{AB}</span>
+are…”.<br>• Sử dụng công cụ, phương tiện học toán: dùng GeoGebra hoặc
+giấy kẻ ô để đặt điểm, vẽ vectơ và kiểm chứng kết quả tính tay.</td>
+<td>• Mathematical thinking and reasoning: explain end minus start, and
+why collinear does not mean equal.<br>• Mathematical modelling:
+represent positions and displacements by coordinates and add
+displacement legs.<br>• Problem solving: turn a vector equation into two
+coordinate equations, solve and check.<br>• Mathematical communication:
+explain briefly in Vietnamese with English terms and sentence
+frames.<br>• Using mathematical tools: check hand calculations with
+GeoGebra or squared paper.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự
+kiểm tra bằng exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo
+cặp, phân công người đọc đề tiếng Anh, người tính tọa độ, người kiểm tra
+dấu.<br>• Giải quyết vấn đề và sáng tạo: tự đặt một bài toán dịch chuyển
+hai chặng và giải cho bạn cùng cặp.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term
+cards, check learning with the exit ticket.<br>• Communication and
+collaboration: work in pairs with clear roles — reader, calculator,
+checker.<br>• Problem solving and creativity: create your own two-leg
+displacement problem for your partner.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi nhận kết quả kiểm chứng trên hình vẽ, không sửa số
+cho khớp đáp án.<br>• Trách nhiệm: hoàn thành phiếu học tập, nộp exit
+ticket đúng thời gian.<br>• Chăm chỉ: luyện đọc thuật ngữ và mẫu câu
+tiếng Anh trong giờ và ở nhà.</td>
+<td>• Honesty: report what the diagram shows; do not change numbers to
+match an answer.<br>• Responsibility: finish the worksheet and hand in
+the exit ticket on time.<br>• Diligence: practise the English terms and
+sentence frames in class and at home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: coordinate system,
+coordinate, unit vector, midpoint, centroid, parallelogram, collinear,
+magnitude (length), displacement, express in terms of. Mẫu câu: “The
+coordinates of <span class="math inline">\overrightarrow{AB}</span> are
+<span class="math inline">(6;-4)</span>.”; “Point <span
+class="math inline">M</span> is the midpoint of <span
+class="math inline">AB</span>.”; “Vectors <span
+class="math inline">\vec{a}</span> and <span
+class="math inline">\vec{b}</span> are collinear because <span
+class="math inline">a_1b_2-a_2b_1=0</span>.”; “We can write <span
+class="math inline">\vec{c}=\vec{a}+2\vec{b}</span>.”</td>
+<td>Students read, write and use 10 key terms: coordinate system,
+coordinate, unit vector, midpoint, centroid, parallelogram, collinear,
+magnitude (length), displacement, express in terms of, and use the
+sentence frames listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: nhập điểm và vectơ vào GeoGebra,
+đọc tọa độ và độ dài hiển thị, đối chiếu với kết quả tính tay.<br>• Sáng
+tạo nội dung số: lưu hoặc chụp hình hệ trục đã dựng để trình bày cách
+kiểm chứng, không chèn thông tin cá nhân.<br>• An toàn: không chia sẻ họ
+tên đầy đủ, số điện thoại, địa chỉ, ảnh cá nhân lên các trang công cộng;
+chỉ dùng tài khoản học tập do nhà trường cấp. GV không thu thập dữ liệu
+cá nhân của HS trong bài học này; HS làm bài trên giấy kẻ ô vẫn đạt mục
+tiêu toán và ngôn ngữ, phần năng lực số ghi “chưa quan sát được”.</td>
+<td>• Information and data literacy: enter points and vectors in
+GeoGebra and compare displayed coordinates and lengths with hand
+calculations.<br>• Digital content creation: save a screenshot of the
+coordinate diagram with no personal information.<br>• Safety: do not
+share full names, phone numbers, addresses or personal photos on public
+sites. No personal data is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 10 tập 1
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, hình hệ trục tọa độ, các ví dụ và đáp án ngắn
+bằng tiếng Anh; phiếu học tập song ngữ in sẵn (Phụ lục 2) và exit
+ticket; thước kẻ, phấn màu để phân biệt trục hoành, trục tung và vectơ;
+máy chiếu, máy tính có GeoGebra và máy tính cầm tay dự phòng; đồng hồ
+bấm giờ hiển thị trên màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, giấy kẻ
+ô, thước kẻ, bút hai màu (một màu ghi nội dung tiếng Việt, một màu gạch
+chân thuật ngữ tiếng Anh), máy tính cầm tay, phiếu học tập và exit
+ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu GeoGebra với các điểm <span
+class="math inline">A(-2;3)</span>, <span
+class="math inline">B(4;-1)</span> và vectơ <span
+class="math inline">\overrightarrow{AB}</span> để HS dự đoán tọa độ
+trước khi hiện kết quả; kéo điểm <span class="math inline">B</span> để
+thấy tọa độ vectơ thay đổi theo hiệu tọa độ hai đầu mút. HS không cần
+tài khoản cá nhân, không đăng nhập trang lạ, không gửi dữ liệu cá nhân.
+Hướng dẫn thao tác ở Phụ lục 4.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV vẽ hệ trục lên bảng theo hình trong kế hoạch, HS
+vẽ trên giấy kẻ ô; mọi ví dụ và đáp án vẫn theo đúng cột phải của các
+bảng tổ chức thực hiện; phiếu học tập và exit ticket dùng bản giấy như
+bình thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS tính và ghi, đổi
+vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng Anh nhỏ không
+làm mất điểm toán; điều quan trọng là tính đúng tọa độ, đúng dấu và dùng
+đúng thuật ngữ trọng tâm.</p>
+<figure>
+<img alt="Hình 1. Hệ trục tọa độ Oxy, điểm M(3;2) và các vectơ đơn vị." src="data:image/png;base64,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xuXgwYMvvfRSenq6g4PDrl27BgwYUFrLEydO9O7dW729evXq119/ndwAAKiYS5cudezYUb0dHx/frFmzxx57bOPGjU899VSNvQZyQ7nt3Llz9OjR6nGHr7/++uWXXy67/cCBAw8ePCgiTZs2vXr1aj2DlzkiNwAASmjTpk1ycrKIfPPNNz/88MPDDz8cGBhYky+A+Q3lExMTM27cOHVomD17tt7QICKaUyoyMjI2btxIHwIAKkxzZazg4OCzZ8/Omzevhl8AuaEczp49+9xzz/39998i4urqGhQUZMij3NzcNNvh4eF0IwCg8rkhLi7uiy++sK3xlfTIDYbKzc0dOXLkzZs31TcXLVpk4IiDg4ODZvv48eP0JACgwvr166fesLe3f/LJJ2v+BZAbDLVo0aKEhAT1do8ePXx8fAx84J9//qnZ1sQOAAAqoGvXrg0bNhSRu3fvnj9/ntxgpC5evPjxxx9rbs6ePVszabFcueHu3bt0JgCgwjIyMurUqaPePnr0KLnBSM2cOVPzkd+0adPnn3/e8MempKRotttwEUgAQCVMnTo1NzdXvR0VFUVuMEZJSUl79uzR3PT19bW3tzf84ceOHdNsd+7cmf4EAFTMl19++csvv3z99dfqm0eOHCE3GKOwsLCCggLNzUmTJhn+2HPnzqWlpWludunShf4EAFTApUuX3n777bCwsGeffbZu3boikpCQULSkTW4wFppkJyIuLi7u7u6GP/bw4cNFb1brtUYAAObq3r17L7/88pw5c/r3729nZ9enTx/1/oiICE2b7du3Z2ZmkhtqWUpKSlxcnOamt7d3uR5edMGG+vXrjxgxgi4FAJTXnDlzHnjggTlz5qhvahaW1nw7jYyM/PLLLxs3bkxuqGWJiYlFbw4aNMjwx6anp+/atUtzc/To0erKEqo1ktMJeuXl5XGBVgMplUreVBVw9+7d27dv5+fn0xUVtnnz5okTJ27atOn27durVq06cODAunXrNPdqcsPWrVvT09PPnDkzZcqUNWvW1MALIzeULzd0797d8MeuX7++6J/NlClT6M/qc/DgQS8vr5r5szFRO3fufOmll1q0aOHg4GBvb//AAw9Mnjz57Nmz9Mz94uLifH19W7dubWdnV69eva5du06YMOH06dP0jCFyc3O7d+/eqFGjrVu30hsVk5WV9e9//3vTpk0TJ05s3LjxRx99tGPHjqKLDT7xxBPq0sLt27fbtWvXo0ePJUuWqK+yXe1UKFNwcHDR7rp165bhj+3UqZPmgaNGjSrvj+YYGejQoUOaRdNWrVpFh9zvzz//LO1yeXZ2dgEBAXfv3qWX1LKyst59912da/daW1u/+eabBQUF9FLZpk+fru6xTZs20RsVo1Qq27Vrp+7GVq1axcXF3d9m/vz56gYODg7r1q2rsddmQ6wrm2Z5DRFxdHRUr9JliB07dly4cEHzT/PixYvpzCoXFRUVEBCgvtwoSpOcnOzl5XXlypXSxiwCAwNPnz79ww8/0Fd5eXnPPPNMVFRUp06dBgwY0K5du5SU7de8vQAADAVJREFUlJiYmJMnT4pIQUHB559/3r59+1mzZtFXpdm7d++qVavoh8p/9CgUir1792ZmZo4dO7ZRo0b3t1mwYIG7u/uNGze8vb07dOhQcy+OWFe20NBQTV+5uroa+Ki8vLyiSzV88MEHFfjRHKMyXLhwYcKECVOnTv3kk0+K1nWoN5RQUFAwcOBAEfH29g4PD7969Wp6evqhQ4eCg4MbNGhQ9J+Cr776iu565ZVXHB0dN27ceO/evaL7N2zYYGdnp+4oW1vbtLQ0+kqn9PR0FxcXzZuKeoNZ4jNJj1OnTmn+BmxsbEr8a1KaZcuWaR71zDPPKJVKckPVSktL05TWDxw4QG4ozcqVK0Vk4cKF99+VnJzcv39/Tdc5OTllZmZacl8dPXq0fv36UVFROu9duHBh0Woiby2dRo0a5ebm1qJFC3KDGWNepB6PPvpos2bN1NtKpTI1NVXvQ1JSUgIDA9Xbbm5umzdvLjrYgSrRvHlzzfe/li1b0iE6FRQUfPzxxy+88MIHH3xw/72tW7fesmWL5qytrKysoqf/WKBPP/101apVpS2yMmvWLM0fMhMkdQoJCdm5c+emTZs4ccy8kRv0sLKymjp1quZm0fKDTrm5uaNGjVKvvNGhQ4c9e/boHJdCVb6JrXkb6xYREZGenr58+fLSGri4uMybN09zs+hSJZYmPz+/ZcuWvr6+pTWoW7euZkSsSZMmvLtKSEhImDlz5vz583v16kVvkBss3YwZMzSf/UuWLCmjpVKpnDRpknoKVZ8+fY4ePVqjc1WA4sLDwydPntyqVasy2nh5eWm2s7KyLLavbG1t1WM6Zfjrr7/U3yU05+9A80+fj49Pt27d5s6dS2+QGyDNmzfXzI48dOhQabXcjIyMwYMHf/vttyIyadKkgwcPOjs703uoRS+88ILmTK3SdO3aVXNR+LZt29JppUlNTVVfCGDs2LGPPPIIHVJUUFBQXFzcpk2bGJMlN6DQ6NGjQ0NDbWxsRGTUqFHLly8vuoRcVlbW0qVL3d3dDx065O7uHhkZuW7dOkb4UOt69Oihd/JHfn6+ZhIu5bEyrF27VkR69uxZ9BwriEhMTExwcPCyZct4/5AbUMzkyZOjoqL69OmjVCpnzJjRoEEDT0/PsWPH9uzZ08XF5d133/Xw8AgLCzt16lTRwq9FCb906ZvYWN4qpiUhIUG9Ub9+/XIto25RFArFhx9+OGbMmAMHDjg6OtIhGnfu3Hn55ZefffZZ1sO1HKz7VA69e/c+evToqVOnduzYcenSpYyMjPr16z/33HP+/v5Dhgxp3ry5hffPmpMn91++PMzNrbGDA+8WU6E5NWD8+PF8Iuq0e/duX1/fJk2azJw5s8SiF5g+fXpOTk5ISAhdQW5Aqbp3716uq1RYjhe7dv0hPn5RZOQnfG01HRs3bhQROzu7mTNn0hslXLt2bdGiRZ9//rl6KMfLy2vEiBHr16+vgUsOmoRt27Zt2LBh586dzOUiNwBahxITr925Y0jLApWqob394piYxnXrvm+pgzWm5dKlS0eOHBGRefPmdenShQ7RiIqKWr58+U8//ZSXl1d0/08//dS3b9/IyEg+KVNSUl577TU/P7/hw4fzhiE3AIUuZ2YO2LChvI+ae+DAK4891pyit9ELDg5WqVRdu3Z977336I2i6tWr5+PjM3r06MTExMjIyPDw8IKCAvVd58+fnzt3roVX5lUqla+vr7Oz86effsq7hdwAaLVv3Pj4lCl/GnBaf/69e3P277+UmdmmQYNlzzxDaDB+MTEx69ata9as2fbt2zWLb0KtxHCkQqHw9/c/fPiw+mZoaOjrr7/eo0cPi+2fJUuWHDlyJCYmpuiVnUFuAEREerVubciXj/Hff38pM3N0ly4bR4924kPI6CmVSj8/P3t7+x9//JHT5/Ryd3ffu3fvc889t2/fPhEpKCjYtm2bxeYGhULxwQcfzJ8///HHH+e9YYE4DxNVYO+lS9/GxY3s3HnbuHGEBpPg7+9/5syZDRs2PPHEE/SGIezt7bdt29awYUP1zXPnzllmP+Tm5vr4+HTv3p2lIak3AJWqSSwaOHBGnz51/ll5EMbsiy++WL16dUhIyLhx4+gNwzVs2PDNN98MDg625NywevXqM2fODB06dNq0aaW1ycjIUG+EhoZGRUWpt/v16zdhwgTeReQGQESkad26cziBwkTs37/f399/+fLlr7zyCr1RXoMGDVLnBs00SUujvkjHnj17DGl88ODBgwcPam6SG8wD4xSouJt//52rVNIPJuT48eOjR4/+73//O336dHqjAtzc3NQbXL0dFot6Aypo2bFjs37+2cnO7n8vvujdvj0dYvxiY2OHDh06c+bMOXPm0BsVk52drd6w2Hkhc+bMmTFjRtlt+vbtqx7HWbt27YsvvqjeyTk75AZYtAKVat7BgyqRO3l5s37+WeHnR58YuYSEhMGDB0+aNCkoKKjsZt999x3Boozspd4YM2aMZfaAvb29vb192W00V8V0dHTUzCSF2WCcAhXMDXn/XBE0MzeXDjFyycnJ3t7eI0eOXLJkSdlfpidMmODp6UmPlebAgQMiMnTo0F69etEboN4AGPy+sbZ+4/HHlx8/bm1lFdC/f+2+GPVELTXNJaGhkZ6e7u3t3bZtW39///Pnz+tsk5eXd/ny5eDg4KysrH79+llmR+Xn5587d65Lly6lVdTPnj0bEhLSuHHjFStW8L4CuQEon2XPPPNqjx717e3b1PYVAi9cuKDZzszM5NAUdfv27SFDhpw/f/78+fMPP/yw3vZLly61zI5SKpWdOnVKTExs0qTJnDlzpk2bVrdu3aINUlJSfH19HRwcdu7c2bFjR95asFiMU6DiHnZ2rvXQcPPmzYULF2pubtu27Y5hV+GyBDk5OcOHD//tt98MbO/g4ODr62uZfXXjxo0rV66o31Hvvvuum5tbSEiIeh2CK1eurF+//rHHHnN0dDx9+jQrZYHcAJiezMxMHx+fQYMGtW7dOj4+XrM/Nja2RYsWAwYMGDt2bExMjIX3kp+fX3R0tOHtx44d26RJE8vsKxcXlwULFlj9s3BZSkrKq6++2qxZMycnpy5dumzfvn3z5s0RERHtOXUIFs+K8WDjPTb//BPGMQJqxrVr13bv3n316tVbt241atTI2dnZw8Ojd+/ees8gAMgNIDfooVKpLt+6ZVenTq0PVQAAagzzImGo9JycfZcuXb19+1JmZtz167HXr2fl5e2bOJHcAADkBqCknPz89Jyc9JycsNjYnPx8EalrY+P1wAP0DACQG4CS2jZs6N+7t4jEpqXtu3xZRJ5s29bBhrcQAFgQzqdAuV345yK5gzt0oDcAgNzw/+3du0ojURjA8W+8sLAKVgbXYggWQsDCxkpEQSGNjW9gsa+xz+A7WFiLpYpaClZiZRGJoFbiBQWDl5wtBi2EXLAS8/tVp/6m+c+ZOTPQUu329vz+XjcA6AbobLtWKxZ/hoenSiUDAdAN0NLOezfYbADQDdDOW0r79bpuANAN0NnR5eVdoxERWcSSD+4C6AZoozh+GRHTY2OloSEDAdAN0LobvNwAoBugG4/Pz4cXF7oBQDdAZwf1+kuzGRG/BwdnfV4aQDdAGx8nKeby/Fd/f0TcPD2tHx+bDIBugM8+HlIsT05GxFtKq5ubldFRkwHQDfDZ6fV1sZjN85dm8+/W1uLExMz4uMkA9A4/M6RbWZYVi397e1cPD/PlcvF7TAB6h/0GulV9P0Oxe3a2UqmsVatmAtBz95ApJVP45vf33+QaNV5fN05OBvr6FsrlfGTEBQLQDegGAGjJcwoAQDcAALoBANANAIBuAAB0AwCgGwAAdAMAoBsAAN0AAOgGAEA3AAC6AQBANwAAugEA0A0AgG4AAHQDAKAbAADdAACgGwAA3QAA6AYAQDcAALoBANANAAC6AQDQDQCAbgAAdAMAoBsAAN0AAOgGAADdAADoBgBANwAAugEA0A0AgG4AANANAMBXZCklUwAAumG/AQDQDQCAbgAAdAMAoBsAAN0AAOgGAADdAADoBgBANwAAugEA0A0AgG4AANANAIBuAAB0AwCgGwAA3QAA/CT/ASERTKmpTEbkAAAAAElFTkSuQmCC">
+<figcaption>
+Hình 1. Hệ trục tọa độ Oxy, điểm M(3;2) và các vectơ đơn vị.
+</figcaption>
+</figure>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Đọc tọa độ điểm trên bản đồ lưới, nhu cầu mô tả dịch chuyển bằng
+số</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Hệ trục, tọa độ điểm và vectơ, <span
+class="math inline">\overrightarrow{AB}</span>; 2B. Phép toán vectơ theo
+tọa độ</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tìm tọa độ vectơ, điểm; tính tổ hợp vectơ; giải đẳng thức vectơ</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Dịch chuyển trên lưới ô, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn tọa độ vectơ; dự đoán độ dài từ tọa độ</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Độ dài, khoảng cách, trung điểm, trọng tâm, hình bình hành; 2B.
+Cùng phương, thẳng hàng, phân tích vectơ</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Độ dài, trung điểm, trọng tâm, cùng phương có tham số, phân tích
+vectơ</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Dịch chuyển hai chặng của thuyền, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3
+id="tiết-1-period-1-tọa-độ-của-điểm-của-vectơ-và-phép-toán-theo-tọa-độ">TIẾT
+1 (Period 1): Tọa độ của điểm, của vectơ và phép toán theo tọa độ</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS đọc được tọa độ một điểm trên lưới ô
+theo đúng thứ tự hoành độ trước, tung độ sau; nhận ra nhu cầu mô tả một
+dịch chuyển bằng một cặp số có dấu.</p>
+<p><strong>b) Nội dung:</strong> Lưới ô chiếu trên màn hình với điểm
+xuất phát <span class="math inline">A(-2;3)</span> và điểm đến <span
+class="math inline">B(4;-1)</span>. Câu hỏi: từ <span
+class="math inline">A</span> đến <span class="math inline">B</span> phải
+đi sang phải bao nhiêu ô, xuống bao nhiêu ô? Nếu đổi vai trò hai điểm
+thì cặp số thay đổi thế nào?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp nêu được dịch chuyển từ <span
+class="math inline">A</span> đến <span class="math inline">B</span> là
+sang phải <span class="math inline">6</span> ô, xuống <span
+class="math inline">4</span> ô, ghi gọn <span
+class="math inline">(6;-4)</span>; dịch chuyển ngược lại là <span
+class="math inline">(-6;4)</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+lưới ô, nói tiếng Việt kèm lệnh tiếng Anh: “How do we get from <span
+class="math inline">A</span> to <span class="math inline">B</span>?
+Count the steps right and down.” <em>ICQs:</em> “Do you count steps, or
+do you measure with a ruler?” (HS trả lời: đếm ô.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, đếm ô trên giấy kẻ ô; GV đi quanh lớp, gợi ý song ngữ: “Right
+is positive. Down is negative.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét dấu của thành phần thứ hai. GV chốt: cặp số <span
+class="math inline">(6;-4)</span> mô tả trọn vẹn dịch chuyển, kể cả
+hướng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài: cặp số ấy chính là tọa độ của vectơ <span
+class="math inline">\overrightarrow{AB}</span>, dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> coordinate /kəʊˈɔːdɪnət/ — tọa độ;
+displacement /dɪsˈpleɪsmənt/ — dịch chuyển; right — sang phải; down —
+xuống dưới.</p>
+<p><strong>Warm-up:</strong> From <span
+class="math inline">A(-2;3)</span> to <span
+class="math inline">B(4;-1)</span>: <span class="math inline">6</span>
+steps right and <span class="math inline">4</span> steps down.</p>
+<p>Displacement <span class="math inline">A\to B</span>: <span
+class="math inline">(6;-4)</span>. Displacement <span
+class="math inline">B\to A</span>: <span
+class="math inline">(-6;4)</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa tọa độ của điểm
+và của vectơ qua <span class="math inline">\vec{i}</span>, <span
+class="math inline">\vec{j}</span>; tính được <span
+class="math inline">\overrightarrow{AB}</span> theo quy tắc điểm cuối
+trừ điểm đầu; thực hiện phép cộng, trừ, nhân vectơ với một số theo tọa
+độ và tìm vectơ thỏa mãn một đẳng thức.</p>
+<p><strong>b) Nội dung:</strong> 2A. Hệ trục <span
+class="math inline">Oxy</span>, <span
+class="math inline">\vec{i}=(1;0)</span>, <span
+class="math inline">\vec{j}=(0;1)</span>, <span
+class="math inline">M(x;y)</span> khi và chỉ khi <span
+class="math inline">\overrightarrow{OM}=x\vec{i}+y\vec{j}</span>, <span
+class="math inline">\vec{a}=(a_1;a_2)</span> khi và chỉ khi <span
+class="math inline">\vec{a}=a_1\vec{i}+a_2\vec{j}</span>; hai vectơ bằng
+nhau khi tọa độ tương ứng bằng nhau; <span
+class="math inline">\overrightarrow{AB}=(x_B-x_A;\,y_B-y_A)</span> với
+<span class="math inline">A(-2;3)</span>, <span
+class="math inline">B(4;-1)</span> cho <span
+class="math inline">(6;-4)</span>, khớp kết quả đếm ô ở Hoạt động 1; tìm
+<span class="math inline">M</span> sao cho <span
+class="math inline">\overrightarrow{AM}=(5;-2)</span> được <span
+class="math inline">M(3;1)</span>. 2B. Bảng phép toán theo tọa độ; ví dụ
+<span class="math inline">\vec{a}=(2;-3)</span>, <span
+class="math inline">\vec{b}=(-1;4)</span>: <span
+class="math inline">3\vec{a}-2\vec{b}=(8;-17)</span> và <span
+class="math inline">\vec{x}</span> thỏa mãn <span
+class="math inline">\vec{x}+\vec{a}=2\vec{b}</span> là <span
+class="math inline">\vec{x}=(-4;11)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa và bảng phép toán
+song ngữ vào vở; tính đúng <span
+class="math inline">\overrightarrow{AB}=(6;-4)</span>, <span
+class="math inline">M(3;1)</span>; tính đúng <span
+class="math inline">3\vec{a}-2\vec{b}=(8;-17)</span> và kiểm tra lại
+<span class="math inline">\vec{x}+\vec{a}=(-2;8)=2\vec{b}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt trên Hình 1, đọc định nghĩa tiếng Anh trên slide;
+giao nhiệm vụ cặp: “Find the coordinates of <span
+class="math inline">\overrightarrow{AB}</span> and point <span
+class="math inline">M</span>.” <em>ICQs:</em> “Which point do you
+subtract from which?” (HS: điểm cuối trừ điểm đầu.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, đối chiếu <span class="math inline">(6;-4)</span> với kết
+quả đếm ô; GV nhấn mạnh chỉ khi điểm đầu là gốc <span
+class="math inline">O</span> thì tọa độ của <span
+class="math inline">\overrightarrow{OM}</span> mới trùng tọa độ của
+<span class="math inline">M</span>. Sau đó GV giảng 2B trong 5 phút: mọi
+phép toán làm riêng trên từng tọa độ, nhân với số âm đổi dấu cả hai tọa
+độ; HS tự tính <span class="math inline">3\vec{a}-2\vec{b}</span> và
+giải đẳng thức tìm <span class="math inline">\vec{x}</span> bằng chuyển
+vế như với số.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo cáo
+2A, hai cặp báo cáo 2B; lớp chất vấn dấu từng thành phần. GV chốt lỗi
+thường gặp: trừ ngược tọa độ được <span
+class="math inline">\overrightarrow{BA}</span> thay vì <span
+class="math inline">\overrightarrow{AB}</span>; nhầm tọa độ điểm với tọa
+độ vectơ; quên đổi dấu khi nhân vectơ với số âm.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+hai công thức trọng tâm và bảng phép toán; HS đọc đồng thanh thuật ngữ
+coordinate, unit vector và mẫu câu “The coordinates of <span
+class="math inline">\overrightarrow{AB}</span> are <span
+class="math inline">(6;-4)</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> coordinate system — hệ trục tọa độ;
+unit vector — vectơ đơn vị; origin /ˈɒrɪdʒɪn/ — gốc tọa độ.</p>
+<p><strong>Definitions:</strong> <span
+class="math inline">M(x;y)\iff\overrightarrow{OM}=x\vec{i}+y\vec{j}</span>.
+<span
+class="math inline">\vec{a}=(a_1;a_2)\iff\vec{a}=a_1\vec{i}+a_2\vec{j}</span>,
+with <span class="math inline">\vec{i}=(1;0)</span>, <span
+class="math inline">\vec{j}=(0;1)</span>, <span
+class="math inline">\vec{0}=(0;0)</span>.</p>
+<p><strong>Key formula:</strong> <span
+class="math inline">\overrightarrow{AB}=(x_B-x_A;\,y_B-y_A)</span> — end
+point minus start point.</p>
+<p>Example: <span class="math inline">A(-2;3)</span>, <span
+class="math inline">B(4;-1)</span> gives <span
+class="math inline">\overrightarrow{AB}=(6;-4)</span>. If <span
+class="math inline">\overrightarrow{AM}=(5;-2)</span> then <span
+class="math inline">M(3;1)</span>.</p>
+<p><strong>Operations:</strong> <span
+class="math inline">\vec{a}+\vec{b}=(a_1+b_1;\,a_2+b_2)</span>; <span
+class="math inline">\vec{a}-\vec{b}=(a_1-b_1;\,a_2-b_2)</span>; <span
+class="math inline">k\vec{a}=(ka_1;\,ka_2)</span>.</p>
+<p>Example: <span class="math inline">\vec{a}=(2;-3)</span>, <span
+class="math inline">\vec{b}=(-1;4)</span>: <span
+class="math inline">3\vec{a}-2\vec{b}=(8;-17)</span>; <span
+class="math inline">\vec{x}+\vec{a}=2\vec{b}</span> gives <span
+class="math inline">\vec{x}=(-4;11)</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng quy tắc điểm cuối trừ điểm
+đầu và phép toán theo tọa độ trong các tình huống mới, gồm tọa độ âm và
+đẳng thức vectơ chứa ẩn.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập trên slide: a) <span
+class="math inline">A(2;-3)</span>, <span
+class="math inline">B(-1;5)</span>, tìm <span
+class="math inline">\overrightarrow{AB}</span>; b) <span
+class="math inline">\vec{a}=(3;-2)</span>, <span
+class="math inline">\vec{b}=(-4;5)</span>, tính <span
+class="math inline">\vec{a}+\vec{b}</span>; c) <span
+class="math inline">\vec{a}=(1;-4)</span>, <span
+class="math inline">\vec{b}=(2;3)</span>, tính <span
+class="math inline">2\vec{a}-\vec{b}</span>; d) <span
+class="math inline">\vec{a}=(2;1)</span>, <span
+class="math inline">\vec{b}=(-1;3)</span>, tìm <span
+class="math inline">\vec{x}</span> sao cho <span
+class="math inline">\vec{x}+\vec{a}=2\vec{b}</span>. Câu mở rộng cho cặp
+nhanh: điểm <span class="math inline">M</span> thỏa mãn <span
+class="math inline">\overrightarrow{OM}=-2\vec{i}+5\vec{j}</span> có tọa
+độ nào, và vectơ nào bằng <span
+class="math inline">\vec{a}=(2;-3)</span> trong các vectơ <span
+class="math inline">(4;-6)</span>, <span
+class="math inline">(-2;3)</span>, <span
+class="math inline">(2;-3)</span>?</p>
+<p><strong>c) Sản phẩm:</strong> Phiếu nháp của mỗi cặp có đáp án kèm
+một dòng tính: <span
+class="math inline">\overrightarrow{AB}=(-3;8)</span>; <span
+class="math inline">\vec{a}+\vec{b}=(-1;3)</span>; <span
+class="math inline">2\vec{a}-\vec{b}=(0;-11)</span>; <span
+class="math inline">\vec{x}=(-4;5)</span>; cặp nhanh nêu <span
+class="math inline">M(-2;5)</span> và chỉ <span
+class="math inline">(2;-3)</span> bằng <span
+class="math inline">\vec{a}</span>, còn <span
+class="math inline">(4;-6)</span> chỉ cùng phương chứ không bằng.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “Work in pairs. Show one line of working for each
+answer.” <em>ICQs:</em> “Do you write only the answer, or the working
+too?” (HS: viết cả dòng tính.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc kiểm tra dấu khi trừ số âm, chẳng hạn <span
+class="math inline">-1-2=-3</span> và <span
+class="math inline">5-(-3)=8</span>. Cặp xong sớm làm câu mở rộng và
+giải thích vì sao <span class="math inline">(4;-6)</span> không bằng
+<span class="math inline">(2;-3)</span> dù cùng hướng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Đại diện hai
+cặp trình bày; lớp đối chiếu đáp án trên slide, sửa lỗi dấu nếu có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình: viết tọa độ, tính riêng từng thành phần, kiểm tra dấu bằng
+hình vẽ hoặc thay ngược vào đẳng thức. HS ghi mẫu câu “End point minus
+start point.”</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="a">
+<li><p><span
+class="math inline">\overrightarrow{AB}=(-1-2;\,5-(-3))=(-3;8)</span>.</p></li>
+<li><p><span
+class="math inline">\vec{a}+\vec{b}=(3-4;\,-2+5)=(-1;3)</span>.</p></li>
+<li><p><span
+class="math inline">2\vec{a}-\vec{b}=(2-2;\,-8-3)=(0;-11)</span>.</p></li>
+<li><p><span
+class="math inline">\vec{x}=2\vec{b}-\vec{a}=(-2-2;\,6-1)=(-4;5)</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> <span
+class="math inline">\overrightarrow{OM}=-2\vec{i}+5\vec{j}</span> gives
+<span class="math inline">M(-2;5)</span>. Only <span
+class="math inline">(2;-3)</span> equals <span
+class="math inline">\vec{a}=(2;-3)</span>; <span
+class="math inline">(4;-6)=2\vec{a}</span> is collinear but not
+equal.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS dùng tọa độ vectơ mô tả dịch chuyển
+trên lưới ô của một thiết bị di chuyển hai chặng; hoàn thành exit ticket
+Tiết 1; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Một robot ở vị trí <span
+class="math inline">A(1;2)</span> trên lưới ô (đơn vị: mét), chặng một
+dịch chuyển theo vectơ <span class="math inline">(4;3)</span>, chặng hai
+theo vectơ <span class="math inline">(-1;2)</span>; hỏi vectơ dịch
+chuyển tổng và vị trí cuối của robot. Exit ticket 3 câu ở Phụ lục 2
+(phần Tiết 1). Bài về nhà: làm các câu 1–3 của phiếu học tập; học 6
+thuật ngữ đầu trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính được dịch chuyển tổng
+<span class="math inline">(3;5)</span> và vị trí cuối <span
+class="math inline">(4;7)</span>; mỗi HS nộp exit ticket và ghi bài về
+nhà.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống robot, lệnh: “Add the two displacements. Where does the robot
+finish?” <em>ICQs:</em> “Do you add coordinates, or lengths?” (HS: cộng
+từng tọa độ.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS tính theo
+cặp, vẽ hai chặng trên giấy kẻ ô để kiểm chứng; GV nhắc vị trí cuối bằng
+vị trí đầu cộng vectơ dịch chuyển tổng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo <span class="math inline">(3;5)</span> và <span
+class="math inline">(4;7)</span>; lớp nhận xét nhanh. GV phát exit
+ticket, HS làm cá nhân trong thời gian còn lại của bước này và đầu bước
+4 theo hướng dẫn của GV.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học độ dài vectơ, trung điểm, trọng
+tâm và điều kiện cùng phương.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> A robot starts at <span
+class="math inline">A(1;2)</span>. It moves by <span
+class="math inline">(4;3)</span>, then by <span
+class="math inline">(-1;2)</span>.</p>
+<p>Total displacement: <span
+class="math inline">(4-1;\,3+2)=(3;5)</span>. Final position: <span
+class="math inline">(1+3;\,2+5)=(4;7)</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3
+id="tiết-2-period-2-độ-dài-trung-điểm-trọng-tâm-cùng-phương-phân-tích-vectơ">TIẾT
+2 (Period 2): Độ dài — trung điểm, trọng tâm — cùng phương — phân tích
+vectơ</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn tọa độ vectơ của Tiết 1 và dự
+đoán cách tính độ dài một vectơ từ tọa độ của nó bằng định lí
+Pythagore.</p>
+<p><strong>b) Nội dung:</strong> Cho <span
+class="math inline">A(1;-2)</span>, <span
+class="math inline">B(4;2)</span>. Tìm <span
+class="math inline">\overrightarrow{AB}</span> và dự đoán độ dài đoạn
+thẳng <span class="math inline">AB</span>: có phải <span
+class="math inline">3+4=7</span> không? Vẽ tam giác vuông có hai cạnh
+góc vuông <span class="math inline">3</span> và <span
+class="math inline">4</span> trên lưới ô.</p>
+<p><strong>c) Sản phẩm:</strong> HS tính được <span
+class="math inline">\overrightarrow{AB}=(3;4)</span> và nêu dự đoán
+<span class="math inline">AB=5</span> theo Pythagore vì <span
+class="math inline">3^2+4^2=25</span>, không phải <span
+class="math inline">7</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu hai
+điểm, lệnh: “Find <span class="math inline">\overrightarrow{AB}</span>.
+Guess the length <span class="math inline">AB</span>.” <em>ICQs:</em>
+“Is the length <span class="math inline">3+4</span>, or something else?”
+(HS: cần kiểm tra bằng hình vẽ.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, vẽ tam giác vuông trên giấy kẻ ô; GV gợi ý: “Use Pythagoras.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo <span class="math inline">\overrightarrow{AB}=(3;4)</span> và <span
+class="math inline">AB=5</span>; lớp biểu quyết nhanh giữa <span
+class="math inline">7</span> và <span class="math inline">5</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn dắt:
+độ dài vectơ tính bằng căn bậc hai của tổng bình phương hai tọa độ, đó
+là nội dung đầu của tiết.</p>
+</div>
+<div>
+<p><strong>Quick review:</strong> <span
+class="math inline">A(1;-2)</span>, <span
+class="math inline">B(4;2)</span> gives <span
+class="math inline">\overrightarrow{AB}=(3;4)</span>.</p>
+<p><strong>Question:</strong> Is <span
+class="math inline">AB=3+4=7</span>? By Pythagoras, <span
+class="math inline">AB=\sqrt{3^2+4^2}=5</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính được độ dài vectơ, khoảng cách
+hai điểm, tọa độ trung điểm, trọng tâm, đỉnh thứ tư của hình bình hành;
+nhận biết hai vectơ cùng phương, ba điểm thẳng hàng; phân tích một vectơ
+theo hai vectơ không cùng phương bằng cách giải hệ hai phương trình.</p>
+<p><strong>b) Nội dung:</strong> 2A. <span
+class="math inline">\lvert\vec{a}\rvert=\sqrt{a_1^2+a_2^2}</span>; <span
+class="math inline">AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}</span>; trung điểm
+là trung bình cộng tọa độ hai đầu mút, trọng tâm là trung bình cộng tọa
+độ ba đỉnh; ví dụ <span class="math inline">A(-1;2)</span>, <span
+class="math inline">B(3;6)</span>, <span
+class="math inline">C(5;-2)</span>: trung điểm của <span
+class="math inline">AB</span> là <span
+class="math inline">M(1;4)</span>, trọng tâm <span
+class="math inline">G\left(\dfrac{7}{3};2\right)</span>, điểm <span
+class="math inline">D(1;-6)</span> để <span
+class="math inline">ABCD</span> là hình bình hành theo thứ tự đỉnh, dùng
+<span
+class="math inline">\overrightarrow{AB}=\overrightarrow{DC}=(4;4)</span>.
+2B. Cùng phương khi và chỉ khi <span
+class="math inline">a_1b_2-a_2b_1=0</span>; ví dụ <span
+class="math inline">\vec{a}=(2;-6)</span>, <span
+class="math inline">\vec{b}=(-3;9)</span> cùng phương và ngược hướng vì
+<span class="math inline">\vec{b}=-\dfrac{3}{2}\vec{a}</span>; tìm <span
+class="math inline">m</span> để <span
+class="math inline">\vec{c}=(m;4)</span> cùng phương với <span
+class="math inline">\vec{u}=(3;-2)</span> được <span
+class="math inline">m=-6</span>; ba điểm thẳng hàng khi hai vectơ cùng
+gốc tại một điểm cùng phương; phân tích <span
+class="math inline">\vec{c}=(7;0)</span> theo <span
+class="math inline">\vec{a}=(1;2)</span>, <span
+class="math inline">\vec{b}=(3;-1)</span> được <span
+class="math inline">\vec{c}=\vec{a}+2\vec{b}</span> qua hệ <span
+class="math inline">x+3y=7</span>, <span
+class="math inline">2x-y=0</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi các công thức song ngữ; tính
+đúng <span class="math inline">M(1;4)</span>, <span
+class="math inline">G\left(\dfrac{7}{3};2\right)</span>, <span
+class="math inline">D(1;-6)</span>; kết luận đúng <span
+class="math inline">\vec{a}</span>, <span
+class="math inline">\vec{b}</span> ngược hướng, <span
+class="math inline">m=-6</span> và <span
+class="math inline">\vec{c}=\vec{a}+2\vec{b}</span> kèm kiểm tra thay
+ngược.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giới
+thiệu công thức độ dài từ Hoạt động 1, đọc mẫu “The magnitude of <span
+class="math inline">\vec{a}</span> is…”; giao nhiệm vụ cặp cho 2A: tính
+trung điểm, trọng tâm và tìm <span class="math inline">D</span>.
+<em>ICQs:</em> “For the centroid, do you divide by <span
+class="math inline">2</span> or by <span class="math inline">3</span>?”
+(HS: chia cho <span class="math inline">3</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, GV chốt thứ tự đỉnh của hình bình hành và cách dùng trung
+điểm hai đường chéo trùng nhau để kiểm tra. Tiếp theo GV giảng 2B trong
+5 phút: điều kiện <span class="math inline">a_1b_2-a_2b_1=0</span> dùng
+được cả khi một tọa độ bằng <span class="math inline">0</span>, tránh
+viết tỉ lệ có mẫu bằng <span class="math inline">0</span>; HS tự tìm
+<span class="math inline">m</span> và giải hệ phân tích vectơ, kiểm tra
+<span class="math inline">\vec{a}</span>, <span
+class="math inline">\vec{b}</span> không cùng phương trước khi phân tích
+để bảo đảm duy nhất.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: quên bình phương
+hoặc quên căn khi tính độ dài, lấy <span class="math inline">\lvert
+a_1\rvert+\lvert a_2\rvert</span>; chia sai <span
+class="math inline">2</span> và <span class="math inline">3</span> giữa
+trung điểm và trọng tâm; kết luận cùng phương chỉ từ một thành phần; sai
+thứ tự đỉnh hình bình hành.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+bốn nhóm công thức của tiết; HS đọc mẫu câu “Vectors <span
+class="math inline">\vec{a}</span> and <span
+class="math inline">\vec{b}</span> are collinear because <span
+class="math inline">a_1b_2-a_2b_1=0</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> magnitude /ˈmæɡnɪtjuːd/ — độ dài
+(của vectơ); midpoint — trung điểm; centroid /ˈsentrɔɪd/ — trọng tâm;
+parallelogram /ˌpærəˈleləɡræm/ — hình bình hành; collinear /kəˈlɪniə(r)/
+— cùng phương, thẳng hàng.</p>
+<p><strong>Length and distance:</strong> <span
+class="math inline">\lvert\vec{a}\rvert=\sqrt{a_1^2+a_2^2}</span>; <span
+class="math inline">AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}</span>.</p>
+<p><strong>Midpoint and centroid:</strong> <span
+class="math inline">M\left(\dfrac{x_A+x_B}{2};\,\dfrac{y_A+y_B}{2}\right)</span>;
+<span
+class="math inline">G\left(\dfrac{x_A+x_B+x_C}{3};\,\dfrac{y_A+y_B+y_C}{3}\right)</span>.</p>
+<p>Example: <span class="math inline">A(-1;2)</span>, <span
+class="math inline">B(3;6)</span>, <span
+class="math inline">C(5;-2)</span>: <span
+class="math inline">M(1;4)</span>, <span
+class="math inline">G\left(\dfrac{7}{3};2\right)</span>, and <span
+class="math inline">ABCD</span> is a parallelogram for <span
+class="math inline">D(1;-6)</span>.</p>
+<p><strong>Collinear vectors:</strong> <span
+class="math inline">\vec{a}=(a_1;a_2)</span> and <span
+class="math inline">\vec{b}=(b_1;b_2)</span> are collinear if and only
+if <span class="math inline">a_1b_2-a_2b_1=0</span>.</p>
+<p>Example: <span class="math inline">(2;-6)</span> and <span
+class="math inline">(-3;9)</span> are collinear and opposite in
+direction. <span class="math inline">(m;4)</span> is collinear with
+<span class="math inline">(3;-2)</span> when <span
+class="math inline">m=-6</span>.</p>
+<p><strong>Express in terms of:</strong> <span
+class="math inline">(7;0)=(1;2)+2(3;-1)</span>, that is <span
+class="math inline">\vec{c}=\vec{a}+2\vec{b}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tính độ dài, trung điểm, trọng
+tâm, điều kiện cùng phương có tham số và phân tích vectơ, đồng thời phân
+biệt cùng phương với bằng nhau.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: độ dài của <span
+class="math inline">\vec{a}=(-6;8)</span>; trung điểm của <span
+class="math inline">AB</span> với <span
+class="math inline">A(-2;7)</span>, <span
+class="math inline">B(6;-1)</span>; trọng tâm của tam giác <span
+class="math inline">ABC</span> với <span
+class="math inline">A(0;3)</span>, <span
+class="math inline">B(6;0)</span>, <span
+class="math inline">C(3;9)</span>. Bài 2: tìm <span
+class="math inline">m</span> để <span
+class="math inline">\vec{a}=(m;6)</span> và <span
+class="math inline">\vec{b}=(2;-3)</span> cùng phương; xét ba điểm <span
+class="math inline">(1;2)</span>, <span
+class="math inline">(3;6)</span>, <span
+class="math inline">(5;10)</span> có thẳng hàng không; phân tích <span
+class="math inline">\vec{c}=(5;5)</span> theo <span
+class="math inline">\vec{a}=(1;2)</span>, <span
+class="math inline">\vec{b}=(2;-1)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp có đáp án kèm dòng tính:
+<span class="math inline">\lvert\vec{a}\rvert=10</span>; trung điểm
+<span class="math inline">(2;3)</span>; trọng tâm <span
+class="math inline">(3;4)</span>; <span class="math inline">m=-4</span>
+vì <span class="math inline">-3m-12=0</span>; ba điểm thẳng hàng vì
+<span class="math inline">\overrightarrow{AB}=(2;4)</span> và <span
+class="math inline">\overrightarrow{AC}=(4;8)=2\overrightarrow{AB}</span>;
+<span class="math inline">\vec{c}=3\vec{a}+\vec{b}</span> vì <span
+class="math inline">3(1;2)+(2;-1)=(5;5)</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao hai
+bài, lệnh: “Check both coordinates, not only one.” <em>ICQs:</em> “For
+collinear vectors, how many coordinates do you check?” (HS: cả hai tọa
+độ qua điều kiện <span class="math inline">a_1b_2-a_2b_1=0</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc rút gọn căn thức khi cần, chẳng hạn <span
+class="math inline">\sqrt{52}=2\sqrt{13}</span>, và kiểm tra phân tích
+vectơ bằng thay ngược.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án slide, đặc biệt dấu của <span
+class="math inline">m</span> và hệ số phân tích.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình bốn bước: viết tọa độ, chọn công thức, tính từng thành phần,
+kiểm tra lại bằng hình vẽ hoặc thay ngược.</p>
+</div>
+<div>
+<p><strong>Practice 1 (answers):</strong> <span
+class="math inline">\lvert(-6;8)\rvert=\sqrt{36+64}=10</span>. Midpoint
+of <span class="math inline">A(-2;7)</span>, <span
+class="math inline">B(6;-1)</span>: <span
+class="math inline">(2;3)</span>. Centroid of <span
+class="math inline">A(0;3)</span>, <span
+class="math inline">B(6;0)</span>, <span
+class="math inline">C(3;9)</span>: <span
+class="math inline">(3;4)</span>.</p>
+<p><strong>Practice 2 (answers):</strong> <span
+class="math inline">(m;6)</span> is collinear with <span
+class="math inline">(2;-3)</span> when <span
+class="math inline">-3m-12=0</span>, so <span
+class="math inline">m=-4</span>. Points <span
+class="math inline">(1;2)</span>, <span
+class="math inline">(3;6)</span>, <span
+class="math inline">(5;10)</span> are collinear because <span
+class="math inline">\overrightarrow{AC}=2\overrightarrow{AB}</span>.
+<span class="math inline">(5;5)=3(1;2)+(2;-1)</span>, so <span
+class="math inline">\vec{c}=3\vec{a}+\vec{b}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng cộng vectơ dịch chuyển và
+độ dài vectơ vào bài toán thuyền di chuyển hai chặng, phân biệt quãng
+đường đi được với độ dài dịch chuyển; tự đánh giá qua exit ticket Tiết
+2; nhận bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Một chiếc thuyền thực hiện hai chặng
+dịch chuyển <span class="math inline">(3;4)</span> và <span
+class="math inline">(-1;2)</span>, đơn vị kilômét. Tính vectơ dịch
+chuyển tổng, khoảng cách từ điểm xuất phát đến điểm cuối, và so sánh với
+tổng quãng đường hai chặng. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 2).
+Bài về nhà: hoàn thành phiếu học tập câu 4–6, học toàn bộ thuật ngữ Phụ
+lục 1, đọc trước Bài 11. Tích vô hướng của hai vectơ.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp kết luận đúng: dịch chuyển tổng
+<span class="math inline">(2;6)</span>, khoảng cách đầu–cuối <span
+class="math inline">\sqrt{40}=2\sqrt{10}\,\mathrm{km}\approx
+6{,}32\,\mathrm{km}</span>, trong khi quãng đường đi là <span
+class="math inline">5+\sqrt{5}\approx 7{,}24\,\mathrm{km}</span>, dài
+hơn độ dài dịch chuyển; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống thuyền, lệnh: “Find the total displacement and its length. Compare
+with the distance travelled.” <em>ICQs:</em> “Are the two lengths the
+same?” (HS: dự đoán không bằng nhau.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, vẽ hai chặng và vectơ tổng trên giấy kẻ ô; GV hỗ trợ rút gọn <span
+class="math inline">\sqrt{40}=2\sqrt{10}</span> và nêu đơn vị
+kilômét.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt: quãng đường là tổng độ dài từng chặng, độ dài dịch chuyển
+là độ dài của vectơ tổng, hai đại lượng thường khác nhau. GV phát exit
+ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết hai tiết bằng sơ đồ: tọa độ — phép
+toán — độ dài — cùng phương.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> A boat moves by <span
+class="math inline">(3;4)</span> km, then by <span
+class="math inline">(-1;2)</span> km.</p>
+<p>Total displacement: <span class="math inline">(2;6)</span> km.
+Distance from start to finish: <span
+class="math inline">\sqrt{2^2+6^2}=2\sqrt{10}\approx 6.32</span> km.</p>
+<p>Distance travelled: <span class="math inline">5+\sqrt{5}\approx
+7.24</span> km — longer than the displacement.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 11 (The dot product) in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>coordinate system</td>
+<td>/kəʊˈɔːdɪnət ˈsɪstəm/</td>
+<td>hệ trục tọa độ</td>
+<td>The coordinate system is <span class="math inline">Oxy</span>.</td>
+</tr>
+<tr>
+<td>coordinate</td>
+<td>/kəʊˈɔːdɪnət/</td>
+<td>tọa độ</td>
+<td>The coordinates of <span class="math inline">M</span> are <span
+class="math inline">(3;2)</span>.</td>
+</tr>
+<tr>
+<td>unit vector</td>
+<td>/ˈjuːnɪt ˈvektə(r)/</td>
+<td>vectơ đơn vị</td>
+<td><span class="math inline">\vec{i}=(1;0)</span> is a unit
+vector.</td>
+</tr>
+<tr>
+<td>origin</td>
+<td>/ˈɒrɪdʒɪn/</td>
+<td>gốc tọa độ</td>
+<td><span class="math inline">O</span> is the origin.</td>
+</tr>
+<tr>
+<td>midpoint</td>
+<td>/ˈmɪdpɔɪnt/</td>
+<td>trung điểm</td>
+<td><span class="math inline">M</span> is the midpoint of <span
+class="math inline">AB</span>.</td>
+</tr>
+<tr>
+<td>centroid</td>
+<td>/ˈsentrɔɪd/</td>
+<td>trọng tâm</td>
+<td><span class="math inline">G</span> is the centroid of triangle <span
+class="math inline">ABC</span>.</td>
+</tr>
+<tr>
+<td>parallelogram</td>
+<td>/ˌpærəˈleləɡræm/</td>
+<td>hình bình hành</td>
+<td><span class="math inline">ABCD</span> is a parallelogram.</td>
+</tr>
+<tr>
+<td>collinear</td>
+<td>/kəˈlɪniə(r)/</td>
+<td>cùng phương; thẳng hàng</td>
+<td>The three points are collinear.</td>
+</tr>
+<tr>
+<td>magnitude</td>
+<td>/ˈmæɡnɪtjuːd/</td>
+<td>độ dài của vectơ</td>
+<td>The magnitude of <span class="math inline">(3;4)</span> is <span
+class="math inline">5</span>.</td>
+</tr>
+<tr>
+<td>displacement</td>
+<td>/dɪsˈpleɪsmənt/</td>
+<td>dịch chuyển</td>
+<td>The total displacement is <span
+class="math inline">(2;6)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “End point minus start point.”
+(Điểm cuối trừ điểm đầu.); “Check both coordinates.” (Kiểm tra cả hai
+tọa độ.); “Express <span class="math inline">\vec{c}</span> in terms of
+<span class="math inline">\vec{a}</span> and <span
+class="math inline">\vec{b}</span>.” (Phân tích <span
+class="math inline">\vec{c}</span> theo <span
+class="math inline">\vec{a}</span> và <span
+class="math inline">\vec{b}</span>.); “Check your answer with your
+partner.” (Kiểm tra đáp án với bạn cùng cặp.); “Hand in your exit
+ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 10. Vectơ trong mặt phẳng tọa độ
+(Worksheet — Lesson 10. Vectors in the Coordinate Plane).</strong> Họ
+tên HS: ………… Lớp: ………… <em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng
+Việt trong ngoặc. (Instructions: questions in English, Vietnamese hints
+in brackets.)</em></p>
+<p><strong>Question 1.</strong> Given <span
+class="math inline">A(2;-3)</span> and <span
+class="math inline">B(-1;5)</span>, find the coordinates of <span
+class="math inline">\overrightarrow{AB}</span> and <span
+class="math inline">\overrightarrow{BA}</span>. <em>(Tìm tọa độ của
+<span class="math inline">\overrightarrow{AB}</span> và <span
+class="math inline">\overrightarrow{BA}</span>.)</em></p>
+<p><strong>Question 2.</strong> Given <span
+class="math inline">\vec{a}=(2;-3)</span> and <span
+class="math inline">\vec{b}=(-1;4)</span>, find <span
+class="math inline">3\vec{a}-2\vec{b}</span> and the vector <span
+class="math inline">\vec{x}</span> such that <span
+class="math inline">\vec{x}+\vec{a}=2\vec{b}</span>. <em>(Tính <span
+class="math inline">3\vec{a}-2\vec{b}</span> và tìm <span
+class="math inline">\vec{x}</span> thỏa mãn đẳng thức.)</em></p>
+<p><strong>Question 3.</strong> Point <span class="math inline">M</span>
+satisfies <span
+class="math inline">\overrightarrow{OM}=-2\vec{i}+5\vec{j}</span>. Write
+the coordinates of <span class="math inline">M</span>. Then find point
+<span class="math inline">N</span> such that <span
+class="math inline">\overrightarrow{AN}=(4;-5)</span> with <span
+class="math inline">A(-1;2)</span>. <em>(Viết tọa độ của <span
+class="math inline">M</span>; tìm điểm <span
+class="math inline">N</span>.)</em></p>
+<p><strong>Question 4.</strong> Find the magnitude of <span
+class="math inline">\vec{a}=(-6;8)</span>, the distance between <span
+class="math inline">A(-3;1)</span> and <span
+class="math inline">B(1;4)</span>, the midpoint of <span
+class="math inline">AB</span> with <span
+class="math inline">A(-2;7)</span> and <span
+class="math inline">B(6;-1)</span>, and the centroid of triangle <span
+class="math inline">ABC</span> with <span
+class="math inline">A(0;3)</span>, <span
+class="math inline">B(6;0)</span>, <span
+class="math inline">C(3;9)</span>. <em>(Tính độ dài vectơ, khoảng cách,
+trung điểm và trọng tâm.)</em></p>
+<p><strong>Question 5.</strong> a) Find <span
+class="math inline">m</span> so that <span
+class="math inline">\vec{a}=(m;6)</span> and <span
+class="math inline">\vec{b}=(2;-3)</span> are collinear. b) Are the
+points <span class="math inline">(1;2)</span>, <span
+class="math inline">(3;6)</span>, <span
+class="math inline">(5;10)</span> collinear? c) Express <span
+class="math inline">\vec{c}=(7;0)</span> in terms of <span
+class="math inline">\vec{a}=(1;2)</span> and <span
+class="math inline">\vec{b}=(3;-1)</span>. <em>(Tìm <span
+class="math inline">m</span>; xét thẳng hàng; phân tích vectơ.)</em></p>
+<p><strong>Question 6.</strong> A boat moves by <span
+class="math inline">(3;4)</span> km, then by <span
+class="math inline">(-1;2)</span> km. Find the total displacement and
+the distance from the start to the finish. Compare it with the distance
+travelled. <em>(Tìm dịch chuyển tổng, khoảng cách đầu–cuối và so sánh
+với quãng đường đi.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Cho <span class="math inline">A(2;-3)</span>, <span
+class="math inline">B(-1;5)</span>. Tọa độ của <span
+class="math inline">\overrightarrow{AB}</span> là: A. <span
+class="math inline">(3;-8)</span> B. <span
+class="math inline">(-3;8)</span> C. <span
+class="math inline">(1;2)</span> D. <span
+class="math inline">(-3;-8)</span>. 2. Cho <span
+class="math inline">\vec{a}=(3;-2)</span>, <span
+class="math inline">\vec{b}=(-4;5)</span>. Tọa độ của <span
+class="math inline">\vec{a}+\vec{b}</span> là: A. <span
+class="math inline">(-1;3)</span> B. <span
+class="math inline">(7;-7)</span> C. <span
+class="math inline">(-1;-7)</span> D. <span
+class="math inline">(1;3)</span>. 3. Complete the sentence: “To find
+<span class="math inline">\overrightarrow{AB}</span>, subtract the
+coordinates of the ………… point from the coordinates of the end point.”
+<em>(Điền từ tiếng Anh còn thiếu: start.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Độ dài của vectơ <span
+class="math inline">\vec{a}=(-6;8)</span> bằng: A. <span
+class="math inline">2</span> B. <span class="math inline">14</span> C.
+<span class="math inline">10</span> D. <span
+class="math inline">100</span>. 2. Giá trị của <span
+class="math inline">m</span> để <span
+class="math inline">\vec{a}=(m;6)</span> và <span
+class="math inline">\vec{b}=(2;-3)</span> cùng phương là: A. <span
+class="math inline">4</span> B. <span class="math inline">-1</span> C.
+<span class="math inline">1</span> D. <span
+class="math inline">-4</span>. 3. Write in English one sentence saying
+that points <span class="math inline">(1;2)</span>, <span
+class="math inline">(3;6)</span> and <span
+class="math inline">(5;10)</span> are collinear. <em>(Viết một câu tiếng
+Anh về ba điểm thẳng hàng.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: <span
+class="math inline">\overrightarrow{AB}=(-3;8)</span>; <span
+class="math inline">\overrightarrow{BA}=(3;-8)=-\overrightarrow{AB}</span>.
+- Question 2: <span
+class="math inline">3\vec{a}-2\vec{b}=(6+2;\,-9-8)=(8;-17)</span>; <span
+class="math inline">\vec{x}=2\vec{b}-\vec{a}=(-2-2;\,8+3)=(-4;11)</span>,
+kiểm tra <span
+class="math inline">\vec{x}+\vec{a}=(-2;8)=2\vec{b}</span>. - Question
+3: <span class="math inline">M(-2;5)</span>; <span
+class="math inline">N(-1+4;\,2-5)=(3;-3)</span>. - Question 4: <span
+class="math inline">\lvert\vec{a}\rvert=\sqrt{36+64}=10</span>; <span
+class="math inline">\overrightarrow{AB}=(4;3)</span> nên <span
+class="math inline">AB=5</span>; trung điểm <span
+class="math inline">(2;3)</span>; trọng tâm <span
+class="math inline">(3;4)</span>. - Question 5: a) <span
+class="math inline">-3m-12=0</span> nên <span
+class="math inline">m=-4</span>. b) Có, vì <span
+class="math inline">\overrightarrow{AB}=(2;4)</span>, <span
+class="math inline">\overrightarrow{AC}=(4;8)=2\overrightarrow{AB}</span>
+nên hai vectơ cùng phương. c) Giải hệ <span
+class="math inline">x+3y=7</span>, <span
+class="math inline">2x-y=0</span> được <span
+class="math inline">x=1</span>, <span class="math inline">y=2</span>,
+vậy <span class="math inline">\vec{c}=\vec{a}+2\vec{b}</span>. -
+Question 6: Dịch chuyển tổng <span class="math inline">(2;6)</span> km;
+khoảng cách đầu–cuối <span
+class="math inline">\sqrt{40}=2\sqrt{10}\approx
+6{,}32\,\mathrm{km}</span>; quãng đường đi <span
+class="math inline">5+\sqrt{5}\approx 7{,}24\,\mathrm{km}</span>, dài
+hơn độ dài dịch chuyển.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-A; 3: start. Tiết
+2: 1-C; 2-D; 3: một câu đúng bất kì, chẳng hạn “The three points are
+collinear.”</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu phiếu học tập chấm theo ý:
+viết đúng tọa độ, tính đúng từng thành phần kèm dấu, kết luận đúng kèm
+đơn vị khi bài toán thực tiễn. Lỗi chính tả, phát âm tiếng Anh nhỏ không
+trừ điểm toán; chỉ ghi nhận ở cột ngôn ngữ của rubric. HS viết đáp án
+bằng tiếng Việt vẫn được điểm toán đầy đủ nếu tính toán đúng, phần thuật
+ngữ tiếng Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Tọa độ, phép toán, độ dài, trung điểm, trọng tâm, cùng phương và
+phân tích vectơ đều đúng, có kiểm tra lại</td>
+<td>Đúng phần lớn, còn một lỗi dấu hoặc quên rút gọn căn</td>
+<td>Trừ ngược tọa độ, tính độ dài bằng tổng hai tọa độ, hoặc kết luận
+cùng phương từ một thành phần</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm chứng điểm và vectơ bằng GeoGebra, không chia sẻ thông tin
+cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở GeoGebra, nhập <span
+class="math inline">A=(-2,3)</span> và <span
+class="math inline">B=(4,-1)</span> vào thanh nhập lệnh (phần mềm dùng
+dấu phẩy thập phân và dấu phẩy ngăn cách tọa độ), tạo vectơ qua hai điểm
+rồi cho HS dự đoán tọa độ trước khi hiện nhãn; kéo điểm <span
+class="math inline">B</span> để HS quan sát tọa độ vectơ luôn bằng hiệu
+tọa độ điểm cuối trừ điểm đầu. Chỉ GV thao tác trên máy chiếu hoặc HS
+thao tác trên thiết bị của trường; không cần tài khoản, không nhập thông
+tin cá nhân. Nếu không có thiết bị, thay bằng vẽ trên giấy kẻ ô.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 10, tập 1,
+bộ Kết nối tri thức với cuộc sống, Chương IV. Vectơ, Bài 10. Vectơ trong
+mặt phẳng tọa độ. - Công văn 5512/BGDĐT-GDTrH về xây dựng kế hoạch bài
+dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về khung năng lực số của
+người học. - Chương trình giáo dục phổ thông môn Toán (yêu cầu cần đạt
+về tọa độ của vectơ, phép toán vectơ theo tọa độ, độ dài vectơ, điều
+kiện hai vectơ cùng phương).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai10-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai10-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=10">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 10 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

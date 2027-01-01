@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 9. Tích của một vectơ với một số — KHBD song ngữ Mức 2 Toán 10</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 10 Bài 9. Tích của một vectơ với một số (Scalar Multiplication of a Vector): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=10">Danh mục KHBD song ngữ</a> · Toán 10</p>
+<h1>Bài 9. Tích của một vectơ với một số</h1>
+<p class="en">Lesson 9. Scalar Multiplication of a Vector — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai09-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai09-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=10">← Các bài Toán 10</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 9. TÍCH CỦA MỘT VECTƠ VỚI MỘT SỐ</strong> <em>(Lesson 9.
+Scalar Multiplication of a Vector)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+10 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 10,
+tập 1), Chương IV. Vectơ. Theo Phụ lục IV Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — định nghĩa tích của một
+vectơ với một số, tính chất của phép nhân vectơ với một số, rút gọn biểu
+thức, điều kiện để hai vectơ cùng phương, ba điểm thẳng hàng. Tiết 2 —
+phân tích một vectơ theo hai vectơ không cùng phương, trung điểm, trọng
+tâm, điểm chia đoạn thẳng, chứng minh song song và ứng dụng thực
+tiễn.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nhận biết tích <span
+class="math inline">k\overrightarrow{a}</span> của vectơ <span
+class="math inline">\overrightarrow{a}</span> với số thực <span
+class="math inline">k</span>: cùng hướng khi <span
+class="math inline">k&gt;0</span>, ngược hướng khi <span
+class="math inline">k&lt;0</span>, độ dài <span
+class="math inline">\left|k\overrightarrow{a}\right|=\left|k\right|\cdot\left|\overrightarrow{a}\right|</span>,
+bằng <span class="math inline">\overrightarrow{0}</span> khi <span
+class="math inline">k=0</span> hoặc <span
+class="math inline">\overrightarrow{a}=\overrightarrow{0}</span>; • Vận
+dụng tính chất <span
+class="math inline">k\left(l\overrightarrow{a}\right)=\left(kl\right)\overrightarrow{a}</span>,
+<span
+class="math inline">k\left(\overrightarrow{a}+\overrightarrow{b}\right)=k\overrightarrow{a}+k\overrightarrow{b}</span>,
+<span
+class="math inline">\left(k+l\right)\overrightarrow{a}=k\overrightarrow{a}+l\overrightarrow{a}</span>
+để rút gọn biểu thức và tìm vectơ thỏa mãn đẳng thức; • Nhận biết điều
+kiện cùng phương: <span
+class="math inline">\overrightarrow{b}\ne\overrightarrow{0}</span> thì
+<span class="math inline">\overrightarrow{a}</span> cùng phương với
+<span class="math inline">\overrightarrow{b}</span> khi và chỉ khi tồn
+tại số <span class="math inline">k</span> sao cho <span
+class="math inline">\overrightarrow{a}=k\overrightarrow{b}</span>; dùng
+điều kiện này xét ba điểm thẳng hàng, hai đường thẳng song song, tìm
+tham số; • Phân tích một vectơ theo hai vectơ không cùng phương một cách
+duy nhất và đồng nhất hệ số; • Vận dụng công thức trung điểm, trọng tâm,
+điểm chia đoạn thẳng <span
+class="math inline">\overrightarrow{OM}=\dfrac{n\overrightarrow{OA}+m\overrightarrow{OB}}{m+n}</span>
+khi <span class="math inline">\dfrac{AM}{MB}=\dfrac{m}{n}</span>.</td>
+<td>• Recognise the scalar multiple <span
+class="math inline">k\overrightarrow{a}</span>: same direction for <span
+class="math inline">k&gt;0</span>, opposite direction for <span
+class="math inline">k&lt;0</span>, magnitude <span
+class="math inline">\left|k\overrightarrow{a}\right|=\left|k\right|\cdot\left|\overrightarrow{a}\right|</span>;
+• Use the properties of scalar multiplication to simplify expressions
+and solve vector equations; • Recognise the collinearity condition <span
+class="math inline">\overrightarrow{a}=k\overrightarrow{b}</span> and
+use it for collinear points, parallel lines and parameters; • Express a
+vector uniquely as a combination of two non-collinear vectors and equate
+coefficients; • Use midpoint, centroid and section formulas.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: giải thích vai trò của dấu hệ số đối
+với hướng và của giá trị tuyệt đối đối với độ dài; giải thích vì sao
+đồng nhất hệ số chỉ đúng khi hai vectơ gốc không cùng phương; • Mô hình
+hóa toán học: biểu diễn độ dịch chuyển sau thời gian <span
+class="math inline">t</span> của chuyển động thẳng đều bằng <span
+class="math inline">t\overrightarrow{v}</span>, lực bội của một lực gốc
+bằng tích của vectơ với một số; • Giải quyết vấn đề toán học: chọn hai
+vectơ gốc không cùng phương, phân tích các vectơ cần xét theo cùng hai
+vectơ gốc rồi so sánh hệ số để kết luận cùng phương, song song, thẳng
+hàng; • Giao tiếp toán học: trình bày ngắn gọn bằng tiếng Việt, kèm
+thuật ngữ và mẫu câu tiếng Anh như “Since <span
+class="math inline">\overrightarrow{MN}=\dfrac{1}{3}\overrightarrow{BC}</span>,
+the lines <span class="math inline">MN</span> and <span
+class="math inline">BC</span> are parallel.”; • Sử dụng công cụ, phương
+tiện học toán: dùng thước, phần mềm hình học động để vẽ các bội của một
+vectơ và kiểm chứng tỉ lệ độ dài.</td>
+<td>• Mathematical thinking and reasoning: explain the sign of the
+scalar, the absolute value in magnitudes, and why equating coefficients
+needs non-collinear base vectors; • Mathematical modelling: represent
+displacement in uniform motion and multiples of a force; • Problem
+solving: express vectors in terms of two non-collinear base vectors and
+compare coefficients; • Mathematical communication: explain briefly in
+Vietnamese with English terms and sentence frames; • Using mathematical
+tools: draw scalar multiples with a ruler or dynamic geometry
+software.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự
+kiểm tra bằng exit ticket; • Giao tiếp và hợp tác: thảo luận theo cặp,
+phân công người vẽ hình, người biến đổi hệ số, người đọc đề tiếng Anh và
+người trình bày; • Giải quyết vấn đề và sáng tạo: tự đặt một bài toán
+tìm tham số để hai vectơ cùng phương và giải bài của bạn cùng cặp.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term
+cards, check learning with exit tickets; • Communication and
+collaboration: work in pairs with clear roles — drawer, coefficient
+checker, reader, presenter; • Problem solving and creativity: create and
+solve your own parameter problem.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi nhận dấu hệ số như kết quả biến đổi thực tế, không
+đổi dấu để kết quả “đẹp” hơn; • Trách nhiệm: hoàn thành phiếu học tập,
+nộp exit ticket đúng thời gian, kiểm tra lại vectơ khác <span
+class="math inline">\overrightarrow{0}</span> khi kết luận cùng phương;
+• Chăm chỉ: luyện đọc thuật ngữ và mẫu câu tiếng Anh trong giờ và ở
+nhà.</td>
+<td>• Honesty: keep the sign of a scalar as calculated; •
+Responsibility: finish the worksheet, hand in exit tickets on time,
+check non-zero vectors before concluding collinearity; • Diligence:
+practise the English terms and sentence frames.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: scalar, scalar
+multiplication, same direction, opposite direction, magnitude,
+collinear, non-collinear, express a vector, midpoint, centroid. Mẫu câu:
+“The vector <span class="math inline">k\overrightarrow{a}</span> has the
+same direction as <span class="math inline">\overrightarrow{a}</span>
+when <span class="math inline">k&gt;0</span>.”; “Its magnitude is <span
+class="math inline">\left|k\right|\cdot\left|\overrightarrow{a}\right|</span>.”;
+“The two vectors are collinear because <span
+class="math inline">\overrightarrow{u}=k\overrightarrow{v}</span>.”;
+“Express <span class="math inline">\overrightarrow{MN}</span> in terms
+of <span class="math inline">\overrightarrow{AB}</span> and <span
+class="math inline">\overrightarrow{AC}</span>.”</td>
+<td>Students read, write and use 10 key terms: scalar, scalar
+multiplication, same direction, opposite direction, magnitude,
+collinear, non-collinear, express a vector, midpoint, centroid, and use
+the sentence frames listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng phần mềm hình học động để
+thay đổi hệ số <span class="math inline">k</span> và quan sát hướng, độ
+dài của <span class="math inline">k\overrightarrow{a}</span>, kiểm chứng
+điều kiện cùng phương; • Giao tiếp và hợp tác trong môi trường số: nộp
+ảnh chụp phiếu học tập qua kênh lớp học nếu nhà trường tổ chức, không
+đăng thông tin cá nhân; • An toàn: không chia sẻ họ tên đầy đủ, số điện
+thoại, địa chỉ, ảnh cá nhân lên các trang công cộng; chỉ dùng tài khoản
+học tập do nhà trường cấp. GV không thu thập dữ liệu cá nhân của HS
+trong bài học này; HS làm bài trên giấy vẫn đạt mục tiêu toán và ngôn
+ngữ, phần năng lực số ghi “chưa quan sát được”.</td>
+<td>• Information and data literacy: vary the scalar <span
+class="math inline">k</span> in dynamic geometry software and observe
+direction and magnitude; • Digital communication and collaboration:
+submit a photo of the worksheet only through the class channel, with no
+personal information; • Safety: do not share full names, phone numbers,
+addresses or personal photos on public sites. No personal data is
+collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 10 tập 1
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, hình các bội của một vectơ, hình tam giác có
+trung tuyến và trọng tâm; phiếu học tập song ngữ in sẵn (Phụ lục 2) và
+exit ticket của hai tiết; thước thẳng, êke; máy chiếu, máy tính và máy
+tính cầm tay dự phòng; đồng hồ bấm giờ hiển thị trên màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), thước thẳng, êke, phiếu học tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu một hình động: thanh trượt thay đổi hệ số <span
+class="math inline">k</span> để HS quan sát vectơ <span
+class="math inline">k\overrightarrow{a}</span> kéo dài, thu ngắn, đổi
+hướng khi <span class="math inline">k</span> đổi dấu và trở thành
+vectơ-không khi <span class="math inline">k=0</span>. HS không cần tài
+khoản cá nhân, không đăng nhập trang lạ, không gửi dữ liệu cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV vẽ các bội của một vectơ trên giấy kẻ ô và viết
+Terminology Box lên bảng theo đúng cột phải của các bảng tổ chức thực
+hiện; phiếu học tập và exit ticket vẫn dùng bản giấy như bình
+thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS vẽ hình và lập
+luận tiếng Việt, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm
+tiếng Anh nhỏ không làm mất điểm toán; điều quan trọng là xét đúng dấu
+hệ số, giá trị tuyệt đối khi tính độ dài và điều kiện không cùng phương
+khi đồng nhất hệ số.</p>
+<figure>
+<img alt="Hình 1. Các bội của một vectơ: cùng hướng, ngược hướng (Scalar multiples of a vector)" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA1AAAAG9CAIAAACUPAATAAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR42u3de3BV9YEH8HMjYDRIKawx2DpkilkRAcvGHUCiIUtAsd0iRdglCKZufTAlUsdxreJowgJFBVyU18iiW99ifVTsMANZklSCyOxaQaiiooGAjUTCI6SCXMn+cTt3swFjhDxPPp8/mN+999yb3N85ypfveUVqa2sDAADCK8EUAAAIfAAACHwAAAh8AAAIfAAACHwAAAh8AAAIfAAAAh8AAAIfAAACHwAAAh8AAAIfAAACHwAAAh8AgMAHAIDABwCAwAcAgMAHAIDABwCAwAcAgMAHAIDABwAg8AEAcEoKCgoikUhBQYHABwBA84rU1taaBQCAJldSUjJ8+PAgCFo9bmn4AACaRWZmZjz5CXwAAOGUn58f/7MV2aULANCcYSsSiWW++++/X+ADAAih+JF8xcXF8Z28LcwuXQCAZpSZmRkLfMOHD2+tg/kEPgCA5lVUVNS6mU/gAwBo0czX8pdidgwfABB+X375ZUJCQqdOnb5xyf79+2/btq0FfqXx48evXLlS4AMAOC2vv/76008/XVRUVFlZGYlEvve9740YMeLOO+/s16/f172lpKQkNze3rKzs9H96ampqbm5u/GFxcXFxcXFs3MIn7Qp8AEAIVVRUTJw4MR6w6urSpcvdd999zz33dOnSpcV+n/i5usOHDy8qKmrh2RD4AICw2b17d0ZGxs6dOxtY5tprr33llVc6QtoLnLQBAIRMbW1tbm7uzp07s7Oz16xZs2vXrsrKyqKiojlz5nTr1i2+2Kuvvvr444+3zK/Uumkv0PABACGzaNGivLy8WbNmzZgxo95Le/bsmTRpUvzCKF27di0vL+/evXuz/j5ZWVnFxcWtmPYEPgAgVI4fP967d+8hQ4a8+OKLJ12goqKiX79++/fvjz18+umnJ02a1Hy/T1u4zUZgly4AECYlJSWVlZULFy78ugVSUlLuvffe+MPmvgJLfn5+7M9WTHsCHwAQKmvWrPnZz352/vnnN7BMRkZGfHz48OFm/X1ipwm35BVYTqqTLQMACI3rrruu4bQXBEH//v0jkb8e1da7d+/m+2Vid9SI7dIV+AAAmkZ6evo3LnPs2LH4OQx9+vRpkp9bW1tbXl6+Y8eO5OTkSy65JPZTDhw4EATBkCFDWn1anLQBAHQs//M//3PZZZcFQXDOOef8+c9/TkpKOp1Pq6ysXLx48ZIlS3r27HnppZfu3Lnzq6++WrVq1eTJk9euXRsEwa5duy644ILW/coaPgCgY9m8eXNsMHHixNNMey+88MItt9zSuXPnxx57bOzYsbEn58+f/4tf/GLjxo1BEPTt27fV016g4QMAOprhw4eXlJR06dJl8+bNffv2PbUPOX78+LRp05YuXZqamlpYWFh31/Dx48e7d+9eXV0dBEFeXt4jjzzS6l/ZWboAQAeyY8eOP/zhD0EQ3Hvvvaec9mpra2+++ealS5cmJSW99tpr9Q4ETEhIiN/SY+TIkW3hWwt8AEAHMmfOnNra2v79+991112n/CF33333ihUrgiBYuHDhgAED6r169OjRTz/9NAiCTp06te7l9+Ls0gUAOooNGzZkZGT07Nlz48aNp3x+7po1a66++ura2trLLrts06ZNkUik3gLbt2+PdYfDhg1bv359W/jiGj4AoEOIRqNTp04988wzf/e7351y2jt48OCUKVNifdn8+fNPTHtBELzxxhuxwYgRI9rId3eWLgDQIUyfPn3r1q3PPffc5ZdffsofsmDBgs8++ywIgvT09CuvvPKky6xcuTI2aAuXXI6xSxcACL8lS5ZMmzZt+fLl//Iv/3LKH1JVVZWamho7/fY3v/nNlClTTlzm888/79WrVzQaPfPMMw8cOJCYmNgWvr5dugBAyBUWFk6fPn3hwoWnk/aCIHj++edjaS8xMXHcuHFflyyj0WgQBEOHDm0jaU/gAwBC7q233ho7duy//du/5eXlneZHvfzyy7HBiBEjTnrF5n379s2fPz82zsrKajuTIPABAKH17rvvjh49+vbbb//Vr351mh915MiRkpKS2Dg7O/uky8ydO/fQoUOxcRu5IIvABwCE2UcffTRq1Kjc3NyZM2c2vNjcuXO/8dN2794d21cbBEFaWtqJC2zatGnt2rUpKSlBEHTp0mXw4MECHwBAM9q9e3d2dvaYMWMWLFjQwGI1NTU5OTnDhg37xg8sLy+Pj3v06FHv1aqqqhtuuGHOnDkVFRVBEAwaNCh2AF91dfXq1atbfTZclgUACJvKysrs7OzevXtPnz59+/btJ13myy+//Pjjj+fMmXP48OErrrjiGz8zfre0IAg+/PDDoUOHxh9+8cUXkyZNmjFjxoEDB2LPxOq9mpqasWPHFhQUCHwAAE3p4MGDV1111fbt27dv396vX79vXP7hhx9uzMempaUlJCQcP348CIIFCxb89Kc/7dq1ayz8jR8//sc//vH111//r//6r7GFL7744v37948ZM+amm25qTH3Y3OzSBQDC4y9/+cuPfvSjP/7xj41cPjEx8aSX0ztRt27dbrzxxth48+bNAwYMmDJlyqBBgy666KKRI0fOmjUrCILY/twgCGbPnp2WljZu3LjJkye3hWkR+ACA8Jg6dWppaWnjlx8/fvyJB+R9nQceeOCaa66JjcvKyp566qmampqXXnrpoYceij2Znp4eGxw6dGjevHnTp09vI9PiThsAAN/Cpk2btmzZEolE0tLShg4d2rlz5/hL0Wi0qKioqqoqKysrOTm57fzOAh8AQMjZpQsAIPABACDwAQAg8AEAIPABACDwAQDt17vvvhuJRCKRyKJFi8yGwAcAhDPwxQZ5eXnf6vLICHwAQPvQvXv3+DgjI6OystKcCHwAQKhcc801t912W/xhcnKynq9luNMGANByotHo6NGjCwsL488888wzOTk5ZkbgAwDCnPmys7OfffbZc8891+QIfABAaDNfEAQFBQVjx44dMGCA+RH4AICQZL5ly5bl5eXVez4lJWXq1KkXXnhhEATdu3cfNWpUp06dTJfABwC0V2VlZWPGjNmyZcvXLZCdnf3qq68mJSWZK4EPAGivotHoypUrH3jgga+LfYcPHxb4TpPLsgAAralTp069e/e+5JJLTvpqSkqKtNcEk2wKAIBWUVNT88QTT8yePbuiouLr0l4De3tpPLt0AYCWVlpaunjx4ueee67hxT755JPU1FTTdfo0fABAC2m40svOzu7du/eKFStiD5955hlpr6lo+ACAZtdApRe7DsvUqVPPPvvsrl27xp8sLy93QZamYh4BgObyjZVefn7+4MGDY8Hu2Wefjb/029/+VtoT+ACANq0xlV69e6m9/vrr8fGwYcPMocAHALRF36rSq6eoqCg2mDhxopkU+ACANucUKr26Kisr4xnxxz/+sfkU+ACAtuJ0Kr26Pvjgg/h4wIABJlbgAwBa32lWevXs3Lmz7ttNr8AHALSapqr0GtD4mIjABwA0paat9BD4AIC2ogUqvXrKysrcY0PgAwBaQktWek7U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">
+<figcaption>
+Hình 1. Các bội của một vectơ: cùng hướng, ngược hướng (Scalar multiples
+of a vector)
+</figcaption>
+</figure>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Lực gấp đôi, lực ngược chiều</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Định nghĩa và tính chất của <span
+class="math inline">k\overrightarrow{a}</span>; 2B. Điều kiện cùng
+phương, thẳng hàng</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Hướng, độ dài của <span
+class="math inline">k\overrightarrow{a}</span>, rút gọn, tìm tham
+số</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Độ dịch chuyển chuyển động thẳng đều, exit ticket, giao bài về
+nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Đường trung bình và hệ số một phần hai</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Phân tích vectơ theo hai vectơ không cùng phương; 2B. Trung
+điểm, trọng tâm, điểm chia đoạn</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Phân tích vectơ, chứng minh song song</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Thiết kế điểm chia đoạn, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3 id="tiết-1-period-1-định-nghĩa-tính-chất-điều-kiện-cùng-phương">TIẾT
+1 (Period 1): Định nghĩa — tính chất — điều kiện cùng phương</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra một đại lượng vectơ có thể
+được phóng to, thu nhỏ hoặc đảo ngược bằng một hệ số; làm quen thuật ngữ
+scalar, scalar multiplication.</p>
+<p><strong>b) Nội dung:</strong> Một lực <span
+class="math inline">\overrightarrow{F}</span> kéo một vật về phía đông.
+Câu hỏi: lực <span class="math inline">3\overrightarrow{F}</span> và lực
+<span class="math inline">-2\overrightarrow{F}</span> khác lực <span
+class="math inline">\overrightarrow{F}</span> ở hướng và độ lớn thế nào?
+HS dự đoán và vẽ ba mũi tên trên cùng một đường thẳng.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp nêu được <span
+class="math inline">3\overrightarrow{F}</span> cùng hướng với <span
+class="math inline">\overrightarrow{F}</span>, độ lớn gấp ba; <span
+class="math inline">-2\overrightarrow{F}</span> ngược hướng với <span
+class="math inline">\overrightarrow{F}</span>, độ lớn gấp đôi.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+tình huống lực, nói tiếng Việt kèm lệnh tiếng Anh: “Compare <span
+class="math inline">3\overrightarrow{F}</span> and <span
+class="math inline">-2\overrightarrow{F}</span> with <span
+class="math inline">\overrightarrow{F}</span>.” <em>ICQs:</em> “Which
+one points in the opposite direction?” (HS trả lời: <span
+class="math inline">-2\overrightarrow{F}</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, vẽ ba mũi tên theo tỉ lệ độ dài; GV đi quanh lớp, gợi ý song
+ngữ: “Check the direction and the magnitude.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét. GV chốt: nhân vectơ với một số dương giữ nguyên
+hướng, nhân với số âm còn đổi hướng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài và thuật ngữ scalar, scalar multiplication, dẫn vào Hoạt động
+2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> scalar /ˈskeɪlə(r)/ — số thực nhân
+với vectơ; scalar multiplication /ˈskeɪlə ˌmʌltɪplɪˈkeɪʃn/ — phép nhân
+vectơ với một số.</p>
+<p><strong>Warm-up:</strong> <span
+class="math inline">3\overrightarrow{F}</span> has the same direction as
+<span class="math inline">\overrightarrow{F}</span> and three times the
+magnitude. <span class="math inline">-2\overrightarrow{F}</span> has the
+opposite direction and twice the magnitude.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa tích của một
+vectơ với một số và các tính chất; rút gọn được biểu thức vectơ; nêu và
+dùng được điều kiện cùng phương, điều kiện ba điểm thẳng hàng.</p>
+<p><strong>b) Nội dung:</strong> 2A. Định nghĩa: <span
+class="math inline">k&gt;0</span> thì <span
+class="math inline">k\overrightarrow{a}</span> cùng hướng với <span
+class="math inline">\overrightarrow{a}</span>; <span
+class="math inline">k&lt;0</span> thì ngược hướng; <span
+class="math inline">\left|k\overrightarrow{a}\right|=\left|k\right|\cdot\left|\overrightarrow{a}\right|</span>;
+<span class="math inline">k=0</span> hoặc <span
+class="math inline">\overrightarrow{a}=\overrightarrow{0}</span> thì
+<span class="math inline">k\overrightarrow{a}=\overrightarrow{0}</span>.
+Tính chất: <span
+class="math inline">k\left(l\overrightarrow{a}\right)=\left(kl\right)\overrightarrow{a}</span>,
+<span
+class="math inline">k\left(\overrightarrow{a}+\overrightarrow{b}\right)=k\overrightarrow{a}+k\overrightarrow{b}</span>,
+<span
+class="math inline">\left(k+l\right)\overrightarrow{a}=k\overrightarrow{a}+l\overrightarrow{a}</span>,
+<span class="math inline">1\overrightarrow{a}=\overrightarrow{a}</span>,
+<span
+class="math inline">\left(-1\right)\overrightarrow{a}=-\overrightarrow{a}</span>.
+Ví dụ: <span
+class="math inline">\left|\overrightarrow{a}\right|=5</span> thì <span
+class="math inline">-\dfrac{3}{2}\overrightarrow{a}</span> ngược hướng
+với <span class="math inline">\overrightarrow{a}</span>, độ dài <span
+class="math inline">7{,}5</span>; rút gọn <span
+class="math inline">4\left(\overrightarrow{a}+\overrightarrow{b}\right)-2\left(3\overrightarrow{a}-\overrightarrow{b}\right)=-2\overrightarrow{a}+6\overrightarrow{b}</span>.
+2B. Điều kiện cùng phương: <span
+class="math inline">\overrightarrow{b}\ne\overrightarrow{0}</span> thì
+<span class="math inline">\overrightarrow{a}</span> cùng phương với
+<span class="math inline">\overrightarrow{b}</span> khi và chỉ khi <span
+class="math inline">\overrightarrow{a}=k\overrightarrow{b}</span> với
+một số <span class="math inline">k</span> nào đó; dấu của <span
+class="math inline">k</span> cho biết cùng hướng hay ngược hướng. Ba
+điểm phân biệt <span class="math inline">A</span>, <span
+class="math inline">B</span>, <span class="math inline">C</span> thẳng
+hàng khi và chỉ khi <span
+class="math inline">\overrightarrow{AB}=k\overrightarrow{AC}</span> với
+<span class="math inline">k\ne 0</span>. Ví dụ tìm tham số: <span
+class="math inline">\overrightarrow{u}=\left(m+1\right)\overrightarrow{a}-2\overrightarrow{b}</span>,
+<span
+class="math inline">\overrightarrow{v}=3\overrightarrow{a}-6\overrightarrow{b}</span>
+với <span class="math inline">\overrightarrow{a}</span>, <span
+class="math inline">\overrightarrow{b}</span> không cùng phương, hai
+vectơ cùng phương khi <span class="math inline">m=0</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa và tính chất song ngữ
+vào vở; xét đúng hướng, độ dài của <span
+class="math inline">-\dfrac{3}{2}\overrightarrow{a}</span>; rút gọn đúng
+biểu thức ví dụ; tìm đúng <span class="math inline">m=0</span> và kết
+luận hai vectơ cùng hướng.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ
+cặp: “State the direction and magnitude of <span
+class="math inline">-\dfrac{3}{2}\overrightarrow{a}</span> when <span
+class="math inline">\left|\overrightarrow{a}\right|=5</span>.”
+<em>ICQs:</em> “Is the magnitude negative?” (HS: không, độ dài không âm
+nên phải lấy giá trị tuyệt đối của hệ số.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm ví dụ
+hướng, độ dài và rút gọn biểu thức trong 5 phút, chú ý đổi dấu mọi số
+hạng khi phá ngoặc với hệ số âm; GV chốt không được chia hai vế cho một
+vectơ. Sau đó GV giảng 2B trong 5 phút, HS tự lập tỉ lệ hệ số để tìm
+<span class="math inline">m</span>, kiểm tra <span
+class="math inline">\overrightarrow{v}\ne\overrightarrow{0}</span> và
+dấu của hệ số tỉ lệ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why must both pairs of
+coefficients be in the same ratio?” GV chốt lỗi thường gặp: quên giá trị
+tuyệt đối khi tính độ dài; nhầm hướng khi hệ số âm; kết luận cùng phương
+mà không chỉ ra hệ số <span class="math inline">k</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+định nghĩa, tính chất và điều kiện cùng phương; HS đọc đồng thanh thuật
+ngữ collinear, magnitude và mẫu câu “The two vectors are collinear
+because <span
+class="math inline">\overrightarrow{u}=k\overrightarrow{v}</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> collinear /kəˈlɪniə(r)/ — cùng
+phương; magnitude /ˈmæɡnɪtjuːd/ — độ dài.</p>
+<p><strong>Definition:</strong> <span
+class="math inline">k\overrightarrow{a}</span> has the same direction as
+<span class="math inline">\overrightarrow{a}</span> if <span
+class="math inline">k&gt;0</span>, the opposite direction if <span
+class="math inline">k&lt;0</span>, and magnitude <span
+class="math inline">\left|k\overrightarrow{a}\right|=\left|k\right|\cdot\left|\overrightarrow{a}\right|</span>.
+If <span class="math inline">k=0</span> or <span
+class="math inline">\overrightarrow{a}=\overrightarrow{0}</span>, then
+<span
+class="math inline">k\overrightarrow{a}=\overrightarrow{0}</span>.</p>
+<p><strong>Properties:</strong> <span
+class="math inline">k\left(l\overrightarrow{a}\right)=\left(kl\right)\overrightarrow{a}</span>;
+<span
+class="math inline">k\left(\overrightarrow{a}+\overrightarrow{b}\right)=k\overrightarrow{a}+k\overrightarrow{b}</span>;
+<span
+class="math inline">\left(k+l\right)\overrightarrow{a}=k\overrightarrow{a}+l\overrightarrow{a}</span>.</p>
+<p>Example: <span
+class="math inline">4\left(\overrightarrow{a}+\overrightarrow{b}\right)-2\left(3\overrightarrow{a}-\overrightarrow{b}\right)=-2\overrightarrow{a}+6\overrightarrow{b}</span>.</p>
+<p><strong>Collinearity condition:</strong> for <span
+class="math inline">\overrightarrow{b}\ne\overrightarrow{0}</span>,
+<span class="math inline">\overrightarrow{a}</span> is collinear with
+<span class="math inline">\overrightarrow{b}</span> if and only if <span
+class="math inline">\overrightarrow{a}=k\overrightarrow{b}</span> for
+some scalar <span class="math inline">k</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng định nghĩa, tính chất để
+xét hướng, độ dài, rút gọn biểu thức, tìm vectơ thỏa mãn đẳng thức và
+tìm tham số để hai vectơ cùng phương.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập trên slide: a) <span
+class="math inline">\left|\overrightarrow{a}\right|=6</span>, tính <span
+class="math inline">\left|-2\overrightarrow{a}\right|</span> và xét
+hướng của <span class="math inline">-2\overrightarrow{a}</span>; b) rút
+gọn <span
+class="math inline">3\left(\overrightarrow{a}+\overrightarrow{b}\right)-2\overrightarrow{a}</span>
+và tìm <span class="math inline">\overrightarrow{x}</span> thỏa mãn
+<span
+class="math inline">2\overrightarrow{x}-3\overrightarrow{a}=\overrightarrow{a}+4\overrightarrow{b}</span>;
+c) <span class="math inline">\overrightarrow{a}</span>, <span
+class="math inline">\overrightarrow{b}</span> không cùng phương, <span
+class="math inline">\overrightarrow{x}=m\overrightarrow{a}+2\overrightarrow{b}</span>
+và <span
+class="math inline">\overrightarrow{y}=3\overrightarrow{a}+6\overrightarrow{b}</span>
+cùng phương khi <span class="math inline">m</span> bằng bao nhiêu. Câu
+mở rộng cho cặp nhanh: <span class="math inline">M</span> là trung điểm
+của <span class="math inline">AB</span>, viết <span
+class="math inline">\overrightarrow{AM}</span> và <span
+class="math inline">\overrightarrow{MA}</span> theo <span
+class="math inline">\overrightarrow{AB}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Phiếu nháp của mỗi cặp có đáp án kèm lí
+do một dòng: a) độ dài <span class="math inline">12</span>, ngược hướng;
+b) <span
+class="math inline">\overrightarrow{a}+3\overrightarrow{b}</span> và
+<span
+class="math inline">\overrightarrow{x}=2\overrightarrow{a}+2\overrightarrow{b}</span>;
+c) <span class="math inline">m=1</span>; cặp nhanh nêu được <span
+class="math inline">\overrightarrow{AM}=\dfrac{1}{2}\overrightarrow{AB}</span>,
+<span
+class="math inline">\overrightarrow{MA}=-\dfrac{1}{2}\overrightarrow{AB}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “Work in pairs. Check the sign of each scalar.”
+<em>ICQs:</em> “What does a negative scalar do to the direction?” (HS:
+đổi hướng của vectơ.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc chuyển vế như phương trình đại số rồi chia hai vế
+cho hệ số của <span class="math inline">\overrightarrow{x}</span>, và
+xét cả hai cặp hệ số tỉ lệ ở câu c. Cặp xong sớm làm câu mở rộng, chú ý
+dấu khác nhau của <span class="math inline">\overrightarrow{AM}</span>
+và <span class="math inline">\overrightarrow{MA}</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Đại diện hai
+cặp trình bày; lớp đối chiếu đáp án trên slide, sửa lỗi dấu và lỗi giá
+trị tuyệt đối nếu có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống:
+dấu hệ số quyết định hướng, giá trị tuyệt đối quyết định độ dài, tỉ lệ
+cả hai cặp hệ số quyết định cùng phương.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="a">
+<li><p><span
+class="math inline">\left|-2\overrightarrow{a}\right|=2\cdot
+6=12</span>; <span class="math inline">-2\overrightarrow{a}</span> has
+the opposite direction to <span
+class="math inline">\overrightarrow{a}</span>.</p></li>
+<li><p><span
+class="math inline">3\left(\overrightarrow{a}+\overrightarrow{b}\right)-2\overrightarrow{a}=\overrightarrow{a}+3\overrightarrow{b}</span>;
+<span
+class="math inline">2\overrightarrow{x}=4\overrightarrow{a}+4\overrightarrow{b}</span>,
+so <span
+class="math inline">\overrightarrow{x}=2\overrightarrow{a}+2\overrightarrow{b}</span>.</p></li>
+<li><p>The coefficients must be in the same ratio: <span
+class="math inline">\dfrac{m}{3}=\dfrac{2}{6}</span>, so <span
+class="math inline">m=1</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> <span class="math inline">M</span> is the
+midpoint of <span class="math inline">AB</span>: <span
+class="math inline">\overrightarrow{AM}=\dfrac{1}{2}\overrightarrow{AB}</span>
+and <span
+class="math inline">\overrightarrow{MA}=-\dfrac{1}{2}\overrightarrow{AB}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng tích của vectơ với một số
+vào độ dịch chuyển của chuyển động thẳng đều; hoàn thành exit ticket
+Tiết 1; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Một vật chuyển động thẳng đều với vectơ
+vận tốc <span class="math inline">\overrightarrow{v}</span> có độ lớn
+<span class="math inline">5\,\mathrm{m/s}</span> hướng về phía đông.
+Viết vectơ độ dịch chuyển của vật sau <span
+class="math inline">4\,\mathrm{s}</span> theo <span
+class="math inline">\overrightarrow{v}</span>, nêu hướng và độ lớn. Câu
+hỏi thêm: sau bao lâu độ dịch chuyển có độ lớn <span
+class="math inline">35\,\mathrm{m}</span>? Exit ticket 3 câu ở Phụ lục 2
+(phần Tiết 1). Bài về nhà: làm các câu 1–2 của phiếu học tập; học 5
+thuật ngữ đầu trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp viết đúng vectơ độ dịch chuyển
+là <span class="math inline">4\overrightarrow{v}</span>, hướng về phía
+đông, độ lớn <span class="math inline">20\,\mathrm{m}</span>; trả lời
+đúng <span class="math inline">7\,\mathrm{s}</span> cho câu hỏi thêm;
+mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Write the displacement vector after <span
+class="math inline">4</span> seconds.” <em>ICQs:</em> “Which scalar
+multiplies <span class="math inline">\overrightarrow{v}</span>?” (HS: hệ
+số là thời gian <span class="math inline">4</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS tính theo
+cặp, đổi vở kiểm tra chéo; GV nhắc nêu đơn vị mét và hướng đông.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt độ dịch chuyển của chuyển động thẳng đều là tích của vectơ
+vận tốc với thời gian. GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 phân tích vectơ theo hai vectơ
+không cùng phương.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> displacement after <span
+class="math inline">t</span> seconds is <span
+class="math inline">t\overrightarrow{v}</span>. After <span
+class="math inline">4\,\mathrm{s}</span>: <span
+class="math inline">4\overrightarrow{v}</span>, pointing east, with
+magnitude <span class="math inline">4\cdot 5=20\,\mathrm{m}</span>. A
+displacement of <span class="math inline">35\,\mathrm{m}</span> takes
+<span class="math inline">7\,\mathrm{s}</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–2; learn the first 5
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3
+id="tiết-2-period-2-phân-tích-vectơ-trung-điểm-trọng-tâm-điểm-chia-đoạn">TIẾT
+2 (Period 2): Phân tích vectơ — trung điểm, trọng tâm, điểm chia
+đoạn</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra đường trung bình cho một
+đẳng thức vectơ có hệ số và dự đoán cách biểu diễn một vectơ qua các
+vectơ khác; làm quen thuật ngữ express a vector.</p>
+<p><strong>b) Nội dung:</strong> Tam giác <span
+class="math inline">ABC</span> có <span class="math inline">M</span>,
+<span class="math inline">N</span> lần lượt là trung điểm của <span
+class="math inline">AB</span>, <span class="math inline">AC</span>. Câu
+hỏi: <span class="math inline">\overrightarrow{MN}</span> quan hệ thế
+nào với <span class="math inline">\overrightarrow{BC}</span> về hướng và
+độ dài? Viết quan hệ đó bằng một đẳng thức vectơ.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp nêu được <span
+class="math inline">\overrightarrow{MN}</span> cùng hướng với <span
+class="math inline">\overrightarrow{BC}</span>, độ dài bằng một nửa, tức
+là <span
+class="math inline">\overrightarrow{MN}=\dfrac{1}{2}\overrightarrow{BC}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+hình tam giác và đường trung bình, lệnh tiếng Anh: “Express <span
+class="math inline">\overrightarrow{MN}</span> in terms of <span
+class="math inline">\overrightarrow{BC}</span>.” <em>ICQs:</em> “What
+scalar do you expect?” (HS trả lời: hệ số <span
+class="math inline">\dfrac{1}{2}</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, vẽ hình và ghi đẳng thức dự đoán; GV gợi ý song ngữ: “Check
+the direction and the magnitude.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét. GV chốt đẳng thức đường trung bình là một trường hợp
+của phân tích vectơ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ express a vector, non-collinear, dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> express a vector /ɪkˈspres ə
+ˈvektə(r)/ — phân tích, biểu thị một vectơ; non-collinear
+/ˌnɒnkəˈlɪniə(r)/ — không cùng phương.</p>
+<p><strong>Warm-up:</strong> <span class="math inline">M</span>, <span
+class="math inline">N</span> are the midpoints of <span
+class="math inline">AB</span>, <span class="math inline">AC</span>. Then
+<span
+class="math inline">\overrightarrow{MN}=\dfrac{1}{2}\overrightarrow{BC}</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định lí phân tích vectơ
+theo hai vectơ không cùng phương và tính duy nhất; phân tích được một
+vectơ trong tam giác; vận dụng công thức trung điểm, trọng tâm, điểm
+chia đoạn thẳng.</p>
+<p><strong>b) Nội dung:</strong> 2A. Nếu <span
+class="math inline">\overrightarrow{a}</span>, <span
+class="math inline">\overrightarrow{b}</span> không cùng phương thì mọi
+vectơ <span class="math inline">\overrightarrow{x}</span> viết được một
+cách duy nhất dưới dạng <span
+class="math inline">\overrightarrow{x}=h\overrightarrow{a}+k\overrightarrow{b}</span>;
+đồng nhất hệ số chỉ đúng trong điều kiện này. Ví dụ: tam giác <span
+class="math inline">ABC</span>, <span class="math inline">M</span> là
+trung điểm của <span class="math inline">AB</span>, <span
+class="math inline">N</span> trên cạnh <span
+class="math inline">BC</span> với <span
+class="math inline">BN=\dfrac{1}{3}BC</span>, phân tích <span
+class="math inline">\overrightarrow{MN}</span> theo <span
+class="math inline">\overrightarrow{AB}</span>, <span
+class="math inline">\overrightarrow{AC}</span> được <span
+class="math inline">\overrightarrow{MN}=\dfrac{1}{6}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}</span>.
+2B. Trung điểm: <span
+class="math inline">\overrightarrow{MA}+\overrightarrow{MB}=2\overrightarrow{MI}</span>;
+trọng tâm: <span
+class="math inline">\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}=3\overrightarrow{MG}</span>,
+<span
+class="math inline">\overrightarrow{AG}=\dfrac{2}{3}\overrightarrow{AM}</span>
+với <span class="math inline">M</span> là trung điểm của <span
+class="math inline">BC</span>; điểm chia đoạn: <span
+class="math inline">\dfrac{AM}{MB}=\dfrac{m}{n}</span> thì <span
+class="math inline">\overrightarrow{OM}=\dfrac{n\overrightarrow{OA}+m\overrightarrow{OB}}{m+n}</span>,
+hệ số đặt chéo nhau. Ví dụ <span class="math inline">AM=3MB</span> cho
+<span
+class="math inline">\overrightarrow{OM}=\dfrac{1}{4}\overrightarrow{OA}+\dfrac{3}{4}\overrightarrow{OB}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định lí và các công thức song
+ngữ; phân tích đúng <span
+class="math inline">\overrightarrow{MN}=\dfrac{1}{6}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}</span>;
+viết đúng công thức điểm chia đoạn cho ví dụ và giải thích vì sao hệ số
+chéo nhau.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định lí tiếng Anh trên slide; giao nhiệm vụ cặp:
+“Express <span class="math inline">\overrightarrow{MN}</span> in terms
+of <span class="math inline">\overrightarrow{AB}</span> and <span
+class="math inline">\overrightarrow{AC}</span>.” <em>ICQs:</em> “Are
+<span class="math inline">\overrightarrow{AB}</span> and <span
+class="math inline">\overrightarrow{AC}</span> collinear?” (HS: không
+cùng phương nên phân tích được và duy nhất.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS phân tích
+ví dụ 2A trong 5 phút theo các bước: <span
+class="math inline">\overrightarrow{MN}=\overrightarrow{AN}-\overrightarrow{AM}</span>,
+thay <span class="math inline">\overrightarrow{AM}</span> và <span
+class="math inline">\overrightarrow{AN}</span> bằng bội của hai vectơ
+gốc, gom hệ số; GV chốt tính duy nhất và điều kiện đồng nhất hệ số. Sau
+đó GV giảng 2B trong 5 phút, HS tự kiểm tra công thức điểm chia đoạn
+bằng trường hợp <span class="math inline">M</span> trùng <span
+class="math inline">A</span> và trường hợp trung điểm.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why are the coefficients
+swapped in the section formula?” GV chốt lỗi thường gặp: đồng nhất hệ số
+khi hai vectơ gốc cùng phương; đảo hệ số điểm chia đoạn; nhầm <span
+class="math inline">\overrightarrow{AG}=\dfrac{2}{3}\overrightarrow{AM}</span>
+với <span class="math inline">\overrightarrow{GA}</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+định lí phân tích và ba công thức trung điểm, trọng tâm, điểm chia đoạn;
+HS đọc đồng thanh thuật ngữ midpoint, centroid và mẫu câu “Express <span
+class="math inline">\overrightarrow{MN}</span> in terms of <span
+class="math inline">\overrightarrow{AB}</span> and <span
+class="math inline">\overrightarrow{AC}</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> midpoint /ˈmɪdpɔɪnt/ — trung điểm;
+centroid /ˈsentrɔɪd/ — trọng tâm.</p>
+<p><strong>Decomposition theorem:</strong> if <span
+class="math inline">\overrightarrow{a}</span> and <span
+class="math inline">\overrightarrow{b}</span> are non-collinear, every
+vector <span class="math inline">\overrightarrow{x}</span> can be
+written uniquely as <span
+class="math inline">\overrightarrow{x}=h\overrightarrow{a}+k\overrightarrow{b}</span>.</p>
+<p>Example: <span class="math inline">M</span> is the midpoint of <span
+class="math inline">AB</span>, <span
+class="math inline">BN=\dfrac{1}{3}BC</span>. Then <span
+class="math inline">\overrightarrow{MN}=\dfrac{1}{6}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}</span>.</p>
+<p><strong>Midpoint and centroid:</strong> <span
+class="math inline">\overrightarrow{MA}+\overrightarrow{MB}=2\overrightarrow{MI}</span>;
+<span
+class="math inline">\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}=3\overrightarrow{MG}</span>;
+<span
+class="math inline">\overrightarrow{AG}=\dfrac{2}{3}\overrightarrow{AM}</span>.</p>
+<p><strong>Section formula:</strong> if <span
+class="math inline">\dfrac{AM}{MB}=\dfrac{m}{n}</span>, then <span
+class="math inline">\overrightarrow{OM}=\dfrac{n\overrightarrow{OA}+m\overrightarrow{OB}}{m+n}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện phân tích vectơ theo hai vectơ
+gốc, dùng đẳng thức hệ số để chứng minh song song và nhận biết trường
+hợp không song song.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập trên slide: a) tam giác
+<span class="math inline">ABC</span>, <span class="math inline">M</span>
+trên cạnh <span class="math inline">AB</span> với <span
+class="math inline">AM=\dfrac{1}{2}MB</span>, <span
+class="math inline">N</span> trên cạnh <span
+class="math inline">AC</span> với <span
+class="math inline">AN=\dfrac{1}{2}NC</span>, chứng minh <span
+class="math inline">MN</span> song song với <span
+class="math inline">BC</span> và <span
+class="math inline">MN=\dfrac{1}{3}BC</span>; b) tam giác <span
+class="math inline">ABC</span>, <span class="math inline">D</span> trên
+cạnh <span class="math inline">BC</span> với <span
+class="math inline">BD=2DC</span>, phân tích <span
+class="math inline">\overrightarrow{AD}</span> theo <span
+class="math inline">\overrightarrow{AB}</span>, <span
+class="math inline">\overrightarrow{AC}</span>; c) tam giác <span
+class="math inline">ABC</span> có trọng tâm <span
+class="math inline">G</span>, trung tuyến <span
+class="math inline">AM=9</span> với <span class="math inline">M</span>
+là trung điểm của <span class="math inline">BC</span>, tính <span
+class="math inline">AG</span>. Câu mở rộng cho cặp nhanh: điểm <span
+class="math inline">M</span> trên đoạn <span
+class="math inline">AB</span> với <span
+class="math inline">AM=2MB</span>, biết <span
+class="math inline">\overrightarrow{AM}=k\overrightarrow{AB}</span>, tìm
+<span class="math inline">k</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp có biến đổi từng bước: a)
+<span
+class="math inline">\overrightarrow{MN}=\dfrac{1}{3}\overrightarrow{BC}</span>
+nên <span class="math inline">MN</span> song song với <span
+class="math inline">BC</span> và <span
+class="math inline">MN=\dfrac{1}{3}BC</span>; b) <span
+class="math inline">\overrightarrow{AD}=\dfrac{1}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}</span>;
+c) <span class="math inline">AG=6</span>; cặp nhanh nêu được <span
+class="math inline">k=\dfrac{2}{3}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “Express every vector in terms of <span
+class="math inline">\overrightarrow{AB}</span> and <span
+class="math inline">\overrightarrow{AC}</span> first.” <em>ICQs:</em>
+“Which two base vectors do you use?” (HS: <span
+class="math inline">\overrightarrow{AB}</span> và <span
+class="math inline">\overrightarrow{AC}</span>, hai vectơ không cùng
+phương.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc đổi tỉ lệ đoạn thẳng thành hệ số đúng dấu và kiểm
+tra hai đường thẳng phân biệt khi kết luận song song. Cặp xong sớm làm
+câu mở rộng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án slide, đặc biệt hệ số chéo nhau trong câu
+b.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình: chọn hai vectơ gốc không cùng phương, phân tích, so sánh hệ
+số, kết luận cùng phương, song song hoặc thẳng hàng.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="a">
+<li><p><span
+class="math inline">\overrightarrow{AM}=\dfrac{1}{3}\overrightarrow{AB}</span>,
+<span
+class="math inline">\overrightarrow{AN}=\dfrac{1}{3}\overrightarrow{AC}</span>,
+so <span
+class="math inline">\overrightarrow{MN}=\dfrac{1}{3}\overrightarrow{BC}</span>;
+hence <span class="math inline">MN</span> is parallel to <span
+class="math inline">BC</span> and <span
+class="math inline">MN=\dfrac{1}{3}BC</span>.</p></li>
+<li><p><span
+class="math inline">\overrightarrow{AD}=\dfrac{1}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}</span>.</p></li>
+<li><p><span class="math inline">AG=\dfrac{2}{3}AM=\dfrac{2}{3}\cdot
+9=6</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> <span class="math inline">AM=2MB</span>
+gives <span
+class="math inline">\overrightarrow{AM}=\dfrac{2}{3}\overrightarrow{AB}</span>,
+so <span class="math inline">k=\dfrac{2}{3}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng công thức điểm chia đoạn và
+điều kiện song song vào một tình huống thiết kế đơn giản; hoàn thành
+exit ticket Tiết 2; nhận bài về nhà và hướng chuẩn bị bài tiếp theo.</p>
+<p><strong>b) Nội dung:</strong> Trên một đoạn đường thẳng <span
+class="math inline">AB</span> cần đặt một điểm dừng <span
+class="math inline">M</span> sao cho <span
+class="math inline">AM=2MB</span>. Mỗi cặp viết <span
+class="math inline">\overrightarrow{AM}</span> theo <span
+class="math inline">\overrightarrow{AB}</span> và <span
+class="math inline">\overrightarrow{OM}</span> theo <span
+class="math inline">\overrightarrow{OA}</span>, <span
+class="math inline">\overrightarrow{OB}</span> với <span
+class="math inline">O</span> là một mốc tùy ý, giải thích vì sao hệ số
+của <span class="math inline">\overrightarrow{OB}</span> lớn hơn hệ số
+của <span class="math inline">\overrightarrow{OA}</span>. Exit ticket 3
+câu ở Phụ lục 2 (phần Tiết 2). Bài về nhà: hoàn thành phiếu học tập câu
+3–6, học toàn bộ thuật ngữ Phụ lục 1, đọc trước bài tiếp theo về tọa độ
+của vectơ.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp viết đúng <span
+class="math inline">\overrightarrow{AM}=\dfrac{2}{3}\overrightarrow{AB}</span>
+và <span
+class="math inline">\overrightarrow{OM}=\dfrac{1}{3}\overrightarrow{OA}+\dfrac{2}{3}\overrightarrow{OB}</span>,
+giải thích được điểm <span class="math inline">M</span> gần <span
+class="math inline">B</span> hơn nên hệ số của <span
+class="math inline">\overrightarrow{OB}</span> lớn hơn; mỗi HS nộp exit
+ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Place point <span class="math inline">M</span> with <span
+class="math inline">AM=2MB</span>. Write <span
+class="math inline">\overrightarrow{OM}</span> in terms of <span
+class="math inline">\overrightarrow{OA}</span> and <span
+class="math inline">\overrightarrow{OB}</span>.” <em>ICQs:</em> “Is
+<span class="math inline">M</span> closer to <span
+class="math inline">A</span> or to <span class="math inline">B</span>?”
+(HS: gần <span class="math inline">B</span> hơn.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS tính theo
+cặp, kiểm tra bằng cách thay <span class="math inline">M</span> trùng
+<span class="math inline">A</span> vào công thức; GV hỗ trợ diễn đạt
+tiếng Anh cho câu giải thích.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt ý nghĩa hệ số chéo nhau trong công thức điểm chia đoạn. GV
+phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết hai tiết bằng sơ đồ bốn khái niệm:
+scalar, direction, decomposition, section formula.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> a stop <span
+class="math inline">M</span> on segment <span
+class="math inline">AB</span> with <span
+class="math inline">AM=2MB</span> satisfies <span
+class="math inline">\overrightarrow{AM}=\dfrac{2}{3}\overrightarrow{AB}</span>
+and <span
+class="math inline">\overrightarrow{OM}=\dfrac{1}{3}\overrightarrow{OA}+\dfrac{2}{3}\overrightarrow{OB}</span>.
+Point <span class="math inline">M</span> is closer to <span
+class="math inline">B</span>, so the coefficient of <span
+class="math inline">\overrightarrow{OB}</span> is larger.</p>
+<p><strong>Homework:</strong> Worksheet Questions 3–6; learn all terms
+in Appendix 1; read the next lesson on coordinates of vectors in
+advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scalar</td>
+<td>/ˈskeɪlə(r)/</td>
+<td>số thực nhân với vectơ</td>
+<td>The scalar is <span class="math inline">k=-2</span>.</td>
+</tr>
+<tr>
+<td>scalar multiplication</td>
+<td>/ˈskeɪlə ˌmʌltɪplɪˈkeɪʃn/</td>
+<td>phép nhân vectơ với một số</td>
+<td>Scalar multiplication changes magnitude and possibly direction.</td>
+</tr>
+<tr>
+<td>same direction</td>
+<td>/seɪm dəˈrekʃn/</td>
+<td>cùng hướng</td>
+<td><span class="math inline">2\overrightarrow{a}</span> has the same
+direction as <span class="math inline">\overrightarrow{a}</span>.</td>
+</tr>
+<tr>
+<td>opposite direction</td>
+<td>/ˈɒpəzɪt dəˈrekʃn/</td>
+<td>ngược hướng</td>
+<td><span class="math inline">-2\overrightarrow{a}</span> has the
+opposite direction to <span
+class="math inline">\overrightarrow{a}</span>.</td>
+</tr>
+<tr>
+<td>magnitude</td>
+<td>/ˈmæɡnɪtjuːd/</td>
+<td>độ dài</td>
+<td><span
+class="math inline">\left|k\overrightarrow{a}\right|=\left|k\right|\cdot\left|\overrightarrow{a}\right|</span>.</td>
+</tr>
+<tr>
+<td>collinear</td>
+<td>/kəˈlɪniə(r)/</td>
+<td>cùng phương</td>
+<td>The two vectors are collinear.</td>
+</tr>
+<tr>
+<td>non-collinear</td>
+<td>/ˌnɒnkəˈlɪniə(r)/</td>
+<td>không cùng phương</td>
+<td><span class="math inline">\overrightarrow{AB}</span> and <span
+class="math inline">\overrightarrow{AC}</span> are non-collinear.</td>
+</tr>
+<tr>
+<td>express a vector</td>
+<td>/ɪkˈspres ə ˈvektə(r)/</td>
+<td>phân tích một vectơ</td>
+<td>Express <span class="math inline">\overrightarrow{MN}</span> in
+terms of <span class="math inline">\overrightarrow{AB}</span> and <span
+class="math inline">\overrightarrow{AC}</span>.</td>
+</tr>
+<tr>
+<td>midpoint</td>
+<td>/ˈmɪdpɔɪnt/</td>
+<td>trung điểm</td>
+<td><span class="math inline">M</span> is the midpoint of <span
+class="math inline">AB</span>.</td>
+</tr>
+<tr>
+<td>centroid</td>
+<td>/ˈsentrɔɪd/</td>
+<td>trọng tâm</td>
+<td><span class="math inline">G</span> is the centroid of triangle <span
+class="math inline">ABC</span>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Check the sign of the scalar.”
+(Kiểm tra dấu của hệ số.); “Express the vector in terms of …” (Phân tích
+vectơ theo …); “Compare the coefficients.” (So sánh các hệ số.); “Are
+the base vectors collinear?” (Hai vectơ gốc có cùng phương không?);
+“Hand in your exit ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 9. Tích của một vectơ với một số
+(Worksheet — Lesson 9. Scalar Multiplication of a Vector).</strong> Họ
+tên HS: ………… Lớp: ………… <em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng
+Việt trong ngoặc. (Instructions: questions in English, Vietnamese hints
+in brackets.)</em></p>
+<p><strong>Question 1.</strong> A vector <span
+class="math inline">\overrightarrow{a}</span> has magnitude <span
+class="math inline">4</span>. Find the magnitude of <span
+class="math inline">-2.5\overrightarrow{a}</span> and state its
+direction relative to <span
+class="math inline">\overrightarrow{a}</span>. <em>(Tính độ dài và xét
+hướng.)</em></p>
+<p><strong>Question 2.</strong> Simplify <span
+class="math inline">\overrightarrow{u}=2\left(\overrightarrow{a}-3\overrightarrow{b}\right)+3\left(2\overrightarrow{a}+\overrightarrow{b}\right)</span>
+and find <span class="math inline">\overrightarrow{x}</span> satisfying
+<span
+class="math inline">3\overrightarrow{x}-2\overrightarrow{a}=\overrightarrow{a}+4\overrightarrow{b}</span>.
+<em>(Rút gọn biểu thức và tìm vectơ thỏa mãn đẳng thức.)</em></p>
+<p><strong>Question 3.</strong> Non-collinear vectors <span
+class="math inline">\overrightarrow{a}</span> and <span
+class="math inline">\overrightarrow{b}</span> satisfy <span
+class="math inline">\left(m-1\right)\overrightarrow{a}+2\overrightarrow{b}=3\overrightarrow{a}+\left(n-1\right)\overrightarrow{b}</span>.
+Find <span class="math inline">m+n</span>. <em>(Đồng nhất hệ số để tìm
+<span class="math inline">m+n</span>.)</em></p>
+<p><strong>Question 4.</strong> In triangle <span
+class="math inline">ABC</span>, <span class="math inline">M</span> and
+<span class="math inline">N</span> are the midpoints of <span
+class="math inline">AB</span> and <span class="math inline">BC</span>.
+Prove that <span
+class="math inline">\overrightarrow{MN}=\dfrac{1}{2}\overrightarrow{AC}</span>.
+If <span class="math inline">P</span> is the midpoint of <span
+class="math inline">MN</span>, prove that <span
+class="math inline">\overrightarrow{AP}=\dfrac{1}{2}\overrightarrow{AB}+\dfrac{1}{4}\overrightarrow{AC}</span>.
+<em>(Chứng minh hai đẳng thức.)</em></p>
+<p><strong>Question 5.</strong> In triangle <span
+class="math inline">ABC</span>, point <span class="math inline">D</span>
+on side <span class="math inline">BC</span> satisfies <span
+class="math inline">BD=2DC</span>. Express <span
+class="math inline">\overrightarrow{AD}</span> in terms of <span
+class="math inline">\overrightarrow{AB}</span> and <span
+class="math inline">\overrightarrow{AC}</span>. <em>(Phân tích vectơ
+theo hai vectơ gốc.)</em></p>
+<p><strong>Question 6.</strong> In triangle <span
+class="math inline">ABC</span>, point <span class="math inline">M</span>
+on side <span class="math inline">AB</span> satisfies <span
+class="math inline">AM=2MB</span> and point <span
+class="math inline">N</span> on side <span class="math inline">AC</span>
+satisfies <span class="math inline">AN=\dfrac{1}{3}AC</span>. Express
+<span class="math inline">\overrightarrow{MN}</span> in terms of <span
+class="math inline">\overrightarrow{AB}</span> and <span
+class="math inline">\overrightarrow{AC}</span>, and prove that line
+<span class="math inline">MN</span> is not parallel to line <span
+class="math inline">BC</span>. <em>(Phân tích vectơ và chứng minh không
+song song.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Vectơ <span
+class="math inline">\overrightarrow{a}</span> có độ dài bằng <span
+class="math inline">6</span>. Độ dài của <span
+class="math inline">-2\overrightarrow{a}</span> bằng: A. <span
+class="math inline">-12</span> B. <span class="math inline">12</span> C.
+<span class="math inline">3</span> D. <span
+class="math inline">-3</span>. 2. Rút gọn <span
+class="math inline">3\left(\overrightarrow{a}+\overrightarrow{b}\right)-2\overrightarrow{a}</span>
+được: A. <span
+class="math inline">5\overrightarrow{a}+3\overrightarrow{b}</span> B.
+<span class="math inline">\overrightarrow{a}-3\overrightarrow{b}</span>
+C. <span
+class="math inline">\overrightarrow{a}+3\overrightarrow{b}</span> D.
+<span
+class="math inline">5\overrightarrow{a}-3\overrightarrow{b}</span>. 3.
+Complete the sentence: “If <span class="math inline">k&lt;0</span>, then
+<span class="math inline">k\overrightarrow{a}</span> has the …………
+direction to <span class="math inline">\overrightarrow{a}</span>.”
+<em>(Điền từ tiếng Anh còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Tam giác <span class="math inline">ABC</span> có
+trọng tâm <span class="math inline">G</span>, <span
+class="math inline">M</span> là trung điểm của <span
+class="math inline">BC</span>. Đẳng thức đúng là: A. <span
+class="math inline">\overrightarrow{AG}=\dfrac{1}{3}\overrightarrow{AM}</span>
+B. <span
+class="math inline">\overrightarrow{AG}=\dfrac{2}{3}\overrightarrow{AM}</span>
+C. <span
+class="math inline">\overrightarrow{AG}=-\dfrac{2}{3}\overrightarrow{AM}</span>
+D. <span
+class="math inline">\overrightarrow{AG}=\dfrac{3}{2}\overrightarrow{AM}</span>.
+2. Điểm <span class="math inline">M</span> trên đoạn <span
+class="math inline">AB</span> với <span
+class="math inline">AM=2MB</span>, <span class="math inline">O</span> là
+điểm bất kì. Đẳng thức đúng là: A. <span
+class="math inline">\overrightarrow{OM}=\dfrac{2}{3}\overrightarrow{OA}+\dfrac{1}{3}\overrightarrow{OB}</span>
+B. <span
+class="math inline">\overrightarrow{OM}=\dfrac{1}{3}\overrightarrow{OA}+\dfrac{2}{3}\overrightarrow{OB}</span>
+C. <span
+class="math inline">\overrightarrow{OM}=\dfrac{1}{2}\overrightarrow{OA}+\dfrac{1}{2}\overrightarrow{OB}</span>
+D. <span
+class="math inline">\overrightarrow{OM}=\dfrac{1}{3}\overrightarrow{OA}-\dfrac{2}{3}\overrightarrow{OB}</span>.
+3. Complete the sentence: “Express <span
+class="math inline">\overrightarrow{MN}</span> in ………… of <span
+class="math inline">\overrightarrow{AB}</span> and <span
+class="math inline">\overrightarrow{AC}</span>.” <em>(Điền từ tiếng Anh
+còn thiếu.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: <span
+class="math inline">\left|-2{,}5\overrightarrow{a}\right|=2{,}5\cdot
+4=10</span>; hệ số âm nên <span
+class="math inline">-2{,}5\overrightarrow{a}</span> ngược hướng với
+<span class="math inline">\overrightarrow{a}</span>. - Question 2: <span
+class="math inline">\overrightarrow{u}=2\overrightarrow{a}-6\overrightarrow{b}+6\overrightarrow{a}+3\overrightarrow{b}=8\overrightarrow{a}-3\overrightarrow{b}</span>;
+<span
+class="math inline">3\overrightarrow{x}=3\overrightarrow{a}+4\overrightarrow{b}</span>
+nên <span
+class="math inline">\overrightarrow{x}=\overrightarrow{a}+\dfrac{4}{3}\overrightarrow{b}</span>.
+- Question 3: Đồng nhất hệ số vì <span
+class="math inline">\overrightarrow{a}</span>, <span
+class="math inline">\overrightarrow{b}</span> không cùng phương: <span
+class="math inline">m-1=3</span> và <span
+class="math inline">n-1=2</span>, vậy <span
+class="math inline">m=4</span>, <span class="math inline">n=3</span>,
+<span class="math inline">m+n=7</span>. - Question 4: <span
+class="math inline">\overrightarrow{MN}=\overrightarrow{MB}+\overrightarrow{BN}=\dfrac{1}{2}\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{BC}=\dfrac{1}{2}\overrightarrow{AC}</span>;
+<span
+class="math inline">\overrightarrow{AP}=\overrightarrow{AM}+\dfrac{1}{2}\overrightarrow{MN}=\dfrac{1}{2}\overrightarrow{AB}+\dfrac{1}{4}\overrightarrow{AC}</span>.
+- Question 5: <span
+class="math inline">\overrightarrow{AD}=\dfrac{1}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}</span>
+theo công thức điểm chia đoạn với <span
+class="math inline">\dfrac{BD}{DC}=\dfrac{2}{1}</span>. - Question 6:
+<span
+class="math inline">\overrightarrow{AM}=\dfrac{2}{3}\overrightarrow{AB}</span>,
+<span
+class="math inline">\overrightarrow{AN}=\dfrac{1}{3}\overrightarrow{AC}</span>
+nên <span
+class="math inline">\overrightarrow{MN}=-\dfrac{2}{3}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}</span>.
+Nếu <span class="math inline">MN</span> song song với <span
+class="math inline">BC</span> thì <span
+class="math inline">\overrightarrow{MN}</span> cùng phương với <span
+class="math inline">\overrightarrow{BC}=\overrightarrow{AC}-\overrightarrow{AB}</span>,
+tức là tỉ lệ hệ số của <span
+class="math inline">\overrightarrow{AB}</span> và <span
+class="math inline">\overrightarrow{AC}</span> phải bằng nhau; ở đây hai
+tỉ lệ là <span class="math inline">\dfrac{2}{3}</span> và <span
+class="math inline">\dfrac{1}{3}</span> khác nhau nên <span
+class="math inline">MN</span> không song song với <span
+class="math inline">BC</span>.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-C; 3: opposite.
+Tiết 2: 1-B; 2-B; 3: terms.</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu phiếu học tập chấm theo ý:
+xét đúng dấu hệ số và giá trị tuyệt đối, phá ngoặc đổi dấu đúng, đồng
+nhất hệ số chỉ khi hai vectơ gốc không cùng phương, kết luận song song
+phải kèm điều kiện hai đường thẳng phân biệt. Lỗi chính tả, phát âm
+tiếng Anh nhỏ không trừ điểm toán; chỉ ghi nhận ở cột ngôn ngữ của
+rubric. HS viết đáp án bằng tiếng Việt vẫn được điểm toán đầy đủ nếu lập
+luận đúng, phần thuật ngữ tiếng Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Phân tích vectơ, đồng nhất hệ số, chứng minh song song, thẳng hàng
+đúng từng bước và đủ điều kiện</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như thiếu kiểm tra vectơ khác <span
+class="math inline">\overrightarrow{0}</span></td>
+<td>Quên giá trị tuyệt đối, đảo hệ số điểm chia đoạn, hoặc đồng nhất hệ
+số khi hai vectơ gốc cùng phương</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm chứng hướng, độ dài của <span
+class="math inline">k\overrightarrow{a}</span> bằng phần mềm hình học
+động được phép, không chia sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở một hình động gồm vectơ
+<span class="math inline">\overrightarrow{a}</span> và vectơ <span
+class="math inline">k\overrightarrow{a}</span> với thanh trượt hệ số
+<span class="math inline">k</span>; cho HS dự đoán trước khi kéo thanh
+trượt qua các giá trị dương, bằng <span class="math inline">0</span> và
+âm để thấy hướng giữ nguyên, vectơ-không và hướng đảo ngược, đồng thời
+độ dài thay đổi theo <span class="math inline">\left|k\right|</span>.
+Chỉ GV thao tác trên máy chiếu; HS quan sát, dự đoán và ghi kết luận,
+không cần tài khoản, không nhập thông tin cá nhân. Nếu không có thiết
+bị, thay bằng việc vẽ các bội của một vectơ trên giấy kẻ ô bằng
+thước.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 10, tập 1,
+bộ Kết nối tri thức với cuộc sống, Chương IV. Vectơ, Bài 9. Tích của một
+vectơ với một số. - Công văn 5512/BGDĐT-GDTrH về xây dựng kế hoạch bài
+dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về khung năng lực số của
+người học. - Chương trình giáo dục phổ thông môn Toán (yêu cầu cần đạt
+về tích của một vectơ với một số, điều kiện cùng phương, phân tích vectơ
+theo hai vectơ không cùng phương).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ chuyển động cho
+phù hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng
+mỗi tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai09-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai09-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=10">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 10 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

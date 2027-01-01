@@ -1,0 +1,457 @@
+﻿English term,IPA (British),Tiếng Việt,Example,Lớp,Bài
+converse,/ˈkɒnvɜːs/,mệnh đề đảo,The converse is Q\Rightarrow P.,10,Bài 1. Mệnh đề
+counterexample,/ˈkaʊntərɪɡˌzɑːmpl/,phản ví dụ,A counterexample is n=9.,10,Bài 1. Mệnh đề
+implication,/ˌɪmplɪˈkeɪʃn/,mệnh đề kéo theo,P\Rightarrow Q is an implication.,10,Bài 1. Mệnh đề
+necessary condition,/ˈnesəsəri kənˈdɪʃn/,điều kiện cần,Q is a necessary condition for P.,10,Bài 1. Mệnh đề
+negation,/nɪˈɡeɪʃn/,phủ định,The negation of P is \overline{P}.,10,Bài 1. Mệnh đề
+proposition,/ˌprɒpəˈzɪʃn/,mệnh đề,"""5 is a prime number"" is a proposition.",10,Bài 1. Mệnh đề
+propositional function,/ˌprɒpəˈzɪʃənl ˈfʌŋkʃn/,mệnh đề chứa biến,"""x+2>5"" is a propositional function.",10,Bài 1. Mệnh đề
+quantifier,/ˈkwɒntɪfaɪə(r)/,"kí hiệu lượng từ ($\forall$, $\exists$)","\forall means ""for all"".",10,Bài 1. Mệnh đề
+sufficient condition,/səˈfɪʃnt kənˈdɪʃn/,điều kiện đủ,P is a sufficient condition for Q.,10,Bài 1. Mệnh đề
+true / false,/truː/ — /fɔːls/,đúng / sai,The statement is true.,10,Bài 1. Mệnh đề
+complement,/ˈkɒmplɪmənt/,phần bù,C_EA is the complement of A in E.,10,Bài 2. Tập hợp và các phép toán trên tập hợp
+difference,/ˈdɪfrəns/,hiệu,A\setminus B is the difference of A and B.,10,Bài 2. Tập hợp và các phép toán trên tập hợp
+element,/ˈelɪmənt/,phần tử,3 is an element of A.,10,Bài 2. Tập hợp và các phép toán trên tập hợp
+empty set,/ˈempti set/,tập rỗng,The empty set has no elements.,10,Bài 2. Tập hợp và các phép toán trên tập hợp
+intersection,/ˌɪntəˈsekʃn/,giao,The intersection of A and B is \{3;4\}.,10,Bài 2. Tập hợp và các phép toán trên tập hợp
+interval,/ˈɪntəvl/,khoảng,(1;5) is an open interval.,10,Bài 2. Tập hợp và các phép toán trên tập hợp
+set,/set/,tập hợp,A is a set of numbers.,10,Bài 2. Tập hợp và các phép toán trên tập hợp
+subset,/ˈsʌbset/,tập con,B is a subset of A.,10,Bài 2. Tập hợp và các phép toán trên tập hợp
+union,/ˈjuːniən/,hợp,The union of A and B is \{1;2;3;4;5\}.,10,Bài 2. Tập hợp và các phép toán trên tập hợp
+Venn diagram,/ven ˈdaɪəɡræm/,biểu đồ Venn,Draw a Venn diagram.,10,Bài 2. Tập hợp và các phép toán trên tập hợp
+boundary line,/ˈbaʊndri laɪn/,đường biên,The boundary line is 2x+y=6.,10,Bài 3. Bất phương trình bậc nhất hai ẩn
+dashed line,/dæʃt laɪn/,đường đứt nét,Use a dashed line for <.,10,Bài 3. Bất phương trình bậc nhất hai ẩn
+half-plane,/ˈhɑːf pleɪn/,nửa mặt phẳng,The solution set is a half-plane.,10,Bài 3. Bất phương trình bậc nhất hai ẩn
+linear inequality,/ˈlɪniə(r) ˌɪnɪˈkwɒləti/,bất phương trình bậc nhất,2x+y\le 6 is a linear inequality.,10,Bài 3. Bất phương trình bậc nhất hai ẩn
+shade,/ʃeɪd/,tô màu,Shade the correct half-plane.,10,Bài 3. Bất phương trình bậc nhất hai ẩn
+solid line,/ˈsɒlɪd laɪn/,đường nét liền,Use a solid line for \le.,10,Bài 3. Bất phương trình bậc nhất hai ẩn
+solution,/səˈluːʃn/,nghiệm,(1;2) is a solution.,10,Bài 3. Bất phương trình bậc nhất hai ẩn
+solution set,/səˈluːʃn set/,miền nghiệm,Shade the solution set.,10,Bài 3. Bất phương trình bậc nhất hai ẩn
+test point,/test pɔɪnt/,điểm thử,Use (0;0) as a test point.,10,Bài 3. Bất phương trình bậc nhất hai ẩn
+variable,/ˈveəriəbl/,"ẩn, biến",The variables are x and y.,10,Bài 3. Bất phương trình bậc nhất hai ẩn
+constraint,/kənˈstreɪnt/,điều kiện ràng buộc,There are four constraints.,10,Bài 4. Hệ bất phương trình bậc nhất hai ẩn
+feasible region,/ˈfiːzəbl ˈriːdʒən/,"miền nghiệm, miền khả thi",Shade the feasible region.,10,Bài 4. Hệ bất phương trình bậc nhất hai ẩn
+maximum value,/ˈmæksɪməm ˈvæljuː/,giá trị lớn nhất,The maximum value of F is 10.,10,Bài 4. Hệ bất phương trình bậc nhất hai ẩn
+minimum value,/ˈmɪnɪməm ˈvæljuː/,giá trị nhỏ nhất,The minimum value of F is 0.,10,Bài 4. Hệ bất phương trình bậc nhất hai ẩn
+objective function,/əbˈdʒektɪv ˈfʌŋkʃn/,hàm mục tiêu,The objective function is F=2x+3y.,10,Bài 4. Hệ bất phương trình bậc nhất hai ẩn
+optimal solution,/ˈɒptɪməl səˈluːʃn/,phương án tối ưu,The optimal solution is (2;2).,10,Bài 4. Hệ bất phương trình bậc nhất hai ẩn
+polygon,/ˈpɒlɪɡɒn/,đa giác,The feasible region is a polygon.,10,Bài 4. Hệ bất phương trình bậc nhất hai ẩn
+system of inequalities,/ˈsɪstəm əv ˌɪnɪˈkwɒlətiz/,hệ bất phương trình,Solve the system of inequalities.,10,Bài 4. Hệ bất phương trình bậc nhất hai ẩn
+vertex,/ˈvɜːteks/,đỉnh,The maximum is at a vertex.,10,Bài 4. Hệ bất phương trình bậc nhất hai ẩn
+acute angle,/əˈkjuːt ˈæŋɡl/,góc nhọn,75^{\circ} is an acute angle.,10,Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°
+cosine,/ˈkəʊsaɪn/,côsin,The cosine of 120^{\circ} is negative.,10,Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°
+cotangent,/ˈkəʊtændʒənt/,côtang,\cot 60^{\circ}=\dfrac{1}{\sqrt{3}}.,10,Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°
+identity,/aɪˈdentəti/,"hệ thức, đẳng thức",\sin^2\alpha+\cos^2\alpha=1 is an identity.,10,Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°
+obtuse angle,/əbˈtjuːs ˈæŋɡl/,góc tù,150^{\circ} is an obtuse angle.,10,Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°
+sine,/saɪn/,sin,The sine of 30^{\circ} is \dfrac{1}{2}.,10,Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°
+supplementary angles,/ˌsʌplɪˈmentri ˈæŋɡlz/,hai góc bù nhau,30^{\circ} and 150^{\circ} are supplementary angles.,10,Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°
+tangent,/ˈtændʒənt/,tang,\tan 45^{\circ}=1.,10,Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°
+trigonometric value,/ˌtrɪɡənəˈmetrɪk ˈvæljuː/,giá trị lượng giác,Find the trigonometric values of 120^{\circ}.,10,Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°
+unit semicircle,/ˈjuːnɪt ˈsemisɜːkl/,nửa đường tròn đơn vị,Point M lies on the unit semicircle.,10,Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°
+altitude,/ˈæltɪtjuːd/,đường cao,The altitude h_a has length 6.,10,Bài 6. Hệ thức lượng trong tam giác
+circumradius,/ˌsɜːkəmˈreɪdiəs/,bán kính đường tròn ngoại tiếp,The circumradius is R=10.,10,Bài 6. Hệ thức lượng trong tam giác
+cosine rule,/ˈkəʊsaɪn ruːl/,định lí côsin,"By the cosine rule, a^2=b^2+c^2-2bc\cos A.",10,Bài 6. Hệ thức lượng trong tam giác
+Heron's formula,/ˈhɪərɒnz ˈfɔːmjələ/,công thức Heron,Use Heron's formula for three known sides.,10,Bài 6. Hệ thức lượng trong tam giác
+included angle,/ɪnˈkluːdɪd ˈæŋɡl/,góc xen giữa,Angle A is the included angle.,10,Bài 6. Hệ thức lượng trong tam giác
+inradius,/ˈɪnreɪdiəs/,bán kính đường tròn nội tiếp,The inradius is r=\dfrac{S}{p}.,10,Bài 6. Hệ thức lượng trong tam giác
+median,/ˈmiːdiən/,trung tuyến,The median m_c has length 5.,10,Bài 6. Hệ thức lượng trong tam giác
+opposite side,/ˈɒpəzɪt saɪd/,cạnh đối diện,Side a is opposite angle A.,10,Bài 6. Hệ thức lượng trong tam giác
+semiperimeter,/ˌsemipəˈrɪmɪtə(r)/,nửa chu vi,The semiperimeter is p=21.,10,Bài 6. Hệ thức lượng trong tam giác
+sine rule,/saɪn ruːl/,định lí sin,"By the sine rule, \dfrac{a}{\sin A}=2R.",10,Bài 6. Hệ thức lượng trong tam giác
+collinear,/kəˈlɪniə(r)/,cùng phương,The two vectors are collinear.,10,Bài 7. Các khái niệm mở đầu
+equal vectors,/ˈiːkwəl ˈvektəz/,hai vectơ bằng nhau,\overrightarrow{AB} and \overrightarrow{DC} are equal vectors.,10,Bài 7. Các khái niệm mở đầu
+initial point,/ɪˈnɪʃl pɔɪnt/,điểm đầu,The initial point is A.,10,Bài 7. Các khái niệm mở đầu
+magnitude,/ˈmæɡnɪtjuːd/,độ dài,The magnitude of \overrightarrow{AB} is AB.,10,Bài 7. Các khái niệm mở đầu
+opposite direction,/ˈɒpəzɪt dəˈrekʃn/,ngược hướng,They have opposite directions.,10,Bài 7. Các khái niệm mở đầu
+parallelogram,/ˌpærəˈleləɡræm/,hình bình hành,ABCD is a parallelogram.,10,Bài 7. Các khái niệm mở đầu
+same direction,/seɪm dəˈrekʃn/,cùng hướng,They have the same direction.,10,Bài 7. Các khái niệm mở đầu
+terminal point,/ˈtɜːmɪnl pɔɪnt/,điểm cuối,The terminal point is B.,10,Bài 7. Các khái niệm mở đầu
+vector,/ˈvektə(r)/,vectơ,\overrightarrow{AB} is a vector.,10,Bài 7. Các khái niệm mở đầu
+zero vector,/ˈzɪərəʊ ˈvektə(r)/,vectơ-không,\overrightarrow{AA}=\overrightarrow{0}.,10,Bài 7. Các khái niệm mở đầu
+associative,/əˈsəʊʃətɪv/,kết hợp,Vector addition is associative.,10,Bài 8. Tổng và hiệu của hai vectơ
+centroid,/ˈsentrɔɪd/,trọng tâm,G is the centroid of triangle ABC.,10,Bài 8. Tổng và hiệu của hai vectơ
+commutative,/kəˈmjuːtətɪv/,giao hoán,Vector addition is commutative.,10,Bài 8. Tổng và hiệu của hai vectơ
+difference of vectors,/ˈdɪfrəns əv ˈvektəz/,hiệu của hai vectơ,\overrightarrow{a}-\overrightarrow{b}=\overrightarrow{a}+\left(-\overrightarrow{b}\right).,10,Bài 8. Tổng và hiệu của hai vectơ
+midpoint,/ˈmɪdpɔɪnt/,trung điểm,I is the midpoint of AB.,10,Bài 8. Tổng và hiệu của hai vectơ
+opposite vector,/ˈɒpəzɪt ˈvektə(r)/,vectơ đối,The opposite vector of \overrightarrow{AB} is \overrightarrow{BA}.,10,Bài 8. Tổng và hiệu của hai vectơ
+parallelogram rule,/ˌpærəˈleləɡræm ruːl/,quy tắc hình bình hành,"By the parallelogram rule, \overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}.",10,Bài 8. Tổng và hiệu của hai vectơ
+resultant force,/rɪˈzʌltənt fɔːs/,hợp lực,"The resultant force is 10\,\mathrm{N}.",10,Bài 8. Tổng và hiệu của hai vectơ
+sum of vectors,/sʌm əv ˈvektəz/,tổng của hai vectơ,The sum is \overrightarrow{AC}.,10,Bài 8. Tổng và hiệu của hai vectơ
+triangle rule,/ˈtraɪæŋɡl ruːl/,quy tắc ba điểm,"By the triangle rule, \overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}.",10,Bài 8. Tổng và hiệu của hai vectơ
+express a vector,/ɪkˈspres ə ˈvektə(r)/,phân tích một vectơ,Express \overrightarrow{MN} in terms of \overrightarrow{AB} and \overrightarrow{AC}.,10,Bài 9. Tích của một vectơ với một số
+non-collinear,/ˌnɒnkəˈlɪniə(r)/,không cùng phương,\overrightarrow{AB} and \overrightarrow{AC} are non-collinear.,10,Bài 9. Tích của một vectơ với một số
+scalar,/ˈskeɪlə(r)/,số thực nhân với vectơ,The scalar is k=-2.,10,Bài 9. Tích của một vectơ với một số
+scalar multiplication,/ˈskeɪlə ˌmʌltɪplɪˈkeɪʃn/,phép nhân vectơ với một số,Scalar multiplication changes magnitude and possibly direction.,10,Bài 9. Tích của một vectơ với một số
+coordinate,/kəʊˈɔːdɪnət/,tọa độ,The coordinates of M are (3;2).,10,Bài 10. Vectơ trong mặt phẳng tọa độ
+coordinate system,/kəʊˈɔːdɪnət ˈsɪstəm/,hệ trục tọa độ,The coordinate system is Oxy.,10,Bài 10. Vectơ trong mặt phẳng tọa độ
+displacement,/dɪsˈpleɪsmənt/,dịch chuyển,The total displacement is (2;6).,10,Bài 10. Vectơ trong mặt phẳng tọa độ
+origin,/ˈɒrɪdʒɪn/,gốc tọa độ,O is the origin.,10,Bài 10. Vectơ trong mặt phẳng tọa độ
+unit vector,/ˈjuːnɪt ˈvektə(r)/,vectơ đơn vị,\vec{i}=(1;0) is a unit vector.,10,Bài 10. Vectơ trong mặt phẳng tọa độ
+angle between two vectors,/ˈæŋɡl bɪˈtwiːn tuː ˈvektəz/,góc giữa hai vectơ,The angle between \vec{a} and \vec{b} is 60^{\circ}.,10,Bài 11. Tích vô hướng của hai vectơ
+coordinates,/kəʊˈɔːdɪnəts/,tọa độ,Use coordinates to find the dot product.,10,Bài 11. Tích vô hướng của hai vectơ
+dot product,/dɒt ˈprɒdʌkt/,tích vô hướng,The dot product is a number.,10,Bài 11. Tích vô hướng của hai vectơ
+force,/fɔːs/,lực,The force is 20 newtons.,10,Bài 11. Tích vô hướng của hai vectơ
+perpendicular,/ˌpɜːpənˈdɪkjələ(r)/,vuông góc,\vec{a} and \vec{b} are perpendicular.,10,Bài 11. Tích vô hướng của hai vectơ
+right angle,/raɪt ˈæŋɡl/,góc vuông,A right angle gives a dot product of 0.,10,Bài 11. Tích vô hướng của hai vectơ
+work,/wɜːk/,công,The work done is 50 joules.,10,Bài 11. Tích vô hướng của hai vectơ
+absolute error,/ˈæbsəluːt ˈerə(r)/,sai số tuyệt đối,\Delta_a=\lvert a-\bar a\rvert.,10,Bài 12. Số gần đúng và sai số
+accuracy,/ˈækjərəsi/,độ chính xác,The accuracy is d=0.05 m.,10,Bài 12. Số gần đúng và sai số
+approximate value,/əˈprɒksɪmət ˈvæljuː/,số gần đúng,12.4 is an approximate value.,10,Bài 12. Số gần đúng và sai số
+exact value,/ɪɡˈzækt ˈvæljuː/,số đúng,The exact value is \bar a.,10,Bài 12. Số gần đúng và sai số
+relative error,/ˈrelətɪv ˈerə(r)/,sai số tương đối,The relative error is at most 0.8\%.,10,Bài 12. Số gần đúng và sai số
+round,/raʊnd/,"quy tròn, làm tròn",Round 28475 to the nearest hundred.,10,Bài 12. Số gần đúng và sai số
+significant digit,/sɪɡˈnɪfɪkənt ˈdɪdʒɪt/,chữ số chắc,123400 has 3 significant digits here.,10,Bài 12. Số gần đúng và sai số
+standard form,/ˈstændəd fɔːm/,dạng chuẩn,The standard form is 123\cdot 10^3.,10,Bài 12. Số gần đúng và sai số
+compare,/kəmˈpeə(r)/,so sánh,Compare the two groups.,10,Bài 13. Các số đặc trưng đo xu thế trung tâm
+data,/ˈdeɪtə/,"số liệu, dữ liệu",Order the data first.,10,Bài 13. Các số đặc trưng đo xu thế trung tâm
+frequency,/ˈfriːkwənsi/,tần số,The frequency of size 40 is 8.,10,Bài 13. Các số đặc trưng đo xu thế trung tâm
+frequency table,/ˈfriːkwənsi ˈteɪbl/,bảng tần số,Use the frequency table to find the mean.,10,Bài 13. Các số đặc trưng đo xu thế trung tâm
+mean,/miːn/,số trung bình,The mean score is 7.5.,10,Bài 13. Các số đặc trưng đo xu thế trung tâm
+mode,/məʊd/,mốt,The mode is size 40.,10,Bài 13. Các số đặc trưng đo xu thế trung tâm
+outlier,/ˈaʊtlaɪə(r)/,giá trị ngoại lai,50 is an outlier.,10,Bài 13. Các số đặc trưng đo xu thế trung tâm
+quartile,/ˈkwɔːtaɪl/,tứ phân vị,Q_2 is the median.,10,Bài 13. Các số đặc trưng đo xu thế trung tâm
+typical value,/ˈtɪpɪkl ˈvæljuː/,giá trị điển hình,The median is the typical value here.,10,Bài 13. Các số đặc trưng đo xu thế trung tâm
+dispersion,/dɪˈspɜːʃn/,độ phân tán,Dispersion describes how spread out the data are.,10,Bài 14. Các số đặc trưng đo độ phân tán
+interquartile range,/ˌɪntəˈkwɔːtaɪl reɪndʒ/,khoảng tứ phân vị,\Delta_Q=Q_3-Q_1=2.5.,10,Bài 14. Các số đặc trưng đo độ phân tán
+range,/reɪndʒ/,khoảng biến thiên,The range is 7 seconds.,10,Bài 14. Các số đặc trưng đo độ phân tán
+stable,/ˈsteɪbl/,ổn định,Machine A is more stable.,10,Bài 14. Các số đặc trưng đo độ phân tán
+standard deviation,/ˈstændəd ˌdiːviˈeɪʃn/,độ lệch chuẩn,The standard deviation is about 2.83.,10,Bài 14. Các số đặc trưng đo độ phân tán
+variance,/ˈveəriəns/,phương sai,The variance is s^2=8.,10,Bài 14. Các số đặc trưng đo độ phân tán
+constant,/ˈkɒnstənt/,không đổi,A constant function has a horizontal graph.,10,Bài 15. Hàm số
+decreasing,/dɪˈkriːsɪŋ/,nghịch biến,f is decreasing on (-1;1).,10,Bài 15. Hàm số
+domain,/dəˈmeɪn/,tập xác định,The domain is [-4;3].,10,Bài 15. Hàm số
+function,/ˈfʌŋkʃn/,hàm số,y=f(x) is a function of x.,10,Bài 15. Hàm số
+graph,/ɡrɑːf/,đồ thị,"The graph goes up, then down.",10,Bài 15. Hàm số
+increasing,/ɪnˈkriːsɪŋ/,đồng biến,f is increasing on (-4;-1).,10,Bài 15. Hàm số
+model,/ˈmɒdl/,mô hình,C(x)=15x+20 is a cost model.,10,Bài 15. Hàm số
+value,/ˈvæljuː/,giá trị,The value f(4) is 27.,10,Bài 15. Hàm số
+axis of symmetry,/ˈæksɪs əv ˈsɪmətri/,trục đối xứng,The axis of symmetry is x=1.,10,Bài 16. Hàm số bậc hai
+coefficient,/ˌkəʊɪˈfɪʃnt/,hệ số,The coefficient a is positive.,10,Bài 16. Hàm số bậc hai
+intercept,/ˈɪntəsept/,giao điểm với trục tọa độ,The y-intercept is (0;-6).,10,Bài 16. Hàm số bậc hai
+opens upwards,/ˈəʊpənz ˈʌpwədz/,bề lõm quay lên trên,The parabola opens upwards because a>0.,10,Bài 16. Hàm số bậc hai
+parabola,/pəˈræbələ/,parabol,The graph is a parabola.,10,Bài 16. Hàm số bậc hai
+quadratic function,/kwɒˈdrætɪk ˈfʌŋkʃn/,hàm số bậc hai,y=x^2-3x+2 is a quadratic function.,10,Bài 16. Hàm số bậc hai
+variation table,/ˌveəriˈeɪʃn ˈteɪbl/,bảng biến thiên,Make the variation table first.,10,Bài 16. Hàm số bậc hai
+break-even,/ˌbreɪk ˈiːvn/,hòa vốn,Break-even means P(x)=0.,10,Bài 17. Dấu của tam thức bậc hai
+discriminant,/dɪˈskrɪmɪnənt/,biệt thức,The discriminant is \Delta=1.,10,Bài 17. Dấu của tam thức bậc hai
+inequality,/ˌɪnɪˈkwɒləti/,bất phương trình,Solve the inequality x^2-4x+3\le0.,10,Bài 17. Dấu của tam thức bậc hai
+parameter,/pəˈræmɪtə(r)/,tham số,Find the parameter m.,10,Bài 17. Dấu của tam thức bậc hai
+positive / negative,/ˈpɒzətɪv/ — /ˈneɡətɪv/,dương / âm,f(x) is positive inside the roots.,10,Bài 17. Dấu của tam thức bậc hai
+quadratic trinomial,/kwɒˈdrætɪk traɪˈnəʊmiəl/,tam thức bậc hai,f(x)=x^2-5x+6 is a quadratic trinomial.,10,Bài 17. Dấu của tam thức bậc hai
+root,/ruːt/,nghiệm,The roots are x=2 and x=3.,10,Bài 17. Dấu của tam thức bậc hai
+sign,/saɪn/,dấu,Study the sign of f(x).,10,Bài 17. Dấu của tam thức bậc hai
+sign table,/saɪn ˈteɪbl/,bảng xét dấu,Make a sign table first.,10,Bài 17. Dấu của tam thức bậc hai
+asymptote,/ˈæsɪmptəʊt/,đường tiệm cận,An asymptote is y=\dfrac{3}{4}x.,10,Bài 22. Ba đường conic
+conic section,/ˈkɒnɪk ˈsekʃn/,đường conic,An ellipse is a conic section.,10,Bài 22. Ba đường conic
+directrix,/dɪˈrektrɪks/,đường chuẩn,The directrix is x=-2.,10,Bài 22. Ba đường conic
+ellipse,/ɪˈlɪps/,elip,\dfrac{x^2}{25}+\dfrac{y^2}{9}=1 is an ellipse.,10,Bài 22. Ba đường conic
+focus (foci),/ˈfəʊkəs/,tiêu điểm,The foci are (-4;0) and (4;0).,10,Bài 22. Ba đường conic
+hyperbola,/haɪˈpɜːbələ/,hypebol,\dfrac{x^2}{16}-\dfrac{y^2}{9}=1 is a hyperbola.,10,Bài 22. Ba đường conic
+major axis,/ˈmeɪdʒə(r) ˈæksɪs/,trục lớn,The major axis has length 10.,10,Bài 22. Ba đường conic
+standard equation,/ˈstændəd ɪˈkweɪʒn/,phương trình chính tắc,Write the standard equation.,10,Bài 22. Ba đường conic
+vertex (vertices),/ˈvɜːteks/,đỉnh,The vertices are (-5;0) and (5;0).,10,Bài 22. Ba đường conic
+addition rule,/əˈdɪʃn ruːl/,quy tắc cộng,Use the addition rule for separate choices.,10,Bài 23. Quy tắc đếm
+case,/keɪs/,trường hợp,Split the problem into two cases.,10,Bài 23. Quy tắc đếm
+choice,/tʃɔɪs/,"lựa chọn, cách chọn",There are twelve choices.,10,Bài 23. Quy tắc đếm
+code,/kəʊd/,mã số,How many codes are there?,10,Bài 23. Quy tắc đếm
+counting,/ˈkaʊntɪŋ/,đếm,Counting is easier with rules.,10,Bài 23. Quy tắc đếm
+digit,/ˈdɪdʒɪt/,chữ số,The first digit cannot be zero.,10,Bài 23. Quy tắc đếm
+disjoint,/dɪsˈdʒɔɪnt/,"rời nhau, không giao nhau",The cases are disjoint.,10,Bài 23. Quy tắc đếm
+multiplication rule,/ˌmʌltɪplɪˈkeɪʃn ruːl/,quy tắc nhân,Use the multiplication rule for stages.,10,Bài 23. Quy tắc đếm
+stage,/steɪdʒ/,công đoạn,The task has three stages.,10,Bài 23. Quy tắc đếm
+tree diagram,/triː ˈdaɪəɡræm/,sơ đồ cây,Draw a tree diagram.,10,Bài 23. Quy tắc đếm
+arrange,/əˈreɪndʒ/,sắp xếp,Arrange five students in a row.,10,"Bài 24. Hoán vị, chỉnh hợp và tổ hợp"
+arrangement,/əˈreɪndʒmənt/,chỉnh hợp,A_7^3=210.,10,"Bài 24. Hoán vị, chỉnh hợp và tổ hợp"
+choose / select,/tʃuːz/ — /sɪˈlekt/,chọn,Choose three students.,10,"Bài 24. Hoán vị, chỉnh hợp và tổ hợp"
+combination,/ˌkɒmbɪˈneɪʃn/,tổ hợp,C_{10}^3=120.,10,"Bài 24. Hoán vị, chỉnh hợp và tổ hợp"
+committee,/kəˈmɪti/,"ban, đội, nhóm được chọn",Choose a committee of three.,10,"Bài 24. Hoán vị, chỉnh hợp và tổ hợp"
+distinct,/dɪˈstɪŋkt/,"phân biệt, khác nhau",Five distinct books.,10,"Bài 24. Hoán vị, chỉnh hợp và tổ hợp"
+factorial,/fækˈtɔːriəl/,giai thừa,5!=120.,10,"Bài 24. Hoán vị, chỉnh hợp và tổ hợp"
+order,/ˈɔːdə(r)/,thứ tự,Order matters here.,10,"Bài 24. Hoán vị, chỉnh hợp và tổ hợp"
+permutation,/ˌpɜːmjʊˈteɪʃn/,hoán vị,P_5=5!=120.,10,"Bài 24. Hoán vị, chỉnh hợp và tổ hợp"
+approximation,/əˌprɒksɪˈmeɪʃn/,tính gần đúng,"An approximation of 1{,}01^5 is 1{,}05.",10,Bài 25. Nhị thức Newton
+binomial,/baɪˈnəʊmiəl/,nhị thức,(a+b)^n is a binomial power.,10,Bài 25. Nhị thức Newton
+binomial theorem,/baɪˈnəʊmiəl ˈθɪərəm/,định lí nhị thức Newton,Use the binomial theorem.,10,Bài 25. Nhị thức Newton
+constant term,/ˈkɒnstənt tɜːm/,số hạng không chứa biến,The constant term is 20.,10,Bài 25. Nhị thức Newton
+expand / expansion,/ɪkˈspænd/ — /ɪkˈspænʃn/,khai triển,Expand (x+2)^4.,10,Bài 25. Nhị thức Newton
+exponent / power,/ɪkˈspəʊnənt/ — /ˈpaʊə(r)/,"số mũ, lũy thừa",The exponent of x is 3.,10,Bài 25. Nhị thức Newton
+general term,/ˈdʒenrəl tɜːm/,số hạng tổng quát,The general term is C_n^k a^{n-k}b^k.,10,Bài 25. Nhị thức Newton
+Pascal's triangle,/pæˈskɑːlz ˈtraɪæŋɡl/,tam giác Pascal,Read coefficients from Pascal's triangle.,10,Bài 25. Nhị thức Newton
+substitute,/ˈsʌbstɪtjuːt/,thay giá trị,Substitute x=1.,10,Bài 25. Nhị thức Newton
+certain event,/ˈsɜːtn ɪˈvent/,biến cố chắc chắn,P(\Omega)=1.,10,Bài 26. Biến cố và định nghĩa cổ điển của xác suất
+complementary event,/ˌkɒmplɪˈmentri ɪˈvent/,biến cố đối,P(\overline{A})=1-P(A).,10,Bài 26. Biến cố và định nghĩa cổ điển của xác suất
+equally likely,/ˈiːkwəli ˈlaɪkli/,đồng khả năng,All outcomes are equally likely.,10,Bài 26. Biến cố và định nghĩa cổ điển của xác suất
+event,/ɪˈvent/,biến cố,The event is getting an even number.,10,Bài 26. Biến cố và định nghĩa cổ điển của xác suất
+favourable outcome,/ˈfeɪvərəbl ˈaʊtkʌm/,kết quả thuận lợi,Count the favourable outcomes.,10,Bài 26. Biến cố và định nghĩa cổ điển của xác suất
+impossible event,/ɪmˈpɒsəbl ɪˈvent/,biến cố không thể,P(\emptyset)=0.,10,Bài 26. Biến cố và định nghĩa cổ điển của xác suất
+outcome,/ˈaʊtkʌm/,kết quả,Each outcome is equally likely.,10,Bài 26. Biến cố và định nghĩa cổ điển của xác suất
+probability,/ˌprɒbəˈbɪləti/,xác suất,P(A)=\dfrac{1}{6}.,10,Bài 26. Biến cố và định nghĩa cổ điển của xác suất
+random experiment,/ˈrændəm ɪkˈsperɪmənt/,phép thử ngẫu nhiên,Tossing a coin is a random experiment.,10,Bài 26. Biến cố và định nghĩa cổ điển của xác suất
+sample space,/ˈsɑːmpl speɪs/,không gian mẫu,\Omega=\{1;2;3;4;5;6\} for a die.,10,Bài 26. Biến cố và định nghĩa cổ điển của xác suất
+at least one,/ət liːst wʌn/,ít nhất một,At least one girl.,10,Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển
+classical probability,/ˈklæsɪkl ˌprɒbəˈbɪləti/,xác suất cổ điển,P(A)=\dfrac{n(A)}{n(\Omega)}.,10,Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển
+fair,/feə(r)/,công bằng,Is the game fair?,10,Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển
+simulation,/ˌsɪmjʊˈleɪʃn/,mô phỏng,Run a simulation.,10,Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển
+with replacement,/wɪð rɪˈpleɪsmənt/,có hoàn lại,Draw with replacement.,10,Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển
+without replacement,/wɪˈðaʊt rɪˈpleɪsmənt/,không hoàn lại,Draw two balls without replacement.,10,Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển
+arc length,/ɑːk leŋθ/,độ dài cung,Arc length is l=R\lvert\alpha\rvert.,11,Bài 1. Giá trị lượng giác của góc lượng giác
+directed angle,/dɪˈrektɪd ˈæŋɡl/,góc lượng giác,"(Ou,Ov) is a directed angle.",11,Bài 1. Giá trị lượng giác của góc lượng giác
+quadrant,/ˈkwɒdrənt/,góc phần tư,The point lies in quadrant III.,11,Bài 1. Giá trị lượng giác của góc lượng giác
+radian,/ˈreɪdiən/,ra-đi-an,180^{\circ}=\pi radians.,11,Bài 1. Giá trị lượng giác của góc lượng giác
+undefined,/ˌʌndɪˈfaɪnd/,không xác định,\tan\dfrac{\pi}{2} is undefined.,11,Bài 1. Giá trị lượng giác của góc lượng giác
+unit circle,/ˈjuːnɪt ˈsɜːkl/,đường tròn lượng giác,M lies on the unit circle.,11,Bài 1. Giá trị lượng giác của góc lượng giác
+addition formula,/əˈdɪʃn ˈfɔːmjələ/,công thức cộng,Use the addition formula for \sin 75^{\circ}.,11,Bài 2. Công thức lượng giác
+denominator,/dɪˈnɒmɪneɪtə(r)/,mẫu số,The denominator must not be 0.,11,Bài 2. Công thức lượng giác
+double-angle formula,/ˈdʌbl ˈæŋɡl ˈfɔːmjələ/,công thức nhân đôi,\sin 2a=2\sin a\cos a is a double-angle formula.,11,Bài 2. Công thức lượng giác
+power-reduction formula,/ˈpaʊə rɪˈdʌkʃn ˈfɔːmjələ/,công thức hạ bậc,\sin^2a=\dfrac{1-\cos 2a}{2} is a power-reduction formula.,11,Bài 2. Công thức lượng giác
+product-to-sum,/ˈprɒdʌkt tə sʌm/,biến đổi tích thành tổng,Convert the product to a sum.,11,Bài 2. Công thức lượng giác
+simplify,/ˈsɪmplɪfaɪ/,rút gọn,Simplify the expression.,11,Bài 2. Công thức lượng giác
+sum-to-product,/sʌm tə ˈprɒdʌkt/,biến đổi tổng thành tích,Convert the sum to a product.,11,Bài 2. Công thức lượng giác
+amplitude,/ˈæmplɪtjuːd/,biên độ,The amplitude is 15 metres.,11,Bài 3. Hàm số lượng giác
+even function,/ˈiːvn ˈfʌŋkʃn/,hàm chẵn,y=\cos x is an even function.,11,Bài 3. Hàm số lượng giác
+odd function,/ɒd ˈfʌŋkʃn/,hàm lẻ,y=\sin x is an odd function.,11,Bài 3. Hàm số lượng giác
+period,/ˈpɪəriəd/,chu kì,The period of \tan x is \pi.,11,Bài 3. Hàm số lượng giác
+periodic,/ˌpɪəriˈɒdɪk/,tuần hoàn,The function is periodic.,11,Bài 3. Hàm số lượng giác
+check,/tʃek/,kiểm tra,Check your solutions.,11,Bài 4. Phương trình lượng giác cơ bản
+degree,/dɪˈɡriː/,độ,x=30^{\circ}+k360^{\circ}.,11,Bài 4. Phương trình lượng giác cơ bản
+equation,/ɪˈkweɪʒn/,phương trình,Solve the equation \sin x=\dfrac{1}{2}.,11,Bài 4. Phương trình lượng giác cơ bản
+general solution,/ˈdʒenrəl səˈluːʃn/,nghiệm tổng quát,The general solution is x=\dfrac{\pi}{4}+k\pi.,11,Bài 4. Phương trình lượng giác cơ bản
+no solution,/nəʊ səˈluːʃn/,vô nghiệm,\sin x=2 has no solution.,11,Bài 4. Phương trình lượng giác cơ bản
+particular solution,/pəˈtɪkjələ(r) səˈluːʃn/,nghiệm riêng,A particular solution is x=\dfrac{\pi}{4}.,11,Bài 4. Phương trình lượng giác cơ bản
+satisfy,/ˈsætɪsfaɪ/,thỏa mãn,The solution satisfies the equation.,11,Bài 4. Phương trình lượng giác cơ bản
+bounded,/ˈbaʊndɪd/,bị chặn,"0<u_n\le 1, so (u_n) is bounded.",11,Bài 5. Dãy số
+bounded above / below,/ˈbaʊndɪd əˈbʌv/ — /bɪˈləʊ/,bị chặn trên / bị chặn dưới,u_n=n^2 is bounded below by 1.,11,Bài 5. Dãy số
+finite / infinite,/ˈfaɪnaɪt/ — /ˈɪnfɪnət/,hữu hạn / vô hạn,A 12-week plan gives a finite sequence.,11,Bài 5. Dãy số
+index,/ˈɪndeks/,chỉ số,"In u_n, the index is n.",11,Bài 5. Dãy số
+recurrence relation,/rɪˈkʌrəns rɪˈleɪʃn/,hệ thức truy hồi,u_{n+1}=u_n+2 is a recurrence relation.,11,Bài 5. Dãy số
+sequence,/ˈsiːkwəns/,dãy số,"2,4,6,8,\ldots is a sequence.",11,Bài 5. Dãy số
+term,/tɜːm/,số hạng,The first term is u_1.,11,Bài 5. Dãy số
+arithmetic progression,/ˌærɪθˈmetɪk prəˈɡreʃn/,cấp số cộng,"3,7,11,15,\ldots is an arithmetic progression.",11,Bài 6. Cấp số cộng
+average,/ˈævərɪdʒ/,trung bình cộng,11 is the average of 7 and 15.,11,Bài 6. Cấp số cộng
+common difference,/ˈkɒmən ˈdɪfrəns/,công sai,The common difference is d=4.,11,Bài 6. Cấp số cộng
+consecutive terms,/kənˈsekjətɪv tɜːmz/,các số hạng liên tiếp,"7,11,15 are consecutive terms.",11,Bài 6. Cấp số cộng
+first term,/fɜːst tɜːm/,số hạng đầu,The first term is u_1=18.,11,Bài 6. Cấp số cộng
+increase / decrease,/ɪnˈkriːs/ — /dɪˈkriːs/,tăng / giảm,"If d<0, the progression decreases.",11,Bài 6. Cấp số cộng
+row of seats,/rəʊ əv siːts/,hàng ghế,Row 15 has 46 seats.,11,Bài 6. Cấp số cộng
+sum of the first $n$ terms,/sʌm/,tổng $n$ số hạng đầu,S_{15}=480.,11,Bài 6. Cấp số cộng
+common ratio,/ˈkɒmən ˈreɪʃiəʊ/,công bội,The common ratio is q=3.,11,Bài 7. Cấp số nhân
+compound interest,/ˈkɒmpaʊnd ˈɪntrəst/,lãi kép,Compound interest gives about 98.00 million dong.,11,Bài 7. Cấp số nhân
+decay,/dɪˈkeɪ/,"phân rã, suy giảm",Decay uses the ratio 1-r.,11,Bài 7. Cấp số nhân
+geometric progression,/ˌdʒiːəˈmetrɪk prəˈɡreʃn/,cấp số nhân,"2,6,18,54,\ldots is a geometric progression.",11,Bài 7. Cấp số nhân
+growth,/ɡrəʊθ/,tăng trưởng,Population growth follows A_n=A(1+r)^n.,11,Bài 7. Cấp số nhân
+insert,/ɪnˈsɜːt/,chèn thêm,Insert two terms between 2 and 54.,11,Bài 7. Cấp số nhân
+class,/klɑːs/,nhóm,The class [60;90) has frequency 15.,11,Bài 8. Mẫu số liệu ghép nhóm
+class midpoint,/klɑːs ˈmɪdpɔɪnt/,giá trị đại diện của nhóm,The midpoint of [10;20) is 15.,11,Bài 8. Mẫu số liệu ghép nhóm
+distribution,/ˌdɪstrɪˈbjuːʃn/,phân bố,Describe the distribution of the data.,11,Bài 8. Mẫu số liệu ghép nhóm
+endpoint,/ˈendpɔɪnt/,đầu mút,The right endpoint belongs to the next class.,11,Bài 8. Mẫu số liệu ghép nhóm
+frequency polygon,/ˈfriːkwənsi ˈpɒlɪɡɒn/,biểu đồ dạng đoạn thẳng,Join the points (5;3) and (15;8).,11,Bài 8. Mẫu số liệu ghép nhóm
+grouped data,/ɡruːpt ˈdeɪtə/,mẫu số liệu ghép nhóm,Grouped data summarise many values.,11,Bài 8. Mẫu số liệu ghép nhóm
+histogram,/ˈhɪstəɡræm/,biểu đồ dạng cột,The bars in a histogram are adjacent.,11,Bài 8. Mẫu số liệu ghép nhóm
+relative frequency,/ˈrelətɪv ˈfriːkwənsi/,tần số tương đối,The relative frequency is 30\%.,11,Bài 8. Mẫu số liệu ghép nhóm
+sample size,/ˈsɑːmpl saɪz/,cỡ mẫu,The sample size is n=40.,11,Bài 8. Mẫu số liệu ghép nhóm
+cumulative frequency,/ˈkjuːmjələtɪv ˈfriːkwənsi/,tần số tích lũy,"Cumulative frequencies: 4, 14, 28, 36, 40.",11,Bài 9. Các số đặc trưng đo xu thế trung tâm
+estimate,/ˈestɪmət/,giá trị ước lượng,These values are estimates.,11,Bài 9. Các số đặc trưng đo xu thế trung tâm
+modal class,/ˈməʊdl klɑːs/,nhóm chứa mốt,The modal class is [20;30).,11,Bài 9. Các số đặc trưng đo xu thế trung tâm
+coplanar,/kəʊˈpleɪnə(r)/,đồng phẳng,Four points of a tetrahedron are not coplanar.,11,Bài 10. Đường thẳng và mặt phẳng trong không gian
+cross-section,/ˈkrɒs sekʃn/,thiết diện,The cross-section is triangle MNP.,11,Bài 10. Đường thẳng và mặt phẳng trong không gian
+line,/laɪn/,đường thẳng,Line d lies in plane (P).,11,Bài 10. Đường thẳng và mặt phẳng trong không gian
+line of intersection,/laɪn ɒv ˌɪntəˈsekʃn/,giao tuyến,The line of intersection is SO.,11,Bài 10. Đường thẳng và mặt phẳng trong không gian
+plane,/pleɪn/,mặt phẳng,Three non-collinear points determine a plane.,11,Bài 10. Đường thẳng và mặt phẳng trong không gian
+point,/pɔɪnt/,điểm,Point A lies in plane (P).,11,Bài 10. Đường thẳng và mặt phẳng trong không gian
+pyramid,/ˈpɪrəmɪd/,hình chóp,Pyramid S.ABCD has apex S.,11,Bài 10. Đường thẳng và mặt phẳng trong không gian
+tetrahedron,/ˌtetrəˈhiːdrən/,hình tứ diện,A tetrahedron has four triangular faces.,11,Bài 10. Đường thẳng và mặt phẳng trong không gian
+coincident lines,/kəʊˈɪnsɪdənt laɪnz/,hai đường thẳng trùng nhau,Coincident lines have infinitely many common points.,11,Bài 11. Hai đường thẳng song song
+intersecting lines,/ˌɪntəˈsektɪŋ laɪnz/,hai đường thẳng cắt nhau,SA and SB are intersecting lines.,11,Bài 11. Hai đường thẳng song song
+midline,/ˈmɪdlaɪn/,đường trung bình,MN is a midline of triangle SAB.,11,Bài 11. Hai đường thẳng song song
+parallel lines,/ˈpærəlel laɪnz/,hai đường thẳng song song,AB and CD are parallel lines.,11,Bài 11. Hai đường thẳng song song
+ratio,/ˈreɪʃiəʊ/,tỉ số,The ratio \dfrac{SM}{SA} equals \dfrac{1}{3}.,11,Bài 11. Hai đường thẳng song song
+skew lines,/skjuː laɪnz/,hai đường thẳng chéo nhau,AB and CD in a tetrahedron are skew lines.,11,Bài 11. Hai đường thẳng song song
+unique,/juˈniːk/,duy nhất,The parallel line through M is unique.,11,Bài 11. Hai đường thẳng song song
+auxiliary line,/ɔːɡˈzɪliəri laɪn/,đường thẳng phụ,Use AB as the auxiliary line.,11,Bài 12. Đường thẳng và mặt phẳng song song
+common point,/ˈkɒmən pɔɪnt/,điểm chung,Parallel line and plane have no common point.,11,Bài 12. Đường thẳng và mặt phẳng song song
+contained in a plane,/kənˈteɪnd ɪn ə pleɪn/,nằm trong mặt phẳng,AB is contained in plane (ABCD).,11,Bài 12. Đường thẳng và mặt phẳng song song
+intersect,/ˌɪntəˈsekt/,cắt nhau,Line SD intersects plane (ABCD) at D.,11,Bài 12. Đường thẳng và mặt phẳng song song
+intersection line,/ˌɪntəˈsekʃn laɪn/,giao tuyến,The intersection line passes through B.,11,Bài 12. Đường thẳng và mặt phẳng song song
+parallel to a plane,/ˈpærəlel tuː ə pleɪn/,song song với mặt phẳng,MN is parallel to plane (ABCD).,11,Bài 12. Đường thẳng và mặt phẳng song song
+criterion,/kraɪˈtɪəriən/,dấu hiệu nhận biết,Use the criterion to prove (P)\parallel (Q).,11,Bài 13. Hai mặt phẳng song song
+frustum,/ˈfrʌstəm/,hình chóp cụt,The two bases of a frustum lie in parallel planes.,11,Bài 13. Hai mặt phẳng song song
+parallel planes,/ˈpærəlel pleɪnz/,hai mặt phẳng song song,(P) and (Q) are parallel planes.,11,Bài 13. Hai mặt phẳng song song
+parallelepiped,/ˌpærəleləˈpaɪpɪd/,hình hộp,Opposite faces of a parallelepiped are parallel.,11,Bài 13. Hai mặt phẳng song song
+prism,/ˈprɪzəm/,hình lăng trụ,A triangular prism has two triangular bases.,11,Bài 13. Hai mặt phẳng song song
+Thales' theorem in space,/ˈθeɪliːz ˈθɪərəm ɪn speɪs/,định lí Thalès trong không gian,"By Thales' theorem in space, the segments are proportional.",11,Bài 13. Hai mặt phẳng song song
+third plane,/θɜːd pleɪn/,mặt phẳng thứ ba,A third plane cuts the two parallel planes.,11,Bài 13. Hai mặt phẳng song song
+direction of projection,/daɪˈrekʃn əv prəˈdʒekʃn/,phương chiếu,The direction of projection is the line \ell.,11,Bài 14. Phép chiếu song song
+hidden edge,/ˈhɪdn edʒ/,cạnh khuất,Hidden edges are drawn dashed.,11,Bài 14. Phép chiếu song song
+image,/ˈɪmɪdʒ/,hình chiếu,The image of M is M'.,11,Bài 14. Phép chiếu song song
+parallel projection,/ˈpærəlel prəˈdʒekʃn/,phép chiếu song song,Sunlight gives a parallel projection.,11,Bài 14. Phép chiếu song song
+projection plane,/prəˈdʒekʃn pleɪn/,mặt phẳng chiếu,The image lies in the projection plane (P).,11,Bài 14. Phép chiếu song song
+ratio of lengths,/ˈreɪʃiəʊ əv leŋθs/,tỉ số độ dài,Ratios of lengths are preserved.,11,Bài 14. Phép chiếu song song
+representation,/ˌreprɪzenˈteɪʃn/,hình biểu diễn,Draw a representation of the prism.,11,Bài 14. Phép chiếu song song
+conjugate,/ˈkɒndʒəɡət/,biểu thức liên hợp,Multiply by the conjugate.,11,Bài 15. Giới hạn của dãy số
+convergent,/kənˈvɜːdʒənt/,hội tụ,A convergent sequence has a finite limit.,11,Bài 15. Giới hạn của dãy số
+divergent,/daɪˈvɜːdʒənt/,phân kì,The sequence n^2 is divergent.,11,Bài 15. Giới hạn của dãy số
+geometric series,/ˌdʒiːəˈmetrɪk ˈsɪəriːz/,cấp số nhân,An infinite geometric series with \lvert q\rvert<1 has a sum.,11,Bài 15. Giới hạn của dãy số
+indeterminate form,/ˌɪndɪˈtɜːmɪnət fɔːm/,dạng vô định,Transform the expression to remove the indeterminate form.,11,Bài 15. Giới hạn của dãy số
+infinity,/ɪnˈfɪnəti/,vô cực,"As n tends to infinity, u_n tends to L.",11,Bài 15. Giới hạn của dãy số
+limit,/ˈlɪmɪt/,giới hạn,The limit of u_n is L.,11,Bài 15. Giới hạn của dãy số
+squeeze principle,/skwiːz ˈprɪnsəpl/,nguyên lí kẹp,Use the squeeze principle for \dfrac{(-1)^n}{n}.,11,Bài 15. Giới hạn của dãy số
+sum,/sʌm/,tổng,The sum is S=\dfrac{u_1}{1-q}.,11,Bài 15. Giới hạn của dãy số
+direct substitution,/daɪˈrekt ˌsʌbstɪˈtjuːʃn/,thay trực tiếp,Use direct substitution when the denominator is not zero.,11,Bài 16. Giới hạn của hàm số
+factorise,/ˈfæktəraɪz/,phân tích thành nhân tử,Factorise the numerator first.,11,Bài 16. Giới hạn của hàm số
+infinite limit,/ˈɪnfɪnət ˈlɪmɪt/,giới hạn vô cực,The right-hand limit is an infinite limit.,11,Bài 16. Giới hạn của hàm số
+left-hand limit,/left hænd ˈlɪmɪt/,giới hạn trái,The left-hand limit is 2.,11,Bài 16. Giới hạn của hàm số
+limit at infinity,/ˈlɪmɪt ət ɪnˈfɪnəti/,giới hạn tại vô cực,Find the limit at infinity.,11,Bài 16. Giới hạn của hàm số
+limit of a function,/ˈlɪmɪt əv ə ˈfʌŋkʃn/,giới hạn của hàm số,The limit of f(x) as x tends to 2 is 4.,11,Bài 16. Giới hạn của hàm số
+one-sided limit,/wʌn ˈsaɪdɪd ˈlɪmɪt/,giới hạn một phía,Compute both one-sided limits.,11,Bài 16. Giới hạn của hàm số
+right-hand limit,/raɪt hænd ˈlɪmɪt/,giới hạn phải,The right-hand limit is 2.,11,Bài 16. Giới hạn của hàm số
+closed interval,/kləʊzd ˈɪntəvl/,đoạn,Continuous on the closed interval [a;b].,11,Bài 17. Hàm số liên tục
+continuity,/ˌkɒntɪˈnjuːəti/,tính liên tục,Check continuity at x_0.,11,Bài 17. Hàm số liên tục
+continuous function,/kənˈtɪnjuəs ˈfʌŋkʃn/,hàm số liên tục,A polynomial is a continuous function.,11,Bài 17. Hàm số liên tục
+discontinuity,/ˌdɪskɒntɪˈnjuːəti/,tính gián đoạn,There is a discontinuity at x=2.,11,Bài 17. Hàm số liên tục
+Intermediate Value Theorem,/ˌɪntəˈmiːdiət ˈvæljuː ˈθɪərəm/,định lí giá trị trung gian,By the Intermediate Value Theorem...,11,Bài 17. Hàm số liên tục
+point of discontinuity,/pɔɪnt ɒv ˌdɪskɒntɪˈnjuːəti/,điểm gián đoạn,x=-1 is a point of discontinuity.,11,Bài 17. Hàm số liên tục
+$n$-th root,/enθ ruːt/,căn bậc $n$,\sqrt[3]{8} is a cube root.,11,Bài 18. Lũy thừa với số mũ thực
+base,/beɪs/,cơ số,"In 2^3, the base is 2.",11,Bài 18. Lũy thừa với số mũ thực
+cube root,/kjuːb ruːt/,căn bậc ba,\sqrt[3]{-8}=-2.,11,Bài 18. Lũy thừa với số mũ thực
+exponent,/ɪkˈspəʊnənt/,số mũ,"In 2^3, the exponent is 3.",11,Bài 18. Lũy thừa với số mũ thực
+integer exponent,/ˈɪntɪdʒə(r) ɪkˈspəʊnənt/,số mũ nguyên,2^{-2} has an integer exponent.,11,Bài 18. Lũy thừa với số mũ thực
+power,/ˈpaʊə(r)/,lũy thừa,2^3 is a power.,11,Bài 18. Lũy thừa với số mũ thực
+rational exponent,/ˈræʃnəl ɪkˈspəʊnənt/,số mũ hữu tỉ,8^{\frac{2}{3}} has a rational exponent.,11,Bài 18. Lũy thừa với số mũ thực
+real exponent,/rɪəl ɪkˈspəʊnənt/,số mũ thực,2^{\sqrt{2}} has a real exponent.,11,Bài 18. Lũy thừa với số mũ thực
+square root,/skweə ruːt/,căn bậc hai,\sqrt{9}=3.,11,Bài 18. Lũy thừa với số mũ thực
+argument,/ˈɑːɡjumənt/,số lấy lôgarit,The argument must be positive.,11,Bài 19. Lôgarit
+change of base,/tʃeɪndʒ ɒv beɪs/,đổi cơ số,Change the base to 2.,11,Bài 19. Lôgarit
+common logarithm,/ˈkɒmən ˈlɒɡərɪðəm/,lôgarit thập phân,\log 1000=3.,11,Bài 19. Lôgarit
+logarithm,/ˈlɒɡərɪðəm/,lôgarit,\log_2 8=3.,11,Bài 19. Lôgarit
+natural logarithm,/ˈnætʃrəl ˈlɒɡərɪðəm/,lôgarit tự nhiên,\ln e=1.,11,Bài 19. Lôgarit
+power rule,/ˈpaʊə ruːl/,quy tắc lũy thừa,\log_a(x^{\alpha})=\alpha\log_a x.,11,Bài 19. Lôgarit
+product rule,/ˈprɒdʌkt ruːl/,quy tắc tích,\log_a(xy)=\log_a x+\log_a y.,11,Bài 19. Lôgarit
+quotient rule,/ˈkwəʊʃnt ruːl/,quy tắc thương,\log_a\left(\dfrac{x}{y}\right)=\log_a x-\log_a y.,11,Bài 19. Lôgarit
+exponential function,/ˌekspəˈnenʃl ˈfʌŋkʃn/,hàm số mũ,y=2^x is an exponential function.,11,Bài 20. Hàm số mũ và hàm số lôgarit
+growth model,/ɡrəʊθ ˈmɒdl/,mô hình tăng trưởng,N(t)=500\cdot 2^t is a growth model.,11,Bài 20. Hàm số mũ và hàm số lôgarit
+horizontal asymptote,/ˌhɒrɪˈzɒntl ˈæsɪmptəʊt/,tiệm cận ngang,Horizontal asymptote y=0.,11,Bài 20. Hàm số mũ và hàm số lôgarit
+inverse function,/ˈɪnvɜːs ˈfʌŋkʃn/,hàm ngược,They are inverse functions.,11,Bài 20. Hàm số mũ và hàm số lôgarit
+logarithmic function,/ˌlɒɡəˈrɪðmɪk ˈfʌŋkʃn/,hàm số lôgarit,y=\log_2 x is a logarithmic function.,11,Bài 20. Hàm số mũ và hàm số lôgarit
+vertical asymptote,/ˈvɜːtɪkl ˈæsɪmptəʊt/,tiệm cận đứng,Vertical asymptote x=0.,11,Bài 20. Hàm số mũ và hàm số lôgarit
+domain condition,/dəʊˈmeɪn kənˈdɪʃn/,điều kiện xác định,,11,"Bài 21. Phương trình, bất phương trình mũ và lôgarit"
+exponential equation,/ˌekspəˈnenʃl ɪˈkweɪʒn/,phương trình mũ,,11,"Bài 21. Phương trình, bất phương trình mũ và lôgarit"
+extraneous root,/ɪkˈstreɪniəs ruːt/,nghiệm ngoại lai,,11,"Bài 21. Phương trình, bất phương trình mũ và lôgarit"
+logarithmic equation,/ˌlɒɡəˈrɪðmɪk ɪˈkweɪʒn/,phương trình lôgarit,,11,"Bài 21. Phương trình, bất phương trình mũ và lôgarit"
+substitution,/ˌsʌbstɪˈtjuːʃn/,phép đổi biến số,Let u=x^2 in the substitution.,11,"Bài 21. Phương trình, bất phương trình mũ và lôgarit"
+angle between two lines,/ˈæŋɡl bɪˈtwiːn tuː laɪnz/,góc giữa hai đường thẳng,,11,Bài 22. Hai đường thẳng vuông góc
+direction vector,/dəˈrekʃn ˈvektə(r)/,vectơ chỉ phương,Two direction vectors lie in the plane.,11,Bài 22. Hai đường thẳng vuông góc
+edge,/edʒ/,cạnh,,11,Bài 22. Hai đường thẳng vuông góc
+perpendicular lines,/ˌpɜːpənˈdɪkjələ laɪnz/,hai đường thẳng vuông góc,,11,Bài 22. Hai đường thẳng vuông góc
+translate a line,/trænsˈleɪt ə laɪn/,tịnh tiến một đường thẳng,,11,Bài 22. Hai đường thẳng vuông góc
+diagonal,/daɪˈæɡənl/,đường chéo,,11,Bài 23. Đường thẳng vuông góc với mặt phẳng
+foot of the perpendicular,/fʊt ɒv ðə ˌpɜːpənˈdɪkjələ/,chân đường vuông góc,,11,Bài 23. Đường thẳng vuông góc với mặt phẳng
+oblique line,/əˈbliːk laɪn/,đường xiên,,11,Bài 23. Đường thẳng vuông góc với mặt phẳng
+perpendicular to a plane,/ˌpɜːpənˈdɪkjələ tuː ə pleɪn/,vuông góc với mặt phẳng,,11,Bài 23. Đường thẳng vuông góc với mặt phẳng
+projection,/prəˈdʒekʃn/,hình chiếu,The projection of d on (P) is d'.,11,Bài 23. Đường thẳng vuông góc với mặt phẳng
+theorem of three perpendiculars,/ˈθɪərəm ɒv θriː ˌpɜːpənˈdɪkjələz/,định lí ba đường vuông góc,,11,Bài 23. Đường thẳng vuông góc với mặt phẳng
+adjacent side,/əˈdʒeɪsnt saɪd/,cạnh kề,,11,Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng
+angle between a line and a plane,/ˈæŋɡl bɪˈtwiːn ə laɪn ənd ə pleɪn/,góc giữa đường thẳng và mặt phẳng,,11,Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng
+height,/haɪt/,chiều cao,,11,Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng
+image of a point,/ˈɪmɪdʒ ɒv ə pɔɪnt/,hình chiếu của một điểm,,11,Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng
+orthogonal projection,/ɔːˈθɒɡənl prəˈdʒekʃn/,phép chiếu vuông góc,,11,Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng
+projecting line,/prəˈdʒektɪŋ laɪn/,đường thẳng chiếu,,11,Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng
+shadow,/ˈʃædəʊ/,bóng,,11,Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng
+angle between two planes,/ˈæŋɡl bɪˈtwiːn tuː pleɪnz/,góc giữa hai mặt phẳng,,11,Bài 25. Hai mặt phẳng vuông góc
+cuboid,/ˈkjuːbɔɪd/,hình hộp chữ nhật,,11,Bài 25. Hai mặt phẳng vuông góc
+dihedral angle,/daɪˈhiːdrəl ˈæŋɡl/,góc nhị diện,,11,Bài 25. Hai mặt phẳng vuông góc
+lateral face,/ˈlætərəl feɪs/,mặt bên,,11,Bài 25. Hai mặt phẳng vuông góc
+perpendicular planes,/ˌpɜːpənˈdɪkjələ pleɪnz/,hai mặt phẳng vuông góc,,11,Bài 25. Hai mặt phẳng vuông góc
+plane angle,/pleɪn ˈæŋɡl/,góc phẳng nhị diện,,11,Bài 25. Hai mặt phẳng vuông góc
+right prism,/raɪt ˈprɪzəm/,hình lăng trụ đứng,,11,Bài 25. Hai mặt phẳng vuông góc
+common perpendicular,/ˈkɒmən ˌpɜːpənˈdɪkjələ/,đường vuông góc chung,,11,Bài 26. Khoảng cách
+distance,/ˈdɪstəns/,quãng đường,The distance is \dfrac{5}{2}.,11,Bài 26. Khoảng cách
+perpendicular segment,/ˌpɜːpənˈdɪkjələ ˈseɡmənt/,đoạn vuông góc,,11,Bài 26. Khoảng cách
+ratio of distances,/ˈreɪʃiəʊ əv ˈdɪstənsɪz/,tỉ số khoảng cách,,11,Bài 26. Khoảng cách
+shortest segment,/ˈʃɔːtɪst ˈseɡmənt/,đoạn ngắn nhất,,11,Bài 26. Khoảng cách
+base area,/beɪs ˈeəriə/,diện tích đáy,,11,Bài 27. Thể tích
+cube,/kjuːb/,hình lập phương,,11,Bài 27. Thể tích
+ratio of volumes,/ˈreɪʃiəʊ əv ˈvɒljuːmz/,tỉ số thể tích,,11,Bài 27. Thể tích
+volume,/ˈvɒljuːm/,thể tích,The volume is 8\pi cubic units.,11,Bài 27. Thể tích
+exactly one,/ɪɡˈzæktli wʌn/,đúng một,Exactly one coin shows heads.,11,"Bài 28. Biến cố hợp, biến cố giao, biến cố độc lập"
+favourable outcomes,/ˈfeɪvərəbl ˈaʊtkʌmz/,các kết quả thuận lợi,,11,"Bài 28. Biến cố hợp, biến cố giao, biến cố độc lập"
+independent events,/ˌɪndɪˈpendənt ɪˈvents/,biến cố độc lập,The two coins give independent events.,11,"Bài 28. Biến cố hợp, biến cố giao, biến cố độc lập"
+mutually exclusive events,/ˈmjuːtʃuəli ɪkˈskluːsɪv ɪˈvents/,hai biến cố xung khắc,,11,"Bài 28. Biến cố hợp, biến cố giao, biến cố độc lập"
+mutually exclusive,/ˈmjuːtʃuəli ɪkˈskluːsɪv/,xung khắc,The events are mutually exclusive.,11,Bài 29. Công thức cộng xác suất
+both,/bəʊθ/,cả hai,Both shooters hit the target.,11,Bài 30. Công thức nhân xác suất cho hai biến cố độc lập
+neither,/ˈnaɪðə(r)/,"không ai, không cái nào",Neither shooter hits.,11,Bài 30. Công thức nhân xác suất cho hai biến cố độc lập
+repeated trial,/rɪˈpiːtɪd ˈtraɪəl/,phép thử lặp lại,Tossing a coin three times is a repeated trial.,11,Bài 30. Công thức nhân xác suất cho hai biến cố độc lập
+acceleration,/əkˌseləˈreɪʃn/,gia tốc,Acceleration is the derivative of velocity.,11,Bài 31. Định nghĩa và ý nghĩa của đạo hàm
+continuous,/kənˈtɪnjuəs/,liên tục,The function is continuous at 0.,11,Bài 31. Định nghĩa và ý nghĩa của đạo hàm
+derivative,/dɪˈrɪvətɪv/,đạo hàm,The derivative of x^2 is 2x.,11,Bài 31. Định nghĩa và ý nghĩa của đạo hàm
+difference quotient,/ˈdɪfrəns ˈkwəʊʃnt/,tỉ số $\dfrac{\Delta y}{\Delta x}$,Simplify the difference quotient.,11,Bài 31. Định nghĩa và ý nghĩa của đạo hàm
+differentiable,/ˌdɪfəˈrenʃiəbl/,có đạo hàm,\lvert x\rvert is not differentiable at 0.,11,Bài 31. Định nghĩa và ý nghĩa của đạo hàm
+instantaneous velocity,/ˌɪnstənˈteɪniəs vəˈlɒsəti/,vận tốc tức thời,The instantaneous velocity is 20 m/s.,11,Bài 31. Định nghĩa và ý nghĩa của đạo hàm
+rate of change,/reɪt əv tʃeɪndʒ/,tốc độ thay đổi,The rate of change is -5 per minute.,11,Bài 31. Định nghĩa và ý nghĩa của đạo hàm
+secant line,/ˈsiːkənt laɪn/,cát tuyến,The secant line approaches the tangent line.,11,Bài 31. Định nghĩa và ý nghĩa của đạo hàm
+slope,/sləʊp/,hệ số góc,The slope is 4.,11,Bài 31. Định nghĩa và ý nghĩa của đạo hàm
+tangent line,/ˈtændʒənt laɪn/,tiếp tuyến,The tangent line is y=4x-4.,11,Bài 31. Định nghĩa và ý nghĩa của đạo hàm
+chain rule,/tʃeɪn ruːl/,quy tắc hàm hợp,Apply the chain rule.,11,Bài 32. Các quy tắc tính đạo hàm
+composite function,/ˈkɒmpəzɪt ˈfʌŋkʃn/,hàm hợp,\sin(2x+1) is a composite function.,11,Bài 32. Các quy tắc tính đạo hàm
+velocity,/vəˈlɒsəti/,vận tốc,The velocity is 10 cm/s.,11,Bài 32. Các quy tắc tính đạo hàm
+braking,/ˈbreɪkɪŋ/,"phanh xe, hãm",Braking gives negative acceleration.,11,Bài 33. Đạo hàm cấp hai
+differentiate twice,/ˌdɪfəˈrenʃieɪt twaɪs/,lấy đạo hàm hai lần,Differentiate twice to get f''(x).,11,Bài 33. Đạo hàm cấp hai
+instantaneous,/ˌɪnstənˈteɪniəs/,tức thời,Instantaneous acceleration at t=3.,11,Bài 33. Đạo hàm cấp hai
+position function,/pəˈzɪʃn ˈfʌŋkʃn/,hàm quãng đường,s(t) is the position function.,11,Bài 33. Đạo hàm cấp hai
+projectile,/prəˈdʒektaɪl/,vật được ném,The projectile reaches 20 m.,11,Bài 33. Đạo hàm cấp hai
+second derivative,/ˈsekənd dɪˈrɪvətɪv/,đạo hàm cấp hai,The second derivative is 6x-6.,11,Bài 33. Đạo hàm cấp hai
+critical point,/ˈkrɪtɪkl pɔɪnt/,điểm tới hạn,,12,Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+maximum / minimum,/ˈmæksɪməm/ – /ˈmɪnɪməm/,giá trị lớn nhất / nhỏ nhất,,12,Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+optimisation,/ˌɒptɪmaɪˈzeɪʃn/,sự tối ưu,,12,Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+direction,/dəˈrekʃn/,hướng,,12,Bài 6. Vectơ trong không gian
+axis,/ˈæksɪs/,trục tọa độ,,12,Bài 7. Hệ trục tọa độ trong không gian
+coordinate plane,/kəʊˈɔːdɪnət pleɪn/,mặt phẳng tọa độ,,12,Bài 7. Hệ trục tọa độ trong không gian
+symmetric point,/sɪˈmetrɪk pɔɪnt/,điểm đối xứng,,12,Bài 7. Hệ trục tọa độ trong không gian
+angle,/ˈæŋɡl/,góc,The angle is 60^{\circ}.,12,Bài 8. Biểu thức tọa độ của các phép toán vectơ
+length,/leŋθ/,độ dài vectơ,,12,Bài 8. Biểu thức tọa độ của các phép toán vectơ
+parallel,/ˈpærəlel/,song song,The two planes are parallel.,12,Bài 8. Biểu thức tọa độ của các phép toán vectơ
+class interval,/klɑːs ˈɪntəvl/,"nhóm, khoảng lớp",The class interval is [155;160).,12,Bài 9. Khoảng biến thiên và khoảng tứ phân vị của mẫu số liệu ghép nhóm
+concentrated,/ˈkɒnsntreɪtɪd/,tập trung,The data are concentrated around the mean.,12,Bài 10. Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm
+deviation,/ˌdiːviˈeɪʃn/,độ lệch,The deviation is c_i-\overline{x}.,12,Bài 10. Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm
+representative value,/ˌreprɪˈzentətɪv ˈvæljuː/,giá trị đại diện,We use 20 as the representative value.,12,Bài 10. Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm
+antiderivative,/ˌæntidɪˈrɪvətɪv/,nguyên hàm,x^3 is an antiderivative of 3x^2.,12,Bài 11. Nguyên hàm
+initial condition,/ɪˈnɪʃl kənˈdɪʃn/,điều kiện ban đầu,Use F(0)=3 to find C.,12,Bài 11. Nguyên hàm
+accumulated change,/əˈkjuːmjəleɪtɪd tʃeɪndʒ/,lượng thay đổi tích lũy,The accumulated change is 24 litres.,12,Bài 12. Tích phân
+definite integral,/ˈdefɪnət ˈɪntɪɡrəl/,tích phân xác định,"\int_0^2(3x^2-2x+1)\,\mathrm{d}x=6.",12,Bài 12. Tích phân
+integrand,/ˈɪntɪɡrənd/,hàm dưới dấu tích phân,The integrand is 3x^2-2x+1.,12,Bài 12. Tích phân
+integration by parts,/ˌɪntɪˈɡreɪʃn baɪ pɑːts/,tích phân từng phần,Use integration by parts for xe^x.,12,Bài 12. Tích phân
+lower limit,/ˈləʊə(r) ˈlɪmɪt/,cận dưới,The lower limit is 0.,12,Bài 12. Tích phân
+signed area,/saɪnd ˈeəriə/,diện tích có dấu,The signed area is \dfrac{3}{2}.,12,Bài 12. Tích phân
+upper limit,/ˈʌpə(r) ˈlɪmɪt/,cận trên,The upper limit is 2.,12,Bài 12. Tích phân
+area,/ˈeəriə/,diện tích,The area is \dfrac{4}{3} square units.,12,Bài 13. Ứng dụng hình học của tích phân
+curve,/kɜːv/,"đường cong, đồ thị",The curve crosses the x-axis at x=2.,12,Bài 13. Ứng dụng hình học của tích phân
+intersection point,/ˌɪntəˈsekʃn pɔɪnt/,giao điểm,Find the intersection points first.,12,Bài 13. Ứng dụng hình học của tích phân
+radius,/ˈreɪdiəs/,bán kính,The radius is $R=\left,12,Bài 13. Ứng dụng hình học của tích phân
+region,/ˈriːdʒən/,"miền, hình phẳng",The region is bounded by two curves.,12,Bài 13. Ứng dụng hình học của tích phân
+solid,/ˈsɒlɪd/,"vật thể, khối",Slice the solid into thin pieces.,12,Bài 13. Ứng dụng hình học của tích phân
+solid of revolution,/ˈsɒlɪd əv ˌrevəˈluːʃn/,khối tròn xoay,Rotating the region gives a solid of revolution.,12,Bài 13. Ứng dụng hình học của tích phân
+square / cubic units,/skweə ˈjuːnɪts/,đơn vị diện tích / thể tích,"Write square units for area, cubic units for volume.",12,Bài 13. Ứng dụng hình học của tích phân
+coincident,/kəʊˈɪnsɪdənt/,trùng nhau,"The planes are coincident, not parallel.",12,Bài 14. Phương trình mặt phẳng
+cross product,/krɒs ˈprɒdʌkt/,tích có hướng,Use the cross product to find a normal vector.,12,Bài 14. Phương trình mặt phẳng
+general equation,/ˈdʒenrəl ɪˈkweɪʒn/,phương trình tổng quát,Write the general equation of the plane.,12,Bài 14. Phương trình mặt phẳng
+normal vector,/ˈnɔːml ˈvektə(r)/,vectơ pháp tuyến,A normal vector is (2;-3;1).,12,Bài 14. Phương trình mặt phẳng
+parametric equations,/ˌpærəˈmetrɪk ɪˈkweɪʒnz/,phương trình tham số,Write the parametric equations.,12,Bài 15. Phương trình đường thẳng trong không gian
+symmetric form,/sɪˈmetrɪk fɔːm/,phương trình chính tắc,No symmetric form if a denominator is 0.,12,Bài 15. Phương trình đường thẳng trong không gian
+absolute value,/ˈæbsəluːt ˈvæljuː/,giá trị tuyệt đối,Take the absolute value in the numerator.,12,Bài 16. Công thức tính góc trong không gian
+centre,/ˈsentə(r)/,tâm,The centre is I(1;-2;3).,12,Bài 17. Phương trình mặt cầu
+diameter,/daɪˈæmɪtə(r)/,đường kính,AB is a diameter of the sphere.,12,Bài 17. Phương trình mặt cầu
+inside,/ˌɪnˈsaɪd/,nằm trong,The point lies inside the sphere.,12,Bài 17. Phương trình mặt cầu
+outside,/ˌaʊtˈsaɪd/,nằm ngoài,The point lies outside the sphere.,12,Bài 17. Phương trình mặt cầu
+section,/ˈsekʃn/,"giao tuyến, thiết diện",The section is a circle of radius 4.,12,Bài 17. Phương trình mặt cầu
+sphere,/sfɪə(r)/,mặt cầu,The sphere has radius 5.,12,Bài 17. Phương trình mặt cầu
+conditional probability,/kənˈdɪʃənl ˌprɒbəˈbɪləti/,xác suất có điều kiện,P(A\mid B) is a conditional probability.,12,Bài 18. Xác suất có điều kiện
+given that,/ˈɡɪvn ðæt/,"biết rằng, với điều kiện","Given that B occurs, find P(A\mid B).",12,Bài 18. Xác suất có điều kiện
+independent,/ˌɪndɪˈpendənt/,độc lập,The two events are independent.,12,Bài 18. Xác suất có điều kiện
+two-way table,/tuː weɪ ˈteɪbl/,bảng hai chiều,Read the condition from one row of the two-way table.,12,Bài 18. Xác suất có điều kiện
+Bayes' formula,/beɪz ˈfɔːmjələ/,công thức Bayes,Bayes' formula reverses the condition.,12,Bài 19. Công thức xác suất toàn phần và công thức Bayes
+branch,/brɑːntʃ/,nhánh,Add the branches leading to A.,12,Bài 19. Công thức xác suất toàn phần và công thức Bayes
+defective,/dɪˈfektɪv/,"lỗi, hỏng",The product is defective.,12,Bài 19. Công thức xác suất toàn phần và công thức Bayes
+partition,/pɑːˈtɪʃn/,hệ biến cố đầy đủ,The two workshops form a partition.,12,Bài 19. Công thức xác suất toàn phần và công thức Bayes
+posterior probability,/pɒˈstɪəriə(r) ˌprɒbəˈbɪləti/,xác suất hậu nghiệm,The posterior probabilities sum to 1.,12,Bài 19. Công thức xác suất toàn phần và công thức Bayes
+prior probability,/ˈpraɪə(r) ˌprɒbəˈbɪləti/,xác suất tiên nghiệm,The prior probability of spam is 0.3.,12,Bài 19. Công thức xác suất toàn phần và công thức Bayes
+source,/sɔːs/,nguồn,Each machine is a source.,12,Bài 19. Công thức xác suất toàn phần và công thức Bayes
+total probability,/ˈtəʊtl ˌprɒbəˈbɪləti/,xác suất toàn phần,Use total probability for the denominator.,12,Bài 19. Công thức xác suất toàn phần và công thức Bayes

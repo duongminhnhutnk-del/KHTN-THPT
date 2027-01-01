@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 13. Các số đặc trưng đo xu thế trung tâm — KHBD song ngữ Mức 2 Toán 10</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 10 Bài 13. Các số đặc trưng đo xu thế trung tâm (Measures of Central Tendency): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=10">Danh mục KHBD song ngữ</a> · Toán 10</p>
+<h1>Bài 13. Các số đặc trưng đo xu thế trung tâm</h1>
+<p class="en">Lesson 13. Measures of Central Tendency — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai13-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai13-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=10">← Các bài Toán 10</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 13. CÁC SỐ ĐẶC TRƯNG ĐO XU THẾ TRUNG TÂM</strong>
+<em>(Lesson 13. Measures of Central Tendency)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+10 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 10,
+tập 2), Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm. Theo
+Phụ lục IV Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — mẫu số liệu không ghép
+nhóm, số trung bình của dãy số liệu và bảng tần số, trung vị và tứ phân
+vị. Tiết 2 — mốt, tìm số liệu chưa biết từ số trung bình, lựa chọn số
+đặc trưng phù hợp khi có giá trị ngoại lai, so sánh xu thế trung tâm của
+hai mẫu.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh. Điểm xuyên suốt của bài là không có số đặc trưng nào tốt
+trong mọi trường hợp: phải chọn số đại diện theo đặc điểm của dữ liệu và
+mục đích sử dụng.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Tính số trung bình <span
+class="math inline">\overline{x}=\dfrac{x_1+x_2+\cdots+x_n}{n}</span>
+của dãy số liệu và <span
+class="math inline">\overline{x}=\dfrac{n_1x_1+n_2x_2+\cdots+n_kx_k}{n}</span>
+từ bảng tần số, trong đó <span class="math inline">n</span> là tổng tần
+số.<br>• Tìm trung vị <span class="math inline">M_e</span> trên dãy đã
+sắp xếp không giảm: <span class="math inline">n</span> lẻ lấy số ở vị
+trí <span class="math inline">\dfrac{n+1}{2}</span>, <span
+class="math inline">n</span> chẵn lấy trung bình cộng hai số ở
+giữa.<br>• Tìm tứ phân vị <span class="math inline">Q_1</span>, <span
+class="math inline">Q_2=M_e</span>, <span class="math inline">Q_3</span>
+bằng trung vị của nửa trái và nửa phải, không đưa số ở vị trí trung vị
+vào hai nửa khi <span class="math inline">n</span> lẻ.<br>• Tìm mốt
+<span class="math inline">M_o</span> là giá trị có tần số lớn nhất, kể
+cả trường hợp nhiều mốt; phân biệt mốt với tần số lớn nhất.<br>• Lựa
+chọn số đặc trưng phù hợp khi dữ liệu có giá trị ngoại lai và so sánh xu
+thế trung tâm của hai mẫu cùng đại lượng, cùng đơn vị.</td>
+<td>• Compute the mean <span
+class="math inline">\overline{x}=\dfrac{x_1+x_2+\cdots+x_n}{n}</span>
+and <span
+class="math inline">\overline{x}=\dfrac{n_1x_1+n_2x_2+\cdots+n_kx_k}{n}</span>
+from a frequency table, where <span class="math inline">n</span> is the
+total frequency.<br>• Find the median <span
+class="math inline">M_e</span> in ordered data: middle value for odd
+<span class="math inline">n</span>, mean of the two middle values for
+even <span class="math inline">n</span>.<br>• Find quartiles <span
+class="math inline">Q_1</span>, <span
+class="math inline">Q_2=M_e</span>, <span class="math inline">Q_3</span>
+as medians of the lower and upper halves.<br>• Find the mode <span
+class="math inline">M_o</span>, the value with the greatest frequency,
+including cases with several modes.<br>• Choose a suitable measure when
+data contain outliers and compare the central tendency of two
+samples.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: giải thích vì sao số trung bình bị
+kéo về phía giá trị ngoại lai còn trung vị ổn định hơn.<br>• Mô hình hóa
+toán học: tóm tắt một mẫu số liệu thực tế bằng một vài số đặc trưng kèm
+diễn giải ý nghĩa.<br>• Giải quyết vấn đề toán học: sắp xếp dữ liệu,
+dùng tần số tích lũy để xác định vị trí trung vị, lập phương trình tổng
+bằng <span class="math inline">n\overline{x}</span> để tìm số chưa
+biết.<br>• Giao tiếp toán học: trình bày ngắn gọn bằng tiếng Việt, kèm
+thuật ngữ và mẫu câu tiếng Anh như “The median is <span
+class="math inline">7</span> million dong.”<br>• Sử dụng công cụ, phương
+tiện học toán: dùng máy tính cầm tay hoặc bảng tính kiểm chứng số trung
+bình, trung vị của mẫu lớn.</td>
+<td>• Mathematical thinking and reasoning: explain why the mean is
+pulled by outliers while the median is more stable.<br>• Mathematical
+modelling: summarise real data with a few measures and interpret
+them.<br>• Problem solving: order data, use cumulative frequency for the
+median position, and solve total <span
+class="math inline">=n\overline{x}</span> for an unknown value.<br>•
+Mathematical communication: explain briefly in Vietnamese with English
+terms and sentence frames.<br>• Using mathematical tools: check means
+and medians with a calculator or spreadsheet.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự
+kiểm tra bằng exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo
+cặp, phân công người đọc đề tiếng Anh, người sắp xếp dữ liệu, người tính
+và kiểm tra.<br>• Giải quyết vấn đề và sáng tạo: tự thu thập một mẫu số
+liệu nhỏ trong lớp (không ghi tên) và chọn số đặc trưng đại diện.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term
+cards, check learning with the exit ticket.<br>• Communication and
+collaboration: work in pairs with clear roles — reader, data sorter,
+calculator-checker.<br>• Problem solving and creativity: collect a small
+anonymous class data set and choose a representative measure.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: báo cáo số đặc trưng kèm nhận xét về giá trị ngoại
+lai, không chọn số trung bình để làm đẹp số liệu thu nhập.<br>• Trách
+nhiệm: hoàn thành phiếu học tập, nộp exit ticket đúng thời gian.<br>•
+Chăm chỉ: luyện đọc thuật ngữ và mẫu câu tiếng Anh trong giờ và ở
+nhà.</td>
+<td>• Honesty: report measures with a note on outliers; do not pick the
+mean just to make income data look better.<br>• Responsibility: finish
+the worksheet and hand in the exit ticket on time.<br>• Diligence:
+practise the English terms and sentence frames in class and at
+home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: data, frequency, frequency
+table, mean, median, quartile, mode, outlier, typical value, compare.
+Mẫu câu: “The mean score is <span class="math inline">7.5</span>.”; “The
+median is <span class="math inline">166.5</span> cm.”; “The mode is size
+<span class="math inline">40</span> because it has the greatest
+frequency.”; “The median represents the typical income better because
+<span class="math inline">50</span> is an outlier.”</td>
+<td>Students read, write and use 10 key terms: data, frequency,
+frequency table, mean, median, quartile, mode, outlier, typical value,
+compare, and use the sentence frames listed in the Vietnamese
+column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: nhập mẫu số liệu vào bảng tính,
+dùng hàm tính số trung bình và trung vị, đối chiếu với kết quả tính tay
+và giải thích chênh lệch nếu có do cách tính tứ phân vị.<br>• An toàn:
+dữ liệu thu thập trong lớp chỉ ghi con số ẩn danh, không ghi họ tên, số
+điện thoại, địa chỉ; không chia sẻ thông tin cá nhân lên các trang công
+cộng. GV không thu thập dữ liệu cá nhân của HS trong bài học này; HS làm
+bài trên giấy vẫn đạt mục tiêu toán và ngôn ngữ, phần năng lực số ghi
+“chưa quan sát được”.</td>
+<td>• Information and data literacy: enter data in a spreadsheet,
+compute mean and median, and compare with hand calculations.<br>•
+Safety: class data are anonymous numbers only, with no names, phone
+numbers or addresses. No personal data is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 10 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, biểu đồ cột tần số cỡ giày, các bảng số liệu và
+đáp án ngắn bằng tiếng Anh; phiếu học tập song ngữ in sẵn (Phụ lục 2) và
+exit ticket; máy chiếu, máy tính có bảng tính và máy tính cầm tay dự
+phòng; đồng hồ bấm giờ hiển thị trên màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), máy tính cầm tay, phiếu học tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu bảng tính với mẫu thu nhập <span
+class="math inline">5;6;6;7;8;9;50</span> (triệu đồng), tính số trung
+bình và trung vị, rồi thay <span class="math inline">50</span> bằng
+<span class="math inline">10</span> để HS thấy số trung bình thay đổi
+mạnh còn trung vị giữ nguyên. HS không cần tài khoản cá nhân, không đăng
+nhập trang lạ, không gửi dữ liệu cá nhân. Hướng dẫn thao tác ở Phụ lục
+4.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV vẽ biểu đồ cột và bảng tần số lên bảng theo đúng
+cột phải của các bảng tổ chức thực hiện; HS tính bằng máy tính cầm tay;
+phiếu học tập và exit ticket dùng bản giấy như bình thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS sắp xếp và tính,
+đổi vai ở hoạt động tiếp theo. GV nhắc HS: số thập phân tiếng Việt dùng
+dấu phẩy, tiếng Anh dùng dấu chấm; lỗi phát âm tiếng Anh nhỏ không làm
+mất điểm toán.</p>
+<figure>
+<img alt="Hình 1. Số đôi giày bán được theo cỡ trong một tuần; mốt là cỡ 40." src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA4wAAALICAIAAAC7Fuk7AAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR42uzdeZyP9f4//mssM4PsJiPZUshhylLnZAvZtZ3KqZDDSadUiLq1yKGEc1QjrerMaUGlUick1aSFUIRi7FGSyTCRfZkZ8/798f783me+lmkzi9zvf72u63q93/Oe5+uamcdcr2uJCoVCAQAAFCZFlAAAACEVAACEVAAAhFQAABBSAQAQUgEAQEgFAEBIBQAAIRUAAIRUAACEVAAAEFIBABBSAQBASAUAQEgFAAAhFQAAIRUAAIRUAAAQUgEAEFIBAEBIBQBASAUAACEVAAAhFQAAhFQAABBSAQAQUgEAQEgFAEBILaTWrVs3Y8aMXbt2GWYAgBNLsd/rN/buu+9eeumlmZmZ1apVW7JkSaVKlQw2AMCJ4nd7JPWZZ57JzMwMguC7777773//a6QBAITUgletWrVIu3r16kYaAOAE8rud7r///vt/+OGH5cuXX3PNNZ06dTLSAAAnkKhQKKQKAAAUKm5BBQCAkAoAAEIqAABCam4yMjIOW7Njx47s7Oxf9CbZ2dk7duz4RafSZmVl5d4hfLOqiN27d//MngAAnKghddeuXUlJSc2bNx84cGB4zVtvvdWxY8eSJUuWL1++RIkSbdq0mTp1au5v8uGHH1555ZV16tSJi4urWLFidHT0eeedN27cuFxS48aNG8eMGXPOOec888wzx0qcr7/+eseOHa+//vrwmueff75GjRplypSJj4//8MMPIz03bNjw17/+tW7duqeffvrpp5/eqlWrW2655eWXX77rrrvsQwAAx18oz+zevfuVV1654oorSpQoEf5aN9100969e3v06HHUT9K7d++srKwj3yc9Pf2Pf/xjEARXXnnl+vXrQ6HQ3r17n3nmmdjY2CAI/vjHP+7Zsydn/23btj399NOtWrWKiooKv/MTTzyRs8OhQ4c++uijm266KfIYqp49e4ZCoaFDh+b8POedd164/8svvxwbG3vhhReuXr06/PL58+fXrVs3CIKyZcuGAAA43vLwPqkTJkyYPXv24sWL9+/fH15z4MCBP//5z7Nnz7766qvPPffcgwcPvv32259//nl46wsvvFC+fPmxY8fmfJOdO3e2bds2JSUlPj7+1VdfLVq0aBAEJUuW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w+rVq7/88ssgCBo3blynTp2cm7788sslS5ZUqlSpQ4cOsbGxx/3Dp6amVq1aNTxfv3r16jVr1vz444+1a9c+55xzcn/kVXp6+vjx48ePH5/zJNT4+PjXX3+9efPmkWwdCoXS09PbtWu3bNmynC8fMGBA3759c94yFgDg5FEAIfV3X9MnnngiKSnpsNAZBMG1116blJRUqlSpIMc1YeH6Z2VlPf300/379z/sJfHx8f369bv99tvDrwIAOEkUUYLja+bMmf379z8yob799tsvv/zysbJmsWLFbr311m+++eawU1TT0tKGDx/+Kx5qBQAgpPI/119/fc7F+Pj4l156ac+ePV26dPnJ19asWXPx4sVz5849LKpOnjzZhf8AgJDKr7ds2bJrr702Pj7+/vvvX7Zs2ebNm7t37/7zJ+uLFSvWvHnzpUuXbt269fHHH09ISEhISJg7d25cXJzaAgAnj/w4J7VatWqbNm0KgqB3794eAfp/df9/z0kFACCnPD+SeujQoR9++CHc/v7771UcAIACDqnZ2dljxow5cOBAePGDDz54//33FR0AgNzl4XT/3//+96lTpx55xU/16tXj4+P//e9/n3POOSdv3U33AwAUSEhFSAUA+HVc3Q8AgJAKAABCKgAAQioAAAipAAAIqQAAIKQCACCkAgCAkAoAAEIqAABCKgAACKkAAAipAAAgpAIAIKQCAICQCgCAkAoAAEIqAIVBRkaGIgBCKgAFb/369f3792/dunV8fHxMTEzVqlUvuuii++67b9euXYoDCKkA5LedO3cOHDjw7LPPfuedd3r27Pn222+vXLly3LhxxYoVu//++2vXrv3cc8+pElB4RIVCIVUogLpHRYUb6g/kg+zs7M6dOycnJ7dv33769OmxsbE5tz7wwAPDhg2LioqaNm3aJZdcolyAkCqkCqlAfhgyZMg///nPmJiYb775pkqVKkdG2PPOO2/JkiVly5Zdu3btqaeeqmJAgTPdD/A7t3379sTExCAIGjZseGRCDYKgSJEiV1xxRRAEO3fufOONN1QMEFIByHNz5swJX8gfFxd3rD5nn312uLFmzRoVA4RUAPJcenp6uLFixYpj9dm/f3+4UbZsWRUDhFQA8lylSpXCjY0bN86cOfOofZYvXx5uRA6pAhQsF04VUN1dOAXkl/Xr15911lnh3zZ16tRZsGBBuXLlcnbIzMysXr16WlpazZo1V61addi1/wAFwpFUgN+52rVrX3bZZeH22rVrO3TosHPnzpwdhgwZkpaWFh0dPX78eAkVKCQcSS2gujuSCuSjTZs2nX/++Zs3bw4vNmjQ4NVXX61fv34QBOPGjRs0aFDp0qXffPPNiy66SK0AIVVIFVKB/LN48eILL7xw79694cUSJUo89NBDCxYsmDRpUqdOnZ544onatWurEiCkCqlCKpDf5s2b16VLl127duVcmZiYOHjwYMUBhFSEVKDALF26tHPnzpF5/yAIKlas+PLLL3fo0EFxgELFhVMAJ5F69eq1aNEi55pt27Z16dLl8ccfVxxASAWgAKSmprZo0WLq1KmTJk0aOHBgZP2hQ4cGDBgwZMgQJQIKD9P9BVR30/1A/lqxYkXHjh2///77qVOnXnrppUEQTJ8+vU+fPtu3b4/0GTly5L333qtWgJAqpAqpQH746quvmjVr9sMPP9x2222PPPJIZP2GDRv+/Oc/f/nll5FfTXPmzDnsfAAAIVVIBcgT559//ueffx4dHZ2Wlla+fPmcm/bv33/llVe+88474cU2bdp8+OGHKgYUOOekAvzOvfPOO59//nkQBO3atTssoQZBUKJEiSlTpjRp0iS8+NFHH61cuVLRACEVgLw1e/bscOPMM888aodSpUqNHTs2srh69WpFA4RUAPJWampquFG6dOlj9WnVqlXNmjXD7e+++07RACEVgLxVqlSpcOPrr7/OpVvksahly5ZVNEBIBSBvJSQkhBurVq3KpVvkXlTnnHOOogEFztX9BVR3V/cD+WXLli01a9Y8cOBAEATz58+/4IILjuyzf//+8uXLHzx4sF69erlnWYD84UgqwO9c5cqVhw4dGm7fdtttGRkZR/YZPnz4wYMHo6Kixo0bp2KAkApAfhgyZMiAAQOioqIWLlzYrFmzdevWRTZlZGQMHz587NixMTEx48eP79ixo3IBhYHp/sNlZGRER0fned1N9wP5buHChYMHD543b16RIkXq1Klz7rnnbt++fcmSJdu2bevevfuoUaNq1KihSoCQWoisX79+3LhxKSkpq1ev3rJly2mnnVavXr2WLVsOHjy4TJkyQirwe/LFF1/MnTs3NTU1IyPjzDPPPOuss+rXr1+1alWVAYTUQmTnzp3Dhg0bP3589erV77777kaNGpUsWXL58uX/+c9/kpOTK1WqNGbMmL/97W9CKgCAkJpPsrOzO3funJyc3L59++nTp8fGxubc+sADDwwbNiwqKmratGmXXHKJkAoAIKTmhyFDhvzzn/+MiYn55ptvqlSpcmSEPe+885YsWVK2bNm1a9eeeuqpQioAQP44ea/u3759e2JiYhAEDRs2PDKhBkFQpEiRK664IgiCnTt3vvHGG/YVAAAhNc/NmTMnfLPAuLi4Y/U5++yzw401a9bYVwAAhNQ8l56eHm6sWLHiWH32798fbniSNQCAkJofKlWqFG5s3Lhx5syZR+2zfPnycCNySBUAgHxw8l44tX79+rPOOiv87depU2fBggXlypXL2SEzM7N69eppaWk1a9ZctWrVYdf+/9a6u3AKAODYTt4jqbVr177sssvC7bVr13bo0GHnzp05OwwZMiQtLS06Onr8+PHHN6ECAJC7k/oWVJs2bTr//PM3b94cXmzQoMGrr75av379IAjGjRs3aNCg0qVLv/nmmxdddNHxr7sjqQAAQuqxLF68+MILL9y7d294sUSJEg899NCCBQsmTZrUqVOnJ554onbt2nlSdyEVAEBIzcW8efO6dOmya9eunCsTExMHDx6ch3UXUgEAhNTcLV26tHPnzpF5/yAIKlas+PLLL3fo0EFIBQAQUgvGwYMHr7vuuilTpuRcWbRo0UceeaR///7HJYweqUSJEgsWLFB8AKDwa9iwYT5/xWKKnpqaevnlly9dunTSpEmLFi169NFHw+sPHTo0YMCAzZs3jx49Oi++buRJAcDJ+Ot+wgRFiEj5618VATjMyX4kdcWKFR07dvz++++nTp166aWXBkEwffr0Pn36bN++PdJn5MiR995773Guu+l+OMndcYca/M/DD6sBcJgiJ/M3/9VXX7Vu3To1NXXgwIHhhBoEwaWXXrp48eJzzz030u0f//jH3Llz7SsAAEJqfujRo8cPP/wQHR09bNiwnOtr1qw5f/78zp07hxdDodBhHQAAEFLzxDvvvPP5558HQdCuXbvy5csftrVEiRJTpkxp0qRJePGjjz5auXKl3QUAQEjNW7Nnzw43zjzzzKN2KFWq1NixYyOLq1evtrsAAAipeSs1NTXcKF269LH6tGrVqmbNmuH2d999Z3cBABBS81apUqXCja+//jqXbpHHopYtW9buAgAgpOathISEcGPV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W6Oiorp3737KKacoFABCKpB/EhMTQ6HQu+++6ykYAPwKRZQAOO62bt06YcKEK664QkIFQEgFCovHHnvswIEDQ4cOVQoAhFSgUNizZ89TTz11yimnvP7662+99VZaWpqaAPBLOScVOM7+85///Pjjj0EQjBo1KrzmD3/4w5VXXnn11VfXr19ffQD4ORxJBY6nrKysRx555LCVK9icWf8AACAASURBVFasGDFiRIMGDbp167Z27VpVAkBIBfLVypUrd+/efdRNoVDo9ddfb9q06bRp0xQKACEVyD8JCQnbt2/fv3//qlWrkpKSevbsWbp06Zwddu/efcUVV8ipAAipQH6LjY2tV69e3759J02atGnTprFjx9asWTOyNTs7u3v37itWrFAoAIRUoGCUKVNm0KBB69atu/POOyMr9+3bN3jwYMUBQEgFClLRokXHjBkzadKk6Ojo8Jrk5OSUlBSVAUBIBQpYz549b7/99sjiu+++qyYACKlAwbvnnnsqV64cbq9evVpBABBSgYJXunTp6667LtxOT09XEACEVKBQqFu37v/9AiriVxAAQipQyEJqpUqVVAMAIRUoFDIzM8ON2rVrqwYAQipQKKxcuTLcuOiii1QDACEVKBSWL18eBEGdOnWaNm2qGgAIqUDBS09Pf/nll4MgGD58uAunADiWYkoAHC/79u176623tm7detFFF9WvX/+ofUaMGLF79+4ePXp0795dxQA4FocxgOPm0UcfveaaawYMGNCgQYO+ffseeRvUBx988Kmnnrr44ov/85//KBcAQiqQH/bt2xduhEKhZ599tl69euPHj9++fXtWVtaSJUu6des2dOjQIUOGTJs2LTY2VrkAEFKB/DB48ODOnTtHFrdv337zzTdXrFgxJiambdu25cqVW7t27QMPPOBUVAB+knNSgeOmfPnyM2fOXL169axZs9LS0nbt2lWhQoVTTz21UaNG559/ftGiRZUIACEVKBj16tWrV6+eOgDwW5h0AwBASAUAACEVAAAhFQAAhFQAAIRUAAAQUgEAEFIBAEBIBQAAIRUAACEVAACEVAAAhFQAABBSAQD4vSumBPD7lpioBv+P229XA4ATgCOpAAAIqQAAIKQCACCkAgCAkAoAgJAKAABCKgAAQioAAAipAAAgpAIAIKQCAICQCgCAkAoAAEIqAABCKgAACKkAAAipAAAgpAIAgJAKAICQCgAAQioAAEIqAAAIqQAACKkAACCkAgCAkAoAgJAKAABCKgAAQioAAAipAAAIqQAAIKQCACCkAgCAkAoAAEIqAABCKgAACKkAAAipAAAgpAIAIKQSBEFw8ODBnTt3ZmZmKgUAgJBaKBw4cKBx48blypV77bXXVAMAQEgtFO68886VK1eqAwCAkFpYvPvuu0888YQ6AAAIqYXFDz/80KdPn1AopBQAAEJqYXHDDTeULl26cuXKSgEAIKQWCklJSTNmzHjxxRdLlCihGgAAQmrBW7du3aBBg4YNG3b++eerBgCAkFrwsrKyevTo0bBhwyFDhqgGAEDBKqYEYSNGjFixYsXSpUuLFi2qGgAAQmrBmz9//ujRo59++unatWurBgBAgTPdH+zevbtnz54XX3xx3759VQMAQEgtFPr3779v376kpCSlAAAoJE726f4pU6ZMmDBhxowZcXFx9gYAACG14KWmpt544439+vXr2rVrHn2JqKioY20qUaLEggULUlJS7IXksYZKkFMh+aEzKoVwUIxMIR4XCsHPRsP8/uk4eaf7Q6FQr1694uLiHn744QL5APv377fHAwAc1cl7JHXs2LFz5syZP39+yZIl8zQKH3V9+AhrQkLCsTrA8ZKcrAYFfDCAE2hQ/Lz4YaHwOEmPpC5btuzee+8dNmzYeeedZycAABBSC96BAwd69OjRuHFjD5cCACicTsbp/vHjxy9fvrxz58633nrrsfps27Yt3Hjuuefmzp0bbrds2bJ79+52GgAAIfX427VrVxAE77zzzs/p/OGHH3744YeRRSEVACAfuJk/AACFzsl4JPXuu+++7bbbcu9zwQUXrFq1KgiCZ5555uqrrw6vjI6OtscAAAipeSImJiYmJib3PkWLFg03SpUqVbZsWTsKAEB+Mt0PAICQCgAAQionlaysrEOHDqkDAAipUPBWrFjRq1evqlWrRkdHlyxZskGDBt27d1+6dKnKAICQCgVg7969d911V6NGjSZNmvT999+HQqGMjIwVK1ZMnjy5cePGt956aygUUiUAOOEUU4KjSklJUYTCLyMjo1OnTnPnzq1Tp07btm1r1aqVmpo6f/78RYsWBUGQnZ395JNPnnHGGYMHD1YrABBSIZ/cfPPNX3zxxcSJE3v06FGkyP+mBSZOnHjDDTdkZGQEQXD33Xf37Nnz1FNPVS4AOIGY7udE9dlnn7322mvvvffeddddlzOhBkHQq1evYcOGhduZmZkLFy5ULgAQUiE/PPzww0888UTz5s2PunXw4MGRJzK4ggoAhFTID5mZmVWqVOnVq9exOpQoUaJOnTrhdoUKFVQMAIRUyHPFixd//PHHc++za9euIAiioqJatWqlYgAgpELBS0tLS01NDYKgW7duf/jDHxQEAIRUKHjPPPNMEARNmzZ97rnnVAMAhFQoeMuWLRs1atSVV175wQcflCpVSkEAQEiFAjZz5sy2bdtWqFBh0KBBZcqUURAAEFKhIH3//ff9+/e/+OKLt23btmXLlhYtWlx22WU//vijygCAkAoFYO7cud26datVq9YTTzwRCoUi66dPn37BBRekp6crEQAIqZDfSpYs2aNHj+eff37UqFGdOnXK+QCqNWvWDBkyRIkA4MRSTAn4HWjcuHHjxo0ji8uWLRs4cODHH38cXnzuueduuummJk2aKBQAnCgcSeV3KCEh4d13323fvn14MTs7e8qUKcoCAEIqFLCYmJgpU6aULVs2vLhq1So1AQAhFQpe2bJlb7nlFiEVAIRUKFxyzvirBgAIqVAonHXWWeFGlSpVVAMAhFQoFPbu3RtuNGvWTDUAQEiFQiElJSXcuPLKK1UDAIRUKBQ++OCDIAg6d+58/vnnqwYACKmQ5zIzM5ctW5aRkXGsDitXrkxKSipfvvxjjz2mXAAgpEKey8rKqlOnzjnnnFOlSpWHHnpo//79h3VITU3t1atXbGzsjBkzzjzzTBUDACEV8twPP/zw7bffBkGwffv2O++886yzzkpKStq2bVsQBN9+++0LL7zQqFGjUqVKLV261CVTACCkQj6Jj4+/7777oqKiwoupqal///vfK1WqdMopp9SrV2/q1KmTJ0+ePXv2GWecoVYAcCIqpgScoIYNG9a3b9+ZM2du3Lhxx44d5cqVi4uLO+ecc/74xz/GxMSoDwAIqVAwTjvttL59+6oDAPz+mO4HAEBIBQAAIRUAACEVAACEVAAAhFQAABBSAQAQUgEAQEgFAAAhFQAAIRUAAIRUAACEVAAAOM6KKQHHUWKiGvzP7berAQD8So6kAgAgpAIAgJAKAICQCgAAQioAAEIqAAAIqQAACKkAACCkAgCAkAoAgJAKAHDCysjIyMrKUgchFQCg4M2YMeOaa66pXLlybGxsTExM9erV+/Tps3LlSpURUgEACkBaWlqbNm0uueSSV199devWraFQKDs7+7vvvnvhhRcaNWp03333ZWRkqJKQCgCQfzZt2vSnP/3p448/PurWjIyM+++//+qrr1YoIRUAIJ+EQqHevXt/++237dq1S05O3rhxY3p6+kcffTR69OgyZcpEuk2dOvW5555TLiEVACA/PPnkkx988MHIkSPff//99u3bV6tWrVKlSq1bt77nnntWrlx54YUXRnoOHDhwx44dKiakAgDkrezs7DFjxlx11VX33nvvkVurVq36yiuvlC9fPry4Z8+et99+W9GEVACAvDV79uz09PRHH330WB3i4+OHDh0aWVyxYoWiCakAAHkrOTm5T58+p512Wi59WrRoEWnv2bNH0fJUMSUAALjqqqtyT6hBEDRo0CAqKioUCgVBUKNGDUUTUgEA8laTJk1+sk9mZmY4oQZBULt2bUXLU6b7AQB+lnXr1oUbpUuXbt++vYIIqQAABW/p0qXhxrXXXluqVCkFEVIBAArexIkTgyCIjo4eNGiQagipAAAFb/369XPmzAmCYOjQofXq1VMQIRUAoOCNHj06FAo1aNDgrrvuUg0hFQCg4M2fP//555+vVKnS1KlTo6OjFURIBQAoYFlZWf369YuJiZk2bZo7T+Ub90kFAMjNwIEDly9fPnny5GbNmqmGkAoAUPCeeuqp8ePHJyUl/eUvf1GN/GS6HwDg6GbNmjVw4MBHH330+uuvVw0hFQCg4C1YsODPf/7zAw880L9/f9UQUgEACl5KSkrnzp0HDRp09913q4aQCgBQ8NatW9ehQ4fevXuPGDEi927/+te/lEtIBQDIc5s2bWrXrt1ll102duzYXLrt3bu3e/fuzZs3V7E84up+AID/k56e3q5duxo1agwcOHDNmjVH7ZORkfH111+PHj16z549LVu2VDQhFQAgD+3cubNjx45r1qxZs2ZN/fr1f7L/I488omh5x3Q/AECwb9++rl27fvHFFz+zf2xsbK9evdRNSAUAyEP9+vWbN2/ez+/frVu3ChUqqFveMd3//8jIyChSpEixYsoCACeXCRMmTJgwQR0KD0dSgyAIZsyYcc0111SuXDk2NjYmJqZ69ep9+vRZuXKlygAACKkFIC0trU2bNpdccsmrr766devWUCiUnZ393XffvfDCC40aNbrvvvsyMjLsJQAAQmr+2bRp05/+9KePP/74qFszMjLuv//+q6++2l4CACCk5pNQKNS7d+9vv/22Xbt2ycnJGzduTE9P/+ijj0aPHl2mTJlIt6lTpz733HN2FAAAITU/PPnkkx988MHIkSPff//99u3bV6tWrVKlSq1bt77nnntWrlx54YUXRnoOHDhwx44d9hUAACE1b2VnZ48ZM+aqq6669957j9xatWrVV155pXz58uHFPXv2vP322/YVAAAhNW/Nnj07PT390UcfPVaH+Pj4oUOHRhZXrFhhXwEAEFLzVnJycp8+fU477bRc+rRo0SLS3rNnj30FACDfnKR3rb/qqqtyT6hBEDRo0CAqKioUCgVBUKNGDfsKAICQmreaNGnyk30yMzPDCTUIgtq1a9tXAADyjSdOHdO6devCjdKlS7dv315BAACE1IK3dOnScOPaa68tVaqUggAACKkFb+LEiUEQREdHDxo0SDUAAITUgrd+/fo5c+YEQTB06NB69eopCABAfiqmBEc1evToUCjUoEGDu+6667e8T1RU1LE2lShRYsGCBSkpKb+vyjW080QUmsE1KIVxXIxKofxhMTKFdlwoBD8bDfP7p0NIPYr58+c///zzlSpVmjp1anR09G95q8j9AY4Mr/v3709ISDhWhxNUcrLdpyB/ng3KCTQuFM5B8fNSCMclMdFQ/M/tt59E36zp/sNlZWX169cvJiZm2rRp7jwFAFAgHEk93MCBA5cvXz558uRmzZqpBgCAkFrwnnrqqfHjxyclJf3lL39RDQCAgmK6/39mzZo1cODARx999Prrr1cNAAAhteAtWLDgz3/+8wMPPNC/f3/VAAAQUgteSkpK586dBw0adPfdd6sGAICQWvDWrVvXoUOH3r17jxgxIvdu//rXv5QLAEBIzXObNm1q167dZZddNnbs2Fy67d27t3v37s2bN7fHAADkg5P66v709PR27drVqFFj4MCBa9asOWqfjIyMr7/+evTo0Xv27GnZsqU9BgBASM1DO3fu7Nix45o1a9asWVO/fv2f7P/II4/YXQAA8sdJOt2/b9++rl27fvHFFz+zf2xsbK9evewuAABCah7q16/fvHnzfn7/bt26VahQwe4CAJA/TtLp/gkTJkyYMMHwAwAUTm5BBQCAkAoAAEIqAABCKgAACKkAAAipAAAgpAIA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2rVLTk7euHFjenr6Rx99NHr06DJlyuTMqabphFR+zz799NPSpUvPnTv3qFtHjhwZ+V3w1ltvHdlh27Zt4czUtGnTY32JyJs89dRTCp4PgzJ69Ojw1l69eh31HbZu3RpJum+//baC/0aXX375WWedVbly5Z/MQ5G5y2P16du3b7jDqFGjFDZ/BiUUCm3ZsiUycfzBBx8IqQU+Lo8//ngQBCNHjjxy06ZNmy688MLIGJ1yyik//vijwv4WLpyi8Hr44YefeOKJ5s2bH3Xr4MGDw1PDQRAc9WKdOXPmhC/kj4uLO9aXOPvss8ONNWvWKHheD8rBgwcfffTRcPu888476jvExcV17Ngx3B4+fLiC/xZJSUkzZsx48cUXS5QokXvPJUuWfPzxx+Fph0svvfSofbp16xZuPPTQQzt27FDevB6UsFNPPTXyb1uVKlUUsGDHJTs7e8yYMVddddW999575NaqVau+8sor5cuXDy/u2bPn7bffVtvfQkilkMrMzKxSpUqvXr2O1aFEiRKRya8KFSoc2SE9PT3cWLFixbHeJHKHnfBEJ3k6KHPmzNmyZUu4XatWrWO9SeTSkEWLFi1atEjZf51169YNGjRo2LBh559//k92HjduXLjRsmXL0qVLH7VP69atY2NjgyDYsWPHpEmTVDivB+Uof7CL+JNdwOMye/bs9PT0yD/bR4qPjx86dGhkMZe/PgipnMCKFy8enlXJRfgGUlFRUZFYk1OlSpXCjY0bN86cOfOo77B8+fJwI3JIlbwblPCxup8MqeGTVsPeeustZf8VsrKyevTo0bBhwyFDhvxk54MHD06ZMiXcDp+lfVTR0dENGjQIt9944w1FztNBoXCOS3Jycp8+fU477bRc+oSvKw3bs2ePCv8WxZSAE1RaWlpqamoQBN26dfvDH/5wZIeEhISoqKhQKBQEwaBBg5o1axa+t05EZmbmCy+8EARBzZo1L7/8ciXN60H55ptvIu2KFSse601yXjb76aefquqvMGLEiBUrVixdujRy9kUuFixYcODAgXC7YcOGufRMSEgIH9v+5JNPtm/fftQZDI7LoFA4x+Wqq67KPaEGQdCgQYPIn56fvAkAuXMklRPVM888EwRB06ZNn3vuuaN2qF279mWXXRZur127tkOHDjt37szZYciQIWlpadHR0ePHjw/PY5Kng7Jt27accfZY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">
+<figcaption>
+Hình 1. Số đôi giày bán được theo cỡ trong một tuần; mốt là cỡ 40.
+</figcaption>
+</figure>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Một con số đại diện cho điểm của cả nhóm: chọn số nào</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Số trung bình và bảng tần số; 2B. Trung vị và tứ phân vị</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Số trung bình, trung vị <span class="math inline">n</span> chẵn và
+<span class="math inline">n</span> lẻ, tứ phân vị chiều cao</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Diễn giải <span class="math inline">Q_1</span>, <span
+class="math inline">Q_3</span> của chiều cao, exit ticket, giao bài về
+nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Cỡ giày bán chạy nhất trên biểu đồ cột</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Mốt và tìm số chưa biết; 2B. Giá trị ngoại lai, chọn số đặc
+trưng, so sánh hai mẫu</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Mốt nhiều giá trị, tìm <span class="math inline">x</span> từ số
+trung bình, thu nhập điển hình</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Mức lương điển hình của công ty nhỏ, exit ticket, giao bài về
+nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3 id="tiết-1-period-1-số-trung-bình-trung-vị-tứ-phân-vị">TIẾT 1
+(Period 1): Số trung bình — trung vị — tứ phân vị</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS cảm nhận nhu cầu tóm tắt một mẫu số
+liệu bằng một con số đại diện và bước đầu phân biệt “điểm cân bằng” với
+“giá trị ở giữa”.</p>
+<p><strong>b) Nội dung:</strong> Điểm kiểm tra của <span
+class="math inline">8</span> học sinh là <span
+class="math inline">6;7;8;7;9;8;7;8</span>. Câu hỏi: nếu chỉ được báo
+cáo một con số cho cả nhóm, em chọn số nào và vì sao? Số đó có nhất
+thiết là điểm của một học sinh trong nhóm không?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp đề xuất một con số kèm lí do,
+chẳng hạn <span class="math inline">7</span> vì xuất hiện nhiều, <span
+class="math inline">7{,}5</span> vì là trung bình, hoặc <span
+class="math inline">8</span> vì ở giữa dãy đã sắp xếp; nhận ra con số
+đại diện có thể không trùng với số liệu nào.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu dãy
+điểm, nói tiếng Việt kèm lệnh tiếng Anh: “Choose one number to represent
+the whole group. Why?” <em>ICQs:</em> “Do you choose one number, or list
+all eight scores?” (HS trả lời: chọn một con số kèm lí do.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp; GV đi quanh lớp, gợi ý song ngữ: “Is your number in the data
+set?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Ba cặp trình
+bày ba lựa chọn khác nhau; lớp nhận xét. GV chốt: mỗi lựa chọn ứng với
+một số đặc trưng khác nhau của bài học.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài: các số đặc trưng đo xu thế trung tâm, dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> data /ˈdeɪtə/ — số liệu; typical
+value — giá trị điển hình; represent — đại diện.</p>
+<p><strong>Warm-up:</strong> Test scores of <span
+class="math inline">8</span> students: <span
+class="math inline">6;7;8;7;9;8;7;8</span>.</p>
+<p>Choose one number to represent the whole group. Why? Must it be one
+of the scores?</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính được số trung bình của dãy số
+liệu và từ bảng tần số; tìm trung vị và tứ phân vị trên dãy đã sắp xếp,
+kể cả trường hợp <span class="math inline">n</span> chẵn.</p>
+<p><strong>b) Nội dung:</strong> 2A. <span
+class="math inline">\overline{x}=\dfrac{x_1+\cdots+x_n}{n}</span>; ví dụ
+<span class="math inline">8</span> điểm ở Hoạt động 1 có tổng <span
+class="math inline">60</span> nên <span
+class="math inline">\overline{x}=7{,}5</span>; bảng tần số điểm <span
+class="math inline">5;6;7;8;9</span> với tần số <span
+class="math inline">2;3;5;4;1</span>: <span
+class="math inline">n=15</span>, tổng <span
+class="math inline">104</span>, <span
+class="math inline">\overline{x}=\dfrac{104}{15}\approx 6{,}93</span>.
+2B. Trung vị trên dãy đã sắp xếp không giảm, quy tắc <span
+class="math inline">n</span> lẻ và <span class="math inline">n</span>
+chẵn; tứ phân vị <span class="math inline">Q_2=M_e</span>, <span
+class="math inline">Q_1</span> là trung vị nửa trái, <span
+class="math inline">Q_3</span> là trung vị nửa phải; ví dụ chiều cao
+<span class="math inline">12</span> học sinh đã sắp xếp <span
+class="math inline">152;155;158;160;162;165;168;170;172;175;178;180</span>
+(cm): <span class="math inline">Q_2=166{,}5</span>, <span
+class="math inline">Q_1=159</span>, <span
+class="math inline">Q_3=173{,}5</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi công thức và quy tắc song ngữ;
+tính đúng <span class="math inline">\overline{x}=7{,}5</span>, <span
+class="math inline">\overline{x}\approx 6{,}93</span>; tìm đúng <span
+class="math inline">Q_1=159</span>, <span
+class="math inline">Q_2=166{,}5</span>, <span
+class="math inline">Q_3=173{,}5</span> kèm vị trí của từng số trong
+dãy.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ cặp: “Find the
+mean of the eight scores, then the mean from the frequency table.”
+<em>ICQs:</em> “In the frequency table, what is <span
+class="math inline">n</span>: <span class="math inline">5</span> or
+<span class="math inline">15</span>?” (HS: <span
+class="math inline">n=15</span>, tổng tần số.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, GV nhấn mạnh tử số là tổng <span
+class="math inline">n_ix_i</span>, mẫu số là tổng tần số, không phải số
+giá trị khác nhau. Sau đó GV giảng 2B trong 5 phút: bắt buộc sắp xếp
+trước; <span class="math inline">n=12</span> chẵn nên <span
+class="math inline">Q_2</span> là trung bình của số thứ <span
+class="math inline">6</span> và thứ <span class="math inline">7</span>;
+HS tự tìm <span class="math inline">Q_1</span>, <span
+class="math inline">Q_3</span> từ hai nửa và kiểm tra <span
+class="math inline">Q_1\le Q_2\le Q_3</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn vị trí của từng tứ phân vị. GV
+chốt lỗi thường gặp: quên nhân tần số; không sắp xếp trước khi tìm trung
+vị; <span class="math inline">n</span> chẵn chỉ lấy một trong hai số ở
+giữa; đưa số ở vị trí trung vị vào hai nửa khi <span
+class="math inline">n</span> lẻ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+công thức số trung bình và quy tắc trung vị, tứ phân vị; HS đọc đồng
+thanh thuật ngữ mean, median, quartile và mẫu câu “The mean score is
+<span class="math inline">7.5</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> mean /miːn/ — số trung bình; median
+/ˈmiːdiən/ — trung vị; quartile /ˈkwɔːtaɪl/ — tứ phân vị; frequency —
+tần số.</p>
+<p><strong>Mean:</strong> <span
+class="math inline">\overline{x}=\dfrac{x_1+x_2+\cdots+x_n}{n}</span>.
+From a frequency table: <span
+class="math inline">\overline{x}=\dfrac{n_1x_1+\cdots+n_kx_k}{n}</span>.</p>
+<p>Example: <span class="math inline">6;7;8;7;9;8;7;8</span> has total
+<span class="math inline">60</span>, so <span
+class="math inline">\overline{x}=7.5</span>. Scores <span
+class="math inline">5;6;7;8;9</span> with frequencies <span
+class="math inline">2;3;5;4;1</span>: <span
+class="math inline">\overline{x}=\dfrac{104}{15}\approx 6.93</span>.</p>
+<p><strong>Median and quartiles:</strong> Order the data first. <span
+class="math inline">Q_2=M_e</span>; <span class="math inline">Q_1</span>
+is the median of the lower half; <span class="math inline">Q_3</span> is
+the median of the upper half.</p>
+<p>Example heights (cm): <span
+class="math inline">152;155;158;160;162;165;168;170;172;175;178;180</span>.
+<span class="math inline">Q_1=159</span>, <span
+class="math inline">Q_2=166.5</span>, <span
+class="math inline">Q_3=173.5</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện số trung bình, trung vị với
+<span class="math inline">n</span> lẻ và <span
+class="math inline">n</span> chẵn, tứ phân vị trong các mẫu mới, gồm mẫu
+chưa sắp xếp.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập trên slide: a) số trung
+bình của <span class="math inline">4;6;8;10</span>; b) trung vị của
+<span class="math inline">3;5;7;9;11</span> và của <span
+class="math inline">2;4;6;10</span>; c) trung vị của <span
+class="math inline">9;2;5;7;3</span>; d) tứ phân vị của mẫu đã sắp xếp
+<span class="math inline">2;4;6;8;10;12;14;16</span>. Câu mở rộng cho
+cặp nhanh: bảng tần số giá trị <span class="math inline">1;2;3</span>
+với tần số <span class="math inline">2;3;5</span>, tính số trung
+bình.</p>
+<p><strong>c) Sản phẩm:</strong> Phiếu nháp của mỗi cặp có đáp án kèm
+dòng tính: a) <span class="math inline">\overline{x}=7</span>; b) <span
+class="math inline">M_e=7</span> và <span
+class="math inline">M_e=\dfrac{4+6}{2}=5</span>; c) sắp xếp <span
+class="math inline">2;3;5;7;9</span> nên <span
+class="math inline">M_e=5</span>; d) <span
+class="math inline">Q_2=\dfrac{8+10}{2}=9</span>, <span
+class="math inline">Q_1=\dfrac{4+6}{2}=5</span>, <span
+class="math inline">Q_3=\dfrac{12+14}{2}=13</span>; cặp nhanh nêu <span
+class="math inline">\overline{x}=\dfrac{2\cdot 1+3\cdot 2+5\cdot
+3}{10}=2{,}3</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “Order the data before you find the median.”
+<em>ICQs:</em> “What do you do first: order, or pick the middle number?”
+(HS: sắp xếp trước.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc kiểm tra tổng tần số khớp số đối tượng và <span
+class="math inline">Q_1\le Q_2\le Q_3</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Đại diện hai
+cặp trình bày; lớp đối chiếu đáp án trên slide, sửa lỗi vị trí trung vị
+nếu có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình: đếm <span class="math inline">n</span>, sắp xếp, xác định vị
+trí, tính và diễn giải kèm đơn vị.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="a">
+<li><p>Mean of <span class="math inline">4;6;8;10</span>: <span
+class="math inline">\overline{x}=7</span>.</p></li>
+<li><p>Median of <span class="math inline">3;5;7;9;11</span>: <span
+class="math inline">7</span>. Median of <span
+class="math inline">2;4;6;10</span>: <span
+class="math inline">\dfrac{4+6}{2}=5</span>.</p></li>
+<li><p><span class="math inline">9;2;5;7;3</span> ordered is <span
+class="math inline">2;3;5;7;9</span>: median <span
+class="math inline">5</span>.</p></li>
+<li><p><span class="math inline">2;4;6;8;10;12;14;16</span>: <span
+class="math inline">Q_1=5</span>, <span
+class="math inline">Q_2=9</span>, <span
+class="math inline">Q_3=13</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> Values <span
+class="math inline">1;2;3</span> with frequencies <span
+class="math inline">2;3;5</span>: <span
+class="math inline">\overline{x}=\dfrac{23}{10}=2.3</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS diễn giải ý nghĩa của <span
+class="math inline">Q_1</span> và <span class="math inline">Q_3</span>
+đối với nhóm học sinh trong ví dụ chiều cao; hoàn thành exit ticket Tiết
+1; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Với <span
+class="math inline">Q_1=159\,\mathrm{cm}</span>, <span
+class="math inline">Q_2=166{,}5\,\mathrm{cm}</span>, <span
+class="math inline">Q_3=173{,}5\,\mathrm{cm}</span> của <span
+class="math inline">12</span> học sinh: khoảng một phần tư số học sinh
+thấp hơn mốc nào, một phần tư cao hơn mốc nào, nửa số học sinh ở giữa
+nằm trong khoảng nào? Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 1). Bài
+về nhà: làm các câu 1–3 của phiếu học tập; học 6 thuật ngữ đầu trong Phụ
+lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp diễn giải đúng: khoảng <span
+class="math inline">25\%</span> học sinh thấp hơn <span
+class="math inline">159\,\mathrm{cm}</span>, khoảng <span
+class="math inline">25\%</span> cao hơn <span
+class="math inline">173{,}5\,\mathrm{cm}</span>, nửa ở giữa nằm từ <span
+class="math inline">159</span> đến <span
+class="math inline">173{,}5\,\mathrm{cm}</span>; mỗi HS nộp exit
+ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu ba tứ
+phân vị chiều cao, lệnh: “What do <span class="math inline">Q_1</span>
+and <span class="math inline">Q_3</span> tell us about the students?”
+<em>ICQs:</em> “Do you calculate again, or interpret the numbers?” (HS:
+diễn giải ý nghĩa.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết hai câu diễn giải kèm đơn vị cm; GV hỗ trợ mẫu câu tiếng
+Anh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; lớp nhận xét nhanh. GV phát exit ticket, HS làm cá nhân trong thời
+gian còn lại của bước này và đầu bước 4 theo hướng dẫn của GV.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học mốt và cách chọn số đặc trưng
+khi có giá trị ngoại lai.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Heights of <span
+class="math inline">12</span> students: <span
+class="math inline">Q_1=159</span> cm, <span
+class="math inline">Q_2=166.5</span> cm, <span
+class="math inline">Q_3=173.5</span> cm.</p>
+<p>About <span class="math inline">25\%</span> of the students are
+shorter than <span class="math inline">159</span> cm; about <span
+class="math inline">25\%</span> are taller than <span
+class="math inline">173.5</span> cm. The middle half lie between <span
+class="math inline">159</span> cm and <span
+class="math inline">173.5</span> cm.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-mốt-giá-trị-ngoại-lai-lựa-chọn-và-so-sánh">TIẾT
+2 (Period 2): Mốt — giá trị ngoại lai — lựa chọn và so sánh</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra giá trị xuất hiện nhiều nhất
+trên biểu đồ cột tần số và nhu cầu của số đặc trưng này với dữ liệu định
+tính, rời rạc.</p>
+<p><strong>b) Nội dung:</strong> Biểu đồ cột Hình 1: số đôi giày bán
+được theo cỡ <span class="math inline">38;39;40;41;42</span> lần lượt là
+<span class="math inline">3;5;8;6;2</span> đôi. Câu hỏi: cửa hàng nên
+nhập thêm cỡ nào nhiều nhất? Số trung bình của cỡ giày có trả lời tốt
+câu hỏi này không?</p>
+<p><strong>c) Sản phẩm:</strong> HS nêu được cỡ <span
+class="math inline">40</span> bán chạy nhất với <span
+class="math inline">8</span> đôi; số trung bình cỡ giày không phải cỡ
+nguyên cụ thể nên không giúp quyết định nhập hàng bằng giá trị xuất hiện
+nhiều nhất.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+biểu đồ cột, lệnh: “Which shoe size should the shop order most?”
+<em>ICQs:</em> “Do you look for the tallest bar, or calculate the mean?”
+(HS: tìm cột cao nhất.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp; GV gợi ý: “How many pairs of size <span
+class="math inline">40</span> were sold?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo cỡ <span class="math inline">40</span>; lớp nhận xét vai trò của số
+trung bình trong tình huống này.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ mode: giá trị có tần số lớn nhất, dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> mode /məʊd/ — mốt; frequency — tần
+số; best-selling — bán chạy nhất.</p>
+<p><strong>Warm-up:</strong> Shoe sizes <span
+class="math inline">38;39;40;41;42</span> sold <span
+class="math inline">3;5;8;6;2</span> pairs.</p>
+<p>Which size should the shop order most? Size <span
+class="math inline">40</span>, with <span class="math inline">8</span>
+pairs.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tìm được mốt kể cả trường hợp nhiều
+mốt; tìm số chưa biết từ số trung bình; lựa chọn số đặc trưng phù hợp
+khi có giá trị ngoại lai; so sánh xu thế trung tâm của hai mẫu.</p>
+<p><strong>b) Nội dung:</strong> 2A. Mốt <span
+class="math inline">M_o</span> là giá trị có tần số lớn nhất, một mẫu có
+thể có nhiều mốt; ví dụ cỡ giày <span class="math inline">M_o=40</span>;
+tìm số chưa biết: mẫu <span class="math inline">4;6;8;10;x</span> có số
+trung bình bằng <span class="math inline">8</span> thì tổng bằng <span
+class="math inline">40</span> nên <span class="math inline">x=12</span>.
+2B. Giá trị ngoại lai và lựa chọn số đặc trưng: thu nhập hằng tháng
+(triệu đồng) của <span class="math inline">7</span> người là <span
+class="math inline">5;6;6;7;8;9;50</span>, số trung bình bằng <span
+class="math inline">13</span>, trung vị bằng <span
+class="math inline">7</span>, mốt bằng <span
+class="math inline">6</span>, trung vị đại diện tốt hơn vì <span
+class="math inline">50</span> kéo số trung bình lên; bảng so sánh bốn số
+đặc trưng và khi nên dùng; so sánh hai tổ điểm: tổ A <span
+class="math inline">6;7;7;8;9</span> và tổ B <span
+class="math inline">5;6;8;8;10</span> cùng có số trung bình <span
+class="math inline">7{,}4</span> nhưng trung vị lần lượt <span
+class="math inline">7</span> và <span class="math inline">8</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa mốt và bảng lựa chọn
+song ngữ; tìm đúng <span class="math inline">M_o=40</span>, <span
+class="math inline">x=12</span> kèm kiểm tra thay ngược; kết luận đúng
+trung vị <span class="math inline">7</span> triệu đồng đại diện tốt hơn
+số trung bình <span class="math inline">13</span> triệu đồng và giải
+thích bằng giá trị ngoại lai <span class="math inline">50</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ cặp: “Find the
+mode of the shoe sizes, then find <span class="math inline">x</span> so
+that the mean of <span class="math inline">4;6;8;10;x</span> is <span
+class="math inline">8</span>.” <em>ICQs:</em> “Is the mode the value, or
+the frequency?” (HS: mốt là giá trị, không phải tần số.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, lập phương trình tổng bằng <span
+class="math inline">5\cdot 8=40</span>. Sau đó GV giảng 2B trong 5 phút:
+số trung bình dùng mọi số liệu nên bị ảnh hưởng mạnh bởi giá trị ngoại
+lai, trung vị ít bị ảnh hưởng; HS tự tính số trung bình, trung vị, mốt
+của mẫu thu nhập và so sánh hai tổ điểm, nêu rõ căn cứ kết luận.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn vì sao không dùng số trung bình
+cho thu nhập điển hình. GV chốt lỗi thường gặp: nhầm mốt với tần số lớn
+nhất; tự chọn một mốt khi hai giá trị cùng tần số lớn nhất; dùng số
+trung bình cho dữ liệu có giá trị ngoại lai; so sánh hai mẫu khác đại
+lượng hoặc khác đơn vị.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+bảng lựa chọn số đặc trưng; HS đọc mẫu câu “The median represents the
+typical income better because <span class="math inline">50</span> is an
+outlier.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> outlier /ˈaʊtlaɪə(r)/ — giá trị
+ngoại lai; typical — điển hình; compare /kəmˈpeə(r)/ — so sánh.</p>
+<p><strong>Mode:</strong> <span class="math inline">M_o</span> is the
+value with the greatest frequency. A data set can have several modes.
+Shoe sizes: <span class="math inline">M_o=40</span>.</p>
+<p><strong>Unknown value:</strong> <span
+class="math inline">4;6;8;10;x</span> has mean <span
+class="math inline">8</span>, so the total is <span
+class="math inline">40</span> and <span
+class="math inline">x=12</span>.</p>
+<p><strong>Outliers:</strong> Monthly incomes (million dong): <span
+class="math inline">5;6;6;7;8;9;50</span>. Mean <span
+class="math inline">=13</span>, median <span
+class="math inline">=7</span>, mode <span class="math inline">=6</span>.
+The value <span class="math inline">50</span> is an outlier, so the
+median represents the typical income better.</p>
+<p><strong>Comparing two samples:</strong> Group A <span
+class="math inline">6;7;7;8;9</span>: mean <span
+class="math inline">7.4</span>, median <span
+class="math inline">7</span>. Group B <span
+class="math inline">5;6;8;8;10</span>: mean <span
+class="math inline">7.4</span>, median <span
+class="math inline">8</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tìm mốt trong trường hợp nhiều
+mốt, tìm số chưa biết từ số trung bình, và chọn số đặc trưng cho dữ liệu
+lệch.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: mốt của <span
+class="math inline">2;3;3;5;3;7</span>; cửa hàng bán áo theo màu đỏ
+<span class="math inline">12</span>, xanh <span
+class="math inline">15</span>, vàng <span class="math inline">9</span>,
+trắng <span class="math inline">15</span> chiếc, tìm mốt; bảng tần số
+giá trị <span class="math inline">10;20;30</span> với tần số <span
+class="math inline">4;4;2</span>, tìm mốt. Bài 2: mẫu <span
+class="math inline">3;5;7;x</span> có số trung bình bằng <span
+class="math inline">6</span>, tìm <span class="math inline">x</span>;
+mẫu <span class="math inline">5;5;6;7;100</span>, khi bỏ giá trị <span
+class="math inline">100</span> số đặc trưng nào thay đổi mạnh nhất; thu
+nhập có một giá trị cao vượt trội thì số nào đại diện tốt nhất cho thu
+nhập điển hình?</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp có đáp án kèm lí do: <span
+class="math inline">M_o=3</span>; mốt là màu xanh và màu trắng vì cùng
+tần số <span class="math inline">15</span>; mốt là <span
+class="math inline">10</span> và <span class="math inline">20</span> vì
+cùng tần số <span class="math inline">4</span>; <span
+class="math inline">3+5+7+x=24</span> nên <span
+class="math inline">x=9</span>; số trung bình thay đổi mạnh nhất khi bỏ
+<span class="math inline">100</span>, trung vị và mốt gần như giữ
+nguyên; trung vị đại diện tốt nhất cho thu nhập điển hình.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao hai
+bài, lệnh: “Give a reason for each choice.” <em>ICQs:</em> “Can a data
+set have two modes?” (HS: có, khi hai giá trị cùng tần số lớn nhất.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc kiểm tra đáp số <span class="math inline">x</span> bằng
+thay ngược vào mẫu ban đầu và nêu đơn vị khi diễn giải thu nhập.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án slide, đặc biệt các trường hợp hai mốt.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+cách chọn số đặc trưng: dữ liệu đồng đều dùng số trung bình, dữ liệu
+lệch dùng trung vị, dữ liệu định tính hoặc rời rạc dùng mốt.</p>
+</div>
+<div>
+<p><strong>Practice 1 (answers):</strong> Mode of <span
+class="math inline">2;3;3;5;3;7</span> is <span
+class="math inline">3</span>. Shirt colours red <span
+class="math inline">12</span>, blue <span class="math inline">15</span>,
+yellow <span class="math inline">9</span>, white <span
+class="math inline">15</span>: modes are blue and white. Values <span
+class="math inline">10;20;30</span> with frequencies <span
+class="math inline">4;4;2</span>: modes are <span
+class="math inline">10</span> and <span
+class="math inline">20</span>.</p>
+<p><strong>Practice 2 (answers):</strong> <span
+class="math inline">3;5;7;x</span> has mean <span
+class="math inline">6</span>, so <span class="math inline">x=9</span>.
+Removing <span class="math inline">100</span> from <span
+class="math inline">5;5;6;7;100</span> changes the mean most. With one
+very high income, the median represents the typical income best.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng lựa chọn số đặc trưng vào
+thông báo mức lương điển hình của một công ty nhỏ, kèm lập luận trung
+thực về giá trị ngoại lai; tự đánh giá qua exit ticket Tiết 2; nhận bài
+về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tiền lương hằng tháng (triệu đồng) của
+<span class="math inline">8</span> nhân viên là <span
+class="math inline">6;7;7;8;9;10;11;60</span>. Tính số trung bình, trung
+vị, mốt. Công ty muốn thông báo mức lương điển hình: nên dùng số trung
+bình hay trung vị? Giải thích. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết
+2). Bài về nhà: hoàn thành phiếu học tập câu 4–6, học toàn bộ thuật ngữ
+Phụ lục 1, đọc trước Bài 14. Các số đặc trưng đo mức độ phân tán.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng số trung bình <span
+class="math inline">\dfrac{118}{8}=14{,}75</span> triệu đồng, trung vị
+<span class="math inline">\dfrac{8+9}{2}=8{,}5</span> triệu đồng, mốt
+<span class="math inline">7</span> triệu đồng; kết luận nên dùng trung
+vị vì lương <span class="math inline">60</span> triệu đồng là giá trị
+ngoại lai kéo số trung bình lên cao hơn lương của <span
+class="math inline">7</span> trong <span class="math inline">8</span>
+nhân viên; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống tiền lương, lệnh: “Which number should the company announce: the
+mean or the median? Explain.” <em>ICQs:</em> “Do you only calculate, or
+also explain your choice?” (HS: tính và giải thích lựa chọn.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết kết luận một câu tiếng Việt kèm một mẫu câu tiếng Anh; GV hỗ
+trợ diễn đạt giá trị ngoại lai.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt trách nhiệm trung thực khi công bố số liệu. GV phát exit
+ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết hai tiết bằng sơ đồ: số trung bình —
+trung vị, tứ phân vị — mốt — lựa chọn theo dữ liệu.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Monthly salaries (million dong) of
+<span class="math inline">8</span> workers: <span
+class="math inline">6;7;7;8;9;10;11;60</span>.</p>
+<p>Mean <span class="math inline">=14.75</span>, median <span
+class="math inline">=8.5</span>, mode <span
+class="math inline">=7</span>. The salary <span
+class="math inline">60</span> is an outlier, so the company should
+announce the median as the typical salary.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 14 (Measures of dispersion) in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data</td>
+<td>/ˈdeɪtə/</td>
+<td>số liệu, dữ liệu</td>
+<td>Order the data first.</td>
+</tr>
+<tr>
+<td>frequency</td>
+<td>/ˈfriːkwənsi/</td>
+<td>tần số</td>
+<td>The frequency of size <span class="math inline">40</span> is <span
+class="math inline">8</span>.</td>
+</tr>
+<tr>
+<td>frequency table</td>
+<td>/ˈfriːkwənsi ˈteɪbl/</td>
+<td>bảng tần số</td>
+<td>Use the frequency table to find the mean.</td>
+</tr>
+<tr>
+<td>mean</td>
+<td>/miːn/</td>
+<td>số trung bình</td>
+<td>The mean score is <span class="math inline">7.5</span>.</td>
+</tr>
+<tr>
+<td>median</td>
+<td>/ˈmiːdiən/</td>
+<td>trung vị</td>
+<td>The median is <span class="math inline">166.5</span> cm.</td>
+</tr>
+<tr>
+<td>quartile</td>
+<td>/ˈkwɔːtaɪl/</td>
+<td>tứ phân vị</td>
+<td><span class="math inline">Q_2</span> is the median.</td>
+</tr>
+<tr>
+<td>mode</td>
+<td>/məʊd/</td>
+<td>mốt</td>
+<td>The mode is size <span class="math inline">40</span>.</td>
+</tr>
+<tr>
+<td>outlier</td>
+<td>/ˈaʊtlaɪə(r)/</td>
+<td>giá trị ngoại lai</td>
+<td><span class="math inline">50</span> is an outlier.</td>
+</tr>
+<tr>
+<td>typical value</td>
+<td>/ˈtɪpɪkl ˈvæljuː/</td>
+<td>giá trị điển hình</td>
+<td>The median is the typical value here.</td>
+</tr>
+<tr>
+<td>compare</td>
+<td>/kəmˈpeə(r)/</td>
+<td>so sánh</td>
+<td>Compare the two groups.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Order the data before you find
+the median.” (Sắp xếp số liệu trước khi tìm trung vị.); “Give a reason
+for each choice.” (Nêu lí do cho mỗi lựa chọn.); “Which number
+represents the group better?” (Số nào đại diện cho nhóm tốt hơn?);
+“Check your answer with your partner.” (Kiểm tra đáp án với bạn cùng
+cặp.); “Hand in your exit ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 13. Các số đặc trưng đo xu thế trung tâm
+(Worksheet — Lesson 13. Measures of Central Tendency).</strong> Họ tên
+HS: ………… Lớp: ………… <em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng
+Việt trong ngoặc. (Instructions: questions in English, Vietnamese hints
+in brackets.)</em></p>
+<p><strong>Question 1.</strong> Test scores of <span
+class="math inline">8</span> students are <span
+class="math inline">6;7;8;7;9;8;7;8</span>. Find the mean score. Another
+class has scores <span class="math inline">5;6;7;8;9</span> with
+frequencies <span class="math inline">2;3;5;4;1</span>. Find its mean
+score, rounded to two decimal places. <em>(Tính điểm trung bình của hai
+lớp.)</em></p>
+<p><strong>Question 2.</strong> Heights (cm) of <span
+class="math inline">12</span> students, already ordered, are <span
+class="math inline">152;155;158;160;162;165;168;170;172;175;178;180</span>.
+Find the quartiles <span class="math inline">Q_1</span>, <span
+class="math inline">Q_2</span>, <span class="math inline">Q_3</span>.
+<em>(Tìm các tứ phân vị.)</em></p>
+<p><strong>Question 3.</strong> Find the median of <span
+class="math inline">9;2;5;7;3</span> and the quartiles of the ordered
+data <span class="math inline">2;4;6;8;10;12;14;16</span>. <em>(Tìm
+trung vị và các tứ phân vị.)</em></p>
+<p><strong>Question 4.</strong> Shoe sizes <span
+class="math inline">38;39;40;41;42</span> sold <span
+class="math inline">3;5;8;6;2</span> pairs in a week. Find the mode. A
+shop sold shirts by colour: red <span class="math inline">12</span>,
+blue <span class="math inline">15</span>, yellow <span
+class="math inline">9</span>, white <span class="math inline">15</span>.
+Find the mode of the colours. <em>(Tìm mốt của cỡ giày và của màu
+áo.)</em></p>
+<p><strong>Question 5.</strong> The data <span
+class="math inline">4;6;8;10;x</span> have mean <span
+class="math inline">8</span>. Find <span class="math inline">x</span>.
+The data <span class="math inline">3;5;7;y</span> have mean <span
+class="math inline">6</span>. Find <span class="math inline">y</span>.
+<em>(Tìm số chưa biết từ số trung bình.)</em></p>
+<p><strong>Question 6.</strong> Monthly incomes (million dong) of <span
+class="math inline">7</span> people are <span
+class="math inline">5;6;6;7;8;9;50</span>. Find the mean, median and
+mode. Which number represents the typical income better? Explain.
+<em>(Tính số trung bình, trung vị, mốt và chọn số đại diện.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Số trung bình của mẫu <span
+class="math inline">4;6;8;10</span> là: A. <span
+class="math inline">6</span> B. <span class="math inline">7</span> C.
+<span class="math inline">8</span> D. <span
+class="math inline">9</span>. 2. Trung vị của mẫu <span
+class="math inline">2;4;6;10</span> là: A. <span
+class="math inline">4</span> B. <span class="math inline">6</span> C.
+<span class="math inline">8</span> D. <span
+class="math inline">5</span>. 3. Complete the sentence: “Order the data
+before you find the ………… .” <em>(Điền từ tiếng Anh còn thiếu:
+median.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Mốt của mẫu <span
+class="math inline">2;3;3;5;3;7</span> là: A. <span
+class="math inline">3</span> B. <span class="math inline">2</span> C.
+<span class="math inline">5</span> D. <span
+class="math inline">7</span>. 2. Mẫu <span
+class="math inline">3;5;7;x</span> có số trung bình bằng <span
+class="math inline">6</span>. Giá trị của <span
+class="math inline">x</span> là: A. <span class="math inline">8</span>
+B. <span class="math inline">9</span> C. <span
+class="math inline">10</span> D. <span class="math inline">11</span>. 3.
+Write in English one sentence saying that the median represents the
+typical income better because <span class="math inline">50</span> is an
+outlier. <em>(Viết một câu tiếng Anh về trung vị và giá trị ngoại
+lai.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: Tổng điểm <span
+class="math inline">60</span>, số trung bình <span
+class="math inline">\dfrac{60}{8}=7{,}5</span>. Lớp thứ hai có <span
+class="math inline">n=2+3+5+4+1=15</span> học sinh, tổng điểm <span
+class="math inline">2\cdot 5+3\cdot 6+5\cdot 7+4\cdot 8+1\cdot
+9=104</span>, số trung bình <span
+class="math inline">\dfrac{104}{15}\approx 6{,}93</span>. - Question 2:
+<span class="math inline">n=12</span> chẵn nên <span
+class="math inline">Q_2=\dfrac{165+168}{2}=166{,}5\,\mathrm{cm}</span>;
+nửa trái <span class="math inline">152;155;158;160;162;165</span> cho
+<span
+class="math inline">Q_1=\dfrac{158+160}{2}=159\,\mathrm{cm}</span>; nửa
+phải <span class="math inline">168;170;172;175;178;180</span> cho <span
+class="math inline">Q_3=\dfrac{172+175}{2}=173{,}5\,\mathrm{cm}</span>.
+- Question 3: Sắp xếp <span class="math inline">2;3;5;7;9</span> nên
+trung vị bằng <span class="math inline">5</span>. Mẫu <span
+class="math inline">2;4;6;8;10;12;14;16</span> có <span
+class="math inline">Q_2=\dfrac{8+10}{2}=9</span>, <span
+class="math inline">Q_1=\dfrac{4+6}{2}=5</span>, <span
+class="math inline">Q_3=\dfrac{12+14}{2}=13</span>. - Question 4: Tần số
+lớn nhất của cỡ giày là <span class="math inline">8</span> ứng với cỡ
+<span class="math inline">40</span> nên <span
+class="math inline">M_o=40</span>. Màu xanh và màu trắng cùng tần số lớn
+nhất <span class="math inline">15</span> nên mẫu màu áo có hai mốt là
+xanh và trắng. - Question 5: Tổng của <span class="math inline">5</span>
+số là <span class="math inline">5\cdot 8=40</span> nên <span
+class="math inline">x=40-(4+6+8+10)=12</span>. Tổng của <span
+class="math inline">4</span> số là <span class="math inline">4\cdot
+6=24</span> nên <span class="math inline">y=24-(3+5+7)=9</span>. -
+Question 6: Số trung bình <span
+class="math inline">\dfrac{5+6+6+7+8+9+50}{7}=13</span> triệu đồng,
+trung vị <span class="math inline">7</span> triệu đồng, mốt <span
+class="math inline">6</span> triệu đồng. Sáu trong bảy người có thu nhập
+từ <span class="math inline">5</span> đến <span
+class="math inline">9</span> triệu đồng, giá trị <span
+class="math inline">50</span> là ngoại lai kéo số trung bình lên <span
+class="math inline">13</span>, nên trung vị <span
+class="math inline">7</span> triệu đồng đại diện tốt hơn cho thu nhập
+điển hình.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-D; 3: median.
+Tiết 2: 1-A; 2-B; 3: một câu đúng bất kì, chẳng hạn “The median
+represents the typical income better because <span
+class="math inline">50</span> is an outlier.”</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu phiếu học tập chấm theo ý:
+sắp xếp dữ liệu trước khi tìm trung vị, tứ phân vị; nhân đúng tần số khi
+tính số trung bình; kết luận kèm đơn vị và lí do khi chọn số đặc trưng.
+Lỗi chính tả, phát âm tiếng Anh nhỏ không trừ điểm toán; chỉ ghi nhận ở
+cột ngôn ngữ của rubric. HS viết đáp án bằng tiếng Việt vẫn được điểm
+toán đầy đủ nếu tính toán đúng, phần thuật ngữ tiếng Anh chấm riêng ở
+cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Số trung bình, trung vị, tứ phân vị, mốt và lựa chọn số đặc trưng
+đều đúng, có diễn giải</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như quên đơn vị hoặc làm tròn</td>
+<td>Không sắp xếp trước khi tìm trung vị, quên nhân tần số, nhầm mốt với
+tần số, hoặc dùng số trung bình cho dữ liệu ngoại lai mà không nhận
+xét</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm chứng số trung bình, trung vị bằng bảng tính với dữ liệu ẩn
+danh, không chia sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở bảng tính trống, nhập
+mẫu thu nhập <span class="math inline">5;6;6;7;8;9;50</span> vào một
+cột, dùng hàm tính số trung bình và trung vị của bảng tính, cho HS dự
+đoán trước khi hiện kết quả; sau đó thay <span
+class="math inline">50</span> bằng <span class="math inline">10</span>
+để HS quan sát số trung bình giảm mạnh còn trung vị giữ nguyên bằng
+<span class="math inline">7</span>. Chỉ GV thao tác trên máy chiếu; dữ
+liệu là số liệu mẫu ẩn danh, HS không cần tài khoản, không nhập thông
+tin cá nhân. Nếu không có thiết bị, thay bằng tính tay trên bảng.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 10, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương V. Các số đặc trưng của mẫu số
+liệu không ghép nhóm, Bài 13. Các số đặc trưng đo xu thế trung tâm. -
+Công văn 5512/BGDĐT-GDTrH về xây dựng kế hoạch bài dạy, Phụ lục IV. -
+Thông tư 02/2025/TT-BGDĐT về khung năng lực số của người học. - Chương
+trình giáo dục phổ thông môn Toán (yêu cầu cần đạt về số trung bình,
+trung vị, tứ phân vị, mốt của mẫu số liệu không ghép nhóm).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-10/KHBD-Toan10-Bai13-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan10-Bai13-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=10">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 10 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>
