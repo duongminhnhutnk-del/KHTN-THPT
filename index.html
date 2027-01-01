@@ -385,8 +385,8 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
 
 <div class="stats-strip" aria-label="Số liệu nội dung của web">
   <div class="wrap stats-in">
-    <div class="stat"><b>21</b><span>đề Toán THPT</span></div>
-    <div class="stat"><b>3</b><span>đề thi thử TN THPT</span></div>
+    <div class="stat"><b>23</b><span>đề Toán THPT</span></div>
+    <div class="stat"><b>4</b><span>đề thi thử TN THPT</span></div>
     <div class="stat"><b>6</b><span>app bài học Toán 10 – 11 – 12</span></div>
     <div class="stat"><b>8</b><span>chuyên mục chính</span></div>
   </div>
@@ -753,7 +753,61 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
       <a href="https://duongminhnhutnk-del.github.io/TOAN-12/" target="_blank" rel="noopener">Ngân hàng đề thi thử &amp; phòng thi 90 phút ↗</a>
     </div>
   </div>
-  <p class="sample-note">Cập nhật ngày 31/12/2026 · Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</p>
+  <p class="sample-note">Cập nhật ngày 01/01/2027 · Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</p>
+</div>
+</template>
+
+<template id="pitfallsTpl">
+<div class="modal-body">
+  <div class="handbook-intro">
+    <p>Đây là tài liệu tham khảo của cổng TOÁN THPT. Hai dạng câu Đúng/Sai và Trả lời ngắn mất điểm chủ yếu vì đọc vội và quên điều kiện, không phải vì bài khó — chậm lại đúng chỗ sẽ giữ được điểm đã làm được.</p>
+  </div>
+  <h4>Câu Đúng/Sai: xét từng ý như một mệnh đề độc lập</h4>
+  <ul>
+    <li>Tách 4 ý ra xét riêng, không suy ý sau từ ý trước: mỗi ý là một mệnh đề độc lập, đúng hay sai phải tự kiểm chứng.</li>
+    <li>Gạch chân từ tuyệt đối “mọi, luôn, chỉ, duy nhất, không bao giờ” rồi tìm phản ví dụ: chỉ cần một trường hợp không thỏa là ý đó sai.</li>
+    <li>Kiểm tra điều kiện xác định và miền đang xét trước khi tính; kết luận chỉ đúng trên miền đã nêu.</li>
+    <li>Phân biệt “đồng biến trên khoảng” với “đồng biến trên tập xác định”: đúng trên từng khoảng chưa chắc đúng trên toàn tập xác định.</li>
+    <li>Cẩn thận dấu khi nhân, chia bất phương trình với số âm và khi lấy lôgarit hai vế.</li>
+  </ul>
+  <h4>Ví dụ 1 (Đúng/Sai)</h4>
+  <p>Cho \(f(x)=x^3-3x\). Xét tính đúng, sai của các ý sau:</p>
+  <ul>
+    <li>a) \(f'(x)=3x^2-3\);</li>
+    <li>b) \(f\) đồng biến trên \(\mathbb{R}\);</li>
+    <li>c) \(f\) đạt cực đại tại \(x=-1\) với \(f(-1)=2\);</li>
+    <li>d) \(f\) đồng biến trên khoảng \((1;+\infty)\).</li>
+  </ul>
+  <p><b>Đáp án:</b> a) Đúng. b) Sai, vì \(f(0)=0 &gt; f(1)=-2\) là một phản ví dụ: \(0 &lt; 1\) nhưng \(f(0) &gt; f(1)\). c) Đúng, vì \(f'\) đổi dấu từ dương sang âm qua \(x=-1\) và \(f(-1)=2\). d) Đúng, vì \(f'(x)=3x^2-3 &gt; 0\) khi \(x &gt; 1\).</p>
+  <p>Ý b là bẫy từ “trên \(\mathbb{R}\)”: hàm số đồng biến trên từng khoảng \((-\infty;-1)\) và \((1;+\infty)\) nhưng nghịch biến trên \((-1;1)\), nên không đồng biến trên toàn bộ \(\mathbb{R}\).</p>
+  <h4>Câu Trả lời ngắn: đúng giá trị chưa đủ, phải đúng định dạng</h4>
+  <ul>
+    <li>Đọc yêu cầu về đơn vị và làm tròn đến hàng nào trước khi tính, đừng để đến lúc ghi đáp án mới đọc lại.</li>
+    <li>Giữ giá trị chính xác đến bước cuối, chỉ làm tròn ở đáp án; làm tròn giữa chừng khiến sai số dồn lại.</li>
+    <li>Phân biệt đáp án cần ghi là số thập phân, phân số hay số nguyên theo đúng ô trả lời của đề.</li>
+    <li>Kiểm tra điều kiện để loại nghiệm ngoại lai trước khi ghi đáp án.</li>
+    <li>Ước lượng độ lớn của kết quả để phát hiện sai dấu hoặc sai bậc (thừa, thiếu một chữ số 0).</li>
+  </ul>
+  <h4>Ví dụ 2 (Trả lời ngắn)</h4>
+  <p>Giải phương trình \(\log_2(x-1)+\log_2(x+1)=3\).</p>
+  <p>Điều kiện: \(x &gt; 1\). Khi đó phương trình tương đương với \(\log_2(x^2-1)=3\), nên \(x^2-1=8\), tức \(x=3\) hoặc \(x=-3\); loại \(x=-3\) vì không thỏa điều kiện. <b>Đáp án ghi: 3.</b></p>
+  <p>Về làm tròn: \(\sqrt{2}\approx1{,}41\) khi làm tròn đến hàng phần trăm — không ghi \(1{,}414\) nếu đề yêu cầu 2 chữ số thập phân.</p>
+  <div class="pitfall"><b>5 lỗi mất điểm cần tránh</b>
+    <ul>
+      <li>Quên điều kiện xác định.</li>
+      <li>Tin từ tuyệt đối mà không tìm phản ví dụ.</li>
+      <li>Làm tròn giữa chừng.</li>
+      <li>Quên đơn vị và yêu cầu định dạng đáp án.</li>
+      <li>Nhận nghiệm ngoại lai.</li>
+    </ul>
+  </div>
+  <div class="handbook-links">
+    <a href="#" data-open-handbook>Sổ tay công thức 10–11–12</a>
+    <a href="https://duongminhnhutnk-del.github.io/TOAN-12/" target="_blank" rel="noopener">Luyện đề tại web đề Toán ↗</a>
+    <a href="app/toan-12-tap-1/">App Toán 12 Tập 1 →</a>
+    <a href="https://duongminhnhutnk-del.github.io/TOAN-12/tro-choi-toan-12/" target="_blank" rel="noopener">Trò chơi Toán 12 ↗</a>
+  </div>
+  <p class="sample-note">Tài liệu tham khảo của cổng TOÁN THPT. Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</p>
 </div>
 </template>
 
@@ -846,7 +900,7 @@ var BRANCHES = [
       list:['Lượng giác','Dãy số – Cấp số cộng – Cấp số nhân','Thống kê ghép nhóm','Quan hệ song song','Giới hạn – Liên tục','Mũ & Lôgarit','Quan hệ vuông góc','Xác suất','Đạo hàm'],
       keywords:'chuong trinh hoc ki 1 2 toan 11 chuong'},
      {title:'Kiểm tra & Đề thi Toán 11', meta:'Toán 11 · Web đề Toán · 4 chế độ mỗi đề', status:'open',
-      desc:'Hiện có 3 đề Toán 11 tại web đề Toán. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
+      desc:'Hiện có 4 đề Toán 11 tại web đề Toán. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
       url:URL_DE, external:true, keywords:'kiem tra de thi toan 11 giua ki cuoi ki'}
    ]},
   {id:'nhanh-3', num:3, icon:'target', tab:'Toán 12', title:'TOÁN 12 (Tăng tốc)', c:'var(--navy)', cbg:'var(--gold-bg)',
@@ -882,14 +936,17 @@ var BRANCHES = [
      {title:'Luyện 3 dạng thức mới: Nhiều lựa chọn | Đúng/Sai | Trả lời ngắn', meta:'Ôn thi TN THPT · Kinh nghiệm làm bài thi', status:'open',
       desc:'Cách xử lý từng dạng thức câu hỏi trong phòng thi, kèm bài “Kinh nghiệm làm bài thi Toán TN THPT” — bấm để đọc ngay trên trang.',
       action:'article', keywords:'3 dang thuc nhieu lua chon dung sai tra loi ngan kinh nghiem lam bai thi'},
-     {title:'Ngân hàng đề thi thử TN THPT', meta:'Ôn thi TN THPT · Nguồn TOANMATH.com', status:'open',
-      desc:'Hiện có 3 đề thi thử: Cụm chuyên môn số 1 Bắc Ninh mã 2008, THPT chuyên Phan Bội Châu (Nghệ An) mã 0101 và Sở GD&ĐT Phú Thọ mã 115, nguồn TOANMATH.com, có đáp án và lời giải chi tiết tại web đề Toán.',
+     {title:'Lỗi mất điểm Đúng/Sai và Trả lời ngắn — cách tránh bẫy', meta:'Ôn thi TN THPT · Bài đọc ngay trên trang', status:'open',
+      desc:'Phân tích các bẫy thường gặp ở câu Đúng/Sai 4 ý và câu Trả lời ngắn: điều kiện xác định, từ tuyệt đối, đơn vị, làm tròn và định dạng đáp án, kèm 2 ví dụ đã kiểm chứng — bấm để đọc ngay trên trang.',
+      action:'pitfalls', keywords:'loi mat diem dung sai tra loi ngan tranh bay dieu kien lam tron don vi'},
+     {title:'Ngân hàng đề thi thử TN THPT', meta:'Ôn thi TN THPT · Web đề Toán', status:'open',
+      desc:'Hiện có 4 đề thi thử: Cụm chuyên môn số 1 Bắc Ninh mã 2008, THPT chuyên Phan Bội Châu (Nghệ An) mã 0101, Khối thi đua số 1 Phú Thọ mã 115 và THPT Bãi Cháy (Quảng Ninh) mã 102, có đáp án và lời giải chi tiết tại web đề Toán, mỗi đề ghi rõ nguồn. Đề minh họa và đề chính thức TN THPT chưa có.',
       url:URL_DE, external:true, keywords:'ngan hang de thi thu bac ninh 2008 phan boi chau 0101 phu tho 115 de minh hoa'},
      {title:'Phòng thi trực tuyến 90 phút', meta:'Ôn thi TN THPT · Chế độ Làm bài tại web đề Toán', status:'open',
-      desc:'Thi thử tính giờ và chấm điểm ngay bằng chế độ Làm bài của từng đề tại web đề Toán — 21 đề Toán THPT, mỗi đề ghi rõ nguồn.',
+      desc:'Thi thử tính giờ và chấm điểm ngay bằng chế độ Làm bài của từng đề tại web đề Toán — 23 đề Toán THPT, mỗi đề ghi rõ nguồn.',
       url:URL_DE, external:true, keywords:'phong thi truc tuyen 90 phut bam gio cham diem lam bai'},
-     {title:'Cập nhật ôn thi — 31/12/2026', meta:'Ôn thi TN THPT · Nhật ký bổ sung nội dung', status:'info', statusLabel:'Mới cập nhật', wide:true,
-      desc:'Ngày 31/12/2026: bổ sung “Sơ đồ tư duy & sổ tay công thức Toán 10 – 11 – 12” — hệ thống kiến thức trọng tâm ba khối lớp kèm bảng công thức, lỗi hay mất điểm và lối vào app, trò chơi, đề luyện. Nội dung ôn thi sẽ tiếp tục được hoàn thiện và ghi tại đây.',
+     {title:'Cập nhật ôn thi — 01/01/2027', meta:'Ôn thi TN THPT · Nhật ký bổ sung nội dung', status:'info', statusLabel:'Mới cập nhật', wide:true,
+      desc:'Ngày 01/01/2027: bổ sung bài “Lỗi mất điểm Đúng/Sai và Trả lời ngắn — cách tránh bẫy” kèm ví dụ đã kiểm chứng; đồng bộ ngân hàng đề thi thử lên 4 đề (thêm THPT Bãi Cháy, Quảng Ninh, mã 102), tổng 23 đề Toán THPT. Nội dung ôn thi sẽ tiếp tục được hoàn thiện và ghi tại đây.',
       keywords:'cap nhat on thi nhat ky bo sung so tay cong thuc'}
    ]},
   {id:'nhanh-5', num:5, icon:'plan', tab:'Kế hoạch bài dạy', title:'KẾ HOẠCH BÀI DẠY (Góc Giáo viên)', c:'var(--violet)', cbg:'var(--violet-bg)',
@@ -1068,6 +1125,7 @@ document.querySelectorAll('[data-branch-action]').forEach(function(b){
     var a = b.dataset.branchAction;
     if (a === 'article') openArticle();
     else if (a === 'handbook') openHandbook();
+    else if (a === 'pitfalls') openPitfalls();
     else if (a === 'stem') openStem();
     else if (a === 'tool') scrollToId('cong-cu');
   });
@@ -1126,6 +1184,16 @@ function openHandbook(){
   document.getElementById('modalBox').scrollTop = 0;
 }
 
+function openPitfalls(){
+  openModal('Lỗi mất điểm Đúng/Sai và Trả lời ngắn — cách tránh bẫy',
+    document.getElementById('pitfallsTpl').innerHTML, true);
+  document.getElementById('modalBox').scrollTop = 0;
+}
+modalContent.addEventListener('click', function(e){
+  var link = e.target.closest ? e.target.closest('[data-open-handbook]') : null;
+  if (link){ e.preventDefault(); openHandbook(); }
+});
+
 function openArticle(){
   openModal('Kinh nghiệm làm bài thi Toán TN THPT',
     '<div class="modal-body"><p><b>Toán 12 · Kinh nghiệm làm bài thi tốt nghiệp THPT</b> — sáu thói quen giúp giữ điểm trong phòng thi.</p>' +
@@ -1161,7 +1229,7 @@ BRANCHES.forEach(function(br){
       action:it.action, goto:br.id, keywords:(it.keywords||'')+' '+it.desc});
   });
 });
-SEARCH_INDEX.push({title:'21 đề Toán THPT — Toán 10/11/12 & ôn thi TN THPT', meta:'Web đề Toán · Mỗi đề 4 chế độ, ghi nguồn', url:URL_DE, external:true, keywords:'de thi de on tap 21 de'});
+SEARCH_INDEX.push({title:'23 đề Toán THPT — Toán 10/11/12 & ôn thi TN THPT', meta:'Web đề Toán · Mỗi đề 4 chế độ, ghi nguồn', url:URL_DE, external:true, keywords:'de thi de on tap 23 de'});
 SEARCH_INDEX.push({title:'Công cụ Toán tương tác: 8 công cụ Toán 10 – 11 – 12', meta:'STEM & Mô hình hóa', goto:'cong-cu', keywords:'cong cu tuong tac parabol duong tron luong giac geogebra'});
 SEARCH_INDEX.push({title:'Đồ thị parabol y = ax² — kéo hệ số a', meta:'Công cụ tương tác · Toán 10', goto:'cong-cu-parabol', keywords:'parabol he so a do thi ham so bac hai cong cu'});
 SEARCH_INDEX.push({title:'Đường tròn lượng giác — kéo góc α', meta:'Công cụ tương tác · Toán 11', goto:'cong-cu-duong-tron', keywords:'duong tron luong giac goc alpha sin cos tan cong cu'});
@@ -1196,6 +1264,7 @@ function runSearchItem(it){
   else if (it.url){ window.location.href = it.url; }
   else if (it.action === 'article'){ openArticle(); }
   else if (it.action === 'handbook'){ openHandbook(); }
+  else if (it.action === 'pitfalls'){ openPitfalls(); }
   else if (it.action === 'stem'){ openStem(); }
   else if (it.action === 'tool'){ scrollToId('cong-cu'); }
   else if (it.goto){ scrollToId(it.goto); }
