@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 16. Giới hạn của hàm số — KHBD song ngữ Mức 2 Toán 11</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 11 Bài 16. Giới hạn của hàm số (Limits of Functions): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=11">Danh mục KHBD song ngữ</a> · Toán 11</p>
+<h1>Bài 16. Giới hạn của hàm số</h1>
+<p class="en">Lesson 16. Limits of Functions — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai16-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai16-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=11">← Các bài Toán 11</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 16. GIỚI HẠN CỦA HÀM SỐ</strong> <em>(Lesson 16. Limits
+of Functions)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+11 · <strong>Thời lượng:</strong> 3 tiết (3 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 11,
+tập 1), Chương V. Giới hạn. Hàm số liên tục. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ các tiết:</strong> Tiết 1 — giới hạn của hàm số tại
+một điểm, giới hạn một phía, điều kiện tồn tại giới hạn hai phía, định
+lí phép toán và thay trực tiếp. Tiết 2 — dạng vô định <span
+class="math inline">\dfrac{0}{0}</span>: phân tích thành nhân tử và nhân
+liên hợp. Tiết 3 — giới hạn tại vô cực, giới hạn vô cực, quy tắc dấu và
+dạng vô định <span class="math inline">\dfrac{\infty}{\infty}</span>,
+<span class="math inline">\infty-\infty</span>.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, HS đạt các yêu cầu sau. Tiếng Anh dùng ở thuật ngữ, định
+nghĩa ngắn, lệnh hoạt động, ghi bảng, đề phiếu; giảng giải chủ yếu bằng
+tiếng Việt, không trừ điểm toán vì lỗi tiếng Anh nhỏ.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Hiểu <span class="math inline">\lim\limits_{x\to x_0}f(x)=L</span>
+xét giá trị của hàm số ở gần <span class="math inline">x_0</span> nhưng
+<span class="math inline">x\ne x_0</span>, phân biệt giới hạn với giá
+trị <span class="math inline">f(x_0)</span>.<br>• Nêu được giới hạn một
+phía <span class="math inline">\lim\limits_{x\to x_0^+}f(x)</span>,
+<span class="math inline">\lim\limits_{x\to x_0^-}f(x)</span> và điều
+kiện tồn tại giới hạn hai phía.<br>• Vận dụng định lí phép toán giới hạn
+và thay trực tiếp khi mẫu khác <span class="math inline">0</span> tại
+điểm xét.<br>• Khử dạng vô định <span
+class="math inline">\dfrac{0}{0}</span> bằng phân tích thành nhân tử,
+rút gọn nhân tử chung với điều kiện <span class="math inline">x\ne
+x_0</span>, và bằng nhân liên hợp.<br>• Tính giới hạn tại vô cực, giới
+hạn vô cực, xét dấu tử và mẫu ở phía đang xét, khử dạng <span
+class="math inline">\dfrac{\infty}{\infty}</span> và <span
+class="math inline">\infty-\infty</span>, dùng <span
+class="math inline">\sqrt{x^2}=\lvert x\rvert</span>.</td>
+<td>• Understand <span class="math inline">\lim\limits_{x\to
+x_0}f(x)=L</span> as values near <span class="math inline">x_0</span>
+with <span class="math inline">x\ne x_0</span>, and distinguish the
+limit from <span class="math inline">f(x_0)</span>.<br>• State one-sided
+limits and the condition for a two-sided limit to exist.<br>• Use the
+limit laws and direct substitution when the denominator is not
+zero.<br>• Remove the indeterminate form <span
+class="math inline">\dfrac{0}{0}</span> by factorising, cancelling with
+<span class="math inline">x\ne x_0</span>, and by multiplying by the
+conjugate.<br>• Find limits at infinity and infinite limits, check
+signs, and use <span class="math inline">\sqrt{x^2}=\lvert
+x\rvert</span>.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: phân biệt giới hạn với giá trị tại
+điểm, lập luận điều kiện tồn tại giới hạn hai phía từ hai giới hạn một
+phía và xét dấu khi giới hạn vô cực.<br>• Mô hình hóa toán học: mô hình
+hóa xu hướng của một đại lượng khi biến tiến gần một mốc hoặc tăng vô
+hạn, chẳng hạn tốc độ trung bình tiến gần tốc độ tức thời.<br>• Giải
+quyết vấn đề toán học: nhận diện tình huống trước khi tính: thay trực
+tiếp được, dạng <span class="math inline">\dfrac{0}{0}</span>, mẫu tiến
+tới <span class="math inline">0</span> còn tử khác <span
+class="math inline">0</span>, hay dạng tại vô cực; chọn cách biến đổi
+tương ứng.<br>• Giao tiếp toán học: trình bày tiếng Việt kèm thuật ngữ,
+mẫu câu tiếng Anh.<br>• Sử dụng công cụ, phương tiện học toán: dùng bảng
+giá trị, đồ thị động GeoGebra để dự đoán giới hạn khi <span
+class="math inline">x</span> tiến gần <span
+class="math inline">x_0</span> từ hai phía, rồi chứng minh bằng biến đổi
+đại số.</td>
+<td>• Reasoning: justify each step. • Modelling: translate situations
+into mathematics. • Problem solving: check conditions first. •
+Communication: Vietnamese explanation with English terms. • Tools:
+check, not replace reasoning.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: đọc Terminology Box, ghi thẻ thuật ngữ, tự kiểm
+tra bằng exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo cặp với
+vai đọc đề, lập luận, trình bày và đổi vai.<br>• Giải quyết vấn đề và
+sáng tạo: tự đặt ví dụ tương tự cho bạn cùng cặp.</td>
+<td>• Autonomy: term cards and exit ticket. • Collaboration: pair roles
+— reader, reasoner, presenter. • Creativity: create a similar
+example.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi nhận kết quả đúng như lập luận cho ra.<br>• Trách
+nhiệm: hoàn thành phiếu, nộp exit ticket đúng thời gian.<br>• Chăm chỉ:
+luyện thuật ngữ và mẫu câu tiếng Anh.</td>
+<td>• Honesty, responsibility and diligence in classwork and
+homework.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng các thuật ngữ: limit of a function,
+one-sided limit, left-hand limit, right-hand limit, direct substitution,
+indeterminate form, factorise, conjugate, limit at infinity, infinite
+limit. Mẫu câu: “As <span class="math inline">x</span> tends to <span
+class="math inline">x_0</span>, <span class="math inline">f(x)</span>
+tends to <span class="math inline">L</span>.”; “The two one-sided limits
+are equal, so the limit exists.”; “This is the indeterminate form <span
+class="math inline">\dfrac{0}{0}</span>, so we factorise first.”</td>
+<td>Students use the key terms and sentence frames to state results and
+reasons.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng đồ thị động trên GeoGebra (GV
+chiếu) kéo điểm <span class="math inline">x</span> tiến gần <span
+class="math inline">x_0</span> từ hai phía để dự đoán giới hạn và đối
+chiếu với kết quả biến đổi đại số.<br>• Giao tiếp số và an toàn: chỉ nộp
+bài qua kênh lớp học nếu nhà trường tổ chức; không đăng thông tin cá
+nhân. GV không thu thập dữ liệu cá nhân; HS làm giấy ghi năng lực số
+“chưa quan sát được”.</td>
+<td>• Use approved tools to check; submit only through the class
+channel; share no personal information.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 11 tập 1
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box, hình vẽ, ví dụ và đáp án ngắn tiếng Anh; phiếu học tập song ngữ
+(Phụ lục 2), exit ticket từng tiết; máy chiếu, máy tính cầm tay, đồng hồ
+bấm giờ. GV chuẩn bị thêm bảng giá trị in sẵn của <span
+class="math inline">f(x)=\dfrac{x^2-4}{x-2}</span> với <span
+class="math inline">x</span> tiến gần <span class="math inline">2</span>
+từ hai phía và đồ thị có điểm khuyết tại <span
+class="math inline">(2;4)</span> để HS dự đoán trước khi học định
+nghĩa.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu, thước kẻ, máy tính cầm tay, phiếu học tập, exit ticket.</p>
+<p><strong>Học liệu số (Digital materials):</strong> GV chiếu đồ thị
+<span class="math inline">y=\dfrac{x^2-4}{x-2}</span> trên GeoGebra, kéo
+điểm <span class="math inline">x</span> tiến gần <span
+class="math inline">2</span> từ trái và từ phải, HS thấy <span
+class="math inline">f(x)</span> tiến gần <span
+class="math inline">4</span> dù hàm số không xác định tại <span
+class="math inline">x=2</span>; chiếu thêm đồ thị <span
+class="math inline">y=\dfrac{1}{x}</span> để thấy hai giới hạn một phía
+vô cực trái dấu. HS không cần tài khoản cá nhân, không gửi dữ liệu cá
+nhân (hướng dẫn ở Phụ lục 4).</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu, GV viết Terminology Box, hình vẽ, ví dụ lên bảng theo cột phải;
+kiểm chứng số chuyển thành tính nhẩm, vẽ tay, máy tính cầm tay; phiếu và
+exit ticket dùng bản giấy, thời lượng giữ nguyên.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Giá trị của <span class="math inline">\dfrac{x^2-4}{x-2}</span> khi
+<span class="math inline">x</span> tiến gần <span
+class="math inline">2</span></td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Giới hạn tại một điểm, một phía, hai phía; 2B. Phép toán và thay
+trực tiếp</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Thay trực tiếp và xét giới hạn một phía của hàm số cho bởi hai biểu
+thức</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Tốc độ trung bình tiến gần tốc độ tức thời, exit ticket, giao bài về
+nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Thay trực tiếp gặp <span class="math inline">\dfrac{0}{0}</span>:
+kết luận thế nào</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Phân tích thành nhân tử, rút gọn nhân tử chung; 2B. Nhân liên
+hợp</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Luyện khử <span class="math inline">\dfrac{0}{0}</span> bằng nhân tử
+và liên hợp</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Hệ số góc của cát tuyến tiến gần hệ số góc tiếp tuyến, exit ticket,
+giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Đồ thị <span class="math inline">y=\dfrac{1}{x}</span> gần <span
+class="math inline">0</span> và khi <span class="math inline">x</span>
+rất lớn</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Giới hạn đặc biệt tại vô cực, quy tắc dấu; 2B. Dạng <span
+class="math inline">\dfrac{\infty}{\infty}</span> và <span
+class="math inline">\infty-\infty</span></td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Giới hạn tại vô cực, một phía vô cực và dạng <span
+class="math inline">\infty-\infty</span> khi <span
+class="math inline">x\to-\infty</span></td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Nồng độ chất trong bể khi thời gian rất lớn, exit ticket, giao bài
+về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết 45 phút; thời lượng từng bước cộng khớp hoạt động và
+tiết.</p>
+<h3 id="tiết-1-period-1-giới-hạn-tại-một-điểm-và-giới-hạn-một-phía">TIẾT
+1 (Period 1): Giới hạn tại một điểm và giới hạn một phía</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS cảm nhận giới hạn tại một điểm qua
+bảng giá trị và đồ thị có điểm khuyết, phân biệt với giá trị tại
+điểm.</p>
+<p><strong>b) Nội dung:</strong> Bảng giá trị của <span
+class="math inline">f(x)=\dfrac{x^2-4}{x-2}</span> với <span
+class="math inline">x=1{,}9</span>; <span
+class="math inline">1{,}99</span>; <span
+class="math inline">2{,}01</span>; <span
+class="math inline">2{,}1</span> và đồ thị ở Hình 1. Câu hỏi: <span
+class="math inline">f(2)</span> có xác định không? Khi <span
+class="math inline">x</span> tiến gần <span class="math inline">2</span>
+từ hai phía, <span class="math inline">f(x)</span> tiến gần số nào?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp nêu được <span
+class="math inline">f(2)</span> không xác định nhưng <span
+class="math inline">f(x)</span> tiến gần <span
+class="math inline">4</span> từ cả hai phía.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “Look at the table and the graph. Which
+number does <span class="math inline">f(x)</span> approach as <span
+class="math inline">x</span> tends to <span
+class="math inline">2</span>?” <em>ICQs:</em> “Is <span
+class="math inline">f(2)</span> defined, yes or no?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS đọc bảng
+giá trị, thảo luận cặp, chỉ trên Hình 1 điểm khuyết <span
+class="math inline">(2;4)</span> và hai nhánh đồ thị tiến gần điểm đó.
+GV quan sát, gợi ý song ngữ khi HS bí; HS ghi kết quả, gạch chân thuật
+ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp nêu dự
+đoán; GV ghi lại để đối chiếu sau định nghĩa. Lớp đối chiếu, chất vấn
+“Why is it true?”; GV sửa lỗi thường gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài và thuật ngữ limit of a function, tends to. GV đóng khung kiến
+thức ở cột phải; HS đọc đồng thanh thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> limit of a function — giới hạn của
+hàm số; tends to — dần tới, tiến tới.</p>
+<p><strong>Warm-up:</strong> <span
+class="math inline">f(x)=\dfrac{x^2-4}{x-2}</span> is not defined at
+<span class="math inline">x=2</span>, but <span
+class="math inline">f(x)</span> approaches <span
+class="math inline">4</span> as <span class="math inline">x</span> tends
+to <span class="math inline">2</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa trực quan giới
+hạn tại một điểm, giới hạn một phía và điều kiện tồn tại giới hạn hai
+phía; vận dụng định lí phép toán và thay trực tiếp đúng điều kiện.</p>
+<p><strong>b) Nội dung:</strong> 2A. <span
+class="math inline">\lim\limits_{x\to x_0}f(x)=L</span> nếu <span
+class="math inline">f(x)</span> dần tới <span
+class="math inline">L</span> khi <span class="math inline">x</span> dần
+tới <span class="math inline">x_0</span> nhưng <span
+class="math inline">x\ne x_0</span>; hàm số có thể không xác định tại
+<span class="math inline">x_0</span> hoặc <span
+class="math inline">f(x_0)</span> khác <span
+class="math inline">L</span> mà giới hạn vẫn tồn tại. Giới hạn phải
+<span class="math inline">\lim\limits_{x\to x_0^+}f(x)</span>, giới hạn
+trái <span class="math inline">\lim\limits_{x\to x_0^-}f(x)</span>; giới
+hạn hai phía tồn tại và bằng <span class="math inline">L</span> khi và
+chỉ khi hai giới hạn một phía đều tồn tại và bằng nhau. Ví dụ hàm số cho
+bởi hai biểu thức khác nhau ở hai phía của <span
+class="math inline">x_0=1</span> có giới hạn trái và phải khác nhau nên
+không có giới hạn hai phía. 2B. Định lí phép toán tổng, hiệu, tích,
+thương với điều kiện giới hạn của mẫu khác <span
+class="math inline">0</span>, căn bậc hai; hệ quả thay trực tiếp với đa
+thức và phân thức có mẫu khác <span class="math inline">0</span> tại
+điểm xét, ví dụ <span class="math inline">\lim\limits_{x\to
+2}\dfrac{x^2+3x-1}{x+1}=3</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa, điều kiện hai phía
+và định lí phép toán vào vở; tính đúng ví dụ thay trực tiếp và kết luận
+đúng trường hợp hai giới hạn một phía khác nhau.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “Read the condition. When does the
+two-sided limit exist?” <em>ICQs:</em> “Must the left-hand and
+right-hand limits be equal?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> GV giảng 2A
+trong 5 phút với Hình 1 và ví dụ hai phía khác nhau; HS tự xét giới hạn
+trái, phải của ví dụ đó. GV giảng 2B trong 5 phút, HS tự kiểm tra mẫu
+tại <span class="math inline">x=2</span> khác <span
+class="math inline">0</span> rồi thay trực tiếp, đồng thời xét một phân
+thức có mẫu bằng <span class="math inline">0</span> tại điểm xét để thấy
+chưa thay trực tiếp được. GV quan sát, gợi ý song ngữ khi HS bí; HS ghi
+kết quả, gạch chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Một cặp nêu
+điều kiện tồn tại giới hạn hai phía, một cặp trình bày ví dụ thay trực
+tiếp. GV chốt lỗi thường gặp: cho rằng <span
+class="math inline">f(x_0)</span> không xác định thì giới hạn không tồn
+tại; thay trực tiếp khi mẫu bằng <span class="math inline">0</span>. Lớp
+đối chiếu, chất vấn “Why is it true?”; GV sửa lỗi thường gặp tại
+chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+định nghĩa, điều kiện hai phía và điều kiện thay trực tiếp; HS đọc mẫu
+câu tiếng Anh về hai giới hạn một phía bằng nhau. GV đóng khung kiến
+thức ở cột phải; HS đọc đồng thanh thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> one-sided limit — giới hạn một
+phía; left-hand limit — giới hạn trái; right-hand limit — giới hạn phải;
+direct substitution — thay trực tiếp.</p>
+<p><strong>Definition:</strong> <span
+class="math inline">\lim\limits_{x\to x_0}f(x)=L</span> means <span
+class="math inline">f(x)</span> tends to <span
+class="math inline">L</span> as <span class="math inline">x</span> tends
+to <span class="math inline">x_0</span> with <span
+class="math inline">x\ne x_0</span>.</p>
+<p><strong>Two-sided limit:</strong> It exists and equals <span
+class="math inline">L</span> if and only if <span
+class="math inline">\lim\limits_{x\to x_0^-}f(x)=\lim\limits_{x\to
+x_0^+}f(x)=L</span>.</p>
+<p><strong>Direct substitution:</strong> <span
+class="math inline">\lim\limits_{x\to
+2}\dfrac{x^2+3x-1}{x+1}=\dfrac{9}{3}=3</span>, since the denominator at
+<span class="math inline">x=2</span> is <span class="math inline">3\ne
+0</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện thay trực tiếp đúng điều kiện
+và xét giới hạn một phía, kết luận sự tồn tại của giới hạn hai phía.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: tính <span
+class="math inline">\lim\limits_{x\to 1}\dfrac{x^2+2x}{x+3}</span> và
+<span class="math inline">\lim\limits_{x\to 0}\sqrt{x+4}</span>. Bài 2:
+hàm số <span class="math inline">f(x)=x+1</span> khi <span
+class="math inline">x&lt;1</span>, <span
+class="math inline">f(x)=3-x</span> khi <span class="math inline">x\ge
+1</span>; tính giới hạn trái, giới hạn phải tại <span
+class="math inline">x_0=1</span>, xét giới hạn hai phía và so sánh với
+<span class="math inline">f(1)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: Bài 1 bằng <span
+class="math inline">\dfrac{3}{4}</span> và <span
+class="math inline">2</span>; Bài 2 giới hạn trái bằng <span
+class="math inline">2</span>, giới hạn phải bằng <span
+class="math inline">2</span>, giới hạn hai phía bằng <span
+class="math inline">2</span> và <span
+class="math inline">f(1)=2</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “Work in pairs. Check the denominator
+before direct substitution.” <em>ICQs:</em> “In Problem 2, do you
+compute the left-hand limit, the right-hand limit, or both?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc với hàm số cho bởi hai biểu thức phải xét riêng từng phía
+theo biểu thức tương ứng, không thay <span
+class="math inline">x_0</span> vào cả hai biểu thức rồi kết luận vội. GV
+quan sát, gợi ý song ngữ khi HS bí; HS ghi kết quả, gạch chân thuật
+ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày hai bài; lớp đối chiếu đáp án slide. GV chốt quy trình xét giới hạn
+hai phía qua hai giới hạn một phía. Lớp đối chiếu, chất vấn “Why is it
+true?”; GV sửa lỗi thường gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+ba bước: kiểm tra điều kiện thay trực tiếp; nếu hàm số cho bởi hai biểu
+thức thì xét hai phía; kết luận tồn tại hay không. GV đóng khung kiến
+thức ở cột phải; HS đọc đồng thanh thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Practice 1:</strong> <span
+class="math inline">\lim\limits_{x\to
+1}\dfrac{x^2+2x}{x+3}=\dfrac{3}{4}</span>; <span
+class="math inline">\lim\limits_{x\to 0}\sqrt{x+4}=2</span>.</p>
+<p><strong>Practice 2:</strong> <span
+class="math inline">\lim\limits_{x\to 1^-}f(x)=2</span> and <span
+class="math inline">\lim\limits_{x\to 1^+}f(x)=2</span>, so <span
+class="math inline">\lim\limits_{x\to 1}f(x)=2=f(1)</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra giới hạn tại một điểm trong
+bài toán tốc độ; hoàn thành exit ticket Tiết 1; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: quãng đường của một vật là
+<span class="math inline">s(t)=t^2</span> mét sau <span
+class="math inline">t</span> giây; tốc độ trung bình từ thời điểm <span
+class="math inline">t=2</span> tới <span
+class="math inline">t=2+h</span> là <span
+class="math inline">\dfrac{(2+h)^2-4}{h}=4+h</span> mét mỗi giây với
+<span class="math inline">h\ne 0</span>. Khi <span
+class="math inline">h</span> tiến tới <span
+class="math inline">0</span>, tốc độ trung bình tiến tới đâu? Đáp số
+<span class="math inline">4</span> mét mỗi giây, là tốc độ tức thời tại
+<span class="math inline">t=2</span>. Exit ticket 3 câu ở Phụ lục 2
+(phần Tiết 1). Bài về nhà: làm các câu 1–2 của phiếu học tập; học 6
+thuật ngữ đầu trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp rút gọn đúng biểu thức tốc độ
+trung bình và kết luận giới hạn bằng <span class="math inline">4</span>;
+mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “The average speed is <span
+class="math inline">4+h</span>. What happens as <span
+class="math inline">h</span> tends to <span
+class="math inline">0</span>?” <em>ICQs:</em> “Is <span
+class="math inline">h</span> equal to <span
+class="math inline">0</span>, or does <span class="math inline">h</span>
+tend to <span class="math inline">0</span>?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, tự khai triển <span class="math inline">(2+h)^2-4=4h+h^2</span> rồi
+chia cho <span class="math inline">h</span> với điều kiện <span
+class="math inline">h\ne 0</span>, viết kết luận một câu tiếng Việt kèm
+mẫu câu tiếng Anh. GV quan sát, gợi ý song ngữ khi HS bí; HS ghi kết
+quả, gạch chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt ý nghĩa giới hạn tại một điểm và phát exit ticket, HS làm
+cá nhân. Lớp đối chiếu, chất vấn “Why is it true?”; GV sửa lỗi thường
+gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học dạng vô định <span
+class="math inline">\dfrac{0}{0}</span>. GV đóng khung kiến thức ở cột
+phải; HS đọc đồng thanh thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Average speed from <span
+class="math inline">t=2</span> to <span class="math inline">t=2+h</span>
+is <span class="math inline">\dfrac{(2+h)^2-4}{h}=4+h</span>, which
+tends to <span class="math inline">4</span> as <span
+class="math inline">h</span> tends to <span
+class="math inline">0</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–2; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<figure>
+<img alt="Hình 1. Đồ thị hàm phân thức có điểm khuyết tại $(2;4)$, giới hạn khi $x$ tiến tới $2$ bằng $4$" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApQAAALUCAIAAAA69TUHAAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR42u3de3SU9Z348e9oBAQvqAQGrCCK1oMkVhFvgKgn4AJeV61CXJS1rqXLRUtrOeJBYVnaPVWUi1SXIhUjIHgvFxejIiZBVzhdAnKTIhQoWYLLxQQDBOf3x+xO80MIAZkkk7xef02SZ4aZzyS85/vMzDORWCwWAIDUcYIRAIB4AwDiDQCINwCINwAg3gCAeAOAeAMA4g0AiDcAiDcAIN4AgHgDgHgDAOINAIg3AIg3ACDeAIB4A4B4AwDiDQCINwCINwAg3gCAeAOAeAMA4g0AiDcAiDchhLB3797CwsIlS5Yc8qdlZWUFBQUlJSUGBUCNi8RisXp74zds2PDqq6/+6U9/WrZs2RdffHHgwIG0tLTVq1eff/75FTcrLy8/77zzNm3a1KpVq0WLFh30UwCw8q4+5eXlGRkZt99++1VXXXXgwIH4d8aPH3/QZlu3bt20aVMI4a9//evTTz/tlwYA8a4x7dq169Wr19133z116tSHHnoo/s2XX3553759FTc755xzfvvb355wwgkhhL179/qlAUC8a4WRI0c2atQohLBjx4758+cf9NNf/OIXM2bMCCHYZw6AeNcWLVq0uOWWW+Kn33rrre9ucPPNN0cikRtvvNGsABDv2uKee+6Jn5gzZ078KfCKVqxY0bp1644dOxoUAOJdW/To0SO+53z79u2LFy8+6KezZs36p3/6J1MCQLxrkSZNmnTr1i1++r333qv4o717986aNeunP/2pKQEg3rXL3/3d38VPFBQUVPz+iy++eMstt5x55plGBECNq9cHafmuzz//vEOHDiGEU045ZefOnSeeeGIIoaysrEOHDosWLWrVqpURAWDlXbu0b9++WbNmIYSSkpJVq1bFv/ncc8/9/d//vXIDIN61USQS6dKlS/z08uXLQwj/8z//M2nSpGHDhhkOAOJdS11zzTUV4z1ixIgBAwZ4thsA8a69rrzyykS8V6xYkZeX9/DDDx/zpS1fvry0tNRUATiOvGDtYKWlpaeddtq3337bunXrCy64YMSIEddee+2xXdSGDRvatm2bmZm5bNkygwXAyjtZmjRp8sMf/jCE8Je//OXss88+5nKHEB577LEQQmFhYX5+vsECYOWdRH379p0xY0bTpk3XrFnTvHnzY7uQ4uLixHktvgGw8k6utm3bhhBGjx59zOUuLy/PyspKfFlYWDhq1CiDBUC8k2XNmjVZWVk/+9nPjvkSevbsWVhYmOh3NBp94okn5s2bZ7YAiPfx9+mnn3788cfTpk2LRCLHcPbi4uLu3bvn5uZGo9HE54K/9tprIYTevXtPnDixvLzckAEQ7+Nm586d2dnZU6dObdmy5TGcfd68eZmZmbm5uZmZmYWFhWlpafHvd+7cOS8vL4QwaNCgnj17btiwwagBEO/jIBaL9evX78EHH+zVq9dRnbG0tHTixIktW7bs3bt3UVHRyJEjly5dmp6eXnGbzp07b9u2LSsrKzc3t23btt27d8/Pz7cKB+AYeLX534wYMWLDhg3Tpk07qnNNnDhx0KBB8dNZWVljx47NyMj423wjkfjDgviX5eXls2bNGjp0aFFRUfw7hYWFFbcHACvvw3rjjTc6der0s5/9bOfOnSGEX//614WFhS+++OLRXs7bb78djUZHjhy5bdu29957r/ISp6Wl9e3bd+vWrYWFhYMHDw4hbNq0yW8hAFbeVXLOOeds3rw5hHDWWWedccYZHTt2fOmllxo2bHic5/v/r7wBwMr72LVr1y5+oqSk5L777psxY8ZxLzcAWHkfT7t3754yZcq+ffvuvPPO888/P1nztfIGQLxTbL7iDcDx5q1iACDeAIB4AwDiDQDiDUBNKy4uXr58uTmINwApU+7MzMzMzMz8/HzTEG8AUqPc8c9N6NKli36LNwApU+4QQjQavfDCC41FvAFImXIXFhYe9KnEiDcAyo14A6DciDeAciPeACg34g2AciPeAMqNeAOg3Ig3AMqNeAMoN+INgHIj3gAoN+INoNyINwDKjXgDoNyIN4ByI94AKDfiDYByI94Ayg3iDaDciDcAyo14Ayg3iDeAciPeACg34g2g3CDeAMqNeAOg3Ig3gHKDeAMoN+INgHIj3gDKDeINoNyINwDKjXgDKDeIN4ByI94AKDfiDaDcIN4Ayo14A6DciDeAcoN4Ayg34g2AciPeAMoN4g2g3Ig3AMqNeAMoN4g3gHKDeAMoN+INoNwg3gDKDeINoNyIN4Byg3gDKDeIN4ByI94Ayg3iDaDcIN4Ayo14Ayg3iDeAcoN4Ayg34g2g3CDeAMoN4g2g3Ig3gHKDeAMoN4g3gHIj3gDKDeINoNwg3gDKjXgDKDeIN4Byg3gDKDfiDaDcIN4Ayg3iDaDciLcRAMoN4g2g3CDeAMoN4g0oN4g3gHKDeAMoN4g3oNwg3gDKDeINoNwg3oByg3gDKDeIN4Byg3gDyg3iDaDcIN4Ayg3iDSg3iDeAcoN4Ayg3iDeg3CDeAMoN4g2g3CDegHKDeAMoN4g3gHKDeAPKDeINoNwg3gDKDeINKDeIN4Byg3gDKDeIN6DcgHgDx27fvn2pW+7je+VBvIEU8O///u833HBD6q65n3/++dtvv33Pnj3uSlJUJBaLmUIS5xuJhBAMmbpk9OjRkyZN+uSTT1q3bp2K5Y679957169fP3fu3DPOOMN9ingj3tRlzz333KOPPrpo0aKOHTseceN9+/adcMIJaWlp1V/uvXv3lpWVNW7c+KSTTjrkBqWlpVdeeWV6evqCBQsOtw3UWnabA1W1cOHChx9+eNy4cZWXe86cOffcc0+LFi0aNWrUsGHD1q1b9+/ff+XKldVW7rKysssuu6xp06azZs063DZNmjR5/fXXly5dOmTIEPcsqSdGMhkydUZRUVGzZs2ysrIq2Wbr1q3XXXfdIf+radCgwRNPPLF37974ltu2bYtGo4mfRqPRbdu2Ha+rOmjQoPjF5uTkVL7lzJkzq7IZ1DZ2m9ttDlXywAMPTJs2bdWqVe3atTvkBps3b+7SpcvGjRsruZDbbrvtzTffTOrz3O+++26vXr3if3Q5OTnZ2dmVb3/FFVds2rRpzZo1p512mnsZu82BumPp0qV/+MMf7r333sOVOxaL3X///Rs3bszKylqwYMFf/vKX4uLiDz/8cMyYMRWj+NZbb40bNy555d6+fXv//v2P6uHyL37xi6KiopEjR7qXsdscu82pUzp37hyJRNauXXu4DSZMmBBCGD169Hd/tHnz5m7duh20OyoZe8tjsdhtt912wQUXtGjRooq7zWOxWHl5edu2bdPS0lavXu2OJlVYeQNH8PHHH+fn51977bUXXHDBITf49ttv/+3f/u3OO+8cPnz4d3969tlnz5w5M/GOrMSD2uP+rrDJkyfPmTMnJyfn5JNPrvq5TjzxxJ///Ofl5eXPPfec+xq7zYE6YurUqSGEf/iHfzjcBh999FFxcfG4ceMOt0E0Gn344YcP+s7xLfe6deseeeSRESNGXHHFFUd73vvuuy8tLS0nJ6esrMzdjXgDKa+kpGT27NkhhN69ex9umwULFvTv379Vq1aH26C4uHj8+PGJLxs3bnx8y11eXp6dnZ2RkfHYY48dw9lPPfXUH/3oRzt27Hj99dfd44g3kPLeeeedkpKS1q1bV3xn10HuvPPOESNGVFLuzMzMr776KvGdRx999HDlLi8vP4YrOWrUqM8//zwnJ+fEE088tpvZtWvXEMKMGTPc44g3kPIWLlwYQrjyyisr2aZjx44tW7aspNyJ15bHXXLJJd/dcu/evT/+8Y8bNWqUkZHx3SO6VKKgoGDMmDHPPvvs+eeff8w3Mx7vvLy8b7/91p2OeAOp7eOPPw4hHMMTyYcr96mnntq9e/fvbjxp0qTZs2cfOHBgxYoVP/3pT6v4T3z99df33nvvTTfd9JOf/OT73MwuXbqEEHbt2lVYWOhOR7yBFLZ9+/bVq1cfW7wPKvfpp58eP9GnT58mTZp8d/t169YlTn/xxRdV/FcGDRq0Z8+eyZMnf89bmp6eft555yUerIB4A6kqXu4QwsUXX/x9yh2NRuOX0KBBg0ceeeSQZ7nnnnsSz1jfd999VflXZs+e/dJLL02ZMuW4vPYt/qR+4iZDbZZmBMDhfPnllwetm4+t3O+88078WfPHH3/8oosuOuS5unbtunjx4j/+8Y8ZGRl33XXXEf+VLVu2PPTQQwMGDKjkZfBH5ayzzgohbNiwwf2OeAMpLF6yU045pZKP9TxiuQsLC4cNGxaLxTp06PCrX/2qkvN26tSpU6dOVflXYrFYv3790tPTn3rqqeN1Y88888yKj1dAvIGUtGPHjqNadh+y3F988cXUqVObNWv21ltvNWjQ4LhcsbFjxy5atKigoKBx48bHN94V39IGtZbnvIHD2rNnTwihadOmx1zuM844Y8CAAQ0bNnz77be/z1u5KiosLBw+fPiIESOquEw/qnjHbzJYeQOp6ptvvgkhnHrqqcdW7vT09H/+539esWLFjBkzrrnmmuNylcrKyrKzsy+77LJjO5haJeKPUcQb8QZSW3wvdzzhx1DuSZMm/e53v5s8efKPf/zj43WVfve7361YsaJnz54DBw483DaJXd8vvvhiXl5e/HTXrl379u17xEcqDRs2dL8j3kAKiz+jvHv37mMod25u7pAhQ8aNG/fAAw8cx6sUvzLz58+vysYffPDBBx98kPiy8njv3LkzhHDI96BDbeM5b+Cw4i9V27Vr19GW+9NPP7399tv/5V/+ZdCgQalyY+M3syrPEYCVN1B7tWnTppJ4H67cy5cv79mz5yOPPDJs2LDjfpWGDRt20KeLftfVV1+9atWqEMILL7xw9913x795xBe6x1fe8ZsM4g2kqrZt24YQDhw4sHv37tNOO60q5V63bl2PHj3uv//+UaNGVXLJ69ate+21146h7g0bNjzi09KJI7U1adKk6u9zi8c7fpOhlrPbHDisdu3axU+sWLGiKuXevHlzVlbWrbfeOnbs2EoutrS0tG/fvp07dz7o+/v371++fHlNvdM6fnD1xE0GK28gJbVu3bpVq1Z//etfly5dmniv1+HKXVxcnJWV1aZNmyFDhqxZs+aQF7hv377169ePGTOmpKQk/imcCRs3brzhhhvWr18fQujXr9/zzz9/8sknV9st3blz59q1a0MIx+stbSDeQI259tprZ86cuXTp0srLvWvXrhtvvHHNmjVr1qxp3779ES/2mWeeOeg7Tz31VLzcIYRp06a1atXq17/+dbXdzCVLlsRisQYNGlT+yeVQS9htDlQmvj6Ox/tw5d6zZ0/v3r3/9Kc/VfEyGzVq1K9fv4O+edC7yb//p3welf/8z/8MIXTq1Kk6l/sg3kBS3HzzzSeccMKqVas2btx4yHKHEAYMGJCfn1/1y7zrrrvixyKtaODAgRU/2fOrr74qKSmp5nhX5dPMoDaIxGIxU0jifCOREIIhk9J69+49b968pk2bxl+PfVC5j6M9e/asXLmycePGI0aMyMvLSzxQSLZ9+/ZFo9HS0tItW7Y0a9bMPY6VN5Dy4gc3TXa5QwiNGze+/PLL27dvv3v37htuuKHabuDcuXN37Nhxyy23KDepwgvWgMoUFxdXfDd28sqd8PHHH3/44YcHvTktqV566aUQQgodDA6svIHKyl3xee5TTjkl2eVevXr1HXfc8fTTT//whz+sntu4atWqP/7xj3fccce1117rHke8gTpV7gYNGqSlpSX1Q7fmz5/frVu3X/7yl4MHD662mzl69OiTTjrpt7/9rXsc8QbqVLmj0eh7771XUlIyfPjw5P2jubm58+fP/+Uvf1ltN7OgoGDmzJlDhw51VFRSi1ebJ3m+Xm1OnSh3fG/5s88+O3To0IKCgrpxJJO9e/decsklzZs3f//990866ST3O+KNeFPXyh3/8oEHHvjwww8/+eST5s2bp/otHTBgwNy5c5csWVIHbgvijXij3Icudwhh3759t956686dOz/88MNGjRql7i0dO3bsv/7rv37wwQeXXHKJ+52U4zlvoKrlDiE0aNDgnXfeOe+887Kzs1P3lr7xxhsTJ05cuHChcmPljZU3dbzcFS1ZsuTyyy9P0Ru7bt26Zs2aNW3a1P2OeCPe1JdyAzXLbnNQbuUG8QaUGxBvQLkB8QblVm4Qb0C5AfEGlBsQb1Bu5QbxBpQbEG9AuQHxBuVWbhBvQLkB8QaUGxBvIBQVFSk3iHc9snfv3l27du3fv98oSF0ZGRl5eXnKDeJdL5SVlV122WVNmzadNWuWaZDSOnfunJeXp9xQZ6QZweE8+uijK1euNAfqTL8NAcS7jnv33XcnTpxoDtQqpaWl69evX758+Zw5cz788MPrr7/+mmuuufTSSy+88EJLaqhXIrFYzBQOsn379oyMjMRrfHJycrKzs49xvpFICMGQ+Z6Ki4v79u2bm5t7uA2i0eiCBQsyMjLMCuoDz3kfwoMPPnjqqae2aNHCKKgNpk+f3rx580rKHUIoKirKzMwcMmRIeXm5iYF41zuTJ0+eM2dOTk7OySefbBrUrPLy8u7dux9yx0+fPn2i0ehB3xw/fnzHjh2Li4uNDsS7Hlm3bt0jjzwyYsSIK664wjSocf369au44M7MzMzLy9u2bVssFps+ffrWrVtLSkoKCwv79OmT2KawsDAzM9P6G8S7Hq1ysrOzMzIyHnvsMdOgxs2bN2/GjBmJLydMmLB06dLOnTtXfG1akyZNMjIypk+fPnfu3MRCvKioaOjQoQYI4l0vjBo16vPPP8/JyTnxxBNNg5pVWlr6wAMPJL7My8sbOHBgWtph3x7Sq1evwsLCRL/Hjx+/fPlyYwTxruMKCgrGjBnz7LPPnn/++aZBjXvwwQcT73cYPHhwVd6lnZ6ePmXKlMSXPXr0MEYQ77rs66+/vvfee2+66aaf/OQnpkFtkNhhHo1Gn3766Sqeq1evXonnv4uKijZs2GCSIN511qBBg/bs2TN58mSjoDaoGN2nn366kr3l3zVmzJjEaYcIBPGus2bPnv3SSy9NmTLFMaqoJSpG95prrjmq85577rmJ0//xH/9hmCDeddCWLVseeuihAQMG9O7d228DtcSSJUsSp3/wgx8c7dmzsrLiJxYuXGiYUCfV62Obx2Kxfv36paenP/XUU0n9h+IHSQ0hlJSUNGnSpOrbV6J2XtT+/furso+3mi+qKoenrcrlVNtFrV69+m9/omlH/Uea2IdUWFjo/zgQ77pm7NixixYtKigoaNy4cbIfJSR1exdVx67SRRddlDhdXl5+tP1OHGEtsQQH6pj6u9u8sLBw+PDhI0aM6NSpk98DapXLL788cXrz5s1He/bEQdm6du1qmCDedUdZWVl2dvZll13mYGrUQhUfUBYUFBzVeSu+Ur3igwCgLqmnHwn6zDPP/PznP+/Zs2ebNm0Ot80rr7zy9ddfhxBuuOGGCy+8MLGU6du371HM10eCcmx/mf/3xHk0Gt20aVPV95z37ds38R7xL7/8suKLz4E6o54+57179+4Qwvz586uy8QcffPDBBx9U/M/R7w3JNnjw4PHjx4f/O1D5uHHjqnKuiodDj0ajyg11lfd5Q200ZsyYigcqz8/PP+JZiouLKx4OfcGCBcYIdVU93W2+d+/esrKyyre5+uqrV61aFUJ44YUX7r777vg3GzRocFSf8223Ocds3rx5FQ8/MHjw4EqOtjZ9+vSKH/s9ePDgKi7WAfGuUzIyMlasWBFCyMnJqfjf4tHNV7z5Hio+gR1CiEajU6ZMad++fWJ/eHFx8dq1a5988smDPvZ76dKlx/AGcSBV+POG2mvatGmhwoeUFBUVJdbiWVlZFYNdsdy5ubnKDXWb57yhFj+4TkubPn363LlzE89/Jxyy3BMmTFi6dKmj9IN4AzWsV69e69atS3zW5yFlZmZ++eWXAwcOtOaGevHI3gig9mvSpMn06dOnTZu2efPmgoKCTz/9dOXKlenp6TfddFNGRsZ5551XlaPTA+INVPufa1raueeee+655zrYANRzXm2e5Pl6tTlVUFxcPHr06EreCQZg5Q21q9yZmZlFRUUrV66cP3++fgNH5AVrUCvKHULIzc0dOnRoFc9YxU8NB+oku82TPF+7zalauUMI0Wi0sLCwim/0ikT88YKVN5A65QbEG1BuQLwB5QbEG5QbQLxBuQHxBpQbEG9QbgDxBuUGxBtQbkC8QbkBxBvqVLlLSkpMGOoth0dO8nwd21y5rbkBK29QbkC8AeUGxBuUW7kB8QblBhBvUG5AvEG5lRsQb1BuAPEG5QbEG5RbuQHxBuUGEG9QbkC8Qblrrtzxw+YD4g1YcwPiDcoNIN6g3IB4A8oNiDcoN4B4g3IDiDcoNyDeoNwA4g3KDSDeoNyAeINyA4g3KHflSkpK3FlQb0VisZgpJHG+kUgIwZCVG8DKG5QbEG9QbuUGxBuUG0C8QbkBxBvlVm5AvEG5AcQblBtAvFFu5QbEG5QbQLxBuQHEG+VWbkC8QblrRPyw+YB4g3IDiDcoN4B4g3ID4g3KDSDeoNwA4g3KDSDeKDeAeINyA4g3KDeAeKPcAOINyg0g3qDclSspKXG/Q70VicVippDE+UYiIQRDVm4AK29QbkC8QbkBxBuUG0C8QbkBxBvlBhBvUG4A8QblBhBvlBtAvEG5AcQblBtAvFFuAPEG5a4R8cPmA+INyg0g3qDcAOKNcgOINyg3gHiDcgOIN8oNgHij3ADiDcoNIN4oNwDijXIDiDcoN4B4o9xUbv/+/YYA9VYkFouZQhLnG4mEEAxZuQGsvFFuAPEG5QYQb1BuAPFGuQEQb5QbQLxBuQHEG+UGQLxRbgDxBuUGEG+UGwDxRrkBxBuUu0bED5sPiDcoN4B4o9zKDSDeKDeAeINyA4g3yq3cAOKNcgMg3ig3gHij3MoNIN4oNwDijXIDiDfKrdwA4o1yU7n9+/cbAtRbkVgsZgpJnG8kEkKoM0NWbgArb5QbAPFGuQHEG5QbQLxRbgDEG+UGEG9QbgDxRrkBEG+UG0C8QbkBxBvlBkC8UW4A8QblTi3xw+YD4o1yKzeAeKPcAIg3yg0g3ii3cgOIN8oNgHij3ACIt3IrN4B4o9wAiDfKDYB4K7dyA4g3yg2AeKPcVC4WixkCiDfKDYB4o9wAiDfKDYB4KzcA4o1yAyDeKDcA4q3cAIg3yg2AeKPcAIi3cgMg3ig3AOKNcnNEkUjEEEC8UW4AxBvlBkC8UW4AxFu5ARBvlBsA8Ua5ARBv5QZAvFFuAMQb5QZAvJUbAPFGuQEQb5QbAPFWbuqaWCxmCCDeKDcA4o1yAyDeyg0A4q3cAIg3yg2AeCs3AIi3cgMg3ig3AOKt3AAg3soNgHij3ACIt3LDEUUiEUMA8Ua5ARBvlBsA8VZuABBv5QZAvFFuAMRbuQEgIRKLxUwhifONROK1Vm6O+6+WP14Qb5IY7wTlRryB789u8yQqLi5WbgDEO5XKnZmZqdwAiHcqldvz3AAkg6fNkl7uEMK2bduUm+P8p+s5bxBvklfuEIIhA3Ac2W2exHJHo1EzAUC8U6nchYWFxgKAeKdSuT3PDYB4KzcAiLdyAyDeyq3cAIi3cgOAeCs3AOKt3MoNgHgrNwCIt3IDIN7KrdzUiEgkYggg3ig3AOKt3AAg3soNAOKt3ACIt3IDgHgrNwCIt3IDIN7KDQDirdwAIN7KDYB4KzcAiLdyA4B4Kzd1TSwWMwQQb+VWbgDEW7kBQLyVGwDqb7yVGwDxVm4AEG/lBgDxVm4AxFu5AUC8lRsAxFu5ARBv5QYA8VZuqLJIJGIIIN7KDQDirdwAIN7KDQB1M97KDYB4KzcAiLdyA4B4KzcA4q3cACDeyg0A4q3cAIi3cgOAeCs3AIi3clOfxWIxQwDxVm4AEG/lBgDxVm4ASLF4KzcApFK8lRsAUineyg0AqRRv5QaAVIq3cgNAKsVbuQEgleKt3ACQSvFWbgBIpXgrN1QuEokYAoi3cgOAeCs3ANT5eCs3AKRSvJUbAFIp3soNAKkUb+UGgFSKt3IDQCrFW7kBIJXirdwAkErxVm4ASKV4KzcApFK8lRsAUineyg3HRSwWMwQQb+UGAPH+jtGjRys3AHxPkerc+VZeXt6zZ8/c3Nz6U+74hy7bwwlAqsY73u9+/fqNGzeunqy5xRuAlI93vZuveANwvJ1gBAAg3gCAeAMA4g0A4g0AiDcAIN5QN8TfhQiINwAg3gCAeAOAeAMA4g0AiDcAIN4AIN4AgHgDAOINAOINAIg3ULmSkhJDgHorEovFTCGJ841EQgiGDICVNwCINwAg3gCAeAMA4g0A4g0AiDcAIN4AIN4AgHgDAOINAOIN1Ij4YfMB8QYAxBsAEG8AEG8AQLwBAPEGAMQbAMQbABBvAEC8AUC8AQDxBipXUlJiCFBvRWKxmCkkcb6RSAjBkAGw8gYA8QYAxBsAEG8AQLwBQLwBAPEGAMQbAMQbABBvAEC8AUC8gRoRP2w+IN4AgHgDAOINAOINAIg3ACDeAIB4A4B4AwDiDQCINwCINwAg3kDl9u/fbwhQb0VisZgpJHG+kUgIwZABsPIGAPEGAMQbABBvAEC8AUC8AQDxBgDEGwDEGwAQbwBAvAFAvIEaET9sPiDeAIB4AwDiDQDiDQCINwAg3gCAeAOAeAMA4g0AiDcAiDcAIN5A5fbv328IUG9FYrGYKSRxvpFICMGQAbDyBgDxBgDEGwAQbwBAvAFAvAEA8QYAxBsAxBsAEG8AQLwBQLyBGhE/bD4g3gDA32zYsGHUqFGlpaXiDQCpoaCg4Iknnpg6dWptu2I+EjTJ8/WRoCTtV8vvFSRbcXFx8+bNo9Ho1q1brbwBIAWkp6dnZWUVFRXl5+eLNwCkhieffDKE8Nxzz9Wqa7p0w84AAAfESURBVGXPW5Lna7c5SfvV8nsF1aC8vPycc84pKiqaO3dur169xFu8QbwhBSxfvjwzMzOEsG3btvT09Npwlew2B4DKZGRkTJgwIYSQlZVVXFxs5W3lDVbekALKy8t79uyZm5sbjUZfe+21zp07W3kDQK2WlpY2f/78kSNHFhUVdenSpW/fvhs2bKjJKxQ7eu5FABg5cmSshlh5A8CxWL16dU390542S/J8PecNUFdMnDhx0KBBIYTMzMxJkybV4DPfae4MADiiIUOGjB8/PoRQG97wbeVt5Q3AEUyfPj07OzsajS5evPjcc8+t+bjoingDUIkNGza0bds2hPDll1/WhnIHbxUDgMrdeuutIYRXXnmllpTbytvKG4DK5Ofnd+nSJTMzc9myZbXnWll5A8BhxT9PbNKkSbVrZWhRaOUNwCGVlpaecsop0Wh006ZNaWm16P1ZVt4AcGgfffRRCGHAgAG1qtziDQCH1b59+z59+gwdOrS2XTG7zZM8X7vNAbDyBgDxBlLMvn37ysvLzQFqxFdffbVw4cK1a9ce8m/zs88+2759u3gD/2vOnDn33HNPixYtGjVq1LBhw9atW/fv33/lypUmA8kWi8U+++yzxx577Ec/+lGzZs2uv/76iy++ePHixRW3effdd9u0aXPFFVe0bNkyPz9fvKG+Kyoquv7662+++eZXX31127ZtsVjs22+/3bRp0x/+8IdLL730ySef3LdvnylB8nz++eevv/765ZdfPmrUqB/84AchhPLy8gkTJiQ2mD17dq9evYqKiuI/+uyzz5J6fbxgLbm8YI3vb/PmzV26dNm4cWMl29x2221vvvmmWUE1GD9+/JAhQ0II6enp27ZtCyHk5+ffcccdL7/8crNmzV599dVvvvnmiSeeOPPMM8VbvKmnYrFY9+7d33///aysrEcfffSiiy46+eSTV6xYsXjx4t/85je7d+9ObDllypR//Md/NDFItj//+c/t2rWLn169enWzZs0uvfTSadOmXXfdddUXF10Rb2qziRMnDho0aPTo0cOHDz/oR1u2bMnOzo4fRCKEcMopp2zatKlp06aGBsl2zjnnbN68OYTwyiuvvPnmm+3btx85cmS1xkVXxJta69tvv23Tps1VV101e/bsQ25QVFTUvn37HTt2xL/MycnJzs42N0i2Pn36zJw5M4Rw8cUXx2Kx//qv/zrppJOq8wp4wRrUXh999FFxcfG4ceMOt0E0Gn388ccTX37++eeGBtWgS5cuiT+6SZMmVXO5xRtqtQULFvTv379Vq1ZV+U8khFBSUmJoUA26du0aP9GwYcNrr722+q9AmvsAaq0777yz8nKHEDp06BCJ/O/zX23atDE0qAYdOnQ4/fTTd+3atXfv3jVr1lx00UVW3sD/6tixY8uWLSvfZv/+/YkXVZx//vmGBtXgq6++OvHEE+OnDzpUi3gDR7Zu3br4iVNPPbV79+4GAtXgwQcfLCsri5/Oy8sTb+DoLFu2LH6iT58+TZo0MRBItt///vefffbZyy+/HP9y0aJF1X8dvFUsyfP1VjGS7Lrrrvvoo48aNGiwbNmy6n/iDeqbP//5zx07dnz77bevvvrqpk2bfvPNNyGEzZs3n3322VbeQFX/H4k/6n/88ceVG5LtwIED995777Bhw7p169agQYOrrroq/v3EsZJCCG+99Vbi0AviDRzCmDFjYrFYhw4dfvWrX5kGJNuwYcNat249bNiw+JeJ46EuXLgwfuLjjz/+/e9/f8YZZyT7mthtnuT52m1O0hQUFHTp0uWss8765JNPvM4ckmHGjBnz5s278cYbb7755pdffvnFF1/My8tr3Lhx/KeLFi3q1q1bCOH000//4osv/vu///uOO+54//334x87Jt7iDQcrLy/v2LHj2rVr33///WuuucZA4LgrKSlJT0+Pv6o8Eom0atXq008/rfjcdnl5efPmzeM7yZs0abJ///433nijd+/e1XDd7DaHlDRkyJAVK1a89NJLyg1JcvLJJycOtNCyZcsFCxYc9Kq0tLS0QYMGxU8fOHDghRdeqJ5yW3lbeZOSJk2aNHDgwMmTJz/wwAOmAUldfL/77rs7duy46667DvmRfbFY7I033ti+fXtWVlZ1Pnsl3uJNisnNze3Zs+fYsWMTD/mBehcXXRFvUsinn36alZU1fPjwxOtdAfFGvKm9li9f3q1bt4EDB44aNco0oD7zgjVIDevWrevRo8f9999febnXrVv3m9/8xrhAvIEatnnz5qysrFtvvXXs2LGVbFZaWtq3b9/OnTubGNRtdpsneb52m/O9FRcXd+3atUWLFs8///wJJxz6Afe+ffvWr18/ZsyYr7/+euXKlYYGdVuaEUBttmvXrhtvvHHNmjVr1qxp3779Ebd/5plnDA2svLHypsbs2bOnR48e+fn5Vdy+UaNGW7ZsOfPMM40O6jbPeUPtNWDAgKqXO4Rw1113KTdYeWPlDYCVNwAg3gAg3gCAeAMA4g0A4g0AiDcAIN4AIN4AgHgDAOINAIg3AIg3ACDeAIB4A4B4AwDiDQCId80oKSmJxWLmAMBxFJEWALDyBgDEGwAQbwAQbwBAvAEA8QYA8QYAxBsAEG8AEG8AQLwBAPEGAPEGAMQbABBvABBvAKC2+H9J20ulqwkk6wAAAABJRU5ErkJggg==">
+<figcaption>
+Hình 1. Đồ thị hàm phân thức có điểm khuyết tại <span
+class="math inline">(2;4)</span>, giới hạn khi <span
+class="math inline">x</span> tiến tới <span class="math inline">2</span>
+bằng <span class="math inline">4</span>
+</figcaption>
+</figure>
+<h3 id="tiết-2-period-2-dạng-vô-định-dfrac00-nhân-tử-và-liên-hợp">TIẾT 2
+(Period 2): Dạng vô định <span class="math inline">\dfrac{0}{0}</span>:
+nhân tử và liên hợp</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận diện dạng vô định <span
+class="math inline">\dfrac{0}{0}</span> và hiểu chưa thể kết luận giới
+hạn không tồn tại hay bằng <span class="math inline">0</span>.</p>
+<p><strong>b) Nội dung:</strong> Xét <span
+class="math inline">\lim\limits_{x\to 2}\dfrac{x^2-4}{x-2}</span> của
+Tiết 1: thay <span class="math inline">x=2</span> được <span
+class="math inline">\dfrac{0}{0}</span>. Câu hỏi: giới hạn không tồn
+tại, bằng <span class="math inline">0</span>, bằng <span
+class="math inline">1</span> hay bằng <span class="math inline">4</span>
+như dự đoán từ đồ thị? HS biểu quyết và giải thích.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp nhận ra <span
+class="math inline">\dfrac{0}{0}</span> chỉ là tên gọi tình huống, không
+phải phép tính; dự đoán giới hạn bằng <span class="math inline">4</span>
+cần được chứng minh bằng biến đổi.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “Direct substitution gives <span
+class="math inline">\dfrac{0}{0}</span>. What can we conclude?”
+<em>ICQs:</em> “Is <span class="math inline">\dfrac{0}{0}</span> equal
+to <span class="math inline">0</span>, to <span
+class="math inline">1</span>, or is it indeterminate?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, đối chiếu với đồ thị Hình 1 của Tiết 1 và bảng giá trị khi <span
+class="math inline">x</span> tiến gần <span
+class="math inline">2</span>. GV quan sát, gợi ý song ngữ khi HS bí; HS
+ghi kết quả, gạch chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp nêu ý
+kiến; GV dẫn vào cách khử dạng vô định bằng phân tích thành nhân tử. Lớp
+đối chiếu, chất vấn “Why is it true?”; GV sửa lỗi thường gặp tại
+chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ indeterminate form, factorise. GV đóng khung kiến thức ở cột
+phải; HS đọc đồng thanh thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> indeterminate form — dạng vô định;
+factorise /ˈfæktəraɪz/ — phân tích thành nhân tử.</p>
+<p><strong>Warm-up:</strong> <span class="math inline">\lim\limits_{x\to
+2}\dfrac{x^2-4}{x-2}</span> has the form <span
+class="math inline">\dfrac{0}{0}</span>. It is not <span
+class="math inline">0</span> and not <span class="math inline">1</span>;
+we must transform first.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS khử được dạng <span
+class="math inline">\dfrac{0}{0}</span> bằng phân tích thành nhân tử và
+bằng nhân liên hợp, nêu rõ điều kiện <span class="math inline">x\ne
+x_0</span> khi rút gọn.</p>
+<p><strong>b) Nội dung:</strong> 2A. Quy trình: thay <span
+class="math inline">x=x_0</span> nhận diện <span
+class="math inline">\dfrac{0}{0}</span>; phân tích tử và mẫu thành nhân
+tử có nhân tử chung <span class="math inline">(x-x_0)</span>; với <span
+class="math inline">x\ne x_0</span> rút gọn nhân tử chung; thay trực
+tiếp biểu thức còn lại. Ví dụ: <span
+class="math inline">\lim\limits_{x\to
+2}\dfrac{x^2-4}{x-2}=\lim\limits_{x\to 2}(x+2)=4</span>; <span
+class="math inline">\lim\limits_{x\to 3}\dfrac{x^2-9}{x-3}=6</span>. 2B.
+Biểu thức chứa căn: nhân tử và mẫu với biểu thức liên hợp để khử căn ở
+tử. Ví dụ: <span class="math inline">\lim\limits_{x\to
+1}\dfrac{\sqrt{x+3}-2}{x-1}=\lim\limits_{x\to
+1}\dfrac{1}{\sqrt{x+3}+2}=\dfrac{1}{4}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi quy trình hai cách khử vào vở;
+tính đúng hai ví dụ nhân tử và ví dụ liên hợp, nêu điều kiện <span
+class="math inline">x\ne x_0</span> khi rút gọn.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “Factorise the numerator. Which common
+factor can we cancel?” <em>ICQs:</em> “Why can we cancel <span
+class="math inline">(x-2)</span>? Is <span class="math inline">x</span>
+equal to <span class="math inline">2</span>?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> GV giảng 2A
+trong 5 phút, HS tự phân tích <span class="math inline">x^2-9</span> và
+tính giới hạn tại <span class="math inline">x=3</span>; GV nhấn mạnh
+việc rút gọn hợp lệ vì khi xét giới hạn ta chỉ xét <span
+class="math inline">x\ne x_0</span>. GV giảng 2B trong 5 phút, HS tự
+nhân liên hợp <span class="math inline">\sqrt{x+3}+2</span> và rút gọn
+nhân tử <span class="math inline">x-1</span>. GV quan sát, gợi ý song
+ngữ khi HS bí; HS ghi kết quả, gạch chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Một cặp trình
+bày cách nhân tử, một cặp trình bày cách liên hợp. GV chốt lỗi thường
+gặp: rút gọn một tổng thay vì một nhân tử; quên điều kiện <span
+class="math inline">x\ne x_0</span>; kết luận <span
+class="math inline">\dfrac{0}{0}</span> bằng <span
+class="math inline">0</span> hoặc không tồn tại. Lớp đối chiếu, chất vấn
+“Why is it true?”; GV sửa lỗi thường gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+quy trình bốn bước khử dạng <span
+class="math inline">\dfrac{0}{0}</span>; HS đọc mẫu câu tiếng Anh về
+dạng vô định. GV đóng khung kiến thức ở cột phải; HS đọc đồng thanh
+thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> conjugate /ˈkɒndʒəɡət/ — biểu thức
+liên hợp; common factor — nhân tử chung.</p>
+<p><strong>Factorising:</strong> <span
+class="math inline">\lim\limits_{x\to
+2}\dfrac{x^2-4}{x-2}=\lim\limits_{x\to
+2}\dfrac{(x-2)(x+2)}{x-2}=\lim\limits_{x\to 2}(x+2)=4</span> for <span
+class="math inline">x\ne 2</span>.</p>
+<p><strong>Conjugate:</strong> <span
+class="math inline">\lim\limits_{x\to
+1}\dfrac{\sqrt{x+3}-2}{x-1}=\lim\limits_{x\to
+1}\dfrac{1}{\sqrt{x+3}+2}=\dfrac{1}{4}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện nhận diện và khử dạng <span
+class="math inline">\dfrac{0}{0}</span> trong các tình huống mới, chọn
+đúng cách biến đổi.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: tính <span
+class="math inline">\lim\limits_{x\to 2}\dfrac{x^2-5x+6}{x-2}</span>.
+Bài 2: tính <span class="math inline">\lim\limits_{x\to
+0}\dfrac{\sqrt{x+1}-1}{x}</span>. Bài 3 nhanh: tính <span
+class="math inline">\lim\limits_{x\to -1}\dfrac{x^2-1}{x+1}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: Bài 1 phân tích <span
+class="math inline">(x-2)(x-3)</span> được giới hạn <span
+class="math inline">-1</span>; Bài 2 nhân liên hợp được <span
+class="math inline">\dfrac{1}{2}</span>; Bài 3 bằng <span
+class="math inline">-2</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “Work in pairs. Decide: factorise or
+multiply by the conjugate?” <em>ICQs:</em> “In Problem 2, what is the
+conjugate of <span class="math inline">\sqrt{x+1}-1</span>?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp, mỗi bạn phụ trách một bài rồi giảng lại cho nhau. GV nhắc kiểm tra
+dạng <span class="math inline">\dfrac{0}{0}</span> trước khi biến đổi và
+nêu điều kiện của biến khi rút gọn. GV quan sát, gợi ý song ngữ khi HS
+bí; HS ghi kết quả, gạch chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án slide. GV chốt dấu hiệu chọn cách biến đổi: đa
+thức thì phân tích nhân tử, chứa căn thì nhân liên hợp. Lớp đối chiếu,
+chất vấn “Why is it true?”; GV sửa lỗi thường gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình khử dạng <span class="math inline">\dfrac{0}{0}</span> và các
+lỗi cần tránh. GV đóng khung kiến thức ở cột phải; HS đọc đồng thanh
+thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Practice 1:</strong> <span
+class="math inline">\lim\limits_{x\to
+2}\dfrac{x^2-5x+6}{x-2}=\lim\limits_{x\to 2}(x-3)=-1</span>.</p>
+<p><strong>Practice 2:</strong> <span
+class="math inline">\lim\limits_{x\to
+0}\dfrac{\sqrt{x+1}-1}{x}=\lim\limits_{x\to
+0}\dfrac{1}{\sqrt{x+1}+1}=\dfrac{1}{2}</span>.</p>
+<p><strong>Practice 3:</strong> <span
+class="math inline">\lim\limits_{x\to
+-1}\dfrac{x^2-1}{x+1}=-2</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng khử dạng <span
+class="math inline">\dfrac{0}{0}</span> vào ý nghĩa hình học của giới
+hạn; hoàn thành exit ticket Tiết 2; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: trên parabol <span
+class="math inline">y=x^2</span>, hệ số góc của cát tuyến qua hai điểm
+có hoành độ <span class="math inline">1</span> và <span
+class="math inline">1+h</span> là <span
+class="math inline">\dfrac{(1+h)^2-1}{h}=2+h</span> với <span
+class="math inline">h\ne 0</span>. Khi <span
+class="math inline">h</span> tiến tới <span
+class="math inline">0</span>, hệ số góc cát tuyến tiến tới đâu? Đáp số
+<span class="math inline">2</span>, là hệ số góc của tiếp tuyến tại điểm
+có hoành độ <span class="math inline">1</span>. Exit ticket 3 câu ở Phụ
+lục 2 (phần Tiết 2). Bài về nhà: làm các câu 3–4 của phiếu học tập; học
+tiếp thuật ngữ Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp rút gọn đúng biểu thức và kết
+luận giới hạn bằng <span class="math inline">2</span>; mỗi HS nộp exit
+ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “The slope of the secant line is <span
+class="math inline">2+h</span>. What happens as <span
+class="math inline">h</span> tends to <span
+class="math inline">0</span>?” <em>ICQs:</em> “Which form appears before
+we simplify, <span class="math inline">\dfrac{0}{0}</span> or a
+number?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, tự khai triển và rút gọn với điều kiện <span
+class="math inline">h\ne 0</span>, viết kết luận một câu tiếng Việt kèm
+mẫu câu tiếng Anh. GV quan sát, gợi ý song ngữ khi HS bí; HS ghi kết
+quả, gạch chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt liên hệ giới hạn với tiếp tuyến, chuẩn bị cho khái niệm đạo
+hàm sau này, rồi phát exit ticket. Lớp đối chiếu, chất vấn “Why is it
+true?”; GV sửa lỗi thường gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 3 học giới hạn tại vô cực và giới hạn
+vô cực. GV đóng khung kiến thức ở cột phải; HS đọc đồng thanh thuật ngữ,
+mẫu câu.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> On <span
+class="math inline">y=x^2</span>, the secant slope between <span
+class="math inline">x=1</span> and <span
+class="math inline">x=1+h</span> is <span
+class="math inline">2+h</span>, which tends to <span
+class="math inline">2</span> as <span class="math inline">h</span> tends
+to <span class="math inline">0</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 3–4; keep learning the
+terms in Appendix 1.</p>
+</div>
+</div>
+<h3 id="tiết-3-period-3-giới-hạn-tại-vô-cực-và-giới-hạn-vô-cực">TIẾT 3
+(Period 3): Giới hạn tại vô cực và giới hạn vô cực</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-2">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS dự đoán giới hạn tại vô cực và giới
+hạn một phía vô cực qua đồ thị <span
+class="math inline">y=\dfrac{1}{x}</span>.</p>
+<p><strong>b) Nội dung:</strong> Quan sát đồ thị <span
+class="math inline">y=\dfrac{1}{x}</span>: khi <span
+class="math inline">x</span> rất lớn, <span
+class="math inline">\dfrac{1}{x}</span> tiến gần số nào; khi <span
+class="math inline">x</span> tiến tới <span class="math inline">0</span>
+từ phía phải, <span class="math inline">\dfrac{1}{x}</span> lớn thế nào;
+từ phía trái thì sao? HS dự đoán và ghi lại dấu của kết quả ở từng
+phía.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp dự đoán <span
+class="math inline">\dfrac{1}{x}</span> tiến tới <span
+class="math inline">0</span> khi <span class="math inline">x</span> rất
+lớn, tiến tới <span class="math inline">+\infty</span> khi <span
+class="math inline">x\to 0^+</span> và <span
+class="math inline">-\infty</span> khi <span class="math inline">x\to
+0^-</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “Look at the graph of <span
+class="math inline">y=\dfrac{1}{x}</span>. What happens near <span
+class="math inline">0</span> and for large <span
+class="math inline">x</span>?” <em>ICQs:</em> “As <span
+class="math inline">x</span> tends to <span class="math inline">0</span>
+from the right, is <span class="math inline">\dfrac{1}{x}</span> large
+positive or large negative?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, tính nhanh <span class="math inline">\dfrac{1}{0{,}1}=10</span>,
+<span class="math inline">\dfrac{1}{0{,}01}=100</span>, <span
+class="math inline">\dfrac{1}{-0{,}01}=-100</span> để kiểm chứng dự
+đoán. GV quan sát, gợi ý song ngữ khi HS bí; HS ghi kết quả, gạch chân
+thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp nêu dự
+đoán kèm dấu; GV dẫn vào định nghĩa giới hạn tại vô cực và giới hạn vô
+cực. Lớp đối chiếu, chất vấn “Why is it true?”; GV sửa lỗi thường gặp
+tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ limit at infinity, infinite limit. GV đóng khung kiến thức ở
+cột phải; HS đọc đồng thanh thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> limit at infinity — giới hạn tại vô
+cực; infinite limit — giới hạn vô cực.</p>
+<p><strong>Warm-up:</strong> <span class="math inline">\lim\limits_{x\to
++\infty}\dfrac{1}{x}=0</span>; <span
+class="math inline">\lim\limits_{x\to 0^+}\dfrac{1}{x}=+\infty</span>;
+<span class="math inline">\lim\limits_{x\to
+0^-}\dfrac{1}{x}=-\infty</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-2">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được các giới hạn đặc biệt tại
+vô cực và giới hạn vô cực, quy tắc xét dấu của thương và tích; khử dạng
+<span class="math inline">\dfrac{\infty}{\infty}</span> và <span
+class="math inline">\infty-\infty</span> bằng chia lũy thừa cao nhất và
+nhân liên hợp.</p>
+<p><strong>b) Nội dung:</strong> 2A. <span
+class="math inline">\lim\limits_{x\to\pm\infty}\dfrac{c}{x^k}=0</span>;
+<span class="math inline">\lim\limits_{x\to +\infty}x^k=+\infty</span>;
+<span class="math inline">\lim\limits_{x\to -\infty}x^k</span> bằng
+<span class="math inline">+\infty</span> nếu <span
+class="math inline">k</span> chẵn, <span
+class="math inline">-\infty</span> nếu <span
+class="math inline">k</span> lẻ; <span
+class="math inline">\lim\limits_{x\to 0^+}\dfrac{1}{x}=+\infty</span>,
+<span class="math inline">\lim\limits_{x\to
+0^-}\dfrac{1}{x}=-\infty</span>, <span
+class="math inline">\lim\limits_{x\to 0}\dfrac{1}{x^2}=+\infty</span>.
+Quy tắc dấu: tử tiến tới <span class="math inline">L\ne 0</span>, mẫu
+tiến tới <span class="math inline">0</span> thì thương tiến tới vô cực
+với dấu bằng tích dấu của tử và dấu của mẫu ở phía đang xét; tử hữu hạn,
+mẫu tiến tới vô cực thì thương tiến tới <span
+class="math inline">0</span>. 2B. Dạng <span
+class="math inline">\dfrac{\infty}{\infty}</span>: chia tử và mẫu cho
+lũy thừa cao nhất, ví dụ <span class="math inline">\lim\limits_{x\to
++\infty}\dfrac{3x^2-x+2}{x^2+4}=3</span>. Dạng <span
+class="math inline">\infty-\infty</span>: nhân liên hợp, ví dụ <span
+class="math inline">\lim\limits_{x\to
++\infty}\left(\sqrt{x^2+1}-x\right)=\lim\limits_{x\to
++\infty}\dfrac{1}{\sqrt{x^2+1}+x}=0</span>. Chú ý <span
+class="math inline">\sqrt{x^2}=\lvert x\rvert</span>, khi <span
+class="math inline">x\to-\infty</span> thì <span
+class="math inline">\lvert x\rvert=-x</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi bảng giới hạn đặc biệt và quy
+tắc dấu vào vở; tính đúng hai ví dụ dạng vô định tại vô cực và xét đúng
+dấu một giới hạn một phía vô cực.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “Check the sign of the numerator and the
+denominator on the side considered.” <em>ICQs:</em> “As <span
+class="math inline">x</span> tends to <span class="math inline">1</span>
+from the right, is <span class="math inline">x-1</span> positive or
+negative?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> GV giảng 2A
+trong 5 phút, HS tự xét <span class="math inline">\lim\limits_{x\to
+1^+}\dfrac{2x+1}{x-1}=+\infty</span> và <span
+class="math inline">\lim\limits_{x\to
+1^-}\dfrac{2x+1}{x-1}=-\infty</span> bằng cách xét dấu tử tiến tới <span
+class="math inline">3</span> và dấu của mẫu ở từng phía. GV giảng 2B
+trong 5 phút, HS tự chia tử mẫu cho <span class="math inline">x^2</span>
+ở ví dụ phân thức và nhân liên hợp ở ví dụ căn thức. GV quan sát, gợi ý
+song ngữ khi HS bí; HS ghi kết quả, gạch chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Một cặp trình
+bày xét dấu, một cặp trình bày khử dạng <span
+class="math inline">\dfrac{\infty}{\infty}</span>. GV chốt lỗi thường
+gặp: viết <span class="math inline">\infty</span> không phân biệt dấu;
+viết <span class="math inline">\sqrt{x^2}=x</span> khi <span
+class="math inline">x</span> âm. Lớp đối chiếu, chất vấn “Why is it
+true?”; GV sửa lỗi thường gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+quy tắc dấu và hai cách khử dạng vô định tại vô cực; HS đọc thuật ngữ
+của tiết. GV đóng khung kiến thức ở cột phải; HS đọc đồng thanh thuật
+ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Special limits:</strong> <span
+class="math inline">\lim\limits_{x\to\pm\infty}\dfrac{c}{x^k}=0</span>;
+<span class="math inline">\lim\limits_{x\to
+0^+}\dfrac{1}{x}=+\infty</span>; <span
+class="math inline">\lim\limits_{x\to 0^-}\dfrac{1}{x}=-\infty</span>;
+<span class="math inline">\lim\limits_{x\to
+0}\dfrac{1}{x^2}=+\infty</span>.</p>
+<p><strong>Sign rule:</strong> numerator tends to <span
+class="math inline">L\ne 0</span>, denominator tends to <span
+class="math inline">0</span>: the quotient tends to infinity with sign
+equal to the product of the signs.</p>
+<p><strong>Examples:</strong> <span
+class="math inline">\lim\limits_{x\to
+1^+}\dfrac{2x+1}{x-1}=+\infty</span>; <span
+class="math inline">\lim\limits_{x\to
+1^-}\dfrac{2x+1}{x-1}=-\infty</span>; <span
+class="math inline">\lim\limits_{x\to
++\infty}\dfrac{3x^2-x+2}{x^2+4}=3</span>; <span
+class="math inline">\lim\limits_{x\to
++\infty}\left(\sqrt{x^2+1}-x\right)=0</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-2">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tính giới hạn tại vô cực, giới
+hạn một phía vô cực với dấu đúng và xử lí căn thức khi <span
+class="math inline">x\to-\infty</span>.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: tính <span
+class="math inline">\lim\limits_{x\to
++\infty}\dfrac{4x^3-2x}{2x^3+x^2}</span>. Bài 2: tính <span
+class="math inline">\lim\limits_{x\to 2^+}\dfrac{x+1}{x-2}</span> và
+<span class="math inline">\lim\limits_{x\to 2^-}\dfrac{x+1}{x-2}</span>.
+Bài 3 nâng cao: tính <span
+class="math inline">\lim\limits_{x\to-\infty}\left(\sqrt{x^2+2x}+x\right)</span>,
+chú ý <span class="math inline">\sqrt{x^2}=\lvert x\rvert=-x</span> khi
+<span class="math inline">x</span> âm.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: Bài 1 bằng <span
+class="math inline">2</span>; Bài 2 bằng <span
+class="math inline">+\infty</span> và <span
+class="math inline">-\infty</span>; Bài 3 nhân liên hợp được <span
+class="math inline">\lim\limits_{x\to-\infty}\dfrac{2x}{\sqrt{x^2+2x}-x}=-1</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “Work in pairs. For Problem 3, remember
+<span class="math inline">\sqrt{x^2}=\lvert x\rvert</span>.”
+<em>ICQs:</em> “When <span class="math inline">x</span> is negative, is
+<span class="math inline">\sqrt{x^2}</span> equal to <span
+class="math inline">x</span> or to <span
+class="math inline">-x</span>?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc chia tử mẫu cho lũy thừa cao nhất ở Bài 1, xét dấu mẫu ở
+từng phía ở Bài 2, và dùng <span class="math inline">\lvert
+x\rvert=-x</span> khi đưa <span class="math inline">x</span> ra khỏi căn
+ở Bài 3. GV quan sát, gợi ý song ngữ khi HS bí; HS ghi kết quả, gạch
+chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án slide, đặc biệt dấu của Bài 2 và Bài 3. GV
+chốt ba tình huống của tiết. Lớp đối chiếu, chất vấn “Why is it true?”;
+GV sửa lỗi thường gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình nhận diện tình huống giới hạn và chọn cách biến đổi tương ứng
+cho toàn bài. GV đóng khung kiến thức ở cột phải; HS đọc đồng thanh
+thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Practice 1:</strong> <span
+class="math inline">\lim\limits_{x\to
++\infty}\dfrac{4x^3-2x}{2x^3+x^2}=2</span>.</p>
+<p><strong>Practice 2:</strong> <span
+class="math inline">\lim\limits_{x\to
+2^+}\dfrac{x+1}{x-2}=+\infty</span>; <span
+class="math inline">\lim\limits_{x\to
+2^-}\dfrac{x+1}{x-2}=-\infty</span>.</p>
+<p><strong>Practice 3:</strong> <span
+class="math inline">\lim\limits_{x\to-\infty}\left(\sqrt{x^2+2x}+x\right)=\lim\limits_{x\to-\infty}\dfrac{2x}{\sqrt{x^2+2x}-x}=-1</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-2">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng giới hạn tại vô cực vào mô
+hình thực tế; tự đánh giá qua exit ticket Tiết 3; nhận bài về nhà và
+hướng chuẩn bị Bài 17.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: nồng độ một chất trong bể
+sau <span class="math inline">t</span> giờ là <span
+class="math inline">C(t)=\dfrac{3t+2}{t+1}</span> gam mỗi lít. Khi thời
+gian rất lớn, nồng độ tiến gần giá trị nào? Chia tử và mẫu cho <span
+class="math inline">t</span> được <span
+class="math inline">\lim\limits_{t\to +\infty}C(t)=3</span> gam mỗi lít.
+Hỏi nồng độ có vượt quá <span class="math inline">3</span> không: <span
+class="math inline">C(t)-3=\dfrac{-1}{t+1}&lt;0</span> nên nồng độ luôn
+nhỏ hơn <span class="math inline">3</span> và tiến gần <span
+class="math inline">3</span> từ phía dưới. Exit ticket 3 câu ở Phụ lục 2
+(phần Tiết 3). Bài về nhà: hoàn thành phiếu học tập câu 5–6, học toàn bộ
+thuật ngữ Phụ lục 1, đọc trước Bài 17. Hàm số liên tục.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng giới hạn <span
+class="math inline">3</span> và nhận xét nồng độ tiến gần <span
+class="math inline">3</span> từ phía dưới; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “As time tends to infinity, which value
+does the concentration approach?” <em>ICQs:</em> “Do you divide
+numerator and denominator by <span class="math inline">t</span> or by
+<span class="math inline">t^2</span>?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, tự chia tử mẫu cho <span class="math inline">t</span> và xét dấu
+<span class="math inline">C(t)-3</span>, viết kết luận một câu tiếng
+Việt kèm mẫu câu tiếng Anh. GV quan sát, gợi ý song ngữ khi HS bí; HS
+ghi kết quả, gạch chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt ý nghĩa giới hạn tại vô cực và phát exit ticket, HS làm cá
+nhân. Lớp đối chiếu, chất vấn “Why is it true?”; GV sửa lỗi thường gặp
+tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết bài bằng sơ đồ: limit at a point —
+one-sided limits — indeterminate forms — limits at infinity. GV đóng
+khung kiến thức ở cột phải; HS đọc đồng thanh thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> <span
+class="math inline">C(t)=\dfrac{3t+2}{t+1}</span> tends to <span
+class="math inline">3</span> as <span class="math inline">t</span> tends
+to infinity, and <span class="math inline">C(t)&lt;3</span> for all
+<span class="math inline">t&gt;0</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 5–6; learn all terms
+in Appendix 1; read Lesson 17 (Continuous functions) in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>limit of a function</td>
+<td>/ˈlɪmɪt əv ə ˈfʌŋkʃn/</td>
+<td>giới hạn của hàm số</td>
+<td>The limit of <span class="math inline">f(x)</span> as <span
+class="math inline">x</span> tends to <span class="math inline">2</span>
+is <span class="math inline">4</span>.</td>
+</tr>
+<tr>
+<td>one-sided limit</td>
+<td>/wʌn ˈsaɪdɪd ˈlɪmɪt/</td>
+<td>giới hạn một phía</td>
+<td>Compute both one-sided limits.</td>
+</tr>
+<tr>
+<td>left-hand limit</td>
+<td>/left hænd ˈlɪmɪt/</td>
+<td>giới hạn trái</td>
+<td>The left-hand limit is <span class="math inline">2</span>.</td>
+</tr>
+<tr>
+<td>right-hand limit</td>
+<td>/raɪt hænd ˈlɪmɪt/</td>
+<td>giới hạn phải</td>
+<td>The right-hand limit is <span class="math inline">2</span>.</td>
+</tr>
+<tr>
+<td>direct substitution</td>
+<td>/daɪˈrekt ˌsʌbstɪˈtjuːʃn/</td>
+<td>thay trực tiếp</td>
+<td>Use direct substitution when the denominator is not zero.</td>
+</tr>
+<tr>
+<td>indeterminate form</td>
+<td>/ˌɪndɪˈtɜːmɪnət fɔːm/</td>
+<td>dạng vô định</td>
+<td>The form <span class="math inline">\dfrac{0}{0}</span> is
+indeterminate.</td>
+</tr>
+<tr>
+<td>factorise</td>
+<td>/ˈfæktəraɪz/</td>
+<td>phân tích thành nhân tử</td>
+<td>Factorise the numerator first.</td>
+</tr>
+<tr>
+<td>conjugate</td>
+<td>/ˈkɒndʒəɡət/</td>
+<td>biểu thức liên hợp</td>
+<td>Multiply by the conjugate.</td>
+</tr>
+<tr>
+<td>limit at infinity</td>
+<td>/ˈlɪmɪt ət ɪnˈfɪnəti/</td>
+<td>giới hạn tại vô cực</td>
+<td>Find the limit at infinity.</td>
+</tr>
+<tr>
+<td>infinite limit</td>
+<td>/ˈɪnfɪnət ˈlɪmɪt/</td>
+<td>giới hạn vô cực</td>
+<td>The right-hand limit is an infinite limit.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Check the denominator first.”
+(Kiểm tra mẫu số trước.); “Which form is it?” (Đây là dạng nào?); “Check
+the sign on each side.” (Xét dấu ở từng phía.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 16. Giới hạn của hàm số (Worksheet —
+Lesson 16. Limits of Functions).</strong> Họ tên HS: ………… Lớp: …………
+<em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc.
+(Instructions: questions in English, Vietnamese hints in
+brackets.)</em></p>
+<p><strong>Question 1.</strong> Find the limits by direct substitution.
+<em>(Thay trực tiếp.)</em> a) <span
+class="math inline">\lim\limits_{x\to 2}\dfrac{x^2+3x-1}{x+1}</span>. b)
+<span class="math inline">\lim\limits_{x\to 0}\sqrt{x+4}</span>.</p>
+<p><strong>Question 2.</strong> Let <span
+class="math inline">f(x)=x+1</span> for <span
+class="math inline">x&lt;1</span> and <span
+class="math inline">f(x)=3-x</span> for <span class="math inline">x\ge
+1</span>. Find the left-hand and right-hand limits at <span
+class="math inline">x_0=1</span> and decide whether <span
+class="math inline">\lim\limits_{x\to 1}f(x)</span> exists. <em>(Giới
+hạn một phía và hai phía.)</em></p>
+<p><strong>Question 3.</strong> Find <span
+class="math inline">\lim\limits_{x\to 2}\dfrac{x^2-4}{x-2}</span> and
+<span class="math inline">\lim\limits_{x\to
+2}\dfrac{x^2-5x+6}{x-2}</span>. <em>(Khử dạng <span
+class="math inline">\dfrac{0}{0}</span> bằng phân tích thành nhân
+tử.)</em></p>
+<p><strong>Question 4.</strong> Find <span
+class="math inline">\lim\limits_{x\to 1}\dfrac{\sqrt{x+3}-2}{x-1}</span>
+and <span class="math inline">\lim\limits_{x\to
+0}\dfrac{\sqrt{x+1}-1}{x}</span>. <em>(Nhân liên hợp.)</em></p>
+<p><strong>Question 5.</strong> Find <span
+class="math inline">\lim\limits_{x\to
++\infty}\dfrac{3x^2-x+2}{x^2+4}</span>, <span
+class="math inline">\lim\limits_{x\to 1^+}\dfrac{2x+1}{x-1}</span> and
+<span class="math inline">\lim\limits_{x\to
+1^-}\dfrac{2x+1}{x-1}</span>. <em>(Giới hạn tại vô cực và một phía vô
+cực.)</em></p>
+<p><strong>Question 6.</strong> The concentration in a tank after <span
+class="math inline">t</span> hours is <span
+class="math inline">C(t)=\dfrac{3t+2}{t+1}</span>. Find <span
+class="math inline">\lim\limits_{t\to +\infty}C(t)</span> and explain
+the meaning using the words <em>tends to</em> and <em>infinity</em>.
+<em>(Ý nghĩa giới hạn tại vô cực.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. <span class="math inline">\lim\limits_{x\to
+2}\dfrac{x^2+3x-1}{x+1}</span> bằng: A. <span
+class="math inline">3</span>. B. <span
+class="math inline">\dfrac{9}{2}</span>. C. <span
+class="math inline">0</span>. D. không tồn tại. 2. Giới hạn hai phía tại
+<span class="math inline">x_0</span> tồn tại khi: A. <span
+class="math inline">f(x_0)</span> xác định. B. hai giới hạn một phía
+bằng nhau. C. <span class="math inline">f(x_0)=0</span>. D. hàm số là đa
+thức. 3. Complete the sentence: “As <span class="math inline">x</span>
+tends to <span class="math inline">x_0</span>, <span
+class="math inline">f(x)</span> ………… to <span
+class="math inline">L</span>.” <em>(Điền từ tiếng Anh còn
+thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. <span class="math inline">\lim\limits_{x\to
+3}\dfrac{x^2-9}{x-3}</span> bằng: A. <span class="math inline">0</span>.
+B. <span class="math inline">3</span>. C. <span
+class="math inline">6</span>. D. không tồn tại. 2. Dạng <span
+class="math inline">\dfrac{0}{0}</span> có nghĩa là: A. giới hạn bằng
+<span class="math inline">0</span>. B. giới hạn bằng <span
+class="math inline">1</span>. C. phải biến đổi trước khi kết luận. D.
+giới hạn không tồn tại. 3. Write in English the name of the method used
+for <span class="math inline">\dfrac{\sqrt{x+3}-2}{x-1}</span>.
+<em>(Viết bằng tiếng Anh tên cách biến đổi.)</em></p>
+<p><strong>Exit ticket — Tiết 3 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. <span class="math inline">\lim\limits_{x\to
++\infty}\dfrac{3x^2-x+2}{x^2+4}</span> bằng: A. <span
+class="math inline">0</span>. B. <span class="math inline">3</span>. C.
+<span class="math inline">+\infty</span>. D. <span
+class="math inline">\dfrac{3}{4}</span>. 2. <span
+class="math inline">\lim\limits_{x\to 0^-}\dfrac{1}{x}</span> bằng: A.
+<span class="math inline">+\infty</span>. B. <span
+class="math inline">-\infty</span>. C. <span
+class="math inline">0</span>. D. <span class="math inline">1</span>. 3.
+Write in English one infinite limit from this lesson. <em>(Viết bằng
+tiếng Anh một giới hạn vô cực đã học.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: a) Mẫu tại <span
+class="math inline">x=2</span> bằng <span class="math inline">3\ne
+0</span> nên thay trực tiếp được <span
+class="math inline">\dfrac{9}{3}=3</span>. b) <span
+class="math inline">\sqrt{4}=2</span>. - Question 2: Giới hạn trái bằng
+<span class="math inline">2</span>, giới hạn phải bằng <span
+class="math inline">2</span>; hai giới hạn một phía bằng nhau nên giới
+hạn hai phía tồn tại và bằng <span class="math inline">2</span>. -
+Question 3: <span class="math inline">\lim\limits_{x\to
+2}(x+2)=4</span>; <span class="math inline">\lim\limits_{x\to
+2}(x-3)=-1</span>, rút gọn nhân tử chung với điều kiện <span
+class="math inline">x\ne 2</span>. - Question 4: Nhân liên hợp: <span
+class="math inline">\lim\limits_{x\to
+1}\dfrac{1}{\sqrt{x+3}+2}=\dfrac{1}{4}</span>; <span
+class="math inline">\lim\limits_{x\to
+0}\dfrac{1}{\sqrt{x+1}+1}=\dfrac{1}{2}</span>. - Question 5: Chia tử và
+mẫu cho <span class="math inline">x^2</span> được <span
+class="math inline">3</span>; tử tiến tới <span
+class="math inline">3</span>, mẫu tiến tới <span
+class="math inline">0</span> và dương ở phía phải nên giới hạn phải bằng
+<span class="math inline">+\infty</span>, mẫu âm ở phía trái nên giới
+hạn trái bằng <span class="math inline">-\infty</span>. - Question 6:
+Chia tử và mẫu cho <span class="math inline">t</span> được giới hạn bằng
+<span class="math inline">3</span>; nghĩa là khi thời gian tăng vô hạn,
+nồng độ tiến gần <span class="math inline">3</span> gam mỗi lít, luôn
+nhỏ hơn <span class="math inline">3</span> vì <span
+class="math inline">C(t)-3=\dfrac{-1}{t+1}&lt;0</span>.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-A; 2-B; 3: tends. Tiết
+2: 1-C; 2-C; 3: multiply by the conjugate (nhân liên hợp). Tiết 3: 1-B;
+2-B; 3: một giới hạn vô cực đúng bất kì, chẳng hạn <span
+class="math inline">\lim\limits_{x\to 0^+}\dfrac{1}{x}=+\infty</span>
+kèm câu tiếng Anh.</p>
+<p><strong>Hướng dẫn chấm:</strong> Chấm theo ý: nhận diện đúng dạng, đủ
+điều kiện, đủ bước biến đổi, kết luận đúng kèm lí do. Lỗi tiếng Anh nhỏ
+không trừ điểm toán, chỉ ghi ở cột ngôn ngữ; đáp án tiếng Việt đúng lập
+luận vẫn đủ điểm toán.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Phân biệt đúng giới hạn với giá trị tại điểm, xét đúng giới hạn một
+phía, khử đúng dạng <span class="math inline">\dfrac{0}{0}</span> bằng
+nhân tử và liên hợp, tính đúng giới hạn tại vô cực và vô cực với dấu
+đúng.</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như quên nêu điều kiện <span
+class="math inline">x\ne x_0</span> khi rút gọn hoặc sót dấu của mẫu ở
+một phía.</td>
+<td>Thay trực tiếp khi mẫu bằng <span class="math inline">0</span> rồi
+kết luận không tồn tại hoặc bằng <span class="math inline">0</span>;
+viết giới hạn vô cực không phân biệt <span
+class="math inline">+\infty</span> và <span
+class="math inline">-\infty</span>; viết <span
+class="math inline">\sqrt{x^2}=x</span> khi <span
+class="math inline">x\to-\infty</span>.</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Ít nhất 8 thuật ngữ, 2 mẫu câu đúng</td>
+<td>5–7 thuật ngữ đúng, lỗi nhỏ không đổi nghĩa</td>
+<td>Dưới 5 thuật ngữ hoặc chưa có mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm chứng bằng công cụ được phép, an toàn thông tin</td>
+<td>Dùng công cụ theo hướng dẫn, an toàn thông tin</td>
+<td>Chưa quan sát được (làm trên giấy)</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở GeoGebra, nhập hàm số
+<span class="math inline">f(x)=\dfrac{x^2-4}{x-2}</span>, tạo điểm <span
+class="math inline">A</span> trên đồ thị và kéo hoành độ của <span
+class="math inline">A</span> tiến gần <span class="math inline">2</span>
+từ hai phía, hiện tọa độ để HS dự đoán giới hạn trước khi tính. Lặp lại
+với <span class="math inline">f(x)=\dfrac{1}{x}</span> tại <span
+class="math inline">x_0=0</span>. Chỉ GV thao tác trên máy chiếu; HS
+quan sát, dự đoán và ghi kết luận, không cần tài khoản, không nhập thông
+tin cá nhân. Nếu không có thiết bị, thay bằng bảng giá trị và đồ thị vẽ
+tay ở Tiết 1.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 11, tập 1,
+bộ Kết nối tri thức với cuộc sống, Chương V. Giới hạn. Hàm số liên tục,
+Bài 16. Giới hạn của hàm số. - Công văn 5512/BGDĐT-GDTrH về xây dựng kế
+hoạch bài dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về khung năng lực
+số của người học. - Chương trình giáo dục phổ thông môn Toán (yêu cầu
+cần đạt của bài học này).</p>
+<p><em>Hết kế hoạch bài dạy.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai16-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai16-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=11">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 11 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

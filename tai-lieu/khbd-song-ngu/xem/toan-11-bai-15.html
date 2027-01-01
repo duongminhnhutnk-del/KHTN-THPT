@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 15. Giới hạn của dãy số — KHBD song ngữ Mức 2 Toán 11</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 11 Bài 15. Giới hạn của dãy số (Limits of Sequences): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=11">Danh mục KHBD song ngữ</a> · Toán 11</p>
+<h1>Bài 15. Giới hạn của dãy số</h1>
+<p class="en">Lesson 15. Limits of Sequences — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai15-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai15-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=11">← Các bài Toán 11</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 15. GIỚI HẠN CỦA DÃY SỐ</strong> <em>(Lesson 15. Limits
+of Sequences)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+11 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 11,
+tập 1), Chương V. Giới hạn. Hàm số liên tục. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ các tiết:</strong> Tiết 1 — giới hạn hữu hạn, giới
+hạn vô cực, các giới hạn đặc biệt, định lí phép toán và nguyên lí kẹp.
+Tiết 2 — dạng vô định với phân thức và căn thức, quy tắc giới hạn vô
+cực, tổng của cấp số nhân lùi vô hạn.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, HS đạt các yêu cầu sau. Tiếng Anh dùng ở thuật ngữ, định
+nghĩa ngắn, lệnh hoạt động, ghi bảng, đề phiếu; giảng giải chủ yếu bằng
+tiếng Việt, không trừ điểm toán vì lỗi tiếng Anh nhỏ.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Hiểu trực quan giới hạn hữu hạn <span
+class="math inline">\lim\limits_{n\to+\infty}u_n=L</span>, dãy hội tụ,
+dãy phân kì và giới hạn vô cực <span class="math inline">+\infty</span>,
+<span class="math inline">-\infty</span>.<br>• Nhớ các giới hạn đặc
+biệt: dãy hằng, <span class="math inline">\dfrac{1}{n}</span>, <span
+class="math inline">\dfrac{1}{n^k}</span>, <span
+class="math inline">q^n</span> với <span class="math inline">\lvert
+q\rvert&lt;1</span> hoặc <span class="math inline">q&gt;1</span>, <span
+class="math inline">n^k</span>.<br>• Vận dụng định lí phép toán trên
+giới hạn hữu hạn và nguyên lí kẹp, kể cả trường hợp <span
+class="math inline">\lvert u_n\rvert\le v_n</span>, <span
+class="math inline">v_n\to 0</span>.<br>• Nhận diện dạng vô định <span
+class="math inline">\infty-\infty</span>, <span
+class="math inline">\dfrac{\infty}{\infty}</span>, <span
+class="math inline">0\cdot\infty</span> và biến đổi bằng chia lũy thừa
+cao nhất, nhân liên hợp.<br>• Tính tổng cấp số nhân lùi vô hạn <span
+class="math inline">S=\dfrac{u_1}{1-q}</span> với điều kiện <span
+class="math inline">\lvert q\rvert&lt;1</span>.</td>
+<td>• Understand finite limits <span
+class="math inline">\lim\limits_{n\to+\infty}u_n=L</span>, convergent
+and divergent sequences, and infinite limits.<br>• Recall the special
+limits: constant sequences, <span
+class="math inline">\dfrac{1}{n}</span>, <span
+class="math inline">\dfrac{1}{n^k}</span>, <span
+class="math inline">q^n</span> for <span class="math inline">\lvert
+q\rvert&lt;1</span> or <span class="math inline">q&gt;1</span>, and
+<span class="math inline">n^k</span>.<br>• Use the limit laws and the
+squeeze principle.<br>• Recognise indeterminate forms and remove them by
+dividing by the highest power or multiplying by the conjugate.<br>• Find
+the sum of an infinite geometric series <span
+class="math inline">S=\dfrac{u_1}{1-q}</span> for <span
+class="math inline">\lvert q\rvert&lt;1</span>.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: phân biệt xu hướng của số hạng ở rất
+xa với giá trị của một số hạng cụ thể; lập luận dấu của giới hạn vô cực
+theo thừa số trội.<br>• Mô hình hóa toán học: mô hình hóa quá trình lặp
+lại vô hạn, chẳng hạn cắt đôi đoạn thẳng mãi mãi, thành tổng của cấp số
+nhân lùi vô hạn.<br>• Giải quyết vấn đề toán học: nhận diện dạng vô
+định, chọn cách biến đổi phù hợp (chia lũy thừa cao nhất, nhân liên hợp,
+rút thừa số trội) rồi mới áp dụng định lí phép toán.<br>• Giao tiếp toán
+học: trình bày tiếng Việt kèm thuật ngữ, mẫu câu tiếng Anh.<br>• Sử dụng
+công cụ, phương tiện học toán: dùng bảng tính hoặc máy tính cầm tay tính
+số hạng với <span class="math inline">n</span> lớn để dự đoán giới hạn,
+rồi chứng minh bằng biến đổi đại số; không kết luận chỉ từ vài số hạng
+đầu.</td>
+<td>• Reasoning: justify each step. • Modelling: translate situations
+into mathematics. • Problem solving: check conditions first. •
+Communication: Vietnamese explanation with English terms. • Tools:
+check, not replace reasoning.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: đọc Terminology Box, ghi thẻ thuật ngữ, tự kiểm
+tra bằng exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo cặp với
+vai đọc đề, lập luận, trình bày và đổi vai.<br>• Giải quyết vấn đề và
+sáng tạo: tự đặt ví dụ tương tự cho bạn cùng cặp.</td>
+<td>• Autonomy: term cards and exit ticket. • Collaboration: pair roles
+— reader, reasoner, presenter. • Creativity: create a similar
+example.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi nhận kết quả đúng như lập luận cho ra.<br>• Trách
+nhiệm: hoàn thành phiếu, nộp exit ticket đúng thời gian.<br>• Chăm chỉ:
+luyện thuật ngữ và mẫu câu tiếng Anh.</td>
+<td>• Honesty, responsibility and diligence in classwork and
+homework.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng các thuật ngữ: sequence, limit,
+convergent, divergent, infinity, indeterminate form, squeeze principle,
+conjugate, geometric series, sum. Mẫu câu: “As <span
+class="math inline">n</span> tends to infinity, <span
+class="math inline">u_n</span> tends to <span
+class="math inline">L</span>.”; “The sequence converges to <span
+class="math inline">L</span>.”; “This is an indeterminate form, so we
+transform the expression first.”</td>
+<td>Students use the key terms and sentence frames to state results and
+reasons.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng bảng tính (GV chiếu) tính số
+hạng của dãy với <span class="math inline">n</span> ngày càng lớn để dự
+đoán giới hạn và đối chiếu với kết quả biến đổi đại số.<br>• Giao tiếp
+số và an toàn: chỉ nộp bài qua kênh lớp học nếu nhà trường tổ chức;
+không đăng thông tin cá nhân. GV không thu thập dữ liệu cá nhân; HS làm
+giấy ghi năng lực số “chưa quan sát được”.</td>
+<td>• Use approved tools to check; submit only through the class
+channel; share no personal information.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 11 tập 1
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box, hình vẽ, ví dụ và đáp án ngắn tiếng Anh; phiếu học tập song ngữ
+(Phụ lục 2), exit ticket từng tiết; máy chiếu, máy tính cầm tay, đồng hồ
+bấm giờ. GV chuẩn bị thêm bảng giá trị in sẵn của các dãy <span
+class="math inline">\dfrac{1}{n}</span>, <span
+class="math inline">\dfrac{2n+1}{n}</span>, <span
+class="math inline">(-1)^n</span> với <span
+class="math inline">n=1,2,3,10,100,1000</span> để HS dự đoán trước khi
+học định nghĩa.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu, thước kẻ, máy tính cầm tay, phiếu học tập, exit ticket.</p>
+<p><strong>Học liệu số (Digital materials):</strong> GV chiếu bảng tính
+tính <span class="math inline">u_n=\dfrac{2n+1}{n}</span> và <span
+class="math inline">u_n=\dfrac{(-1)^n}{n}</span> với <span
+class="math inline">n</span> tăng dần tới <span
+class="math inline">1000</span>, HS thấy số hạng tiến gần <span
+class="math inline">2</span> và <span class="math inline">0</span>; đồng
+thời chiếu đồ thị các điểm <span class="math inline">(n;u_n)</span> tiến
+gần đường thẳng ngang <span class="math inline">y=2</span>. HS không cần
+tài khoản cá nhân, không gửi dữ liệu cá nhân (hướng dẫn ở Phụ lục
+4).</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu, GV viết Terminology Box, hình vẽ, ví dụ lên bảng theo cột phải;
+kiểm chứng số chuyển thành tính nhẩm, vẽ tay, máy tính cầm tay; phiếu và
+exit ticket dùng bản giấy, thời lượng giữ nguyên.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Số hạng của <span class="math inline">\dfrac{1}{n}</span> và <span
+class="math inline">\dfrac{2n+1}{n}</span> khi <span
+class="math inline">n</span> rất lớn</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Giới hạn hữu hạn, vô cực, giới hạn đặc biệt; 2B. Phép toán và
+nguyên lí kẹp</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Giới hạn phân thức cùng bậc và giới hạn vô cực theo dấu</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Pha loãng dung dịch theo từng lần, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Cắt đôi đoạn thẳng mãi mãi: tổng <span
+class="math inline">1+\dfrac{1}{2}+\dfrac{1}{4}+\dots</span></td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Dạng vô định và cách khử; 2B. Tổng cấp số nhân lùi vô hạn</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Giới hạn chứa căn, phân thức bậc cao và tổng cấp số nhân lùi vô
+hạn</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Quả bóng nảy và tổng quãng đường, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết 45 phút; thời lượng từng bước cộng khớp hoạt động và
+tiết.</p>
+<h3
+id="tiết-1-period-1-giới-hạn-hữu-hạn-giới-hạn-vô-cực-và-phép-toán">TIẾT
+1 (Period 1): Giới hạn hữu hạn, giới hạn vô cực và phép toán</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS cảm nhận trực quan khái niệm giới
+hạn qua bảng giá trị và đồ thị các điểm <span
+class="math inline">(n;u_n)</span>.</p>
+<p><strong>b) Nội dung:</strong> Bảng giá trị của <span
+class="math inline">u_n=\dfrac{1}{n}</span> và <span
+class="math inline">v_n=\dfrac{2n+1}{n}</span> với <span
+class="math inline">n=1,2,3,10,100,1000</span>; quan sát Hình 1. Câu
+hỏi: khi <span class="math inline">n</span> càng lớn, số hạng tiến gần
+số nào? Số hạng có bao giờ bằng đúng số đó không?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp dự đoán <span
+class="math inline">u_n</span> tiến gần <span
+class="math inline">0</span>, <span class="math inline">v_n</span> tiến
+gần <span class="math inline">2</span>, và nhận xét số hạng không nhất
+thiết bằng giới hạn.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “Look at the values. Which number do the
+terms approach?” <em>ICQs:</em> “Do the terms approach <span
+class="math inline">0</span>, <span class="math inline">1</span> or
+<span class="math inline">2</span>?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS đọc bảng
+giá trị, thảo luận cặp, chỉ trên Hình 1 khoảng cách từ điểm <span
+class="math inline">(n;u_n)</span> tới đường thẳng <span
+class="math inline">y=2</span> ngày càng nhỏ. GV quan sát, gợi ý song
+ngữ khi HS bí; HS ghi kết quả, gạch chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp nêu dự
+đoán; GV ghi lại để đối chiếu sau khi học định nghĩa. Lớp đối chiếu,
+chất vấn “Why is it true?”; GV sửa lỗi thường gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài và thuật ngữ sequence, limit, tends to. GV đóng khung kiến thức
+ở cột phải; HS đọc đồng thanh thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> sequence /ˈsiːkwəns/ — dãy số;
+limit /ˈlɪmɪt/ — giới hạn; tends to — tiến tới, dần tới.</p>
+<p><strong>Warm-up:</strong> <span
+class="math inline">\dfrac{1}{n}</span>: <span class="math inline">1;\
+\dfrac{1}{2};\ \dfrac{1}{3};\ \dots</span> approaches <span
+class="math inline">0</span>. <span
+class="math inline">\dfrac{2n+1}{n}</span> approaches <span
+class="math inline">2</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa trực quan giới
+hạn hữu hạn và vô cực, dãy hội tụ và phân kì; nhớ các giới hạn đặc biệt;
+vận dụng định lí phép toán và nguyên lí kẹp.</p>
+<p><strong>b) Nội dung:</strong> 2A. <span
+class="math inline">\lim\limits_{n\to+\infty}u_n=L</span> nếu <span
+class="math inline">u_n</span> gần <span class="math inline">L</span>
+tùy ý kể từ một số hạng nào đó trở đi; dãy có giới hạn hữu hạn gọi là
+hội tụ, còn lại là phân kì. <span
+class="math inline">\lim\limits_{n\to+\infty}u_n=+\infty</span> nếu
+<span class="math inline">u_n</span> lớn hơn bất kì số dương nào cho
+trước kể từ một số hạng nào đó; tương tự <span
+class="math inline">-\infty</span>. Dãy <span
+class="math inline">(-1)^n</span> không có giới hạn. Giới hạn đặc biệt:
+dãy hằng <span class="math inline">c</span>; <span
+class="math inline">\dfrac{1}{n}\to 0</span>; <span
+class="math inline">\dfrac{1}{n^k}\to 0</span>; <span
+class="math inline">q^n\to 0</span> khi <span class="math inline">\lvert
+q\rvert&lt;1</span>, <span class="math inline">q^n\to+\infty</span> khi
+<span class="math inline">q&gt;1</span>; <span
+class="math inline">n^k\to+\infty</span>. 2B. Định lí phép toán: tổng,
+hiệu, tích, thương với điều kiện mẫu có giới hạn khác <span
+class="math inline">0</span>, căn bậc hai. Nguyên lí kẹp và hệ quả <span
+class="math inline">\lvert u_n\rvert\le v_n</span>, <span
+class="math inline">v_n\to 0</span> suy ra <span
+class="math inline">u_n\to 0</span>, áp dụng cho <span
+class="math inline">\dfrac{(-1)^n}{n}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa, bảng giới hạn đặc
+biệt và định lí phép toán vào vở; tính đúng <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{(-1)^n}{n}=0</span>
+bằng nguyên lí kẹp.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “Read the special limits. When does <span
+class="math inline">q^n</span> tend to <span
+class="math inline">0</span>?” <em>ICQs:</em> “Is it when <span
+class="math inline">\lvert q\rvert&lt;1</span> or when <span
+class="math inline">q&gt;1</span>?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> GV giảng 2A
+trong 5 phút, HS đối chiếu dự đoán ở mở đầu và xét thêm dãy <span
+class="math inline">(-1)^n</span>, dãy <span
+class="math inline">\left(-\dfrac{1}{2}\right)^n</span> luân phiên dấu
+nhưng trị tuyệt đối nhỏ dần nên vẫn tiến tới <span
+class="math inline">0</span>. GV giảng 2B trong 5 phút, HS tự áp dụng
+nguyên lí kẹp cho <span class="math inline">\dfrac{(-1)^n}{n}</span> và
+tính <span
+class="math inline">\lim\limits_{n\to+\infty}\left(3+\dfrac{1}{n}\right)=3</span>
+bằng định lí phép toán. GV quan sát, gợi ý song ngữ khi HS bí; HS ghi
+kết quả, gạch chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Một cặp trình
+bày nguyên lí kẹp, một cặp nêu điều kiện của <span
+class="math inline">q^n</span>. GV chốt lỗi thường gặp: quên điều kiện
+<span class="math inline">\lvert q\rvert&lt;1</span>; cho rằng vài số
+hạng đầu quyết định giới hạn. Lớp đối chiếu, chất vấn “Why is it true?”;
+GV sửa lỗi thường gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+bảng giới hạn đặc biệt và định lí phép toán; HS đọc mẫu câu tiếng Anh về
+dãy hội tụ. GV đóng khung kiến thức ở cột phải; HS đọc đồng thanh thuật
+ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> convergent /kənˈvɜːdʒənt/ — hội tụ;
+divergent /daɪˈvɜːdʒənt/ — phân kì; infinity /ɪnˈfɪnəti/ — vô cực;
+squeeze principle — nguyên lí kẹp.</p>
+<p><strong>Special limits:</strong> <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{1}{n}=0</span>;
+<span class="math inline">\lim\limits_{n\to+\infty}q^n=0</span> if <span
+class="math inline">\lvert q\rvert&lt;1</span>; <span
+class="math inline">\lim\limits_{n\to+\infty}q^n=+\infty</span> if <span
+class="math inline">q&gt;1</span>; <span
+class="math inline">\lim\limits_{n\to+\infty}n^k=+\infty</span>.</p>
+<p><strong>Limit laws:</strong> limits of sum, difference, product and
+quotient (denominator limit <span class="math inline">\ne 0</span>) are
+the sum, difference, product and quotient of the limits.</p>
+<p><strong>Squeeze:</strong> <span
+class="math inline">\left\lvert\dfrac{(-1)^n}{n}\right\rvert=\dfrac{1}{n}\to
+0</span>, so <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{(-1)^n}{n}=0</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính được giới hạn của phân thức đa
+thức theo <span class="math inline">n</span> bằng cách chia tử và mẫu
+cho lũy thừa cao nhất, và xét dấu giới hạn vô cực của đa thức.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: tính <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{2n^2-n+3}{3n^2+2}</span>.
+Bài 2: tính <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{3n+1}{n^2+2}</span>
+và <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{n^2+1}{2n+3}</span>.
+Bài 3: xét <span
+class="math inline">\lim\limits_{n\to+\infty}(-n^2+3n)</span> và giải
+thích dấu.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: Bài 1 bằng <span
+class="math inline">\dfrac{2}{3}</span>; Bài 2 bằng <span
+class="math inline">0</span> và <span
+class="math inline">+\infty</span>; Bài 3 bằng <span
+class="math inline">-\infty</span> vì thừa số trội <span
+class="math inline">-n^2</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “Divide numerator and denominator by the
+highest power of <span class="math inline">n</span>.” <em>ICQs:</em>
+“Which power of <span class="math inline">n</span> do you divide by in
+Problem 1?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc không thay <span class="math inline">n=+\infty</span> vào
+biểu thức, các số hạng dạng <span
+class="math inline">\dfrac{c}{n}</span>, <span
+class="math inline">\dfrac{c}{n^2}</span> đều tiến tới <span
+class="math inline">0</span>; so sánh bậc tử và mẫu để dự đoán kết quả
+trước khi tính. GV quan sát, gợi ý song ngữ khi HS bí; HS ghi kết quả,
+gạch chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án slide. GV chốt quy tắc bậc: bậc tử bằng bậc
+mẫu thì giới hạn bằng tỉ số hai hệ số cao nhất, nhỏ hơn thì bằng <span
+class="math inline">0</span>, lớn hơn thì vô cực tùy dấu. Lớp đối chiếu,
+chất vấn “Why is it true?”; GV sửa lỗi thường gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình tính giới hạn phân thức theo <span
+class="math inline">n</span> và cách xét dấu giới hạn vô cực. GV đóng
+khung kiến thức ở cột phải; HS đọc đồng thanh thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Practice 1:</strong> <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{2n^2-n+3}{3n^2+2}=\lim\limits_{n\to+\infty}\dfrac{2-\dfrac{1}{n}+\dfrac{3}{n^2}}{3+\dfrac{2}{n^2}}=\dfrac{2}{3}</span>.</p>
+<p><strong>Practice 2:</strong> <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{3n+1}{n^2+2}=0</span>;
+<span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{n^2+1}{2n+3}=+\infty</span>.</p>
+<p><strong>Practice 3:</strong> <span
+class="math inline">\lim\limits_{n\to+\infty}(-n^2+3n)=-\infty</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS mô hình hóa một quá trình lặp lại
+thành dãy số và xét giới hạn của nó; hoàn thành exit ticket Tiết 1; nắm
+bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: mỗi lần pha loãng, lượng
+chất còn lại bằng một nửa lượng trước đó; sau <span
+class="math inline">n</span> lần, tỉ lệ còn lại là <span
+class="math inline">\left(\dfrac{1}{2}\right)^n</span>. Hỏi khi số lần
+pha loãng tăng vô hạn, tỉ lệ còn lại tiến tới đâu, và sau bao nhiêu lần
+thì tỉ lệ nhỏ hơn <span class="math inline">\dfrac{1}{100}</span>? Gợi ý
+<span class="math inline">2^7=128&gt;100</span> nên từ lần thứ <span
+class="math inline">7</span> trở đi tỉ lệ nhỏ hơn <span
+class="math inline">\dfrac{1}{100}</span>. Exit ticket 3 câu ở Phụ lục 2
+(phần Tiết 1). Bài về nhà: làm các câu 1–3 của phiếu học tập; học 6
+thuật ngữ đầu trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp kết luận tỉ lệ tiến tới <span
+class="math inline">0</span> vì <span
+class="math inline">\left\lvert\dfrac{1}{2}\right\rvert&lt;1</span> và
+tìm được lần thứ <span class="math inline">7</span>; mỗi HS nộp exit
+ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “Each dilution halves the amount. What
+happens as <span class="math inline">n</span> tends to infinity?”
+<em>ICQs:</em> “Which special limit do you use, <span
+class="math inline">\dfrac{1}{n}</span> or <span
+class="math inline">q^n</span>?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết kết luận một câu tiếng Việt kèm mẫu câu tiếng Anh, kiểm tra
+<span class="math inline">2^6=64&lt;100&lt;128=2^7</span> bằng máy tính
+cầm tay. GV quan sát, gợi ý song ngữ khi HS bí; HS ghi kết quả, gạch
+chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt liên hệ giới hạn <span class="math inline">q^n</span> với
+quá trình lặp lại và phát exit ticket, HS làm cá nhân. Lớp đối chiếu,
+chất vấn “Why is it true?”; GV sửa lỗi thường gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học dạng vô định và tổng cấp số
+nhân lùi vô hạn. GV đóng khung kiến thức ở cột phải; HS đọc đồng thanh
+thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> After <span
+class="math inline">n</span> dilutions the remaining ratio is <span
+class="math inline">\left(\dfrac{1}{2}\right)^n</span>, which tends to
+<span class="math inline">0</span>. It is below <span
+class="math inline">\dfrac{1}{100}</span> from the <span
+class="math inline">7</span>-th dilution because <span
+class="math inline">2^7=128&gt;100</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<figure>
+<img alt="Hình 1. Các điểm của dãy số tiến gần đường thẳng $y=2$ khi $n$ tăng" src="data:image/png;base64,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NoUQ+vbtW/bxTz/99JtvvgkhrF+//sYbbxw6dOjZZ599+H++fv36goKC9PT0xYsXFxcXjxkzJnpP4qNp06bN/Pnzt23bNnbs2JSUlIULFzoyAABANVZ1zxOYOHHi8OHDmzZtGu2BUgcOHEhJSfnyyy8bNWo0ffr09PT049nt/z1PwCcAAAAlEDd2796dm5ublpZWv37949xtJQAAgBKoibutBAAAqNlqmQIAAFACAACAEgAAAJTAyRWJRA4cOOANAwCAGlECH3744aBBg84555w6deqcdtpprVu3zsrKWrNmjXcOAAC+i6p77aCioqJx48Y99thjxcXFh+ZLrVq33377xIkTo5cAOp7ddu0gAACUQBV8Wfv37+/evfvixYtbtmx51VVXpaambtmyZenSpStWrCgdM378+F/96ldKAAAAqk8JDB48+E9/+tOTTz45cODAWrX+3xKmadOmDRkyZP/+/SGEU045ZfPmzY0aNVICAABwrKrieQLLli2bOXPm66+/ftNNN5XNgBDCoEGDxowZE90uLi5+9913vYUAAFBNSuB3v/vdpEmTunTpcsRnf/WrX9WuXTu67dRhAACoJiVQXFzcpEmTQYMGHW3Aqaee2rJly+h2gwYNvIUAAHAcEuJxrfy55567ZcuWhISEvLy8iy+++Hh2u5qeJ5Cfn//KK68sXbp0xowZ6enpl19+eceOHXv27JmYmOizDgBAfJdAQUFBkyZNQggDBgz485//fJy7Xe1KIBKJPPXUU8OGDTv8qfT09Ozs7OTkZB93AABK1Yq7V/z000+HEDp27Pjss896/0oz4JprrjliBoQQcnJyGjVqlJeXZ6IAACgVZ8cEcnNzO3bseO211z777LNnnHHG8e929TomMGnSpKNlQKmUlJTPPvvMMiEAAKLi6ZjA3Llzr7rqqgYNGowcOfK7ZEA1U1hY+K0ZEEIoKCh46KGHTBcAAPFUAp9//vmwYcN69+79z3/+84svvujatWufPn127Njh/QshzJ8/P8aRf/nLX0wXAADxUQKLFy/u379/amrqpEmTyi7mefnlly+77LLCwkJv4fLly2McmZubW1RUZMYAAIiDEjjttNMGDhw4derUBx988Kc//WnZWw6vW7du1KhR3sK1a9fGPlg7AQAQFX9nDI8YMWLhwoX/0zG1ar377rsdOnQ45t2uRmcMZ2VlzZgxI8bBu3fvTkpK8rkHACDOriKalpb22muv9ejRI/rHgwcPzpo1q4a/hb17945xZEpKigwAACAuSyCEULdu3VmzZn3ve9+L/vGjjz6q4W9hmzZtYhw5YMAAn3gAAOK1BEII3/ve9375y18qgdISyMzMjGXkvffe6xMPAEAcl0AIoewCIe/i5MmTU1JSyh8zffr05ORkcwUAQHyXwAUXXBDdaNKkiXcxKSkpNzc3PT39iM+mpKTMmTMnKyvLRAEAEPclUHpd/M6dO3sXQwjJycnz58+fPn162ZVCaWlpw4cP37BhQ0ZGhikCAKCshDi9kuZf/vKXfv36hRCWL19+ySWXHPNuV6OriB5Rfn7+ueeem5iY6CMOAMARxetPigsWLAghXHPNNceRATVB8+bNTQIAAOWoiscEiouLP/roowsvvLBOnTpHHLB27dq2bduefvrp7777bosWLY5nt6v7MQEAAChflTtPIBKJtGzZsm3btk2aNHnkkUe++eabQwZs2bJl0KBB9erVe+WVV44vAwAAgCpXAl9++eWnn34aQti+fftdd911wQUXTJ48+Z///GcI4dNPP/3DH/7Qvn37pKSkNWvWOFcYAACOW1VcHTRu3Lj777//kBeWlJR04MCBq6++etiwYd27d/+uu211EAAASqAKvqzPP/987ty5mzZt2rlz55lnnpmcnNy2bdtOnTrVrVu3YnZbCQAAoARq4m4rAQAAarZapgAAAJQAAACgBAAAACUAAAAoAQAAQAkAAABKAAAAUAIAAIASAAAAlAAAAKAEAAAAJQAAACgBAABACQAAAEoAAABQAgAAgBIAAACUAAAAoAQAAEAJAAAASgAAAFACAACAEgAAAJQAAACgBAAAACUAAAAoAQAAQAkAAABKAAAAUAIAAIASAAAAlAAAAKAEAAAAJQAAACgBAABACQAAAEoAAACUAAAAoAQAAAAlAAAAKAEAAEAJAAAASgAAAFACAACAEgAAAJQAAABw0iWaAuJFJBJZvnz5qlWrli5dWlhYePnll3fs2PGKK65ISkoyOQAAxyqhpKSkJu52QkIIoWbue5zKz8/v06dPbm7uIY+npKRMmTIlIyPDFAEAHBOrg4gDS5YsSU1NPTwDQggFBQW9evUaN26cWQIAOCaOCVDVFRUVtWjRoqCgoPxhubm5bdq0MV0AADFyTICqbsiQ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7do1PT19/vz5ZkMJAABQU/To0SMnJyc3N9fpAUoAAICaorCwsFGjRikpKVu3bjUbsXOeAAAA8e3JJ58MIYwePdpUKAEAAGqQjh07pqWl3XLLLabimFgdBAAANZFjAgAAoASoXg4cOGASAKDaf+P+5ptvzN7hdu7cuXr16kMe3LRp0xtvvLFx40bzowSqrTfeeKNr165PPfWUqYCTbtGiRXv27DEPQMV+496xY8e4ceM6dOhQr1690047rWHDht26dZsxY0ZxcXGNncYtW7bMmTPngQce6NevX4sWLb7//e9PmDCh9Nn169dfffXVzZo16969+w9+8IPhw4f74CWagmpm4cKF991339tvvx1CyMzMNCFQCZ566qmvvvrq8MdLSko+/fTTd999d+XKlWYJqMBv3C+//PLPf/7znTt33nzzzVOnTm3WrFleXt7o0aOzsrLGjx//4osvNm3atKbN5MGDB0eMGLFly5YVK1ZEIpHog9G7DocQXnvttQEDBtSqVevUU0+NHkKZOHHirbfe2q5duxr9+Suhuli0aNFVV11V9s2dNGmSaYETbfny5eX/M/vEE0+YJaACv3H/9a9/TUhICCGMHj267OPFxcXdu3cPITRu3Dg/P7/GTuzDDz8cnc9TTz21qKiopKTk9ddfP/PMMydPnrx///5Vq1aVTvjs2bNr+IfQMYHq4O9///v999+flJT005/+dPPmzevXrzcnUGlKv+Uc0RlnnHHTTTeZJaCivnF/8sknt9xyS0lJSatWrcaNG1f2qcTExKlTp15wwQVffPHFddddt2TJklNPPbUGTm+tWv+z+r1Hjx6nnXZabm7urbfeumDBgh/96EchhGbNmpWOLLtdMymB6uB73/ve1KlT69SpE0Lo0KFD9PcBQOV8O3/xxRfPOeecJk2aHP5sQkJCVlZW/fr1TRRQUd+4b7vttuhyxFGjRpX+yFuqadOmN9100zPPPLNq1arHHnts1KhRNXB633zzzehG3759d+zYMWDAgOeffz6aASGEtWvXRjdOPfXUiy++WAkQ9xo1alS6fcQfR4ATZPz48SUlJa+99lrr1q3NBnCiv3G///77CxcuDCHUrVv32muvPeKY/v37P/PMMyGERx555I477jjzzDNr1Nzu378/OkW1atXq3bv34MGDR44ceeWVV5YOKF3SecUVVyQm1vSfhF07qNq9o7W8p1BJtm3b9txzz/3sZz+TAUDlfOP+/e9/H924/PLLTz/99COO6datW7169UIIO3fufP7552vafC5durSoqCiE0Llz55deeikSifz7v/972QGLFy+Oblx99dU+fn5qBDhOEyZM2Lt377333msqgEqwb9++WbNmRbdL17ocrk6dOqW/nvjLX/5S02bp9ddfj260a9fu4Ycfjh4eKXXgwIHStUM9e/b0oVICAMdj9+7dTzzxRP369V944YW//e1vBQUF5gQ4oZYvX753797odps2bcoZmZaWFt1YtGjR9u3ba9QszZs3L7rxt7/97f77709OTi777IoVK3bu3BlCOOecc1q1auVD5TwBgOPxzDPP7NixI4Tw4IMPRh+5+OKL//Vf//X666/33QU4EaL3HIg677zzyhlZejOBgwcPrlmzpuwq+eqtsLCw9CKh55133sCBAw8ZkJOTE92wNCjKMQGAYxaJRB577LFDHvzwww/HjRvXunXr/v37u5gvUOGWLVtWul3+ecZln83Nza05U5STk1NSUhLdvu+++w4fMH/+fCWgBAC+k7Vr1+7ateuIT5WUlLzwwgsdO3acPXu2iQIqUNlViGeddVY5I8suialRv5goXRrUvn37w6/NumfPnnfeeSeEUKtWLZdcVwIAxyktLW379u3ffPPNRx99NHny5BtvvPGQi3js2rXrZz/7mRgAKtCXX35Zuh29OtDRlH02evOBmlYCt9566+HPvv322/v37w8hdOzYsWHDhj5RSgDg+NWrV+/CCy8cPHjw888/v3nz5kcffbR58+alzx48eDArK+vDDz80UUCFl0DdunWVwCE++OCDzz//PIRQq1atfv36HT5gwYIF0Y309PToxvLly6dNm6YEAPhOzjjjjJEjR27YsOGuu+4qfXDPnj2/+tWvTA5QIQ4cOPA/P73VqlX+XQjK3jBr3759NWR+Sg8IdOnSJSUl5fABb731VnSjW7duIYQtW7YMHjy45pxOrQQATqzatWv/9re/ff755+vUqVP6nSkvL8/MAN9dgwYNohsHDx48ePBgOSOja2Cias4ymNIS6Nu37+HPRiKR1atXR7fbtWu3ffv2vn37/v73vy+9zpISAKAC3HjjjXfeeWfpH1977TVzAlRgCYRv+01/6W0HwredW1xt7N27t/Qqq3369DnigOLi4uj2wIEDO3ToMGLECOcNKwGAinfPPfc0btw4uv3xxx+bEOC7K/1XJYSwZ8+eckaWfbaGHBNYvHjxN998E0K46KKLzj///MMH1K9fv1OnTtHtVatWPfzwwzfeeKMPlRIAqHinn376TTfdFN0uLCw0IcB396Mf/ah0+4svvihnZNlnL7roopowOenp6SUlJSUlJWvXrj3amJycnL/+9a+vvvrqhg0b+vfv7xMV3GMY4AT54Q9/GN0o/8Q+gBj9+Mc/Lt3eunVrObczL3vnga5du5q6qPr161933XXmoSzfnwBObAnUkEW6wIlWurglhPDJJ5+UM7L02dTU1HPOOcfUoQQAKlXpqWlHXLEKcKzOO++80sMCa9asKWfkqlWrohs9e/Y0bygBgMpWulbVtSmAijJo0KDoxrJly442Zvv27X//+9+j27/85S9NGkoAoLJ98MEHIYSWLVt27NjRbAAV4oYbbkhKSgohrFy5ctOmTUcc87e//S16t4Hu3bu3adPGpKEEapCvv/66dLukpMSEwElRWFiYnZ0dQrjvvvucMQxU1Dfus84667777otuP/vss0ccM2XKlBBC7dq1x44da3pRAjXL+vXrS7d37NhhQqDC7dmz589//vPEiRPLuVbduHHjdu3aNXDgwKysLDMGVOA37pEjR7Zv3z6E8Oijj37++eeHPPvyyy8vWrQohPDggw926dLF9KIEapDt27c/8MADpX+cNWvWrl27TAtUrMcff/yGG24YPnx469atBw8efPjtAh5++OEnnniid+/ezzzzjOkCKvYbd2Ji4muvvdamTZtdu3ZlZGSUjYElS5ZE72Ry880333XXXaYXJVAj7NixY+DAgT169DjnnHPK3s00Ly+vcePGV111Vf/+/ZcuXWqioEKU3ryzpKRkypQpF1544ZNPPrl9+/ZIJPL+++/379//3nvvHTVq1OzZs+vVq2e6gAr/xt2oUaN33nnnP//zP9etW9eyZcuBAwfeddddGRkZl19++amnnvr0009PnTo1ISHBPPOtEiwlBziOb+GvvvrqIY/XqlXr9NNP79+//+jRo5s3b26igBPt66+/njNnzrp167Zv396wYcNLLrnkyiuv9DsIlADAifXxxx/n5OQUFBR8/fXXDRo0aNSoUfv27S+55JLatWubHACUAAAAUEU5TwAAAJQAAACgBAAAACUAAAAoAQAAQAkAAABKAAAAUAIAAIASAAAAlAAAAKAEAAAAJQAAACgBAABACQAAAEoAAABQAgAAgBIAAACUAAAAoAQAAEAJAAAASgAAAFACAACAEgAAAJQAAACgBAAAACUAAAAoAQAAQAkAAABKAAAAUAIAAMCJ9n8B3cS2D/StUEUAAAAASUVORK5CYII=">
+<figcaption>
+Hình 1. Các điểm của dãy số tiến gần đường thẳng <span
+class="math inline">y=2</span> khi <span class="math inline">n</span>
+tăng
+</figcaption>
+</figure>
+<h3
+id="tiết-2-period-2-dạng-vô-định-và-tổng-cấp-số-nhân-lùi-vô-hạn">TIẾT 2
+(Period 2): Dạng vô định và tổng cấp số nhân lùi vô hạn</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS dự đoán tổng của một cấp số nhân lùi
+vô hạn qua hình ảnh cắt đôi đoạn thẳng và ôn giới hạn <span
+class="math inline">q^n</span>.</p>
+<p><strong>b) Nội dung:</strong> Một đoạn thẳng dài <span
+class="math inline">2</span> đơn vị được tô màu theo từng bước: bước đầu
+tô <span class="math inline">1</span>, bước sau tô thêm <span
+class="math inline">\dfrac{1}{2}</span>, rồi <span
+class="math inline">\dfrac{1}{4}</span>, <span
+class="math inline">\dfrac{1}{8}</span>, cứ thế mãi. Hỏi tổng phần đã tô
+có vượt quá <span class="math inline">2</span> không, và tiến gần số
+nào? Ôn nhanh: <span
+class="math inline">\lim\limits_{n\to+\infty}\left(\dfrac{1}{2}\right)^n</span>
+bằng bao nhiêu?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp dự đoán tổng tiến gần <span
+class="math inline">2</span> nhưng không vượt quá <span
+class="math inline">2</span>; trả lời đúng giới hạn <span
+class="math inline">q^n</span> bằng <span
+class="math inline">0</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “We add <span
+class="math inline">1</span>, then <span
+class="math inline">\dfrac{1}{2}</span>, then <span
+class="math inline">\dfrac{1}{4}</span>, and so on. What is the total?”
+<em>ICQs:</em> “Does the total exceed <span
+class="math inline">2</span>, yes or no?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, tính tổng vài số hạng đầu <span class="math inline">1</span>; <span
+class="math inline">1{,}5</span>; <span
+class="math inline">1{,}75</span>; <span
+class="math inline">1{,}875</span> và nhận xét phần còn thiếu giảm một
+nửa sau mỗi bước. GV quan sát, gợi ý song ngữ khi HS bí; HS ghi kết quả,
+gạch chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp nêu dự
+đoán; GV dẫn vào công thức tổng cấp số nhân lùi vô hạn ở Hoạt động 2,
+đồng thời giới thiệu dạng vô định. Lớp đối chiếu, chất vấn “Why is it
+true?”; GV sửa lỗi thường gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ geometric series, indeterminate form. GV đóng khung kiến thức
+ở cột phải; HS đọc đồng thanh thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> geometric series — cấp số nhân;
+indeterminate form — dạng vô định.</p>
+<p><strong>Warm-up:</strong> <span
+class="math inline">1+\dfrac{1}{2}+\dfrac{1}{4}+\dfrac{1}{8}+\dots</span>
+approaches <span class="math inline">2</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận diện dạng vô định và khử bằng
+nhân liên hợp, chia lũy thừa cao nhất; tính tổng cấp số nhân lùi vô hạn
+với điều kiện <span class="math inline">\lvert q\rvert&lt;1</span>.</p>
+<p><strong>b) Nội dung:</strong> 2A. Các dạng <span
+class="math inline">\infty-\infty</span>, <span
+class="math inline">\dfrac{\infty}{\infty}</span>, <span
+class="math inline">0\cdot\infty</span> là dạng vô định, không kết luận
+trực tiếp được. Ví dụ: <span
+class="math inline">\lim\limits_{n\to+\infty}\left(\sqrt{n^2+n}-n\right)</span>
+nhân liên hợp được <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{n}{\sqrt{n^2+n}+n}=\lim\limits_{n\to+\infty}\dfrac{1}{\sqrt{1+\dfrac{1}{n}}+1}=\dfrac{1}{2}</span>.
+Chú ý khi chia <span class="math inline">\sqrt{n^2+2n}</span> cho <span
+class="math inline">n</span> phải đưa <span
+class="math inline">n^2</span> vào căn: <span
+class="math inline">\dfrac{\sqrt{n^2+2n}}{n}=\sqrt{1+\dfrac{2}{n}}</span>
+vì <span class="math inline">n&gt;0</span>. Quy tắc dấu giới hạn vô cực
+của tích theo dấu của thừa số còn lại. 2B. Cấp số nhân có công bội <span
+class="math inline">q</span> với <span class="math inline">\lvert
+q\rvert&lt;1</span> gọi là lùi vô hạn, tổng <span
+class="math inline">S=u_1+u_1q+u_1q^2+\dots=\dfrac{u_1}{1-q}</span>, suy
+ra từ <span class="math inline">S_n=\dfrac{u_1(1-q^n)}{1-q}</span> và
+<span class="math inline">q^n\to 0</span>; kiểm chứng với tổng ở mở đầu:
+<span class="math inline">u_1=1</span>, <span
+class="math inline">q=\dfrac{1}{2}</span> cho <span
+class="math inline">S=2</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi cách khử dạng vô định và công
+thức tổng vào vở; tính đúng ví dụ liên hợp bằng <span
+class="math inline">\dfrac{1}{2}</span> và tổng mở đầu bằng <span
+class="math inline">2</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “This is an indeterminate form. Multiply
+by the conjugate first.” <em>ICQs:</em> “Can we write <span
+class="math inline">+\infty-\infty=0</span>? Why not?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> GV giảng 2A
+trong 5 phút, HS tự nhân liên hợp và chia tử mẫu cho <span
+class="math inline">n</span>; GV nhấn mạnh viết <span
+class="math inline">+\infty-\infty=0</span> là sai. GV giảng 2B trong 5
+phút, HS tự suy ra công thức từ <span class="math inline">S_n</span> và
+kiểm tra điều kiện <span class="math inline">\lvert q\rvert&lt;1</span>,
+xét phản ví dụ <span class="math inline">1+2+4+8+\dots</span> không có
+tổng hữu hạn. GV quan sát, gợi ý song ngữ khi HS bí; HS ghi kết quả,
+gạch chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Một cặp trình
+bày phép nhân liên hợp, một cặp giải thích điều kiện của công thức tổng.
+GV chốt lỗi thường gặp: chia căn cho <span class="math inline">n</span>
+sai cách; áp dụng công thức tổng khi <span class="math inline">\lvert
+q\rvert\ge 1</span>; xác định sai số hạng đầu <span
+class="math inline">u_1</span>. Lớp đối chiếu, chất vấn “Why is it
+true?”; GV sửa lỗi thường gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+hai cách khử dạng vô định và công thức tổng; HS đọc mẫu câu tiếng Anh về
+dạng vô định. GV đóng khung kiến thức ở cột phải; HS đọc đồng thanh
+thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> conjugate /ˈkɒndʒəɡət/ — biểu thức
+liên hợp; sum /sʌm/ — tổng.</p>
+<p><strong>Indeterminate form:</strong> <span
+class="math inline">\lim\limits_{n\to+\infty}\left(\sqrt{n^2+n}-n\right)=\lim\limits_{n\to+\infty}\dfrac{1}{\sqrt{1+\dfrac{1}{n}}+1}=\dfrac{1}{2}</span>.</p>
+<p><strong>Infinite geometric series:</strong> If <span
+class="math inline">\lvert q\rvert&lt;1</span>, then <span
+class="math inline">S=u_1+u_1q+u_1q^2+\dots=\dfrac{u_1}{1-q}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện khử dạng vô định với căn thức
+và phân thức, tính tổng cấp số nhân lùi vô hạn, kiểm tra điều kiện trước
+khi áp dụng công thức.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: tính <span
+class="math inline">\lim\limits_{n\to+\infty}\left(\sqrt{4n^2+3n}-2n\right)</span>.
+Bài 2: tính <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{3n^2+2n}{n^2-5}</span>.
+Bài 3: tính tổng <span
+class="math inline">3+1+\dfrac{1}{3}+\dfrac{1}{9}+\dots</span></p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: Bài 1 nhân liên hợp được
+<span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{3n}{\sqrt{4n^2+3n}+2n}=\dfrac{3}{4}</span>;
+Bài 2 bằng <span class="math inline">3</span>; Bài 3 có <span
+class="math inline">u_1=3</span>, <span
+class="math inline">q=\dfrac{1}{3}</span> nên <span
+class="math inline">S=\dfrac{3}{1-\dfrac{1}{3}}=\dfrac{9}{2}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “Work in pairs. Check the condition <span
+class="math inline">\lvert q\rvert&lt;1</span> before using the sum
+formula.” <em>ICQs:</em> “In Problem 3, what are <span
+class="math inline">u_1</span> and <span
+class="math inline">q</span>?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp, mỗi bạn phụ trách một bài rồi giảng lại cho nhau. GV nhắc đưa <span
+class="math inline">n^2</span> vào căn đúng cách khi chia cho <span
+class="math inline">n</span> và xác định đúng số hạng đầu tiên được
+cộng. GV quan sát, gợi ý song ngữ khi HS bí; HS ghi kết quả, gạch chân
+thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án slide. GV chốt ba dạng bài của tiết và điều
+kiện đi kèm từng công thức. Lớp đối chiếu, chất vấn “Why is it true?”;
+GV sửa lỗi thường gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình: nhận diện dạng, biến đổi khử vô định hoặc kiểm tra điều kiện,
+áp dụng định lí, kết luận kèm dấu nếu vô cực. GV đóng khung kiến thức ở
+cột phải; HS đọc đồng thanh thuật ngữ, mẫu câu.</p>
+</div>
+<div>
+<p><strong>Practice 1:</strong> <span
+class="math inline">\lim\limits_{n\to+\infty}\left(\sqrt{4n^2+3n}-2n\right)=\lim\limits_{n\to+\infty}\dfrac{3}{\sqrt{4+\dfrac{3}{n}}+2}=\dfrac{3}{4}</span>.</p>
+<p><strong>Practice 2:</strong> <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{3n^2+2n}{n^2-5}=3</span>.</p>
+<p><strong>Practice 3:</strong> <span class="math inline">u_1=3</span>,
+<span class="math inline">q=\dfrac{1}{3}</span>, so <span
+class="math inline">S=\dfrac{3}{1-\dfrac{1}{3}}=\dfrac{9}{2}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng tổng cấp số nhân lùi vô hạn
+vào bài toán quả bóng nảy; tự đánh giá qua exit ticket Tiết 2; nhận bài
+về nhà và hướng chuẩn bị Bài 16.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: một quả bóng rơi từ độ cao
+<span class="math inline">2</span> m, mỗi lần nảy lên bằng một nửa độ
+cao trước đó. Tính tổng độ cao các lần nảy lên (không kể lần rơi đầu
+tiên): <span
+class="math inline">1+\dfrac{1}{2}+\dfrac{1}{4}+\dots=2</span> m. Hỏi
+tổng quãng đường bóng đi được tới khi dừng hẳn, gồm cả rơi xuống và nảy
+lên: <span class="math inline">2+2\cdot 2=6</span> m. Exit ticket 3 câu
+ở Phụ lục 2 (phần Tiết 2). Bài về nhà: hoàn thành phiếu học tập câu 4–6,
+học toàn bộ thuật ngữ Phụ lục 1, đọc trước Bài 16. Giới hạn của hàm
+số.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính đúng tổng độ cao nảy lên
+<span class="math inline">2</span> m và tổng quãng đường <span
+class="math inline">6</span> m; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giao
+nhiệm vụ, đọc lệnh tiếng Anh: “A ball drops from <span
+class="math inline">2</span> m and bounces to half the previous height.
+Find the total distance.” <em>ICQs:</em> “What are <span
+class="math inline">u_1</span> and <span class="math inline">q</span>
+for the bouncing heights?”</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, phân biệt tổng độ cao nảy lên với tổng quãng đường gồm cả hai
+chiều, viết kết luận một câu tiếng Việt kèm mẫu câu tiếng Anh. GV quan
+sát, gợi ý song ngữ khi HS bí; HS ghi kết quả, gạch chân thuật ngữ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt cách xác định đúng số hạng đầu và phát exit ticket, HS làm
+cá nhân. Lớp đối chiếu, chất vấn “Why is it true?”; GV sửa lỗi thường
+gặp tại chỗ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết bài bằng sơ đồ: finite limit — special
+limits — limit laws — indeterminate forms — infinite geometric series.
+GV đóng khung kiến thức ở cột phải; HS đọc đồng thanh thuật ngữ, mẫu
+câu.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Bouncing heights: <span
+class="math inline">1+\dfrac{1}{2}+\dfrac{1}{4}+\dots=2</span> m. Total
+distance: <span class="math inline">2+2\cdot 2=6</span> m.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 16 (Limits of functions) in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sequence</td>
+<td>/ˈsiːkwəns/</td>
+<td>dãy số</td>
+<td>The sequence <span class="math inline">u_n=\dfrac{1}{n}</span> tends
+to <span class="math inline">0</span>.</td>
+</tr>
+<tr>
+<td>limit</td>
+<td>/ˈlɪmɪt/</td>
+<td>giới hạn</td>
+<td>The limit of <span class="math inline">u_n</span> is <span
+class="math inline">L</span>.</td>
+</tr>
+<tr>
+<td>convergent</td>
+<td>/kənˈvɜːdʒənt/</td>
+<td>hội tụ</td>
+<td>A convergent sequence has a finite limit.</td>
+</tr>
+<tr>
+<td>divergent</td>
+<td>/daɪˈvɜːdʒənt/</td>
+<td>phân kì</td>
+<td>The sequence <span class="math inline">n^2</span> is divergent.</td>
+</tr>
+<tr>
+<td>infinity</td>
+<td>/ɪnˈfɪnəti/</td>
+<td>vô cực</td>
+<td>As <span class="math inline">n</span> tends to infinity, <span
+class="math inline">u_n</span> tends to <span
+class="math inline">L</span>.</td>
+</tr>
+<tr>
+<td>indeterminate form</td>
+<td>/ˌɪndɪˈtɜːmɪnət fɔːm/</td>
+<td>dạng vô định</td>
+<td>Transform the expression to remove the indeterminate form.</td>
+</tr>
+<tr>
+<td>squeeze principle</td>
+<td>/skwiːz ˈprɪnsəpl/</td>
+<td>nguyên lí kẹp</td>
+<td>Use the squeeze principle for <span
+class="math inline">\dfrac{(-1)^n}{n}</span>.</td>
+</tr>
+<tr>
+<td>conjugate</td>
+<td>/ˈkɒndʒəɡət/</td>
+<td>biểu thức liên hợp</td>
+<td>Multiply by the conjugate.</td>
+</tr>
+<tr>
+<td>geometric series</td>
+<td>/ˌdʒiːəˈmetrɪk ˈsɪəriːz/</td>
+<td>cấp số nhân</td>
+<td>An infinite geometric series with <span class="math inline">\lvert
+q\rvert&lt;1</span> has a sum.</td>
+</tr>
+<tr>
+<td>sum</td>
+<td>/sʌm/</td>
+<td>tổng</td>
+<td>The sum is <span class="math inline">S=\dfrac{u_1}{1-q}</span>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Which number do the terms
+approach?” (Các số hạng tiến gần số nào?); “Transform the expression
+first.” (Hãy biến đổi biểu thức trước.); “Check the condition before
+using the formula.” (Kiểm tra điều kiện trước khi dùng công thức.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 15. Giới hạn của dãy số (Worksheet —
+Lesson 15. Limits of Sequences).</strong> Họ tên HS: ………… Lớp: …………
+<em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc.
+(Instructions: questions in English, Vietnamese hints in
+brackets.)</em></p>
+<p><strong>Question 1.</strong> Find the limits. <em>(Tính các giới
+hạn.)</em> a) <span
+class="math inline">\lim\limits_{n\to+\infty}\left(3+\dfrac{1}{n}\right)</span>.
+b) <span
+class="math inline">\lim\limits_{n\to+\infty}\left(-\dfrac{1}{2}\right)^n</span>.
+c) <span
+class="math inline">\lim\limits_{n\to+\infty}(-n^2+3n)</span>.</p>
+<p><strong>Question 2.</strong> Find <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{2n^2-n+3}{3n^2+2}</span>
+and <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{n^2+1}{2n+3}</span>.
+<em>(Giới hạn phân thức theo <span
+class="math inline">n</span>.)</em></p>
+<p><strong>Question 3.</strong> Use the squeeze principle to find <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{(-1)^n}{n}</span>.
+<em>(Dùng nguyên lí kẹp.)</em></p>
+<p><strong>Question 4.</strong> Find <span
+class="math inline">\lim\limits_{n\to+\infty}\left(\sqrt{n^2+n}-n\right)</span>.
+Explain why writing <span class="math inline">+\infty-\infty=0</span> is
+wrong. <em>(Nhân liên hợp và giải thích dạng vô định.)</em></p>
+<p><strong>Question 5.</strong> Find the sum <span
+class="math inline">3+1+\dfrac{1}{3}+\dfrac{1}{9}+\dots</span> <em>(Tổng
+cấp số nhân lùi vô hạn.)</em></p>
+<p><strong>Question 6.</strong> A ball drops from <span
+class="math inline">2</span> m and each bounce reaches half the previous
+height. Find the total distance travelled until it stops. Explain using
+the words <em>geometric series</em> and <em>sum</em>. <em>(Bài toán quả
+bóng nảy.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{1}{n}</span> bằng:
+A. <span class="math inline">1</span>. B. <span
+class="math inline">0</span>. C. <span
+class="math inline">+\infty</span>. D. không tồn tại. 2. Dãy <span
+class="math inline">q^n</span> tiến tới <span
+class="math inline">0</span> khi: A. <span
+class="math inline">q&gt;1</span>. B. <span class="math inline">\lvert
+q\rvert&lt;1</span>. C. <span class="math inline">q=-2</span>. D. mọi
+<span class="math inline">q</span>. 3. Complete the sentence: “A
+sequence with a finite limit is called ………… .” <em>(Điền từ tiếng Anh
+còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{3n^2+2n}{n^2-5}</span>
+bằng: A. <span class="math inline">0</span>. B. <span
+class="math inline">3</span>. C. <span
+class="math inline">+\infty</span>. D. <span
+class="math inline">\dfrac{3}{5}</span>. 2. Tổng <span
+class="math inline">1+\dfrac{1}{2}+\dfrac{1}{4}+\dots</span> bằng: A.
+<span class="math inline">1</span>. B. <span
+class="math inline">1{,}5</span>. C. <span class="math inline">2</span>.
+D. <span class="math inline">+\infty</span>. 3. Write in English the
+name of the form <span class="math inline">\infty-\infty</span>.
+<em>(Viết bằng tiếng Anh tên của dạng <span
+class="math inline">\infty-\infty</span>.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: a) <span
+class="math inline">3+0=3</span>. b) <span class="math inline">0</span>
+vì <span
+class="math inline">\left\lvert-\dfrac{1}{2}\right\rvert&lt;1</span>. c)
+<span class="math inline">-\infty</span> vì thừa số trội <span
+class="math inline">-n^2</span>. - Question 2: <span
+class="math inline">\dfrac{2}{3}</span> (chia tử và mẫu cho <span
+class="math inline">n^2</span>); <span
+class="math inline">+\infty</span> (bậc tử lớn hơn bậc mẫu, hệ số cao
+nhất cùng dấu). - Question 3: <span
+class="math inline">\left\lvert\dfrac{(-1)^n}{n}\right\rvert=\dfrac{1}{n}\to
+0</span> nên giới hạn bằng <span class="math inline">0</span> theo
+nguyên lí kẹp. - Question 4: Nhân liên hợp được <span
+class="math inline">\lim\limits_{n\to+\infty}\dfrac{1}{\sqrt{1+\dfrac{1}{n}}+1}=\dfrac{1}{2}</span>.
+Viết <span class="math inline">+\infty-\infty=0</span> là sai vì đây là
+dạng vô định, kết quả phụ thuộc vào tốc độ tăng của hai số hạng. -
+Question 5: <span class="math inline">u_1=3</span>, <span
+class="math inline">q=\dfrac{1}{3}</span>, <span
+class="math inline">\lvert q\rvert&lt;1</span> nên <span
+class="math inline">S=\dfrac{3}{1-\dfrac{1}{3}}=\dfrac{9}{2}</span>. -
+Question 6: Tổng độ cao nảy lên là <span
+class="math inline">1+\dfrac{1}{2}+\dfrac{1}{4}+\dots=2</span> m; tổng
+quãng đường gồm lần rơi đầu <span class="math inline">2</span> m và hai
+chiều của các lần nảy: <span class="math inline">2+2\cdot 2=6</span>
+m.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-B; 3: convergent.
+Tiết 2: 1-B; 2-C; 3: indeterminate form.</p>
+<p><strong>Hướng dẫn chấm:</strong> Chấm theo ý: nhận diện đúng dạng, đủ
+điều kiện, đủ bước biến đổi, kết luận đúng kèm lí do. Lỗi tiếng Anh nhỏ
+không trừ điểm toán, chỉ ghi ở cột ngôn ngữ; đáp án tiếng Việt đúng lập
+luận vẫn đủ điểm toán.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Tính đúng giới hạn hữu hạn và vô cực, nhận diện và khử đúng dạng vô
+định, dùng đúng nguyên lí kẹp và công thức tổng cấp số nhân lùi vô hạn
+với đủ điều kiện.</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như sót một số hạng khi chia lũy thừa
+cao nhất trong căn hoặc quên nêu điều kiện <span
+class="math inline">\lvert q\rvert&lt;1</span>.</td>
+<td>Kết luận trực tiếp với dạng vô định, thay <span
+class="math inline">n=+\infty</span> vào biểu thức, hoặc áp dụng công
+thức tổng khi <span class="math inline">\lvert q\rvert\ge 1</span>.</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Ít nhất 8 thuật ngữ, 2 mẫu câu đúng</td>
+<td>5–7 thuật ngữ đúng, lỗi nhỏ không đổi nghĩa</td>
+<td>Dưới 5 thuật ngữ hoặc chưa có mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm chứng bằng công cụ được phép, an toàn thông tin</td>
+<td>Dùng công cụ theo hướng dẫn, an toàn thông tin</td>
+<td>Chưa quan sát được (làm trên giấy)</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở bảng tính trống, lập
+cột <span class="math inline">n</span> nhận các giá trị <span
+class="math inline">1,2,3,10,100,1000</span>, cột <span
+class="math inline">u_n</span> nhập công thức tương ứng, cho HS dự đoán
+giới hạn trước khi hiện cột kết quả. Chỉ GV thao tác trên máy chiếu; HS
+quan sát, dự đoán và ghi kết luận, không cần tài khoản, không nhập thông
+tin cá nhân. Nếu không có thiết bị, thay bằng bảng giá trị tính nhẩm và
+máy tính cầm tay.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 11, tập 1,
+bộ Kết nối tri thức với cuộc sống, Chương V. Giới hạn. Hàm số liên tục,
+Bài 15. Giới hạn của dãy số. - Công văn 5512/BGDĐT-GDTrH về xây dựng kế
+hoạch bài dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về khung năng lực
+số của người học. - Chương trình giáo dục phổ thông môn Toán (yêu cầu
+cần đạt của bài học này).</p>
+<p><em>Hết kế hoạch bài dạy.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai15-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai15-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=11">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 11 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

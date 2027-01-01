@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 19. Lôgarit — KHBD song ngữ Mức 2 Toán 11</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 11 Bài 19. Lôgarit (Logarithms): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=11">Danh mục KHBD song ngữ</a> · Toán 11</p>
+<h1>Bài 19. Lôgarit</h1>
+<p class="en">Lesson 19. Logarithms — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai19-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai19-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=11">← Các bài Toán 11</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 19. LÔGARIT</strong> <em>(Lesson 19. Logarithms)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+11 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 11,
+tập 2), Chương VI. Hàm số mũ và hàm số lôgarit. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — định nghĩa lôgarit,
+lôgarit thập phân và lôgarit tự nhiên, tính chất cơ bản, quy tắc tính
+lôgarit của tích, thương, lũy thừa. Tiết 2 — đổi cơ số, biểu diễn
+lôgarit theo lôgarit đã cho, so sánh hai lôgarit, điều kiện xác định,
+ứng dụng độ pH và lãi kép.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nêu được định nghĩa <span class="math inline">\log_a b=\alpha\iff
+a^{\alpha}=b</span> với <span class="math inline">a&gt;0</span>, <span
+class="math inline">a\ne 1</span>, <span
+class="math inline">b&gt;0</span>; phân biệt điều kiện của cơ số và điều
+kiện của số lấy lôgarit; • Nhận biết lôgarit thập phân <span
+class="math inline">\log b=\log_{10}b</span> và lôgarit tự nhiên <span
+class="math inline">\ln b=\log_e b</span>; • Vận dụng tính chất <span
+class="math inline">\log_a 1=0</span>, <span class="math inline">\log_a
+a=1</span>, <span class="math inline">\log_a(a^{\alpha})=\alpha</span>,
+<span class="math inline">a^{\log_a b}=b</span>; • Vận dụng quy tắc
+lôgarit của tích, thương, lũy thừa với các số lấy lôgarit dương; không
+tách lôgarit của một tổng; • Đổi cơ số <span class="math inline">\log_a
+b=\dfrac{\log_c b}{\log_c a}</span> và các hệ quả; so sánh hai lôgarit
+cùng cơ số, chú ý đổi chiều khi <span
+class="math inline">0&lt;a&lt;1</span>; tìm điều kiện xác định; vận dụng
+vào độ pH và thời gian lãi kép.</td>
+<td>• State the definition <span class="math inline">\log_a b=\alpha\iff
+a^{\alpha}=b</span> for <span class="math inline">a&gt;0</span>, <span
+class="math inline">a\ne 1</span>, <span
+class="math inline">b&gt;0</span>; distinguish base conditions from the
+condition on the argument; • Recognise the common logarithm <span
+class="math inline">\log b=\log_{10}b</span> and the natural logarithm
+<span class="math inline">\ln b=\log_e b</span>; • Use <span
+class="math inline">\log_a 1=0</span>, <span class="math inline">\log_a
+a=1</span>, <span class="math inline">\log_a(a^{\alpha})=\alpha</span>,
+<span class="math inline">a^{\log_a b}=b</span>; • Use the product,
+quotient and power rules for positive arguments; never split the
+logarithm of a sum; • Change the base and use its corollaries; compare
+logarithms with the same base, reversing the inequality when <span
+class="math inline">0&lt;a&lt;1</span>; find domains; apply logarithms
+to pH and compound-interest time.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: chuyển đổi qua lại giữa dạng lũy thừa
+và dạng lôgarit để kiểm tra kết quả; lập luận về điều kiện trước khi
+biến đổi; • Mô hình hóa toán học: dùng thang lôgarit mô tả độ pH, độ lớn
+động đất, mức cường độ âm và thời gian tăng trưởng; • Giải quyết vấn đề
+toán học: đưa số lấy lôgarit về lũy thừa của cơ số, gộp hoặc tách
+lôgarit cùng cơ số, chọn cơ số mới khi đổi cơ số; • Giao tiếp toán học:
+trình bày bằng tiếng Việt kèm mẫu câu “By definition, <span
+class="math inline">\log_a b=\alpha</span> means <span
+class="math inline">a^{\alpha}=b</span>.”; • Sử dụng công cụ, phương
+tiện học toán: dùng máy tính cầm tay tính <span
+class="math inline">\log</span> và <span class="math inline">\ln</span>,
+đối chiếu với ước lượng bằng lũy thừa nguyên.</td>
+<td>• Mathematical thinking and reasoning: convert between exponential
+and logarithmic forms to check results; argue about conditions before
+transforming; • Mathematical modelling: use logarithmic scales for pH,
+earthquake magnitude, sound level and growth time; • Problem solving:
+write the argument as a power of the base, combine or split logarithms
+with the same base, choose a new base; • Mathematical communication:
+explain in Vietnamese with English sentence frames; • Using mathematical
+tools: calculate <span class="math inline">\log</span> and <span
+class="math inline">\ln</span> with a calculator and compare with
+integer-power estimates.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự
+kiểm tra bằng exit ticket; • Giao tiếp và hợp tác: thảo luận theo cặp,
+phân công người đọc đề tiếng Anh, người biến đổi, người kiểm tra điều
+kiện; • Giải quyết vấn đề và sáng tạo: tự đặt một lôgarit có giá trị
+nguyên và một lôgarit không xác định để bạn cùng cặp nhận xét.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term
+cards, check learning with the exit ticket; • Communication and
+collaboration: work in pairs with clear roles — reader, transformer,
+checker; • Problem solving and creativity: create one logarithm with an
+integer value and one undefined logarithm for your partner to
+judge.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi rõ điều kiện cơ số và số lấy lôgarit, không lấy
+lôgarit của số không dương; • Trách nhiệm: hoàn thành phiếu học tập, nộp
+exit ticket đúng thời gian; • Chăm chỉ: luyện đọc thuật ngữ và mẫu câu
+tiếng Anh trong giờ và ở nhà.</td>
+<td>• Honesty: state base and argument conditions clearly; never take
+the logarithm of a non-positive number; • Responsibility: finish the
+worksheet and hand in the exit ticket on time; • Diligence: practise the
+English terms and sentence frames in class and at home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: logarithm, base, argument,
+common logarithm, natural logarithm, product rule, quotient rule, power
+rule, change of base, domain. Mẫu câu: “By definition, <span
+class="math inline">\log_a b=\alpha</span> means <span
+class="math inline">a^{\alpha}=b</span>.”; “The argument must be
+positive.”; “Change the base to <span
+class="math inline">2</span>.”</td>
+<td>Students read, write and use 10 key terms: logarithm, base,
+argument, common logarithm, natural logarithm, product rule, quotient
+rule, power rule, change of base, domain, and use the sentence frames
+listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng máy tính cầm tay tính <span
+class="math inline">\log 2</span>, <span class="math inline">\ln
+10</span> và kiểm tra lại bằng lũy thừa <span
+class="math inline">10^{\log 2}=2</span>, <span
+class="math inline">e^{\ln 10}=10</span>; • Giao tiếp và hợp tác trong
+môi trường số: chia sẻ ảnh chụp bài làm qua kênh lớp học nếu nhà trường
+tổ chức; không đăng thông tin cá nhân; • An toàn: không chia sẻ họ tên
+đầy đủ, số điện thoại, địa chỉ, ảnh cá nhân lên các trang công cộng. GV
+không thu thập dữ liệu cá nhân của HS; HS làm bài trên giấy vẫn đạt mục
+tiêu toán và ngôn ngữ, phần năng lực số ghi “chưa quan sát được”.</td>
+<td>• Information and data literacy: calculate <span
+class="math inline">\log 2</span> and <span class="math inline">\ln
+10</span> with a calculator and check with <span
+class="math inline">10^{\log 2}=2</span> and <span
+class="math inline">e^{\ln 10}=10</span>; • Digital communication and
+collaboration: share work only through the class channel, with no
+personal information; • Safety: do not share full names, phone numbers,
+addresses or personal photos on public sites. No personal data is
+collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 11 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, bảng quy tắc lôgarit, thang pH minh họa, ví dụ
+và đáp án ngắn bằng tiếng Anh; phiếu học tập song ngữ in sẵn (Phụ lục 2)
+và exit ticket; máy chiếu, máy tính, máy tính cầm tay dự phòng; đồng hồ
+bấm giờ hiển thị trên màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), máy tính cầm tay có phím <span class="math inline">\log</span> và
+<span class="math inline">\ln</span>, phiếu học tập và exit ticket do GV
+phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> GV chiếu máy tính
+cầm tay ảo hoặc bảng tính tính <span class="math inline">\log 2\approx
+0{,}301</span>, <span class="math inline">\log 20</span>, <span
+class="math inline">\log 200</span> để HS nhận xét mỗi lần số lấy
+lôgarit nhân với <span class="math inline">10</span> thì lôgarit thập
+phân tăng thêm <span class="math inline">1</span>; HS dự đoán trước khi
+hiện kết quả. HS không cần tài khoản cá nhân, không đăng nhập trang lạ,
+không gửi dữ liệu cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV viết bảng quy tắc và ví dụ lên bảng theo đúng
+cột phải của các bảng tổ chức thực hiện; giá trị gần đúng tính bằng máy
+tính cầm tay; phiếu học tập và exit ticket vẫn dùng bản giấy.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận tiếng
+Việt, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng Anh
+nhỏ không làm mất điểm toán; điều quan trọng là kiểm tra điều kiện và
+chuyển đổi đúng giữa lũy thừa và lôgarit.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Tìm số mũ: <span class="math inline">2^{?}=8</span>, <span
+class="math inline">2^{?}=\dfrac{1}{4}</span>, <span
+class="math inline">10^{?}=1000</span></td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Định nghĩa, <span class="math inline">\log</span> và <span
+class="math inline">\ln</span>, tính chất cơ bản; 2B. Quy tắc tích,
+thương, lũy thừa</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tính lôgarit, rút gọn bằng quy tắc</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Thang độ lớn động đất, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn định nghĩa; tính <span class="math inline">\log_8 32</span> bằng
+cách nào?</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Đổi cơ số và biểu diễn; 2B. So sánh và điều kiện xác định</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Đổi cơ số, so sánh, điều kiện</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Độ pH và thời gian gấp đôi tiền gửi, exit ticket, giao bài về
+nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3
+id="tiết-1-period-1-định-nghĩa-tính-chất-cơ-bản-quy-tắc-tính-lôgarit">TIẾT
+1 (Period 1): Định nghĩa — tính chất cơ bản — quy tắc tính lôgarit</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS thấy nhu cầu đặt tên cho số mũ cần
+tìm khi biết cơ số và lũy thừa, làm quen thuật ngữ logarithm.</p>
+<p><strong>b) Nội dung:</strong> Tìm số mũ còn thiếu: <span
+class="math inline">2^{?}=8</span>; <span
+class="math inline">2^{?}=\dfrac{1}{4}</span>; <span
+class="math inline">10^{?}=1000</span>; <span
+class="math inline">2^{?}=10</span>. Ba câu đầu tìm được số nguyên, câu
+cuối số mũ không nguyên, cần một kí hiệu mới.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tìm được <span
+class="math inline">3</span>, <span class="math inline">-2</span>, <span
+class="math inline">3</span> cho ba câu đầu và nhận xét số mũ của câu
+cuối nằm giữa <span class="math inline">3</span> và <span
+class="math inline">4</span> vì <span
+class="math inline">2^3=8&lt;10&lt;16=2^4</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu bốn
+đẳng thức, lệnh tiếng Anh: “Find the missing exponent.” <em>ICQs:</em>
+“Is the last exponent an integer?” (HS: không, nằm giữa <span
+class="math inline">3</span> và <span class="math inline">4</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp; GV gợi ý song ngữ: “Between which two integers is the last
+exponent?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét. GV chốt: số mũ cần tìm được gọi là lôgarit.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài và kí hiệu <span class="math inline">\log_2 10</span>, dẫn vào
+Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> logarithm /ˈlɒɡərɪðəm/ — lôgarit;
+base — cơ số; argument — số lấy lôgarit.</p>
+<p><strong>Warm-up:</strong> Find the missing exponent: <span
+class="math inline">2^{?}=8</span>; <span
+class="math inline">2^{?}=\dfrac{1}{4}</span>; <span
+class="math inline">10^{?}=1000</span>; <span
+class="math inline">2^{?}=10</span>. The last exponent is called <span
+class="math inline">\log_2 10</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa lôgarit cùng
+điều kiện, nhận biết <span class="math inline">\log</span> và <span
+class="math inline">\ln</span>, vận dụng tính chất cơ bản và ba quy tắc
+tính lôgarit.</p>
+<p><strong>b) Nội dung:</strong> 2A. Định nghĩa <span
+class="math inline">\log_a b=\alpha\iff a^{\alpha}=b</span> với <span
+class="math inline">a&gt;0</span>, <span class="math inline">a\ne
+1</span>, <span class="math inline">b&gt;0</span>; <span
+class="math inline">\log b=\log_{10}b</span>, <span
+class="math inline">\ln b=\log_e b</span> với <span
+class="math inline">e\approx 2{,}71828</span>; tính chất <span
+class="math inline">\log_a 1=0</span>, <span class="math inline">\log_a
+a=1</span>, <span class="math inline">\log_a(a^{\alpha})=\alpha</span>,
+<span class="math inline">a^{\log_a b}=b</span>; ví dụ <span
+class="math inline">\log_4 64=3</span>, <span
+class="math inline">\log_{\frac{1}{5}}25=-2</span>, <span
+class="math inline">\ln(e^5)=5</span>, <span
+class="math inline">2^{\log_2 9}=9</span>. 2B. Quy tắc tích <span
+class="math inline">\log_a(xy)=\log_a x+\log_a y</span>, thương <span
+class="math inline">\log_a\left(\dfrac{x}{y}\right)=\log_a x-\log_a
+y</span>, lũy thừa <span
+class="math inline">\log_a(x^{\alpha})=\alpha\log_a x</span> với <span
+class="math inline">x&gt;0</span>, <span
+class="math inline">y&gt;0</span>; ví dụ <span
+class="math inline">\log_3 54-\log_3 2+\log_3 9=5</span>; nhấn mạnh
+không có quy tắc cho lôgarit của một tổng và <span
+class="math inline">\log_a(x^2)=2\log_a|x|</span> với <span
+class="math inline">x\ne 0</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa và quy tắc song ngữ
+vào vở; tính đúng bốn ví dụ 2A và ví dụ 2B; nêu được vì sao <span
+class="math inline">\log_2(-8)</span> và <span class="math inline">\log
+0</span> không xác định.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ
+cặp: “Calculate <span class="math inline">\log_4 64</span> and <span
+class="math inline">\log_{\frac{1}{5}}25</span> by definition.”
+<em>ICQs:</em> “What equation do you solve first?” (HS: <span
+class="math inline">4^{\alpha}=64</span> và <span
+class="math inline">\left(\dfrac{1}{5}\right)^{\alpha}=25</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, GV chốt điều kiện <span class="math inline">a&gt;0</span>,
+<span class="math inline">a\ne 1</span>, <span
+class="math inline">b&gt;0</span> và hai kí hiệu <span
+class="math inline">\log</span>, <span class="math inline">\ln</span>.
+Sau đó GV giảng 2B trong 5 phút, HS tính <span
+class="math inline">\log_3 54-\log_3 2+\log_3 9</span> bằng cách gộp về
+<span class="math inline">\log_3 27+\log_3 9=3+2=5</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why is <span
+class="math inline">\log_2(-8)</span> undefined?” GV chốt lỗi thường
+gặp: lấy lôgarit của số không dương; tách <span
+class="math inline">\log_a(x+y)</span> thành tổng hai lôgarit; nhầm
+<span class="math inline">\log b</span> cơ số <span
+class="math inline">10</span> với <span class="math inline">\ln b</span>
+cơ số <span class="math inline">e</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+định nghĩa, tính chất và ba quy tắc; HS đọc đồng thanh thuật ngữ common
+logarithm, natural logarithm và mẫu câu “The argument must be
+positive.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> common logarithm — lôgarit thập
+phân; natural logarithm — lôgarit tự nhiên; product rule — quy tắc tích;
+quotient rule — quy tắc thương; power rule — quy tắc lũy thừa.</p>
+<p><strong>Definition:</strong> <span class="math inline">\log_a
+b=\alpha\iff a^{\alpha}=b</span> (<span
+class="math inline">a&gt;0</span>, <span class="math inline">a\ne
+1</span>, <span class="math inline">b&gt;0</span>). <span
+class="math inline">\log b=\log_{10}b</span>; <span
+class="math inline">\ln b=\log_e b</span>.</p>
+<p><strong>Basic properties:</strong> <span class="math inline">\log_a
+1=0</span>; <span class="math inline">\log_a a=1</span>; <span
+class="math inline">\log_a(a^{\alpha})=\alpha</span>; <span
+class="math inline">a^{\log_a b}=b</span>.</p>
+<p><strong>Rules (<span class="math inline">x&gt;0</span>, <span
+class="math inline">y&gt;0</span>):</strong> <span
+class="math inline">\log_a(xy)=\log_a x+\log_a y</span>; <span
+class="math inline">\log_a\left(\dfrac{x}{y}\right)=\log_a x-\log_a
+y</span>; <span class="math inline">\log_a(x^{\alpha})=\alpha\log_a
+x</span>.</p>
+<p><strong>Example:</strong> <span class="math inline">\log_3 54-\log_3
+2+\log_3 9=\log_3 27+\log_3 9=5</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính lôgarit theo định nghĩa và tính
+chất cơ bản, rút gọn biểu thức bằng quy tắc tích, thương, lũy thừa.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: tính <span
+class="math inline">\log_2 32</span>, <span
+class="math inline">\log_{\frac{1}{3}}9</span>, <span
+class="math inline">\log 1000</span>, <span class="math inline">\ln
+e^{-2}</span>, <span class="math inline">5^{\log_5 7}</span>. Bài 2:
+tính <span class="math inline">A=\log_2 12-\log_2 3+2\log_2 2</span>.
+Câu mở rộng cho cặp nhanh: tính <span class="math inline">\log_2
+6+\log_2 10-\log_2 15</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: <span
+class="math inline">\log_2 32=5</span>; <span
+class="math inline">\log_{\frac{1}{3}}9=-2</span>; <span
+class="math inline">\log 1000=3</span>; <span class="math inline">\ln
+e^{-2}=-2</span>; <span class="math inline">5^{\log_5 7}=7</span>; <span
+class="math inline">A=\log_2 4+2=4</span>; câu mở rộng <span
+class="math inline">\log_2\left(\dfrac{6\cdot 10}{15}\right)=\log_2
+4=2</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao hai
+bài, lệnh: “Use the definition first, then the rules.” <em>ICQs:</em>
+“Can you combine logarithms with different bases?” (HS: không, chỉ gộp
+được lôgarit cùng cơ số.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc cơ số <span
+class="math inline">\dfrac{1}{3}</span> nhỏ hơn <span
+class="math inline">1</span> thường cho kết quả âm khi số lấy lôgarit
+lớn hơn <span class="math inline">1</span>. Cặp xong sớm làm câu mở
+rộng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Đại diện hai
+cặp trình bày; lớp đối chiếu đáp án trên slide, sửa lỗi tách lôgarit của
+tổng nếu có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+hai hướng biến đổi: tách một lôgarit thành tổng, hiệu hoặc gộp nhiều
+lôgarit cùng cơ số thành một lôgarit.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">\log_2 32=5</span>; <span
+class="math inline">\log_{\frac{1}{3}}9=-2</span>; <span
+class="math inline">\log 1000=3</span>; <span class="math inline">\ln
+e^{-2}=-2</span>; <span class="math inline">5^{\log_5
+7}=7</span>.</p></li>
+<li><p><span
+class="math inline">A=\log_2\left(\dfrac{12}{3}\right)+2=\log_2
+4+2=4</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> <span class="math inline">\log_2 6+\log_2
+10-\log_2 15=\log_2 4=2</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS thấy thang lôgarit trong đo độ lớn
+động đất; hoàn thành exit ticket Tiết 1; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: độ lớn động đất theo thang
+Richter tăng <span class="math inline">1</span> đơn vị thì biên độ dao
+động tăng gấp <span class="math inline">10</span> lần. Một trận động đất
+có độ lớn <span class="math inline">6</span> so với trận độ lớn <span
+class="math inline">4</span> thì biên độ gấp bao nhiêu lần? Giải thích
+bằng lôgarit thập phân. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 1). Bài
+về nhà: làm các câu 1–3 của phiếu học tập; học 6 thuật ngữ đầu trong Phụ
+lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp kết luận biên độ gấp <span
+class="math inline">10^{6-4}=100</span> lần; mỗi HS nộp exit ticket và
+ghi bài về nhà.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “How many times larger is the amplitude?” <em>ICQs:</em>
+“Do you multiply by <span class="math inline">10</span> once or twice?”
+(HS: hai lần, vì độ lớn chênh <span class="math inline">2</span> đơn
+vị.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS tính theo
+cặp, viết kết luận một câu tiếng Việt kèm một mẫu câu tiếng Anh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; lớp nhận xét ý nghĩa thang lôgarit. GV phát exit ticket, HS làm cá
+nhân trong thời gian còn lại của bước này và đầu bước 4 theo hướng dẫn
+của GV.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học đổi cơ số và so sánh
+lôgarit.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> On the Richter scale, one unit more
+means <span class="math inline">10</span> times the amplitude. Magnitude
+<span class="math inline">6</span> versus magnitude <span
+class="math inline">4</span> means <span
+class="math inline">10^{6-4}=100</span> times the amplitude.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-đổi-cơ-số-so-sánh-điều-kiện-ứng-dụng">TIẾT 2
+(Period 2): Đổi cơ số — so sánh — điều kiện — ứng dụng</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn định nghĩa lôgarit và đặt vấn đề
+tính lôgarit khi cơ số và số lấy lôgarit là lũy thừa của cùng một
+số.</p>
+<p><strong>b) Nội dung:</strong> Tính <span class="math inline">\log_2
+8</span> theo định nghĩa; sau đó xét <span class="math inline">\log_8
+32</span>: cơ số <span class="math inline">8</span> và số <span
+class="math inline">32</span> đều là lũy thừa của <span
+class="math inline">2</span>, tính bằng cách nào?</p>
+<p><strong>c) Sản phẩm:</strong> HS tính được <span
+class="math inline">\log_2 8=3</span> và dự đoán <span
+class="math inline">\log_8 32=\dfrac{5}{3}</span> vì <span
+class="math inline">8^{\frac{5}{3}}=(2^3)^{\frac{5}{3}}=2^5=32</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu hai
+lôgarit, lệnh: “Calculate <span class="math inline">\log_2 8</span>
+first. Then guess <span class="math inline">\log_8 32</span>.”
+<em>ICQs:</em> “What power of <span class="math inline">8</span> gives
+<span class="math inline">32</span>?” (HS: số mũ <span
+class="math inline">\dfrac{5}{3}</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, kiểm tra lại bằng lũy thừa; GV gợi ý: “Write <span
+class="math inline">8</span> and <span class="math inline">32</span> as
+powers of <span class="math inline">2</span>.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo; lớp biểu quyết nhanh.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn dắt:
+công thức đổi cơ số cho cách tính hệ thống, không cần đoán số mũ.</p>
+</div>
+<div>
+<p><strong>Quick review:</strong> <span class="math inline">\log_2
+8=3</span> because <span class="math inline">2^3=8</span>. Guess <span
+class="math inline">\log_8 32</span>: <span
+class="math inline">8^{\frac{5}{3}}=32</span>, so <span
+class="math inline">\log_8 32=\dfrac{5}{3}</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng công thức đổi cơ số và hệ
+quả để tính và biểu diễn lôgarit; so sánh hai lôgarit cùng cơ số; tìm
+điều kiện xác định của biểu thức chứa lôgarit.</p>
+<p><strong>b) Nội dung:</strong> 2A. Đổi cơ số <span
+class="math inline">\log_a b=\dfrac{\log_c b}{\log_c a}</span>; hệ quả
+<span class="math inline">\log_a b=\dfrac{1}{\log_b a}</span>, <span
+class="math inline">\log_{a^{\alpha}}b=\dfrac{1}{\alpha}\log_a b</span>
+với <span class="math inline">\alpha\ne 0</span>, <span
+class="math inline">\log_a b\cdot\log_b c=\log_a c</span>; ví dụ <span
+class="math inline">\log_8 32=\dfrac{\log_2 32}{\log_2
+8}=\dfrac{5}{3}</span>; cho <span class="math inline">\log_2 5=a</span>,
+biểu diễn <span class="math inline">\log_4 50=\dfrac{1+2a}{2}</span>.
+2B. So sánh cùng cơ số: <span class="math inline">a&gt;1</span> giữ
+nguyên chiều, <span class="math inline">0&lt;a&lt;1</span> đổi chiều; ví
+dụ <span class="math inline">\log_2 9&gt;3</span> vì <span
+class="math inline">3=\log_2 8</span> và <span
+class="math inline">9&gt;8</span>; <span
+class="math inline">\log_{\frac{1}{3}}5&gt;\log_{\frac{1}{3}}7</span>;
+điều kiện xác định của <span class="math inline">\log_3(x+2)</span> là
+<span class="math inline">x&gt;-2</span>, của biểu thức có cơ số chứa
+biến phải thêm điều kiện cơ số dương và khác <span
+class="math inline">1</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi công thức đổi cơ số song ngữ;
+tính đúng <span class="math inline">\log_8 32=\dfrac{5}{3}</span> và
+biểu diễn <span class="math inline">\log_4 50=\dfrac{1+2a}{2}</span>; so
+sánh đúng hai ví dụ 2B kèm lí do về cơ số.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giới
+thiệu công thức đổi cơ số, đọc mẫu “Change the base to <span
+class="math inline">2</span>”; giao nhiệm vụ cặp tính lại <span
+class="math inline">\log_8 32</span> bằng công thức và biểu diễn <span
+class="math inline">\log_4 50</span> theo <span
+class="math inline">a=\log_2 5</span>. <em>ICQs:</em> “Which new base do
+you choose?” (HS: cơ số <span class="math inline">2</span> vì đã biết
+<span class="math inline">\log_2 5</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút: <span class="math inline">\log_4 50=\dfrac{1}{2}\log_2
+50=\dfrac{1}{2}(1+2a)=\dfrac{1+2a}{2}</span>. Sau đó GV giảng 2B trong 5
+phút, HS so sánh <span class="math inline">\log_2 9</span> với <span
+class="math inline">3</span> và <span
+class="math inline">\log_{\frac{1}{3}}5</span> với <span
+class="math inline">\log_{\frac{1}{3}}7</span>, tìm điều kiện của <span
+class="math inline">\log_3(x+2)</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: <span
+class="math inline">\log_{a^2}b=\dfrac{1}{2}\log_a b</span> chứ không
+phải <span class="math inline">2\log_a b</span>; quên đổi chiều khi cơ
+số nhỏ hơn <span class="math inline">1</span>; thiếu điều kiện cơ số
+khác <span class="math inline">1</span> khi cơ số chứa biến.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+công thức đổi cơ số và quy tắc so sánh; HS đọc mẫu câu “Since the base
+is less than <span class="math inline">1</span>, the inequality
+reverses.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> change of base — đổi cơ số; domain
+/dəˈmeɪn/ — tập xác định, điều kiện xác định; compare — so sánh.</p>
+<p><strong>Change of base:</strong> <span class="math inline">\log_a
+b=\dfrac{\log_c b}{\log_c a}</span>; <span
+class="math inline">\log_{a^{\alpha}}b=\dfrac{1}{\alpha}\log_a b</span>
+(<span class="math inline">\alpha\ne 0</span>).</p>
+<p><strong>Examples:</strong> <span class="math inline">\log_8
+32=\dfrac{\log_2 32}{\log_2 8}=\dfrac{5}{3}</span>. If <span
+class="math inline">\log_2 5=a</span>, then <span
+class="math inline">\log_4 50=\dfrac{1+2a}{2}</span>.</p>
+<p><strong>Comparing:</strong> Base greater than <span
+class="math inline">1</span>: same order. Base between <span
+class="math inline">0</span> and <span class="math inline">1</span>:
+reversed order. <span class="math inline">\log_2 9&gt;3</span>; <span
+class="math inline">\log_{\frac{1}{3}}5&gt;\log_{\frac{1}{3}}7</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện đổi cơ số, biểu diễn lôgarit,
+so sánh và tìm điều kiện xác định.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: tính <span
+class="math inline">\log_9 27</span> và <span class="math inline">\log_2
+3\cdot\log_3 8</span>. Bài 2: so sánh <span class="math inline">\log_3
+10</span> và <span class="math inline">2</span>; so sánh <span
+class="math inline">\log_{\frac{1}{2}}3</span> và <span
+class="math inline">\log_{\frac{1}{2}}5</span>. Bài 3: tìm điều kiện xác
+định của <span class="math inline">\log_2(x-1)+\log_3(5-x)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: <span
+class="math inline">\log_9 27=\dfrac{\log_3 27}{\log_3
+9}=\dfrac{3}{2}</span>; <span class="math inline">\log_2 3\cdot\log_3
+8=\log_2 8=3</span>; <span class="math inline">\log_3 10&gt;2</span> vì
+<span class="math inline">2=\log_3 9</span> và <span
+class="math inline">10&gt;9</span>; <span
+class="math inline">\log_{\frac{1}{2}}3&gt;\log_{\frac{1}{2}}5</span> vì
+cơ số nhỏ hơn <span class="math inline">1</span>; điều kiện <span
+class="math inline">x-1&gt;0</span> và <span
+class="math inline">5-x&gt;0</span> nên <span
+class="math inline">1&lt;x&lt;5</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh: “Write the number <span class="math inline">2</span> as a
+logarithm with base <span class="math inline">3</span>.” <em>ICQs:</em>
+“What is <span class="math inline">2</span> as <span
+class="math inline">\log_3</span> of what?” (HS: <span
+class="math inline">2=\log_3 9</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc lấy giao các điều kiện ở Bài 3 và kiểm tra cơ số trước khi
+so sánh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày lần lượt; lớp đối chiếu đáp án slide, đặc biệt chiều bất đẳng thức
+với cơ số <span class="math inline">\dfrac{1}{2}</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+ba dạng bài của tiết và nhắc điều kiện xác định gồm cả cơ số lẫn số lấy
+lôgarit.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">\log_9 27=\dfrac{3}{2}</span>; <span
+class="math inline">\log_2 3\cdot\log_3 8=\log_2 8=3</span>.</p></li>
+<li><p><span class="math inline">\log_3 10&gt;2=\log_3 9</span>; <span
+class="math inline">\log_{\frac{1}{2}}3&gt;\log_{\frac{1}{2}}5</span>.</p></li>
+<li><p><span class="math inline">x-1&gt;0</span> and <span
+class="math inline">5-x&gt;0</span>, so <span
+class="math inline">1&lt;x&lt;5</span>.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng lôgarit vào độ pH và tìm
+thời gian gấp đôi tiền gửi; tự đánh giá qua exit ticket Tiết 2; nhận bài
+về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống 1: độ pH tính bởi <span
+class="math inline">\mathrm{pH}=-\log[\mathrm{H}^+]</span>, tính pH khi
+<span class="math inline">[\mathrm{H}^+]=10^{-6}</span> mol/L. Tình
+huống 2: gửi tiền lãi suất <span class="math inline">5\%</span> một năm,
+lãi nhập vốn hằng năm, sau khoảng bao nhiêu năm số tiền gấp đôi, biết
+<span class="math inline">n=\dfrac{\log 2}{\log 1{,}05}\approx
+14{,}2</span>. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 2). Bài về nhà:
+hoàn thành phiếu học tập câu 4–6, học toàn bộ thuật ngữ Phụ lục 1, đọc
+trước Bài 20. Hàm số mũ và hàm số lôgarit.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính được <span
+class="math inline">\mathrm{pH}=6</span> và kết luận sau khoảng <span
+class="math inline">14{,}2</span> năm, tức là ít nhất <span
+class="math inline">15</span> năm nguyên, số tiền gấp đôi; mỗi HS nộp
+exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu hai
+tình huống, lệnh: “Calculate the pH, then the doubling time.”
+<em>ICQs:</em> “Is <span class="math inline">\log</span> here base <span
+class="math inline">10</span> or base <span
+class="math inline">e</span>?” (HS: cơ số <span
+class="math inline">10</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS tính theo
+cặp bằng máy tính cầm tay, làm tròn và diễn giải; GV hỗ trợ diễn đạt
+tiếng Anh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt vai trò lôgarit trong việc tìm số mũ, tức là tìm thời gian.
+GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết hai tiết bằng sơ đồ: definition —
+rules — change of base — applications.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> <span
+class="math inline">\mathrm{pH}=-\log(10^{-6})=6</span>. Doubling time
+at <span class="math inline">5\%</span>: <span
+class="math inline">n=\dfrac{\log 2}{\log 1.05}\approx 14.2</span>
+years, so at least <span class="math inline">15</span> whole years.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 20 (Exponential and Logarithmic Functions) in
+advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>logarithm</td>
+<td>/ˈlɒɡərɪðəm/</td>
+<td>lôgarit</td>
+<td><span class="math inline">\log_2 8=3</span>.</td>
+</tr>
+<tr>
+<td>base</td>
+<td>/beɪs/</td>
+<td>cơ số</td>
+<td>In <span class="math inline">\log_2 8</span>, the base is <span
+class="math inline">2</span>.</td>
+</tr>
+<tr>
+<td>argument</td>
+<td>/ˈɑːɡjumənt/</td>
+<td>số lấy lôgarit</td>
+<td>The argument must be positive.</td>
+</tr>
+<tr>
+<td>common logarithm</td>
+<td>/ˈkɒmən ˈlɒɡərɪðəm/</td>
+<td>lôgarit thập phân</td>
+<td><span class="math inline">\log 1000=3</span>.</td>
+</tr>
+<tr>
+<td>natural logarithm</td>
+<td>/ˈnætʃrəl ˈlɒɡərɪðəm/</td>
+<td>lôgarit tự nhiên</td>
+<td><span class="math inline">\ln e=1</span>.</td>
+</tr>
+<tr>
+<td>product rule</td>
+<td>/ˈprɒdʌkt ruːl/</td>
+<td>quy tắc tích</td>
+<td><span class="math inline">\log_a(xy)=\log_a x+\log_a y</span>.</td>
+</tr>
+<tr>
+<td>quotient rule</td>
+<td>/ˈkwəʊʃnt ruːl/</td>
+<td>quy tắc thương</td>
+<td><span class="math inline">\log_a\left(\dfrac{x}{y}\right)=\log_a
+x-\log_a y</span>.</td>
+</tr>
+<tr>
+<td>power rule</td>
+<td>/ˈpaʊə ruːl/</td>
+<td>quy tắc lũy thừa</td>
+<td><span class="math inline">\log_a(x^{\alpha})=\alpha\log_a
+x</span>.</td>
+</tr>
+<tr>
+<td>change of base</td>
+<td>/tʃeɪndʒ ɒv beɪs/</td>
+<td>đổi cơ số</td>
+<td>Change the base to <span class="math inline">2</span>.</td>
+</tr>
+<tr>
+<td>domain</td>
+<td>/dəˈmeɪn/</td>
+<td>tập xác định</td>
+<td>Find the domain of <span
+class="math inline">\log_3(x+2)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “By definition…” (Theo định
+nghĩa…); “The argument must be positive.” (Số lấy lôgarit phải dương.);
+“Change the base to <span class="math inline">2</span>.” (Đổi về cơ số
+<span class="math inline">2</span>.); “Give a reason for your answer.”
+(Nêu lí do cho đáp án.); “Hand in your exit ticket.” (Nộp exit
+ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 19. Lôgarit (Worksheet — Lesson 19.
+Logarithms).</strong> Họ tên HS: ………… Lớp: ………… <em>Hướng dẫn: đề bài
+bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc. (Instructions: questions
+in English, Vietnamese hints in brackets.)</em></p>
+<p><strong>Question 1.</strong> Calculate: a) <span
+class="math inline">\log_3 81</span>; b) <span
+class="math inline">\log_{\frac{1}{2}}8</span>; c) <span
+class="math inline">\log 0{,}001</span>; d) <span
+class="math inline">\ln(e^{-3})</span>; e) <span
+class="math inline">3^{\log_3 10}</span>. <em>(Tính giá trị.)</em></p>
+<p><strong>Question 2.</strong> Simplify <span
+class="math inline">A=\log_5 50-\log_5 2+\log_5 25</span>. <em>(Rút
+gọn.)</em></p>
+<p><strong>Question 3.</strong> Given <span class="math inline">\log_2
+3=a</span>, express <span class="math inline">\log_4 24</span> in terms
+of <span class="math inline">a</span>. <em>(Cho <span
+class="math inline">\log_2 3=a</span>, biểu diễn <span
+class="math inline">\log_4 24</span> theo <span
+class="math inline">a</span>.)</em></p>
+<p><strong>Question 4.</strong> Calculate <span
+class="math inline">\log_{16}8</span> by changing the base. <em>(Tính
+bằng đổi cơ số.)</em></p>
+<p><strong>Question 5.</strong> Compare <span class="math inline">\log_2
+7</span> and <span class="math inline">3</span>; compare <span
+class="math inline">\log_{\frac{1}{4}}2</span> and <span
+class="math inline">\log_{\frac{1}{4}}3</span>. <em>(So sánh, nêu lí do
+về cơ số.)</em></p>
+<p><strong>Question 6.</strong> Find the domain of <span
+class="math inline">\log_3(x+2)+\log_2(4-x)</span>. A solution has <span
+class="math inline">[\mathrm{H}^+]=10^{-3}</span> mol/L; find its pH
+using <span class="math inline">\mathrm{pH}=-\log[\mathrm{H}^+]</span>.
+<em>(Tìm điều kiện xác định; tính độ pH.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. <span class="math inline">\log_2 16</span> bằng: A.
+<span class="math inline">2</span>; B. <span
+class="math inline">4</span>; C. <span class="math inline">8</span>; D.
+<span class="math inline">32</span>. 2. Biểu thức nào không xác định? A.
+<span class="math inline">\log_2 1</span>; B. <span
+class="math inline">\ln e</span>; C. <span
+class="math inline">\log_3(-9)</span>; D. <span class="math inline">\log
+10</span>. 3. Complete the sentence: “In <span
+class="math inline">\log_a b</span>, the argument <span
+class="math inline">b</span> must be …………” <em>(Điền từ tiếng Anh còn
+thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Tính <span class="math inline">\log_4 8</span> bằng
+đổi cơ số. 2. So sánh <span
+class="math inline">\log_{\frac{1}{2}}3</span> và <span
+class="math inline">\log_{\frac{1}{2}}7</span>: A. <span
+class="math inline">\log_{\frac{1}{2}}3&lt;\log_{\frac{1}{2}}7</span>;
+B. <span
+class="math inline">\log_{\frac{1}{2}}3&gt;\log_{\frac{1}{2}}7</span>;
+C. bằng nhau; D. không so sánh được. 3. Write in English: “Đổi cơ số về
+<span class="math inline">2</span>.” <em>(Viết câu tiếng Anh.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: a) <span
+class="math inline">\log_3 81=4</span>; b) <span
+class="math inline">\log_{\frac{1}{2}}8=-3</span>; c) <span
+class="math inline">\log 0{,}001=-3</span>; d) <span
+class="math inline">\ln(e^{-3})=-3</span>; e) <span
+class="math inline">3^{\log_3 10}=10</span>. - Question 2: <span
+class="math inline">A=\log_5\left(\dfrac{50}{2}\right)+\log_5 25=\log_5
+25+\log_5 25=2+2=4</span>. - Question 3: <span
+class="math inline">\log_4 24=\dfrac{1}{2}\log_2
+24=\dfrac{1}{2}\log_2(8\cdot 3)=\dfrac{1}{2}(3+a)=\dfrac{3+a}{2}</span>.
+- Question 4: <span class="math inline">\log_{16}8=\dfrac{\log_2
+8}{\log_2 16}=\dfrac{3}{4}</span>. - Question 5: <span
+class="math inline">3=\log_2 8</span> và <span
+class="math inline">7&lt;8</span>, cơ số <span
+class="math inline">2&gt;1</span> nên <span class="math inline">\log_2
+7&lt;3</span>; cơ số <span class="math inline">\dfrac{1}{4}</span> nằm
+giữa <span class="math inline">0</span> và <span
+class="math inline">1</span>, <span class="math inline">2&lt;3</span>
+nên <span
+class="math inline">\log_{\frac{1}{4}}2&gt;\log_{\frac{1}{4}}3</span>. -
+Question 6: Điều kiện <span class="math inline">x+2&gt;0</span> và <span
+class="math inline">4-x&gt;0</span> nên <span
+class="math inline">-2&lt;x&lt;4</span>; <span
+class="math inline">\mathrm{pH}=-\log(10^{-3})=3</span>.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-C; 3: positive.
+Tiết 2: 1: <span class="math inline">\log_4 8=\dfrac{\log_2 8}{\log_2
+4}=\dfrac{3}{2}</span>; 2-B; 3: “Change the base to <span
+class="math inline">2</span>.”</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu phiếu học tập chấm theo ý:
+kiểm tra điều kiện cơ số và số lấy lôgarit, biến đổi đúng quy tắc, kết
+luận chiều so sánh kèm lí do về cơ số. Lỗi chính tả, phát âm tiếng Anh
+nhỏ không trừ điểm toán; chỉ ghi nhận ở cột ngôn ngữ của rubric. HS viết
+đáp án bằng tiếng Việt vẫn được điểm toán đầy đủ nếu lập luận đúng, phần
+thuật ngữ tiếng Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Kiểm tra đúng điều kiện, tính và rút gọn đúng, đổi cơ số và so sánh
+đúng chiều</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như thiếu điều kiện cơ số khác <span
+class="math inline">1</span></td>
+<td>Lấy lôgarit của số không dương, tách lôgarit của tổng, hoặc so sánh
+ngược chiều</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự dùng máy tính tính <span class="math inline">\log</span>, <span
+class="math inline">\ln</span> và kiểm tra lại bằng lũy thừa, không chia
+sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở máy tính cầm tay ảo
+hoặc bảng tính, tính <span class="math inline">\log 2</span>, <span
+class="math inline">\log 20</span>, <span class="math inline">\log
+200</span>, <span class="math inline">\log 2000</span>, cho HS dự đoán
+quy luật tăng thêm <span class="math inline">1</span> trước khi hiện kết
+quả; kiểm tra lại <span class="math inline">10^{\log 2}=2</span>. Chỉ GV
+thao tác trên máy chiếu; HS quan sát, dự đoán và ghi kết luận, không cần
+tài khoản, không nhập thông tin cá nhân. Nếu không có thiết bị, thay
+bằng máy tính cầm tay của HS.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 11, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương VI. Hàm số mũ và hàm số
+lôgarit, Bài 19. Lôgarit. - Công văn 5512/BGDĐT-GDTrH về xây dựng kế
+hoạch bài dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về khung năng lực
+số của người học. - Chương trình giáo dục phổ thông môn Toán (yêu cầu
+cần đạt về lôgarit, các quy tắc tính lôgarit và đổi cơ số).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai19-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai19-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=11">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 11 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 20. Hàm số mũ và hàm số lôgarit — KHBD song ngữ Mức 2 Toán 11</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 11 Bài 20. Hàm số mũ và hàm số lôgarit (Exponential and Logarithmic Functions): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=11">Danh mục KHBD song ngữ</a> · Toán 11</p>
+<h1>Bài 20. Hàm số mũ và hàm số lôgarit</h1>
+<p class="en">Lesson 20. Exponential and Logarithmic Functions — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai20-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai20-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=11">← Các bài Toán 11</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 20. HÀM SỐ MŨ VÀ HÀM SỐ LÔGARIT</strong> <em>(Lesson 20.
+Exponential and Logarithmic Functions)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+11 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 11,
+tập 2), Chương VI. Hàm số mũ và hàm số lôgarit. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — hàm số mũ <span
+class="math inline">y=a^x</span>: tập xác định, tập giá trị, tính đơn
+điệu, đồ thị và tiệm cận ngang, tính giá trị và so sánh bằng tính đơn
+điệu. Tiết 2 — hàm số lôgarit <span class="math inline">y=\log_a
+x</span>: tập xác định, tập giá trị, tính đơn điệu, đồ thị và tiệm cận
+đứng, quan hệ hàm ngược, mô hình tăng trưởng và phân rã.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nêu được định nghĩa hàm số mũ <span
+class="math inline">y=a^x</span> và hàm số lôgarit <span
+class="math inline">y=\log_a x</span> với <span
+class="math inline">a&gt;0</span>, <span class="math inline">a\ne
+1</span>; • Xác định tập xác định, tập giá trị của hai hàm số: hàm mũ có
+tập xác định <span class="math inline">\mathbb{R}</span>, tập giá trị
+<span class="math inline">(0;+\infty)</span>; hàm lôgarit có tập xác
+định <span class="math inline">(0;+\infty)</span>, tập giá trị <span
+class="math inline">\mathbb{R}</span>; • Xét tính đơn điệu theo cơ số:
+<span class="math inline">a&gt;1</span> đồng biến, <span
+class="math inline">0&lt;a&lt;1</span> nghịch biến trên tập xác định; •
+Nhận dạng và vẽ phác đồ thị, nêu điểm đặc biệt <span
+class="math inline">(0;1)</span> của hàm mũ, <span
+class="math inline">(1;0)</span> của hàm lôgarit, tiệm cận ngang <span
+class="math inline">y=0</span> và tiệm cận đứng <span
+class="math inline">x=0</span>; • Hiểu hai hàm số cùng cơ số là hàm
+ngược của nhau, đồ thị đối xứng qua đường thẳng <span
+class="math inline">y=x</span>; tìm tập xác định của <span
+class="math inline">y=\log_a f(x)</span>; so sánh giá trị bằng tính đơn
+điệu; vận dụng mô hình tăng trưởng, phân rã, lãi kép.</td>
+<td>• Define the exponential function <span
+class="math inline">y=a^x</span> and the logarithmic function <span
+class="math inline">y=\log_a x</span> for <span
+class="math inline">a&gt;0</span>, <span class="math inline">a\ne
+1</span>; • State domains and ranges: exponential domain <span
+class="math inline">\mathbb{R}</span>, range <span
+class="math inline">(0;+\infty)</span>; logarithmic domain <span
+class="math inline">(0;+\infty)</span>, range <span
+class="math inline">\mathbb{R}</span>; • Determine monotonicity from the
+base: increasing for <span class="math inline">a&gt;1</span>, decreasing
+for <span class="math inline">0&lt;a&lt;1</span>; • Recognise and sketch
+graphs, special points <span class="math inline">(0;1)</span> and <span
+class="math inline">(1;0)</span>, horizontal asymptote <span
+class="math inline">y=0</span> and vertical asymptote <span
+class="math inline">x=0</span>; • Understand inverse functions with
+graphs symmetric about <span class="math inline">y=x</span>; find
+domains of <span class="math inline">y=\log_a f(x)</span>; compare
+values by monotonicity; apply growth, decay and compound-interest
+models.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: lập luận từ cơ số đến tính đơn điệu
+và chiều bất đẳng thức; phân biệt tập xác định với tập giá trị; • Mô
+hình hóa toán học: mô hình tăng trưởng vi khuẩn, phân rã phóng xạ, lãi
+kép bằng hàm số mũ; • Giải quyết vấn đề toán học: đặt điều kiện <span
+class="math inline">f(x)&gt;0</span> tìm tập xác định, đưa về cùng cơ số
+để so sánh, đọc điểm đặc biệt và tiệm cận để nhận dạng đồ thị; • Giao
+tiếp toán học: trình bày bằng tiếng Việt kèm mẫu câu “The function is
+increasing because the base is greater than <span
+class="math inline">1</span>.”; • Sử dụng công cụ, phương tiện học toán:
+vẽ đồ thị bằng GeoGebra, thay đổi cơ số và quan sát tính đơn điệu, tiệm
+cận.</td>
+<td>• Mathematical thinking and reasoning: argue from the base to
+monotonicity and inequality direction; distinguish domain from range; •
+Mathematical modelling: model bacterial growth, radioactive decay and
+compound interest with exponential functions; • Problem solving: set
+<span class="math inline">f(x)&gt;0</span> for domains, reduce to the
+same base for comparisons, read special points and asymptotes to
+identify graphs; • Mathematical communication: explain in Vietnamese
+with English sentence frames; • Using mathematical tools: graph in
+GeoGebra, vary the base and observe monotonicity and asymptotes.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự
+kiểm tra bằng exit ticket; • Giao tiếp và hợp tác: thảo luận theo cặp,
+phân công người đọc đề tiếng Anh, người vẽ đồ thị, người trình bày; •
+Giải quyết vấn đề và sáng tạo: tự chọn một hiện tượng tăng trưởng và
+viết mô hình hàm số mũ cho hiện tượng đó.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term
+cards, check learning with the exit ticket; • Communication and
+collaboration: work in pairs with clear roles — reader, grapher,
+presenter; • Problem solving and creativity: choose a growth phenomenon
+and write an exponential model for it.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi rõ điều kiện biểu thức trong lôgarit dương, không
+lấy đầu mút làm biểu thức bằng <span class="math inline">0</span>; •
+Trách nhiệm: hoàn thành phiếu học tập, nộp exit ticket đúng thời gian; •
+Chăm chỉ: luyện đọc thuật ngữ và mẫu câu tiếng Anh trong giờ và ở
+nhà.</td>
+<td>• Honesty: state the positivity condition inside the logarithm
+clearly; do not include endpoints where the argument is <span
+class="math inline">0</span>; • Responsibility: finish the worksheet and
+hand in the exit ticket on time; • Diligence: practise the English terms
+and sentence frames in class and at home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: exponential function,
+logarithmic function, domain, range, increasing, decreasing, horizontal
+asymptote, vertical asymptote, inverse function, growth model. Mẫu câu:
+“The domain is <span class="math inline">\mathbb{R}</span> and the range
+is <span class="math inline">(0;+\infty)</span>.”; “The graph passes
+through <span class="math inline">(0;1)</span>.”; “The two graphs are
+symmetric about the line <span class="math inline">y=x</span>.”</td>
+<td>Students read, write and use 10 key terms: exponential function,
+logarithmic function, domain, range, increasing, decreasing, horizontal
+asymptote, vertical asymptote, inverse function, growth model, and use
+the sentence frames listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng GeoGebra vẽ <span
+class="math inline">y=2^x</span> và <span
+class="math inline">y=\left(\dfrac{1}{2}\right)^x</span>, kéo thanh
+trượt cơ số và ghi nhận xét về tính đơn điệu, tiệm cận; • Giao tiếp và
+hợp tác trong môi trường số: chia sẻ ảnh chụp đồ thị qua kênh lớp học
+nếu nhà trường tổ chức; không đăng thông tin cá nhân; • An toàn: không
+chia sẻ họ tên đầy đủ, số điện thoại, địa chỉ, ảnh cá nhân lên các trang
+công cộng. GV không thu thập dữ liệu cá nhân của HS; HS làm bài trên
+giấy vẫn đạt mục tiêu toán và ngôn ngữ, phần năng lực số ghi “chưa quan
+sát được”.</td>
+<td>• Information and data literacy: graph <span
+class="math inline">y=2^x</span> and <span
+class="math inline">y=\left(\dfrac{1}{2}\right)^x</span> in GeoGebra,
+drag the base slider and record observations on monotonicity and
+asymptotes; • Digital communication and collaboration: share graphs only
+through the class channel, with no personal information; • Safety: do
+not share full names, phone numbers, addresses or personal photos on
+public sites. No personal data is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 11 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, đồ thị hàm số mũ và hàm số lôgarit, bảng so sánh
+hai hàm số, ví dụ và đáp án ngắn bằng tiếng Anh; phiếu học tập song ngữ
+in sẵn (Phụ lục 2) và exit ticket; máy chiếu, máy tính có GeoGebra (bản
+ngoại tuyến hoặc bản trực tuyến do GV thao tác), máy tính cầm tay dự
+phòng; đồng hồ bấm giờ hiển thị trên màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), máy tính cầm tay, thước kẻ và giấy kẻ ô để vẽ đồ thị phác, phiếu
+học tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> GV chiếu GeoGebra
+vẽ đồng thời <span class="math inline">y=2^x</span> và <span
+class="math inline">y=\log_2 x</span> cùng đường thẳng <span
+class="math inline">y=x</span> để HS thấy tính đối xứng của hai đồ thị
+hàm ngược; kéo thanh trượt cơ số qua các giá trị lớn hơn <span
+class="math inline">1</span> và nằm giữa <span
+class="math inline">0</span> và <span class="math inline">1</span>. HS
+không cần tài khoản cá nhân, không đăng nhập trang lạ, không gửi dữ liệu
+cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV vẽ phác hai đồ thị lên bảng theo đúng cột phải
+của các bảng tổ chức thực hiện và Hình 1, Hình 2 trong kế hoạch; giá trị
+hàm số tính bằng máy tính cầm tay; phiếu học tập và exit ticket vẫn dùng
+bản giấy.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận tiếng
+Việt, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng Anh
+nhỏ không làm mất điểm toán; điều quan trọng là kiểm tra cơ số, điều
+kiện xác định và chiều đơn điệu.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Bảng giá trị <span class="math inline">2^x</span> và <span
+class="math inline">\left(\dfrac{1}{2}\right)^x</span>: dự đoán dáng đồ
+thị</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Định nghĩa, tập xác định, tập giá trị; 2B. Đơn điệu, đồ thị,
+tiệm cận ngang</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tính giá trị, điểm thuộc đồ thị, so sánh bằng đơn điệu</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Tăng trưởng vi khuẩn, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Từ <span class="math inline">y=2^x</span> đến <span
+class="math inline">y=\log_2 x</span>: đổi vai trò <span
+class="math inline">x</span> và <span class="math inline">y</span></td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Hàm số lôgarit, đồ thị, tiệm cận đứng; 2B. Hàm ngược, bảng so
+sánh, tập xác định</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tập xác định, so sánh, nhận dạng đồ thị</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Phân rã và lãi kép, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3 id="tiết-1-period-1-hàm-số-mũ-yax">TIẾT 1 (Period 1): Hàm số mũ
+<span class="math inline">y=a^x</span></h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS dự đoán dáng đồ thị hàm số mũ từ
+bảng giá trị và phân biệt hai trường hợp cơ số lớn hơn <span
+class="math inline">1</span>, cơ số nằm giữa <span
+class="math inline">0</span> và <span class="math inline">1</span>.</p>
+<p><strong>b) Nội dung:</strong> Bảng giá trị của <span
+class="math inline">2^x</span> và <span
+class="math inline">\left(\dfrac{1}{2}\right)^x</span> tại <span
+class="math inline">x=-2;-1;0;1;2</span>. Câu hỏi: khi <span
+class="math inline">x</span> tăng, mỗi hàm số tăng hay giảm? Giá trị có
+bao giờ âm hoặc bằng <span class="math inline">0</span> không?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp điền đúng bảng: <span
+class="math inline">2^x</span> nhận <span
+class="math inline">\dfrac{1}{4};\dfrac{1}{2};1;2;4</span> tăng dần;
+<span class="math inline">\left(\dfrac{1}{2}\right)^x</span> nhận <span
+class="math inline">4;2;1;\dfrac{1}{2};\dfrac{1}{4}</span> giảm dần; cả
+hai luôn dương và cùng bằng <span class="math inline">1</span> tại <span
+class="math inline">x=0</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+bảng giá trị còn trống, lệnh tiếng Anh: “Complete the table. Which
+function increases?” <em>ICQs:</em> “Do the values ever become
+negative?” (HS: không, luôn dương.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS tính theo
+cặp; GV gợi ý song ngữ: “What happens when <span
+class="math inline">x</span> increases by <span
+class="math inline">1</span>?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét điểm chung <span class="math inline">(0;1)</span> và
+chiều biến thiên trái ngược nhau.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên hàm số mũ và thuật ngữ exponential function, dẫn vào Hoạt động
+2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> exponential function /ˌekspəˈnenʃl
+ˈfʌŋkʃn/ — hàm số mũ; increasing — đồng biến; decreasing — nghịch
+biến.</p>
+<p><strong>Warm-up:</strong> Complete the table for <span
+class="math inline">x=-2;-1;0;1;2</span>: <span
+class="math inline">2^x</span> gives <span
+class="math inline">\dfrac{1}{4};\dfrac{1}{2};1;2;4</span>; <span
+class="math inline">\left(\dfrac{1}{2}\right)^x</span> gives <span
+class="math inline">4;2;1;\dfrac{1}{2};\dfrac{1}{4}</span>. Both pass
+through <span class="math inline">(0;1)</span> and stay positive.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa hàm số mũ, tập
+xác định, tập giá trị, tính đơn điệu theo cơ số, dáng đồ thị, điểm đặc
+biệt và tiệm cận ngang.</p>
+<p><strong>b) Nội dung:</strong> 2A. Định nghĩa <span
+class="math inline">y=a^x</span> với <span
+class="math inline">a&gt;0</span>, <span class="math inline">a\ne
+1</span>; ví dụ <span class="math inline">y=2^x</span>, <span
+class="math inline">y=\left(\dfrac{1}{2}\right)^x</span>, <span
+class="math inline">y=e^x</span>, <span
+class="math inline">y=10^x</span>; tập xác định <span
+class="math inline">\mathbb{R}</span>, tập giá trị <span
+class="math inline">(0;+\infty)</span> vì <span
+class="math inline">a^x&gt;0</span>. 2B. Đơn điệu: <span
+class="math inline">a&gt;1</span> đồng biến, <span
+class="math inline">0&lt;a&lt;1</span> nghịch biến trên <span
+class="math inline">\mathbb{R}</span>; đồ thị qua <span
+class="math inline">(0;1)</span> và <span
+class="math inline">(1;a)</span>, nhận trục hoành <span
+class="math inline">y=0</span> làm tiệm cận ngang, không cắt trục hoành;
+xem Hình 1.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa và tính chất song ngữ
+vào vở; vẽ phác đúng hai đồ thị <span class="math inline">y=2^x</span>
+và <span class="math inline">y=\left(\dfrac{1}{2}\right)^x</span> qua
+<span class="math inline">(0;1)</span> với tiệm cận ngang <span
+class="math inline">y=0</span>; kết luận đúng <span
+class="math inline">y=\left(\dfrac{2}{3}\right)^x</span> nghịch
+biến.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ
+cặp: “State the domain and range of <span
+class="math inline">y=2^x</span>.” <em>ICQs:</em> “Can <span
+class="math inline">2^x</span> be zero or negative?” (HS: không, luôn
+dương.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, GV chốt điều kiện cơ số <span
+class="math inline">a&gt;0</span>, <span class="math inline">a\ne
+1</span>. Sau đó GV giảng 2B trong 5 phút, chiếu GeoGebra kéo thanh
+trượt cơ số; HS vẽ phác hai đồ thị và ghi điểm <span
+class="math inline">(0;1)</span>, tiệm cận <span
+class="math inline">y=0</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B kèm đồ thị phác; lớp chất vấn: “Why does the
+graph not cross the <span class="math inline">x</span>-axis?” GV chốt
+lỗi thường gặp: cho rằng đồ thị cắt trục hoành; nhầm tập xác định <span
+class="math inline">\mathbb{R}</span> với tập giá trị <span
+class="math inline">(0;+\infty)</span>; quên điều kiện <span
+class="math inline">a\ne 1</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+tính chất hàm số mũ; HS đọc đồng thanh thuật ngữ domain, range,
+horizontal asymptote và mẫu câu “The graph passes through <span
+class="math inline">(0;1)</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> domain /dəˈmeɪn/ — tập xác định;
+range /reɪndʒ/ — tập giá trị; horizontal asymptote — tiệm cận ngang.</p>
+<p><strong>Definition:</strong> <span class="math inline">y=a^x</span>
+with <span class="math inline">a&gt;0</span>, <span
+class="math inline">a\ne 1</span> is an exponential function. Domain
+<span class="math inline">\mathbb{R}</span>; range <span
+class="math inline">(0;+\infty)</span>.</p>
+<p><strong>Monotonicity:</strong> <span
+class="math inline">a&gt;1</span>: increasing. <span
+class="math inline">0&lt;a&lt;1</span>: decreasing. The graph passes
+through <span class="math inline">(0;1)</span> and <span
+class="math inline">(1;a)</span>; horizontal asymptote <span
+class="math inline">y=0</span>.</p>
+</div>
+</div>
+<figure>
+<img alt="Hình 1. Đồ thị hàm số mũ y = 2^x (đồng biến) và y = (1/2)^x (nghịch biến), cùng qua (0;1), tiệm cận ngang y = 0" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAqsAAAKYCAIAAADblyalAAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR42uzdeXhU5d3/8U8gbAaQIgmDFAhCrVISrCmiJCjIEAWqaItIEqqgpRWFAMUV+BHDA1gei8qORaRSQhRcQFnaEBcgQXmUIhMEFJQoWFNiBSRBloH5/THjnJMhyySZSWZ5vy6vy3smh2TmnnPm/p7vvUU4HA4BAIAw04AqAACACAAAABABAAAAIgAAAEAEAAAAiAAAAAARAAAAIAIAAABEAAAAgAgAAAAQAQAAACIAAABABAAAAIgAAAAAEQAAACACAAAARAAAAIAIAAAAEAEAAEAEAAAAiAAAAAARAAAAIAIAAABEAAAAgAgAAAAQAQAAACIAAABABAAAAIgAAHjlzJkzNpvto48+Kvenp0+f3r59e0lJCRUFoEoRDoeDWgACWWFh4SuvvLJr167du3cfOHDg/PnzkZGR+/fv79Kli/kwu91+xRVXHD58+PLLL9+6davHTwGAHAAQZOx2e1xc3J133nn99defP3/e+cy8efM8Dvvmm28OHz4s6d///vecOXOoNwBEAEBw69q166BBg+6+++7ly5f/8Y9/dD7597///ezZs+bDOnTo8PTTTzdo0EDSmTNnqDcARABA6MjMzGzatKmkY8eObdq0yeOnDz/8cHZ2tiS6AAAQAQAhpW3btrfffruzvHbt2osPuO222yIiIm655RbqCgARABBShg8f7iysX7/eOSzAbM+ePR07dkxISKCiABABACElOTnZ2RHw7bffvv/++x4/Xb169R/+8AdqCQARABBqoqKibrrpJmd58+bN5h+dOXNm9erVDzzwALUEgAgACEG33nqrs7B9+3bz8y+++OLtt9/eunVrqghAlVgRCAg+n3zySffu3SU1b978+PHjDRs2lHT69Onu3btv3br18ssvp4oAkAMAQlC3bt3atGkjqaSkZN++fc4nFy5c+Jvf/IbmHwARABCyIiIikpKSnOWCggJJ33333aJFix5//HEqBwARABDKevfubY4Apk2bNmbMGEYAACACAEJcr1693BHAnj178vLyJkyYQLUA8B4jAYGgVFpa2rJlywsXLnTs2PFnP/vZtGnTbrzxRqoFADkAIMRFRUX9/Oc/l/TVV1+1b9+e5h8AEQAQLq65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EPCjv/71rzfffHPdN/+S3n/fB8s1LVmy5M477zx16hQfJUAEABAEeGvGjBlPPvnkKv/3jFzc/OflKTbWB785PT09KirKarUeO3aMDxSoHCMBEcbMe88pKLcQ9OFIwIULFz766KNbt25NSEjw5vgffvihWbNmNftbFy/772XFnz9/vmHDhpUfU1pa2qtXr+jo6JycnEaNGnGaA+QAgIts2iSrlUyApPfee2/ChAlz586tvPk/duzY9OnTExISmjZteskll1x22WV9+/bNzs4+d+6cv5v/d955JykpacmSJVUeGRUV9dprr+3cuXP8+PGc40BlHEA4O3fOYbU6JOM/my2IXr5PruKioqI2bdpYrdbKD1u3bl2rVq0kjRw5cvfu3cePH9+2bduNN94oKSEh4auvvvLmb2VmlqnsvLyq/8m7777r/CuSFixY4OWbevnllyWtXLmScxyo8AuEKgBBQJkgwGJxHD0aVhHAfffdFxkZeeDAgUqOef311509DlOmTClbeef69+8vqW3btoWFhdVq/rOyqnhh27Zt8xiW6H0E4HA4evbsabFYTpw4wTkOlIteAIQ95xaC7u6AoiLFx6u4OEze/c6dO//2t7+NGDGia9euFR3zxRdfjBo1yuFwdOvWbXrZtRQjIyOXL1/epEmT//znP3feeecPP/zgZfI/M1OpqRW+qgMHDqSlpa1YseLWW2+98sora/bWHn744aKiokzzkE8A9AIAoZEJqP1VnJiYGBER8dlnn1VyTN++fZ1/qKKk+u9//3vnATNnzvTm7j8zs4pX9Z///OfMmTPO8ttvv12zHIDdbu/cuXNkZOT+/fs5wQFyAACZAMO2bdvy8/NvvPHGn/3sZxUd869//eu9996T1KRJk9tvv73cY+666y5n4emnnz5+/HiVd/9VrsUcExPTuHFjZ7ldu3Y1e3cNGzb805/+ZLfbFy5cyAkOXIwIAAjfIGD58uWSfve731VyzHPPPecs9OnTp0WLFuUe07dv36ZNm0o6fvz43//+91o2/55fUg1q/jV17733RkZGrly58vTp05zgABEAQBAgSSUlJWvWrJE0ePDgio45c+aM8xhJ1157bUWHNW7cuHv37s7ya6+95sPmv5ZatGhxzTXXHDt2zPyqABABAF4HAQUFofdG33zzzZKSko4dO1osloqO2bFjh/vuOS4urpLfFh8f7yxs27btu+++u7j5z8iw18tGjH369JGUnZ3NqQ0QAQBeBAFr13oGASG3WJCzd79Xr16VHLN161Z3uWPHjpUc2aFDB2fhwoULu3fvLtv8n/nFL4bNmNE0Li5u79699RIB5OXlXbhwgVMbIAIAqhIVFfIrBm7btk3SddddV8kxH3zwgbtc+Yg880+fftpmvvu/9dZFn3yy5vz583v27HnggQfq+G0mJSVJOnHihM1m47wGiAAA7zIBoRsEfPvtt/v3768yAigqKnKX27RpU8mR0aZ9/TZt+sxdzszUFVccdD88cOBAHb/T6OjoK664wh3xACACAMI6CHA2/5J+8YtfVB4ouMvO0f4VKfvTE87/bdigadM0fPhw93Y+9957b92/WedAB/dbBuD6hqMKgKqDAPNetklJwbiLoIdDhw45C5deeqmXEUCTJk0qObJRI88IwF1Jffr0ef/999966624uDj3ygF16bLLLpNUWFjI6QwQAQC1DgLmz9fYscH7npzNYfPmzSMjK/sSOH/+vLPQoEGDSubl2+164gnz7znjESP17NmzZ8+e9fVmW7dubQ56ALiua6oA8DYIMHcHjBunsivkB5djx45VmQBwt52SLly4UNFY+uJiDRyonTvPup+xWi8LqBSJ813897//5UQGiACAmgYB5m1mMjKCNwg4deqUJOduv95EAJLOnDlTbvMfH+9MjhiL7l11VZuAerPOd+F8ywCIAIAaBQHTpoVGEODcxK+iVX7d2rZt6xE0XNz8/zhdwPips989cDgDHSIAgAgAqJ2Lg4ABA2S3B9ebcO67U8lmvk7mlYD/85//mH9UWGhu/tWypTFv8Oqrrw7AcKfykYwAEQAA74KA+fONh7m5GjgwuIKASy65RNL3339f+WHm4XvffPONu5yfr86djebfYtF99xnxgXMRnsDh3K4wKiqKMxcgAgBqbexY5eWVCQISEoJoDyHnGMATJ05Ufph5zeAvvvjC3fybm/j4eNlsKipy/bRz587t27cPqDfrfJtVdnkARAAAvJOYWCYIsNmCaCPBTp06eRMBdOzY0Z0G2L17t6Tp08s0/1ardu5UdLR27drlfCY5OTnQ3qwzB+B8ywCIAAAfBQGHDsm9t17w7CHUuXNnSefPn6+yI+Cee+5xFj744AOP7f6sVm3apMhIfffdd+7lfh966KHAjACcbxkAEQDgI7GxstnKBAHBsHJw165dnYU9e/ZUfuTw4cOdPeg7d+7MyPjK/XxmpjZvlnM9obfeesu5WkD//v3L3UT43LlzBQUF9TUj/+DBg+a3DIAIAPCR6GjZbJ7bByxYEMgvuWPHjpdffrmzXa/8yDZt2jzxhPvG/0V38z9tmnHMsmXLJDVs2DDTPEviR19++eVVV10VHx/fpk2be++9t8oJCB7MWQqHw1GDBMBnn30mqXfv3pyqABEA4IcgoNxFAwN4gsCNN97oTQRQXKwFCyZIv5QkPSP927nfj9ubb77p3HZv5syZieWtBfiXv/zFPYpwxYoV06u5goKz/XZyLmVYxe6WhAAAG7hJREFULR999JHD4WjcuLF5VCMAIgDAd5yLBqanG89kZATyLME+ffpUGQHk5zsn/TeS/iHFSSe7dh14zTX/Nh2Q/7vf/U7SyJEjH3300XJ/icdN/9KlS71/kd99992MGTPcD9esWXPy5Mlqvc3/+7//k9SzZ89mzZpxkgJEAIDfgoC5c8usF+RcKiAgJwjcdtttDRo02LdvX2lpaUXNf1KSe9J/TNu22x966JEjRz678sor09LSHn300UGDBvXp06dZs2bPP//88uXLIyIiyv09Y8eOjY6Odj/873//W1JSUvlrO3bsWFpa2oABA9q3b2/e1begoKBt27Y333zzXXfdtX37du8jgHrZkxAIcBE16FcDUIWNGzV4sPHQYtH77ys21vcXcESEatQ77jR48OCNGzeuWbNm6NChHj/yGPbvXPw/Olrff//9hg0bPv300+++++6yyy677rrr+vXr17Rp08r/0KlTp/bu3XvJJZdMmzYtLy+vqKiobj6Hs2fPWiyW0tLSr7/+uk2bNpyYABEA4H/5+Ro6VOamzmPH3ACIAN54443f/OY3Q4cOXbNmjftJu1333KPsbOMw96y/2ktOTm7Tps2qVavq5kMo9w0CIAIA/KzszjnSRWPo6zsCsNvtV1xxRXFx8eHDh523yMXFSk117vVnvOTJk33T/G/btu3mm2/es2fPz3/+87r5BO64445169Zt2bLFOewRgBnjAAC/iY7WwYNlJghkZCg1NXDGBkZGRv7v//7v6dOn58+frx83+zE3//Pna9o03zT/+/fv/+1vfztnzpw6a/737dv31ltv/fa3v6X5B8gBAPXBbtekSZo3z3jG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">
+<figcaption>
+Hình 1. Đồ thị hàm số mũ y = 2^x (đồng biến) và y = (1/2)^x (nghịch
+biến), cùng qua (0;1), tiệm cận ngang y = 0
+</figcaption>
+</figure>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính giá trị hàm số mũ, xét điểm
+thuộc đồ thị và so sánh hai lũy thừa bằng tính đơn điệu.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: cho <span
+class="math inline">f(x)=3^x</span>, tính <span
+class="math inline">f(-1)</span>, <span class="math inline">f(2)</span>
+và xét điểm <span class="math inline">M(2;9)</span> có thuộc đồ thị
+không. Bài 2: so sánh <span class="math inline">2^{\sqrt{2}}</span> và
+<span class="math inline">2^{1{,}4}</span>; so sánh <span
+class="math inline">\left(\dfrac{1}{2}\right)^{\sqrt{3}}</span> và <span
+class="math inline">\left(\dfrac{1}{2}\right)^{\sqrt{2}}</span>. Câu mở
+rộng cho cặp nhanh: tìm tập xác định và tập giá trị của <span
+class="math inline">y=2^{x+1}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: <span
+class="math inline">f(-1)=\dfrac{1}{3}</span>, <span
+class="math inline">f(2)=9</span> nên <span
+class="math inline">M(2;9)</span> thuộc đồ thị; <span
+class="math inline">\sqrt{2}\approx 1{,}414&gt;1{,}4</span> và cơ số
+<span class="math inline">2&gt;1</span> nên <span
+class="math inline">2^{\sqrt{2}}&gt;2^{1{,}4}</span>; cơ số <span
+class="math inline">\dfrac{1}{2}</span> nằm giữa <span
+class="math inline">0</span> và <span class="math inline">1</span>,
+<span class="math inline">\sqrt{3}&gt;\sqrt{2}</span> nên <span
+class="math inline">\left(\dfrac{1}{2}\right)^{\sqrt{3}}&lt;\left(\dfrac{1}{2}\right)^{\sqrt{2}}</span>;
+câu mở rộng: tập xác định <span class="math inline">\mathbb{R}</span>,
+tập giá trị <span class="math inline">(0;+\infty)</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao hai
+bài, lệnh: “Check the base before you compare.” <em>ICQs:</em> “What do
+you check first when comparing?” (HS: cơ số lớn hơn <span
+class="math inline">1</span> hay nằm giữa <span
+class="math inline">0</span> và <span class="math inline">1</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc điểm thuộc đồ thị khi hoành độ thuộc tập xác định
+và tung độ bằng giá trị hàm số. Cặp xong sớm làm câu mở rộng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Đại diện hai
+cặp trình bày; lớp đối chiếu đáp án trên slide, sửa lỗi chiều bất đẳng
+thức nếu có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình so sánh cùng cơ số; HS ghi mẫu câu “The function is increasing
+because the base is greater than <span
+class="math inline">1</span>.”</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">f(-1)=\dfrac{1}{3}</span>, <span
+class="math inline">f(2)=9</span>; <span
+class="math inline">M(2;9)</span> lies on the graph of <span
+class="math inline">y=3^x</span>.</p></li>
+<li><p><span class="math inline">2^{\sqrt{2}}&gt;2^{1.4}</span> since
+<span class="math inline">\sqrt{2}&gt;1.4</span> and base <span
+class="math inline">2&gt;1</span>; <span
+class="math inline">\left(\dfrac{1}{2}\right)^{\sqrt{3}}&lt;\left(\dfrac{1}{2}\right)^{\sqrt{2}}</span>
+since <span class="math inline">0&lt;\dfrac{1}{2}&lt;1</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> <span
+class="math inline">y=2^{x+1}</span> has domain <span
+class="math inline">\mathbb{R}</span> and range <span
+class="math inline">(0;+\infty)</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng hàm số mũ vào mô hình tăng
+trưởng vi khuẩn; hoàn thành exit ticket Tiết 1; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: một quần thể vi khuẩn ban
+đầu có <span class="math inline">500</span> cá thể, cứ sau <span
+class="math inline">1</span> giờ số lượng gấp đôi. Viết công thức số
+lượng sau <span class="math inline">t</span> giờ và tính số lượng sau
+<span class="math inline">3</span> giờ. Exit ticket 3 câu ở Phụ lục 2
+(phần Tiết 1). Bài về nhà: làm các câu 1–3 của phiếu học tập; học 6
+thuật ngữ đầu trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp viết được <span
+class="math inline">N(t)=500\cdot 2^t</span> và <span
+class="math inline">N(3)=500\cdot 8=4000</span> cá thể; mỗi HS nộp exit
+ticket và ghi bài về nhà.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Write a formula for <span
+class="math inline">N(t)</span>.” <em>ICQs:</em> “What is the base of
+the exponential model?” (HS: cơ số <span class="math inline">2</span> vì
+gấp đôi mỗi giờ.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS lập công
+thức và tính theo cặp; GV nhắc đơn vị cá thể và thời gian tính bằng
+giờ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; lớp nhận xét mô hình chỉ đúng trong điều kiện lí tưởng. GV phát
+exit ticket, HS làm cá nhân trong thời gian còn lại của bước này và đầu
+bước 4 theo hướng dẫn của GV.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học hàm số lôgarit.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Bacteria double every hour: <span
+class="math inline">N(t)=500\cdot 2^t</span>; after <span
+class="math inline">3</span> hours, <span
+class="math inline">N(3)=4000</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-hàm-số-lôgarit-ylog_a-x-hàm-ngược-ứng-dụng">TIẾT
+2 (Period 2): Hàm số lôgarit <span class="math inline">y=\log_a x</span>
+— hàm ngược — ứng dụng</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nối hàm số mũ với hàm số lôgarit qua
+việc đổi vai trò của <span class="math inline">x</span> và <span
+class="math inline">y</span>.</p>
+<p><strong>b) Nội dung:</strong> Các điểm <span
+class="math inline">(0;1)</span>, <span
+class="math inline">(1;2)</span>, <span
+class="math inline">(2;4)</span>, <span class="math inline">(3;8)</span>
+thuộc đồ thị <span class="math inline">y=2^x</span>. Đổi chỗ hai tọa độ
+được các điểm nào? Các điểm mới thuộc đồ thị của hàm số nào?</p>
+<p><strong>c) Sản phẩm:</strong> HS nêu được các điểm <span
+class="math inline">(1;0)</span>, <span
+class="math inline">(2;1)</span>, <span
+class="math inline">(4;2)</span>, <span class="math inline">(8;3)</span>
+thuộc đồ thị <span class="math inline">y=\log_2 x</span> vì <span
+class="math inline">\log_2 1=0</span>, <span class="math inline">\log_2
+2=1</span>, <span class="math inline">\log_2 4=2</span>, <span
+class="math inline">\log_2 8=3</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu bốn
+điểm, lệnh: “Swap the coordinates. Which function do the new points
+belong to?” <em>ICQs:</em> “What is <span class="math inline">\log_2
+8</span>?” (HS: bằng <span class="math inline">3</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp; GV gợi ý: “If <span class="math inline">y=2^x</span>, then <span
+class="math inline">x</span> equals what in terms of <span
+class="math inline">y</span>?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo; lớp biểu quyết nhanh.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn dắt:
+hàm số lôgarit là hàm ngược của hàm số mũ cùng cơ số.</p>
+</div>
+<div>
+<p><strong>Quick review:</strong> Points <span
+class="math inline">(0;1)</span>, <span
+class="math inline">(1;2)</span>, <span
+class="math inline">(2;4)</span>, <span class="math inline">(3;8)</span>
+lie on <span class="math inline">y=2^x</span>. Swapping coordinates
+gives <span class="math inline">(1;0)</span>, <span
+class="math inline">(2;1)</span>, <span
+class="math inline">(4;2)</span>, <span class="math inline">(8;3)</span>
+on <span class="math inline">y=\log_2 x</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được định nghĩa hàm số lôgarit,
+tập xác định, tập giá trị, tính đơn điệu, đồ thị, tiệm cận đứng; hiểu
+quan hệ hàm ngược và tìm tập xác định của <span
+class="math inline">y=\log_a f(x)</span>.</p>
+<p><strong>b) Nội dung:</strong> 2A. Định nghĩa <span
+class="math inline">y=\log_a x</span> với <span
+class="math inline">a&gt;0</span>, <span class="math inline">a\ne
+1</span>; tập xác định <span class="math inline">(0;+\infty)</span>, tập
+giá trị <span class="math inline">\mathbb{R}</span>; đơn điệu theo cơ số
+như hàm số mũ; đồ thị qua <span class="math inline">(1;0)</span> và
+<span class="math inline">(a;1)</span>, nhận trục tung <span
+class="math inline">x=0</span> làm tiệm cận đứng, không cắt trục tung;
+xem Hình 2. 2B. Hai hàm số <span class="math inline">y=a^x</span> và
+<span class="math inline">y=\log_a x</span> là hàm ngược, đồ thị đối
+xứng qua <span class="math inline">y=x</span>; <span
+class="math inline">\log_a(a^x)=x</span> với mọi <span
+class="math inline">x</span> thực, <span class="math inline">a^{\log_a
+x}=x</span> với <span class="math inline">x&gt;0</span>; bảng so sánh
+hai hàm số; tập xác định của <span
+class="math inline">y=\log_3(x^2-9)</span> là <span
+class="math inline">(-\infty;-3)\cup(3;+\infty)</span> vì cần <span
+class="math inline">x^2-9&gt;0</span>; điều kiện cơ số chứa tham số,
+chẳng hạn <span class="math inline">y=\log_{m-2}x</span> cần <span
+class="math inline">m&gt;2</span>, <span class="math inline">m\ne
+3</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa và bảng so sánh song
+ngữ vào vở; vẽ phác đúng đồ thị <span class="math inline">y=\log_2
+x</span> và <span class="math inline">y=\log_{\frac{1}{2}}x</span> qua
+<span class="math inline">(1;0)</span> với tiệm cận đứng <span
+class="math inline">x=0</span>; tìm đúng tập xác định của ví dụ 2B.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ
+cặp: “State the domain and range of <span class="math inline">y=\log_2
+x</span>.” <em>ICQs:</em> “Can <span class="math inline">x</span> be
+zero or negative?” (HS: không, biểu thức trong lôgarit phải dương.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, GV chiếu GeoGebra vẽ <span
+class="math inline">y=2^x</span>, <span class="math inline">y=\log_2
+x</span> và đường thẳng <span class="math inline">y=x</span>. Sau đó GV
+giảng 2B trong 5 phút, HS tìm tập xác định của <span
+class="math inline">y=\log_3(x^2-9)</span> và điều kiện của <span
+class="math inline">m</span> cho <span
+class="math inline">y=\log_{m-2}x</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A kèm đồ thị phác, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: lấy
+cả đầu mút <span class="math inline">x=\pm 3</span> vào tập xác định;
+cho rằng đồ thị hàm lôgarit cắt trục tung; nhầm tập xác định với tập giá
+trị.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+bảng so sánh hai hàm số; HS đọc đồng thanh thuật ngữ logarithmic
+function, vertical asymptote, inverse function và mẫu câu “The two
+graphs are symmetric about the line <span
+class="math inline">y=x</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> logarithmic function — hàm số
+lôgarit; vertical asymptote — tiệm cận đứng; inverse function — hàm
+ngược.</p>
+<p><strong>Definition:</strong> <span class="math inline">y=\log_a
+x</span> with <span class="math inline">a&gt;0</span>, <span
+class="math inline">a\ne 1</span>. Domain <span
+class="math inline">(0;+\infty)</span>; range <span
+class="math inline">\mathbb{R}</span>.</p>
+<p><strong>Monotonicity and graph:</strong> <span
+class="math inline">a&gt;1</span>: increasing; <span
+class="math inline">0&lt;a&lt;1</span>: decreasing. The graph passes
+through <span class="math inline">(1;0)</span> and <span
+class="math inline">(a;1)</span>; vertical asymptote <span
+class="math inline">x=0</span>.</p>
+<p><strong>Inverse functions:</strong> <span
+class="math inline">y=a^x</span> and <span class="math inline">y=\log_a
+x</span> are inverses; their graphs are symmetric about <span
+class="math inline">y=x</span>.</p>
+<p><strong>Domain example:</strong> <span
+class="math inline">y=\log_3(x^2-9)</span> needs <span
+class="math inline">x^2-9&gt;0</span>, so <span
+class="math inline">D=(-\infty;-3)\cup(3;+\infty)</span>.</p>
+</div>
+</div>
+<figure>
+<img alt="Hình 2. Đồ thị hai hàm số lôgarit cơ số 2 và cơ số 1/2, cùng qua điểm (1;0), tiệm cận đứng x = 0" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAusAAAKvCAIAAABcUhYQAAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR42uzde1yUdd7/8Q9KomJpKjhqeEg6mQwWpSaYmaMltJmbWYBrumWbpZC33Xdm3RCsh+1X1npI3dvKTRM2NNNNsRTzBLZWbjKoaWLioZUYFQ+MKQzO749rmmsYhgFkBubwej764zszlxPz5VLefL6nALPZLAAAAF6lGV0AAABIMAAAACQYAAAAEgwAACDBAAAAkGAAAABIMAAAgAQDAABAggEAACDBAAAAEgwAAAAJBgAAgAQDAABIMAAAACQYAAAAEgwAAAAJBgAAkGAAAABIMAAAACQYAABAggEAACDBAAAAkGAAAAAJBgAAgAQDAABAggEAACQYAAAAEgwAAAAJxgWuXLmi1+u/++47h69evnx5165dZWVl3BwAAHisALPZ7A+fs6io6JNPPvn+++/z8/MPHz5cWVkZGBh48ODBXr162V5mMpluvvnmEydOdOnSZceOHXavAgAAD+EvNRiTyRQRETFq1KgBAwZUVlYqz8yfP9/uslOnTp04cUJE/vOf/8ydO5f7AwAAEkxTCg8Pj42NffLJJ5ctW/anP/1JeXLFihXl5eW2l4WFhb311lvNmjUTkStXrnB/AABAgvEUaWlpLVu2FJHS0tKNGzfavfryyy9nZmaKCENIAACQYDxIp06dHn30UaW9du3a6hf87ne/CwgIeOihh7g/AAAgwXiQp556SmmsX79emRZja9++fd26dYuKiuL+AACABONBhg8frgwknT59+uuvv7Z7NSsr67nnnuPmAACABONZgoODBw8erLQ3b95s+9KVK1eysrKef/55bg4AAEgwHufhhx9WGrt27bJ9/sMPP3z00Ufbt2/PzQEAgMfylx3tqtu/f3+fPn1EpE2bNufOnWvevLmIXL58uU+fPjt27OjSpQs3BwAAHst/azC9e/fu2LGjiJSVlf3www/Kk++9997vf/974gsAACQYDxUQEBATE6O0CwoKROTs2bOLFi2aPn06twUAACQYzzVw4EDbBJOSkjJp0iRmwAAAQILxaP3797cmmH379uXm5r700kvcEwAAeD7/nckrIkaj8YYbbrh69Wq3bt1uueWWlJSU+++/n3sCAADP59c1mODg4Ntuu01Ejh8/3rVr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">
+<figcaption>
+Hình 2. Đồ thị hai hàm số lôgarit cơ số 2 và cơ số 1/2, cùng qua điểm
+(1;0), tiệm cận đứng x = 0
+</figcaption>
+</figure>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tìm tập xác định của hàm số lôgarit,
+so sánh giá trị bằng tính đơn điệu và nhận dạng đồ thị.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: tìm tập xác định của <span
+class="math inline">y=\log_2(4-x)</span> và <span
+class="math inline">y=\ln(x^2-4x+3)</span>. Bài 2: so sánh <span
+class="math inline">\log_{\frac{1}{3}}5</span> và <span
+class="math inline">\log_{\frac{1}{3}}7</span>; tính <span
+class="math inline">g\left(\dfrac{1}{8}\right)</span> với <span
+class="math inline">g(x)=\log_2 x</span>. Bài 3: một đồ thị nằm bên phải
+trục tung, qua <span class="math inline">(1;0)</span>, đi xuống từ trái
+sang phải, nhận trục tung làm tiệm cận đứng; đó là đồ thị hàm số nào
+trong hai hàm số <span class="math inline">y=3^x</span> và <span
+class="math inline">y=\log_{\frac{1}{3}}x</span>?</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: <span
+class="math inline">y=\log_2(4-x)</span> có tập xác định <span
+class="math inline">(-\infty;4)</span>; <span
+class="math inline">x^2-4x+3&gt;0</span> khi <span
+class="math inline">x&lt;1</span> hoặc <span
+class="math inline">x&gt;3</span> nên tập xác định <span
+class="math inline">(-\infty;1)\cup(3;+\infty)</span>; <span
+class="math inline">\log_{\frac{1}{3}}5&gt;\log_{\frac{1}{3}}7</span> vì
+cơ số nằm giữa <span class="math inline">0</span> và <span
+class="math inline">1</span> và <span class="math inline">5&lt;7</span>;
+<span class="math inline">g\left(\dfrac{1}{8}\right)=-3</span>; Bài 3 là
+đồ thị <span class="math inline">y=\log_{\frac{1}{3}}x</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh: “Set the argument greater than zero first.” <em>ICQs:</em>
+“Is the condition <span class="math inline">4-x&gt;0</span> or <span
+class="math inline">4-x\ge 0</span>?” (HS: lớn hơn <span
+class="math inline">0</span> hẳn, không có dấu bằng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc xét dấu tam thức <span
+class="math inline">x^2-4x+3=(x-1)(x-3)</span> và kiểm tra cơ số trước
+khi so sánh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày lần lượt; lớp đối chiếu đáp án slide, đặc biệt việc loại đầu mút của
+tập xác định.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+dấu hiệu nhận dạng hai đồ thị: hàm mũ qua <span
+class="math inline">(0;1)</span> tiệm cận ngang, hàm lôgarit qua <span
+class="math inline">(1;0)</span> tiệm cận đứng.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">y=\log_2(4-x)</span>: <span
+class="math inline">D=(-\infty;4)</span>. <span
+class="math inline">y=\ln(x^2-4x+3)</span>: <span
+class="math inline">D=(-\infty;1)\cup(3;+\infty)</span>.</p></li>
+<li><p><span
+class="math inline">\log_{\frac{1}{3}}5&gt;\log_{\frac{1}{3}}7</span>;
+<span
+class="math inline">g\left(\dfrac{1}{8}\right)=\log_2\left(2^{-3}\right)=-3</span>.</p></li>
+<li><p>The graph described is <span
+class="math inline">y=\log_{\frac{1}{3}}x</span>.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng hàm số mũ vào mô hình phân
+rã và lãi kép; tự đánh giá qua exit ticket Tiết 2; nhận bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống 1: một chất phóng xạ có chu
+kì bán rã <span class="math inline">5</span> năm, khối lượng ban đầu
+<span class="math inline">80</span> gam; viết công thức khối lượng còn
+lại sau <span class="math inline">t</span> năm và tính sau <span
+class="math inline">10</span> năm. Tình huống 2: gửi <span
+class="math inline">50</span> triệu đồng lãi suất <span
+class="math inline">6\%</span> một năm, lãi nhập vốn hằng năm; viết công
+thức số tiền sau <span class="math inline">n</span> năm. Exit ticket 3
+câu ở Phụ lục 2 (phần Tiết 2). Bài về nhà: hoàn thành phiếu học tập câu
+4–6, học toàn bộ thuật ngữ Phụ lục 1, đọc trước Bài 21. Phương trình,
+bất phương trình mũ và lôgarit.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp viết được <span
+class="math inline">m(t)=80\cdot\left(\dfrac{1}{2}\right)^{\frac{t}{5}}</span>
+gam, <span class="math inline">m(10)=80\cdot\dfrac{1}{4}=20</span> gam;
+số tiền <span class="math inline">A(n)=50(1{,}06)^n</span> triệu đồng;
+mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu hai
+tình huống, lệnh: “Write a formula for each model.” <em>ICQs:</em> “Is
+the base greater than <span class="math inline">1</span> or between
+<span class="math inline">0</span> and <span
+class="math inline">1</span> in the decay model?” (HS: cơ số <span
+class="math inline">\dfrac{1}{2}</span> nằm giữa <span
+class="math inline">0</span> và <span class="math inline">1</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS lập công
+thức và tính theo cặp; GV hỗ trợ diễn đạt tiếng Anh và đơn vị.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt tăng trưởng ứng với cơ số lớn hơn <span
+class="math inline">1</span>, phân rã ứng với cơ số nằm giữa <span
+class="math inline">0</span> và <span class="math inline">1</span>. GV
+phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết hai tiết bằng bảng so sánh hàm số mũ
+và hàm số lôgarit.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Decay: <span
+class="math inline">m(t)=80\cdot\left(\dfrac{1}{2}\right)^{\frac{t}{5}}</span>
+grams; <span class="math inline">m(10)=20</span> grams. Compound
+interest: <span class="math inline">A(n)=50(1.06)^n</span> million
+dong.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 21 (Exponential and Logarithmic Equations and
+Inequalities) in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>exponential function</td>
+<td>/ˌekspəˈnenʃl ˈfʌŋkʃn/</td>
+<td>hàm số mũ</td>
+<td><span class="math inline">y=2^x</span> is an exponential
+function.</td>
+</tr>
+<tr>
+<td>logarithmic function</td>
+<td>/ˌlɒɡəˈrɪðmɪk ˈfʌŋkʃn/</td>
+<td>hàm số lôgarit</td>
+<td><span class="math inline">y=\log_2 x</span> is a logarithmic
+function.</td>
+</tr>
+<tr>
+<td>domain</td>
+<td>/dəˈmeɪn/</td>
+<td>tập xác định</td>
+<td>The domain is <span class="math inline">(0;+\infty)</span>.</td>
+</tr>
+<tr>
+<td>range</td>
+<td>/reɪndʒ/</td>
+<td>tập giá trị</td>
+<td>The range is <span class="math inline">\mathbb{R}</span>.</td>
+</tr>
+<tr>
+<td>increasing</td>
+<td>/ɪnˈkriːsɪŋ/</td>
+<td>đồng biến</td>
+<td>The function is increasing.</td>
+</tr>
+<tr>
+<td>decreasing</td>
+<td>/dɪˈkriːsɪŋ/</td>
+<td>nghịch biến</td>
+<td>The function is decreasing.</td>
+</tr>
+<tr>
+<td>horizontal asymptote</td>
+<td>/ˌhɒrɪˈzɒntl ˈæsɪmptəʊt/</td>
+<td>tiệm cận ngang</td>
+<td>Horizontal asymptote <span class="math inline">y=0</span>.</td>
+</tr>
+<tr>
+<td>vertical asymptote</td>
+<td>/ˈvɜːtɪkl ˈæsɪmptəʊt/</td>
+<td>tiệm cận đứng</td>
+<td>Vertical asymptote <span class="math inline">x=0</span>.</td>
+</tr>
+<tr>
+<td>inverse function</td>
+<td>/ˈɪnvɜːs ˈfʌŋkʃn/</td>
+<td>hàm ngược</td>
+<td>They are inverse functions.</td>
+</tr>
+<tr>
+<td>growth model</td>
+<td>/ɡrəʊθ ˈmɒdl/</td>
+<td>mô hình tăng trưởng</td>
+<td><span class="math inline">N(t)=500\cdot 2^t</span> is a growth
+model.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “State the domain and range.”
+(Nêu tập xác định và tập giá trị.); “Check the base before you compare.”
+(Kiểm tra cơ số trước khi so sánh.); “Set the argument greater than zero
+first.” (Đặt điều kiện biểu thức trong lôgarit dương trước.); “Give a
+reason for your answer.” (Nêu lí do cho đáp án.); “Hand in your exit
+ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 20. Hàm số mũ và hàm số lôgarit
+(Worksheet — Lesson 20. Exponential and Logarithmic Functions).</strong>
+Họ tên HS: ………… Lớp: ………… <em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý
+tiếng Việt trong ngoặc. (Instructions: questions in English, Vietnamese
+hints in brackets.)</em></p>
+<p><strong>Question 1.</strong> For <span
+class="math inline">f(x)=\left(\dfrac{1}{3}\right)^x</span>, state the
+domain, range and monotonicity. Calculate <span
+class="math inline">f(-2)</span> and <span
+class="math inline">f(0)</span>. <em>(Nêu tập xác định, tập giá trị,
+tính đơn điệu; tính giá trị.)</em></p>
+<p><strong>Question 2.</strong> Compare <span
+class="math inline">3^{\sqrt{3}}</span> and <span
+class="math inline">3^{1{,}7}</span>; compare <span
+class="math inline">\left(\dfrac{2}{3}\right)^2</span> and <span
+class="math inline">\left(\dfrac{2}{3}\right)^3</span>. <em>(So sánh,
+nêu lí do về cơ số.)</em></p>
+<p><strong>Question 3.</strong> Sketch the graphs of <span
+class="math inline">y=2^x</span> and <span class="math inline">y=\log_2
+x</span> on the same axes. Mark <span class="math inline">(0;1)</span>,
+<span class="math inline">(1;0)</span> and the line <span
+class="math inline">y=x</span>. <em>(Vẽ phác hai đồ thị trên cùng hệ
+trục.)</em></p>
+<p><strong>Question 4.</strong> Find the domain of <span
+class="math inline">y=\log_5(2x-6)</span> and of <span
+class="math inline">y=\ln(9-x^2)</span>. <em>(Tìm tập xác
+định.)</em></p>
+<p><strong>Question 5.</strong> For <span
+class="math inline">g(x)=\log_{\frac{1}{2}}x</span>, state the domain,
+range and monotonicity. Calculate <span class="math inline">g(8)</span>
+and <span class="math inline">g\left(\dfrac{1}{4}\right)</span>.
+<em>(Nêu tập xác định, tập giá trị, tính đơn điệu; tính giá
+trị.)</em></p>
+<p><strong>Question 6.</strong> A bacterial population starts with <span
+class="math inline">1000</span> cells and doubles every <span
+class="math inline">2</span> hours. Write a formula for the number after
+<span class="math inline">t</span> hours and calculate the number after
+<span class="math inline">6</span> hours. <em>(Quần thể vi khuẩn ban đầu
+<span class="math inline">1000</span> cá thể, gấp đôi sau mỗi <span
+class="math inline">2</span> giờ; viết công thức và tính sau <span
+class="math inline">6</span> giờ.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Hàm số <span
+class="math inline">y=\left(\dfrac{1}{2}\right)^x</span> là hàm số: A.
+đồng biến trên <span class="math inline">\mathbb{R}</span>; B. nghịch
+biến trên <span class="math inline">\mathbb{R}</span>; C. hằng số; D.
+chỉ xác định khi <span class="math inline">x&gt;0</span>. 2. Đồ thị hàm
+số <span class="math inline">y=3^x</span> luôn đi qua điểm: A. <span
+class="math inline">(1;0)</span>; B. <span
+class="math inline">(0;0)</span>; C. <span
+class="math inline">(0;1)</span>; D. <span
+class="math inline">(3;1)</span>. 3. Complete the sentence: “The range
+of <span class="math inline">y=2^x</span> is …………” <em>(Điền phần còn
+thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Tìm tập xác định của <span
+class="math inline">y=\log_2(x+3)</span>. 2. Đồ thị hàm số <span
+class="math inline">y=\log_3 x</span> nhận đường thẳng nào làm tiệm cận
+đứng? A. <span class="math inline">y=0</span>; B. <span
+class="math inline">x=0</span>; C. <span class="math inline">y=x</span>;
+D. <span class="math inline">x=3</span>. 3. Write in English: “Hai đồ
+thị đối xứng với nhau qua đường thẳng <span
+class="math inline">y=x</span>.” <em>(Viết câu tiếng Anh.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: Tập xác định
+<span class="math inline">\mathbb{R}</span>, tập giá trị <span
+class="math inline">(0;+\infty)</span>, nghịch biến vì <span
+class="math inline">0&lt;\dfrac{1}{3}&lt;1</span>; <span
+class="math inline">f(-2)=9</span>, <span
+class="math inline">f(0)=1</span>. - Question 2: <span
+class="math inline">\sqrt{3}\approx 1{,}732&gt;1{,}7</span> và cơ số
+<span class="math inline">3&gt;1</span> nên <span
+class="math inline">3^{\sqrt{3}}&gt;3^{1{,}7}</span>; cơ số <span
+class="math inline">\dfrac{2}{3}</span> nằm giữa <span
+class="math inline">0</span> và <span class="math inline">1</span> nên
+<span
+class="math inline">\left(\dfrac{2}{3}\right)^2&gt;\left(\dfrac{2}{3}\right)^3</span>.
+- Question 3: Đồ thị <span class="math inline">y=2^x</span> qua <span
+class="math inline">(0;1)</span>, <span
+class="math inline">(1;2)</span>, tiệm cận ngang <span
+class="math inline">y=0</span>; đồ thị <span
+class="math inline">y=\log_2 x</span> qua <span
+class="math inline">(1;0)</span>, <span
+class="math inline">(2;1)</span>, tiệm cận đứng <span
+class="math inline">x=0</span>; hai đồ thị đối xứng qua <span
+class="math inline">y=x</span>. - Question 4: <span
+class="math inline">2x-6&gt;0</span> nên <span
+class="math inline">x&gt;3</span>, tập xác định <span
+class="math inline">(3;+\infty)</span>; <span
+class="math inline">9-x^2&gt;0</span> nên <span
+class="math inline">-3&lt;x&lt;3</span>, tập xác định <span
+class="math inline">(-3;3)</span>. - Question 5: Tập xác định <span
+class="math inline">(0;+\infty)</span>, tập giá trị <span
+class="math inline">\mathbb{R}</span>, nghịch biến vì <span
+class="math inline">0&lt;\dfrac{1}{2}&lt;1</span>; <span
+class="math inline">g(8)=-3</span>, <span
+class="math inline">g\left(\dfrac{1}{4}\right)=2</span>. - Question 6:
+<span class="math inline">N(t)=1000\cdot 2^{\frac{t}{2}}</span>; sau
+<span class="math inline">6</span> giờ <span
+class="math inline">N(6)=1000\cdot 2^3=8000</span> cá thể.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-C; 3: <span
+class="math inline">(0;+\infty)</span>. Tiết 2: 1: <span
+class="math inline">x+3&gt;0</span> nên tập xác định <span
+class="math inline">(-3;+\infty)</span>; 2-B; 3: “The two graphs are
+symmetric about the line <span class="math inline">y=x</span>.”</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu phiếu học tập chấm theo ý:
+nêu đúng tập xác định, tập giá trị, chiều đơn điệu kèm lí do về cơ số,
+đồ thị qua đúng điểm đặc biệt và tiệm cận. Lỗi chính tả, phát âm tiếng
+Anh nhỏ không trừ điểm toán; chỉ ghi nhận ở cột ngôn ngữ của rubric. HS
+viết đáp án bằng tiếng Việt vẫn được điểm toán đầy đủ nếu lập luận đúng,
+phần thuật ngữ tiếng Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Nêu đúng tập xác định, tập giá trị, đơn điệu, đồ thị và tiệm cận; so
+sánh đúng chiều</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như thiếu loại đầu mút tập xác
+định</td>
+<td>Nhầm tập xác định với tập giá trị, so sánh ngược chiều, hoặc vẽ đồ
+thị cắt tiệm cận</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự vẽ đồ thị GeoGebra, thay đổi cơ số và nhận xét đúng, không chia
+sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở GeoGebra, tạo thanh
+trượt cơ số <span class="math inline">a</span> chạy từ <span
+class="math inline">0{,}2</span> đến <span class="math inline">3</span>
+tránh giá trị <span class="math inline">1</span>, vẽ <span
+class="math inline">y=a^x</span> và <span class="math inline">y=\log_a
+x</span> cùng đường thẳng <span class="math inline">y=x</span>; cho HS
+dự đoán chiều biến thiên trước khi kéo thanh trượt qua mốc <span
+class="math inline">1</span>. Chỉ GV thao tác trên máy chiếu hoặc HS
+thao tác trên thiết bị của nhà trường; không cần tài khoản, không nhập
+thông tin cá nhân. Nếu không có thiết bị, thay bằng Hình 1 và Hình 2 vẽ
+phác trên bảng.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 11, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương VI. Hàm số mũ và hàm số
+lôgarit, Bài 20. Hàm số mũ và hàm số lôgarit. - Công văn
+5512/BGDĐT-GDTrH về xây dựng kế hoạch bài dạy, Phụ lục IV. - Thông tư
+02/2025/TT-BGDĐT về khung năng lực số của người học. - Chương trình giáo
+dục phổ thông môn Toán (yêu cầu cần đạt về hàm số mũ, hàm số lôgarit, đồ
+thị và tính đơn điệu).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai20-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai20-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=11">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 11 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

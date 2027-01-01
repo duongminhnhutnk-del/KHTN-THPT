@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 18. Lũy thừa với số mũ thực — KHBD song ngữ Mức 2 Toán 11</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 11 Bài 18. Lũy thừa với số mũ thực (Powers with Real Exponents): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=11">Danh mục KHBD song ngữ</a> · Toán 11</p>
+<h1>Bài 18. Lũy thừa với số mũ thực</h1>
+<p class="en">Lesson 18. Powers with Real Exponents — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai18-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai18-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=11">← Các bài Toán 11</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 18. LŨY THỪA VỚI SỐ MŨ THỰC</strong> <em>(Lesson 18.
+Powers with Real Exponents)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+11 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 11,
+tập 2), Chương VI. Hàm số mũ và hàm số lôgarit. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — lũy thừa với số mũ
+nguyên, căn bậc <span class="math inline">n</span>, lũy thừa với số mũ
+hữu tỉ và số mũ thực, điều kiện để biểu thức có nghĩa. Tiết 2 — tính
+chất của lũy thừa với cơ số dương, rút gọn biểu thức, so sánh hai lũy
+thừa, ứng dụng lãi kép.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nêu được lũy thừa với số mũ nguyên, quy ước <span
+class="math inline">a^0=1</span> và <span
+class="math inline">a^{-n}=\dfrac{1}{a^n}</span> với <span
+class="math inline">a\ne 0</span>; • Hiểu căn bậc <span
+class="math inline">n</span> với <span class="math inline">n</span>
+chẵn, <span class="math inline">n</span> lẻ; <span
+class="math inline">\sqrt[n]{a^n}=|a|</span> khi <span
+class="math inline">n</span> chẵn và bằng <span
+class="math inline">a</span> khi <span class="math inline">n</span> lẻ;
+• Định nghĩa lũy thừa với số mũ hữu tỉ <span
+class="math inline">a^{\frac{m}{n}}=\sqrt[n]{a^m}</span> và lũy thừa với
+số mũ thực <span class="math inline">a^{\alpha}</span> với cơ số dương
+<span class="math inline">a&gt;0</span>; phân biệt điều kiện <span
+class="math inline">A\ge 0</span> của căn bậc chẵn với <span
+class="math inline">A&gt;0</span> của lũy thừa số mũ không nguyên; • Vận
+dụng các tính chất <span
+class="math inline">a^{\alpha}a^{\beta}=a^{\alpha+\beta}</span>, <span
+class="math inline">\dfrac{a^{\alpha}}{a^{\beta}}=a^{\alpha-\beta}</span>,
+<span class="math inline">(a^{\alpha})^{\beta}=a^{\alpha\beta}</span>,
+<span class="math inline">(ab)^{\alpha}=a^{\alpha}b^{\alpha}</span> để
+tính và rút gọn; • So sánh hai lũy thừa cùng cơ số, cùng số mũ, chú ý
+chiều bất đẳng thức khi <span class="math inline">0&lt;a&lt;1</span>;
+vận dụng công thức lãi kép <span
+class="math inline">P(1+r)^n</span>.</td>
+<td>• State integer powers, <span class="math inline">a^0=1</span> and
+<span class="math inline">a^{-n}=\dfrac{1}{a^n}</span> for <span
+class="math inline">a\ne 0</span>; • Understand <span
+class="math inline">n</span>-th roots for even and odd <span
+class="math inline">n</span>; <span
+class="math inline">\sqrt[n]{a^n}=|a|</span> for even <span
+class="math inline">n</span> and <span class="math inline">a</span> for
+odd <span class="math inline">n</span>; • Define rational powers <span
+class="math inline">a^{\frac{m}{n}}=\sqrt[n]{a^m}</span> and real powers
+<span class="math inline">a^{\alpha}</span> for a positive base <span
+class="math inline">a&gt;0</span>; distinguish <span
+class="math inline">A\ge 0</span> for even roots from <span
+class="math inline">A&gt;0</span> for non-integer powers; • Use the
+power laws to calculate and simplify; • Compare powers with the same
+base or the same exponent, watching the direction when <span
+class="math inline">0&lt;a&lt;1</span>; apply compound interest <span
+class="math inline">P(1+r)^n</span>.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: lập luận về điều kiện của cơ số trước
+khi biến đổi; phân biệt <span class="math inline">\sqrt[3]{-8}=-2</span>
+với lũy thừa số mũ hữu tỉ của cơ số âm không xét trong bài; • Mô hình
+hóa toán học: mô hình lãi kép và tăng trưởng theo cấp số nhân bằng lũy
+thừa <span class="math inline">P(1+r)^n</span>; • Giải quyết vấn đề toán
+học: đưa cơ số về lũy thừa của số nhỏ hơn, gộp số mũ, đưa hai lũy thừa
+về cùng cơ số hoặc cùng số mũ để so sánh; • Giao tiếp toán học: trình
+bày bằng tiếng Việt kèm mẫu câu “The base must be positive because…”; •
+Sử dụng công cụ, phương tiện học toán: dùng máy tính cầm tay kiểm tra
+giá trị gần đúng của <span class="math inline">2^{\sqrt{2}}</span> và
+đối chiếu với kết quả biến đổi chính xác.</td>
+<td>• Mathematical thinking and reasoning: check the base condition
+before transforming; distinguish <span
+class="math inline">\sqrt[3]{-8}=-2</span> from rational powers of a
+negative base, which are not considered here; • Mathematical modelling:
+model compound interest and exponential growth with <span
+class="math inline">P(1+r)^n</span>; • Problem solving: rewrite bases as
+powers of a smaller number, combine exponents, reduce to the same base
+or exponent; • Mathematical communication: explain in Vietnamese with
+English sentence frames; • Using mathematical tools: check approximate
+values such as <span class="math inline">2^{\sqrt{2}}</span> with a
+calculator.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự
+kiểm tra bằng exit ticket; • Giao tiếp và hợp tác: thảo luận theo cặp,
+phân công người đọc đề tiếng Anh, người biến đổi, người kiểm tra điều
+kiện; • Giải quyết vấn đề và sáng tạo: tự đặt một biểu thức lũy thừa rút
+gọn được thành số nguyên.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term
+cards, check learning with the exit ticket; • Communication and
+collaboration: work in pairs with clear roles — reader, transformer,
+checker; • Problem solving and creativity: create your own power
+expression simplifying to an integer.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi rõ điều kiện cơ số, không bỏ qua dấu giá trị tuyệt
+đối khi khai căn bậc chẵn; • Trách nhiệm: hoàn thành phiếu học tập, nộp
+exit ticket đúng thời gian; • Chăm chỉ: luyện đọc thuật ngữ và mẫu câu
+tiếng Anh trong giờ và ở nhà.</td>
+<td>• Honesty: state base conditions clearly; do not drop the absolute
+value for even roots; • Responsibility: finish the worksheet and hand in
+the exit ticket on time; • Diligence: practise the English terms and
+sentence frames in class and at home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: power, base, exponent,
+integer exponent, rational exponent, real exponent, <span
+class="math inline">n</span>-th root, square root, cube root, compound
+interest. Mẫu câu: “The base must be positive.”; “Rewrite the root as a
+power.”; “Since the base is greater than <span
+class="math inline">1</span>, the larger exponent gives the larger
+power.”</td>
+<td>Students read, write and use 10 key terms: power, base, exponent,
+integer exponent, rational exponent, real exponent, <span
+class="math inline">n</span>-th root, square root, cube root, compound
+interest, and use the sentence frames listed in the Vietnamese
+column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng máy tính cầm tay hoặc bảng
+tính chiếu sẵn tính <span class="math inline">2^{\sqrt{2}}</span>, <span
+class="math inline">(1{,}06)^{10}</span> và đối chiếu với ước lượng bằng
+tay; • Giao tiếp và hợp tác trong môi trường số: chia sẻ ảnh chụp bài
+làm qua kênh lớp học nếu nhà trường tổ chức; không đăng thông tin cá
+nhân; • An toàn: không chia sẻ họ tên đầy đủ, số điện thoại, địa chỉ,
+ảnh cá nhân lên các trang công cộng. GV không thu thập dữ liệu cá nhân
+của HS; HS làm bài trên giấy vẫn đạt mục tiêu toán và ngôn ngữ, phần
+năng lực số ghi “chưa quan sát được”.</td>
+<td>• Information and data literacy: use a calculator or a projected
+spreadsheet for <span class="math inline">2^{\sqrt{2}}</span> and <span
+class="math inline">(1.06)^{10}</span>, and compare with hand estimates;
+• Digital communication and collaboration: share work only through the
+class channel, with no personal information; • Safety: do not share full
+names, phone numbers, addresses or personal photos on public sites. No
+personal data is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 11 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, bảng tính chất lũy thừa, ví dụ và đáp án ngắn
+bằng tiếng Anh; phiếu học tập song ngữ in sẵn (Phụ lục 2) và exit
+ticket; máy chiếu, máy tính, máy tính cầm tay dự phòng; đồng hồ bấm giờ
+hiển thị trên màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), máy tính cầm tay, phiếu học tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> GV chiếu bảng tính
+tính dãy <span class="math inline">2^{1{,}4}</span>, <span
+class="math inline">2^{1{,}41}</span>, <span
+class="math inline">2^{1{,}414}</span>, <span
+class="math inline">2^{1{,}4142}</span> tiến tới <span
+class="math inline">2^{\sqrt{2}}\approx 2{,}665</span> để HS cảm nhận
+lũy thừa số mũ vô tỉ là giới hạn của lũy thừa số mũ hữu tỉ; HS dự đoán
+trước khi hiện kết quả. HS không cần tài khoản cá nhân, không đăng nhập
+trang lạ, không gửi dữ liệu cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV viết bảng tính chất và ví dụ lên bảng theo đúng
+cột phải của các bảng tổ chức thực hiện; giá trị gần đúng tính bằng máy
+tính cầm tay; phiếu học tập và exit ticket vẫn dùng bản giấy.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận tiếng
+Việt, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng Anh
+nhỏ không làm mất điểm toán; điều quan trọng là kiểm tra điều kiện cơ số
+và biến đổi đúng số mũ.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Từ <span class="math inline">2^3</span>, <span
+class="math inline">\sqrt{9}</span> đến <span
+class="math inline">2^{\frac{1}{2}}</span>, <span
+class="math inline">2^{\sqrt{2}}</span>: dự đoán</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Số mũ nguyên, căn bậc <span class="math inline">n</span>; 2B. Số
+mũ hữu tỉ, số mũ thực và điều kiện có nghĩa</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tính lũy thừa, đổi căn thành lũy thừa, tìm điều kiện</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Gấp giấy và lũy thừa cơ số <span class="math inline">2</span>, exit
+ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn điều kiện cơ số; tính nhanh <span
+class="math inline">8^{\frac{2}{3}}</span></td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Tính chất lũy thừa cơ số dương, rút gọn; 2B. So sánh hai lũy
+thừa</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Rút gọn, so sánh, sắp xếp</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Lãi kép, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3
+id="tiết-1-period-1-số-mũ-nguyên-căn-bậc-n-số-mũ-hữu-tỉ-và-số-mũ-thực">TIẾT
+1 (Period 1): Số mũ nguyên — căn bậc <span class="math inline">n</span>
+— số mũ hữu tỉ và số mũ thực</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nối lại kiến thức lũy thừa số mũ
+nguyên và căn bậc hai, bước đầu đặt câu hỏi về số mũ phân số và số mũ vô
+tỉ.</p>
+<p><strong>b) Nội dung:</strong> Bốn biểu thức chiếu trên màn hình:
+<span class="math inline">2^3</span>, <span
+class="math inline">2^{-2}</span>, <span
+class="math inline">\sqrt{9}</span>, <span
+class="math inline">2^{\frac{1}{2}}</span>, <span
+class="math inline">2^{\sqrt{2}}</span>. Câu hỏi: biểu thức nào đã biết
+tính? <span class="math inline">2^{\frac{1}{2}}</span> nên bằng số nào
+để quy tắc nhân lũy thừa vẫn đúng?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính được <span
+class="math inline">2^3=8</span>, <span
+class="math inline">2^{-2}=\dfrac{1}{4}</span>, <span
+class="math inline">\sqrt{9}=3</span> và dự đoán <span
+class="math inline">2^{\frac{1}{2}}=\sqrt{2}</span> vì <span
+class="math inline">\left(2^{\frac{1}{2}}\right)^2</span> phải bằng
+<span class="math inline">2</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu các
+biểu thức, lệnh tiếng Anh: “Which expressions can you already
+calculate?” <em>ICQs:</em> “Do you calculate all of them or only the
+ones you know?” (HS: tính những biểu thức đã biết, dự đoán biểu thức còn
+lại.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp; GV gợi ý song ngữ: “What number squared gives <span
+class="math inline">2</span>?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét. GV chốt ý tưởng mở rộng số mũ từ nguyên sang hữu tỉ
+rồi sang thực, giữ nguyên các quy tắc quen thuộc.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài và thuật ngữ exponent, base, dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> power /ˈpaʊə(r)/ — lũy thừa; base
+/beɪs/ — cơ số; exponent /ɪkˈspəʊnənt/ — số mũ.</p>
+<p><strong>Warm-up:</strong> <span class="math inline">2^3=8</span>,
+<span class="math inline">2^{-2}=\dfrac{1}{4}</span>, <span
+class="math inline">\sqrt{9}=3</span>. What should <span
+class="math inline">2^{\frac{1}{2}}</span> be? What about <span
+class="math inline">2^{\sqrt{2}}</span>?</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được lũy thừa số mũ nguyên, căn
+bậc <span class="math inline">n</span> với <span
+class="math inline">n</span> chẵn và <span class="math inline">n</span>
+lẻ, định nghĩa lũy thừa số mũ hữu tỉ và số mũ thực với cơ số dương; phân
+biệt điều kiện có nghĩa của căn bậc chẵn và lũy thừa số mũ không
+nguyên.</p>
+<p><strong>b) Nội dung:</strong> 2A. <span
+class="math inline">a^n</span> là tích <span
+class="math inline">n</span> thừa số <span class="math inline">a</span>;
+<span class="math inline">a^0=1</span>, <span
+class="math inline">a^{-n}=\dfrac{1}{a^n}</span> với <span
+class="math inline">a\ne 0</span>; căn bậc <span
+class="math inline">n</span>: <span class="math inline">n</span> lẻ mọi
+số thực có một căn bậc <span class="math inline">n</span> cùng dấu,
+chẳng hạn <span class="math inline">\sqrt[3]{-8}=-2</span>; <span
+class="math inline">n</span> chẵn số âm không có căn thực, <span
+class="math inline">\sqrt[4]{16}=2</span>, <span
+class="math inline">\sqrt[n]{a^n}=|a|</span>. 2B. Với <span
+class="math inline">a&gt;0</span>: <span
+class="math inline">a^{\frac{m}{n}}=\sqrt[n]{a^m}</span>, chẳng hạn
+<span class="math inline">8^{\frac{2}{3}}=4</span>; lũy thừa số mũ thực
+<span class="math inline">a^{\alpha}</span> với <span
+class="math inline">a&gt;0</span> định nghĩa bằng giới hạn, luôn dương;
+điều kiện: <span class="math inline">\sqrt{x-2}</span> có nghĩa khi
+<span class="math inline">x\ge 2</span> nhưng <span
+class="math inline">(x-2)^{\sqrt{3}}</span> có nghĩa khi <span
+class="math inline">x&gt;2</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa song ngữ vào vở; tính
+đúng <span class="math inline">8^{\frac{2}{3}}=4</span>, <span
+class="math inline">\sqrt[3]{-8}=-2</span>; kết luận đúng điều kiện của
+<span class="math inline">\sqrt{x-2}</span> và <span
+class="math inline">(x-2)^{\sqrt{3}}</span> khác nhau ở dấu bằng.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ
+cặp: “Calculate <span class="math inline">\sqrt[3]{-8}</span> and <span
+class="math inline">\sqrt{(-5)^2}</span>.” <em>ICQs:</em> “Is <span
+class="math inline">\sqrt{(-5)^2}</span> equal to <span
+class="math inline">-5</span> or <span class="math inline">5</span>?”
+(HS: bằng <span class="math inline">5</span> vì căn bậc chẵn không
+âm.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, GV chốt <span class="math inline">\sqrt[n]{a^n}=|a|</span>
+khi <span class="math inline">n</span> chẵn. Sau đó GV giảng 2B trong 5
+phút: HS tính <span
+class="math inline">8^{\frac{2}{3}}=(\sqrt[3]{8})^2=4</span>, xét điều
+kiện của <span class="math inline">\sqrt{x-2}</span> và <span
+class="math inline">(x-2)^{\sqrt{3}}</span>; GV chiếu dãy <span
+class="math inline">2^{1{,}4}</span>, <span
+class="math inline">2^{1{,}41}</span>, <span
+class="math inline">2^{1{,}414}</span> tiến tới <span
+class="math inline">2^{\sqrt{2}}</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why must the base be
+positive?” GV chốt lỗi thường gặp: viết <span
+class="math inline">(-8)^{\frac{1}{3}}=-2</span> theo quy ước lũy thừa
+số mũ hữu tỉ là không đúng, điều đúng là <span
+class="math inline">\sqrt[3]{-8}=-2</span>; nhầm điều kiện <span
+class="math inline">x\ge 2</span> với <span
+class="math inline">x&gt;2</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+định nghĩa và bảng điều kiện; HS đọc đồng thanh thuật ngữ rational
+exponent, real exponent và mẫu câu “The base must be positive.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> <span
+class="math inline">n</span>-th root — căn bậc <span
+class="math inline">n</span>; square root — căn bậc hai; cube root — căn
+bậc ba; rational exponent — số mũ hữu tỉ; real exponent — số mũ
+thực.</p>
+<p><strong>Integer exponents:</strong> <span
+class="math inline">a^0=1</span>, <span
+class="math inline">a^{-n}=\dfrac{1}{a^n}</span> (<span
+class="math inline">a\ne 0</span>). <span
+class="math inline">\sqrt[3]{-8}=-2</span>; <span
+class="math inline">\sqrt{(-5)^2}=|-5|=5</span>.</p>
+<p><strong>Rational and real exponents:</strong> For <span
+class="math inline">a&gt;0</span>, <span
+class="math inline">a^{\frac{m}{n}}=\sqrt[n]{a^m}</span>; <span
+class="math inline">a^{\alpha}&gt;0</span> for every real <span
+class="math inline">\alpha</span>. Example: <span
+class="math inline">8^{\frac{2}{3}}=4</span>.</p>
+<p><strong>Conditions:</strong> <span
+class="math inline">\sqrt{x-2}</span> needs <span
+class="math inline">x\ge 2</span>; <span
+class="math inline">(x-2)^{\sqrt{3}}</span> needs <span
+class="math inline">x&gt;2</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính lũy thừa số mũ nguyên và hữu
+tỉ, đổi căn thành lũy thừa và tìm điều kiện để biểu thức có nghĩa.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: tính <span
+class="math inline">16^{\frac{3}{4}}</span>, <span
+class="math inline">\left(\dfrac{1}{9}\right)^{-\frac{3}{2}}</span>,
+<span class="math inline">5^0</span>, <span
+class="math inline">(-3)^{-2}</span>. Bài 2: với <span
+class="math inline">a&gt;0</span>, viết <span
+class="math inline">\sqrt[4]{a^3}</span> dưới dạng lũy thừa; tìm điều
+kiện để <span
+class="math inline">B=(x+1)^{\frac{1}{2}}+\sqrt{x+1}</span> có nghĩa.
+Câu mở rộng cho cặp nhanh: biểu thức <span
+class="math inline">\sqrt[3]{x-1}</span> có nghĩa với những <span
+class="math inline">x</span> nào?</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: <span
+class="math inline">16^{\frac{3}{4}}=8</span>; <span
+class="math inline">\left(\dfrac{1}{9}\right)^{-\frac{3}{2}}=27</span>;
+<span class="math inline">5^0=1</span>; <span
+class="math inline">(-3)^{-2}=\dfrac{1}{9}</span>; <span
+class="math inline">\sqrt[4]{a^3}=a^{\frac{3}{4}}</span>; <span
+class="math inline">B</span> có nghĩa khi <span
+class="math inline">x&gt;-1</span>; câu mở rộng: mọi <span
+class="math inline">x</span> thực vì căn bậc lẻ.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao hai
+bài, lệnh: “Check the base condition before you calculate.”
+<em>ICQs:</em> “What do you check first?” (HS: điều kiện của cơ số và
+biểu thức dưới căn.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc <span class="math inline">16=2^4</span>, <span
+class="math inline">\dfrac{1}{9}=3^{-2}</span>, điều kiện của hai số
+hạng trong <span class="math inline">B</span> phải lấy giao. Cặp xong
+sớm làm câu mở rộng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Đại diện hai
+cặp trình bày; lớp đối chiếu đáp án trên slide, sửa lỗi điều kiện nếu
+có.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+bảng điều kiện: số mũ nguyên âm cần cơ số khác <span
+class="math inline">0</span>; căn bậc chẵn cần biểu thức không âm; lũy
+thừa số mũ không nguyên cần cơ số dương.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">16^{\frac{3}{4}}=8</span>; <span
+class="math inline">\left(\dfrac{1}{9}\right)^{-\frac{3}{2}}=27</span>;
+<span class="math inline">5^0=1</span>; <span
+class="math inline">(-3)^{-2}=\dfrac{1}{9}</span>.</p></li>
+<li><p><span class="math inline">\sqrt[4]{a^3}=a^{\frac{3}{4}}</span>
+(<span class="math inline">a&gt;0</span>). <span
+class="math inline">B=(x+1)^{\frac{1}{2}}+\sqrt{x+1}</span> is defined
+for <span class="math inline">x&gt;-1</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> <span
+class="math inline">\sqrt[3]{x-1}</span> is defined for every real <span
+class="math inline">x</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS thấy lũy thừa cơ số <span
+class="math inline">2</span> trong một tình huống gấp giấy; hoàn thành
+exit ticket Tiết 1; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: một tờ giấy dày <span
+class="math inline">0{,}1</span> mm, mỗi lần gấp đôi độ dày nhân với
+<span class="math inline">2</span>. Sau <span
+class="math inline">10</span> lần gấp, độ dày là <span
+class="math inline">0{,}1\cdot 2^{10}</span> mm. Tính giá trị và đổi ra
+mét. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 1). Bài về nhà: làm các
+câu 1–3 của phiếu học tập; học 6 thuật ngữ đầu trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính được <span
+class="math inline">0{,}1\cdot 1024=102{,}4</span> mm, tức là khoảng
+<span class="math inline">0{,}1</span> m; mỗi HS nộp exit ticket và ghi
+bài về nhà.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống gấp giấy, lệnh: “Calculate the thickness after <span
+class="math inline">10</span> folds.” <em>ICQs:</em> “Do you add or
+multiply by <span class="math inline">2</span> each time?” (HS: nhân với
+<span class="math inline">2</span> mỗi lần gấp.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS tính theo
+cặp, đổi đơn vị; GV nhắc <span
+class="math inline">2^{10}=1024</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; lớp nhận xét tính bất ngờ của tăng trưởng lũy thừa. GV phát exit
+ticket, HS làm cá nhân trong thời gian còn lại của bước này và đầu bước
+4 theo hướng dẫn của GV.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học tính chất và so sánh lũy
+thừa.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> A sheet of paper is <span
+class="math inline">0.1</span> mm thick. After <span
+class="math inline">10</span> folds, the thickness is <span
+class="math inline">0.1\cdot 2^{10}=102.4</span> mm, about <span
+class="math inline">0.1</span> m.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-tính-chất-rút-gọn-so-sánh-lãi-kép">TIẾT 2
+(Period 2): Tính chất — rút gọn — so sánh — lãi kép</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn điều kiện cơ số dương và cách
+tính lũy thừa số mũ hữu tỉ.</p>
+<p><strong>b) Nội dung:</strong> Tính nhanh <span
+class="math inline">8^{\frac{2}{3}}</span> và xét biểu thức <span
+class="math inline">(x-3)^{\frac{1}{2}}</span> có nghĩa khi nào. Câu
+hỏi: vì sao không viết <span
+class="math inline">(-8)^{\frac{1}{3}}=-2</span> trong bài này?</p>
+<p><strong>c) Sản phẩm:</strong> HS tính được <span
+class="math inline">8^{\frac{2}{3}}=4</span>; điều kiện <span
+class="math inline">x&gt;3</span>; nêu được lũy thừa số mũ không nguyên
+chỉ xét cơ số dương, còn <span
+class="math inline">\sqrt[3]{-8}=-2</span> là căn bậc ba.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu ba
+yêu cầu, lệnh: “Calculate, then state the condition.” <em>ICQs:</em> “Is
+the condition <span class="math inline">x\ge 3</span> or <span
+class="math inline">x&gt;3</span>?” (HS: <span
+class="math inline">x&gt;3</span> vì là lũy thừa số mũ không
+nguyên.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp; GV gợi ý: “What is the cube root of <span
+class="math inline">8</span>?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo; lớp biểu quyết nhanh về điều kiện.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn dắt:
+với cơ số dương, mọi quy tắc lũy thừa quen thuộc vẫn đúng cho số mũ
+thực.</p>
+</div>
+<div>
+<p><strong>Quick review:</strong> <span
+class="math inline">8^{\frac{2}{3}}=(\sqrt[3]{8})^2=4</span>. <span
+class="math inline">(x-3)^{\frac{1}{2}}</span> is defined for <span
+class="math inline">x&gt;3</span>. Non-integer powers need a positive
+base.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng các tính chất của lũy thừa
+với cơ số dương để tính và rút gọn; so sánh hai lũy thừa cùng cơ số,
+cùng số mũ và xử lí đúng trường hợp cơ số nhỏ hơn <span
+class="math inline">1</span>.</p>
+<p><strong>b) Nội dung:</strong> 2A. Bảng tính chất với <span
+class="math inline">a&gt;0</span>, <span
+class="math inline">b&gt;0</span>: nhân, chia cùng cơ số; lũy thừa của
+lũy thừa; lũy thừa của tích, thương; số mũ âm và số mũ <span
+class="math inline">0</span>. Ví dụ: <span
+class="math inline">A=9^{\frac{3}{2}}+\left(\dfrac{1}{27}\right)^{-\frac{2}{3}}-5^0=27+9-1=35</span>;
+<span class="math inline">2^{\sqrt{3}}\cdot 2^{2-\sqrt{3}}=2^2=4</span>.
+2B. So sánh cùng cơ số: <span class="math inline">a&gt;1</span> số mũ
+lớn hơn cho lũy thừa lớn hơn; <span
+class="math inline">0&lt;a&lt;1</span> chiều đảo lại, chẳng hạn <span
+class="math inline">\left(\dfrac{1}{2}\right)^3&lt;\left(\dfrac{1}{2}\right)^2</span>;
+cùng số mũ dương cơ số lớn hơn cho lũy thừa lớn hơn. Ví dụ so sánh <span
+class="math inline">2^{\sqrt{2}}</span> và <span
+class="math inline">2^{1{,}4}</span>: <span
+class="math inline">\sqrt{2}\approx 1{,}414&gt;1{,}4</span> và cơ số
+<span class="math inline">2&gt;1</span> nên <span
+class="math inline">2^{\sqrt{2}}&gt;2^{1{,}4}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi bảng tính chất song ngữ; tính
+đúng <span class="math inline">A=35</span> và tích lũy thừa số mũ vô tỉ
+bằng <span class="math inline">4</span>; so sánh đúng hai ví dụ 2B kèm
+lí do về cơ số.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giới
+thiệu bảng tính chất, đọc mẫu “Same base: add the exponents”; giao nhiệm
+vụ cặp tính <span class="math inline">A</span> và <span
+class="math inline">2^{\sqrt{3}}\cdot 2^{2-\sqrt{3}}</span>.
+<em>ICQs:</em> “Do you add the exponents when you add two powers?” (HS:
+không, chỉ cộng số mũ khi nhân hai lũy thừa cùng cơ số.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút: <span class="math inline">9^{\frac{3}{2}}=27</span>, <span
+class="math inline">\left(\dfrac{1}{27}\right)^{-\frac{2}{3}}=9</span>,
+<span class="math inline">A=35</span>; số mũ vô tỉ triệt tiêu cho kết
+quả <span class="math inline">4</span>. Sau đó GV giảng 2B trong 5 phút,
+HS so sánh <span class="math inline">2^{\sqrt{2}}</span> với <span
+class="math inline">2^{1{,}4}</span> và <span
+class="math inline">\left(\dfrac{1}{2}\right)^3</span> với <span
+class="math inline">\left(\dfrac{1}{2}\right)^2</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: cộng số mũ khi cộng
+hai lũy thừa; quên đảo chiều bất đẳng thức khi cơ số nhỏ hơn <span
+class="math inline">1</span>; tính gần đúng <span
+class="math inline">\sqrt{3}</span> thay vì gộp số mũ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+bảng tính chất và quy tắc so sánh; HS đọc mẫu câu “Since the base is
+greater than <span class="math inline">1</span>, the larger exponent
+gives the larger power.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> power laws — các tính chất của lũy
+thừa; simplify /ˈsɪmplɪfaɪ/ — rút gọn; compare /kəmˈpeə(r)/ — so
+sánh.</p>
+<p><strong>Power laws (<span class="math inline">a&gt;0</span>, <span
+class="math inline">b&gt;0</span>):</strong> <span
+class="math inline">a^{\alpha}a^{\beta}=a^{\alpha+\beta}</span>; <span
+class="math inline">\dfrac{a^{\alpha}}{a^{\beta}}=a^{\alpha-\beta}</span>;
+<span class="math inline">(a^{\alpha})^{\beta}=a^{\alpha\beta}</span>;
+<span class="math inline">(ab)^{\alpha}=a^{\alpha}b^{\alpha}</span>;
+<span class="math inline">a^{-\alpha}=\dfrac{1}{a^{\alpha}}</span>;
+<span class="math inline">a^0=1</span>.</p>
+<p><strong>Examples:</strong> <span
+class="math inline">9^{\frac{3}{2}}+\left(\dfrac{1}{27}\right)^{-\frac{2}{3}}-5^0=35</span>;
+<span class="math inline">2^{\sqrt{3}}\cdot 2^{2-\sqrt{3}}=4</span>.</p>
+<p><strong>Comparing:</strong> If <span
+class="math inline">a&gt;1</span>, larger exponent, larger power. If
+<span class="math inline">0&lt;a&lt;1</span>, larger exponent, smaller
+power.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS rút gọn biểu thức chứa lũy thừa và
+căn, so sánh các lũy thừa bằng cách đưa về cùng cơ số.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: cho <span
+class="math inline">a&gt;0</span>, rút gọn <span
+class="math inline">C=\dfrac{a^{\frac{7}{6}}\cdot\sqrt{a}}{a^{\frac{2}{3}}}</span>.
+Bài 2: so sánh <span class="math inline">3^{\frac{1}{2}}</span> và <span
+class="math inline">3^{\frac{1}{3}}</span>; so sánh <span
+class="math inline">\left(\dfrac{1}{3}\right)^{-2}</span> và <span
+class="math inline">\left(\dfrac{1}{3}\right)^{-1}</span>. Bài 3: sắp
+xếp tăng dần <span class="math inline">2^{\frac{3}{2}}</span>, <span
+class="math inline">4^{\frac{1}{2}}</span>, <span
+class="math inline">8^{\frac{1}{3}}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp: <span
+class="math inline">C=a^{\frac{7}{6}+\frac{1}{2}-\frac{2}{3}}=a</span>;
+<span class="math inline">3^{\frac{1}{2}}&gt;3^{\frac{1}{3}}</span> vì
+cơ số <span class="math inline">3&gt;1</span> và <span
+class="math inline">\dfrac{1}{2}&gt;\dfrac{1}{3}</span>; <span
+class="math inline">\left(\dfrac{1}{3}\right)^{-2}=9&gt;3=\left(\dfrac{1}{3}\right)^{-1}</span>;
+<span class="math inline">8^{\frac{1}{3}}=2</span>, <span
+class="math inline">4^{\frac{1}{2}}=2</span>, <span
+class="math inline">2^{\frac{3}{2}}=2\sqrt{2}\approx 2{,}83</span>, thứ
+tự tăng dần là <span
+class="math inline">8^{\frac{1}{3}}=4^{\frac{1}{2}}&lt;2^{\frac{3}{2}}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh: “Rewrite every root as a power first.” <em>ICQs:</em> “What
+do you rewrite first in Question 1?” (HS: <span
+class="math inline">\sqrt{a}=a^{\frac{1}{2}}</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc kiểm tra cơ số trước khi kết luận chiều so sánh, và hai số
+ở Bài 3 bằng nhau nên thứ tự có dấu bằng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày lần lượt; lớp đối chiếu đáp án slide, đặc biệt trường hợp hai lũy
+thừa bằng nhau.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình rút gọn và so sánh; nhắc không cộng số mũ khi cộng hai lũy
+thừa.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span
+class="math inline">C=a^{\frac{7}{6}+\frac{1}{2}-\frac{2}{3}}=a</span>
+(<span class="math inline">a&gt;0</span>).</p></li>
+<li><p><span
+class="math inline">3^{\frac{1}{2}}&gt;3^{\frac{1}{3}}</span>; <span
+class="math inline">\left(\dfrac{1}{3}\right)^{-2}=9&gt;3=\left(\dfrac{1}{3}\right)^{-1}</span>.</p></li>
+<li><p><span class="math inline">8^{\frac{1}{3}}=2</span>, <span
+class="math inline">4^{\frac{1}{2}}=2</span>, <span
+class="math inline">2^{\frac{3}{2}}=2\sqrt{2}</span>; increasing order:
+<span
+class="math inline">8^{\frac{1}{3}}=4^{\frac{1}{2}}&lt;2^{\frac{3}{2}}</span>.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng lũy thừa vào lãi kép; tự
+đánh giá qua exit ticket Tiết 2; nhận bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: gửi <span
+class="math inline">100</span> triệu đồng với lãi suất <span
+class="math inline">6\%</span> một năm, lãi nhập vốn hằng năm. Số tiền
+sau <span class="math inline">3</span> năm là <span
+class="math inline">100(1{,}06)^3</span> triệu đồng; tính giá trị làm
+tròn đến hai chữ số thập phân và giải thích vì sao không tính theo lãi
+đơn <span class="math inline">100(1+3\cdot 0{,}06)</span>. Exit ticket 3
+câu ở Phụ lục 2 (phần Tiết 2). Bài về nhà: hoàn thành phiếu học tập câu
+4–6, học toàn bộ thuật ngữ Phụ lục 1, đọc trước Bài 19. Lôgarit.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính được <span
+class="math inline">100(1{,}06)^3\approx 119{,}10</span> triệu đồng, lớn
+hơn <span class="math inline">118</span> triệu đồng của lãi đơn vì lãi
+năm trước cũng sinh lãi; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Use the compound interest formula <span
+class="math inline">P(1+r)^n</span>.” <em>ICQs:</em> “What are <span
+class="math inline">P</span>, <span class="math inline">r</span> and
+<span class="math inline">n</span> here?” (HS: <span
+class="math inline">P=100</span>, <span
+class="math inline">r=0{,}06</span>, <span
+class="math inline">n=3</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS tính theo
+cặp bằng máy tính cầm tay, so sánh với lãi đơn; GV hỗ trợ diễn đạt tiếng
+Anh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt mô hình lãi kép. GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết hai tiết bằng sơ đồ: integer —
+rational — real exponents, positive base, power laws.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Compound interest: <span
+class="math inline">100(1.06)^3\approx 119.10</span> million dong after
+<span class="math inline">3</span> years, more than simple interest
+<span class="math inline">118</span> million dong.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 19 (Logarithms) in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>power</td>
+<td>/ˈpaʊə(r)/</td>
+<td>lũy thừa</td>
+<td><span class="math inline">2^3</span> is a power.</td>
+</tr>
+<tr>
+<td>base</td>
+<td>/beɪs/</td>
+<td>cơ số</td>
+<td>In <span class="math inline">2^3</span>, the base is <span
+class="math inline">2</span>.</td>
+</tr>
+<tr>
+<td>exponent</td>
+<td>/ɪkˈspəʊnənt/</td>
+<td>số mũ</td>
+<td>In <span class="math inline">2^3</span>, the exponent is <span
+class="math inline">3</span>.</td>
+</tr>
+<tr>
+<td>integer exponent</td>
+<td>/ˈɪntɪdʒə(r) ɪkˈspəʊnənt/</td>
+<td>số mũ nguyên</td>
+<td><span class="math inline">2^{-2}</span> has an integer
+exponent.</td>
+</tr>
+<tr>
+<td>rational exponent</td>
+<td>/ˈræʃnəl ɪkˈspəʊnənt/</td>
+<td>số mũ hữu tỉ</td>
+<td><span class="math inline">8^{\frac{2}{3}}</span> has a rational
+exponent.</td>
+</tr>
+<tr>
+<td>real exponent</td>
+<td>/rɪəl ɪkˈspəʊnənt/</td>
+<td>số mũ thực</td>
+<td><span class="math inline">2^{\sqrt{2}}</span> has a real
+exponent.</td>
+</tr>
+<tr>
+<td><span class="math inline">n</span>-th root</td>
+<td>/enθ ruːt/</td>
+<td>căn bậc <span class="math inline">n</span></td>
+<td><span class="math inline">\sqrt[3]{8}</span> is a cube root.</td>
+</tr>
+<tr>
+<td>square root</td>
+<td>/skweə ruːt/</td>
+<td>căn bậc hai</td>
+<td><span class="math inline">\sqrt{9}=3</span>.</td>
+</tr>
+<tr>
+<td>cube root</td>
+<td>/kjuːb ruːt/</td>
+<td>căn bậc ba</td>
+<td><span class="math inline">\sqrt[3]{-8}=-2</span>.</td>
+</tr>
+<tr>
+<td>compound interest</td>
+<td>/ˈkɒmpaʊnd ˈɪntrəst/</td>
+<td>lãi kép</td>
+<td>Use <span class="math inline">P(1+r)^n</span> for compound
+interest.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Check the base condition first.”
+(Kiểm tra điều kiện cơ số trước.); “Rewrite the root as a power.” (Viết
+căn thành lũy thừa.); “Same base: add the exponents.” (Cùng cơ số: cộng
+các số mũ.); “Give a reason for your answer.” (Nêu lí do cho đáp án.);
+“Hand in your exit ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 18. Lũy thừa với số mũ thực (Worksheet —
+Lesson 18. Powers with Real Exponents).</strong> Họ tên HS: ………… Lớp:
+………… <em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc.
+(Instructions: questions in English, Vietnamese hints in
+brackets.)</em></p>
+<p><strong>Question 1.</strong> Calculate: a) <span
+class="math inline">27^{\frac{2}{3}}</span>; b) <span
+class="math inline">\left(\dfrac{1}{16}\right)^{-\frac{1}{2}}</span>; c)
+<span class="math inline">7^0</span>; d) <span
+class="math inline">\sqrt[3]{-27}</span>. <em>(Tính giá trị.)</em></p>
+<p><strong>Question 2.</strong> For <span
+class="math inline">a&gt;0</span>, write <span
+class="math inline">\sqrt[5]{a^2}</span> as a power. Find the condition
+for <span class="math inline">(x-2)^{\sqrt{2}}+\sqrt{x-2}</span> to be
+defined. <em>(Viết căn thành lũy thừa; tìm điều kiện có nghĩa.)</em></p>
+<p><strong>Question 3.</strong> Simplify <span
+class="math inline">3^{\sqrt{5}}\cdot 3^{1-\sqrt{5}}</span> and <span
+class="math inline">\dfrac{a^{\frac{5}{4}}}{a^{\frac{1}{4}}}</span> with
+<span class="math inline">a&gt;0</span>. <em>(Rút gọn.)</em></p>
+<p><strong>Question 4.</strong> Compare: a) <span
+class="math inline">5^{\frac{2}{3}}</span> and <span
+class="math inline">5^{\frac{1}{2}}</span>; b) <span
+class="math inline">\left(\dfrac{1}{2}\right)^{\sqrt{3}}</span> and
+<span class="math inline">\left(\dfrac{1}{2}\right)^{\sqrt{2}}</span>.
+<em>(So sánh, nêu lí do về cơ số.)</em></p>
+<p><strong>Question 5.</strong> A sum of <span
+class="math inline">200</span> million dong is deposited at <span
+class="math inline">5\%</span> per year with annual compound interest.
+How much is there after <span class="math inline">2</span> years?
+<em>(Gửi <span class="math inline">200</span> triệu đồng, lãi suất <span
+class="math inline">5\%</span> một năm, lãi nhập vốn hằng năm; sau <span
+class="math inline">2</span> năm có bao nhiêu?)</em></p>
+<p><strong>Question 6.</strong> Explain why <span
+class="math inline">\sqrt{(-4)^2}=4</span> but <span
+class="math inline">\sqrt[3]{(-4)^3}=-4</span>. <em>(Giải
+thích.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. <span class="math inline">8^{\frac{2}{3}}</span>
+bằng: A. <span class="math inline">2</span>; B. <span
+class="math inline">4</span>; C. <span class="math inline">16</span>; D.
+<span class="math inline">\dfrac{16}{3}</span>. 2. Biểu thức <span
+class="math inline">(x-1)^{\frac{1}{2}}</span> có nghĩa khi: A. <span
+class="math inline">x\ge 1</span>; B. <span
+class="math inline">x&gt;1</span>; C. mọi <span
+class="math inline">x</span>; D. <span class="math inline">x\ne
+1</span>. 3. Complete the sentence: “For a non-integer exponent, the
+base must be …………” <em>(Điền từ tiếng Anh còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Rút gọn <span class="math inline">2^{\sqrt{2}}\cdot
+2^{3-\sqrt{2}}</span>. 2. So sánh <span
+class="math inline">\left(\dfrac{1}{3}\right)^2</span> và <span
+class="math inline">\left(\dfrac{1}{3}\right)^3</span>: A. <span
+class="math inline">\left(\dfrac{1}{3}\right)^2&lt;\left(\dfrac{1}{3}\right)^3</span>;
+B. <span
+class="math inline">\left(\dfrac{1}{3}\right)^2&gt;\left(\dfrac{1}{3}\right)^3</span>;
+C. bằng nhau; D. không so sánh được. 3. Write in English: “Cơ số lớn hơn
+<span class="math inline">1</span> thì số mũ lớn hơn cho lũy thừa lớn
+hơn.” <em>(Viết câu tiếng Anh.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: a) <span
+class="math inline">27^{\frac{2}{3}}=(\sqrt[3]{27})^2=9</span>; b) <span
+class="math inline">\left(\dfrac{1}{16}\right)^{-\frac{1}{2}}=4</span>;
+c) <span class="math inline">7^0=1</span>; d) <span
+class="math inline">\sqrt[3]{-27}=-3</span>. - Question 2: <span
+class="math inline">\sqrt[5]{a^2}=a^{\frac{2}{5}}</span>; <span
+class="math inline">(x-2)^{\sqrt{2}}</span> cần <span
+class="math inline">x&gt;2</span>, <span
+class="math inline">\sqrt{x-2}</span> cần <span class="math inline">x\ge
+2</span>, giao là <span class="math inline">x&gt;2</span>. - Question 3:
+<span class="math inline">3^{\sqrt{5}+1-\sqrt{5}}=3^1=3</span>; <span
+class="math inline">\dfrac{a^{\frac{5}{4}}}{a^{\frac{1}{4}}}=a^{\frac{5}{4}-\frac{1}{4}}=a</span>.
+- Question 4: a) Cơ số <span class="math inline">5&gt;1</span> và <span
+class="math inline">\dfrac{2}{3}&gt;\dfrac{1}{2}</span> nên <span
+class="math inline">5^{\frac{2}{3}}&gt;5^{\frac{1}{2}}</span>; b) cơ số
+<span class="math inline">\dfrac{1}{2}</span> nằm giữa <span
+class="math inline">0</span> và <span class="math inline">1</span>,
+<span class="math inline">\sqrt{3}&gt;\sqrt{2}</span> nên <span
+class="math inline">\left(\dfrac{1}{2}\right)^{\sqrt{3}}&lt;\left(\dfrac{1}{2}\right)^{\sqrt{2}}</span>.
+- Question 5: <span class="math inline">200(1{,}05)^2=200\cdot
+1{,}1025=220{,}5</span> triệu đồng. - Question 6: Căn bậc hai là căn bậc
+chẵn, <span class="math inline">\sqrt{(-4)^2}=|-4|=4</span>; căn bậc ba
+là căn bậc lẻ, giữ nguyên dấu nên <span
+class="math inline">\sqrt[3]{(-4)^3}=-4</span>.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-B; 3: positive.
+Tiết 2: 1: <span class="math inline">2^3=8</span>; 2-B; 3: “If the base
+is greater than <span class="math inline">1</span>, the larger exponent
+gives the larger power.”</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu phiếu học tập chấm theo ý:
+kiểm tra điều kiện cơ số, biến đổi đúng số mũ, kết luận chiều so sánh
+kèm lí do về cơ số. Lỗi chính tả, phát âm tiếng Anh nhỏ không trừ điểm
+toán; chỉ ghi nhận ở cột ngôn ngữ của rubric. HS viết đáp án bằng tiếng
+Việt vẫn được điểm toán đầy đủ nếu lập luận đúng, phần thuật ngữ tiếng
+Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Kiểm tra đúng điều kiện, tính và rút gọn đúng, so sánh đúng chiều kể
+cả cơ số nhỏ hơn <span class="math inline">1</span></td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như thiếu dấu bằng trong điều
+kiện</td>
+<td>Nhầm điều kiện căn và lũy thừa, cộng số mũ khi cộng lũy thừa, hoặc
+so sánh ngược chiều</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự dùng máy tính kiểm tra giá trị gần đúng và đối chiếu kết quả
+chính xác, không chia sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở bảng tính trống, lập
+cột số mũ <span class="math inline">1{,}4</span>; <span
+class="math inline">1{,}41</span>; <span
+class="math inline">1{,}414</span>; <span
+class="math inline">1{,}4142</span> và cột giá trị <span
+class="math inline">2</span> lũy thừa số mũ đó, cho HS dự đoán giới hạn
+trước khi hiện kết quả để cảm nhận định nghĩa <span
+class="math inline">2^{\sqrt{2}}</span>. Chỉ GV thao tác trên máy chiếu;
+HS quan sát, dự đoán và ghi kết luận, không cần tài khoản, không nhập
+thông tin cá nhân. Nếu không có thiết bị, thay bằng máy tính cầm tay
+tính từng giá trị.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 11, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương VI. Hàm số mũ và hàm số
+lôgarit, Bài 18. Lũy thừa với số mũ thực. - Công văn 5512/BGDĐT-GDTrH về
+xây dựng kế hoạch bài dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về
+khung năng lực số của người học. - Chương trình giáo dục phổ thông môn
+Toán (yêu cầu cần đạt về lũy thừa với số mũ thực và các tính chất của
+lũy thừa).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai18-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai18-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=11">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 11 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

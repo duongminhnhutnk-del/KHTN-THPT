@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 10. Đường thẳng và mặt phẳng trong không gian — KHBD song ngữ Mức 2 Toán 11</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 11 Bài 10. Đường thẳng và mặt phẳng trong không gian (Lines and Planes in Space): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=11">Danh mục KHBD song ngữ</a> · Toán 11</p>
+<h1>Bài 10. Đường thẳng và mặt phẳng trong không gian</h1>
+<p class="en">Lesson 10. Lines and Planes in Space — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai10-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai10-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=11">← Các bài Toán 11</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 10. ĐƯỜNG THẲNG VÀ MẶT PHẲNG TRONG KHÔNG GIAN</strong>
+<em>(Lesson 10. Lines and Planes in Space)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+11 · <strong>Thời lượng:</strong> 3 tiết (3 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 11,
+tập 1), Chương IV. Quan hệ song song trong không gian. Theo Phụ lục IV
+Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ ba tiết:</strong> Tiết 1 — điểm, đường thẳng, mặt
+phẳng trong không gian; các tính chất thừa nhận; các cách xác định một
+mặt phẳng. Tiết 2 — giao tuyến của hai mặt phẳng, giao điểm của đường
+thẳng và mặt phẳng, chứng minh ba điểm thẳng hàng. Tiết 3 — hình chóp,
+hình tứ diện, thiết diện; luyện tập tổng hợp và vận dụng.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải và chứng minh chủ yếu bằng tiếng Việt
+để HS nắm chắc quan hệ thuộc, cách xác định mặt phẳng, giao tuyến, giao
+điểm và thiết diện trong không gian.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nêu được các tính chất thừa nhận về điểm, đường thẳng, mặt phẳng
+trong không gian; • Xác định một mặt phẳng bởi ba điểm không thẳng hàng,
+một điểm và một đường thẳng không chứa điểm đó, hoặc hai đường thẳng cắt
+nhau, kèm điều kiện; • Tìm giao tuyến của hai mặt phẳng bằng hai điểm
+chung phân biệt; tìm giao điểm của đường thẳng và mặt phẳng, kể cả bằng
+mặt phẳng phụ; • Chứng minh điểm thuộc mặt phẳng, ba điểm thẳng hàng
+bằng giao tuyến; • Nhận biết hình chóp, hình tứ diện, cạnh đối diện,
+thiết diện và vẽ hình biểu diễn đúng đường khuất nét đứt, đường thấy nét
+liền.</td>
+<td>• State the basic properties of points, lines and planes in space; •
+Determine a plane by three non-collinear points, a point and a line not
+through it, or two intersecting lines; • Find the line of intersection
+of two planes and the intersection point of a line and a plane; • Prove
+that a point lies in a plane and that three points are collinear; •
+Recognise pyramids, tetrahedra, opposite edges and cross-sections, and
+draw hidden edges dashed.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: lập luận quan hệ thuộc, phân biệt
+điều kiện đủ để xác định mặt phẳng với trường hợp thiếu điều kiện; • Mô
+hình hóa toán học: mô hình hóa mặt bàn, mặt tường, cạnh phòng học thành
+mặt phẳng, đường thẳng trong không gian; • Giải quyết vấn đề toán học:
+chọn mặt phẳng phụ thích hợp để tìm giao điểm, tìm hai điểm chung để xác
+định giao tuyến; • Giao tiếp toán học: trình bày chứng minh ngắn gọn
+bằng tiếng Việt kèm thuật ngữ tiếng Anh như plane, intersection,
+collinear; • Sử dụng công cụ, phương tiện học toán: dùng mô hình hình
+chóp, phần mềm hình học động khi có điều kiện để quan sát quay
+hình.</td>
+<td>• Mathematical thinking and reasoning: reason about incidence and
+check conditions carefully; • Mathematical modelling: model tabletops,
+walls and room edges as planes and lines; • Problem solving: choose an
+auxiliary plane and find two common points; • Mathematical
+communication: present short proofs with English terms; • Using
+mathematical tools: observe solid models or dynamic geometry when
+available.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự
+kiểm tra bằng exit ticket từng tiết; • Giao tiếp và hợp tác: thảo luận
+theo cặp, phân công người đọc đề tiếng Anh, người vẽ hình, người trình
+bày chứng minh; • Giải quyết vấn đề và sáng tạo: đề xuất cách chọn mặt
+phẳng phụ khác nhau và so sánh tính gọn gàng.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term cards
+and check learning with exit tickets; • Communication and collaboration:
+work in pairs as reader, drawer and presenter; • Problem solving and
+creativity: compare different choices of auxiliary plane.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: không kết luận theo cảm giác nhìn hình, ghi rõ điều
+chưa chứng minh được; • Trách nhiệm: vẽ hình cẩn thận, phân biệt nét
+đứt, nét liền, hoàn thành phiếu học tập; • Chăm chỉ: luyện thuật ngữ và
+mẫu câu chứng minh bằng tiếng Anh.</td>
+<td>• Honesty: do not conclude from the picture alone; state what is not
+yet proved; • Responsibility: draw carefully with dashed and solid edges
+and finish the worksheet; • Diligence: practise the English terms and
+proof frames.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: point, line, plane,
+collinear, coplanar, intersection, line of intersection, pyramid,
+tetrahedron, cross-section; đọc được kí hiệu <span
+class="math inline">(ABC)</span>, <span
+class="math inline">A\in(P)</span>, <span
+class="math inline">d\subset(P)</span>, <span
+class="math inline">(P)\cap(Q)=d</span>. Mẫu câu: “Three non-collinear
+points determine a plane.”; “The line of intersection is…”; “Point <span
+class="math inline">M</span> lies in plane <span
+class="math inline">(ABC)</span> because…”; “The cross-section is the
+quadrilateral…”.</td>
+<td>Students read, write and use 10 key terms: point, line, plane,
+collinear, coplanar, intersection, line of intersection, pyramid,
+tetrahedron, cross-section; they read <span
+class="math inline">(ABC)</span>, <span
+class="math inline">A\in(P)</span>, <span
+class="math inline">d\subset(P)</span>, <span
+class="math inline">(P)\cap(Q)=d</span> and use the sentence frames
+listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: quan sát mô hình hình chóp, tứ
+diện trên phần mềm hình học động do GV chiếu, quay hình để nhận biết
+cạnh khuất; • Giao tiếp và hợp tác trong môi trường số: nộp ảnh chụp bài
+vẽ qua kênh lớp học nếu nhà trường tổ chức, không kèm thông tin cá nhân;
+• An toàn: không chia sẻ họ tên đầy đủ, số điện thoại, địa chỉ lên trang
+công cộng. GV không thu thập dữ liệu cá nhân trong bài học; HS làm trên
+giấy vẫn đạt mục tiêu toán và ngôn ngữ, phần năng lực số ghi “chưa quan
+sát được”.</td>
+<td>• Information and data literacy: observe and rotate solid models in
+dynamic geometry shown by the teacher; • Digital communication and
+collaboration: submit a photo of the drawing only through the class
+channel; • Safety: do not share personal information on public sites. No
+personal data is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 11 tập 1
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box, hình chóp <span class="math inline">S.ABCD</span> vẽ đúng đường
+khuất, ví dụ và đáp án ngắn bằng tiếng Anh; mô hình hình chóp, hình tứ
+diện bằng khung dây hoặc bìa cứng; phiếu học tập song ngữ in sẵn (Phụ
+lục 2) và exit ticket từng tiết; máy chiếu, máy tính dự phòng.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu, thước kẻ, tẩy, phiếu học tập và exit ticket do GV phát; một tờ bìa
+cứng nhỏ để mô phỏng mặt phẳng khi thảo luận theo cặp.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu mô hình hình học động của hình chóp <span
+class="math inline">S.ABCD</span> và tứ diện <span
+class="math inline">ABCD</span>, quay chậm để HS thấy cạnh khuất <span
+class="math inline">AD</span>, <span class="math inline">CD</span>,
+<span class="math inline">SD</span> của hình chóp và quan hệ chéo nhau
+của hai cạnh đối diện trong tứ diện. HS không cần tài khoản cá nhân,
+không đăng nhập trang lạ, không gửi dữ liệu cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV dùng mô hình khung dây, tờ bìa mô phỏng mặt
+phẳng và vẽ hình lên bảng theo cột phải của các bảng tổ chức thực hiện;
+phiếu học tập và exit ticket vẫn dùng bản giấy.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong ba tiết;
+mỗi cặp đổi vai đọc đề tiếng Anh, vẽ hình và trình bày chứng minh sau
+mỗi hoạt động. GV nhắc HS: hình vẽ chỉ là hình biểu diễn, kết luận phải
+dựa trên quan hệ thuộc đã chứng minh, không dựa vào cảm giác “trông như
+cắt nhau” trên giấy; lỗi phát âm tiếng Anh nhỏ không làm mất điểm
+toán.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Mặt bàn, cạnh phòng học; ba điểm xác định mặt phẳng</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Tính chất thừa nhận; 2B. Cách xác định một mặt phẳng</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Nhận biết dữ kiện xác định mặt phẳng, quan hệ thuộc</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Kê bàn không cập kênh, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Hai mặt tường gặp nhau theo đường nào</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Giao tuyến hai mặt phẳng; 2B. Giao điểm đường thẳng và mặt
+phẳng</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tìm giao tuyến, giao điểm trong hình chóp; ba điểm thẳng hàng</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Bài toán mặt phẳng phụ, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Nhận diện hình chóp, tứ diện trên mô hình</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Hình chóp, tứ diện; 2B. Thiết diện</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Vẽ hình đúng nét khuất, tìm thiết diện đơn giản</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Cắt khối vật thật, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Hình chóp <span class="math inline">S.ABCD</span> dùng xuyên suốt: đáy
+<span class="math inline">ABCD</span>, các cạnh khuất <span
+class="math inline">AD</span>, <span class="math inline">CD</span>,
+<span class="math inline">SD</span> vẽ nét đứt, các cạnh thấy <span
+class="math inline">AB</span>, <span class="math inline">BC</span>,
+<span class="math inline">SA</span>, <span
+class="math inline">SB</span>, <span class="math inline">SC</span> vẽ
+nét liền.</p>
+<h3
+id="tiết-1-period-1-tính-chất-thừa-nhận-và-cách-xác-định-một-mặt-phẳng">TIẾT
+1 (Period 1): Tính chất thừa nhận và cách xác định một mặt phẳng</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS liên hệ mặt phẳng, đường thẳng trong
+không gian với vật thật; bước đầu nhận ra ba điểm không thẳng hàng xác
+định một mặt phẳng.</p>
+<p><strong>b) Nội dung:</strong> GV đặt tờ bìa lên ba đầu ngón tay của
+một HS tình nguyện, rồi rút một ngón tay. Câu hỏi: vì sao ghế ba chân
+thường không cập kênh, ghế bốn chân lại có thể cập kênh? Ba điểm nào
+trên mặt bàn xác định mặt bàn?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp nêu được: ba điểm không thẳng
+hàng “giữ” một mặt phẳng duy nhất; điểm thứ tư có thể không nằm trên mặt
+phẳng đó nên ghế bốn chân có thể cập kênh.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV làm thí
+nghiệm tờ bìa, nói tiếng Việt kèm lệnh tiếng Anh: “Watch the cardboard.
+How many points hold it steady?” <em>ICQs:</em> “Do the three points lie
+on one line?” (HS trả lời: không, ba điểm không thẳng hàng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp với tờ bìa nhỏ, thử kê bìa trên hai điểm, ba điểm thẳng hàng,
+ba điểm không thẳng hàng; GV gợi ý song ngữ: “Can the cardboard still
+turn?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét. GV chốt: qua ba điểm không thẳng hàng có một và chỉ
+một mặt phẳng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài, thuật ngữ point, line, plane và dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> point /pɔɪnt/ — điểm; line /laɪn/ —
+đường thẳng; plane /pleɪn/ — mặt phẳng; collinear /kəˈlɪniə(r)/ — thẳng
+hàng.</p>
+<p><strong>Warm-up:</strong> A three-legged stool does not wobble. Three
+non-collinear points determine exactly one plane: <span
+class="math inline">(ABC)</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được năm tính chất thừa nhận cơ
+bản; liệt kê ba cách xác định một mặt phẳng kèm điều kiện; chứng minh
+một điểm thuộc mặt phẳng bằng đường thẳng chứa nó.</p>
+<p><strong>b) Nội dung:</strong> 2A. Tính chất thừa nhận: qua hai điểm
+phân biệt có một và chỉ một đường thẳng; qua ba điểm không thẳng hàng có
+một và chỉ một mặt phẳng; đường thẳng có hai điểm phân biệt thuộc mặt
+phẳng thì nằm trong mặt phẳng; hai mặt phẳng phân biệt có điểm chung thì
+có một đường thẳng chung duy nhất qua điểm đó; trong mỗi mặt phẳng, kết
+quả hình học phẳng đều đúng. 2B. Ba cách xác định mặt phẳng: ba điểm
+không thẳng hàng <span class="math inline">(ABC)</span>; một điểm và một
+đường thẳng không chứa điểm đó <span class="math inline">(A,d)</span>
+với <span class="math inline">A\notin d</span>; hai đường thẳng cắt nhau
+<span class="math inline">(a,b)</span>. Ví dụ: trong hình chóp <span
+class="math inline">S.ABCD</span>, điểm <span
+class="math inline">M</span> thuộc cạnh <span
+class="math inline">SA</span> thì <span class="math inline">M</span>
+thuộc mặt phẳng <span class="math inline">(SAB)</span> vì <span
+class="math inline">M\in SA\subset(SAB)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi tính chất và bảng ba cách xác
+định mặt phẳng song ngữ; giải thích được vì sao ba điểm thẳng hàng không
+xác định duy nhất một mặt phẳng; chứng minh đúng ví dụ điểm <span
+class="math inline">M</span> thuộc <span
+class="math inline">(SAB)</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt với mô hình phòng học, đọc thuật ngữ tiếng Anh; giao
+nhiệm vụ cặp: “Which data determine exactly one plane?” <em>ICQs:</em>
+“Must the three points be collinear or non-collinear?” (HS: không thẳng
+hàng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS ghi 2A và
+thảo luận ví dụ mặt tường, mặt sàn trong 5 phút. Sau đó GV giảng 2B
+trong 5 phút: HS điền điều kiện còn thiếu cho từng cách xác định, làm ví
+dụ điểm <span class="math inline">M</span> thuộc <span
+class="math inline">(SAB)</span> và kiểm tra chéo theo cặp.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why do three collinear points
+fail?” GV chốt lỗi thường gặp: quên điều kiện không thẳng hàng; cho rằng
+một điểm thuộc đường thẳng cùng đường thẳng đó xác định duy nhất một mặt
+phẳng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+bảng ba cách xác định mặt phẳng; HS đọc đồng thanh mẫu câu “Three
+non-collinear points determine a plane.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> coplanar /kəʊˈpleɪnə(r)/ — đồng
+phẳng; determine a plane — xác định một mặt phẳng.</p>
+<p><strong>Basic properties:</strong> Two distinct points determine one
+line. Three non-collinear points determine one plane. If a line has two
+points in a plane, the whole line lies in the plane.</p>
+<p><strong>Ways to determine a plane:</strong> three non-collinear
+points <span class="math inline">(ABC)</span>; a point <span
+class="math inline">A\notin d</span> and line <span
+class="math inline">d</span>, written <span
+class="math inline">(A,d)</span>; two intersecting lines <span
+class="math inline">(a,b)</span>.</p>
+<p><strong>Example:</strong> <span class="math inline">M\in SA</span>
+and <span class="math inline">SA\subset(SAB)</span>, so <span
+class="math inline">M\in(SAB)</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận biết dữ kiện nào xác định duy
+nhất một mặt phẳng, dữ kiện nào không, và lập luận quan hệ thuộc đơn
+giản trong hình chóp.</p>
+<p><strong>b) Nội dung:</strong> Xét các dữ kiện: a) ba điểm <span
+class="math inline">A</span>, <span class="math inline">B</span>, <span
+class="math inline">C</span> không thẳng hàng; b) ba điểm <span
+class="math inline">A</span>, <span class="math inline">B</span>, <span
+class="math inline">M</span> với <span class="math inline">M</span>
+thuộc đoạn <span class="math inline">AB</span>; c) điểm <span
+class="math inline">S</span> và đường thẳng <span
+class="math inline">AB</span> với <span class="math inline">S\notin
+AB</span>; d) hai đường thẳng <span class="math inline">SA</span> và
+<span class="math inline">AB</span> cắt nhau tại <span
+class="math inline">A</span>. Với hình chóp <span
+class="math inline">S.ABCD</span>, chứng minh trung điểm <span
+class="math inline">I</span> của <span class="math inline">SC</span>
+thuộc mặt phẳng <span class="math inline">(SAC)</span> và thuộc mặt
+phẳng <span class="math inline">(SCD)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Đáp án: a), c), d) xác định duy nhất
+một mặt phẳng, lần lượt <span class="math inline">(ABC)</span>, <span
+class="math inline">(S,AB)=(SAB)</span>, <span
+class="math inline">(SA,AB)=(SAB)</span>; b) không xác định duy nhất vì
+<span class="math inline">A</span>, <span class="math inline">B</span>,
+<span class="math inline">M</span> thẳng hàng. Điểm <span
+class="math inline">I\in SC\subset(SAC)</span> nên <span
+class="math inline">I\in(SAC)</span>; tương tự <span
+class="math inline">I\in SC\subset(SCD)</span> nên <span
+class="math inline">I\in(SCD)</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh tiếng Anh: “Decide which data determine exactly one plane. Give a
+reason.” <em>ICQs:</em> “Is a reason required, or only yes/no?” (HS: cần
+nêu điều kiện và lí do.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp, vẽ phác hình chóp đúng nét khuất; GV quan sát, nhắc kiểm tra điều
+kiện trước khi kết luận.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án trên slide, sửa lỗi quên điều kiện.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống:
+muốn chứng minh điểm thuộc mặt phẳng, chỉ ra đường thẳng chứa điểm và
+nằm trong mặt phẳng đó.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong> a) Yes, <span
+class="math inline">(ABC)</span>. b) No: <span
+class="math inline">A</span>, <span class="math inline">B</span>, <span
+class="math inline">M</span> are collinear. c) Yes, <span
+class="math inline">(SAB)</span>. d) Yes, <span
+class="math inline">(SAB)</span>.</p>
+<p><span class="math inline">I\in SC\subset(SAC)\Rightarrow
+I\in(SAC)</span>; <span class="math inline">I\in
+SC\subset(SCD)\Rightarrow I\in(SCD)</span>.</p>
+<p><strong>Key idea:</strong> To prove a point lies in a plane, put it
+on a line inside the plane.</p>
+</div>
+</div>
+<figure>
+<img alt="Hình chóp S.ABCD: các cạnh khuất AD, CD, SD vẽ nét đứt; các cạnh thấy AB, BC, SA, SB, SC vẽ nét liền." src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxMAAAKcCAIAAAAcqXC+AAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR42uzdfXBcV3n48ROjJIDMkJTIXCeovxWBhJL65oW3mFVDM6ygsgJyIeN0140ouOq0qrOhGHAjt7u+Ctmp6GwHWZZEweBBM9K2O0MSEbICWaVxo8W4g9P4qikTKqKbaFJvtBACSBOCF/z748LhZvW22pe79+X7+SNzdiOvpKN9ee5zznmeiy5cuCAAAABQgi1MAQAAAJETAAAAkRMAAACREwAAAJETAAAAkRMAAACREwAAAIicAAAAiJwAAACInAAAAIicAAAAiJwAAACInAAAAEDkBAAAQOQEAABA5AQAAEDkBAAAQOQEAABA5AQAAEDkBAAAACInAAAAIicAAAAiJwAAACInAAAAIicAAAAiJwAAABA5AQAAEDkBAAAQOQEAANRZA1MA+NaLL774b//2b9/5zneee+65Sy65pKmp6R3veMctt9zymte8Rgjx1FNPHTx4cHx8/OKLL2auAMB00YULF5gFwIceeuihaDRqGIYQYvv27VdfffXCwsLTTz99ySWX3HLLLZdffvkjjzxy+eWXP/nkk8wVAEjknAA/2r9//9DQkBCitbV1aGhIVVXz/nw+f/fdd6dSKfNmW1sbcwUARE6Ar91///1m2HTttddOTU296lWvkv+rqalpfHz8TW9607333iuEeNvb3sZ0AYAVq3WAvywtLbW0tPzwhz8UQoyOjt55550rv+b8+fNXXXVVPp8/efLkLbfcwqQBgMTZOsBfpqamzLBJCHHDDTes+jUXX3xxe3v7li1bbrzxRmYMAIicAP964okn5LixsXGtL7vuuuuuvfZa85AdAIDICfCppaUlOdZ1fa0v27Zt29vf/namCwCInABfa2pqkuPPfvazv/zlL1f9sptvvvkjH/kI0wUARdghDvjL448/bt299KlPfeqzn/0s0wIAJSLnBPjLDTfcEAqF5M1//Md//PznP8+0AECJyDkBvmMYxo033vjCCy/8+vppy5bjx493dXUxMwCwIXJOgO8EAoEHHnjgkksuMW/+6le/+uhHP/qv//qvzAwAEDkBWMUf/uEfjo6ObtmyRQZPd9555ze+8Q1mBgCInACs4o477jh69Ki8ef78+Q9/+MPZbJaZAYB1sM8J8LV77703FovJm4qinD17dtu2bcwMAKyKnBPga3//93//8Y9/XN7M5XKUcQKAdZBzAvzuwoUL4XDYukM8m82++93vZmYAYCVyToDvr58uuugrX/nK9ddfL+85duwY0wIARE6Af/3d3/3dOv/30ksvHR4elje/973vMWMAsPrVJqt1gOe98MIL11133bPPPrv+lwUCgaeffloIcfXVV8/NzTFvALASOSfA+5588slz584tLS1tGDmZgyuuuIJJAwAiJ8C/kdOFCxc2XIOTSanrrruOSQMAIifAv5GTEOKrX/3qOl/zs5/97Ac/+IE57uzsZNIAgMgJ8Knvf//7QojPfe5z6+xe+tznPmfuetyxY8dtt93GpAEAkRPgU2bO6aWXXurq6nruuedWfsFjjz123333CSEuvfTSL3zhC7KfHQCAyAnwl1/96lf/+7//a45PnTp1ww03TE5OykO1L7744j/90z8Fg8GXXnrp1a9+dSqVuvnmm5k0AFhLA1MAeNszzzwjhPjc5z535ZVXPvLII1/72td27dq1ffv2a6+99vnnn/+f//mfQqEghHjPe95z5MgRVVWZMQBYB/WcAI978sknH3300T//8z+X95w5cyaTyczNzf3whz+8/PLLr7nmmttuu+2mm25irgCAyAkAAKBq2OcEAABA5AQAAEDkBAAAQOQEAABA5AQAAEDkBAAAQOQEAAAAIicAAAAiJwAAACInAAAAIicAAAAiJwAAACInAN5UKBTM/46Pj5tjAACRE4DVJRKJq666avv27Xv37n3ve99L8AQAG7rowoULzALgQ4ZhtLS0WO8JhULj4+NNTU1MDgCshZwT4FO9vb1F90xPT6uqms/nmRwAWAs5J8CPViacrGZmZoLBILMEACuRcwL8aGXCyaq1tTWTyTBLAEDkBEAYhpFKpczx7/7u72qatvJrOjo6+vr6mCsAKMJqHeA7bW1t09PT5viJJ5549atfLVfuFEXJ5XLyK8Ph8OjoaENDA5MGACZyToC/ZLNZGTZdc801b33rWwOBQCgUMu/J5XKf/vSn5RenUqn29naqFQAAkRPgUz09PXJ83333mYPDhw/LOxsbG8fGxuTN6enp5uZmDtwBgInVOsBHstlsa2urOX7lK1/54osvyv+1fft2uU53/vz506dPy68UQiiKMjU1tWPHDuYQgM+RcwJ8xJpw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">
+<figcaption>
+Hình chóp S.ABCD: các cạnh khuất AD, CD, SD vẽ nét đứt; các cạnh thấy
+AB, BC, SA, SB, SC vẽ nét liền.
+</figcaption>
+</figure>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng tính chất ba điểm xác định
+mặt phẳng vào vật thật; hoàn thành exit ticket Tiết 1; nắm bài về
+nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: một chiếc bàn bốn chân bị
+cập kênh, người thợ thường kê thêm miếng đệm dưới một chân. Giải thích
+bằng mặt phẳng qua ba đầu chân còn lại. Exit ticket 3 câu ở Phụ lục 2
+(phần Tiết 1). Bài về nhà: làm câu 1–2 của phiếu học tập; học 6 thuật
+ngữ đầu trong Phụ lục 1; vẽ lại hình chóp <span
+class="math inline">S.ABCD</span> đúng nét khuất.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp giải thích: ba đầu chân xác
+định một mặt phẳng, đầu chân thứ tư chưa nằm trên mặt phẳng đó nên bàn
+cập kênh, đệm giúp đưa nó về cùng mặt phẳng; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Explain the wobbling table using three points and a
+plane.” <em>ICQs:</em> “How many leg ends determine the plane?” (HS: ba
+đầu chân không thẳng hàng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết một câu tiếng Việt kèm một mẫu câu tiếng Anh; GV hỗ trợ diễn
+đạt.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Hai cặp báo
+cáo; GV chốt ý chính. GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học giao tuyến và giao điểm.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Three leg ends determine a plane. If
+the fourth leg end is not in that plane, the table wobbles.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–2; learn the first 6
+terms (Appendix 1); redraw pyramid <span
+class="math inline">S.ABCD</span> with hidden edges dashed.</p>
+</div>
+</div>
+<h3
+id="tiết-2-period-2-giao-tuyến-của-hai-mặt-phẳng-và-giao-điểm-của-đường-thẳng-với-mặt-phẳng">TIẾT
+2 (Period 2): Giao tuyến của hai mặt phẳng và giao điểm của đường thẳng
+với mặt phẳng</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra hai mặt phẳng phân biệt có
+điểm chung thì gặp nhau theo một đường thẳng; ôn quan hệ thuộc của Tiết
+1.</p>
+<p><strong>b) Nội dung:</strong> Quan sát góc phòng: hai mặt tường gặp
+nhau theo đường nào, mặt tường và mặt sàn gặp nhau theo đường nào? Trong
+hình chóp <span class="math inline">S.ABCD</span>, hai mặt phẳng <span
+class="math inline">(SAB)</span> và <span
+class="math inline">(SBC)</span> có điểm chung nào?</p>
+<p><strong>c) Sản phẩm:</strong> HS nêu được hai mặt tường gặp nhau theo
+đường thẳng đứng ở góc phòng; <span class="math inline">(SAB)</span> và
+<span class="math inline">(SBC)</span> cùng chứa hai điểm <span
+class="math inline">S</span>, <span class="math inline">B</span> nên
+đường thẳng chung là <span class="math inline">SB</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chỉ góc
+phòng và chiếu hình chóp; lệnh: “Where do the two walls meet: at a point
+or along a line?” <em>ICQs:</em> “Do you name a point or a line?” (HS:
+một đường thẳng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, tìm điểm chung của <span class="math inline">(SAB)</span> và <span
+class="math inline">(SBC)</span> trên hình; GV gợi ý: “Find two common
+points.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo; lớp nhận xét. GV giới thiệu thuật ngữ line of intersection.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn dắt:
+tìm giao tuyến chính là tìm hai điểm chung phân biệt.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> intersection /ˌɪntəˈsekʃn/ — giao;
+line of intersection — giao tuyến.</p>
+<p><strong>Warm-up:</strong> <span
+class="math inline">(SAB)\cap(SBC)=SB</span>, because <span
+class="math inline">S</span> and <span class="math inline">B</span>
+belong to both planes.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tìm được giao tuyến của hai mặt
+phẳng bằng hai điểm chung; tìm giao điểm của đường thẳng và mặt phẳng
+bằng mặt phẳng phụ; phân biệt giao tuyến với giao điểm.</p>
+<p><strong>b) Nội dung:</strong> 2A. Giao tuyến: tìm hai điểm chung phân
+biệt, đường thẳng qua chúng là giao tuyến. Ví dụ hình chóp <span
+class="math inline">S.ABCD</span> đáy là tứ giác <span
+class="math inline">ABCD</span>, <span class="math inline">O=AC\cap
+BD</span>; <span class="math inline">(SAC)\cap(SBD)=SO</span> vì <span
+class="math inline">S</span> và <span class="math inline">O</span> cùng
+thuộc hai mặt phẳng. 2B. Giao điểm: đường thẳng nằm trong mặt phẳng, cắt
+mặt phẳng tại một điểm, hoặc không có điểm chung. Phương pháp mặt phẳng
+phụ: chọn <span class="math inline">(Q)</span> chứa <span
+class="math inline">d</span>, tìm <span
+class="math inline">a=(P)\cap(Q)</span>, giao điểm của <span
+class="math inline">d</span> với <span class="math inline">a</span> là
+giao điểm cần tìm. Ví dụ: <span class="math inline">M</span> là điểm
+trên cạnh <span class="math inline">SC</span>, tìm giao điểm của <span
+class="math inline">AM</span> với <span
+class="math inline">(SBD)</span>: mặt phẳng phụ <span
+class="math inline">(SAC)</span> chứa <span
+class="math inline">AM</span>, <span
+class="math inline">(SAC)\cap(SBD)=SO</span>, <span
+class="math inline">AM\cap SO=I</span> nên <span
+class="math inline">I=AM\cap(SBD)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi phương pháp song ngữ; trình bày
+đúng hai ví dụ, nêu rõ vì sao <span class="math inline">O\in(SAC)</span>
+và <span class="math inline">O\in(SBD)</span>, vì sao <span
+class="math inline">I</span> thuộc cả <span
+class="math inline">AM</span> và <span
+class="math inline">(SBD)</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A, giao nhiệm vụ cặp tìm giao tuyến <span
+class="math inline">(SAC)\cap(SBD)</span>; lệnh: “Find two common points
+of the two planes.” <em>ICQs:</em> “How many common points do you need?”
+(HS: hai điểm chung phân biệt.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, vẽ thêm hai đường chéo <span
+class="math inline">AC</span>, <span class="math inline">BD</span> cắt
+nhau tại <span class="math inline">O</span>. Sau đó GV giảng 2B trong 5
+phút: HS đề xuất mặt phẳng phụ chứa <span class="math inline">AM</span>,
+chọn <span class="math inline">(SAC)</span> vì đã biết giao tuyến <span
+class="math inline">SO</span> với <span
+class="math inline">(SBD)</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: nhầm giao tuyến
+(đường thẳng) với giao điểm (điểm); kết luận hai đường thẳng cắt nhau
+chỉ vì hình vẽ giao nhau trên giấy.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+hai phương pháp; HS đọc mẫu câu “The line of intersection is <span
+class="math inline">SO</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> auxiliary plane — mặt phẳng phụ;
+intersection point — giao điểm.</p>
+<p><strong>Line of intersection:</strong> find two distinct common
+points. With <span class="math inline">O=AC\cap BD</span>: <span
+class="math inline">(SAC)\cap(SBD)=SO</span>.</p>
+<p><strong>Intersection point:</strong> choose an auxiliary plane <span
+class="math inline">(Q)</span> containing line <span
+class="math inline">d</span>; find <span
+class="math inline">a=(P)\cap(Q)</span>; then <span
+class="math inline">d\cap a</span> is the required point.</p>
+<p><strong>Example:</strong> <span class="math inline">M\in SC</span>.
+Plane <span class="math inline">(SAC)</span> contains <span
+class="math inline">AM</span> and <span
+class="math inline">(SAC)\cap(SBD)=SO</span>. If <span
+class="math inline">AM\cap SO=I</span>, then <span
+class="math inline">I=AM\cap(SBD)</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tìm giao tuyến, giao điểm và
+chứng minh ba điểm thẳng hàng bằng giao tuyến của hai mặt phẳng.</p>
+<p><strong>b) Nội dung:</strong> Hình chóp <span
+class="math inline">S.ABCD</span> đáy <span
+class="math inline">ABCD</span> là tứ giác có <span
+class="math inline">AB</span> cắt <span class="math inline">CD</span>
+tại <span class="math inline">E</span>, <span
+class="math inline">AC</span> cắt <span class="math inline">BD</span>
+tại <span class="math inline">O</span>. a) Tìm giao tuyến của <span
+class="math inline">(SAB)</span> và <span
+class="math inline">(SCD)</span>. b) Tìm giao tuyến của <span
+class="math inline">(SAC)</span> và <span
+class="math inline">(SBD)</span>. c) Chứng minh <span
+class="math inline">E</span> thuộc giao tuyến của <span
+class="math inline">(SAB)</span> và <span
+class="math inline">(SCD)</span>, từ đó ba điểm <span
+class="math inline">S</span>, <span class="math inline">E</span> và mọi
+điểm chung khác của hai mặt phẳng đều thẳng hàng trên giao tuyến. Câu mở
+rộng cho cặp nhanh: tìm giao điểm của <span
+class="math inline">SD</span> với mặt phẳng <span
+class="math inline">(ABC)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Đáp án: a) <span
+class="math inline">S</span> là điểm chung; <span
+class="math inline">E\in AB\subset(SAB)</span> và <span
+class="math inline">E\in CD\subset(SCD)</span> nên <span
+class="math inline">E</span> là điểm chung thứ hai, giao tuyến là <span
+class="math inline">SE</span>. b) Giao tuyến là <span
+class="math inline">SO</span>. c) <span class="math inline">E</span>
+thuộc cả hai mặt phẳng nên thuộc giao tuyến <span
+class="math inline">SE</span>. Câu mở rộng: <span
+class="math inline">SD\cap(ABC)=D</span> vì <span
+class="math inline">D\in SD</span> và <span
+class="math inline">D\in(ABC)</span>, <span
+class="math inline">S\notin(ABC)</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh: “Find two common points for each pair of planes.” <em>ICQs:</em>
+“Is <span class="math inline">E</span> in plane <span
+class="math inline">(SAB)</span>? Why?” (HS: có, vì <span
+class="math inline">E\in AB\subset(SAB)</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp, kéo dài <span class="math inline">AB</span>, <span
+class="math inline">CD</span> trên hình để thấy điểm <span
+class="math inline">E</span>; GV nhắc giao tuyến cần hai điểm chung phân
+biệt, một điểm chung chưa đủ.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án slide, đặc biệt lí do <span
+class="math inline">E</span> thuộc cả hai mặt phẳng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống:
+ba điểm thẳng hàng thường được chứng minh bằng cách chỉ ra chúng cùng
+thuộc giao tuyến của hai mặt phẳng phân biệt.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong> a) <span
+class="math inline">S</span> is common; <span class="math inline">E\in
+AB\subset(SAB)</span> and <span class="math inline">E\in
+CD\subset(SCD)</span>, so <span
+class="math inline">(SAB)\cap(SCD)=SE</span>. b) <span
+class="math inline">(SAC)\cap(SBD)=SO</span>. c) <span
+class="math inline">E</span> lies on the line of intersection <span
+class="math inline">SE</span>.</p>
+<p><strong>Extension:</strong> <span
+class="math inline">SD\cap(ABC)=D</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng mặt phẳng phụ vào bài toán
+mới; hoàn thành exit ticket Tiết 2; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Hình chóp <span
+class="math inline">S.ABCD</span>, <span class="math inline">N</span> là
+điểm trên cạnh <span class="math inline">SB</span>. Tìm giao điểm của
+đường thẳng <span class="math inline">AN</span> với mặt phẳng <span
+class="math inline">(SCD)</span> bằng cách chọn mặt phẳng phụ <span
+class="math inline">(SAB)</span>: <span
+class="math inline">(SAB)\cap(SCD)=SE</span> với <span
+class="math inline">E=AB\cap CD</span> như Hoạt động 3, giao điểm của
+<span class="math inline">AN</span> với <span
+class="math inline">SE</span> (khi hai đường thẳng này cắt nhau trong
+mặt phẳng <span class="math inline">(SAB)</span>) là điểm cần tìm; GV
+lưu ý kiểm tra điều kiện cắt nhau trên hình cụ thể. Exit ticket 3 câu ở
+Phụ lục 2 (phần Tiết 2). Bài về nhà: làm câu 3–4 của phiếu học tập; học
+thuật ngữ còn lại trong Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp nêu được mặt phẳng phụ <span
+class="math inline">(SAB)</span>, giao tuyến <span
+class="math inline">SE</span> và cách xác định giao điểm; mỗi HS nộp
+exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu bài
+toán, lệnh: “Choose an auxiliary plane containing <span
+class="math inline">AN</span>.” <em>ICQs:</em> “Which plane already
+contains <span class="math inline">AN</span> and has a known
+intersection line?” (HS: mặt phẳng <span
+class="math inline">(SAB)</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, vẽ hình và ghi các bước; GV hỗ trợ kiểm tra quan hệ thuộc.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt quy trình mặt phẳng phụ. GV phát exit ticket, HS làm cá
+nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 3 học hình chóp, tứ diện và thiết
+diện.</p>
+</div>
+<div>
+<p><strong>Application:</strong> <span class="math inline">N\in
+SB</span>. Auxiliary plane <span class="math inline">(SAB)</span>
+contains <span class="math inline">AN</span>; <span
+class="math inline">(SAB)\cap(SCD)=SE</span> with <span
+class="math inline">E=AB\cap CD</span>. The intersection point of <span
+class="math inline">AN</span> and <span class="math inline">SE</span> is
+<span class="math inline">AN\cap(SCD)</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 3–4; learn the
+remaining terms in Appendix 1.</p>
+</div>
+</div>
+<h3 id="tiết-3-period-3-hình-chóp-hình-tứ-diện-và-thiết-diện">TIẾT 3
+(Period 3): Hình chóp, hình tứ diện và thiết diện</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-2">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận diện đỉnh, đáy, mặt bên, cạnh
+bên của hình chóp và bốn mặt của tứ diện trên mô hình.</p>
+<p><strong>b) Nội dung:</strong> GV cầm mô hình hình chóp tứ giác và mô
+hình tứ diện, yêu cầu HS chỉ đỉnh, mặt đáy, một mặt bên, một cạnh khuất
+khi đặt mô hình theo hướng vẽ trên bảng.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp gọi đúng tên các yếu tố bằng
+tiếng Việt kèm thuật ngữ pyramid, tetrahedron; chỉ đúng cạnh khuất tương
+ứng nét đứt trên hình vẽ.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giơ hai
+mô hình, lệnh: “Point to the apex, the base and a lateral face.”
+<em>ICQs:</em> “Is the base a triangle or a quadrilateral?” (HS trả lời
+theo từng mô hình.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, đối chiếu mô hình với hình vẽ <span
+class="math inline">S.ABCD</span>; GV gợi ý: “Which edges are hidden in
+the drawing?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo; lớp nhận xét, bổ sung tên cạnh đáy, cạnh bên.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ pyramid, tetrahedron và dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> pyramid /ˈpɪrəmɪd/ — hình chóp;
+tetrahedron /ˌtetrəˈhiːdrən/ — hình tứ diện; apex — đỉnh; base — mặt
+đáy; lateral face — mặt bên.</p>
+<p><strong>Warm-up:</strong> Pyramid <span
+class="math inline">S.ABCD</span>: apex <span
+class="math inline">S</span>, base <span
+class="math inline">ABCD</span>, lateral faces <span
+class="math inline">SAB</span>, <span class="math inline">SBC</span>,
+<span class="math inline">SCD</span>, <span
+class="math inline">SDA</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-2">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được cấu tạo hình chóp, hình tứ
+diện, hai cạnh đối diện của tứ diện không cắt nhau; hiểu thiết diện và
+cách tìm thiết diện qua giao tuyến với từng mặt.</p>
+<p><strong>b) Nội dung:</strong> 2A. Hình chóp <span
+class="math inline">S.A_1A_2\ldots A_n</span>: đỉnh <span
+class="math inline">S</span> không thuộc mặt phẳng đáy, mặt bên là các
+tam giác, cạnh bên, cạnh đáy. Hình tứ diện <span
+class="math inline">ABCD</span>: bốn đỉnh không đồng phẳng, bốn mặt tam
+giác, sáu cạnh; hai cạnh đối diện như <span
+class="math inline">AB</span> và <span class="math inline">CD</span>
+không có đỉnh chung và không cắt nhau, vì nếu cắt nhau thì bốn điểm đồng
+phẳng. 2B. Thiết diện là đa giác chung của mặt phẳng cắt với hình; mỗi
+cạnh là đoạn giao tuyến với một mặt, mỗi đỉnh là giao điểm với một cạnh.
+Ví dụ: tứ diện <span class="math inline">ABCD</span>, <span
+class="math inline">M</span>, <span class="math inline">N</span>, <span
+class="math inline">P</span> lần lượt là trung điểm của <span
+class="math inline">AB</span>, <span class="math inline">AC</span>,
+<span class="math inline">AD</span>; mặt phẳng <span
+class="math inline">(MNP)</span> cắt tứ diện theo thiết diện là tam giác
+<span class="math inline">MNP</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi cấu tạo song ngữ; giải thích
+được vì sao <span class="math inline">AB</span> và <span
+class="math inline">CD</span> trong tứ diện không cắt nhau; xác định
+đúng thiết diện tam giác <span class="math inline">MNP</span> và các mặt
+bị cắt.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A với mô hình, giao nhiệm vụ cặp: “Name the four faces and six edges of
+tetrahedron <span class="math inline">ABCD</span>.” <em>ICQs:</em> “Do
+opposite edges share a vertex?” (HS: không có đỉnh chung.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, chứng minh <span class="math inline">AB</span> và <span
+class="math inline">CD</span> không cắt nhau bằng phản chứng đồng phẳng.
+Sau đó GV giảng 2B trong 5 phút: HS xác định giao tuyến của <span
+class="math inline">(MNP)</span> với các mặt <span
+class="math inline">ABC</span>, <span class="math inline">ACD</span>,
+<span class="math inline">ABD</span> lần lượt là <span
+class="math inline">MN</span>, <span class="math inline">NP</span>,
+<span class="math inline">PM</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: vẽ cạnh khuất nét
+liền; nối các điểm của thiết diện sai thứ tự quanh hình.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+quy trình tìm thiết diện; HS đọc mẫu câu “The cross-section is the
+triangle <span class="math inline">MNP</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> cross-section /ˈkrɒs sekʃn/ — thiết
+diện; opposite edges — hai cạnh đối diện.</p>
+<p><strong>Tetrahedron <span class="math inline">ABCD</span>:</strong>
+faces <span class="math inline">ABC</span>, <span
+class="math inline">ABD</span>, <span class="math inline">ACD</span>,
+<span class="math inline">BCD</span>; edges <span
+class="math inline">AB</span>, <span class="math inline">AC</span>,
+<span class="math inline">AD</span>, <span
+class="math inline">BC</span>, <span class="math inline">BD</span>,
+<span class="math inline">CD</span>. Opposite edges <span
+class="math inline">AB</span> and <span class="math inline">CD</span> do
+not intersect.</p>
+<p><strong>Cross-section:</strong> the polygon common to the cutting
+plane and the solid. For midpoints <span class="math inline">M\in
+AB</span>, <span class="math inline">N\in AC</span>, <span
+class="math inline">P\in AD</span>, plane <span
+class="math inline">(MNP)</span> cuts tetrahedron <span
+class="math inline">ABCD</span> in triangle <span
+class="math inline">MNP</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-2">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vẽ hình chóp đúng nét khuất, tìm
+thiết diện đơn giản và giao tuyến trong cùng một hình.</p>
+<p><strong>b) Nội dung:</strong> Hình chóp <span
+class="math inline">S.ABCD</span> đáy <span
+class="math inline">ABCD</span> là tứ giác. a) Vẽ hình, ghi rõ cạnh
+khuất, cạnh thấy. b) <span class="math inline">M</span>, <span
+class="math inline">N</span>, <span class="math inline">P</span> lần
+lượt là trung điểm của <span class="math inline">SA</span>, <span
+class="math inline">SB</span>, <span class="math inline">SC</span>; xác
+định thiết diện của hình chóp khi cắt bởi mặt phẳng <span
+class="math inline">(MNP)</span> và giao tuyến của <span
+class="math inline">(MNP)</span> với mặt phẳng <span
+class="math inline">(SAB)</span>. c) Tìm giao tuyến của <span
+class="math inline">(SAC)</span> và <span
+class="math inline">(SBD)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Đáp án: a) cạnh khuất <span
+class="math inline">AD</span>, <span class="math inline">CD</span>,
+<span class="math inline">SD</span> nét đứt; cạnh thấy <span
+class="math inline">AB</span>, <span class="math inline">BC</span>,
+<span class="math inline">SA</span>, <span
+class="math inline">SB</span>, <span class="math inline">SC</span> nét
+liền. b) Mặt phẳng <span class="math inline">(MNP)</span> cắt các mặt
+<span class="math inline">SAB</span>, <span
+class="math inline">SBC</span>, <span class="math inline">SCA</span>
+theo các đoạn <span class="math inline">MN</span>, <span
+class="math inline">NP</span>, <span class="math inline">PM</span> nên
+thiết diện là tam giác <span class="math inline">MNP</span>; giao tuyến
+với <span class="math inline">(SAB)</span> là đường thẳng <span
+class="math inline">MN</span>. c) Với <span class="math inline">O=AC\cap
+BD</span>, giao tuyến là <span class="math inline">SO</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh: “Draw the pyramid. Use dashed lines for hidden edges.”
+<em>ICQs:</em> “Which edges are hidden?” (HS: <span
+class="math inline">AD</span>, <span class="math inline">CD</span>,
+<span class="math inline">SD</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc nối thiết diện theo đúng thứ tự quanh hình, kiểm
+tra từng đoạn thuộc mặt nào.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày hình vẽ và đáp án; lớp đối chiếu, sửa nét khuất nếu vẽ sai.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+ba kĩ năng của bài: xác định mặt phẳng, tìm giao tuyến hoặc giao điểm,
+tìm thiết diện.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong> Hidden edges <span
+class="math inline">AD</span>, <span class="math inline">CD</span>,
+<span class="math inline">SD</span> dashed; visible edges <span
+class="math inline">AB</span>, <span class="math inline">BC</span>,
+<span class="math inline">SA</span>, <span
+class="math inline">SB</span>, <span class="math inline">SC</span>
+solid.</p>
+<p>Plane <span class="math inline">(MNP)</span> cuts faces <span
+class="math inline">SAB</span>, <span class="math inline">SBC</span>,
+<span class="math inline">SCA</span> along <span
+class="math inline">MN</span>, <span class="math inline">NP</span>,
+<span class="math inline">PM</span>; the cross-section is triangle <span
+class="math inline">MNP</span>. <span
+class="math inline">(MNP)\cap(SAB)=MN</span>. <span
+class="math inline">(SAC)\cap(SBD)=SO</span> with <span
+class="math inline">O=AC\cap BD</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-2">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS liên hệ thiết diện với việc cắt vật
+thật; hoàn thành exit ticket Tiết 3; nhận bài về nhà và hướng chuẩn bị
+Bài 11.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: cắt một khối bánh hoặc một
+quả dưa bằng một nhát dao phẳng, mặt cắt hiện ra là thiết diện; mặt cắt
+có thể là tam giác, tứ giác hay ngũ giác tùy hướng cắt. Câu hỏi: vì sao
+các cạnh của mặt cắt đều là đoạn thẳng? Exit ticket 3 câu ở Phụ lục 2
+(phần Tiết 3). Bài về nhà: hoàn thành phiếu học tập câu 5–6, học toàn bộ
+thuật ngữ Phụ lục 1, đọc trước Bài 11. Hai đường thẳng song song.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp giải thích: mặt phẳng cắt giao
+với mỗi mặt phẳng của khối theo một đoạn thẳng nên thiết diện là đa
+giác; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống cắt bánh, lệnh: “Why are the sides of the cut straight segments?”
+<em>ICQs:</em> “What does the cutting plane meet on each face?” (HS: một
+đoạn giao tuyến thẳng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết một câu tiếng Việt kèm mẫu câu tiếng Anh; GV hỗ trợ diễn
+đạt.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt ý chính và tổng kết ba tiết. GV phát exit ticket, HS làm cá
+nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc chuẩn bị Bài 11 về hai đường thẳng song
+song trong không gian.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> A flat knife cut through a cake shows
+a cross-section. Each side is a straight segment, the intersection with
+one face.</p>
+<p><strong>Homework:</strong> Worksheet Questions 5–6; learn all terms
+in Appendix 1; read Lesson 11 in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>point</td>
+<td>/pɔɪnt/</td>
+<td>điểm</td>
+<td>Point <span class="math inline">A</span> lies in plane <span
+class="math inline">(P)</span>.</td>
+</tr>
+<tr>
+<td>line</td>
+<td>/laɪn/</td>
+<td>đường thẳng</td>
+<td>Line <span class="math inline">d</span> lies in plane <span
+class="math inline">(P)</span>.</td>
+</tr>
+<tr>
+<td>plane</td>
+<td>/pleɪn/</td>
+<td>mặt phẳng</td>
+<td>Three non-collinear points determine a plane.</td>
+</tr>
+<tr>
+<td>collinear</td>
+<td>/kəˈlɪniə(r)/</td>
+<td>thẳng hàng</td>
+<td><span class="math inline">A</span>, <span
+class="math inline">B</span>, <span class="math inline">M</span> are
+collinear.</td>
+</tr>
+<tr>
+<td>coplanar</td>
+<td>/kəʊˈpleɪnə(r)/</td>
+<td>đồng phẳng</td>
+<td>Four points of a tetrahedron are not coplanar.</td>
+</tr>
+<tr>
+<td>intersection</td>
+<td>/ˌɪntəˈsekʃn/</td>
+<td>giao</td>
+<td><span class="math inline">O=AC\cap BD</span> is an intersection
+point.</td>
+</tr>
+<tr>
+<td>line of intersection</td>
+<td>/laɪn ɒv ˌɪntəˈsekʃn/</td>
+<td>giao tuyến</td>
+<td>The line of intersection is <span
+class="math inline">SO</span>.</td>
+</tr>
+<tr>
+<td>pyramid</td>
+<td>/ˈpɪrəmɪd/</td>
+<td>hình chóp</td>
+<td>Pyramid <span class="math inline">S.ABCD</span> has apex <span
+class="math inline">S</span>.</td>
+</tr>
+<tr>
+<td>tetrahedron</td>
+<td>/ˌtetrəˈhiːdrən/</td>
+<td>hình tứ diện</td>
+<td>A tetrahedron has four triangular faces.</td>
+</tr>
+<tr>
+<td>cross-section</td>
+<td>/ˈkrɒs sekʃn/</td>
+<td>thiết diện</td>
+<td>The cross-section is triangle <span
+class="math inline">MNP</span>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Find two common points.” (Hãy
+tìm hai điểm chung.); “Use dashed lines for hidden edges.” (Dùng nét đứt
+cho cạnh khuất.); “Give a reason for each step.” (Nêu lí do cho mỗi
+bước.); “Check your drawing with your partner.” (Kiểm tra hình vẽ với
+bạn cùng cặp.); “Hand in your exit ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 10. Đường thẳng và mặt phẳng trong không
+gian (Worksheet — Lesson 10. Lines and Planes in Space).</strong> Họ tên
+HS: ………… Lớp: ………… <em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng
+Việt trong ngoặc. (Instructions: questions in English, Vietnamese hints
+in brackets.)</em></p>
+<p><strong>Question 1.</strong> Which data determine exactly one plane?
+Give a reason. <em>(Dữ kiện nào xác định duy nhất một mặt phẳng? Nêu lí
+do.)</em> a) Three non-collinear points <span
+class="math inline">A</span>, <span class="math inline">B</span>, <span
+class="math inline">C</span>. b) Three collinear points. c) A point
+<span class="math inline">S</span> and a line <span
+class="math inline">AB</span> with <span class="math inline">S\notin
+AB</span>. d) Two intersecting lines <span class="math inline">SA</span>
+and <span class="math inline">AB</span>.</p>
+<p><strong>Question 2.</strong> In pyramid <span
+class="math inline">S.ABCD</span>, <span class="math inline">M</span> is
+a point on edge <span class="math inline">SB</span>. Prove that <span
+class="math inline">M</span> lies in plane <span
+class="math inline">(SBC)</span> and in plane <span
+class="math inline">(SAB)</span>. <em>(Chứng minh <span
+class="math inline">M</span> thuộc hai mặt phẳng <span
+class="math inline">(SBC)</span> và <span
+class="math inline">(SAB)</span>.)</em></p>
+<p><strong>Question 3.</strong> In pyramid <span
+class="math inline">S.ABCD</span> with <span
+class="math inline">O=AC\cap BD</span>, find the line of intersection of
+planes <span class="math inline">(SAC)</span> and <span
+class="math inline">(SBD)</span>. <em>(Tìm giao tuyến của <span
+class="math inline">(SAC)</span> và <span
+class="math inline">(SBD)</span>.)</em></p>
+<p><strong>Question 4.</strong> In pyramid <span
+class="math inline">S.ABCD</span>, <span class="math inline">M</span> is
+a point on edge <span class="math inline">SC</span>. Find the
+intersection point of line <span class="math inline">AM</span> and plane
+<span class="math inline">(SBD)</span>, naming the auxiliary plane you
+use. <em>(Tìm giao điểm của <span class="math inline">AM</span> và <span
+class="math inline">(SBD)</span>, nêu mặt phẳng phụ đã dùng.)</em></p>
+<p><strong>Question 5.</strong> Draw pyramid <span
+class="math inline">S.ABCD</span>. List the hidden edges and the visible
+edges. <em>(Vẽ hình chóp <span class="math inline">S.ABCD</span>; liệt
+kê cạnh khuất và cạnh thấy.)</em></p>
+<p><strong>Question 6.</strong> In tetrahedron <span
+class="math inline">ABCD</span>, <span class="math inline">M</span>,
+<span class="math inline">N</span>, <span class="math inline">P</span>
+are the midpoints of <span class="math inline">AB</span>, <span
+class="math inline">AC</span>, <span class="math inline">AD</span>. What
+is the cross-section of the tetrahedron cut by plane <span
+class="math inline">(MNP)</span>? Explain why opposite edges <span
+class="math inline">AB</span> and <span class="math inline">CD</span> do
+not intersect. <em>(Thiết diện là hình gì? Vì sao hai cạnh đối diện
+<span class="math inline">AB</span> và <span
+class="math inline">CD</span> không cắt nhau?)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Dữ kiện nào xác định duy nhất một mặt phẳng? A. Ba
+điểm thẳng hàng. B. Ba điểm không thẳng hàng. C. Một điểm. D. Một đường
+thẳng. 2. Nếu đường thẳng <span class="math inline">d</span> có hai điểm
+phân biệt thuộc mặt phẳng <span class="math inline">(P)</span> thì: A.
+<span class="math inline">d</span> cắt <span
+class="math inline">(P)</span> tại một điểm. B. <span
+class="math inline">d\subset(P)</span>. C. <span
+class="math inline">d</span> không có điểm chung với <span
+class="math inline">(P)</span>. D. Chưa kết luận được. 3. Complete the
+sentence: “Three ………… points determine exactly one plane.” <em>(Điền từ
+tiếng Anh còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Giao tuyến của hai mặt phẳng phân biệt là: A. một
+điểm. B. một đoạn thẳng. C. một đường thẳng. D. một mặt phẳng. 2. Để tìm
+giao tuyến của hai mặt phẳng, cần tìm: A. một điểm chung. B. hai điểm
+chung phân biệt. C. ba điểm chung. D. một đường thẳng song song. 3.
+Write in English the line of intersection of <span
+class="math inline">(SAB)</span> and <span
+class="math inline">(SBC)</span> in pyramid <span
+class="math inline">S.ABCD</span>. <em>(Viết bằng tiếng Anh giao tuyến
+của <span class="math inline">(SAB)</span> và <span
+class="math inline">(SBC)</span>.)</em></p>
+<p><strong>Exit ticket — Tiết 3 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Hình tứ diện có bao nhiêu mặt? A. <span
+class="math inline">3</span> B. <span class="math inline">4</span> C.
+<span class="math inline">5</span> D. <span
+class="math inline">6</span>. 2. Trong hình chóp <span
+class="math inline">S.ABCD</span>, cạnh nào sau đây vẽ nét đứt? A. <span
+class="math inline">AB</span> B. <span class="math inline">BC</span> C.
+<span class="math inline">SD</span> D. <span
+class="math inline">SA</span>. 3. Complete the sentence: “The ………… is
+the polygon common to the cutting plane and the solid.” <em>(Điền từ
+tiếng Anh còn thiếu.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: a) Có, mặt phẳng
+<span class="math inline">(ABC)</span>. b) Không, ba điểm thẳng hàng
+thuộc vô số mặt phẳng. c) Có, mặt phẳng <span
+class="math inline">(SAB)</span>. d) Có, mặt phẳng <span
+class="math inline">(SAB)</span>. - Question 2: <span
+class="math inline">M\in SB\subset(SBC)</span> nên <span
+class="math inline">M\in(SBC)</span>; <span class="math inline">M\in
+SB\subset(SAB)</span> nên <span class="math inline">M\in(SAB)</span>. -
+Question 3: <span class="math inline">S</span> và <span
+class="math inline">O</span> cùng thuộc <span
+class="math inline">(SAC)</span> và <span
+class="math inline">(SBD)</span> nên giao tuyến là <span
+class="math inline">SO</span>. - Question 4: Mặt phẳng phụ <span
+class="math inline">(SAC)</span> chứa <span
+class="math inline">AM</span>; <span
+class="math inline">(SAC)\cap(SBD)=SO</span>; gọi <span
+class="math inline">I=AM\cap SO</span> thì <span
+class="math inline">I\in AM</span> và <span class="math inline">I\in
+SO\subset(SBD)</span> nên <span
+class="math inline">I=AM\cap(SBD)</span>. - Question 5: Cạnh khuất <span
+class="math inline">AD</span>, <span class="math inline">CD</span>,
+<span class="math inline">SD</span> vẽ nét đứt; cạnh thấy <span
+class="math inline">AB</span>, <span class="math inline">BC</span>,
+<span class="math inline">SA</span>, <span
+class="math inline">SB</span>, <span class="math inline">SC</span> vẽ
+nét liền. - Question 6: Thiết diện là tam giác <span
+class="math inline">MNP</span>. Nếu <span class="math inline">AB</span>
+cắt <span class="math inline">CD</span> thì bốn điểm <span
+class="math inline">A</span>, <span class="math inline">B</span>, <span
+class="math inline">C</span>, <span class="math inline">D</span> đồng
+phẳng, trái với định nghĩa tứ diện, nên <span
+class="math inline">AB</span> và <span class="math inline">CD</span>
+không cắt nhau.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-B; 3:
+non-collinear. Tiết 2: 1-C; 2-B; 3: “The line of intersection is <span
+class="math inline">SB</span>.” Tiết 3: 1-B; 2-C; 3: cross-section.</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu phiếu chấm theo ý: nêu đúng
+điều kiện xác định mặt phẳng, chỉ ra đúng hai điểm chung cho giao tuyến,
+nêu đúng mặt phẳng phụ cho giao điểm, vẽ đúng nét khuất. Kết luận chỉ
+dựa trên hình vẽ mà không có lập luận quan hệ thuộc không được điểm tối
+đa. Lỗi chính tả, phát âm tiếng Anh nhỏ không trừ điểm toán; HS trình
+bày bằng tiếng Việt vẫn được điểm toán đầy đủ nếu lập luận đúng, thuật
+ngữ tiếng Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Xác định mặt phẳng kèm điều kiện, tìm đúng giao tuyến, giao điểm,
+thiết diện, vẽ đúng nét khuất</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như thiếu một lí do quan hệ
+thuộc</td>
+<td>Quên điều kiện không thẳng hàng, nhầm giao tuyến với giao điểm, vẽ
+cạnh khuất nét liền</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự quan sát, quay mô hình số để kiểm tra cạnh khuất, không chia sẻ
+thông tin cá nhân</td>
+<td>Dùng mô hình số khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở mô hình hình học động
+của hình chóp <span class="math inline">S.ABCD</span>, quay chậm quanh
+trục đứng và dừng ở hướng vẽ quen thuộc để HS đối chiếu cạnh khuất <span
+class="math inline">AD</span>, <span class="math inline">CD</span>,
+<span class="math inline">SD</span>; sau đó quay mô hình tứ diện để thấy
+hai cạnh đối diện không cắt nhau. Chỉ GV thao tác trên máy chiếu; HS
+quan sát, dự đoán và ghi kết luận, không cần tài khoản, không nhập thông
+tin cá nhân. Nếu không có thiết bị, thay bằng mô hình khung dây và tờ
+bìa mô phỏng mặt phẳng.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 11, tập 1,
+bộ Kết nối tri thức với cuộc sống, Chương IV, Bài 10. Đường thẳng và mặt
+phẳng trong không gian. - Công văn 5512/BGDĐT-GDTrH về xây dựng kế hoạch
+bài dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về khung năng lực số
+của người học. - Chương trình giáo dục phổ thông môn Toán (yêu cầu cần
+đạt về điểm, đường thẳng, mặt phẳng trong không gian, giao tuyến, giao
+điểm, hình chóp, hình tứ diện và thiết diện).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ vật thật cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2, hình vẽ đúng đường
+khuất và tổng thời lượng mỗi tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-11/KHBD-Toan11-Bai10-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan11-Bai10-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=11">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 11 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>
