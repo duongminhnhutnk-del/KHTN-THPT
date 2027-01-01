@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số — KHBD song ngữ Mức 2 Toán 12</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 12 Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số (Investigating and Graphing Functions): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=12">Danh mục KHBD song ngữ</a> · Toán 12</p>
+<h1>Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số</h1>
+<p class="en">Lesson 4. Investigating and Graphing Functions — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai04-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai04-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=12">← Các bài Toán 12</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 4. KHẢO SÁT SỰ BIẾN THIÊN VÀ VẼ ĐỒ THỊ CỦA HÀM
+SỐ</strong> <em>(Lesson 4. Investigating and Graphing
+Functions)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+12 · <strong>Thời lượng:</strong> 3 tiết (3 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 12,
+tập 1), Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số. Theo
+Phụ lục IV Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ các tiết:</strong> Tiết 1 — sơ đồ khảo sát hàm số và
+hàm số bậc ba. Tiết 2 — hàm số bậc bốn trùng phương và tính đối xứng của
+đồ thị. Tiết 3 — hàm phân thức bậc nhất trên bậc nhất, biện luận số
+nghiệm bằng đồ thị và vận dụng tổng hợp.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh. GV đánh giá riêng ba mặt toán học, ngôn ngữ và năng lực
+số theo rubric ở Phụ lục 3, không trừ điểm toán vì lỗi tiếng Anh
+nhỏ.</p>
+<div class="line-block">Thành phần | Nội dung Tiếng Việt | Nội dung
+Tiếng Anh |</div>
+<p>|—|—|—|</p>
+<div class="line-block">Kiến thức (Knowledge) | • Nêu được sơ đồ khảo
+sát hàm số gồm tập xác định, sự biến thiên, bảng biến thiên và đồ thị; •
+Khảo sát và vẽ được đồ thị hàm số bậc ba, xác định cực trị, giao điểm
+với hai trục, tâm đối xứng là điểm uốn; • Khảo sát và vẽ được đồ thị hàm
+số bậc bốn trùng phương, vận dụng tính chẵn và đối xứng qua trục tung; •
+Khảo sát và vẽ được đồ thị hàm phân thức bậc nhất trên bậc nhất, xác
+định hai đường tiệm cận và tâm đối xứng; • Dùng đồ thị biện luận số
+nghiệm của phương trình <span class="math inline">f(x)=m</span> theo giá
+trị cực trị; • Nhận biết hình dạng đồ thị ba dạng hàm cơ bản theo dấu hệ
+số cao nhất. | • State the scheme for investigating a function: domain,
+variation, variation table and graph; • Investigate and graph a cubic
+function, finding extrema, intercepts and the centre of symmetry; •
+Investigate and graph a quartic function of the form <span
+class="math inline">y=ax^4+bx^2+c</span>, using evenness and symmetry
+about the <span class="math inline">y</span>-axis; • Investigate and
+graph a rational function <span
+class="math inline">y=\dfrac{ax+b}{cx+d}</span>, finding both asymptotes
+and the centre of symmetry; • Use the graph to discuss the number of
+solutions of <span class="math inline">f(x)=m</span>; • Recognise the
+shapes of the three basic graphs from the leading coefficient. |</div>
+<div class="line-block">Năng lực Toán học (Mathematical competencies) |
+• Tư duy và lập luận toán học: suy luận hình dạng đồ thị từ bảng biến
+thiên và kiểm tra tính nhất quán giữa bảng, giới hạn, tiệm cận; • Mô
+hình hóa toán học: đọc thông tin về một đại lượng từ đồ thị hàm số của
+nó; • Giải quyết vấn đề toán học: thực hiện trọn quy trình khảo sát,
+biện luận số nghiệm theo tham số <span class="math inline">m</span>; •
+Giao tiếp toán học: trình bày bài khảo sát bằng tiếng Việt kèm thuật ngữ
+và mẫu câu tiếng Anh; • Sử dụng công cụ, phương tiện học toán: vẽ tay
+đúng tỉ lệ và đối chiếu bằng GeoGebra khi điều kiện cho phép. | •
+Mathematical thinking and reasoning: infer the graph shape from the
+variation table and check consistency; • Mathematical modelling: read
+information about a quantity from its graph; • Problem solving: carry
+out the full investigation and discuss solutions by parameter <span
+class="math inline">m</span>; • Mathematical communication: present the
+investigation with English terms and sentence frames; • Using
+mathematical tools: draw accurately by hand and compare with GeoGebra.
+|</div>
+<div class="line-block">Năng lực chung (General competencies) | • Tự chủ
+và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự kiểm tra bằng
+exit ticket cuối mỗi tiết; • Giao tiếp và hợp tác: thảo luận theo cặp,
+phân công người đọc đề tiếng Anh, người lập bảng biến thiên, người vẽ đồ
+thị; • Giải quyết vấn đề và sáng tạo: tự chọn một hàm số thuộc ba dạng
+cơ bản và dự đoán hình dạng đồ thị trước khi khảo sát. | • Autonomy and
+self-study: read the Terminology Box, make term cards, check learning
+with exit tickets; • Communication and collaboration: work in pairs with
+clear roles — reader, table maker, graph drawer; • Problem solving and
+creativity: choose a function of a basic form and predict its graph
+shape. |</div>
+<div class="line-block">Phẩm chất (Qualities) | • Trung thực: vẽ đồ thị
+đúng theo bảng biến thiên đã lập, không sửa hình cho đẹp khi bảng còn
+sai mà quay lại kiểm tra tính toán; • Trách nhiệm: hoàn thành phiếu học
+tập, nộp exit ticket đúng thời gian; • Chăm chỉ: luyện đọc thuật ngữ và
+mẫu câu tiếng Anh trong giờ và ở nhà. | • Honesty: draw the graph from
+your variation table; if they disagree, recheck the computation; •
+Responsibility: finish the worksheet and hand in exit tickets on time; •
+Diligence: practise the English terms and sentence frames in class and
+at home. |</div>
+<div class="line-block">Mục tiêu ngôn ngữ CLIL (CLIL language
+objectives) | HS đọc, viết và dùng đúng 10 thuật ngữ: domain, variation
+table, intercept, centre of symmetry, axis of symmetry, even function,
+asymptote, cubic function, quartic function, number of solutions. Mẫu
+câu: “The graph crosses the <span class="math inline">y</span>-axis at
+<span class="math inline">(0;2)</span>.”; “The function is even, so its
+graph is symmetric about the <span class="math inline">y</span>-axis.”;
+“The equation has three distinct solutions when <span
+class="math inline">-2&lt;m&lt;2</span>.” | Students read, write and use
+10 key terms: domain, variation table, intercept, centre of symmetry,
+axis of symmetry, even function, asymptote, cubic function, quartic
+function, number of solutions, and use the sentence frames listed in the
+Vietnamese column. |</div>
+<div class="line-block">Năng lực số (Digital competence, Thông tư
+02/2025/TT-BGDĐT) | • Khai thác thông tin và dữ liệu: đối chiếu đồ thị
+vẽ tay với đồ thị số, phát hiện sai lệch về điểm cực trị, giao điểm và
+tiệm cận; • Giao tiếp và hợp tác trong môi trường số: nộp ảnh chụp phiếu
+hoặc exit ticket qua kênh lớp học nếu nhà trường tổ chức, không đăng
+thông tin cá nhân; • An toàn: không chia sẻ họ tên đầy đủ, số điện
+thoại, địa chỉ, ảnh cá nhân lên các trang công cộng. GV không thu thập
+dữ liệu cá nhân của HS trong bài học này; HS làm bài trên giấy vẫn đạt
+mục tiêu toán và ngôn ngữ, phần năng lực số ghi “chưa quan sát được”. |
+• Information and data literacy: compare hand-drawn graphs with digital
+graphs and detect discrepancies; • Digital communication and
+collaboration: submit worksheet photos only through the class channel,
+with no personal information; • Safety: do not share full names, phone
+numbers, addresses or personal photos on public sites. No personal data
+is collected in this lesson. |</div>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 12 tập 1
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, bảng biến thiên mẫu, các ví dụ và đáp án ngắn
+bằng tiếng Anh; phiếu học tập song ngữ in sẵn (Phụ lục 2) và exit ticket
+cho từng tiết; máy chiếu, máy tính, máy tính cầm tay dự phòng; đồng hồ
+bấm giờ hiển thị trên màn hình để HS tự điều tiết thời gian thảo luận.
+GV chuẩn bị sẵn giấy kẻ ô hoặc bảng phụ có hệ trục tọa độ để HS vẽ đồ
+thị theo đúng tỉ lệ, cùng thước kẻ và bút hai màu.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), thước kẻ để lập bảng biến thiên và vẽ đồ thị, máy tính cầm tay,
+phiếu học tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu đồ thị của ba hàm số mẫu trên GeoGebra sau khi HS đã vẽ
+tay, để lớp đối chiếu hình dạng, điểm cực trị, giao điểm với hai trục và
+đường tiệm cận; HS dự đoán trước khi hiện đồ thị mẫu. HS không cần tài
+khoản cá nhân, không đăng nhập trang lạ, không gửi dữ liệu cá nhân; chỉ
+GV thao tác trên máy chiếu hoặc HS dùng thiết bị của nhà trường theo
+hướng dẫn.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV viết Terminology Box, bảng biến thiên và ví dụ
+lên bảng theo đúng cột phải của các bảng tổ chức thực hiện; việc kiểm
+chứng bằng công cụ số thay bằng tính tay và máy tính cầm tay; phiếu học
+tập và exit ticket vẫn dùng bản giấy như bình thường, mục tiêu toán và
+ngôn ngữ không thay đổi.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong suốt bài
+học; mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận
+tiếng Việt, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng
+Anh nhỏ không làm mất điểm toán; điều quan trọng là lập luận đúng, trình
+bày đủ bước và dùng đúng thuật ngữ trọng tâm. Khi ghi bảng biến thiên,
+HS dùng thước kẻ, ghi rõ tập xác định, dấu của đạo hàm và các giá trị
+tại mốc.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<div class="line-block">Tiết | Hoạt động | Nội dung chính | Thời lượng
+|</div>
+<p>|—|—|—|—|</p>
+<div class="line-block">1 | Hoạt động 1. Mở đầu (Warm-up) | Từ các mảnh
+kiến thức đến một bài khảo sát trọn vẹn | 5 phút |</div>
+<div class="line-block">1 | Hoạt động 2. Hình thành kiến thức mới (New
+knowledge) | 2A. Sơ đồ khảo sát; 2B. Khảo sát hàm số bậc ba mẫu | 20
+phút |</div>
+<div class="line-block">1 | Hoạt động 3. Luyện tập (Practice) | Khảo sát
+hàm bậc ba có hệ số cao nhất mang dấu trừ | 13 phút |</div>
+<div class="line-block">1 | Hoạt động 4. Vận dụng (Application) | Biện
+luận số nghiệm bằng đồ thị, exit ticket, giao bài về nhà | 7 phút
+|</div>
+<div class="line-block">2 | Hoạt động 1. Mở đầu (Warm-up) | Nhận biết
+hàm chẵn và trục đối xứng | 5 phút |</div>
+<div class="line-block">2 | Hoạt động 2. Hình thành kiến thức mới (New
+knowledge) | 2A. Đặc điểm hàm bậc bốn trùng phương; 2B. Khảo sát ví dụ
+mẫu | 20 phút |</div>
+<div class="line-block">2 | Hoạt động 3. Luyện tập (Practice) | Hàm bậc
+bốn có giá trị cực tiểu bằng 0 | 13 phút |</div>
+<div class="line-block">2 | Hoạt động 4. Vận dụng (Application) | Dự
+đoán hình dạng đồ thị từ hệ số, exit ticket, giao bài về nhà | 7 phút
+|</div>
+<div class="line-block">3 | Hoạt động 1. Mở đầu (Warm-up) | Hai nhánh đồ
+thị và hai đường tiệm cận | 5 phút |</div>
+<div class="line-block">3 | Hoạt động 2. Hình thành kiến thức mới (New
+knowledge) | 2A. Đặc điểm hàm phân thức bậc nhất trên bậc nhất; 2B. Khảo
+sát ví dụ mẫu | 20 phút |</div>
+<div class="line-block">3 | Hoạt động 3. Luyện tập (Practice) | Khảo sát
+hàm phân thức đồng biến trên từng khoảng | 13 phút |</div>
+<div class="line-block">3 | Hoạt động 4. Vận dụng (Application) | Tổng
+kết ba dạng đồ thị, exit ticket, giao bài về nhà | 7 phút |</div>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó; GV linh hoạt xê dịch tối đa 1 phút giữa bước thực hiện và
+bước báo cáo nếu lớp cần thêm thời gian thảo luận, nhưng giữ nguyên tổng
+45 phút của tiết.</p>
+<h3 id="tiết-1-period-1-sơ-đồ-khảo-sát-và-hàm-số-bậc-ba">TIẾT 1 (Period
+1): Sơ đồ khảo sát và hàm số bậc ba</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS hệ thống lại các công cụ đã học ở
+Bài 1 đến Bài 3 và thấy chúng hợp thành quy trình khảo sát một hàm
+số.</p>
+<p><strong>b) Nội dung:</strong> GV chiếu bốn thẻ kiến thức: dấu của đạo
+hàm, cực trị, giá trị lớn nhất nhỏ nhất, đường tiệm cận. Câu hỏi: để vẽ
+đúng đồ thị của một hàm số chưa biết hình dạng, cần trả lời những câu
+hỏi nào về hàm số đó. HS thảo luận và đề xuất danh sách: xác định ở đâu,
+tăng giảm thế nào, đỉnh đáy ở đâu, đi về đâu ở vô cực, cắt hai trục tại
+đâu.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp đề xuất được ít nhất bốn câu
+hỏi khảo sát và gắn được mỗi câu hỏi với một công cụ đã học.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu bốn
+thẻ kiến thức, lệnh: “What do we need to know before drawing a graph?”
+<em>ICQs:</em> “Do we need the domain first?” (HS: cần tập xác định
+trước.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, lập danh sách câu hỏi khảo sát; GV gợi ý song ngữ: “Where does it
+increase? Where are the turning points?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo danh sách; lớp bổ sung ý về giao điểm với hai trục và dáng điệu ở vô
+cực.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV chốt sơ đồ
+khảo sát ba phần và giới thiệu thuật ngữ domain, intercept, variation
+table.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> domain /dəˈmeɪn/ — tập xác định;
+intercept /ˈɪntəsept/ — giao điểm với trục tọa độ; investigate
+/ɪnˈvestɪɡeɪt/ — khảo sát.</p>
+<p><strong>Warm-up:</strong> Before drawing a graph, ask: Where is it
+defined? Where does it increase or decrease? Where are the turning
+points? What happens at infinity? Where does it cross the axes?</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được sơ đồ khảo sát ba phần và
+thực hiện trọn bài khảo sát hàm số bậc ba <span
+class="math inline">y=x^3-3x^2+2</span>, vẽ đồ thị đúng chiều biến
+thiên.</p>
+<p><strong>b) Nội dung:</strong> 2A. Sơ đồ: tập xác định; sự biến thiên
+gồm đạo hàm, xét dấu, cực trị, giới hạn, tiệm cận nếu có, bảng biến
+thiên; đồ thị gồm giao điểm với trục tung, trục hoành, điểm cực trị, tâm
+hoặc trục đối xứng, điểm phụ. 2B. Ví dụ mẫu <span
+class="math inline">y=x^3-3x^2+2</span>: tập xác định <span
+class="math inline">\mathbb{R}</span>; <span
+class="math inline">y&#39;=3x^2-6x=3x(x-2)</span>; đồng biến trên <span
+class="math inline">(-\infty;0)</span> và <span
+class="math inline">(2;+\infty)</span>, nghịch biến trên <span
+class="math inline">(0;2)</span>; cực đại tại <span
+class="math inline">x=0</span> giá trị <span
+class="math inline">2</span>, cực tiểu tại <span
+class="math inline">x=2</span> giá trị <span
+class="math inline">-2</span>; giới hạn hai đầu <span
+class="math inline">-\infty</span> và <span
+class="math inline">+\infty</span>; giao trục tung tại <span
+class="math inline">(0;2)</span>, giao trục hoành tại <span
+class="math inline">(1;0)</span>, <span
+class="math inline">(1-\sqrt{3};0)</span>, <span
+class="math inline">(1+\sqrt{3};0)</span>; tâm đối xứng là điểm uốn
+<span class="math inline">(1;0)</span>. Đồ thị ở cuối hoạt động này.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi sơ đồ khảo sát song ngữ; lập
+đúng bảng biến thiên của ví dụ mẫu và vẽ đồ thị qua các điểm cực trị,
+giao điểm đã tìm, hai đầu đi đúng chiều.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc sơ đồ tiếng Anh trên slide, nhấn mạnh bảng biến
+thiên là bản đồ để vẽ đồ thị, không vẽ theo cảm tính. <em>ICQs:</em>
+“Which comes first: the variation table or the graph?” (HS: bảng biến
+thiên trước.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> GV làm mẫu 2B
+trong 4 phút ở phần tập xác định, đạo hàm và bảng biến thiên, chỉ rõ
+cách ghi giới hạn hai đầu theo dấu hệ số của <span
+class="math inline">x^3</span>. HS hoàn thiện theo cặp trong 6 phút:
+phân tích <span class="math inline">x^3-3x^2+2=(x-1)(x^2-2x-2)</span> để
+tìm giao điểm với trục hoành, xác định tâm đối xứng <span
+class="math inline">(1;0)</span> là trung điểm của hai điểm cực trị của
+đồ thị, vẽ đồ thị trên giấy kẻ ô. GV hỗ trợ cặp yếu bằng danh sách điểm
+cần đánh dấu trước khi nối đường cong.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo
+cáo: bảng biến thiên; giao điểm và tâm đối xứng; đồ thị vẽ tay. Lớp đối
+chiếu đồ thị mẫu chiếu trên màn hình, kiểm tra hai đầu đồ thị và vị trí
+ba giao điểm với trục hoành.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+sơ đồ khảo sát và đặc điểm hàm bậc ba: hai đầu ngược chiều, tối đa hai
+điểm cực trị, tâm đối xứng là điểm uốn. HS đọc mẫu câu “The graph
+crosses the <span class="math inline">y</span>-axis at <span
+class="math inline">(0;2)</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> cubic function — hàm số bậc ba;
+centre of symmetry — tâm đối xứng; turning point — điểm đổi chiều.</p>
+<p><strong>Scheme:</strong> domain; variation (derivative, sign,
+extrema, limits, asymptotes, variation table); graph (intercepts,
+extrema, symmetry, extra points).</p>
+<p><strong>Example:</strong> <span
+class="math inline">y=x^3-3x^2+2</span>, <span
+class="math inline">y&#39;=3x(x-2)</span>.</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th><span class="math inline">x</span></th>
+<th><span class="math inline">-\infty</span></th>
+<th></th>
+<th><span class="math inline">0</span></th>
+<th></th>
+<th><span class="math inline">2</span></th>
+<th></th>
+<th><span class="math inline">+\infty</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">y&#39;</span></td>
+<td></td>
+<td><span class="math inline">+</span></td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">-</span></td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">+</span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math inline">y</span></td>
+<td><span class="math inline">-\infty</span></td>
+<td><span class="math inline">\nearrow</span></td>
+<td><span class="math inline">2</span></td>
+<td><span class="math inline">\searrow</span></td>
+<td><span class="math inline">-2</span></td>
+<td><span class="math inline">\nearrow</span></td>
+<td><span class="math inline">+\infty</span></td>
+</tr>
+</tbody>
+</table>
+<p>Intercepts: <span class="math inline">(0;2)</span>, <span
+class="math inline">(1;0)</span>, <span
+class="math inline">(1-\sqrt{3};0)</span>, <span
+class="math inline">(1+\sqrt{3};0)</span>. Centre of symmetry <span
+class="math inline">(1;0)</span>.</p>
+</div>
+</div>
+<figure>
+<img alt="Hình 1. Đồ thị hàm số $y=x^3-3x^2+2$ với cực đại $(0;2)$, cực tiểu $(2;-2)$ và tâm đối xứng $(1;0)$" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnYAAAOQCAIAAAA7XKuFAAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR42uzde1xU1fr48YVOgKJGKjqKiibHTAUrMzvi3dFKPXk8XoEy/Wbfb2Zq1ikt/WmYWp2yjvfKkvIknLSLJmoZHm9AUXZK8JqYqJijJN7AFEb5/THj3hvE4bb3zN57Pu+XfzzIMMw8M8Mza81az/IrLi4WAABAbTVIAQAAlFgAACixAABQYgEAACUWAABKLAAAlFgAAECJBQCAEgsAACUWAABQYgEAoMQCAECJBQAAlFgAACixAABQYgEAACUWAABKLADAFBIShJ+f6NdPxMSQDEosAEA96elCCJGcLBITSQYlFgCgntxcVxAZSTIosQAADbRvTw4osQAA9WzdSg4osQAADdjtrqBtW5JBiQUAaCA8nBxQYgEAKpHWOoESCwBQU0GBHIeFkQ9KLABAA6Gh5IASCwBQyb595IASCwDQwLlzchwSQj4osQAADQQFkQNKLABAJc4GxaDEAgBURoNiSiwAQFs0KKbEAgDURINiSiwAQBM0KKbEAgC0RYNiSiwAQDU0KKbEAgA0QYNiSiwAQHM0KKbEAgBUQ4NiSiwAQBPKBsXNmpEPSiwAQAMWCzmgxAIAVJKURA4osQAALdls5IASCwDQACfFUmIBAGpKTCQHlFgAgJa6diUHlFgAgAbq1ycHlFgAgEqys8kBJRYAoLGICHJAiQUAaKBuXXJAiQUAqCQtjRxQYgEAGqNBMSUWAKAJGhRTYgEAqqFBMSUWAKAtGhRTYgEAmqBBMSUWAKAmGhRTYgEA2qJBMSUWAKAJGhRTYgEAqqFBMSUWAKA5JoopsQAA1Vy8SA4osQAADWRmkgNKLABAYy1bkgNKLABAJXl55IASCwDQACfZUWIBANqKjiYHlFgAgHpyc8kBJRYAoIHkZHJAiQUAaGnQIHJAiYWRXblyJSMjY9euXWV+9/Lly2lpafn5+SQK8IyCAnJQRRZSAD3Izs7+5JNPfvrpp927dx86dOjq1asWi+XAgQOtW7dWXszhcLRp0+b48eNNmzbdsWNHqe8C0ILyg9jgYPLBKBZG43A4IiIihgwZcv/991+9etX5PwsXLix1sZMnTx4/flwI8dtvv82fP5+8AR7Wrh05oMTCaMLDwwcMGDBy5Mj4+Pj/+7//c/7nv/71r8LCQuXFmjdv/sYbb9SoUUMIceXKFfIGeMCJE+SAEguziIuLCwwMFEKcPXt206ZNpb7797//PTExUQjBLDHgGUePynFICPmgxMLIGjdu/PDDDzvjtWvX3niBv/zlL35+fg888AC5AjwsKIgcUGJhcKNGjXIGSUlJzo9mlfbs2dOiRYtOnTqRKMAD0tPJASUWJtK/f3/nXPHvv//+7bfflvru6tWr//d//5csAZ4hrSiOjCQZlFgYX1BQUM+ePZ3xN998o/zWlStXVq9e/eSTT5IlwMPatycHlFiYwoMPPugM0kqe8bFixYqHH364fv36pAjwjMREclBFtJ6ATvXr188ZfPfdd1evXq1Zs6YQ4vLly/Pnz9+xYwf5ATyva1dywCgWptCuXbuGDRsKIfLz8/fv3+/8zyVLlvztb39r2rQp+QE8w+GQYyaPKLEwCT8/v27dujnjzMxMIUReXt7SpUunTZtGcgCPyckhB5RYmFHX69NSzhI7c+bM8ePH8yks4L2XJDmgxMIsunTpIpXYPXv2pKSkPPPMM6QF8KSLF8kBJRZm1KlTJ2c74oyMjGeeeWbhwoUWCwv0AI/KzJRjWjtRYmEeQUFBd9xxhxDi2LFjoaGhPXr0ICeAF9GgmBILU7nrrruEEMHBwW+88QbZADwvK4scUGJhUq1atRJCzJkzp1GjRmQD8LwDB1yB1UoyKLEwl4MHD9pstqeeeopUAN7Vuzc5qDQWj0C/0tPTd+7c+fPPP/v5+ZENwCu2biUHjGJhOufOnYuNjY2Pj2/SpAnZALzFbncFbduSDEosTKG4uHj06NFPPPHEgAEDyAagB+Hh5IASC1OYNWtWcHDw1KlTSQXgRdnZ5IASC4P7/PPPO3fu/NRTT507d04I8eqrr2ZkZKxYsYLMAPoREUEOKs2vuLiYLMC7mjdvnpOTI4Ro0KDBbbfd1qlTp48++iggIIDMAF4fxbZq5YqPHBEtW5ISRrEwmvDrH/Lk5+c/9thjiYmJ1FdAD9LSyEG1sGkH3rdu3boPPvigsLBw2LBhrVu3JiGADjGEpcTCkOrVqzdlyhTyAOhNXh45qBYmigEAZWOimBILANBWdDQ5oMQCANSzdy85oMQCADSQkeEKOCmWEgsA0ESXLuSAEgsAUEluLjmgxAIANFBQIMdhYeSDEgsA0EBoKDmgxAIAVLJvHzmgxAIANHDunBw3a0Y+KLEAAA1YaLZLiQUAqCUpiRxQYgEAWrLZyAElFgCgHmlfLK2dKLEwp4KCgpiYGPIAeF5yMjmgxMLU5s+fn5iYmJ2dTSoAbxk0iBxQYmHGIeysWbOEEC+99BLZADz76iMHlFiYfQjrDBjIAh6mbFAcHEw+KLEw6RDWiYEs4C3t2pEDSixMOoRlIAt4Ht0TKbHwlSEsA1nAw5TdE9m0Q4mFmYewDGQBLwoKIgeUWJh6CMtAFvAkuidSYmHyIaztet+2DRs2MJAFvCI6mhxQYmG6IWxcXNymTZuc/zlgwIDTp09HRkYykAU8Y+9eckCJhRmHsFarNSUlZebMmRbFAVohISE//vjjpEmTGMgCHpCRIb30SAYlFmYZwu7cuTMjIyMqKurG71oslgULFmzYsIGBLOAxXbqQg6rjmF3oyKVLlzZt2mRxe/rzgAEDOnfuTK4A7ShbO4ESC5MIqdicVAhTV4CWlA2Kw8LIR9UxUQwAuKnQUHJAiQUAqCQtjRxQYgEAGmvZkhxQYgEAKsnKIgeUWACABg4ccAVWK8mgxAIANNC7NzmgxAIA1LN1KzmgxAIANGC3u4K2bUkGJRYAoIHwcHJAiQUAqIRTNiixAADNde1KDiixAACVnDhBDiixAAANHD0qx0FB5IMSCwDQAIdaUWIBAKpJTycHlFgAgAak89gjI0kGJRYAoIH27ckBJRYAoJ7ERHJAiQUAaGnQIHJAiQUAqMThIAeUWACABnJy5Dg4mHxQYgEAGmjXjhxQYgEAKtm3jxxQYgEAGjh3To5p7USJBQBoggbFlFgAgGqSksgBJRYAoCWbjRxQYgEA6pEaFPNBLCUWAKCm5GRKLCUWAKClLl3IASUWAKASaZYYlFgAgJoKCuQ4LIx8UGIBABoIDSUHlFgAgErS0sgBJRYAoLGWLckBJRYAoJKsLHJAiQUAaODAAVdgtZIMSiwAQAO9e5MDSiwAQD2JieSAEgsA0FLXruSAEgsAUImy70T9+uSDEgsAUImye2JwMPmgxAIANNCuHTmgxAIAVEJrJ0osAEBzzZqRA0osAEAlytZOFgv5oMQCAFRCaydKLABAW7R2osQCANS0dSs5oMQCADRgt7sCWjtRYgEAqnE45JjWTpRYAIBqcnLkmNZOlFgAgCZo7USJBQCoZt8+ckCJBQBo4Nw5Oaa1EyUWAKCavDw5prUTJRYAoBrpDABaO1FiAQCaoLUTJRYAoCZaO1FiAQCaoLUTJRYAoD5aO1FiAQCaULZ2AiUWAKAJJoopsQAA1dDaiRILANCEsrVTSAj5oMQCAFSibO0UFEQ+KLEAAJVIrZ1AiQUAaCI6mhxQYgEA6qG1EyUWAKAJqbVT27YkgxILAFCJsrVTeDj5oMQCAFRCaydKLABAc7R2osQCAFRz4gQ5oMQCADRw9Kgc09qJEgsA0AStnSixAADVJCWRA0osAEBLtHaixAIA1ERrJ0qsD7l27ZpDuRXcaAoLC3kQAQOhtRMl1lecOnUqKirqq6++Mujtv3z58t13371x40YeSsAQaO1EifUV2dnZ3bp169u376BBgwx6FwIDAxMSEqKjoz/++GMeUED/lK2dgoPJByXWpM6dO9e/f/977733lVdeqcjl//jjD4/dtsLCworPXXfs2HHhwoVjxoz5+uuveVgBA2nXjhxQYs3o6tWro0aNKi4uXrFihZ+f380udvbs2dmzZ3fq1CkwMLB27doNGjTo1atXYmJiUVGRFrcqKSlp1KhRjRs3DgwMDAgIaNGixdixY/ft21fuDz722GP/8z//M2rUqF9++YUHF9AzDmPXXDG8bcaMGX5+fjt27HBzmXXr1gUHBwshxowZs3v37nPnzu3cubNHjx5CiE6dOh07dkzF23Py5MlevXqV+Wzx9/efNWvWlStX3F/D5cuX77rrrnbt2hUWFlbzxvAsBbSzalWxEK5/RUXkQ3388fKyQ4cO+fv7jxkzxs1lPv/8c+fodvr06cr/Lyoq6tu3rxCicePG2dnZqtye48ePh4WFuX9b9te//rXc60lKShJC/OMf/6DEAroVFyeXWFBiTejhhx+uWbNmVlbWzS5w+PDhW2+9VQjRrl27q1evlvrusWPHAgIChBB33333pUuXqnljrl275qzZNptt8+bNx44dy83N3bp167x58+rVq6essh988EG5V9WuXbs6deqcOHGCEgvoU3S0q75GRpIMSqzpfPPNN0KIRx55xM1lpDnbjz/+uMwLjBs3znmBuXPnVvP2LFq0SAgxZ86cG7+Vk5PTs2dPqcTWqVPn7Nmz7q9txYoVQohHH32UEgvok83mKrHR0SSDEms6ffr0EUJs3br1Zhf48ccfnTUmICDgwoULZV5GWrsbHBxcbtlz4+rVq82aNRs2bNjNLnDy5MnbbrtNqrI3K/mSK1euNGnS5JZbbrHb7ZRYQI8FQFBitcWKYq/Jzs7eunVrixYtlKPDUv75z386g+7du9etW7fMy/Tq1SswMNC58+df//pXlW/P9u3bc3NzFyxYcLMLWK3WGTNmSF/u3bvX/RX6+/s/+uijRUVFH330EQ83oGeG3Y3Pph3cxIcfflhcXPzQQw/dbKPOlStX1qxZ44zvueceN5WsQ4cOzvizzz6r8u3ZvHnz2LFjmzZt6uYy3bp1k+L8/Pxyr9O55vn999/n4Qb0JjeXHFBizSshIUEI0aVLl5tdID09/fLly844IiLCzVVFRkY6g507d+bl5d14gYr0jhg2bNjMmTPdX6ZDhw7SG4JyFx4LIaKiomrUqHHo0KFdu3bxiAO6UlAgx27/wIASazS//fbboUOH3JfYHTt2SHGLFi3cXFvz5s2dwbVr13bv3l1qKDxixIjAwMCIiAj3jSM6derUpEkT9ze7qKhI+ny0devW5d7N4OBg5whbeV8A6MHFi3J8k4+hQIk1pp07dwoh6tat2/bmx1t89913Uuy++Cm/m5GRofzW0qVL16xZc/Xq1T179jz55JPVvNlZWVnXX5B1+/XrV5Ef6d69OyUW0KHMTDkOCiIflFjTldh77723Ro2bPgR26ZQpIRo2bOjm2kJCQqS4VNtCqSgKIZzj5uqQhsjR0dFBFXtROofpzvsLQJ8Uf0JAiTW+AwcOCCHat2/v5jK///67FDvXDN+M8rvnz59XfmvUqFE1a9Z0xo899lg1b/bKlSuFEP7+/lOmTKngj1itViFEXl5eLosrAD1JSiIHmrOQAq84cuSIEEK5zdR9iXW2cKpCie3evfu33367fv36iIiI4cOHV+c2Hz582DnfO2PGjLYVPr65QYMGziA7OzuEt8qA/kRHkwNKrIlcu3bt+PHjQghnZ8SbuXr1qmuqoUYNN/PJQgiLRX4cr1y5Uuq7nTt37ty5c/Vv9rx584qLizt06DB16tSK/1T9+vWldxWq3AwAqihvZztUwESxF+Tn5ztPoHNfYqXidO3atWvXrrm5ZGFh4Y2jRnWlpaXFx8c3bNhw7dq1/v7+VSixZ86c4aEH9ENaGVnhOSlQYo3g0qVLzsB5Pl25xanMsamStH1WlLcwqmocDsf48eMDAgLWrVtXkb06SvXq1XMOsqV7DcDrlFvlw8PJByXWRP744w9nUNftZrTGjRvfWJXd12yNRrGTJ0/es2fPRx991LVr1yr8uHOwTokF9CMnhxxQYk1KmmiVam2ZlE0TT5065eaSyu/eeeed6t7apUuXLlu27L333hsxYkR13lK4X7EFwFuq9M4ZlFi9ql27tjO4cOGCm4spFwedPHnSzSWVO2iVbYSrLzk5efLkyQsWLHj88cerdg1FRUXO8WsQm9sB3XDb6g2UWCOrU6eOc4VwqQ02pSh7K/76669uLil9t1WrVqGhoWrdzvT09CFDhrzyyisTJ06s8pVI97EuLdoA3Th3To6bNSMflFgTueWWW5wH2rgvsS1atJAGsqU6D5fy008/OYP+/furdSMzMzMfeuihKVOmTJs2rXqvZNdLuSLHBgDwDEXbN2Fh8yYl1mRatWolhCjzVByl0aNHOwNlv+JS8vLypM6IEyZMUOnll9W/f/8xY8bMnj3b/cVee+21CpZY510GoAcHDrgCq5VkUGJNJzw8XAixZ88e9xcbNWqU8yPMH3/88dixY2VeZv369c5ds3379i3zzLuioqLMzMyKb0vNycmx2WyDBw9+66233FysoKAgJiYmKiqq3GothAgMDFRxBhuAWnr3JgeUWNP585//7Cyc7i/WsGHDWbNmOeMVK1aUeZkPPvhACFGzZs24uLgbv3v06NG2bdtGRkY2bNjwsccec7+GWQiRm5trs9nCwsImT5588CYyMzPXrVvXp0+f/Px850E6bnz//fdCiC5dukitkgF4XWIiOfCIYnjDgevTNEeOHHF/yaKiorvvvlsIUbdu3RMnTpT67rp165zX89prr5X5408//bTy4Z42bZqb33Xu3Dnn76qgt99+u9x76hzm/r//9/+qliiepYAWhHD9W7WKZGiIUax33HHHHY0aNarIQNZisXz11VcREREXL14cMGDAb7/9Jn0rNTX10UcfFUKMGTPmhRdeKPPHSw1bly9ffrNfdOnSpYEDB0orp8oVGBgofVR8Mw6H47///a8QokePHjzogE5w6hUTxeY3ePBgIcSuXbvKvWSjRo2+/fbb559//uDBg23atImNjX3hhRcGDBjQvXv3WrVqvfvuu/Hx8X5+fmX+7NNPP6083+bMmTP5+fllXnL8+PGpqakVv/3Dhw9Xtngs0549e/7444+QkJCePXvyiAM6UVAgx6z015SfNBcHD/vhhx/uu+++9u3bl7voSXLhwoUNGzYcPHgwLy+vQYMG9913X+/evd0fJescnu7bt6927dozZ85MSUlR9qnQ2ptvvvn8888/++yz8+fPr+IT1M9PCMGzFFBRZqaIjHTFR46Ili1JCSXWjDp27JiRkbFnzx73Z7OrpX///g0bNkxISPDwHczMzOzQoQMlFtCJhAQRG+uKT58WnOOsHSaKvempp54SQnz44Yce+F07d+7cunWrtD7ZA37++eeMjIw+ffpUub4C0Br1lRJrWo8//nj79u3ffffdc8puZho4cODA0KFD58+ff8cdd3js3r3++us1atRwv7kWgOclJZEDSqwPsFgsixYtunjx4uLFi7X7LZs2berZs+fzzz8/adIkj921AwcOrF69ety4cR07duSBBvTJZiMHlFhT692798iRI1977bWjR49q9CuSk5M3bdr0/PPPe/J+PfPMM/Xq1XvllVd4iAG92bvXFTBLrDWWO3nfmTNn7rvvvrZt227YsMEc9+jDDz98/PHH169fP2DAgOo+QVnuBKj+d//6Fr+4ODFzJvlgFGtqDRo0+PLLL3fu3Pnmm2+a4O4cOHBgypQpc+fOrX59BaA6h0OOw8PJh7Y4xEgX2rdv/+mnn/7tb39r3br1kCFDjHtHcnNzBw4cOHTo0GoegQdAIzk5chwcTD4YxfqG/v37f/XVV08//XR6erpB78KVK1f+8pe/DBkyxE2bRgD60a4dOWAU6zO6deuWnp5uMc75yIWFhTVq1JBusL+//5IlSzp16sRDCehWWho5YBTrq5o1a2bV/RHJSUlJo0aNaty4cWBgYEBAQIsWLcaOHbtv3z4/Pz/qK2AgtE7UGiuKUQl2uz06Onrbtm03fsvf3//FF1986aWX/P391XyCsqIYUNXkyWLhQlfMC4tRLPQiJyfn/vvvL7O+CiEKCwvj4uJGjhxJogA9k06yo+8EJRZ6UVxcPGbMmKNHj9psts2bNx87diw3N3fr1q3z5s2rV6+edLG1a9euWLGCdAG6Rd8JT2KiGBWyePHiiRMnzpkzZ/r06aW+deLEidjY2O3btzu/rFOnzvHjx4NV2g3ARDGg8h99+k5QYqEr165dCwsLu//++9esWVPmBex2e7t27c6ePev88uOPP46VzsqixAK64XCIW25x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/lNXr171zM37448/KnjJd99998KFC3/729+KiorM/cxhxw4lFvp6QbLWSYdatixxSLuX3ntte+aZZxYsWNCpU6cK/sh//vOfbt26vfPOO9rdqrNnz86ePbtTp06BgYG1a9du0KBBr169EhMT3dfOoKCgzz777Mcff5w8ebK5nzns2KHEQqcvSNY66coTT7gCu90Lc8WnTp0aPnx4r169xo0bV8F63LNnz759+6ampmp3q7788svbb7991qxZkZGR33///blz59atW1dcXBwTE/PnP//5+PHjbn72jjvuWL58+bJly1atWmXipw07doyhGL5h1apiIVz/jhwxzM32hWfp6dPyQxMX5+nf/j//8z8Wi+XQoUPlXnLnzp2lFkMtXrxYi5v0+eef+/n5CSGmT5+u/P+ioqK+ffsKIRo3bpydne3+Sjp37my1Ws+fP+8Lr+j8fP7C6RSjWF+RlVVichL6ERLitbniH3/88cMPP3zkkUfCw8PdXOzQoUOxsbErV6588MEH27Rpo+lN+vXXX8eOHVtcXNyuXbvZs2crv2WxWOLj4wMCAk6dOjVkyBD3H9D+/e9/t9vtcXFxZn3asGOHUSx0xGZzveG12Yx0s33kWbpokTwiycjw3O+Niory8/P75Zdf3F/s1KlTV65cccZbtmzRdBTb6/oJUB9//HGZF5AmtOfOnevmehwOR6tWrSwWy4EDB3hFg1EstCWdYcdaJx0aOVKO33/fQ790586dqampPXr0+NOf/uT+ko0aNfL393fGTZo00e4m/fe//922bZsQIiAg4OGHHy7zMsOHD3cGb7zxxrlz5252VTVr1nz22WcdDseSJUvM/Yrmg1g9o8T6BOUZdqx10vlc8cKFJfZjaCc+Pl4I8eijj1buT0YNDf9o/POf/7z+RrB73bp1y7xMr169AgMDhRDnzp3717/+5ebaHnvsMYvF8vHHH1++fNlkT5iCAjlWHowISiy8YN8+OeY9rz69+qocKz9m00h+fv6aNWuEEAMHDtRJBq5cueK8SUKIe+6552YX8/f379ChgzP+7LPP3Fxh3bp177rrrrNnz7q/mBEpO1qHhfHqocTCq3btkmPWOulTz55yvHq15r/uyy+/zM/Pb9GihVVq4aglRwUG5unp6dJwMyIiws0lI68P+Xfu3JmXl+fmkt27dxdCJEptkMz4pjk0lFcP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bdr0/PPPeyxpaWlp//73v5977jnT9E0UJfcI3H47rwxjYEWxOZlm5aGPryh20nRdsRDin//853PPPZeWlmaO/gxXrlzp2LFjo0aNtmzZcsstt5jyacByYkax8CZaJ5qJ1mfbPfPMM2PGjImOjj59+rQJ0vXMM89cunTp008/NVN9FUIcPSrH7BGgxMKbaJ1oJlrPFQshli1bdscddwwePPjy5cuGztVbb721evXq9evXN2rUyGRPg6QkOWaPACUW3kTrRJPRtF+xEMLf3//LL7+8/fbbY6UPGAzo888/X7x48bZt2zp27Gi+54C0wKIaW4Xh8ffHpMDEL0VB60Sz0LQHhdMtt9yyatWqXbt2GTdLkZGR//3vf4ODg839vplZYkax8CbFUSgs7jfLe2Ht54qdnG2YDCo8PNys9ZX3zZRY6AXLIkxJ67li6JnyTVUFzqEHJRaaYVmEKWm9rhh6pjzHqG5d8kGJhffs3esKWBZhJh6bK4YOZWXJMdvwKujMmTPbtm37RfnJ2XWFhYU//PCDB7pzU2JNKCPDFbRtSzJMhblinyWd0hsZSTLcKS4u/uGHH1566aW77rqrYcOGvXv3bt++/bfffqu8zFdffRUWFnbfffc1adIkNTWVEotKUHZZCw8nH6bCXLHPSkx0Be3bkwx39u7d+9lnn917772zZ89u1qyZEMLhcCgPulizZs2AAQOchxY7HI4ffvhB09vDph29KCgoCFLjg9MTJ+SY5cQm45wrXrhQCHmuWJ2nDS8ofd8XOR40iOS406FDh9dee+36eCN78uTJQojk6xueUlNTJ06c+PXXXzds2PCTTz75448/Ro8erentoUexLqjYiVfZnTg/3/DLnehRXMr1RrW5QvwiRDchxJEjR5o1a2ax8HbZtE+b7GwhHWeQkiKiogyfnNTU1C5dumj9pD18+HD49am8AwcONGzY8O677165cmWvXr08dk+ZKDYblhObW6dODiEmC9HIWV+FEK1atWrevPnGjRtJjlkplxOHhprhHtWrV6958+YJCQkOh0O739K6dWvnXLEQ4scff3zyySfHjh3ryfpKiTUhlhObWG5ubqtWzYVYWOr/7Xb7wIEDnXNiMB/zLSeOiIiYPn16bGys1oW22/XDiebNm7dv374ZM2Z4+J5SYs2G5cQmFhMTY5dO5b7BwoULGcuakimXEz/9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">
+<figcaption>
+Hình 1. Đồ thị hàm số <span class="math inline">y=x^3-3x^2+2</span> với
+cực đại <span class="math inline">(0;2)</span>, cực tiểu <span
+class="math inline">(2;-2)</span> và tâm đối xứng <span
+class="math inline">(1;0)</span>
+</figcaption>
+</figure>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tự khảo sát hàm bậc ba có hệ số của
+<span class="math inline">x^3</span> mang dấu trừ và nhận biết hai đầu
+đồ thị đổi chiều so với ví dụ mẫu.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập: khảo sát sự biến thiên
+và vẽ đồ thị của <span class="math inline">y=-x^3+3x</span>. HS thực
+hiện đủ các bước: tập xác định <span
+class="math inline">\mathbb{R}</span>; <span
+class="math inline">y&#39;=-3x^2+3=-3(x-1)(x+1)</span>; nghịch biến trên
+<span class="math inline">(-\infty;-1)</span> và <span
+class="math inline">(1;+\infty)</span>, đồng biến trên <span
+class="math inline">(-1;1)</span>; cực tiểu tại <span
+class="math inline">x=-1</span> giá trị <span
+class="math inline">-2</span>, cực đại tại <span
+class="math inline">x=1</span> giá trị <span
+class="math inline">2</span>; giới hạn <span
+class="math inline">+\infty</span> khi <span class="math inline">x\to
+-\infty</span> và <span class="math inline">-\infty</span> khi <span
+class="math inline">x\to +\infty</span>; giao hai trục tại <span
+class="math inline">(0;0)</span>, <span
+class="math inline">(-\sqrt{3};0)</span>, <span
+class="math inline">(\sqrt{3};0)</span>; tâm đối xứng là gốc tọa độ vì
+hàm số là hàm lẻ.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp có bảng biến thiên và đồ
+thị đúng chiều hai đầu, cực trị và giao điểm chính xác; HS giải thích
+được vai trò dấu của hệ số cao nhất.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh: “Investigate the function and draw its graph. Predict the ends
+first.” <em>ICQs:</em> “As <span class="math inline">x\to
++\infty</span>, does <span class="math inline">y</span> go to <span
+class="math inline">+\infty</span> or <span
+class="math inline">-\infty</span>?” (HS dự đoán <span
+class="math inline">-\infty</span> vì hệ số của <span
+class="math inline">x^3</span> mang dấu trừ.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc kiểm tra tính nhất quán: mũi tên đầu tiên trong
+bảng biến thiên phải đi xuống từ <span
+class="math inline">+\infty</span>, khớp với giới hạn phía trái. Cặp
+xong sớm kiểm tra tính lẻ của hàm số và tâm đối xứng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày bảng biến thiên và đồ thị; lớp đối chiếu đáp án slide, đặc biệt thứ
+tự cực tiểu trước cực đại khi đọc từ trái sang phải.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+hai hình dạng đồ thị bậc ba theo dấu hệ số cao nhất và nhắc lỗi ghi sai
+giới hạn hai đầu làm vẽ ngược đồ thị.</p>
+</div>
+<div>
+<p><strong>Practice (answer):</strong> <span
+class="math inline">y=-x^3+3x</span>, <span
+class="math inline">y&#39;=-3(x-1)(x+1)</span>.</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th><span class="math inline">x</span></th>
+<th><span class="math inline">-\infty</span></th>
+<th></th>
+<th><span class="math inline">-1</span></th>
+<th></th>
+<th><span class="math inline">1</span></th>
+<th></th>
+<th><span class="math inline">+\infty</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">y&#39;</span></td>
+<td></td>
+<td><span class="math inline">-</span></td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">+</span></td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">-</span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math inline">y</span></td>
+<td><span class="math inline">+\infty</span></td>
+<td><span class="math inline">\searrow</span></td>
+<td><span class="math inline">-2</span></td>
+<td><span class="math inline">\nearrow</span></td>
+<td><span class="math inline">2</span></td>
+<td><span class="math inline">\searrow</span></td>
+<td><span class="math inline">-\infty</span></td>
+</tr>
+</tbody>
+</table>
+<p>Intercepts <span class="math inline">(0;0)</span>, <span
+class="math inline">(-\sqrt{3};0)</span>, <span
+class="math inline">(\sqrt{3};0)</span>; centre of symmetry is the
+origin.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS dùng đồ thị hàm bậc ba mẫu để biện
+luận số nghiệm của phương trình <span class="math inline">f(x)=m</span>
+và hoàn thành exit ticket Tiết 1.</p>
+<p><strong>b) Nội dung:</strong> Dựa vào đồ thị <span
+class="math inline">y=x^3-3x^2+2</span> với giá trị cực đại <span
+class="math inline">2</span> và cực tiểu <span
+class="math inline">-2</span>, HS xét số nghiệm phân biệt của phương
+trình <span class="math inline">x^3-3x^2+2=m</span> theo <span
+class="math inline">m</span>: ba nghiệm khi <span
+class="math inline">-2&lt;m&lt;2</span>, hai nghiệm khi <span
+class="math inline">m=2</span> hoặc <span
+class="math inline">m=-2</span>, một nghiệm khi <span
+class="math inline">m&gt;2</span> hoặc <span
+class="math inline">m&lt;-2</span>. GV nhấn mạnh số nghiệm bằng số giao
+điểm của đồ thị với đường thẳng nằm ngang <span
+class="math inline">y=m</span> và trường hợp đường thẳng đi qua điểm cực
+trị phải xét riêng. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 1). Bài về
+nhà: làm câu 1 và câu 2 của phiếu học tập; học 5 thuật ngữ đầu trong Phụ
+lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp biện luận đúng ba trường hợp
+kèm lí do giao điểm; mỗi HS nộp exit ticket và ghi bài về nhà.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu bài
+toán, lệnh: “Move the horizontal line <span
+class="math inline">y=m</span>. How many intersections?” <em>ICQs:</em>
+“What are the two special values of <span class="math inline">m</span>?”
+(HS: <span class="math inline">m=2</span> và <span
+class="math inline">m=-2</span>, hai giá trị cực trị.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, dùng thước kẻ đặt ngang trên đồ thị đã vẽ ở Hoạt động 2 và di
+chuyển theo các mức <span class="math inline">m</span>; GV gợi ý xét
+riêng hai mốc bằng giá trị cực trị.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo biện luận; GV chốt nguyên tắc số nghiệm bằng số giao điểm và vai trò
+của giá trị cực trị làm mốc. GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 khảo sát hàm bậc bốn trùng
+phương.</p>
+</div>
+<div>
+<p><strong>Number of solutions:</strong> For <span
+class="math inline">y=x^3-3x^2+2</span>, the equation <span
+class="math inline">f(x)=m</span> has three distinct solutions if <span
+class="math inline">-2&lt;m&lt;2</span>, two if <span
+class="math inline">m=2</span> or <span class="math inline">m=-2</span>,
+and one if <span class="math inline">m&gt;2</span> or <span
+class="math inline">m&lt;-2</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–2; learn the first 5
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3
+id="tiết-2-period-2-hàm-số-bậc-bốn-trùng-phương-và-tính-đối-xứng">TIẾT 2
+(Period 2): Hàm số bậc bốn trùng phương và tính đối xứng</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận biết hàm số chỉ chứa lũy thừa
+chẵn của <span class="math inline">x</span> là hàm chẵn và đồ thị đối
+xứng qua trục tung.</p>
+<p><strong>b) Nội dung:</strong> GV cho hai hàm số <span
+class="math inline">y=x^4-2x^2+3</span> và <span
+class="math inline">y=x^3-3x^2+2</span>. Câu hỏi: hàm số nào thỏa mãn
+<span class="math inline">f(-x)=f(x)</span> với mọi <span
+class="math inline">x</span>; đồ thị của hàm số đó có tính đối xứng gì;
+điều này giúp giảm một nửa công việc khi vẽ đồ thị ra sao. HS kiểm chứng
+bằng một giá trị thử <span class="math inline">x=2</span> và <span
+class="math inline">x=-2</span> trước khi chứng minh tổng quát.</p>
+<p><strong>c) Sản phẩm:</strong> HS chỉ đúng hàm bậc bốn trùng phương là
+hàm chẵn, đồ thị đối xứng qua trục tung, chỉ cần khảo sát kĩ một phía
+rồi lấy đối xứng.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu hai
+hàm số, lệnh: “Which function satisfies <span
+class="math inline">f(-x)=f(x)</span>?” <em>ICQs:</em> “What happens to
+<span class="math inline">x^4</span> and <span
+class="math inline">x^2</span> when <span class="math inline">x</span>
+changes sign?” (HS: không đổi.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, tính <span class="math inline">f(2)</span> và <span
+class="math inline">f(-2)</span> cho cả hai hàm số rồi tổng quát hóa; GV
+gợi ý song ngữ: “The graph is symmetric about which axis?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo; lớp nhận xét. GV chốt: tính chẵn cho trục đối xứng là trục tung,
+hai điểm cực trị có hoành độ đối nhau thì có cùng tung độ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ even function, axis of symmetry và dẫn vào ví dụ mẫu ở Hoạt
+động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> even function — hàm số chẵn; axis
+of symmetry — trục đối xứng; quartic function — hàm số bậc bốn.</p>
+<p><strong>Warm-up:</strong> <span
+class="math inline">y=x^4-2x^2+3</span> satisfies <span
+class="math inline">f(-x)=f(x)</span>; it is an even function and its
+graph is symmetric about the <span
+class="math inline">y</span>-axis.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS khảo sát trọn vẹn hàm số bậc bốn
+trùng phương, xác định số điểm cực trị theo dấu của hệ số và vẽ đồ thị
+đối xứng qua trục tung.</p>
+<p><strong>b) Nội dung:</strong> 2A. Với <span
+class="math inline">y=ax^4+bx^2+c</span>, <span class="math inline">a\ne
+0</span>: tập xác định <span class="math inline">\mathbb{R}</span>, hàm
+chẵn; <span class="math inline">y&#39;=4ax^3+2bx=2x(2ax^2+b)</span> luôn
+có nghiệm <span class="math inline">x=0</span>, có thêm hai nghiệm đối
+nhau khi <span class="math inline">a</span> và <span
+class="math inline">b</span> trái dấu, khi đó có ba điểm cực trị; nếu
+<span class="math inline">a</span> và <span class="math inline">b</span>
+cùng dấu thì chỉ có một điểm cực trị tại <span
+class="math inline">x=0</span>; hai đầu đồ thị cùng chiều theo dấu của
+<span class="math inline">a</span>. 2B. Ví dụ mẫu <span
+class="math inline">y=-x^4+2x^2+3</span>: <span
+class="math inline">y&#39;=-4x(x-1)(x+1)</span>; đồng biến trên <span
+class="math inline">(-\infty;-1)</span> và <span
+class="math inline">(0;1)</span>, nghịch biến trên <span
+class="math inline">(-1;0)</span> và <span
+class="math inline">(1;+\infty)</span>; cực đại tại <span
+class="math inline">x=-1</span> và <span class="math inline">x=1</span>
+giá trị <span class="math inline">4</span>, cực tiểu tại <span
+class="math inline">x=0</span> giá trị <span
+class="math inline">3</span>; giới hạn hai đầu <span
+class="math inline">-\infty</span>; giao trục tung <span
+class="math inline">(0;3)</span>, giao trục hoành <span
+class="math inline">(-\sqrt{3};0)</span> và <span
+class="math inline">(\sqrt{3};0)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi đặc điểm chung song ngữ; lập
+đúng bảng biến thiên của ví dụ mẫu và vẽ đồ thị đối xứng qua trục tung,
+hai đỉnh bằng nhau tại tung độ <span class="math inline">4</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc đặc điểm tiếng Anh trên slide, nhấn mạnh điều
+kiện <span class="math inline">a</span> và <span
+class="math inline">b</span> trái dấu cho ba điểm cực trị.
+<em>ICQs:</em> “How many extrema can this function have?” (HS: một hoặc
+ba.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> GV làm mẫu
+phần đạo hàm và xét dấu của 2B trong 4 phút, chỉ rõ cách chọn giá trị
+thử để xác định dấu trên khoảng đầu tiên rồi đổi dấu qua từng nghiệm
+đơn. HS hoàn thiện theo cặp trong 6 phút: bảng biến thiên, giới hạn hai
+đầu, giao điểm hai trục bằng cách đặt <span
+class="math inline">t=x^2</span>, vẽ đồ thị một phía rồi lấy đối xứng.
+GV hỗ trợ cặp yếu bằng danh sách điểm <span
+class="math inline">(-1;4)</span>, <span
+class="math inline">(0;3)</span>, <span class="math inline">(1;4)</span>
+cần đánh dấu trước.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo
+cáo: bảng biến thiên; giao điểm; đồ thị. Lớp đối chiếu đồ thị mẫu, kiểm
+tra tính đối xứng và hai đầu cùng đi xuống vì hệ số của <span
+class="math inline">x^4</span> mang dấu trừ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+hai hình dạng đồ thị bậc bốn trùng phương theo dấu của <span
+class="math inline">a</span> và số điểm cực trị; HS đọc mẫu câu “The
+function is even, so its graph is symmetric about the <span
+class="math inline">y</span>-axis.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> symmetric /sɪˈmetrɪk/ — đối xứng;
+local maximum value — giá trị cực đại.</p>
+<p><strong>General form:</strong> <span
+class="math inline">y=ax^4+bx^2+c</span> is even; <span
+class="math inline">y&#39;=2x(2ax^2+b)</span>. Three extrema if <span
+class="math inline">a</span> and <span class="math inline">b</span> have
+opposite signs; one extremum at <span class="math inline">x=0</span>
+otherwise.</p>
+<p><strong>Example:</strong> <span
+class="math inline">y=-x^4+2x^2+3</span>, <span
+class="math inline">y&#39;=-4x(x-1)(x+1)</span>.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th><span class="math inline">x</span></th>
+<th><span class="math inline">-\infty</span></th>
+<th></th>
+<th><span class="math inline">-1</span></th>
+<th></th>
+<th><span class="math inline">0</span></th>
+<th></th>
+<th><span class="math inline">1</span></th>
+<th></th>
+<th><span class="math inline">+\infty</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">y&#39;</span></td>
+<td></td>
+<td><span class="math inline">+</span></td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">-</span></td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">+</span></td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">-</span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math inline">y</span></td>
+<td><span class="math inline">-\infty</span></td>
+<td><span class="math inline">\nearrow</span></td>
+<td><span class="math inline">4</span></td>
+<td><span class="math inline">\searrow</span></td>
+<td><span class="math inline">3</span></td>
+<td><span class="math inline">\nearrow</span></td>
+<td><span class="math inline">4</span></td>
+<td><span class="math inline">\searrow</span></td>
+<td><span class="math inline">-\infty</span></td>
+</tr>
+</tbody>
+</table>
+<p>Intercepts: <span class="math inline">(0;3)</span>, <span
+class="math inline">(-\sqrt{3};0)</span>, <span
+class="math inline">(\sqrt{3};0)</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS khảo sát hàm bậc bốn trùng phương có
+đồ thị tiếp xúc trục hoành tại hai điểm và liên hệ với dạng bình
+phương.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập: khảo sát sự biến thiên
+và vẽ đồ thị của <span class="math inline">y=x^4-2x^2+1</span>. HS nhận
+ra <span class="math inline">y=(x^2-1)^2\ge 0</span>; <span
+class="math inline">y&#39;=4x(x-1)(x+1)</span>; nghịch biến trên <span
+class="math inline">(-\infty;-1)</span> và <span
+class="math inline">(0;1)</span>, đồng biến trên <span
+class="math inline">(-1;0)</span> và <span
+class="math inline">(1;+\infty)</span>; cực tiểu tại <span
+class="math inline">x=-1</span> và <span class="math inline">x=1</span>
+giá trị <span class="math inline">0</span>, cực đại tại <span
+class="math inline">x=0</span> giá trị <span
+class="math inline">1</span>; giới hạn hai đầu <span
+class="math inline">+\infty</span>; giao trục tung <span
+class="math inline">(0;1)</span>, giao trục hoành <span
+class="math inline">(-1;0)</span> và <span
+class="math inline">(1;0)</span> là hai điểm cực tiểu của đồ thị.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp có bảng biến thiên, đồ thị
+đối xứng nằm phía trên trục hoành và chạm trục hoành tại hai điểm cực
+tiểu; HS giải thích được đồ thị không cắt trục hoành tại điểm nào
+khác.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh: “Investigate and draw. Can <span class="math inline">y</span> be
+negative?” <em>ICQs:</em> “How can you rewrite <span
+class="math inline">x^4-2x^2+1</span> as a square?” (HS: <span
+class="math inline">(x^2-1)^2</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc dấu của đạo hàm trên khoảng đầu tiên mang dấu trừ
+vì hệ số của <span class="math inline">x^4</span> mang dấu cộng và
+nghiệm đầu tiên là <span class="math inline">-1</span>, tránh sao chép
+nguyên dấu của ví dụ mẫu. Cặp xong sớm biện luận số nghiệm của phương
+trình <span class="math inline">x^4-2x^2+1=m</span> theo <span
+class="math inline">m</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp đối chiếu đáp án slide, kiểm tra đồ thị chạm trục hoành tại
+đúng hai điểm cực tiểu và không đi xuống phía dưới trục hoành.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV chốt liên
+hệ giữa giá trị cực tiểu bằng <span class="math inline">0</span>, nghiệm
+kép của phương trình <span class="math inline">f(x)=0</span> và dáng
+điệu tiếp xúc của đồ thị.</p>
+</div>
+<div>
+<p><strong>Practice (answer):</strong> <span
+class="math inline">y=x^4-2x^2+1=(x^2-1)^2</span>, <span
+class="math inline">y&#39;=4x(x-1)(x+1)</span>.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th><span class="math inline">x</span></th>
+<th><span class="math inline">-\infty</span></th>
+<th></th>
+<th><span class="math inline">-1</span></th>
+<th></th>
+<th><span class="math inline">0</span></th>
+<th></th>
+<th><span class="math inline">1</span></th>
+<th></th>
+<th><span class="math inline">+\infty</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">y&#39;</span></td>
+<td></td>
+<td><span class="math inline">-</span></td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">+</span></td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">-</span></td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">+</span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math inline">y</span></td>
+<td><span class="math inline">+\infty</span></td>
+<td><span class="math inline">\searrow</span></td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">\nearrow</span></td>
+<td><span class="math inline">1</span></td>
+<td><span class="math inline">\searrow</span></td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">\nearrow</span></td>
+<td><span class="math inline">+\infty</span></td>
+</tr>
+</tbody>
+</table>
+<p>The graph touches the <span class="math inline">x</span>-axis at
+<span class="math inline">(-1;0)</span> and <span
+class="math inline">(1;0)</span> and never goes below it.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS dự đoán được số điểm cực trị và
+chiều hai đầu đồ thị bậc bốn trùng phương chỉ từ dấu các hệ số; hoàn
+thành exit ticket Tiết 2.</p>
+<p><strong>b) Nội dung:</strong> Cho ba hàm số <span
+class="math inline">y=2x^4+3x^2-1</span>, <span
+class="math inline">y=-x^4-2x^2+5</span>, <span
+class="math inline">y=x^4-6x^2+2</span>. HS dự đoán mỗi hàm số có một
+hay ba điểm cực trị, hai đầu đồ thị đi lên hay đi xuống, cực trị tại
+<span class="math inline">x=0</span> là cực đại hay cực tiểu, không cần
+khảo sát đầy đủ. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 2). Bài về
+nhà: làm câu 3 và câu 4 của phiếu học tập; học toàn bộ thuật ngữ Phụ lục
+1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp dự đoán đúng: hàm thứ nhất một
+cực tiểu tại <span class="math inline">0</span>, hai đầu đi lên; hàm thứ
+hai một cực đại tại <span class="math inline">0</span>, hai đầu đi
+xuống; hàm thứ ba ba điểm cực trị, hai đầu đi lên.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu ba
+hàm số, lệnh: “Predict the shape from the signs of <span
+class="math inline">a</span> and <span class="math inline">b</span>.”
+<em>ICQs:</em> “When are there three extrema?” (HS: khi <span
+class="math inline">a</span> và <span class="math inline">b</span> trái
+dấu.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, lập bảng dự đoán ba hàng; GV gợi ý kiểm chứng nhanh bằng dấu của
+<span class="math inline">y&#39;</span> gần <span
+class="math inline">0</span> nếu còn phân vân cực đại hay cực tiểu tại
+<span class="math inline">x=0</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo bảng dự đoán; GV chốt quy tắc đọc hình dạng từ hệ số. GV phát exit
+ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 3 khảo sát hàm phân thức bậc nhất
+trên bậc nhất.</p>
+</div>
+<div>
+<p><strong>Predicting the shape:</strong> <span
+class="math inline">y=2x^4+3x^2-1</span>: one local minimum at <span
+class="math inline">x=0</span>, both ends up. <span
+class="math inline">y=-x^4-2x^2+5</span>: one local maximum at <span
+class="math inline">x=0</span>, both ends down. <span
+class="math inline">y=x^4-6x^2+2</span>: three extrema, both ends
+up.</p>
+<p><strong>Homework:</strong> Worksheet Questions 3–4; learn all terms
+in Appendix 1.</p>
+</div>
+</div>
+<h3
+id="tiết-3-period-3-hàm-phân-thức-bậc-nhất-trên-bậc-nhất-và-tổng-hợp">TIẾT
+3 (Period 3): Hàm phân thức bậc nhất trên bậc nhất và tổng hợp</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-2">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhớ lại tiệm cận đứng, tiệm cận
+ngang của hàm phân thức bậc nhất trên bậc nhất và dự đoán đồ thị gồm hai
+nhánh tách rời.</p>
+<p><strong>b) Nội dung:</strong> GV cho hàm số <span
+class="math inline">y=\dfrac{2x+1}{x-1}</span> đã gặp ở Bài 3. Câu hỏi:
+tập xác định, hai đường tiệm cận, hàm số đồng biến hay nghịch biến trên
+từng khoảng xác định, đồ thị gồm mấy nhánh và hai nhánh nằm ở đâu so với
+đường thẳng <span class="math inline">x=1</span>. HS trả lời dựa vào
+kiến thức Bài 1 và Bài 3 trước khi khảo sát đầy đủ.</p>
+<p><strong>c) Sản phẩm:</strong> HS nêu đúng tập xác định <span
+class="math inline">\mathbb{R}\setminus\{1\}</span>, tiệm cận đứng <span
+class="math inline">x=1</span>, tiệm cận ngang <span
+class="math inline">y=2</span>, đạo hàm mang dấu trừ nên nghịch biến
+trên từng khoảng, đồ thị có hai nhánh ở hai phía đường thẳng <span
+class="math inline">x=1</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu hàm
+số, lệnh: “Recall the asymptotes and the monotonicity.” <em>ICQs:</em>
+“How many branches does the graph have?” (HS: hai nhánh.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, tính nhanh đạo hàm <span
+class="math inline">y&#39;=\dfrac{-3}{(x-1)^2}</span> và hai giới hạn
+tại vô cực; GV gợi ý song ngữ: “Does the graph cross the vertical
+asymptote?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo; lớp nhận xét. GV chốt: khảo sát hàm phân thức vẫn theo sơ đồ chung,
+thêm bước tiệm cận và tâm đối xứng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+mục tiêu tiết và dẫn vào khảo sát mẫu ở Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> rational function — hàm phân thức;
+branch /brɑːntʃ/ — nhánh đồ thị.</p>
+<p><strong>Warm-up:</strong> <span
+class="math inline">y=\dfrac{2x+1}{x-1}</span>: domain <span
+class="math inline">\mathbb{R}\setminus\{1\}</span>; vertical asymptote
+<span class="math inline">x=1</span>; horizontal asymptote <span
+class="math inline">y=2</span>; <span
+class="math inline">y&#39;=\dfrac{-3}{(x-1)^2}&lt;0</span>, decreasing
+on each interval; two branches.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-2">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS khảo sát trọn vẹn hàm phân thức bậc
+nhất trên bậc nhất, lập bảng biến thiên có vạch đôi tại điểm không xác
+định và vẽ hai nhánh đồ thị tiến sát hai đường tiệm cận.</p>
+<p><strong>b) Nội dung:</strong> 2A. Với <span
+class="math inline">y=\dfrac{ax+b}{cx+d}</span>, <span
+class="math inline">c\ne 0</span>, <span class="math inline">ad-bc\ne
+0</span>: tập xác định <span
+class="math inline">\mathbb{R}\setminus\{-\dfrac{d}{c}\}</span>; <span
+class="math inline">y&#39;=\dfrac{ad-bc}{(cx+d)^2}</span> giữ nguyên dấu
+trên từng khoảng xác định nên hàm số không có cực trị; tiệm cận đứng
+<span class="math inline">x=-\dfrac{d}{c}</span>, tiệm cận ngang <span
+class="math inline">y=\dfrac{a}{c}</span>, giao điểm của hai tiệm cận là
+tâm đối xứng. 2B. Ví dụ mẫu <span
+class="math inline">y=\dfrac{2x+1}{x-1}</span>: bảng biến thiên với giới
+hạn tại <span class="math inline">1^-</span> bằng <span
+class="math inline">-\infty</span>, tại <span
+class="math inline">1^+</span> bằng <span
+class="math inline">+\infty</span>, tại hai phía vô cực bằng <span
+class="math inline">2</span>; giao trục tung <span
+class="math inline">(0;-1)</span>, giao trục hoành <span
+class="math inline">(-\dfrac{1}{2};0)</span>; tâm đối xứng <span
+class="math inline">(1;2)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi đặc điểm chung song ngữ; lập
+đúng bảng biến thiên có vạch đôi tại <span
+class="math inline">x=1</span> và vẽ hai nhánh đồ thị không nối liền qua
+tiệm cận đứng, tiến sát đường ngang <span class="math inline">y=2</span>
+ở hai phía.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc đặc điểm tiếng Anh trên slide, nhấn mạnh đạo hàm
+không đổi dấu nên không có cực trị và chỉ kết luận đơn điệu trên từng
+khoảng. <em>ICQs:</em> “Does this function have extrema?” (HS:
+không.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> GV làm mẫu
+bảng biến thiên của 2B trong 4 phút, chỉ rõ vạch đôi tại <span
+class="math inline">x=1</span> và cách ghi bốn giới hạn: tại <span
+class="math inline">1^-</span>, <span class="math inline">1^+</span>,
+<span class="math inline">-\infty</span>, <span
+class="math inline">+\infty</span>. HS hoàn thiện theo cặp trong 6 phút:
+giao điểm hai trục, tâm đối xứng, vẽ hai nhánh đồ thị trên giấy kẻ ô có
+vẽ sẵn hai đường tiệm cận đứt nét. GV hỗ trợ cặp yếu bằng một điểm phụ
+trên mỗi nhánh, chẳng hạn <span class="math inline">x=0</span> cho <span
+class="math inline">y=-1</span> và <span class="math inline">x=2</span>
+cho <span class="math inline">y=5</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo
+cáo: bảng biến thiên; giao điểm và tâm đối xứng; đồ thị hai nhánh. Lớp
+đối chiếu đồ thị mẫu, kiểm tra hai nhánh không cắt đường thẳng <span
+class="math inline">x=1</span> và tiến sát <span
+class="math inline">y=2</span> đúng phía.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+đặc điểm hàm phân thức bậc nhất trên bậc nhất và lỗi vẽ nối hai nhánh
+thành một đường liên tục. HS đọc mẫu câu “The graph has two branches
+separated by the vertical asymptote <span
+class="math inline">x=1</span>.”</p>
+</div>
+<div>
+<p><strong>General form:</strong> <span
+class="math inline">y=\dfrac{ax+b}{cx+d}</span> (<span
+class="math inline">c\ne 0</span>, <span class="math inline">ad-bc\ne
+0</span>): vertical asymptote <span
+class="math inline">x=-\dfrac{d}{c}</span>, horizontal asymptote <span
+class="math inline">y=\dfrac{a}{c}</span>, centre of symmetry at their
+intersection, no extrema.</p>
+<p><strong>Example:</strong> <span
+class="math inline">y=\dfrac{2x+1}{x-1}</span>, <span
+class="math inline">y&#39;=\dfrac{-3}{(x-1)^2}&lt;0</span>.</p>
+<table>
+<thead>
+<tr>
+<th><span class="math inline">x</span></th>
+<th><span class="math inline">-\infty</span></th>
+<th></th>
+<th><span class="math inline">1</span></th>
+<th></th>
+<th><span class="math inline">+\infty</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">y&#39;</span></td>
+<td></td>
+<td><span class="math inline">-</span></td>
+<td></td>
+<td><span class="math inline">-</span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math inline">y</span></td>
+<td><span class="math inline">2</span></td>
+<td><span class="math inline">\searrow</span></td>
+<td><span class="math inline">-\infty</span></td>
+<td><span class="math inline">+\infty</span> <span
+class="math inline">\searrow</span></td>
+<td><span class="math inline">2</span></td>
+</tr>
+</tbody>
+</table>
+<p>Intercepts <span class="math inline">(0;-1)</span> and <span
+class="math inline">(-\dfrac{1}{2};0)</span>; centre of symmetry <span
+class="math inline">(1;2)</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-2">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tự khảo sát hàm phân thức có đạo hàm
+mang dấu cộng và vẽ đúng hai nhánh đồ thị.</p>
+<p><strong>b) Nội dung:</strong> Bài luyện tập: khảo sát sự biến thiên
+và vẽ đồ thị của <span class="math inline">y=\dfrac{x-2}{x+1}</span>. HS
+thực hiện đủ các bước: tập xác định <span
+class="math inline">\mathbb{R}\setminus\{-1\}</span>; <span
+class="math inline">y&#39;=\dfrac{3}{(x+1)^2}&gt;0</span> nên đồng biến
+trên từng khoảng xác định, không có cực trị; tiệm cận đứng <span
+class="math inline">x=-1</span>, tiệm cận ngang <span
+class="math inline">y=1</span>; giới hạn tại <span
+class="math inline">-1^-</span> bằng <span
+class="math inline">+\infty</span>, tại <span
+class="math inline">-1^+</span> bằng <span
+class="math inline">-\infty</span>; giao trục tung <span
+class="math inline">(0;-2)</span>, giao trục hoành <span
+class="math inline">(2;0)</span>; tâm đối xứng <span
+class="math inline">(-1;1)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp có bảng biến thiên và đồ
+thị hai nhánh đúng chiều, giao điểm và tâm đối xứng chính xác; HS không
+gộp hai khoảng xác định khi kết luận đồng biến.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh: “Investigate and draw both branches.” <em>ICQs:</em> “Is the
+function increasing on each interval or on the whole domain?” (HS: trên
+từng khoảng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc tính bốn giới hạn để đặt đúng hai nhánh so với
+hai đường tiệm cận và chọn điểm phụ trên mỗi nhánh trước khi vẽ. Cặp
+xong sớm kiểm tra tâm đối xứng bằng trung điểm của hai giao điểm với hai
+trục.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày bảng biến thiên và đồ thị; lớp đối chiếu đáp án slide, kiểm tra
+nhánh trái đi lên tới <span class="math inline">+\infty</span> và nhánh
+phải đi lên từ <span class="math inline">-\infty</span> tiến sát <span
+class="math inline">y=1</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV chốt hai
+hình dạng đồ thị phân thức bậc nhất trên bậc nhất theo dấu của <span
+class="math inline">ad-bc</span> và nhắc lỗi nối hai nhánh qua tiệm cận
+đứng.</p>
+</div>
+<div>
+<p><strong>Practice (answer):</strong> <span
+class="math inline">y=\dfrac{x-2}{x+1}</span>, <span
+class="math inline">y&#39;=\dfrac{3}{(x+1)^2}&gt;0</span>; increasing on
+<span class="math inline">(-\infty;-1)</span> and on <span
+class="math inline">(-1;+\infty)</span> separately; no extrema.</p>
+<table>
+<thead>
+<tr>
+<th><span class="math inline">x</span></th>
+<th><span class="math inline">-\infty</span></th>
+<th></th>
+<th><span class="math inline">-1</span></th>
+<th></th>
+<th><span class="math inline">+\infty</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">y&#39;</span></td>
+<td></td>
+<td><span class="math inline">+</span></td>
+<td></td>
+<td><span class="math inline">+</span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math inline">y</span></td>
+<td><span class="math inline">1</span></td>
+<td><span class="math inline">\nearrow</span></td>
+<td><span class="math inline">+\infty</span></td>
+<td><span class="math inline">-\infty</span> <span
+class="math inline">\nearrow</span></td>
+<td><span class="math inline">1</span></td>
+</tr>
+</tbody>
+</table>
+<p>Intercepts <span class="math inline">(0;-2)</span> and <span
+class="math inline">(2;0)</span>; centre of symmetry <span
+class="math inline">(-1;1)</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-2">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tổng kết được bảng nhận biết ba dạng
+đồ thị cơ bản, tự đánh giá qua exit ticket Tiết 3 và nhận bài về
+nhà.</p>
+<p><strong>b) Nội dung:</strong> HS hoàn thành bảng tổng kết ba hàng cho
+hàm bậc ba, hàm bậc bốn trùng phương và hàm phân thức bậc nhất trên bậc
+nhất với các cột: tập xác định, số điểm cực trị tối đa, tiệm cận, đối
+xứng, chiều hai đầu đồ thị. Câu hỏi vận dụng: một đồ thị có hai đầu cùng
+đi lên, đối xứng qua trục tung và có ba điểm cực trị thì thuộc dạng nào.
+Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 3). Bài về nhà: hoàn thành câu
+5 và câu 6 của phiếu học tập; ôn tập toàn bộ Chương I chuẩn bị cho bài
+học tiếp theo.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp hoàn thành bảng tổng kết và
+nhận diện đúng dạng hàm bậc bốn trùng phương với hệ số của <span
+class="math inline">x^4</span> mang dấu cộng và hệ số của <span
+class="math inline">x^2</span> mang dấu trừ; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giao
+nhiệm vụ bảng tổng kết, lệnh: “Complete the summary table for the three
+basic graphs.” <em>ICQs:</em> “Which form has asymptotes?” (HS: hàm phân
+thức.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp, GV đi quanh lớp kiểm tra từng cột và gợi ý đối chiếu với ba ví dụ
+mẫu đã khảo sát trong ba tiết.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp trình
+bày bảng tổng kết; GV chốt toàn bài và toàn bộ chuỗi Bài 1 đến Bài 4:
+đơn điệu, cực trị, giá trị lớn nhất nhỏ nhất, tiệm cận, khảo sát đồ thị.
+GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket và giao bài về nhà.</p>
+</div>
+<div>
+<p><strong>Summary:</strong> Cubic: domain <span
+class="math inline">\mathbb{R}</span>, at most two extrema, centre of
+symmetry, opposite ends. Quartic <span
+class="math inline">y=ax^4+bx^2+c</span>: domain <span
+class="math inline">\mathbb{R}</span>, one or three extrema, axis of
+symmetry, same ends. Rational <span
+class="math inline">y=\dfrac{ax+b}{cx+d}</span>: two asymptotes, no
+extrema, centre of symmetry, two branches.</p>
+<p><strong>Homework:</strong> Worksheet Questions 5–6; review Chapter
+I.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<div class="line-block">English | IPA (Anh–Anh) | Tiếng Việt | Ví dụ
+ngắn (Example) |</div>
+<p>|—|—|—|—|</p>
+<div class="line-block">domain | /dəˈmeɪn/ | tập xác định | The domain
+is <span class="math inline">\mathbb{R}\setminus\{1\}</span>. |</div>
+<div class="line-block">variation table | /ˌveəriˈeɪʃn ˈteɪbl/ | bảng
+biến thiên | Build the variation table first. |</div>
+<div class="line-block">intercept | /ˈɪntəsept/ | giao điểm với trục tọa
+độ | The <span class="math inline">y</span>-intercept is <span
+class="math inline">(0;2)</span>. |</div>
+<div class="line-block">centre of symmetry | /ˈsentə(r) əv ˈsɪmətri/ |
+tâm đối xứng | The centre of symmetry is <span
+class="math inline">(1;0)</span>. |</div>
+<div class="line-block">axis of symmetry | /ˈæksɪs əv ˈsɪmətri/ | trục
+đối xứng | Symmetric about the <span class="math inline">y</span>-axis.
+|</div>
+<div class="line-block">even function | /ˈiːvn ˈfʌŋkʃn/ | hàm số chẵn |
+<span class="math inline">y=x^4-2x^2+1</span> is an even function.
+|</div>
+<div class="line-block">asymptote | /ˈæsɪmptəʊt/ | đường tiệm cận | A
+vertical asymptote <span class="math inline">x=1</span>. |</div>
+<div class="line-block">cubic function | /ˈkjuːbɪk ˈfʌŋkʃn/ | hàm số bậc
+ba | A cubic function has opposite ends. |</div>
+<div class="line-block">quartic function | /ˈkwɔːtɪk ˈfʌŋkʃn/ | hàm số
+bậc bốn | A quartic function of this form is even. |</div>
+<div class="line-block">number of solutions | /ˈnʌmbə(r) əv səˈluːʃnz/ |
+số nghiệm | The number of solutions depends on <span
+class="math inline">m</span>. |</div>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Build the variation table first.” (Lập bảng biến thiên trước.); “Mark
+the intercepts and extrema.” (Đánh dấu giao điểm và điểm cực trị.);
+“Draw both branches.” (Vẽ cả hai nhánh đồ thị.); “Check the ends of the
+graph.” (Kiểm tra hai đầu đồ thị.); “How many intersections are there?”
+(Có bao nhiêu giao điểm?); “Hand in your exit ticket.” (Nộp exit
+ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 4. Khảo sát sự biến thiên và vẽ đồ thị
+của hàm số (Worksheet — Lesson 4. Investigating and Graphing
+Functions).</strong> Họ tên HS: ………… Lớp: ………… <em>Hướng dẫn: đề bài
+bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc. (Instructions: questions
+in English, Vietnamese hints in brackets.)</em></p>
+<p><strong>Question 1.</strong> Investigate the variation and draw the
+graph of <span class="math inline">y=x^3-3x^2+2</span>. <em>(Khảo sát sự
+biến thiên và vẽ đồ thị.)</em></p>
+<p><strong>Question 2.</strong> For the function in Question 1, discuss
+the number of distinct solutions of <span
+class="math inline">f(x)=m</span> according to <span
+class="math inline">m</span>. <em>(Biện luận số nghiệm phân biệt theo
+<span class="math inline">m</span>.)</em></p>
+<p><strong>Question 3.</strong> Investigate the variation and draw the
+graph of <span class="math inline">y=-x^4+2x^2+3</span>. <em>(Khảo sát
+sự biến thiên và vẽ đồ thị.)</em></p>
+<p><strong>Question 4.</strong> Predict, without a full investigation,
+the number of extrema and the ends of the graph of <span
+class="math inline">y=x^4-6x^2+2</span>. <em>(Dự đoán số điểm cực trị và
+chiều hai đầu đồ thị.)</em></p>
+<p><strong>Question 5.</strong> Investigate the variation and draw the
+graph of <span class="math inline">y=\dfrac{2x+1}{x-1}</span>. <em>(Khảo
+sát sự biến thiên và vẽ đồ thị.)</em></p>
+<p><strong>Question 6.</strong> Investigate the variation and draw the
+graph of <span class="math inline">y=\dfrac{x-2}{x+1}</span>, and state
+its centre of symmetry. <em>(Khảo sát, vẽ đồ thị và nêu tâm đối
+xứng.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Nêu ba phần của sơ đồ khảo sát hàm số. 2. Đồ thị hàm
+số <span class="math inline">y=x^3-3x^2+2</span> cắt trục tung tại điểm
+nào? 3. Complete the sentence: “The graph crosses the <span
+class="math inline">y</span>-axis at ………… .” <em>(Điền tọa độ còn
+thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Hàm số <span class="math inline">y=ax^4+bx^2+c</span>
+có ba điểm cực trị khi nào? 2. Đồ thị hàm số chẵn đối xứng qua đường
+thẳng nào? 3. Write in English: hàm số là hàm chẵn nên đồ thị đối xứng
+qua trục tung. <em>(Viết bằng tiếng Anh.)</em></p>
+<p><strong>Exit ticket — Tiết 3 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Hai đường tiệm cận của đồ thị <span
+class="math inline">y=\dfrac{2x+1}{x-1}</span> là hai đường thẳng nào?
+2. Hàm phân thức bậc nhất trên bậc nhất có điểm cực trị không? Vì sao?
+3. Complete the sentence: “The graph has two ………… separated by the
+vertical asymptote.” <em>(Điền từ tiếng Anh còn thiếu.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: Tập xác định
+<span class="math inline">\mathbb{R}</span>; <span
+class="math inline">y&#39;=3x(x-2)</span>; đồng biến trên <span
+class="math inline">(-\infty;0)</span> và <span
+class="math inline">(2;+\infty)</span>, nghịch biến trên <span
+class="math inline">(0;2)</span>; cực đại tại <span
+class="math inline">x=0</span> giá trị <span
+class="math inline">2</span>, cực tiểu tại <span
+class="math inline">x=2</span> giá trị <span
+class="math inline">-2</span>; giao trục tung <span
+class="math inline">(0;2)</span>, giao trục hoành <span
+class="math inline">(1;0)</span>, <span
+class="math inline">(1-\sqrt{3};0)</span>, <span
+class="math inline">(1+\sqrt{3};0)</span>; tâm đối xứng <span
+class="math inline">(1;0)</span>; đồ thị hai đầu đi xuống phía trái, đi
+lên phía phải. - Question 2: Ba nghiệm phân biệt khi <span
+class="math inline">-2&lt;m&lt;2</span>; hai nghiệm phân biệt khi <span
+class="math inline">m=2</span> hoặc <span
+class="math inline">m=-2</span>; một nghiệm khi <span
+class="math inline">m&gt;2</span> hoặc <span
+class="math inline">m&lt;-2</span>. - Question 3: Tập xác định <span
+class="math inline">\mathbb{R}</span>, hàm chẵn; <span
+class="math inline">y&#39;=-4x(x-1)(x+1)</span>; đồng biến trên <span
+class="math inline">(-\infty;-1)</span> và <span
+class="math inline">(0;1)</span>, nghịch biến trên <span
+class="math inline">(-1;0)</span> và <span
+class="math inline">(1;+\infty)</span>; cực đại tại <span
+class="math inline">x=-1</span> và <span class="math inline">x=1</span>
+giá trị <span class="math inline">4</span>, cực tiểu tại <span
+class="math inline">x=0</span> giá trị <span
+class="math inline">3</span>; giao trục tung <span
+class="math inline">(0;3)</span>, giao trục hoành <span
+class="math inline">(-\sqrt{3};0)</span> và <span
+class="math inline">(\sqrt{3};0)</span>; hai đầu đi xuống. - Question 4:
+Ba điểm cực trị vì hệ số của <span class="math inline">x^4</span> và hệ
+số của <span class="math inline">x^2</span> trái dấu; hai đầu đồ thị
+cùng đi lên vì hệ số của <span class="math inline">x^4</span> mang dấu
+cộng; cực trị tại <span class="math inline">x=0</span> là cực đại địa
+phương. - Question 5: Tập xác định <span
+class="math inline">\mathbb{R}\setminus\{1\}</span>; <span
+class="math inline">y&#39;=\dfrac{-3}{(x-1)^2}&lt;0</span>, nghịch biến
+trên từng khoảng xác định, không có cực trị; tiệm cận đứng <span
+class="math inline">x=1</span>, tiệm cận ngang <span
+class="math inline">y=2</span>; giao trục tung <span
+class="math inline">(0;-1)</span>, giao trục hoành <span
+class="math inline">(-\dfrac{1}{2};0)</span>; tâm đối xứng <span
+class="math inline">(1;2)</span>; đồ thị hai nhánh. - Question 6: Tập
+xác định <span class="math inline">\mathbb{R}\setminus\{-1\}</span>;
+<span class="math inline">y&#39;=\dfrac{3}{(x+1)^2}&gt;0</span>, đồng
+biến trên từng khoảng xác định, không có cực trị; tiệm cận đứng <span
+class="math inline">x=-1</span>, tiệm cận ngang <span
+class="math inline">y=1</span>; giao trục tung <span
+class="math inline">(0;-2)</span>, giao trục hoành <span
+class="math inline">(2;0)</span>; tâm đối xứng <span
+class="math inline">(-1;1)</span>; đồ thị hai nhánh.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1: tập xác định, sự biến
+thiên và bảng biến thiên, đồ thị; 2: <span
+class="math inline">(0;2)</span>; 3: <span
+class="math inline">(0;2)</span>. Tiết 2: 1: khi <span
+class="math inline">a</span> và <span class="math inline">b</span> trái
+dấu; 2: trục tung; 3: “The function is even, so its graph is symmetric
+about the <span class="math inline">y</span>-axis.” Tiết 3: 1: <span
+class="math inline">x=1</span> và <span class="math inline">y=2</span>;
+2: Không, vì đạo hàm giữ nguyên dấu trên từng khoảng xác định; 3:
+branches.</p>
+<p><strong>Hướng dẫn chấm:</strong> chấm theo từng ý của lời giải: nêu
+tập xác định, tính đạo hàm, xét dấu hoặc tính giới hạn, kết luận đúng
+kèm điểm đạt được. Lỗi chính tả, phát âm tiếng Anh nhỏ không trừ điểm
+toán; chỉ ghi nhận ở cột ngôn ngữ của rubric. HS viết đáp án bằng tiếng
+Việt vẫn được điểm toán đầy đủ nếu lập luận đúng, phần thuật ngữ tiếng
+Anh chấm riêng ở cột ngôn ngữ. HS làm bài trên giấy thì phần năng lực số
+ghi “chưa quan sát được”, không suy ra là chưa đạt.</p>
+<div class="line-block">Tiêu chí | Mức 3 (Tốt) | Mức 2 (Đạt) | Mức 1
+(Cần hỗ trợ) |</div>
+<p>|—|—|—|—|</p>
+<div class="line-block">Toán học (Mathematics) | Khảo sát đủ các bước,
+bảng biến thiên và đồ thị nhất quán, giao điểm, tiệm cận, đối xứng đều
+đúng, biện luận số nghiệm có xét mốc cực trị | Đúng phần lớn, còn một
+lỗi nhỏ như thiếu điểm phụ hoặc ghi thiếu giới hạn một đầu | Vẽ đồ thị
+không theo bảng biến thiên, nối hai nhánh qua tiệm cận đứng, hoặc ghi
+sai chiều hai đầu đồ thị |</div>
+<div class="line-block">Ngôn ngữ CLIL (Language) | Dùng đúng ít nhất 8
+thuật ngữ và 2 mẫu câu tiếng Anh | Dùng đúng 5–7 thuật ngữ, mẫu câu còn
+lỗi nhỏ không đổi nghĩa | Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu
+câu |</div>
+<div class="line-block">Năng lực số (Digital competence) | Tự đối chiếu
+đồ thị vẽ tay với đồ thị số và sửa sai lệch, không chia sẻ thông tin cá
+nhân | Quan sát đồ thị số khi GV hướng dẫn, tuân thủ an toàn thông tin |
+Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn thông
+tin |</div>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở GeoGebra, lần lượt vẽ
+ba hàm số mẫu <span class="math inline">y=x^3-3x^2+2</span>, <span
+class="math inline">y=-x^4+2x^2+3</span> và <span
+class="math inline">y=\dfrac{2x+1}{x-1}</span> sau khi HS đã vẽ tay; HS
+đối chiếu điểm cực trị, giao điểm với hai trục, tâm hoặc trục đối xứng
+và hai đường tiệm cận, ghi lại một điểm khác biệt nếu có và quay lại
+kiểm tra bảng biến thiên. Chỉ GV thao tác trên máy chiếu hoặc HS dùng
+thiết bị của nhà trường; không nhập thông tin cá nhân, không đăng nhập
+tài khoản lạ. Nếu không có thiết bị, thay bằng bảng giá trị tính tay
+trên bảng theo phương án dự phòng ở mục II.</p>
+<p><strong>Tài liệu tham khảo:</strong></p>
+<ul>
+<li><p>Sách giáo khoa Toán 12, tập 1, bộ Kết nối tri thức với cuộc sống,
+Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số, Bài 4. Khảo
+sát sự biến thiên và vẽ đồ thị của hàm số.</p></li>
+<li><p>Công văn 5512/BGDĐT-GDTrH về xây dựng kế hoạch bài dạy, Phụ lục
+IV.</p></li>
+<li><p>Thông tư 02/2025/TT-BGDĐT về khung năng lực số của người
+học.</p></li>
+<li><p>Chương trình giáo dục phổ thông môn Toán (yêu cầu cần đạt về ứng
+dụng đạo hàm để khảo sát và vẽ đồ thị hàm số).</p></li>
+</ul>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai04-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai04-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=12">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 12 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

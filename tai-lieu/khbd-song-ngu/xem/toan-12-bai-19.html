@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 19. Công thức xác suất toàn phần và công thức Bayes — KHBD song ngữ Mức 2 Toán 12</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 12 Bài 19. Công thức xác suất toàn phần và công thức Bayes (The Law of Total Probability and Bayes&#x27; Theorem): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=12">Danh mục KHBD song ngữ</a> · Toán 12</p>
+<h1>Bài 19. Công thức xác suất toàn phần và công thức Bayes</h1>
+<p class="en">Lesson 19. The Law of Total Probability and Bayes&#x27; Theorem — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai19-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai19-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=12">← Các bài Toán 12</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 19. CÔNG THỨC XÁC SUẤT TOÀN PHẦN VÀ CÔNG THỨC
+BAYES</strong> <em>(Lesson 19. The Law of Total Probability and Bayes’
+Formula)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+12 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 12,
+tập 2), Chương VI. Xác suất có điều kiện. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — hệ biến cố đầy đủ, công
+thức xác suất toàn phần với hai nguồn và nhiều nguồn, sơ đồ cây. Tiết 2
+— công thức Bayes, xác suất tiên nghiệm và hậu nghiệm, vận dụng vào kiểm
+tra chất lượng và xét nghiệm.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để HS nắm chắc bản chất xác suất trước khi diễn đạt bằng
+tiếng Anh. Kiến thức nền cần ôn: xác suất có điều kiện, quy tắc nhân xác
+suất, biến cố đối và biến cố xung khắc (Bài 18).</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nêu được khái niệm hệ biến cố đầy đủ: đôi một xung khắc và hợp
+bằng toàn bộ không gian mẫu; trường hợp hai biến cố đối nhau <span
+class="math inline">B</span>, <span
+class="math inline">\overline{B}</span>.<br>• Vận dụng được công thức
+xác suất toàn phần <span class="math inline">P(A)=P(B_1)P(A\mid
+B_1)+\cdots+P(B_n)P(A\mid B_n)</span>, hiểu mỗi số hạng là đóng góp của
+một nguồn.<br>• Vẽ và đọc được sơ đồ cây hai tầng: xác suất nhánh bằng
+tích hai xác suất trên nhánh, <span class="math inline">P(A)</span> bằng
+tổng các nhánh dẫn đến <span class="math inline">A</span>.<br>• Vận dụng
+được công thức Bayes <span class="math inline">P(B_k\mid
+A)=\dfrac{P(B_k)P(A\mid B_k)}{P(A)}</span> để đổi chiều điều kiện, phân
+biệt xác suất tiên nghiệm <span class="math inline">P(B_k)</span> và hậu
+nghiệm <span class="math inline">P(B_k\mid A)</span>.<br>• Kiểm tra kết
+quả bằng hai dấu hiệu: xác suất thuộc <span
+class="math inline">[0;1]</span> và tổng các xác suất hậu nghiệm của mọi
+nguồn bằng <span class="math inline">1</span>.</td>
+<td>• Define a partition of the sample space: pairwise mutually
+exclusive events whose union is the whole sample space.<br>• Use the law
+of total probability <span class="math inline">P(A)=P(B_1)P(A\mid
+B_1)+\cdots+P(B_n)P(A\mid B_n)</span>.<br>• Draw and read two-stage tree
+diagrams: branch probabilities are products, and <span
+class="math inline">P(A)</span> is the sum over branches leading to
+<span class="math inline">A</span>.<br>• Use Bayes’ formula <span
+class="math inline">P(B_k\mid A)=\dfrac{P(B_k)P(A\mid B_k)}{P(A)}</span>
+and distinguish prior and posterior probabilities.<br>• Check results:
+probabilities lie in <span class="math inline">[0;1]</span> and
+posterior probabilities sum to <span class="math inline">1</span>.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: giải thích vì sao không lấy trung
+bình cộng đơn giản các tỉ lệ của từng nguồn khi tỉ trọng các nguồn khác
+nhau.<br>• Mô hình hóa toán học: mô hình hóa sản phẩm từ nhiều xưởng,
+máy móc, hộp bi thành hệ biến cố đầy đủ và sơ đồ cây.<br>• Giải quyết
+vấn đề toán học: xác định đúng nguồn, tỉ trọng và xác suất có điều kiện
+theo từng nguồn trước khi thay số.<br>• Giao tiếp toán học: trình bày
+lời giải bằng tiếng Việt, kèm thuật ngữ và mẫu câu tiếng Anh như “Given
+that the product is defective, the probability that it came from machine
+A is…”.<br>• Sử dụng công cụ, phương tiện học toán: dùng bảng tính kiểm
+chứng tổng hậu nghiệm và mô phỏng chọn nguồn nhiều lần khi điều kiện cho
+phép.</td>
+<td>• Mathematical thinking and reasoning: explain why a plain average
+of source rates is wrong when shares differ.<br>• Mathematical
+modelling: model products from several workshops or machines as a
+partition with a tree diagram.<br>• Problem solving: identify sources,
+shares and conditional probabilities before substituting.<br>•
+Mathematical communication: present solutions in Vietnamese with English
+terms and sentence frames.<br>• Using mathematical tools: check
+posterior sums with a spreadsheet when available.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự ghi sơ đồ cây mẫu, tự kiểm tra bằng exit
+ticket.<br>• Giao tiếp và hợp tác: thảo luận theo cặp, phân công người
+đọc đề tiếng Anh, người vẽ cây, người trình bày.<br>• Giải quyết vấn đề
+và sáng tạo: tự đặt một bài toán hai nguồn mà nguồn chiếm tỉ trọng nhỏ
+lại đóng góp phần lớn sản phẩm lỗi.</td>
+<td>• Autonomy and self-study: keep a model tree diagram and check
+learning with the exit ticket.<br>• Communication and collaboration:
+work in pairs with clear roles — reader, tree drawer, presenter.<br>•
+Problem solving and creativity: create a two-source problem where a
+small source contributes most defects.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi đúng tỉ trọng và tỉ lệ của từng nguồn, không bỏ
+sót nguồn trong mẫu số của Bayes.<br>• Trách nhiệm: hoàn thành phiếu học
+tập, nộp exit ticket đúng thời gian.<br>• Chăm chỉ: luyện đọc thuật ngữ
+total probability, prior, posterior, tree diagram trong giờ và ở
+nhà.</td>
+<td>• Honesty: record every source share and rate accurately.<br>•
+Responsibility: finish the worksheet and hand in the exit ticket on
+time.<br>• Diligence: practise the English terms in class and at
+home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 9 thuật ngữ: partition, total probability,
+Bayes’ formula, tree diagram, branch, prior probability, posterior
+probability, source, defective. Mẫu câu: “The product comes from
+workshop I with probability <span class="math inline">0.7</span>.”;
+“Given that the product is defective, the probability that it came from
+machine A is <span class="math inline">0.375</span>.”; “The posterior
+probabilities sum to <span class="math inline">1</span>.”</td>
+<td>Students read, write and use 9 key terms: partition, total
+probability, Bayes’ formula, tree diagram, branch, prior probability,
+posterior probability, source, defective, and use the sentence frames
+listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng bảng tính lập bảng đóng góp
+của từng nguồn, tính xác suất toàn phần và hậu nghiệm, kiểm tra tổng
+bằng <span class="math inline">1</span>.<br>• Giao tiếp và hợp tác trong
+môi trường số: chia sẻ ảnh chụp bài làm qua kênh lớp học nếu nhà trường
+tổ chức; không đăng thông tin cá nhân.<br>• An toàn: không chia sẻ họ
+tên đầy đủ, số điện thoại, địa chỉ, ảnh cá nhân lên các trang công cộng;
+chỉ dùng tài khoản học tập do nhà trường cấp. GV không thu thập dữ liệu
+cá nhân của HS trong bài học này; số liệu dùng trong bài là số liệu giả
+định; HS làm bài trên giấy vẫn đạt mục tiêu toán và ngôn ngữ, phần năng
+lực số ghi “chưa quan sát được”.</td>
+<td>• Information and data literacy: tabulate source contributions in a
+spreadsheet and check sums.<br>• Digital communication and
+collaboration: share work only through the class channel, with no
+personal information.<br>• Safety: do not share full names, phone
+numbers, addresses or personal photos on public sites. No personal data
+is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 12 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, sơ đồ cây mẫu, hai công thức, ví dụ và đáp án
+ngắn bằng tiếng Anh; phiếu học tập song ngữ in sẵn (Phụ lục 2) và exit
+ticket; hai hộp bi khác nhau cho tình huống chọn hộp rồi rút bi; máy
+chiếu, máy tính, máy tính cầm tay dự phòng; đồng hồ bấm giờ hiển thị
+trên màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), máy tính cầm tay, thước kẻ để vẽ sơ đồ cây, phiếu học tập và exit
+ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu bảng tính lập sẵn bảng đóng góp của các nguồn trong ví dụ
+Tiết 2 để HS thấy mẫu số của Bayes là tổng đóng góp của mọi nguồn và
+tổng hậu nghiệm bằng <span class="math inline">1</span>; có thể mô phỏng
+chọn máy rồi kiểm tra sản phẩm nhiều lần. HS không cần tài khoản cá
+nhân, không đăng nhập trang lạ, không gửi dữ liệu cá nhân; hướng dẫn
+thao tác ở Phụ lục 4.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV dùng hai hộp bi và sơ đồ cây vẽ trên bảng theo
+đúng cột phải của các bảng tổ chức thực hiện; phiếu học tập và exit
+ticket vẫn dùng bản giấy như bình thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS vẽ sơ đồ cây và
+tính toán, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng
+Anh nhỏ không làm mất điểm toán; điều quan trọng là xác định đúng nguồn,
+đúng chiều điều kiện và không bỏ sót nguồn nào.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Lô hàng hai xưởng: tỉ lệ đạt chuẩn chung có phải trung bình
+cộng?</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Hệ biến cố đầy đủ và xác suất toàn phần hai nguồn; 2B. Nhiều
+nguồn và sơ đồ cây</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Xác suất toàn phần với hai nguồn và ba nguồn</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Hai dây chuyền sản xuất, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Sản phẩm lỗi đến từ máy nào nhiều khả năng hơn?</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Công thức Bayes với hai máy; 2B. Tiên nghiệm, hậu nghiệm và xét
+nghiệm</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Bayes với hai hộp bi; kiểm tra tổng hậu nghiệm</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Lọc thư rác bằng Bayes, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3
+id="tiết-1-period-1-hệ-biến-cố-đầy-đủ-công-thức-xác-suất-toàn-phần">TIẾT
+1 (Period 1): Hệ biến cố đầy đủ — công thức xác suất toàn phần</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra tỉ lệ chung của một lô hàng
+gồm nhiều nguồn phải tính theo tỉ trọng từng nguồn, không phải trung
+bình cộng đơn giản.</p>
+<p><strong>b) Nội dung:</strong> Một lô hàng gồm <span
+class="math inline">70\%</span> sản phẩm của xưởng I với tỉ lệ đạt chuẩn
+<span class="math inline">95\%</span> và <span
+class="math inline">30\%</span> sản phẩm của xưởng II với tỉ lệ đạt
+chuẩn <span class="math inline">85\%</span>. HS dự đoán tỉ lệ đạt chuẩn
+của cả lô: có phải <span
+class="math inline">\dfrac{95\%+85\%}{2}=90\%</span> hay gần <span
+class="math inline">95\%</span> hơn vì xưởng I chiếm phần lớn.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp nêu được tỉ lệ chung phải gần
+<span class="math inline">95\%</span> hơn <span
+class="math inline">90\%</span> vì xưởng I chiếm <span
+class="math inline">70\%</span> lô hàng; cần nhân tỉ lệ từng xưởng với
+tỉ trọng của nó rồi cộng lại.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, nói tiếng Việt kèm lệnh tiếng Anh: “Is the overall rate simply
+the average of <span class="math inline">95\%</span> and <span
+class="math inline">85\%</span>?” <em>ICQs:</em> “Which workshop makes
+more products?” (HS trả lời: xưởng I, <span
+class="math inline">70\%</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, ước lượng tỉ lệ chung và giải thích bằng tỉ trọng; GV gợi ý
+song ngữ: “Workshop I has a bigger share, so its rate counts more.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày dự đoán; lớp nhận xét trung bình cộng chỉ đúng khi hai nguồn chiếm
+tỉ trọng bằng nhau.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài và thuật ngữ partition, total probability, source, dẫn vào Hoạt
+động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> partition /pɑːˈtɪʃn/ — hệ biến cố
+đầy đủ; total probability /ˈtəʊtl ˌprɒbəˈbɪləti/ — xác suất toàn phần;
+source /sɔːs/ — nguồn.</p>
+<p><strong>Warm-up:</strong> A batch is <span
+class="math inline">70\%</span> from workshop I (quality rate <span
+class="math inline">95\%</span>) and <span
+class="math inline">30\%</span> from workshop II (quality rate <span
+class="math inline">85\%</span>). The overall rate is not the plain
+average, because the shares are different.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu được hệ biến cố đầy đủ, vận dụng
+công thức xác suất toàn phần cho hai nguồn và nhiều nguồn, vẽ và đọc sơ
+đồ cây.</p>
+<p><strong>b) Nội dung:</strong> 2A. Hệ biến cố đầy đủ <span
+class="math inline">B_1,\ldots,B_n</span>: đôi một xung khắc, hợp bằng
+không gian mẫu, mỗi kết quả thuộc đúng một <span
+class="math inline">B_i</span>; trường hợp hai nguồn đối nhau <span
+class="math inline">B</span>, <span
+class="math inline">\overline{B}</span>. Công thức xác suất toàn phần:
+<span class="math inline">P(A)=P(B_1)P(A\mid B_1)+\cdots+P(B_n)P(A\mid
+B_n)</span>; mỗi số hạng <span class="math inline">P(B_i)P(A\mid
+B_i)=P(A\cap B_i)</span> là đóng góp của nguồn <span
+class="math inline">B_i</span>. Ví dụ mở đầu: gọi <span
+class="math inline">B</span> là biến cố sản phẩm của xưởng I, <span
+class="math inline">A</span> là biến cố đạt chuẩn; <span
+class="math inline">P(A)=0{,}7\cdot 0{,}95+0{,}3\cdot
+0{,}85=0{,}665+0{,}255=0{,}92</span>. 2B. Ba máy sản xuất với tỉ trọng
+<span class="math inline">0{,}5</span>; <span
+class="math inline">0{,}3</span>; <span class="math inline">0{,}2</span>
+và tỉ lệ lỗi lần lượt <span class="math inline">0{,}02</span>; <span
+class="math inline">0{,}03</span>; <span
+class="math inline">0{,}04</span>: xác suất sản phẩm lỗi bằng <span
+class="math inline">0{,}5\cdot 0{,}02+0{,}3\cdot 0{,}03+0{,}2\cdot
+0{,}04=0{,}01+0{,}009+0{,}008=0{,}027</span>. Sơ đồ cây hai tầng: tầng
+một là nguồn, tầng hai là <span class="math inline">A</span> hoặc <span
+class="math inline">\overline{A}</span>; xác suất nhánh bằng tích hai
+xác suất trên nhánh.</p>
+<figure>
+<img alt="Hình 1. Sơ đồ cây: tầng thứ nhất là nguồn, tầng thứ hai là biến cố A hoặc biến cố đối." src="data:image/png;base64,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">
+<figcaption>
+Hình 1. Sơ đồ cây: tầng thứ nhất là nguồn, tầng thứ hai là biến cố A
+hoặc biến cố đối.
+</figcaption>
+</figure>
+<p><strong>c) Sản phẩm:</strong> HS tính đúng hai ví dụ, kiểm tra tổng
+tỉ trọng bằng <span class="math inline">1</span>; vẽ được sơ đồ cây cho
+ví dụ hai xưởng và chỉ ra hai nhánh dẫn đến <span
+class="math inline">A</span> có xác suất <span
+class="math inline">0{,}665</span> và <span
+class="math inline">0{,}255</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc công thức tiếng Anh; giao nhiệm vụ cặp: “Name
+the sources and their shares first.” <em>ICQs:</em> “What must the
+shares add up to?” (HS: bằng <span class="math inline">1</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS tính ví dụ
+hai xưởng trong 5 phút, đối chiếu dự đoán ở Hoạt động 1: <span
+class="math inline">0{,}92</span> gần <span
+class="math inline">0{,}95</span> hơn trung bình cộng <span
+class="math inline">0{,}90</span>. Sau đó GV giảng 2B trong 5 phút với
+Hình 1: HS lập bảng đóng góp ba máy, tính <span
+class="math inline">0{,}027</span>, và vẽ sơ đồ cây cho ví dụ hai xưởng,
+ghi xác suất từng nhánh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B và sơ đồ cây; lớp chất vấn: “Why do we
+multiply by the share before adding?” GV chốt lỗi thường gặp: lấy trung
+bình cộng các tỉ lệ; quên kiểm tra tổng tỉ trọng bằng <span
+class="math inline">1</span>; nhầm tỉ lệ trong từng nguồn là xác suất
+chung thay vì xác suất có điều kiện.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+công thức xác suất toàn phần và cách đọc sơ đồ cây; HS đọc đồng thanh
+thuật ngữ tree diagram, branch.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> tree diagram /triː ˈdaɪəɡræm/ — sơ
+đồ cây; branch /brɑːntʃ/ — nhánh; defective /dɪˈfektɪv/ — lỗi, hỏng.</p>
+<p><strong>Law of total probability:</strong> <span
+class="math inline">P(A)=P(B_1)P(A\mid B_1)+\cdots+P(B_n)P(A\mid
+B_n)</span>.</p>
+<p><strong>Example A:</strong> <span class="math inline">P(A)=0.7\cdot
+0.95+0.3\cdot 0.85=0.665+0.255=0.92</span>.</p>
+<p><strong>Example B:</strong> Three machines with shares <span
+class="math inline">0.5</span>, <span class="math inline">0.3</span>,
+<span class="math inline">0.2</span> and defect rates <span
+class="math inline">0.02</span>, <span class="math inline">0.03</span>,
+<span class="math inline">0.04</span>: <span
+class="math inline">P(\text{defective})=0.01+0.009+0.008=0.027</span>.</p>
+<p><strong>Tree diagram:</strong> branch probability <span
+class="math inline">=</span> product along the branch; <span
+class="math inline">P(A)=</span> sum of branches leading to <span
+class="math inline">A</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tự xác định hệ biến cố đầy đủ, tỉ
+trọng và xác suất có điều kiện theo từng nguồn để tính xác suất toàn
+phần.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: một trường có <span
+class="math inline">40\%</span> học sinh thuộc nhóm ôn tập I với tỉ lệ
+đạt yêu cầu <span class="math inline">90\%</span>, <span
+class="math inline">60\%</span> thuộc nhóm II với tỉ lệ đạt yêu cầu
+<span class="math inline">70\%</span> (số liệu giả định). Chọn ngẫu
+nhiên một học sinh, tính xác suất học sinh đạt yêu cầu. Bài 2: ba hộp bi
+được chọn với xác suất lần lượt <span class="math inline">0{,}2</span>;
+<span class="math inline">0{,}3</span>; <span
+class="math inline">0{,}5</span>, tỉ lệ bi đỏ trong mỗi hộp lần lượt
+<span class="math inline">0{,}1</span>; <span
+class="math inline">0{,}2</span>; <span
+class="math inline">0{,}3</span>. Tính xác suất rút được bi đỏ.</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: <span
+class="math inline">0{,}4\cdot 0{,}9+0{,}6\cdot
+0{,}7=0{,}36+0{,}42=0{,}78</span>. Bài 2: <span
+class="math inline">0{,}2\cdot 0{,}1+0{,}3\cdot 0{,}2+0{,}5\cdot
+0{,}3=0{,}02+0{,}06+0{,}15=0{,}23</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao đề
+song ngữ, lệnh: “List the sources, shares and rates in a table first.”
+<em>ICQs:</em> “In Problem 2, how many sources are there?” (HS: ba
+hộp.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp, lập bảng đóng góp từng nguồn trước khi cộng; GV đi quanh lớp, nhắc
+kiểm tra tổng tỉ trọng, gợi ý song ngữ: “Multiply by the share, then add
+the contributions.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày, mỗi cặp một bài; lớp đối chiếu đóng góp từng nguồn. GV chốt: kết
+quả luôn nằm giữa tỉ lệ nhỏ nhất và lớn nhất của các nguồn, dùng để kiểm
+tra nhanh.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình: xác định nguồn — lập bảng đóng góp — cộng — kiểm tra thuộc
+<span class="math inline">[0;1]</span>.</p>
+</div>
+<div>
+<p><strong>Practice 1:</strong> <span class="math inline">P=0.4\cdot
+0.9+0.6\cdot 0.7=0.36+0.42=0.78</span>.</p>
+<p><strong>Practice 2:</strong> <span
+class="math inline">P(\text{red})=0.2\cdot 0.1+0.3\cdot 0.2+0.5\cdot
+0.3=0.02+0.06+0.15=0.23</span>.</p>
+<p><strong>Check:</strong> the answer lies between the smallest and the
+largest source rate.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng xác suất toàn phần vào kiểm
+tra chất lượng hai dây chuyền; tự đánh giá qua exit ticket Tiết 1; nhận
+bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Dây chuyền I sản xuất <span
+class="math inline">80\%</span> sản phẩm với tỉ lệ lỗi <span
+class="math inline">1\%</span>, dây chuyền II sản xuất <span
+class="math inline">20\%</span> với tỉ lệ lỗi <span
+class="math inline">4\%</span>. Chọn ngẫu nhiên một sản phẩm, tính xác
+suất sản phẩm bị lỗi và nhận xét đóng góp của từng dây chuyền. Exit
+ticket 3 câu ở Phụ lục 2 (phần Tiết 1). Bài về nhà: phiếu học tập câu
+1–2, học thuật ngữ Phụ lục 1 (nửa đầu), đọc trước phần công thức
+Bayes.</p>
+<p><strong>c) Sản phẩm:</strong> <span
+class="math inline">P(\text{lỗi})=0{,}8\cdot 0{,}01+0{,}2\cdot
+0{,}04=0{,}008+0{,}008=0{,}016</span>; hai dây chuyền đóng góp lượng sản
+phẩm lỗi bằng nhau dù tỉ trọng khác nhau. Mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Find the defect probability and each line’s contribution.”
+<em>ICQs:</em> “Which line has the higher defect rate?” (HS: dây chuyền
+II, <span class="math inline">4\%</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS tính theo
+cặp và viết nhận xét; GV hỗ trợ mẫu câu tiếng Anh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV đặt câu hỏi dẫn sang Tiết 2: nếu đã biết sản phẩm lỗi, khả năng
+nó đến từ dây chuyền II là bao nhiêu. GV phát exit ticket, HS làm cá
+nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học công thức Bayes.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Line I makes <span
+class="math inline">80\%</span> of products with defect rate <span
+class="math inline">1\%</span>; line II makes <span
+class="math inline">20\%</span> with defect rate <span
+class="math inline">4\%</span>. <span
+class="math inline">P(\text{defective})=0.008+0.008=0.016</span>. Both
+lines contribute equally many defective products.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–2; learn the first
+half of Appendix 1; read Bayes’ formula in advance.</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-công-thức-bayes-tiên-nghiệm-và-hậu-nghiệm">TIẾT
+2 (Period 2): Công thức Bayes — tiên nghiệm và hậu nghiệm</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS dự đoán nguồn gốc của một sản phẩm
+lỗi khi biết tỉ trọng và tỉ lệ lỗi của hai máy, nhận ra đây là bài toán
+đổi chiều điều kiện.</p>
+<p><strong>b) Nội dung:</strong> Máy A sản xuất <span
+class="math inline">60\%</span> sản phẩm với tỉ lệ lỗi <span
+class="math inline">2\%</span>, máy B sản xuất <span
+class="math inline">40\%</span> với tỉ lệ lỗi <span
+class="math inline">5\%</span>. Một sản phẩm kiểm tra bị lỗi. HS dự đoán
+sản phẩm lỗi nhiều khả năng đến từ máy nào: máy A vì sản xuất nhiều hơn,
+hay máy B vì tỉ lệ lỗi cao hơn.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp nêu được dự đoán kèm lí do; lớp
+nhận ra cần so sánh đóng góp sản phẩm lỗi của hai máy: <span
+class="math inline">0{,}6\cdot 0{,}02=0{,}012</span> và <span
+class="math inline">0{,}4\cdot 0{,}05=0{,}02</span>, máy B đóng góp
+nhiều sản phẩm lỗi hơn.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, hỏi song ngữ: “A product is defective. Which machine did it
+probably come from?” <em>ICQs:</em> “Do we compare shares, defect rates,
+or both?” (HS: cả hai, qua đóng góp.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, tính đóng góp sản phẩm lỗi của từng máy; GV gợi ý: “Compare
+<span class="math inline">0.6\cdot 0.02</span> with <span
+class="math inline">0.4\cdot 0.05</span>.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày dự đoán; GV ghi lại câu hỏi: xác suất cụ thể sản phẩm lỗi đến từ máy
+A bằng bao nhiêu.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+công thức Bayes và thuật ngữ prior probability, posterior
+probability.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> prior probability /ˈpraɪə(r)
+ˌprɒbəˈbɪləti/ — xác suất tiên nghiệm; posterior probability
+/pɒˈstɪəriə(r) ˌprɒbəˈbɪləti/ — xác suất hậu nghiệm.</p>
+<p><strong>Warm-up:</strong> Machine A makes <span
+class="math inline">60\%</span> of products with defect rate <span
+class="math inline">2\%</span>; machine B makes <span
+class="math inline">40\%</span> with defect rate <span
+class="math inline">5\%</span>. Contributions to defects: <span
+class="math inline">0.012</span> from A and <span
+class="math inline">0.02</span> from B.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng công thức Bayes để tính xác
+suất nguồn khi biết biến cố đã xảy ra, phân biệt tiên nghiệm và hậu
+nghiệm, tránh nhầm chiều điều kiện trong xét nghiệm.</p>
+<p><strong>b) Nội dung:</strong> 2A. Công thức Bayes: <span
+class="math inline">P(B_k\mid A)=\dfrac{P(B_k)P(A\mid
+B_k)}{P(A)}</span>, trong đó mẫu số <span
+class="math inline">P(A)</span> tính theo công thức xác suất toàn phần,
+gồm đóng góp của mọi nguồn. Ví dụ hai máy ở Hoạt động 1: <span
+class="math inline">P(\text{lỗi})=0{,}012+0{,}02=0{,}032</span>; xác
+suất sản phẩm lỗi đến từ máy A bằng <span
+class="math inline">\dfrac{0{,}012}{0{,}032}=0{,}375</span>, từ máy B
+bằng <span class="math inline">\dfrac{0{,}02}{0{,}032}=0{,}625</span>;
+tổng hai hậu nghiệm bằng <span class="math inline">1</span>. <span
+class="math inline">P(B_k)</span> là tiên nghiệm, <span
+class="math inline">P(B_k\mid A)</span> là hậu nghiệm sau khi biết thêm
+thông tin <span class="math inline">A</span> xảy ra. 2B. Xét nghiệm giả
+định: tỉ lệ mắc bệnh <span class="math inline">1\%</span>, xét nghiệm
+cho kết quả (+) ở <span class="math inline">99\%</span> người mắc bệnh
+và ở <span class="math inline">5\%</span> người không mắc bệnh. Biết kết
+quả (+), xác suất người đó mắc bệnh bằng <span
+class="math inline">\dfrac{0{,}01\cdot 0{,}99}{0{,}01\cdot
+0{,}99+0{,}99\cdot
+0{,}05}=\dfrac{0{,}0099}{0{,}0594}=\dfrac{1}{6}\approx 16{,}7\%</span>.
+Nhấn mạnh <span class="math inline">99\%</span> là <span
+class="math inline">P((+)\mid\text{mắc bệnh})</span>, không phải <span
+class="math inline">P(\text{mắc bệnh}\mid(+))</span>; tỉ lệ mắc bệnh
+thấp làm hậu nghiệm thấp hơn nhiều người dự đoán.</p>
+<p><strong>c) Sản phẩm:</strong> HS tính đúng hai hậu nghiệm của ví dụ
+máy móc và kiểm tra tổng bằng <span class="math inline">1</span>; tính
+đúng hậu nghiệm <span class="math inline">\dfrac{1}{6}</span> của ví dụ
+xét nghiệm và giải thích được vì sao không phải <span
+class="math inline">99\%</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc công thức tiếng Anh; giao nhiệm vụ cặp: “The
+denominator is the total probability. Which contributions go into it?”
+<em>ICQs:</em> “Do we include both machines in the denominator?” (HS: cả
+hai máy.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS tính ví dụ
+hai máy trong 5 phút, đối chiếu dự đoán Hoạt động 1 và kiểm tra <span
+class="math inline">0{,}375+0{,}625=1</span>. Sau đó GV giảng 2B trong 5
+phút: HS lập bảng đóng góp hai nhóm mắc bệnh và không mắc bệnh, tính hậu
+nghiệm <span class="math inline">\dfrac{1}{6}</span>, thảo luận vì sao
+kết quả (+) chưa chắc đã mắc bệnh khi bệnh hiếm.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why is the answer not <span
+class="math inline">99\%</span>?” GV chốt lỗi thường gặp: nhầm chiều
+điều kiện; mẫu số Bayes thiếu nguồn; quên trọng số tiên nghiệm; dùng tỉ
+lệ của nhóm này cho nhóm kia.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+công thức Bayes cùng hai dấu hiệu kiểm tra; HS đọc đồng thanh mẫu câu
+“Given that the product is defective, the probability that it came from
+machine A is <span class="math inline">0.375</span>.”</p>
+</div>
+<div>
+<p><strong>Bayes’ formula:</strong> <span class="math inline">P(B_k\mid
+A)=\dfrac{P(B_k)P(A\mid B_k)}{P(A)}</span>, where <span
+class="math inline">P(A)</span> comes from the law of total
+probability.</p>
+<p><strong>Example A:</strong> <span
+class="math inline">P(\text{defective})=0.012+0.02=0.032</span>. <span
+class="math inline">P(A\mid\text{defective})=\dfrac{0.012}{0.032}=0.375</span>;
+<span class="math inline">P(B\mid\text{defective})=0.625</span>. The
+posterior probabilities sum to <span class="math inline">1</span>.</p>
+<p><strong>Example B:</strong> Disease rate <span
+class="math inline">1\%</span>; test result <span
+class="math inline">(+)</span> for <span class="math inline">99\%</span>
+of ill people and <span class="math inline">5\%</span> of healthy
+people. <span
+class="math inline">P(\text{ill}\mid(+))=\dfrac{0.0099}{0.0099+0.0495}=\dfrac{1}{6}\approx
+16.7\%</span>, not <span class="math inline">99\%</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS áp dụng công thức Bayes với sơ đồ
+cây và kiểm tra tổng hậu nghiệm của mọi nguồn.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: chọn ngẫu nhiên một trong hai
+hộp với xác suất bằng nhau; hộp I có <span class="math inline">3</span>
+bi đỏ, <span class="math inline">2</span> bi xanh, hộp II có <span
+class="math inline">1</span> bi đỏ, <span class="math inline">4</span>
+bi xanh. Rút một bi được bi đỏ; tính xác suất bi đỏ đến từ hộp I. Bài 2:
+với số liệu hai máy ở Hoạt động 2, một sản phẩm bị lỗi; tính xác suất
+sản phẩm đến từ máy B bằng hai cách: trực tiếp bằng Bayes và lấy <span
+class="math inline">1</span> trừ hậu nghiệm của máy A.</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: <span
+class="math inline">P(\text{đỏ})=\dfrac{1}{2}\cdot\dfrac{3}{5}+\dfrac{1}{2}\cdot\dfrac{1}{5}=0{,}3+0{,}1=0{,}4</span>;
+<span class="math inline">P(\text{hộp
+I}\mid\text{đỏ})=\dfrac{0{,}3}{0{,}4}=0{,}75</span>. Bài 2: trực tiếp
+<span class="math inline">\dfrac{0{,}02}{0{,}032}=0{,}625</span>; cách
+thứ hai <span class="math inline">1-0{,}375=0{,}625</span>, hai cách
+khớp nhau.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao đề,
+lệnh: “Draw the tree, mark the branches leading to red, then apply
+Bayes.” <em>ICQs:</em> “What is the denominator in Problem 1?” (HS:
+<span class="math inline">P(\text{đỏ})=0{,}4</span>, tổng hai nhánh
+đỏ.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp, vẽ sơ đồ cây Bài 1 và tính Bài 2 bằng hai cách; GV gợi ý song ngữ:
+“Check that the posterior probabilities sum to <span
+class="math inline">1</span>.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp nhận xét sơ đồ cây giúp không bỏ sót nguồn ở mẫu số. GV chốt:
+hậu nghiệm của nguồn còn lại tính nhanh bằng <span
+class="math inline">1</span> trừ hậu nghiệm đã biết khi chỉ có hai
+nguồn.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình Bayes: lập bảng đóng góp — tính xác suất toàn phần — lập tỉ số
+— kiểm tra tổng hậu nghiệm.</p>
+</div>
+<div>
+<p><strong>Practice 1:</strong> <span
+class="math inline">P(\text{red})=\dfrac{1}{2}\cdot\dfrac{3}{5}+\dfrac{1}{2}\cdot\dfrac{1}{5}=0.4</span>,
+so <span class="math inline">P(\text{box
+I}\mid\text{red})=\dfrac{0.3}{0.4}=0.75</span>.</p>
+<p><strong>Practice 2:</strong> <span
+class="math inline">P(B\mid\text{defective})=\dfrac{0.02}{0.032}=0.625=1-0.375</span>.
+Both methods agree.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng công thức Bayes vào lọc thư
+rác; tự đánh giá qua exit ticket Tiết 2; nhận bài về nhà và hướng chuẩn
+bị ôn tập chương.</p>
+<p><strong>b) Nội dung:</strong> Số liệu giả định: <span
+class="math inline">30\%</span> thư đến là thư rác; một từ khóa xuất
+hiện trong <span class="math inline">80\%</span> thư rác và trong <span
+class="math inline">10\%</span> thư thường. Một thư chứa từ khóa đó;
+tính xác suất thư đó là thư rác và nhận xét vai trò của tỉ lệ thư rác
+ban đầu. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 2). Bài về nhà: hoàn
+thành phiếu học tập câu 3–6, học toàn bộ thuật ngữ Phụ lục 1, ôn tập
+Chương VI chuẩn bị kiểm tra.</p>
+<p><strong>c) Sản phẩm:</strong> <span
+class="math inline">P(\text{rác}\mid\text{từ khóa})=\dfrac{0{,}3\cdot
+0{,}8}{0{,}3\cdot 0{,}8+0{,}7\cdot
+0{,}1}=\dfrac{0{,}24}{0{,}31}=\dfrac{24}{31}\approx 77{,}4\%</span>; tỉ
+lệ rác ban đầu <span class="math inline">30\%</span> là tiên nghiệm, từ
+khóa làm hậu nghiệm tăng mạnh nhưng chưa chắc chắn tuyệt đối. Mỗi HS nộp
+exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Name the prior, the two conditional probabilities, then
+apply Bayes.” <em>ICQs:</em> “What is the prior probability of spam?”
+(HS: <span class="math inline">0{,}3</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS tính theo
+cặp và viết nhận xét; GV hỗ trợ mẫu câu tiếng Anh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV liên hệ bộ lọc thư rác và chẩn đoán y khoa đều là cập nhật tiên
+nghiệm thành hậu nghiệm bằng Bayes. GV phát exit ticket, HS làm cá
+nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết chương: xác suất có điều kiện — quy
+tắc nhân — xác suất toàn phần — Bayes.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> <span class="math inline">30\%</span>
+of emails are spam; a keyword appears in <span
+class="math inline">80\%</span> of spam and <span
+class="math inline">10\%</span> of normal emails. <span
+class="math inline">P(\text{spam}\mid\text{keyword})=\dfrac{0.24}{0.24+0.07}=\dfrac{24}{31}\approx
+77.4\%</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 3–6; learn all terms
+in Appendix 1; revise Chapter VI.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>partition</td>
+<td>/pɑːˈtɪʃn/</td>
+<td>hệ biến cố đầy đủ</td>
+<td>The two workshops form a partition.</td>
+</tr>
+<tr>
+<td>total probability</td>
+<td>/ˈtəʊtl ˌprɒbəˈbɪləti/</td>
+<td>xác suất toàn phần</td>
+<td>Use total probability for the denominator.</td>
+</tr>
+<tr>
+<td>Bayes’ formula</td>
+<td>/beɪz ˈfɔːmjələ/</td>
+<td>công thức Bayes</td>
+<td>Bayes’ formula reverses the condition.</td>
+</tr>
+<tr>
+<td>tree diagram</td>
+<td>/triː ˈdaɪəɡræm/</td>
+<td>sơ đồ cây</td>
+<td>Draw a tree diagram first.</td>
+</tr>
+<tr>
+<td>branch</td>
+<td>/brɑːntʃ/</td>
+<td>nhánh</td>
+<td>Add the branches leading to <span class="math inline">A</span>.</td>
+</tr>
+<tr>
+<td>prior probability</td>
+<td>/ˈpraɪə(r) ˌprɒbəˈbɪləti/</td>
+<td>xác suất tiên nghiệm</td>
+<td>The prior probability of spam is <span
+class="math inline">0.3</span>.</td>
+</tr>
+<tr>
+<td>posterior probability</td>
+<td>/pɒˈstɪəriə(r) ˌprɒbəˈbɪləti/</td>
+<td>xác suất hậu nghiệm</td>
+<td>The posterior probabilities sum to <span
+class="math inline">1</span>.</td>
+</tr>
+<tr>
+<td>source</td>
+<td>/sɔːs/</td>
+<td>nguồn</td>
+<td>Each machine is a source.</td>
+</tr>
+<tr>
+<td>defective</td>
+<td>/dɪˈfektɪv/</td>
+<td>lỗi, hỏng</td>
+<td>The product is defective.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Name the sources and their
+shares first.” (Nêu các nguồn và tỉ trọng trước.); “Multiply by the
+share, then add.” (Nhân với tỉ trọng rồi cộng lại.); “The denominator
+includes every source.” (Mẫu số gồm mọi nguồn.); “Check that the
+posterior probabilities sum to <span class="math inline">1</span>.”
+(Kiểm tra tổng hậu nghiệm bằng <span class="math inline">1</span>.);
+“Hand in your exit ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 19. Công thức xác suất toàn phần và công
+thức Bayes (Worksheet — Lesson 19. Total Probability and Bayes’
+Formula).</strong> Họ tên HS: ………… Lớp: ………… <em>Hướng dẫn: đề bài bằng
+tiếng Anh, gợi ý tiếng Việt trong ngoặc. (Instructions: questions in
+English, Vietnamese hints in brackets.)</em></p>
+<p><strong>Question 1.</strong> Two suppliers each provide <span
+class="math inline">50\%</span> of a batch, with defect rates <span
+class="math inline">4\%</span> and <span class="math inline">6\%</span>.
+Find the probability that a random product is defective. <em>(Tính xác
+suất sản phẩm bị lỗi.)</em></p>
+<p><strong>Question 2.</strong> Three machines have shares <span
+class="math inline">0.5</span>, <span class="math inline">0.3</span>,
+<span class="math inline">0.2</span> and quality rates <span
+class="math inline">98\%</span>, <span class="math inline">95\%</span>,
+<span class="math inline">90\%</span>. Find the probability that a
+random product meets the standard. <em>(Tính xác suất sản phẩm đạt
+chuẩn.)</em></p>
+<p><strong>Question 3.</strong> Machine A makes <span
+class="math inline">60\%</span> of products with defect rate <span
+class="math inline">2\%</span>; machine B makes <span
+class="math inline">40\%</span> with defect rate <span
+class="math inline">5\%</span>. A product is defective. Find the
+probability that it came from machine A, and the probability that it
+came from machine B. <em>(Tính hai xác suất hậu nghiệm và kiểm tra
+tổng.)</em></p>
+<p><strong>Question 4.</strong> A disease affects <span
+class="math inline">1\%</span> of a population. A test gives result
+<span class="math inline">(+)</span> for <span
+class="math inline">99\%</span> of ill people and <span
+class="math inline">5\%</span> of healthy people. Given result <span
+class="math inline">(+)</span>, find the probability that the person is
+ill. Explain why the answer is not <span
+class="math inline">99\%</span>. <em>(Tính xác suất mắc bệnh khi kết quả
+(+), giải thích.)</em></p>
+<p><strong>Question 5.</strong> One of two boxes is chosen with equal
+probability. Box I has <span class="math inline">3</span> red and <span
+class="math inline">2</span> blue balls; box II has <span
+class="math inline">1</span> red and <span class="math inline">4</span>
+blue balls. A red ball is drawn. Find the probability that it came from
+box I. Draw a tree diagram. <em>(Vẽ sơ đồ cây và tính xác suất hậu
+nghiệm.)</em></p>
+<p><strong>Question 6.</strong> True or false? Give a reason. <em>(Đúng
+hay sai? Nêu lí do.)</em> a) The overall defect rate is always the plain
+average of the source defect rates. b) In Bayes’ formula, the
+denominator includes the contributions of all sources. c) <span
+class="math inline">P(\text{defective}\mid\text{machine B})</span>
+equals <span class="math inline">P(\text{machine
+B}\mid\text{defective})</span>.</p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Hai nguồn tỉ trọng <span
+class="math inline">0{,}7</span> và <span
+class="math inline">0{,}3</span>, tỉ lệ đạt chuẩn <span
+class="math inline">0{,}95</span> và <span
+class="math inline">0{,}85</span>. Xác suất đạt chuẩn bằng: A. <span
+class="math inline">0{,}90</span> B. <span
+class="math inline">0{,}92</span> C. <span
+class="math inline">0{,}95</span> D. <span
+class="math inline">0{,}85</span>. 2. Hệ biến cố đầy đủ phải thỏa mãn:
+A. đôi một xung khắc và hợp bằng không gian mẫu B. đôi một độc lập C.
+xác suất bằng nhau D. hợp là biến cố rỗng. 3. Complete the sentence: “In
+a tree diagram, a branch probability is the ………… of the probabilities
+along the branch.” <em>(Điền từ tiếng Anh còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Trong công thức Bayes, mẫu số là: A. xác suất tiên
+nghiệm B. xác suất toàn phần <span class="math inline">P(A)</span> C.
+xác suất có điều kiện <span class="math inline">P(A\mid B_k)</span> D.
+<span class="math inline">1</span>. 2. Tổng các xác suất hậu nghiệm của
+mọi nguồn bằng: A. <span class="math inline">0</span> B. <span
+class="math inline">0{,}5</span> C. <span class="math inline">1</span>
+D. tổng các tiên nghiệm nhân đôi. 3. Write in English one sentence using
+the words prior and posterior. <em>(Viết bằng tiếng Anh một câu dùng hai
+từ prior và posterior.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: <span
+class="math inline">0{,}5\cdot 0{,}04+0{,}5\cdot
+0{,}06=0{,}02+0{,}03=0{,}05</span>. - Question 2: <span
+class="math inline">0{,}5\cdot 0{,}98+0{,}3\cdot 0{,}95+0{,}2\cdot
+0{,}90=0{,}49+0{,}285+0{,}18=0{,}955</span>. - Question 3: <span
+class="math inline">P(\text{lỗi})=0{,}6\cdot 0{,}02+0{,}4\cdot
+0{,}05=0{,}012+0{,}02=0{,}032</span>; <span
+class="math inline">P(A\mid\text{lỗi})=\dfrac{0{,}012}{0{,}032}=0{,}375</span>;
+<span
+class="math inline">P(B\mid\text{lỗi})=\dfrac{0{,}02}{0{,}032}=0{,}625</span>;
+tổng bằng <span class="math inline">1</span>. - Question 4: <span
+class="math inline">P(\text{mắc bệnh}\mid(+))=\dfrac{0{,}01\cdot
+0{,}99}{0{,}01\cdot 0{,}99+0{,}99\cdot 0{,}05}=\dfrac{1}{6}\approx
+16{,}7\%</span>. Số <span class="math inline">99\%</span> là <span
+class="math inline">P((+)\mid\text{mắc bệnh})</span>, chiều điều kiện
+ngược lại; bệnh hiếm nên phần lớn kết quả (+) đến từ nhóm không mắc bệnh
+đông hơn nhiều. - Question 5: <span
+class="math inline">P(\text{đỏ})=\dfrac{1}{2}\cdot\dfrac{3}{5}+\dfrac{1}{2}\cdot\dfrac{1}{5}=0{,}4</span>;
+<span class="math inline">P(\text{hộp
+I}\mid\text{đỏ})=\dfrac{0{,}3}{0{,}4}=0{,}75</span>. - Question 6: a)
+Sai, chỉ đúng khi các nguồn tỉ trọng bằng nhau; nói chung phải nhân với
+tỉ trọng. b) Đúng, mẫu số là <span class="math inline">P(A)</span> theo
+công thức xác suất toàn phần. c) Sai, hai xác suất ngược chiều điều
+kiện, liên hệ qua công thức Bayes.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-A; 3: product.
+Tiết 2: 1-B; 2-C; 3: một câu đúng bất kì, chẳng hạn “Bayes’ formula
+updates a prior probability into a posterior probability.”</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu phiếu học tập chấm theo ý:
+xác định đúng hệ biến cố đầy đủ và tỉ trọng, lập đúng bảng đóng góp, mẫu
+số Bayes gồm mọi nguồn, kết luận đúng chiều điều kiện và kiểm tra tổng
+hậu nghiệm. Lỗi chính tả, phát âm tiếng Anh nhỏ không trừ điểm toán; chỉ
+ghi nhận ở cột ngôn ngữ của rubric. HS viết đáp án bằng tiếng Việt vẫn
+được điểm toán đầy đủ nếu lập luận đúng, phần thuật ngữ tiếng Anh chấm
+riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Xác định đúng nguồn và tỉ trọng, tính đúng xác suất toàn phần và
+Bayes, kiểm tra tổng hậu nghiệm, giải thích đúng chiều điều kiện</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như làm tròn sớm ở một câu</td>
+<td>Lấy trung bình cộng các tỉ lệ, mẫu số Bayes thiếu nguồn, hoặc nhầm
+chiều điều kiện</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 7 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 4–6 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 4 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự lập bảng đóng góp và kiểm tra tổng hậu nghiệm bằng bảng tính,
+không chia sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở bảng tính lập sẵn bảng
+đóng góp của hai máy trong ví dụ Tiết 2 (tỉ trọng, tỉ lệ lỗi, đóng góp
+<span class="math inline">0{,}012</span> và <span
+class="math inline">0{,}02</span>, tổng <span
+class="math inline">0{,}032</span>, hậu nghiệm <span
+class="math inline">0{,}375</span> và <span
+class="math inline">0{,}625</span>); cho HS dự đoán hậu nghiệm trước khi
+hiện kết quả và kiểm tra tổng bằng <span class="math inline">1</span>.
+Nếu có điều kiện, mô phỏng chọn máy theo tỉ trọng rồi kiểm tra sản phẩm
+nhiều lần, đối chiếu tỉ lệ sản phẩm lỗi đến từ máy A với <span
+class="math inline">0{,}375</span>. Chỉ GV thao tác trên máy chiếu; HS
+quan sát, dự đoán và ghi kết luận, không cần tài khoản, không nhập thông
+tin cá nhân. Số liệu trong bài là giả định. Nếu không có thiết bị, thay
+bằng sơ đồ cây và bảng đóng góp vẽ tay.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 12, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương VI. Xác suất có điều kiện, Bài
+19. Công thức xác suất toàn phần và công thức Bayes. - Công văn
+5512/BGDĐT-GDTrH về xây dựng kế hoạch bài dạy, Phụ lục IV. - Thông tư
+02/2025/TT-BGDĐT về khung năng lực số của người học. - Chương trình giáo
+dục phổ thông môn Toán (yêu cầu cần đạt về công thức xác suất toàn phần,
+công thức Bayes và sơ đồ cây).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai19-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai19-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=12">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 12 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

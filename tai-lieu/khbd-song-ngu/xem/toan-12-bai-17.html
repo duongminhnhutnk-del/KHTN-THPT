@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 17. Phương trình mặt cầu — KHBD song ngữ Mức 2 Toán 12</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 12 Bài 17. Phương trình mặt cầu (Equations of a Sphere): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=12">Danh mục KHBD song ngữ</a> · Toán 12</p>
+<h1>Bài 17. Phương trình mặt cầu</h1>
+<p class="en">Lesson 17. Equations of a Sphere — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai17-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai17-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=12">← Các bài Toán 12</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 17. PHƯƠNG TRÌNH MẶT CẦU</strong> <em>(Lesson 17.
+Equation of a Sphere)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+12 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 12,
+tập 2), Chương V. Phương pháp tọa độ trong không gian. Theo Phụ lục IV
+Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — định nghĩa mặt cầu,
+phương trình dạng chính tắc và dạng khai triển, nhận diện mặt cầu, tìm
+tâm và bán kính. Tiết 2 — lập phương trình mặt cầu (đường kính, tiếp
+xúc), vị trí tương đối của điểm và mặt phẳng đối với mặt cầu.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để HS nắm chắc bản chất hình học trước khi diễn đạt bằng
+tiếng Anh. Kiến thức nền cần ôn: khoảng cách giữa hai điểm trong không
+gian <span class="math inline">Oxyz</span>, trung điểm đoạn thẳng,
+khoảng cách từ một điểm đến một mặt phẳng.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nêu được định nghĩa mặt cầu tâm <span
+class="math inline">I(a;b;c)</span>, bán kính <span
+class="math inline">R&gt;0</span> và viết phương trình <span
+class="math inline">(x-a)^2+(y-b)^2+(z-c)^2=R^2</span>.<br>• Khai triển
+và nhận diện dạng <span
+class="math inline">x^2+y^2+z^2-2ax-2by-2cz+d=0</span>; kiểm tra điều
+kiện <span class="math inline">a^2+b^2+c^2-d&gt;0</span> trước khi kết
+luận là mặt cầu.<br>• Tìm được tâm và bán kính từ cả hai dạng phương
+trình, không nhầm dấu tọa độ tâm và không nhầm <span
+class="math inline">R</span> với <span
+class="math inline">R^2</span>.<br>• Lập được phương trình mặt cầu khi
+biết tâm và bán kính, tâm và một điểm thuộc mặt cầu, đường kính, hoặc
+tâm và điều kiện tiếp xúc với mặt phẳng.<br>• Xét được vị trí tương đối
+của điểm, mặt phẳng đối với mặt cầu; tính bán kính đường tròn giao tuyến
+<span class="math inline">r=\sqrt{R^2-h^2}</span> khi mặt phẳng cắt mặt
+cầu.</td>
+<td>• Define a sphere with centre <span
+class="math inline">I(a;b;c)</span> and radius <span
+class="math inline">R&gt;0</span>, and write <span
+class="math inline">(x-a)^2+(y-b)^2+(z-c)^2=R^2</span>.<br>• Expand and
+recognise <span class="math inline">x^2+y^2+z^2-2ax-2by-2cz+d=0</span>;
+check <span class="math inline">a^2+b^2+c^2-d&gt;0</span> before calling
+it a sphere.<br>• Find the centre and radius from both forms, without
+sign errors or confusing <span class="math inline">R</span> with <span
+class="math inline">R^2</span>.<br>• Write the equation of a sphere from
+centre and radius, a point on it, a diameter, or tangency to a
+plane.<br>• Decide the relative position of a point or a plane and a
+sphere; find <span class="math inline">r=\sqrt{R^2-h^2}</span> for a
+circular section.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: giải thích vì sao không phải phương
+trình bậc hai nào cũng là mặt cầu, dựa vào điều kiện <span
+class="math inline">a^2+b^2+c^2-d&gt;0</span>.<br>• Mô hình hóa toán
+học: mô hình hóa vùng phủ sóng, bể chứa hình cầu bằng mặt cầu và xét
+điểm thuộc, trong hay ngoài mặt cầu.<br>• Giải quyết vấn đề toán học:
+đưa mọi bài toán lập phương trình về hai việc tìm tâm và tìm bán
+kính.<br>• Giao tiếp toán học: trình bày lời giải bằng tiếng Việt, kèm
+thuật ngữ và mẫu câu tiếng Anh như “The centre is… and the radius
+is…”.<br>• Sử dụng công cụ, phương tiện học toán: dùng GeoGebra 3D quan
+sát mặt cầu, mặt phẳng cắt và đường tròn giao tuyến khi điều kiện cho
+phép.</td>
+<td>• Mathematical thinking and reasoning: explain why not every
+quadratic equation is a sphere.<br>• Mathematical modelling: model a
+coverage region or a spherical tank as a sphere.<br>• Problem solving:
+reduce every task to finding the centre and the radius.<br>•
+Mathematical communication: present solutions in Vietnamese with English
+terms and sentence frames.<br>• Using mathematical tools: use GeoGebra
+3D to view spheres and circular sections when available.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự ghi bảng nhận diện mặt cầu, tự kiểm tra bằng
+exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo cặp, phân công
+người đọc đề tiếng Anh, người tính toán, người trình bày.<br>• Giải
+quyết vấn đề và sáng tạo: tự đặt một phương trình không phải mặt cầu và
+giải thích vì sao.</td>
+<td>• Autonomy and self-study: build a sphere-recognition checklist and
+check learning with the exit ticket.<br>• Communication and
+collaboration: work in pairs with clear roles — reader, calculator,
+presenter.<br>• Problem solving and creativity: create an equation that
+is not a sphere and explain why.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: kiểm tra điều kiện mặt cầu trước khi kết luận, không
+bỏ qua bước kiểm chứng.<br>• Trách nhiệm: hoàn thành phiếu học tập, nộp
+exit ticket đúng thời gian.<br>• Chăm chỉ: luyện đọc thuật ngữ sphere,
+centre, radius, tangent trong giờ và ở nhà.</td>
+<td>• Honesty: check the sphere condition before concluding.<br>•
+Responsibility: finish the worksheet and hand in the exit ticket on
+time.<br>• Diligence: practise the English terms in class and at
+home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 9 thuật ngữ: sphere, centre, radius,
+diameter, tangent, intersect, section, inside, outside. Mẫu câu: “The
+centre is <span class="math inline">I(1;-2;3)</span> and the radius is
+<span class="math inline">4</span>.”; “The plane is tangent to the
+sphere.”; “The point lies inside the sphere because <span
+class="math inline">IM&lt;R</span>.”</td>
+<td>Students read, write and use 9 key terms: sphere, centre, radius,
+diameter, tangent, intersect, section, inside, outside, and use the
+sentence frames listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng GeoGebra 3D dựng mặt cầu từ
+phương trình vừa lập, đối chiếu tâm, bán kính và giao tuyến với kết quả
+tính tay.<br>• Giao tiếp và hợp tác trong môi trường số: chia sẻ ảnh
+chụp bài làm qua kênh lớp học nếu nhà trường tổ chức; không đăng thông
+tin cá nhân.<br>• An toàn: không chia sẻ họ tên đầy đủ, số điện thoại,
+địa chỉ, ảnh cá nhân lên các trang công cộng; chỉ dùng tài khoản học tập
+do nhà trường cấp. GV không thu thập dữ liệu cá nhân của HS trong bài
+học này; HS làm bài trên giấy vẫn đạt mục tiêu toán và ngôn ngữ, phần
+năng lực số ghi “chưa quan sát được”.</td>
+<td>• Information and data literacy: build spheres in GeoGebra 3D and
+compare with hand calculations.<br>• Digital communication and
+collaboration: share work only through the class channel, with no
+personal information.<br>• Safety: do not share full names, phone
+numbers, addresses or personal photos on public sites. No personal data
+is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 12 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, hai dạng phương trình mặt cầu, ví dụ và đáp án
+ngắn bằng tiếng Anh; phiếu học tập song ngữ in sẵn (Phụ lục 2) và exit
+ticket; một quả bóng hoặc mô hình mặt cầu, một tấm bìa đóng vai mặt
+phẳng cắt; máy chiếu, máy tính, máy tính cầm tay dự phòng; đồng hồ bấm
+giờ hiển thị trên màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), máy tính cầm tay, thước kẻ, compa, phiếu học tập và exit ticket do
+GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu GeoGebra 3D dựng sẵn mặt cầu tâm <span
+class="math inline">I(1;-2;3)</span> bán kính <span
+class="math inline">4</span>, mặt cầu tâm gốc tọa độ bán kính <span
+class="math inline">5</span> cùng các mặt phẳng <span
+class="math inline">z=3</span>, <span class="math inline">z=5</span>,
+<span class="math inline">z=6</span> để HS quan sát ba vị trí tương đối
+và đường tròn giao tuyến. HS không cần tài khoản cá nhân, không đăng
+nhập trang lạ, không gửi dữ liệu cá nhân; hướng dẫn thao tác ở Phụ lục
+4.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV dùng quả bóng, tấm bìa và hình vẽ trên bảng theo
+đúng cột phải của các bảng tổ chức thực hiện; phiếu học tập và exit
+ticket vẫn dùng bản giấy như bình thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận và tính
+toán, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng Anh
+nhỏ không làm mất điểm toán; điều quan trọng là đúng dấu tọa độ tâm,
+đúng bán kính và luôn kiểm tra điều kiện mặt cầu.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Quả bóng và các điểm cách đều tâm</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Phương trình chính tắc; 2B. Dạng khai triển và điều kiện mặt
+cầu</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Nhận diện mặt cầu, tìm tâm và bán kính</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Vùng phủ sóng hình cầu, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn tâm – bán kính; tấm bìa cắt quả bóng</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Lập phương trình mặt cầu; 2B. Vị trí tương đối của điểm, mặt
+phẳng</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Lập phương trình; xét vị trí tương đối và giao tuyến</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Bể chứa hình cầu tiếp xúc mặt đất, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3
+id="tiết-1-period-1-phương-trình-mặt-cầu-nhận-diện-tâm-và-bán-kính">TIẾT
+1 (Period 1): Phương trình mặt cầu — nhận diện, tâm và bán kính</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhớ lại định nghĩa mặt cầu là tập
+hợp các điểm cách đều tâm một khoảng bằng bán kính, từ đó dự đoán phương
+trình mặt cầu dựa vào công thức khoảng cách.</p>
+<p><strong>b) Nội dung:</strong> GV cầm quả bóng, hỏi: các điểm trên bề
+mặt bóng có tính chất chung gì so với tâm bóng; nếu tâm là <span
+class="math inline">I(a;b;c)</span>, điểm <span
+class="math inline">M(x;y;z)</span> trên mặt cầu thỏa mãn đẳng thức nào.
+HS viết đẳng thức khoảng cách <span class="math inline">IM=R</span> và
+bình phương hai vế.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp viết được <span
+class="math inline">\sqrt{(x-a)^2+(y-b)^2+(z-c)^2}=R</span>, suy ra
+<span class="math inline">(x-a)^2+(y-b)^2+(z-c)^2=R^2</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giơ quả
+bóng, nói tiếng Việt kèm lệnh tiếng Anh: “What is special about every
+point on the surface of the ball?” <em>ICQs:</em> “Is the distance from
+the centre the same for all points?” (HS trả lời: bằng nhau, bằng bán
+kính.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, viết đẳng thức <span class="math inline">IM=R</span> bằng tọa
+độ; GV gợi ý song ngữ: “Use the distance formula in space.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; lớp nhận xét dấu và bình phương hai vế.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài và thuật ngữ sphere, centre, radius, dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> sphere /sfɪə(r)/ — mặt cầu; centre
+/ˈsentə(r)/ — tâm; radius /ˈreɪdiəs/ — bán kính.</p>
+<p><strong>Warm-up:</strong> Every point <span
+class="math inline">M</span> on the sphere satisfies <span
+class="math inline">IM=R</span>.</p>
+<p>With <span class="math inline">I(a;b;c)</span> and <span
+class="math inline">M(x;y;z)</span>: <span
+class="math inline">(x-a)^2+(y-b)^2+(z-c)^2=R^2</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS viết được phương trình chính tắc,
+khai triển thành dạng tổng quát, nhận diện mặt cầu bằng điều kiện <span
+class="math inline">a^2+b^2+c^2-d&gt;0</span> và đọc đúng tâm, bán
+kính.</p>
+<p><strong>b) Nội dung:</strong> 2A. Mặt cầu tâm <span
+class="math inline">I(1;-2;3)</span>, bán kính <span
+class="math inline">R=4</span> có phương trình <span
+class="math inline">(x-1)^2+(y+2)^2+(z-3)^2=16</span>; nhấn mạnh dấu của
+tọa độ tâm và vế phải là <span class="math inline">R^2</span>. 2B. Khai
+triển được <span class="math inline">x^2+y^2+z^2-2x+4y-6z-2=0</span>;
+dạng tổng quát <span
+class="math inline">x^2+y^2+z^2-2ax-2by-2cz+d=0</span> là mặt cầu khi và
+chỉ khi <span class="math inline">a^2+b^2+c^2-d&gt;0</span>, tâm <span
+class="math inline">I(a;b;c)</span>, <span
+class="math inline">R=\sqrt{a^2+b^2+c^2-d}</span>. Ví dụ nhận diện:
+<span class="math inline">x^2+y^2+z^2+2x-4y+2z-3=0</span> có tâm <span
+class="math inline">(-1;2;-1)</span>, <span
+class="math inline">R=3</span>. Ví dụ không phải mặt cầu: <span
+class="math inline">x^2+y^2+z^2-2x+2y-2z+5=0</span> vì <span
+class="math inline">a^2+b^2+c^2-d=1+1+1-5=-2&lt;0</span>, không có điểm
+nào thỏa mãn. Nhận diện nhanh: hệ số của <span
+class="math inline">x^2</span>, <span class="math inline">y^2</span>,
+<span class="math inline">z^2</span> bằng nhau, không có số hạng <span
+class="math inline">xy</span>, <span class="math inline">yz</span>,
+<span class="math inline">zx</span>.</p>
+<figure>
+<img alt="Hình 1. Mặt cầu tâm I, bán kính R và đường tròn giao tuyến khi mặt phẳng cắt mặt cầu." src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAj4AAAIOCAIAAAA3KpBWAAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR42u3dfXQT15038IsjII2AUlKRoUCxqZMQiAZS6DrYpoYgQ/2SOgkcspIJZ7OENgRbXo7bzUL62Mgt5mTP0hTLCTkLaRIaySdusgln/RKwCJBIJl5CAlIxLKVY1LBRPQkh4EkAi/r547a3t5Isy7ZeZ76fv0ayMPJodL9z7/3NnVH9/f0EAAAgdaRhFwAAAKILAAAA0QUAAIDoAgAARBcAAACiCwAAANEFAACILgAAAEQXAAAAogsAABBdAAAAiC4AAABEFwAAILoAAAAQXQAAAEOhwS4ANZBlWZIk/pnOzs7Lly8P6Zfo9frx48fzz6Snp2PfAiC6AIZMkiRZlq9everxeAghZ8+ePX36NH3e4XDE5z0IgrBkyRK6XVxcTAiZOHHi7NmzCSHTpk3TaPBFA4imUbhLMqRWRLW3txNCmpqaCCENDQ2p8uZFUZwzZ86sWbMyMzNnzJgxdepURBoAogsUxe/3X7hwobOz89y5c+3t7SdPnnS73Yr8S41Go06ny8rK0uv1giDodDp8+gCILkgNXq/34sWLH3/8cXt7+8GDB30+30h+W/DwHRU8WaXVagdNC5qjAU/yU2XRHaI0GAyzZ8/OysrKzs7W6XRarRaHBwCiC5KCJElHjx798MMP33///eE190ajkSUTHYIjSVM3wapC6PAmzbbh9R1pDBcXF+v1+nvuuQdjjACILogfv99/6tSpw4cPt7e3D2mOirbddJaIdptSuq6PphrttDU1NQ21oyaK4uLFi5cvX/69730Po4uA6AKISTN9/PjxAwcOvPnmmxF2OGhQZWdn33fffeqpZWAVKB0dHZ2dnZGHmdFoLC4uzs7ORpk+ILoARtS76ujoiDyuaDeCTu2g6I4PszNnztDJvwg7qTTG8vPz0RsDRBdARLxeb1NT0969ewftMbDJG2TVUJPswIEDkUwNCoKwatWqVatWzZs3D1UegOgCCNHBamxsbGxsDF8TKIriihUrli5detddd6FPMPLdfuHChfb29qampkE7ZAaDoaSk5NFHH8VuB0QXqJosy4cPH37uuefCn/6zuMK5f6z7u5HEmCAI69evf/jhh/V6PXYaILpALSRJev3113ft2hVmBgtDVQmPsUiGbc1m86pVq7KysjBaC4guUG9i0VGp4uJi1LklT8/4+PHjg47lIsMA0QVKa/sOHz68adOmMIlFGz50sFKiKxb+5MNisWAsERBdkKpo5cWWLVsGGnGiUyZLly7FqXoqdqDb2tpefvnl8B/u+vXrUdMBiC5ImXPzPXv2VFdXh2nUcGKupC51mEIbURS3bdu2bNkynJ0AoguStBXbu3fvs88+O9BoEoaSFJ9hYYaFzWbzE088gU8fEF2QRN2s5557rq6uLuRPjUbjhg0bMCqoErQYZ+vWrSFrOkRRfPrpp1etWoWDARBdkBh+v3///v0DnWjTRqqkpASVF+rk8Xh279490AmNxWJZs2YN6kgB0QXxI8vy9u3bB5rNQqsEkZ/fvPDCCzk5OdhRgOiC2J5Kb9u2LeRqC5iQhzDCFO8IgrB9+3Z00AHRBdHncrmeeuqpkOfO6GZBVDphFoulsrISAQaILohCW9PY2BiybpCeLGPKHYbXCdu8eXPI7rvZbN64cSPOhADRBcMPrcrKyuBSMYPBsGXLFkxRwAjRSdOdO3cGH2NGo7G2thYBBoguiEJooUEBHG+A6IKUaUQwDwGxNtB8KgIMEF0wtNCi6zYhtCCeARZy6UsEGCC6IKLQQhUGJMpAdRwIMEB0AbHb7QgtSMUA27FjB5alB0SX6oScV0BoQQoFGOZfAdGlroZg3bp1wXMJFotl8+bNCC1ITh6PZ/Xq1cFFHDabDSdbMGxp2AXJT5blioqKjIyMgNyyWCy9vb1VVVX4/kPS0uv1J06ccDqdoijyz5eWlk6fPt3lcmEXAXpdSuP3+1988cXy8vKA541G465duzDkAqmlpaVl7dq1AXO0oiju3bsXFRyA6FIIl8u1cuXKgO+5wWDYtWsXvueQumdjjY2NpaWlAc+bzeba2lqcjUGEMGCYjCRJMplMubm5fG6Jouh0Otva2pBbkLo0Go3JZOrt7bVYLPzzdXV1mZmZdrsduwjQ60rJc9KQI4SY0wblCVl5hPFDQHSlGI/Hs2zZsoARQkxrgbKFnAAzm83bt2/HuRogupKaLMvr1q0LuAIGp5+g5sEGQRBeeumlwsJC7B9AdKXMWafNZjOZTNg5oB50ijdg/BCjDhASyjQS/10tKiric8toNPb29iK3QG10Ol1bW1tzc7MgCOzJhoYGlG8Ael1JxG63B5QIC4Lwxhtv4FaQoHKyLG/evLmuro5/0mAw2O12rH8I6HUlsrOVn58fkFsWi6W7uxu5BaDVanfs2OF2u/kFOBwOx+TJk9H9AvS6EqOlpaWoqIh/BuUYACGFLN8wGAxvv/02Zr/Q64I4kWWZzmzxT1qt1mPHjiG3AIJpNJqysrKurq6A7ldmZmZLSwv2D3pdEHPB12yhswUwku4Xrv1CdEFsv3W1tbXV1dX8k7hTCcBQeb3ehQsX8ud/giAcOXIE53+ILogySZIMBgN/syJBEPbv36/X67FzAIZxIlhZWRlQfGi1WsvKyrBzEF0QHcEVGUajcc+ePehsAYxE8E0VULuB6ILonBuuWbMmYGGn5uZmrGoDEBWyLD/00EP80hu4LFJVUGEYfZIkzZ8/n88tg8HQ09OD3AKIFq1W29bWZrPZ2DM+ny83N7e+vh47B70uGLLgQUJUZADETnDtBgYP0euCIfD7/RUVFXxuCYLgdDqrqqqQWwAxkp6e3t3dbTQa2TP0wi+Px4Odg14XDCJ40WssuQYQT8GLguL2C+h1QTgej0cURT63LBZLa2srcgsgbkwmU1dXF7/qfGlpaUVFhd/vx85BrwsGP9dDJSFAogRXHmL8A70u+Dt+v7+mpobPLUEQUEkIkEC08tBisbBnHA6HKIperxc7B70uIH6/v6CgIODkrrW1FRUZAMnA5XLl5ubyzzidTlz1hV6XqkmSNH369IDJrba2NuQWQJLIycnp6enhp75yc3NramqwZ9DrUu/ZXMAiNJjcAkhOwVNfWIwNvS41amlpyc3NZbklCILb7UZuASQnrVbb2tpqNpvZMw0NDQUFBbIsY+cgutSipqaGv+JYFEW324014AGSmUaj2bFjh9VqZc/Qa5YlScLOSV0YMIxI8D23UJQBkFoCCjdwry9El/JzK6CY0GKxVFVVYc8ApBZJkkRR5CeqUXaYojBgiNwCUAudTud2uwPKDl0uF/YMoktp52gBRfB0OV3sGYDUTa/u7m6DwcCnF4rmEV0YWwCApKbRaFpbW/n0qq6uRnqlllu2bNmCvTBobgmCcO7cuVmzZmHPACjhnD0tbc2aNWlpaYcOHaLPHDp0KC0tLS8vDzsH0ZWqXC7XkiVLAi7ewvKdAAqTl5cXkF5nzpwpKSlJS8NwVLJDhWGI3AqooEVuAShYTU0NrntBdCkqt3CncAA1aGlp4VcbQHohulI7t3D4AuDrD0kIQ7o4cAGA5OTkOJ1O9tDhcBQUFOAOy4gu5BYAIL0A0YXcAoCoOnDgAP8Q6YXoQm4BQFILKDVEeiG6kFsAkEq5tXbtWqQXoisZSZK0cuVK5BYABOSWxWLZvXt3wLxXbW0tdhSiK/G5xa/zhNwCQG6x3KJLbAdUbWCdQ0QXcgsAkjq3KKRX0lLdJcl+v3/69On8+oRnz57FehkAyK2BbsVXX19fXl7OHtpsNpPJhL2HXldcc6ugoCBgXV3kFgByK8wtZMvKyiwWC3tYWlqKu1MiuuKdW+y+kVhXFwC5NWhuUVVVVXx64d7KiK74qa2t5e93jNwCQG5FklssvcxmM3u4cuVKSZKwMxFdcT1YnU4ncgsAuRVhblHbt29n91b2+XyiKCK9EkUVZRoBdzRwOp05OTn47AGQW5HnFhUw7yCK4rFjx1CfjF5X9LlcLj63LBYLcgsAuTWM3CKEaDQau90uCAJ96Ha7sdAGoiv6ApbMGN7BCgDILUan07ndbpZeWGgjIZQ8YBhwCZfBYGhra8NHDoDcGvkprMfjEUWRPcTFXuh1RS23+Eu4RFFsbW3F5w2A3IrK0Iter29ubmYPcbEXois6+FJ4QRAcDgemUgGQW1GcMigsLOQv9kK5fDwpc8DQbreXlpayh263W6/X48MGQG5F/X/Jz8/nz5K7u7txloxe13B4PB4+t5qbm5FbAMitGJVotba2skkvn89XUFCAnY/oGjJJkpYtW8Yfr4WFhfiYAZBbMfq/NBqNw+HgCw6xunwcKGrAMOBqQZQUAiC34nNJTEDBIdY9QK9rCCorK/lBZ5QUAiC34nMpp16vt9ls7GFubi5KNhBdEWlpaamrq2MP3W43JksBkFtx+99NJhO/Pq/BYMAqG4iuQUiSxK/21NzcjNV1AZBbcX4P27dvZ8OGbre7srISnwuia0B+v58fZUZpBgByKyFLvgWUbNTV1dntdnw6saCEMg2TydTQ0MA66a2trRgqBEBuJYrL5crNzWUPu7q60tPT8TGh1/V3WlpaWG4JgmC325FbAMitBMrJyeFX2SgpKcGkF3pdf0eSpMmTJ7OHKEgFQG4lwxsLuFDHbDbv2LEDnxd6XX85ONgdSwluxAWA3EqaWxoF3Narrq6upaUFHxl6XYQQUlFRwarhMcUFgNxKtjcZMOnV09ODyme197pcLhd/FRemuACQW8kmJyeHv9LLZDJh0kvV0SXLMn/vY1zFBYDcSk78lV4Oh+PFF1/EJxgVKTlgyFfDG41GXDkBgNxKWl6vNyMjgz1ErbxKe10B1fB79uzBpwiA3Epa6enp/PKGqJVXY3QFLPi0f/9+THEBILeSnMlkYuXQWCBKjdFlMpn4Yxf3kARAbqWEgFp5j8eDj3UkUmmuy263s9sfi6J47NgxdLkAkFupoqWlhQ0aCYLQ3d2NFkz5vS5JklhuEUL27t2LTx0AuZVCCgsLjUYj3fb5fBg2VEV0VVRUsG2r1YoSHQDkVsrZtWsXP2zo9XrxKQ9PagwY8h1tDBUCILdSF1oztfS6ZFleu3Yte4ihQgDkVurihw3dbjcuUlZsr4u/AFlJRzAAqC232On4uHHj2ENcpKzA6PJ4PGwZFdTkACTQlStXrl69GuYFt99++6233orcigRfL20wGNra2nCADU1/Euvr62NTmoQQp9PZDwAJ8vbbby9fvnzChAnh02vu3LmPPPLIyy+//OWXXw71v+Dv0EhzS8H7k52UE0JsNhsOsCFJ6uiyWq3sozUajfi0ABLuiy++mDVrFh8wW7du/d3vfnfkyBG73b5mzZq0tL/MoE+dOrW5uRm5NZCuri72xwqC0Nvbi6NLCdHV09PDH8f4XAGSxBNPPMG+mIsXLw746dGjR7/2ta/Rn95yyy0Rppfaciv4rzabzTi0lBBdrAgHvWmApLJ48WL23XzuueeCX/Dss8+yF0ybNs3v9yO3QgqYE+nq6sLRldrR5XQ62ccpiiI+J4AkcePGjdtuu419PU+fPh38mlOnTvFRdPjwYeQW2rroSsbruvx+P38nyb1796KaBiBJfPDBB19++SXdzsjIuPvuu4Nfk5mZecstt7CHf/jDH1ReTxhGTk4Of5kX7j4YoWSMrhdffNHn87HqDFzxAJA89u3bx7YLCgpCvubSpUs3b95kD8eOHYvcCqO2tpZtV1ZWyrKMwyz1okuW5fLycvZw165d+JAAUiu63G43//Dee+9FboWRnp7ORk19Pt/27dtxmA0u2UYwzWYze2+ozgBIKpIksdr3sWPHDlT3u3nzZvYtnj9/Pua3hlqv0dPTg4Mtlco0+AsdRFHs6+vDJwSQPPiZGIPBMFDdAVvyZsKECb///e+RW5Fobm5m+wSXsaZYmca6devY9gsvvIA1nwBSa7Rw3759jz76qN/vJ4SMGzfutddey8zMxDhhJAoLC9n6Gg0NDbiNcsoMGPJFogOd0AFAAvGDWs3NzTdu3Lh+/fq5c+cOHz68e/fu+fPn8w3x+fPn0d8aEn6OEIXyKTNgyK/ohUvzAJLN8ePHBz0VzszMXL9+/XvvvRf8z5FbkeCXYsCqrSkQXTabDeO8AMmMXyPj4YcffuGFF2pqavjqQavVOtC/RW5FKGBhQ8z3J3V0BVTXYLlCgCT0wAMPsC/pO++8Q59k99IjhCxduhS5NXL87kKVdVJHF9/lwmENkIR6e3vHjBlDv6RjxoyRZZk+/9VXX02cOJE+P2rUKK/Xi9wa+a5Gx2tQia8w9Pv9lZWV/MXkqJ0BSDaHDh26ceMG3c7JyWHLGN56661seqa/v//VV19FPeEIabVa/grlxsZG7JNgiY8uftkni8Wi1WrxqQAkc1l8fn4+/6PHH3+cbb/yyiv9f73xOnJr2ALO5rE0VNIVx/OzXOgaAyStu+66izUaR48eDfjpnDlz2E8PHjyIccLoTqNgxivpBgwbGxtZl2v79u24BhkgCXm93jNnztDtb3zjG9/97ncDXsB3vH7961+jvzVyq1atYqf1lZWV9CpvSIpeF7pcACnhxRdfZC3GypUrg1/g8/nYeefo0aPR30LHS8m9LnS5AFJ9oou64447CgsL6XZfXx/6W+h4xVrCoosvLBQEYdWqVfgwAJKQ3+8/cOAAe8hf3TXQmCFyKyo0Gg27AQpKDZMlutDlAkgJ77333pUrV1jvKmA5Xebjjz/mH27YsAG5hY6X0qILXS6AVLFnzx62PX369JCvqampqamp4Z/hr6sFdLwUEl18l2v9+vXocgEkpzfffPM3v/kNe3jmzJnTp08H5xZfT0i9+uqrO3fuxA4cuZKSEraNjtffJKQ4hF8kHisWAiSh3bt3z5gxI7jFGDVq1D333FNfX09fFnD91re+9S3+4Xe+8x16kTKMBL+TsZw8Nar/r5e+x43L5crNzaXbmMgFSF24fis+ZFkeN24c3RZF8cSJE9gnCRgwfOqpp/j+Lz4DAOQWhMGvauh2u10uF/ZJvKPL4/GwO4EajUasWAiA3IJBrVmzhm1v2bIFOyTe0bVt2za2XVtbiw8AALkFg0pPT2cr9DscDq/Xi+iKH1mW2Y3pDAZDeno6jkgA5BZEYtOmTWybv2IB0RVz7AIF9HkBkFswJHq9ntVmV1dXq/xOKPGrMPT7/WxdTkEQPvnkExyLAMgtiFxLS0tRURHdtlqtZWVl6HXF3P79+0N2vwAAuQWRWLZsGVsXauvWrWreFfGLLn6gFis/ASC3YKg0Gs0zzzxDt30+n5qr5OMUXXxNvMViwcpPAMgtGAZ+hX41VwzEKbp2797NtvkLFAAAuQWR02q1fJW8JEmIrliRZbmuro5ui6KImngA5BYM24YNG9i2atc4jkd07d27l23zlyQDAHILhionJ4cVa+zcuVOda8nHI7qeffZZuiEIwrJly3DkASC3YCT4m3h1dHQguqLP6/WyAg3cmgsAuQUjx9/E6/nnn0d0RR+/YAkKNACQWzByfLFGQ0ODClfWiG10+f1+9jVAgQYAcguihS/WePnllxFd0cQPwj799NM42gCQWxAVWVlZrFhj165diK5o4q+Y4wdnAQC5BSOh0WjWr19Pt91ut8fjQXRFhyzLDoeDbuOukgDILYguvnrgrbfeQnRFx+HDh9k2PywLAMgtGLn09HR2GxS1XZscw+ji19vNysrCcQaA3ILoWrduHd1Q22q8sYouSZKw3i4Acgtiil+Nt7GxEdE1Uq+//jrbfvjhh3GEASC3IOq0Wq3BYKDbdXV16lkUKlbRxYo1BUHQ6/U4wgCQWxALGzduZNvqWRQqJtHFjxay8k0AQG5B1OXl5bFt9YwZxiS6MFoIgNyC+FDnmOGo/v7+qP/SuXPn0l6XIAiffPIJji2ISlc+YKG2zs7Oy5cvB7+yo6MjwvvvnTx5kg0PDIotGTeo7OzsSZMmBT+v1+vHjx/PPzNt2rR4VjAht5SqpaWlqKiIbjudzpycHMX/ydH/2siyjNFCiDCE2tvbB4qchoaGpHrbkb+fYb9zURTnzJkTMgJnzJgxderUkQQeckvB+DHDAwcOqCG6ot/r4vPf7XajRkOFmcT6Q2fPnj19+jT9EVtaZYQN+kDdGr5xDynqqz/Lshy+e8cHc5hO4bCjThCEJUuW0O3i4uKAvh2fcMgtxcvPz6dfMZWMdUU/utgeJIT09fXhii7FYC01TaZLly7RpnlIw24Gg0Gn0wW0tjSN2LZOp1PzsmFer5dtX7x48fz583SbnQcQQg4ePOjz+SL8hXq9nl/g7qmnnvrpT38aiyyHBKqvry8vL1dPnyHK0SXL8rhx4+i22WzesWMHDqlU7DnRFpOFUyQNJesbzZo1KzMzM6AbhFYy1ucTfCevqakp8v4cPZnQ6XR0yRt6DhHnSTiIyjd38uTJ6ulVRzm6XC5Xbm4u3VbJbGFKn9rTxo62dIPmE61TYMlE2zitVst6UZBsAsYJ165d+8ADD7BPfNDuMk01+onTExGVd4iTHKuPE0XxxIkTyv5jo3xixV9VMG/ePBxMCef3+y9cuEB7UXSWJXxE0XyiQ3l01gThpIzc4s/ETSZTwBFC/joOTIclaaoNND1JI43OOGZnZ+MISRIrVqyg0eV2uyVJUvaHEuVe15QpU2izaDAY2tracDAlNqUGGi+i0/t0jGjixImzZ89G66Oe3BrqEXX16lWPx0NHj8OU29ARY+RZAnk8HraQfHNzc2FhIaIrIl6vNyMjg25brdaysjIcTLFDJzna29vpafJAfamABoVg2gm5FaVjL5KTJNo/Ky4upuONOPZiffI6evRoNnxit9sRXRHhS1y6urpwmMYuqEK2FDjtBZK4OvgIO/30KEWYxYjJZGK7XdkF3tGMLrVdWBBTXq+3s7Pz3Llz7e3tIZsAg8Ewe/bsrKwsNAGQ8Nwa9JSLjjeGHBsQRXHx4sVZWVl6vX7mzJkoAxkJ9VxWG7Xo4vuqKIsf3hlre3t7R0dHZ2dn8HQC//UWBAHdKUj+3ApzqIc5LaMTsdnZ2ffdd99dd92FQ31I+BJ5Zc/aRC26UBY/7Kw6dOhQcI2y0WjMzs6eOXPm7Nmz0aMCZeTWQD2zc+fOeTye8N8FJFmEVFIiH7Xo4r85vb296PUHo2OA+/btC/5+0jPN4uJijJmAqnIrzDflww8/fP/994NHIGiS5eXl4Zui5qY4atGlqqvhhnQ6efjw4eCBEWQVILdGnmR0IH358uUYnGBUMgAWneji139S+cqekiQdPXo0ZNcKZ4uA3Irp6AX7it1zzz2qXchKJa1xdKJL5RNdLK4aGxv5AiqcEgJyK1EDGwaDoaSkRJ0xpooxsP5osFgs7Bf29vb2q0BPT09zc7PZbA7YnwaDwWq1Op1OlewHSBT+S0dzC/ukq6vLZrOZzWZBEALGFa1Wq9vt7uvrU9uxodSGKDrRxVYfEUVRwQdEb28vjauALwaNK/V8MQC5lUInlwN9WxX8tzudTvb3Op1ORFdofX19Cv4K9fX1ud1ui8XC4hlxBcgtZcSY0Whsbm7u6elR3kk2+xutViuiKzR+plQxCU+PdbqMOj/sYLFYnE4n4gqQW6n71bbZbCG/2ko6E2Wn2gaDAdEVmtVqZUdAqp+/uN1uq9Ua0MEym82KPDUD5Jaa0QGVgb7vqT5FxE/DK/JUOwrRxc5fBEFI0SPY6XQGDCaweV18wwG5pXhsGjt4UiBFz1mbm5vZH9LV1YXoCvUruIHjVEysgIMVHSxAbqm8K2axWIJPZFOrWejq6mLv32azIboC9fT0pNYOoqdXBoMhYIgAM1iA3IKAxi1gOFEQBDollhqNO9e+IbpStVsa3McSBAGJBcgtiDDD+PPdlOiHpfpUTmyji/9eJWcGuN3ugFHBFDpvAuQWcit50DEbvh8miqLNZkvOmg6+gE55FyaPNLrYmUiyXYzc09MTMGCNPhYgtyCK/TA+wwwGQ7I1L/yFyco7WR9pdCXbcGrwaVESHlIAyC3FZFjAKXLyDOqkXCFC/KIrqYpYAgYG6WA0FhIE5BbEp4sT0P4kw0BiipZ/xzy6+A5pomo0+vr6ArpZmMoC5BYkRPCoj8ViSWD9GqvUUN7qsiOKLn4aMP4jcrSrzp/mNDc3Y2AQktlXX311YWAXL15EbilDV1dXQOuUkGmLxDbRyRtdiSq+dLvd/BJkZrNZkZeLg/IcP378wQcf1Ol0wbcfEgRh3rx5yC0l6evrs9lsrBMmCEKcRxEVvKbGiKKLTU7GbSDV6XQm8DgAiFaL9sgjj/Ap9dRTTwXcJRK5pSQBZ9sWiyU+DRdfjtDc3KykXZo27HtU+v1+dkfg7OzsmN4P0+/32+32KVOm5Obmut1u2vvu7u42mUxarRZ3y4XUotFoFi1axB7efvvtt99+e01NjZrvd6xser3ebrezOY7q6upx48aZTCav1xvT/3fatGls+9y5c7hLcmCex+5eJ7THzXfvlHrnNFCVn/zkJ+zrs2DBAvS31KO3t9dqtfJtWkyH8tgwlcKKDIcfXbEeRQ0OLUxogWLk5uaGPJVEbqln0Dg+7ZtSl4MafnTFrnYFoQWKP+8eM2YMcgvi0NYptchw+HNd7e3tLMw1Gk20BjBdLtf8+fNLS0t9Ph/9IO12e3p6OobLQTEOHjx448aN4NzC/JYKZz1NJlN3dzcNsIaGhoyMjJqaGlmWo/VfzJw5k21fuHBBMbtu+NF18uRJurFkyZKovBWv1zt37lxaiIHQAgV75513kFswUIDRIo76+nq/3z/yXz579my2ffHiRUQXcbvddGPWrFkjfBOyLJtMpoyMDFY9iNACBWtoaEBuQcgAO3v2LK1CLC8vnz59ektLywh/LX8R4fnz59UeXXxNZ2Zm5kjegd1uHzduXENDA71O68SJEzk5Oe7gsqIAACAASURBVDiOQak2btx46dIl9nDLli3ILWC0Wm1VVVVPT4/RaPT5fEVFRfn5+ZIkjeQXsu2mpib0uv5m2Bd10RHC0tJSeuJJr9PCsQsKVlNT86tf/Yo9nDdvXnV1NXYLBHeV7HY7HYVyOByTJ08eyfghfzW02qOL1WgMj9/vr6+vpyOEBoOhq6urqqoqirUeAMmZWwFB9dOf/hS7BQai1+uPHTtms9kIIeXl5fPnzx/hJcwBI9Vq73UNdVLK6/XOnz+/vLycEGKz2dra2jCtBSrMrVGjRuXn52PPQBh0Aqynp8dgMLjd7oyMjGF0v4qLi9Hr+ovhjZnynS2j0djT04MRQlBnbhFC5s+fH3IdXoAAOp2ura2N1h+OsPsV66WnUqbXFfkoqizLBQUFrLNlt9vxvQXV5hYh5Ac/+AF2DkTOZDLRGRba/Yq8+DDWa8ymUnQNdczU4/FkZmY6HA5RFNHZAtXm1pQpU9j28uXLsX9gGN0vukBGUVFRRUXFUAcPR1imoJxeVySjqHa7XRRFn89nNpuPHTuGzhaoM7d++tOfspstTJgw4f7778cugmEoKytzu92CINTV1RUUFAxaOq/IYoLhRFfkFxn4/X6TyUTL3202244dO1BGCOrMLYvFotfr+/v76UODwYDvAgybXq+ng4d0KMvlckX4Dzs6OtQbXfz6Wnq9PkxuFRQU0GuNu7q6MEgIas6tqqqqffv2sWcwWggjpNPpWltbLRaLz+fLzc0Nn14Gg2GoHQ8FRtfVq1fZ9vjx4wfqmRUUFDgcDjqpiPJ3UHlu9ff3t7W1IbogijQaTVVVFb3wKzc31263h8k5hUXXcG56QvcUFXKJ/p6eHrqMv8FgUNIy+wCDogvQ8blFn//www/Zk7NmzcKOgihyOp0Bx9tAd+0iI7i9sEJuekIFd6ckSaJFGQaDobW1FQP6oPL+Ft3GaCHETk5ODk2v6urqmpqa4Bco76rk4UTX2bNnB/qRLMusmLCtrQ25Bcit4Oh64IEHsLsg6unV09ND06u+vj7MK6N4M7AUi67Tp0/TDXZzT8rv9z/00EO0v7V9+3YcTIDcoj777DP+epqsrCzsMYg6nU5H+17l5eUBVRsTJ05k28qY7hrRgCF/k0laT0jrMjBOCMgt/gV2u52/dBSXNkLs+l40vQJqDvkbTipD1K7rqq2tRW4Bcis4tz744IMtW7bwz7S2tmK/QazTa+XKlSHbar5EPIUNo7SD/Vuj0cjXtwiC0NPTg2ofQD0h9d577919990hv3fp6enl5eXYgRDTI5PVeHd1dbFjz2azKeAPHFF00V3ASuGdTieOGEBuASRcX18fvQyZHZYKi64o3K/LZDL5fD6LxZKTk4PeOmCcECDhNBqN3W4XBKG6utrj8SjvDxxydAUUVrpcLrqI1ubNm3G4AHILIEnodLqXXnqJELJ69Wr++TBXNyk5uvh5v5s3b65cuZIQ8tprr6E0A5BbAEmlsLCQLsXHrxHFrm5SV3TxTp065fP5jEZjmEV4AZBbAImya9cuQkhlZSV/LZPao2vbtm2EkB07duD4AOQWQBJKT083m80+n+/KlSuIrr8xm824vhKQWwBJ62c/+xkh5OTJk4iuv9m4cSOODEBuASQtnU5nNBqvXbumpD9qFF/vHwm73U7vekwImTVr1qlTp3BkgAJ4PB6Px9PU1HTw4MF777130aJFCxYsyMvL02q1yC1IdS6XKzc3lz0carOfhEZUFviv//qvOCYg1cmyvG7duoaGBvaMz+dzOByEEEEQDAbDa6+9htyClJaTk3PrrbcqqeM1ogFD3LsBFHA2mpmZyecWz+fzIbdAGebNm6ekP2dE0TVjxgwcEJDS/a2VK1f6fL5IXozcgpS2aNEiRBeAEqxbty7C3CKErFmzBnsMUtfMmTMRXQApz+PxDDROOFDOYadB6powYQKiC0AJ0TWk19PCDQBAdAEkTFNT01D/idfrxX4DQHQBJMzBgweH+k86Ozux3wAQXQAJc++99w71n0yfPh37DQDRBZAww6gVVliNFgCiCyDFLFiwYEivFwRBq9VivwEgugASJi8vTxCEyF//zDPPYKdB6rp58yaiCyDlabVaevvzSIii+OSTT2KnQer6v//7P0TXX/j9fhwQkLoKCwuNRmMkr9y7d69Go8Eeg9SlsLt8jCi6Dhw4gAMCUtqePXusVmv4/lZXV1d6ejr2FaS0ffv2IbqUuS9AhTQaTVlZWVdXl8FgCPiRIAhWq/XYsWPILUh1sixHvlxnShjyrSYDblnW19eHgRRQDK/Xm5GRQQjp7e1FPSEoRn19fXl5ORtIOHHihOp6XVOnTuUfNjY24rAAxWAdLOQWKIbf79+6dSt7OGfOHAX8USOtMHz22WdxZAAAJK2Ojg6fz6ew2yuOKLpmzZo1efJkWZZxcAAAJGeXa+XKlYSQO++8E9H1F1u3bm1ra8PQCihJf3//UCeAAZJWY2Ojz+czGo2/+93vEF1/ce3aNRwZAABJS6/Xi6JYW1ursArDIRcHolAYACCFoiugnrC4uFjtvS4AAIAUi66zZ89iDwIAJDnlFdMNJ7rYetunT5/GMQEAkOQkSWLbEydOVGl0LVmyBIcCAEAqmj17tkqjK2SSAwBAcrp69arC/qIRRZfD4cAxAQCQ5DweD6Jr8NpKl8s1ZcoUr9eLIwYAIKko4wKnkRbHh7zb5Mcff+zz+TIyMlwuFw4UAICY8vv9NTU1Ye79e+nSJfS6/q5A5cKFC8EvKCsrs1gshJDc3FykFwBATHOroKCgurq6srJyoNe0t7fTDVYfrsboiqRApaqqyul00vSqqanB4QUpBCtKQ6qQJGn69OkOh8NgMGzfvn3Q1yumPnykA4adnZ0D/SgnJ4emV3V1tclkCtOZBUgeo0aNGjduHPYDJD+XyyWKos/nMxgMra2tYe76e/DgQYX97cOJrmnTprHty5cvh3llTk5OV1eXIAgNDQ3z589HMT0AQFTU19fn5ub6fD6LxRI+twghbO3d7Oxs9UYXv48GXQsqPT29u7vbYDC43e7Jkye3tLTgmAMAGDZZlvPz88vLywkhTqezqqoqfG7xA+CTJk1Sb3QRQkRRpBuRrAWl0Wja2tqsVishpKioqKKiAgcfAMAweDyezMxMh8MhimJPT09OTs6g/4Qf7lLMvZKHGV1z5syhGydPnozwn5SVlTmdTsXUtwAAxBOtgKeTW0aj8dixYzqdLpJ/ePHiRbY9depUZewNzfD+2axZs+iG2+2O/F/l5OScPXt27NixOAoBAIZq586dgiC89NJLhYWFkf+r8+fPs+0I006x0ZWZmcm2ZVnWarUR/sPIXwkAAH9rrDWaI0eOaLXaocYPX5GgmBZ4mNHFD5hKkoRAAgCIteGt4cQqEliNggIMc66LHzDlB1IBACCpsIoEVqOg3ujie6z8QCoAACQVVpHAahTUG138CGFTU1N031NNTQ1WnQcAGDm+LeVrFFQaXYQQo9FIN6K7RobL5aqurs7IyDCZTAgwAFADv99vt9tjsWIDf5NJxSylMaLoYmOG0b3hZE5Ojs1mo2tHIcAg/vr7+/v7+7EfIJ6hNX369NLS0qKioqgv/czfZFJJ9XTDj66srCy2Hd3dbTKZuru7EWAAoJLQolcZd3V1RT1d+Mp4xVzUNaLo0uv1bDvq6+pqNBoEGACoJ7Tsdnss7l/MKuMNBoOS9uHwo4tf0ondxywOAZafn893gQEAUoUsyzU1NfEJLaqhoYFuRHKfRVVEF9/3HHT9+GgFmCiKDofjypUr+A4AQGqpqKgYN25cdXW1z+czm82xDi3y91M5/BSPqqOL74G+//77sX6jNMBOnDjhdDoV9hkAgBrQiRWLxdLb27tjx46YhhZ17tw5ts1P8SjAqJEUU1VUVNTV1dFtFGUBAITvA40dOzb8vbWiy263l5aW0u2enh6UaYTogeIOyAAAYWi12njmFiGko6ODbSspt0YaXfwFbmfOnEmqsxuXy+X3+/FtAQDVOnToEN1gK0ggugJj/OOPP06ev+rll1/Ozc2dPn16TU0NyhEBIKYnyi0tLTU1Ncn2xvx+vyJXL4xCdGm1WlYiH6P6+OHJy8szm80+n6+6uloUxblz59bX12NIEwCiGAwul4sWDRYVFVVXVydbC3PhwgW2vWDBAqV9AP0jw/dD+5NMb29vc3Mzf4saURRtNltvb28/AMCwuN1us9nMt6IWi8Xtdifb+7TZbOwddnV1KexTIFHcOz09Pcn5R/b09FitVj7DDAaD0+nElxAGOunBToDgxLJYLPxSDGaz2el09vX1Jecb5vNVeR/HSMtd+GsFzpw5k5xFLDqdrqysrKyszOv17tmzZ+fOnQ6HY9GiRTk5ORj3gACjRo0iuNgDOJIkiaLo8/nYie/GjRuXLVsW53LBoWI1GgpbAuov39MRfkVlWR43bhzdtlqtZWVlKfFnezweQRAUVi0KiC6IkSlTptx7770bN27My8tLifXX/X7/6NGj2XhmVVUVoivQ3LlzaR2LwWBoa2vDUQ6ILoCEn52zKRKn06m8Eaa0kf+KxYsX0w2Hw6GwS6nsdrvdbkdpIoBSKfXqz8OHD7Ptu+66S3l/YBSia/ny5WybL8dUgMrKytLS0smTJ0+ZMqWmpsblckX9RnAAEH9er9dut+fn548ePVqRl36yq5WUOjMSheji19JPqqu7Ru7IkSNWq9VgMNBLxHJzc8eNG0evEvN4PFitAyCFSJLU0tJSUVExatSojIyM0tJSh8MhCIIi70TB7nWyZMkSRX6ao6Iypk+nBwghRqPRbrcrbzfJsnz8+PEDBw7s3LmTFRqRv9YaFRYWol1QzlcCc13KiqujR4/u27evsbEx4Jv7+OOPZ2dnx2H59oT0KTMyMui2zWYzmUyIrtBMJhMLecV/5wO+DEo9MhBd2BUKOONk9c80rkpKSvLy8u65554kr2sfIX7B+K6uLkXGc3SiSw17aqCzm2nTpin7a4DogtRVUVFx++23L126dN68eSlR1B4VquhLROXC5q6uLvYLbTYbLrwPWMtj0qRJaEQAQG0EQYjR2jRpUXl/fDerqakJHxhDr8O/dOkSdgUAqC233G53rDq70crAZF6HN4H9LX7FMwAA9eRWTFe1jdokTXFxMRtd9Xq96pnuCt/fYkVNgiDQKtXr169fuXLl888///TTT8+fP89eP3HixIKCAhzxyuN0Oru7uwkhM2fO5G8sDmG+O06n89q1a/yTEydOnDx58je/+c1vfvObt912G6tqhgDt7e2sYYnbHSZPnjzJ7g3G+lsxvZ4satGVn5/PtpuamlJlMcO45dZAH6QkSWfOnKE36lT5TlOqnJwcGl2/+MUvlHez2ligtd2iKC5evDgrKys7OxvFUBHily40m807duyIW3MXz9wi0aowpKZMmUIba5UvZhh5bg2VLMsPPfTQ7Nmzs7Ky9Ho9VhBOfl999dU3vvGN69evjxo1yufzTZ48WbVN6oULFzo7O2fPnj3okAy92B9ZNQz80oXNzc1xuOQ0ds1dnHpdhJBVq1bV1dWRvy5mqM4jL6YfpCRJDofD4XDwTxoMBp1OV1xcPGPGjKlTp+L8NKm8//77169fJ4SIoqie3JIkSZbl9vb2s2fPnj59+uDBg+wbEcmqBTiAh41fuvB73/ueUnMrVtFFCOno6FDh3bBi/UGmp6f39vZKksQahYaGBppkbKKRKPf6+VTEhh/4EXWlMplM9Owq+EeiKM6ZM6e4uJi/wx9E3a5du9gOj3WEJDC3ohxd8+bNY9uNjY1qi674fJBarVar1bIhF7vdLsuyJEmdnZ3nzp1rb28/efJkdnb2oL9HluUvv/wS442xduDAAfVEF5urNxqNOp2ODmuPHz8eRVtxa4JYrcSKFSsUnFskunNd9PtJz7kEQfjkk0+QW0n7htkCKLT0kTY0hBAae2hrouLTTz+dPHlyf3//2LFjL126dNtttyX/e6ZnQhcvXjx//vylS5fa29tpRyqShkKSpNtuu009i1Ykm5aWlqKiIrrtdrtj18FNhuYuymPKJSUlNLp8Pp96SuRTLrcIIZcuXTIajQ0NDT6fjx9s5BkMhtbWVkw8DNu7775LW/ycnJyA3Lp8+fKJEycmTZqU8AE0l8v1/PPPE0L4GalgkcxeoxOfWK+99hrbvueee5Td3EW518WvWGy1WtVQ7Z2KuRX8qRFCOjs7L1++3NHRIUkSG/mJ5PBwuVznz5+nRSK0/cJ5N/XjH//4P//zPwkhtbW1mzZtok9+9tlnmzdvfvXVV2n5hsFgaGlpYQXNUfxACSGR1OzU19eXl5ezh7R8Pzs7m8bq+PHj8YGmBL4sPnZ38Eie5m5U1BdnZCXyoiieOHECuaV4/FqfPDozT8MsKytLhZUj3/nOd86dO0cIOXr06IIFCwghJ06c+OEPf/jJJ59MmDDhs88+oy/btWvXE088MdRwovfGo2N69MngTyGStbDpCKFWq0WfKaW5XK7c3Fy6HaOy+KRq7qI/FrR+/frq6mpCiNvtliRJwd8H5Ba1YcOG4uJiQgjtsZG/Dj253W42aWwwGCKJLvoaesrPnqTn/uxhqjSyXq+X5takSZO++93vEkI+/vjjpUuXrl69+p//+Z/HjRv3wx/+8NSpU7Sh4YcTI7mJVHt7O7tXQwB6sQT9PZHsKFr4g6Y/1TU2NrLtvLw8xTd30e91xf+aOORWMu8lWZYjz5tIVveJcDAkIClnzZqVmZkZ8Bq9Xj/oVJMsy3v37h3op2yx6Q0bNgSU1O7evXvdunWEkJUrV/72t7/1er0LFy4MM5nERHJtgyRJbW1tEydOZPcox/V8KhfTFSGSsLmL/rHOTw8+99xziowu5FaEdDrdkHYLu3vO1atXPR5PyJCIpPSfhBo9CxkSwdEVcL8uSZIG6t/wiouLA6KLL4uXZfnhhx9+9tln33nnHfrkzZs333zzzZs3bxJC/t//+3+zZs0ihNAoimSP6XQ6XLoHfIeBNUclJSVqaO5GxeJGZBUVFeza5N7eXoUNRyC3UgIrVRjI1atXQ15yFBBdrNfFd3FCZgl/nPf3999xxx10+PTcuXMWi2XRokVr167lg81gMBBCxowZ8/nnn6dE3TwkrZqaGjpNQwjp6emJYnOUvM1dLJajdzqd7Pc3Nzcr+D4msV7YH+IvKt+L48eP098zc+ZMu93+2GOPBbzg6aefpi9YsmQJ9jmMEGuURFFUSXOXFos45O/s8Nxzz6G/BWrDRgv1en1dXd3OnTsDXsBWS1LDKhsQt9FCOr2qhuYuJtGl0WjMZjP7itKJeuQWqAdLpra2tp///OcBY+afffYZvc0NIYQtfwAwPG+99RbbfvTRR1XS3KXF6PeuWrWKbfOLGSO3QPH6+vree+89ur1s2TI6p8V79913//znPxNCpk+fzt/oCGAYWJ8+WkvupkRzF6vo4scM2ToCyC1Qgw8++ICNNLA5rZB9Mno9HMCwuVyu6I4WpkpzF6vo4scM6bXJyC1QCTbRNX/+/Pvvvz/4BeyyG6Ve9Qhxw1+JPPLRwhRq7tJi96v5tW1ef/115BaoBOtUhbwg7Ny5c/TytbFjxz7wwAPYXTBsfr+fXYbEVlFRSXMXw+iid6Cn21u3bkVugRr09vZ2dHTQ7ZAXh7I+WV5eHr2c609/+tO2bduw62Co9u/fz7Y3btyoquYuLaa/ff369XTD5/MFLI6A3AJFOnz4sN/vJ4TcfffdM2fODH7BoUOH6Abtct24cePRRx9dsmQJdh0MFX/p0UjWLUzF5i5O0UUI2b17N3ILFI+NFi5fvjzkC9hC73q9/ubNm6tXr37wwQdDTokBhG+m2MFmNpuHvWhRijZ3sY0unU7Han/r6uro2ShyCxSMX7ow+Kc3b97s7u6m2z/72c/uv//+b3/725WVldhvMFR8AQF/MZJamrtYL9fR3NzM/q/kXxQK6zzBSLAmQKPRXLlyJeRrWEH8hAkTfvnLX2KnwQgXfxIEQYXNXUyW3+Xx9+6MxWr86G9Barl58+ahQ4f6+/sXLFgwceJE7BAYBv7eUsO7H32qN3cxjy7y9wvJR3LbVuQWAEAY/K3Jh7FUvAKau7Q4/B/8BV579uxBbgEADJssyyy3hnE5lzKau3j0ugghc+fOZfd67+vrS6rbuSK3ACCF1NfXl5eX022n0xlwj1OVNHdp8flv+JXc+MvokFsAAEPCVngQBIFfLVZVzV2cootfViB5VuNFbgFAauHX212/fn3IEawbN27ErrkL+csVG11ardZisdBtt9s96M3XkVsAAMGef/55th18RaDf7//Rj370zDPPxKi5u3bt2n333dfS0pL4HRG3Mny65ChlNBpx/RYAQBRb0a+++qq4uHjx4sXXr1+PXXN3/PjxCRMm/OY3v0nsrkiLW0amp6ezCxEaGhoSeOtk9LcAIBXxFdobNmwI+OmaNWvOnj37X//1X2PGjIldczd37ty6urp/+qd/2rdvXwJ3RZwqDNkobW5uLt22WCxVVVXILQCASMiyPG7cOLotiuKJEyf4n27durWmpuajjz6aM2dOmOZu//79kyZNGui/GD16tE6nGzVq1KBv5kc/+tFvf/vbjo6Ou+66S+EDhsGLl/T19WGcEAAgEjabjbVdAYvq7d+/f9SoUb/4xS8Gbe7Wrl3LZ1vI9EpPT1+0aFFFRcUHH3ww0Ju5du3avHnzZs+efePGjYTsDZLAvW+z2ZBbkGwSckoHEF5fX99A5/03bty4++67MzMz+SfDN3dvvfUWH1czZ85samo6ceJEc3Pzr371q/vuu4/96MEHH/z0009DvqWmpiZCyL//+7+rIrp6e3vZThFFEbkFiC6AQTmdTtZ8WSwW/ke//OUvCSGvvPJK5M3dl19+yUfX66+/HvDf8XcCmz17dm9vb/Bb+vOf/zx79uxx48ZdvHhR+dHV39/PquQJIU6nE7kFiC6A8FiNGyGEDxJJkr7+9a+np6ezLlckzV1nZyc/QhjyLgePPPIIe82mTZtCvqtf//rXhJDHHntMFdEV544XcgsQXaDULldNTQ0hpLq6ekjNHX/j3yVLloT8T9988032mmnTpoV8zfXr16dMmTJ69GifzxfnfZIW/8IQrVZrNpvpttvtdrlcqCcEABjIU089xbb5W8/39/e/8sorhJDVq1cPqbljt1cmhBQWFob8T6dPn862L1y4EPJypjFjxjz22GN9fX2vvvpqnPdJWkI+iY0bN7LtLVu2ILcAAELyeDxs7XKj0ci3YIcPHz537hyt0Yi8ufvzn//M3zexoKBgoOJz/uHNmzdDvuz73/8+IYTvxik5utLT041GI8v/WKwLhdwCAAXYtm0b266treV/ZLfbCSFZWVlDau4+/PDDzz77jG5/+9vfHqhWnv02Qsg3vvGNCRMmhHxZTk5OWlra73//+w8//FD50RXwGWzevBm5BQAQwOv1sltzGY3GgPv0Hjp0iBAyZ86cITV3/CoYA3W5CCFHjhxh2z/4wQ8GetnEiRPvvfdeQsh7770X112TwLlH1vEihHR1daEuA1CmARBhI/nJJ5/Q52+//fYhNXfZ2dns9Xv37h2o/oKPycOHD4f5hXRJqpKSEoVXGDKxWJAXuQWILlCG8C3kb3/7W0IIv2hTJM3d559/fsstt9DXjxkz5urVqyFf9pOf/IT92ieeeCL876QrK06aNEnhFYYhZ7waGhpGPuOFcUIAUAx+JiVglosQcuzYMcIVU0TY3B04cIAVXHz/+99niyIyn3/++fr16//jP/6DjSju2LEj/O+kvYVLly5JkhS3naNJ7GezadMmNpK7efNmOuuI3AIAzHKxttFgMATMckmSxCdK5M3dO++8w7bHjx9/8ODBr3/96319fV988cW5c+feeeed1tZWejPJsWPH/su//MvPf/7z0aNHh/+dbMTS6/XGr8lNeKeYv0p82DNeGCcEDBiCUme5AlYdGklzx1+tFdLo0aMXLFhQW1v7xz/+cagDm8ELSsWOJuEnF3v37s3IyKDbJSUlASv5o78FcdYfx9sAAYTkcrn4wsKcnJyBmruvfe1rkTd3nZ2d3d3ddPtb3/rWRx999Pvf//7y5cvXrl0bPXr0+PHjJ0+efPfddw/azQrA7qLCau6VP2BI/jrjRT8nurgG/zkhtwBAbfjlM/hZroDmjgRdpBweXxa/bNmyO+6444477hj5u50wYYJGo/H7/QGr+sZUWjJ8Tvxnw39myC0AUGGXi18+g81yBTR3tFBw8uTJkf9mfqJr2bJlUXzPX//61wkhqosuvtTQ7Xa3tLQgtwBAhfx+f8guV3Bz9+1vf5sQ8tVXX0X4m69du8auGh41apTBYIji26ZvY+zYseqKroCO19q1a/1+P3ILANSmsbExuMsVsrkbP348IeTKlSsR/ubDhw9fu3aNbt93331RbC37+vpof0ur1aouutLT09l9vHw+X2NjI3ILANTW5aqsrGQPd+3aFaa5o2N0X3zxRYS/PHajhew90DRVV3QRQvjPrLS0NOQa+8gtAFCq2tpa1rJZLBatVhumuZsxY8aQoiugRiOKb/vy5ct0g74l1UWXVqu12Wzs4fbt25FbAKASsixXV1ezlm3z5s3hmzt6TdGlS5ci+eV//OMfT506Rbdvu+22IVVxRx5d7DIndUUXIWTVqlXsUrvq6uqApaGQWwCgVOvWreNP3D///PPwzV1mZiYh5PTp0wPdSWugLldeXt6YMWOi+M7Pnj1LCLn11lunTp2q0ujSaDQvvfRSyM8SuQUASuXxeNg1yKIoLlmyZNDmbuHChYSQr776qrOzc9Df39TUxEdXdN/8//zP/xBCsrKy2MK+qosuQkhhYSFbGsrhcLhcLuQWACjb6tWr2XZtbe13v/vdQZu7O++8k45R0XV4L+CmmwAAETVJREFUw7h06RLf6/rWt74Vi+iit0tWb3QRQvbu3cu2V65c+cknnyC3AECp7HY7K4h/5JFHnnjiiQibu0WLFg0aXVevXn3yySevX7/Onnn33XfpArtR4ff7P/roo/hHV5IuM2o2m9k75G8sjXV1AcvvgpL09vbya+nyq2MM2tzRurb7779/oBfk5eWFLFifMGFCbm5u5AvshvHxxx8TQnQ63Y0bN9Ryv64wamtr2cfJrrlDfwsAFGbz5s2sjzVhwoSenp7Im7sVK1ZMmjTp6NGjf/rTn0K+4NChQ1euXAlu97/44ov3339/0FXkI+FwOAghjz322FAX7VXggCEhRKvVsjpR5BYAKJLX662rq/tLW5yWNtTT9LFjx65evfrmzZtvvPFGov6E3/zmN4SQxx9/PN7/cXJ2ogNuSAMAoBJDmhY5efJkWlraggULEtJQ09HCBx54IAED+8gtAIBUzC3qxz/+MSHk3XffjX9b/Y//+I9paWnHjx9HdCG3AAC5NQSffvrppEmTli5dGue2+tSpU2lpaT/60Y8SkhSjku2esC0tLWxZEULIzZs3zWYze+ZXv/oVprsAINU9//zz7e3tdHvDhg3Z2dmEkPz8/OG1by+++OL69evfeOONFStWxO1P+MEPftDR0fG///u/Q7pnWLQkXXSFDLOioiK6LYrisWPHNBoNDn0ASFFRb9P6+/tXrFjR0dHR2dlJV5SPtVdeeWXt2rX//d//XVhYmJB9mALRRQgxmUxslRSr1VpWVoajHwBSkSzLmZmZrCC+q6uL3Qd5hL82Ozs7PT39rbfeSkuLben46dOnFy5c+PTTT//bv/1bonZjakSXLMvjxo1jD6P1YQMAJPBE3GKxVFVVRes3nz9/fsmSJSUlJc8991zs3r8kSffff/+SJUt2796dwN2YlhIfdsD9UEpKSga9jTIAQLJpaWlhuUXvbBLFXz5jxgyXy/Xuu+9ardYYvf/r168/+OCDDz/8ML0NZgKlRq+Lys/Pp1duEwwbAkCqCRgqdLvder0+6v/Ll19+2dXVNWfOnFj8Cf39/R999NH8+fMTvjNTKbokSeJLWTBsCAAphB8qNJvNO3bswD5RRXQRQux2e2lpKetud3d3o9oQANB2qU1aar1dk8lkMBjots/nq6ysxEcIAElOkiSWW4SQ/fv3I7fUFV2EkLfffpstt1FXV+fxePApAkCSn3OzbavVGospLkRXstNqtS+99BJ7uGzZMlmW8UECQHKqr69n9WWiKD755JPYJyOXYnNd/FkMm/A0GAxtbW34LAEg2Xg8HlEU2UMUl6m310Xt2bOHDRs6HA673Y7PEgCSit/vX7ZsGXtos9mQW2rvdeF0BgCSHAaH0OsKQa/X8xeNL1y4EEtsAECSsNvt/MIZb7/9NvYJel1/wy+xYTQaMXIIAAnn9XozMjLYwxgtnIFeV2qf2rBJr4aGBkQXACSW3+9fuHAhe2ixWJBb6HWF4HK5cnNz2UNMegFAAgVMcbW2tuICZPS6QsjJybFYLOzhwoULcaUXACREfX09P8Vlt9uRW+h1hcNPeqGYBwDiL6DsGVNc6HUNjl8gyuFw1NTU4NMFgLiRJIm/igsLPqHXNcxTHqfTmZOTg88YAGLN7/cXFBRg4Ae9ruHQ6/X8zZRzc3MlScJnDACxVllZyXJLEITW1lbsE0TXEJhMJrPZzB6KoojrlAEgpux2e11dHXvodrtRmoHoGrLt27fz9/QqKChAegFAjLhcLv5eXE6nU6fTYbcguoZMo9Hw1yk7HI7a2lp80gAQdZIkrVy5kj20WCyYX48PRZVp8AJKNqxWa1lZGT5vAIgWWZYzMzN9Ph99iNIM9LqiQK/XO51O9rC8vNzlcuHzBoCo8Pv9Dz30EJ9bKM1AdEVHwCobKDgEgGgJKCnEqhlxptgBQ4ZfT0wQBLfbjUlUABiJmpqa6upq9hDrpiK6YtKv5y8VFAShu7sb50cAMDx2uz2gpBClGfGXpvi/UKPR8GtEoVweAIYtoBTearUitxBdsaLVat1uN18uX1BQgM8eAIbE4/Hw91eyWCyoW0Z0xZZOpzty5Ah7iPV5AWBIAlbXNRqNVVVV2C2IrphLT0/ny+Wrq6uRXgAQYW6JosiXwu/Zswe7JYGUX6YRoKWlpaioiO/y49QJACLPLVEUjx07hlKvxLply5YtqvqD77zzzrS0tEOHDtGHhw4d+od/+Ic777wThwIABPP7/bm5uX/4wx/oQ0EQjhw5Mn78eOyZxEpT4d9cVVXFX6pcVFSEhTYAIGRuFRQUuN1ullu4MBTRlUTplZubi/QCgODc4i8JRW4lD9XNdfH4hTYILi0EgAFyi2DJDPS6kseePXvYnb3Q9wKAgXLL6XQitxBdyUKj0bS2tiK9ACB8bmE8BtGF9AIA5BYgupBeAIDcQnQhvZBeAMgt5BaiC+kFAMgtQHTFJb3q6+uxZwAUTJKk+fPnI7dSi6qv64rw/AvrHAIoOLf49QmRW6lCdWsYDt4PTUszmUwajYZf5zAtLS0vLw87B0DBuSUIgsfjEUURewbRlarplZeXF7BK7+eff56fn5+WhiFWACXweDzZ2dl8brnd7qlTp2LPpAQMGIZTU1NTXV3NHhoMhtbWVtzsACDVuVwu/n7HWJ8w9ToY2AVhVFVVWa1W9tDhcBQUFEiShD0DkLrsdjufW6IoIrfQ68IJGgAkLwyloNelFjk5OU6nUxAE+tDn84mi6PF4sGcAUojf76+oqOBzy2g0IrfQ61K44CLa5ubmwsJC7BmA5CfL8kMPPYSLXtDrUh2dTud2u/nC2aKiopqaGuwZgOQ/78zMzORzy2q1IrfQ61KR4AuWjUbjnj17MOYAkJxcLtfKlStx0TF6XapGF4uyWCzsmYaGBpQdAiQnWkzIX7zV1dWF3EKvS9VfidLSUvZQEIT9+/fr9XrsGYBk4Pf7Kysr6+rq2DMGg8Fut6M2GNGldgFF84QQm81mMpmwZwASS5Ikk8nED+yjCF5hMGA4fDk5OT09PaxonhBSWlpaUVHh9/uxcwASha5DGFBM2NbWhtxCrwv+Jrhwg35tMC4BEH/19fXl5eX8MyjKQK8LQtBoNG1tbXzhBq2hx20qAeJ8EmkymfjcEgShp6cHuYVeF4QTPPVlsVg2b96MYQqAWPN6vQsXLuQr4DG5hV4XRIROffHXLFdXV6NuHiDW7HZ7RkYGn1tWqxWTW4guiJROpzt27JjZbGbPOBwODB4CxAgdJAy4TMXtdpeVlWHnILpgCDQazY4dO2w2G3vG5/Pl5uai8hAgujwez/Tp0xsaGtgzBoPB7Xbj8ko1wFxXrAQPvqPyECBagisJMbWMXhdEQXp6end3Nz946Ha7J0+ebLfbsXMAhk2SpPz8/IBKQrfbXVVVhdxCrwuipqWlpaioiH8GC9IADE/AAmz02/T2229rtVrsHPS6IJoKCwt7enoMBgN7htZutLS0YOcAREiW5YCKDEKIzWZra2tDbiG6ICZ0Ol1ra6vVamXP+Hy+oqIik8kkyzL2D0B4LS0tmZmZfEWGKIpdXV1YMlS1MGAYV16vt6SkxO12s2cEQXjppZdwt2WAgTpb69at40OLEGK1Wp988knMbCG6IH6C78VACDEajbt27cK4B0BAZ2vt2rV8mS7uLgQUBgzjjV745Xa7+SXnGxoaMjMzUXwIQNG7lhQVFfG5ZTabu7u7kVuAXlfSdb8MBsOuXbvS09Oxf0C134vGxsaAcgx0tgC9rqTrfvHLHjocjoyMjPr6eiy9ASrk9Xrnz58fkFsWiwWdLUCvKxlPM1988cWApQEEQXjjjTdwvwZQCVmWN2/eHDAIIYri3r17MQgB6HUlaferrKysq6uLv/aLrnxoMpmw8Dwont1uz8zMDMgtm8127Ngx5BYgupJaenp6W1ubzWYLKN+YPHlyTU0Nxg9BkTwez9y5c0tLS/lyDKPR2NPTYzKZUP4OA8GAYdIJOXKCy79Aecd58AVbGCcHRFdqC754mRAiiuJrr72G+WpIaX6/v7a2trq6OuB5XGgMkcOAYZJKT08/ceJEwPghLUc0mUxerxe7CFIxtOx2+/Tp0wNyi44QlpWVIbcAvS6FkGV5+/btwaeoFoulsrISC3BAqnC5XE899VTwQMILL7yAEUJAdCmT1+vdvHlzwMQAAgxSN7QEQdi+ffuqVavQ0wJEl8J5PJ7Vq1ejCQAFnHLhjsaA6FKX4DVJEWCQKqGFlaYhKlCmkXoKCwu7u7sDKjh8Pl9paen06dPtdjsuAoPEhpbJZMrIyAjILaPR2NXVZbfbkVuAXpeq0YVKKysr0QODJO9p1dbWYl0MQHTB3wxUgkhQxAHxErIQg6CAEBBdMGiA7d27N7gHRgNs/fr1Op0Oewmi3u/v6OgIGVpGo3HTpk24fB4QXRBRUxJyCBFNCcTtVAnDg4DogigHmCiK27ZtW7ZsGabBYHi8Xu+ePXtCDlAjtADRBVEIsP3792/atCl4MEcQhGeeeebxxx/HNBhEzuVyPf/888FVGIQQi8WyZs0ahBYguiCaLc6WLVscDkfI0+QNGzZgFh3CkGX55Zdf3rp1a3AnXhCE9evXoxQIEF0QK2HGeWgxfUlJCRog4Hk8nm3btoXsZmHkGRBdkBRn0KwTlpWVhfZIzSRJev3118MfJOipA6ILEiDMKCIdBUI9vdrQSvfwRwXGBgHRBUlxfr1z586dO3eGPL8WRXHdunWo5lDDeUxjY2PAjbkZg8GwZcsW9MUB0QXJeLo9UPEYbbw2btyYl5eHDFMSj8fz1ltvDXTiQstQH330UXS+AdEFSY3OhO3atSu4nh4ZppLEIoSYzeZVq1ZhNgsQXaC01s1gMJSUlOCUPLU61o2NjY2NjWE+U5yXAKILlNPeDTQLQggRRXHFihUPP/wwlphKzm704cOHX3vttYGGgslfZzRxFgKILlBjhhFCzGbz8uXLv/e976ERTOyHderUqcOHD4cZ+EViAaIL1JhhYcadWFds6dKl8+bNw+hTfHi93vb29qampjAdLIKRXkB0gcrR+bA333wzzKk9YiwZ4ooQYjQaV69ejXksQHQB/IUkSUePHg0/ocJibPHixRhUHEmvlw4Gtre3R7K36TTkPffcg0uyANEFMEjDGn6Whe8KZGdn33fffXfddReSbKBdeuHChfb29o6OjkOHDkWyVzHjCIgugGGSZfn48eMHDhwYdEQxIMlmzpw5e/Zs1d4+Q5blc+fOeTyeyLOK7rri4uLs7GzcdgQQXQBRjrH3338/5Pp4IYmiOGfOnOLi4okTJ86ePXvatGnKG/WSJMnn83k8nrNnz54+fXrQMUBGEIQlS5YgrgDRBRAPbASsqanp4MGDYcoUB+peEEKKi4sJIdnZ2YSQlGi4ZVmWJOnixYvnz5+nKXXy5MkIe1SMwWBYtGjR0qVLMb4KgOiCBLfpdHysqalpGK0536zrdDqdTpeVlUUIoR01+qM4ZBtNJkLI1atXPR4PIeTSpUvt7e2EkGHEM5/Ts2bNWrBggZpHUAEQXZAafbLOzs4PP/zw9OnTI2n3w3TaeLNmzcrMzBz0HzY1NQU8M5KgDZO+xcXFer1eEAT0qwAQXZDaYUaH2mh+RD4hlLToNB5NzezsbK1Wi6ACQHSB8nm9XkIIHZTr6OiQJEmSpMhrQOKAVlIQQrKzsydNmjRjxoypU6fqdDpcFAyA6AIIxGaeaF+NPkmLI/iXDaP3RntL/DO0YISiZSMkRSpHABBdAAAA8ZOGXQAAAIguAAAARBcAAACiCwAAEF0AAACILgAAAEQXAAAgugAAABBdAAAAiC4AAEB0AQAAILoAAAAQXQAAgOgCAABAdAEAACC6AABAwf4/8IjTG3Grp7kAAAAASUVORK5CYII=">
+<figcaption>
+Hình 1. Mặt cầu tâm I, bán kính R và đường tròn giao tuyến khi mặt phẳng
+cắt mặt cầu.
+</figcaption>
+</figure>
+<p><strong>c) Sản phẩm:</strong> HS viết đúng phương trình 2A và dạng
+khai triển; nhận diện đúng hai ví dụ 2B kèm lí do điều kiện; ghi bảng
+kiểm tra ba bước: hệ số bằng nhau — đọc <span
+class="math inline">a</span>, <span class="math inline">b</span>, <span
+class="math inline">c</span> — kiểm tra điều kiện.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh; giao nhiệm vụ cặp: “Write
+the equation. Careful with the signs of the centre.” <em>ICQs:</em> “The
+centre is <span class="math inline">(1;-2;3)</span>. What do we write
+for <span class="math inline">y</span>?” (HS: <span
+class="math inline">(y+2)^2</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS viết
+phương trình 2A và khai triển trong 5 phút, đối chiếu hệ số của <span
+class="math inline">x</span>, <span class="math inline">y</span>, <span
+class="math inline">z</span> lần lượt là <span
+class="math inline">-2a</span>, <span class="math inline">-2b</span>,
+<span class="math inline">-2c</span>. Sau đó GV giảng 2B trong 5 phút:
+HS áp dụng ba bước kiểm tra cho hai ví dụ, tính <span
+class="math inline">a^2+b^2+c^2-d</span> và kết luận; GV nhấn mạnh
+trường hợp bằng <span class="math inline">0</span> chỉ cho một điểm, nhỏ
+hơn <span class="math inline">0</span> không có điểm nào, cả hai đều
+không phải mặt cầu.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why is the second equation
+not a sphere?” GV chốt lỗi thường gặp: nhầm dấu tọa độ tâm; lấy <span
+class="math inline">R=16</span> thay vì <span
+class="math inline">R=4</span>; quên kiểm tra điều kiện.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+hai dạng phương trình và điều kiện; HS đọc đồng thanh mẫu câu “The
+centre is <span class="math inline">I(1;-2;3)</span> and the radius is
+<span class="math inline">4</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> diameter /daɪˈæmɪtə(r)/ — đường
+kính; equation /ɪˈkweɪʒn/ — phương trình.</p>
+<p><strong>Standard form:</strong> centre <span
+class="math inline">I(a;b;c)</span>, radius <span
+class="math inline">R</span>: <span
+class="math inline">(x-a)^2+(y-b)^2+(z-c)^2=R^2</span>.</p>
+<p><strong>Example A:</strong> <span
+class="math inline">I(1;-2;3)</span>, <span
+class="math inline">R=4</span>: <span
+class="math inline">(x-1)^2+(y+2)^2+(z-3)^2=16</span>, expanded: <span
+class="math inline">x^2+y^2+z^2-2x+4y-6z-2=0</span>.</p>
+<p><strong>General form:</strong> <span
+class="math inline">x^2+y^2+z^2-2ax-2by-2cz+d=0</span> is a sphere if
+and only if <span class="math inline">a^2+b^2+c^2-d&gt;0</span>; then
+<span class="math inline">R=\sqrt{a^2+b^2+c^2-d}</span>.</p>
+<p><strong>Example B:</strong> <span
+class="math inline">x^2+y^2+z^2+2x-4y+2z-3=0</span>: centre <span
+class="math inline">(-1;2;-1)</span>, <span
+class="math inline">R=\sqrt{1+4+1+3}=3</span>. But <span
+class="math inline">x^2+y^2+z^2-2x+2y-2z+5=0</span> is not a sphere
+because <span class="math inline">1+1+1-5=-2&lt;0</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tự nhận diện mặt cầu, tìm tâm và bán
+kính từ dạng khai triển, kể cả khi hệ số của <span
+class="math inline">x^2</span>, <span class="math inline">y^2</span>,
+<span class="math inline">z^2</span> chưa bằng <span
+class="math inline">1</span>.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: chứng tỏ <span
+class="math inline">x^2+y^2+z^2-4x+6y-2z-11=0</span> là phương trình mặt
+cầu, tìm tâm và bán kính. Bài 2: cho <span
+class="math inline">2x^2+2y^2+2z^2-4x-8y+4z-4=0</span>; đây có phải
+phương trình mặt cầu không, nếu có hãy tìm tâm và bán kính.</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: <span
+class="math inline">a=2</span>, <span class="math inline">b=-3</span>,
+<span class="math inline">c=1</span>, <span
+class="math inline">d=-11</span>, <span
+class="math inline">a^2+b^2+c^2-d=4+9+1+11=25&gt;0</span>, tâm <span
+class="math inline">I(2;-3;1)</span>, <span
+class="math inline">R=5</span>. Bài 2: chia hai vế cho <span
+class="math inline">2</span> được <span
+class="math inline">x^2+y^2+z^2-2x-4y+2z-2=0</span>, tâm <span
+class="math inline">I(1;2;-1)</span>, <span
+class="math inline">R=\sqrt{1+4+1+2}=2\sqrt{2}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao đề
+song ngữ, lệnh: “Check the condition first, then find the centre and the
+radius.” <em>ICQs:</em> “In Problem 2, what do we do before reading
+<span class="math inline">a</span>, <span class="math inline">b</span>,
+<span class="math inline">c</span>?” (HS: chia hai vế cho <span
+class="math inline">2</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp theo bảng kiểm tra ba bước; GV đi quanh lớp, nhắc <span
+class="math inline">a</span> bằng một nửa hệ số của <span
+class="math inline">x</span> rồi đổi dấu, gợi ý song ngữ: “Halve the
+coefficient and change the sign.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày, mỗi cặp một bài; lớp đối chiếu điều kiện và bán kính. GV chốt: hệ
+số của <span class="math inline">x^2</span>, <span
+class="math inline">y^2</span>, <span class="math inline">z^2</span>
+bằng nhau nhưng khác <span class="math inline">1</span> thì chia hai vế
+trước.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình nhận diện mặt cầu ba bước, chuẩn bị cho vận dụng.</p>
+</div>
+<div>
+<p><strong>Practice 1:</strong> <span
+class="math inline">x^2+y^2+z^2-4x+6y-2z-11=0</span>: centre <span
+class="math inline">I(2;-3;1)</span>, <span
+class="math inline">R=\sqrt{25}=5</span>.</p>
+<p><strong>Practice 2:</strong> Divide by <span
+class="math inline">2</span>: <span
+class="math inline">x^2+y^2+z^2-2x-4y+2z-2=0</span>: centre <span
+class="math inline">I(1;2;-1)</span>, <span
+class="math inline">R=\sqrt{8}=2\sqrt{2}</span>.</p>
+<p><strong>Checklist:</strong> equal coefficients — read <span
+class="math inline">a</span>, <span class="math inline">b</span>, <span
+class="math inline">c</span> — check <span
+class="math inline">a^2+b^2+c^2-d&gt;0</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS mô hình hóa vùng phủ sóng bằng mặt
+cầu và xét vị trí của một điểm so với mặt cầu; tự đánh giá qua exit
+ticket Tiết 1; nhận bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Một thiết bị phát sóng đặt tại <span
+class="math inline">I(0;0;3)</span> (đơn vị mét), vùng phủ sóng là hình
+cầu bán kính <span class="math inline">10</span> m. Viết phương trình
+mặt cầu biên của vùng phủ sóng và xét điểm <span
+class="math inline">M(6;8;3)</span> nằm trong, trên hay ngoài vùng phủ
+sóng. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 1). Bài về nhà: phiếu học
+tập câu 1–3, học thuật ngữ Phụ lục 1 (nửa đầu), đọc trước phần lập
+phương trình mặt cầu và vị trí tương đối.</p>
+<p><strong>c) Sản phẩm:</strong> Phương trình <span
+class="math inline">x^2+y^2+(z-3)^2=100</span>; <span
+class="math inline">IM=\sqrt{36+64+0}=10=R</span> nên <span
+class="math inline">M</span> nằm trên mặt cầu biên, tức ở rìa vùng phủ
+sóng. Mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Write the equation, then compare <span
+class="math inline">IM</span> with <span class="math inline">R</span>.”
+<em>ICQs:</em> “If <span class="math inline">IM=R</span>, where is the
+point?” (HS: nằm trên mặt cầu.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết phương trình và tính <span class="math inline">IM</span>; GV
+hỗ trợ mẫu câu tiếng Anh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV liên hệ: điểm trong vùng phủ sóng thỏa mãn bất phương trình
+<span class="math inline">x^2+y^2+(z-3)^2&lt;100</span>. GV phát exit
+ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học lập phương trình và vị trí
+tương đối.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> A transmitter at <span
+class="math inline">I(0;0;3)</span> covers a ball of radius <span
+class="math inline">10</span> m: <span
+class="math inline">x^2+y^2+(z-3)^2=100</span>.</p>
+<p>For <span class="math inline">M(6;8;3)</span>: <span
+class="math inline">IM=\sqrt{36+64}=10=R</span>, so <span
+class="math inline">M</span> lies on the sphere, at the edge of the
+coverage region.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first
+half of Appendix 1; read the next part in advance.</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-lập-phương-trình-mặt-cầu-vị-trí-tương-đối">TIẾT
+2 (Period 2): Lập phương trình mặt cầu — vị trí tương đối</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn lại cách đọc tâm, bán kính và dự
+đoán điều gì xảy ra khi một mặt phẳng cắt, tiếp xúc hoặc không gặp mặt
+cầu.</p>
+<p><strong>b) Nội dung:</strong> GV đọc nhanh phương trình <span
+class="math inline">(x-2)^2+(y+1)^2+(z-3)^2=16</span>, HS nêu tâm và bán
+kính. Sau đó GV dùng tấm bìa di chuyển dọc quả bóng: cắt qua bóng, chạm
+bóng tại một điểm, rời khỏi bóng; HS mô tả ba vị trí và dự đoán đại
+lượng quyết định là khoảng cách từ tâm đến mặt phẳng so với bán
+kính.</p>
+<p><strong>c) Sản phẩm:</strong> HS nêu đúng tâm <span
+class="math inline">(2;-1;3)</span>, <span
+class="math inline">R=4</span>; mô tả được ba vị trí: cắt theo đường
+tròn, tiếp xúc tại một điểm, không cắt.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV hỏi song
+ngữ: “What are the centre and the radius?” <em>ICQs:</em> “Is the radius
+<span class="math inline">16</span> or <span
+class="math inline">4</span>?” (HS: <span class="math inline">4</span>,
+vì vế phải là <span class="math inline">R^2</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS quan sát
+tấm bìa và quả bóng, thảo luận cặp về ba vị trí; GV gợi ý: “Compare the
+distance from the centre to the plane with <span
+class="math inline">R</span>.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp mô tả
+ba vị trí; GV ghi lại dự đoán để kiểm chứng ở Hoạt động 2.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+nội dung Tiết 2 và thuật ngữ tangent, intersect.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> tangent /ˈtændʒənt/ — tiếp xúc;
+intersect /ˌɪntəˈsekt/ — cắt nhau; section /ˈsekʃn/ — giao tuyến, thiết
+diện.</p>
+<p><strong>Recall:</strong> <span
+class="math inline">(x-2)^2+(y+1)^2+(z-3)^2=16</span>: centre <span
+class="math inline">(2;-1;3)</span>, radius <span
+class="math inline">4</span>.</p>
+<p><strong>Predict:</strong> a plane cuts, touches, or misses a sphere
+according to the distance from the centre to the plane.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS lập được phương trình mặt cầu trong
+các trường hợp thường gặp và xét được vị trí tương đối của điểm, mặt
+phẳng đối với mặt cầu.</p>
+<p><strong>b) Nội dung:</strong> 2A. Mọi bài toán lập phương trình đều
+quy về tìm tâm <span class="math inline">I</span> và bán kính <span
+class="math inline">R</span>: biết đường kính <span
+class="math inline">AB</span> thì tâm là trung điểm, <span
+class="math inline">R=\dfrac{AB}{2}</span>; biết tâm và điểm <span
+class="math inline">A</span> thuộc mặt cầu thì <span
+class="math inline">R=IA</span>; mặt cầu tiếp xúc mặt phẳng <span
+class="math inline">(P)</span> thì <span
+class="math inline">R=\mathrm{d}(I,(P))</span>. Ví dụ 1: đường kính
+<span class="math inline">A(2;0;0)</span>, <span
+class="math inline">B(0;4;0)</span> cho tâm <span
+class="math inline">I(1;2;0)</span>, <span
+class="math inline">R=\sqrt{5}</span>, phương trình <span
+class="math inline">(x-1)^2+(y-2)^2+z^2=5</span>. Ví dụ 2: tâm <span
+class="math inline">I(1;1;1)</span>, tiếp xúc mặt phẳng <span
+class="math inline">x+2y+2z-10=0</span> cho <span
+class="math inline">R=\dfrac{|1+2+2-10|}{3}=\dfrac{5}{3}</span>. 2B.
+Điểm <span class="math inline">M</span>: so sánh <span
+class="math inline">IM</span> với <span class="math inline">R</span>.
+Mặt phẳng <span class="math inline">(P)</span>: đặt <span
+class="math inline">h=\mathrm{d}(I,(P))</span>; <span
+class="math inline">h&gt;R</span> không cắt, <span
+class="math inline">h=R</span> tiếp xúc tại một điểm, <span
+class="math inline">h&lt;R</span> cắt theo đường tròn bán kính <span
+class="math inline">r=\sqrt{R^2-h^2}</span>, tâm là hình chiếu vuông góc
+của <span class="math inline">I</span> trên <span
+class="math inline">(P)</span>. Ví dụ: mặt cầu tâm gốc tọa độ, <span
+class="math inline">R=5</span>, mặt phẳng <span
+class="math inline">z=3</span> cắt theo đường tròn bán kính <span
+class="math inline">r=\sqrt{25-9}=4</span>; mặt phẳng <span
+class="math inline">z=6</span> không cắt vì <span
+class="math inline">h=6&gt;5</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS lập đúng hai phương trình ví dụ 2A;
+phân loại đúng ba vị trí của mặt phẳng và tính được <span
+class="math inline">r=4</span> ở ví dụ 2B; ghi bảng vị trí tương đối vào
+vở.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A, nhấn mạnh hai việc tìm tâm và bán kính; giao nhiệm vụ: “Find the
+centre first, then the radius.” <em>ICQs:</em> “For a diameter <span
+class="math inline">AB</span>, where is the centre?” (HS: trung điểm của
+<span class="math inline">AB</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm hai ví
+dụ 2A trong 5 phút, kiểm tra lại bằng cách thay tọa độ điểm đã cho vào
+phương trình vừa viết. Sau đó GV giảng 2B trong 5 phút bằng Hình 1 và mô
+hình bóng – tấm bìa: HS tính <span class="math inline">h</span> cho
+<span class="math inline">z=3</span> và <span
+class="math inline">z=6</span>, kết luận vị trí và bán kính giao tuyến
+<span class="math inline">r=\sqrt{R^2-h^2}</span> theo định lí Pythagore
+trong tam giác vuông tạo bởi <span class="math inline">R</span>, <span
+class="math inline">h</span>, <span class="math inline">r</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why is <span
+class="math inline">r</span> smaller than <span
+class="math inline">R</span>?” GV chốt lỗi thường gặp: lấy khoảng cách
+từ một điểm trên mặt cầu thay vì từ tâm; quên <span
+class="math inline">r=\sqrt{R^2-h^2}</span> mà lấy <span
+class="math inline">r=R</span>; nhầm tiếp xúc khi <span
+class="math inline">h</span> gần bằng <span class="math inline">R</span>
+nhưng chưa bằng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+bảng vị trí tương đối; HS đọc đồng thanh mẫu câu “The plane is tangent
+to the sphere” và “The point lies inside the sphere because <span
+class="math inline">IM&lt;R</span>.”</p>
+</div>
+<div>
+<p><strong>Writing the equation:</strong> always find the centre <span
+class="math inline">I</span> and the radius <span
+class="math inline">R</span>. Diameter <span
+class="math inline">AB</span>: centre is the midpoint, <span
+class="math inline">R=\dfrac{AB}{2}</span>. Tangent to a plane: <span
+class="math inline">R=\mathrm{d}(I,(P))</span>.</p>
+<p><strong>Example A:</strong> diameter <span
+class="math inline">A(2;0;0)</span>, <span
+class="math inline">B(0;4;0)</span>: centre <span
+class="math inline">I(1;2;0)</span>, <span
+class="math inline">R=\sqrt{5}</span>, equation <span
+class="math inline">(x-1)^2+(y-2)^2+z^2=5</span>.</p>
+<p><strong>Example B:</strong> centre <span
+class="math inline">I(1;1;1)</span> tangent to <span
+class="math inline">x+2y+2z-10=0</span>: <span
+class="math inline">R=\dfrac{5}{3}</span>.</p>
+<p><strong>Relative position:</strong> let <span
+class="math inline">h=\mathrm{d}(I,(P))</span>. If <span
+class="math inline">h&gt;R</span>: no intersection. If <span
+class="math inline">h=R</span>: tangent. If <span
+class="math inline">h&lt;R</span>: circular section with <span
+class="math inline">r=\sqrt{R^2-h^2}</span>. Sphere centre <span
+class="math inline">O</span>, <span class="math inline">R=5</span>,
+plane <span class="math inline">z=3</span>: <span
+class="math inline">r=\sqrt{25-9}=4</span>; plane <span
+class="math inline">z=6</span> misses the sphere.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS lập phương trình mặt cầu từ tâm và
+điểm thuộc, xét vị trí tương đối của mặt phẳng và tính bán kính giao
+tuyến.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: lập phương trình mặt cầu tâm
+<span class="math inline">I(2;-1;0)</span> đi qua điểm <span
+class="math inline">A(2;2;4)</span>. Bài 2: cho mặt cầu <span
+class="math inline">x^2+y^2+z^2-2x-2y-2z-6=0</span>; xét vị trí tương
+đối của mặt phẳng <span class="math inline">z=4</span> và mặt phẳng
+<span class="math inline">x=1</span> đối với mặt cầu, tính bán kính
+đường tròn giao tuyến nếu có.</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: <span
+class="math inline">R=IA=\sqrt{0+9+16}=5</span>, phương trình <span
+class="math inline">(x-2)^2+(y+1)^2+z^2=25</span>. Bài 2: tâm <span
+class="math inline">I(1;1;1)</span>, <span
+class="math inline">R=\sqrt{1+1+1+6}=3</span>; mặt phẳng <span
+class="math inline">z=4</span> có <span
+class="math inline">h=|4-1|=3=R</span> nên tiếp xúc với mặt cầu; mặt
+phẳng <span class="math inline">x=1</span> qua tâm, <span
+class="math inline">h=0&lt;3</span>, cắt theo đường tròn lớn bán kính
+<span class="math inline">r=3</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao đề,
+lệnh: “Problem 1: find <span class="math inline">R=IA</span>. Problem 2:
+find the centre and <span class="math inline">R</span> first.”
+<em>ICQs:</em> “In Problem 2, which distance do we compare with <span
+class="math inline">R</span>?” (HS: khoảng cách từ tâm đến mặt
+phẳng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc kiểm tra phương trình Bài 1 bằng cách thay tọa độ <span
+class="math inline">A</span>, gợi ý song ngữ: “Substitute the point to
+check your equation.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp nhận xét trường hợp đặc biệt mặt phẳng qua tâm cho đường tròn
+lớn <span class="math inline">r=R</span>. GV chốt: tiếp xúc khi và chỉ
+khi <span class="math inline">h=R</span> đúng bằng, không xấp xỉ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+hai dạng bài của Tiết 2, chuẩn bị cho vận dụng.</p>
+</div>
+<div>
+<p><strong>Practice 1:</strong> centre <span
+class="math inline">I(2;-1;0)</span> through <span
+class="math inline">A(2;2;4)</span>: <span
+class="math inline">R=IA=5</span>, equation <span
+class="math inline">(x-2)^2+(y+1)^2+z^2=25</span>.</p>
+<p><strong>Practice 2:</strong> <span
+class="math inline">x^2+y^2+z^2-2x-2y-2z-6=0</span>: centre <span
+class="math inline">I(1;1;1)</span>, <span
+class="math inline">R=3</span>. Plane <span
+class="math inline">z=4</span>: <span class="math inline">h=3=R</span>,
+tangent. Plane <span class="math inline">x=1</span>: <span
+class="math inline">h=0</span>, great circle with <span
+class="math inline">r=3</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng điều kiện tiếp xúc vào mô
+hình bể chứa hình cầu đặt trên mặt đất; tự đánh giá qua exit ticket Tiết
+2; nhận bài về nhà và hướng chuẩn bị bài tiếp theo.</p>
+<p><strong>b) Nội dung:</strong> Một bể chứa hình cầu có tâm <span
+class="math inline">I(0;0;5)</span> (đơn vị mét) và tiếp xúc với mặt đất
+là mặt phẳng <span class="math inline">z=0</span>. Tìm bán kính, viết
+phương trình mặt cầu và cho biết điểm cao nhất của bể. Exit ticket 3 câu
+ở Phụ lục 2 (phần Tiết 2). Bài về nhà: hoàn thành phiếu học tập câu 4–6,
+học toàn bộ thuật ngữ Phụ lục 1, đọc trước Bài 18. Xác suất có điều
+kiện.</p>
+<p><strong>c) Sản phẩm:</strong> <span
+class="math inline">R=\mathrm{d}(I,(Oxy))=5</span>, phương trình <span
+class="math inline">x^2+y^2+(z-5)^2=25</span>, điểm cao nhất <span
+class="math inline">(0;0;10)</span>, tức bể cao <span
+class="math inline">10</span> m. Mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu mô
+hình bể chứa, lệnh: “The sphere is tangent to the ground. Find <span
+class="math inline">R</span>.” <em>ICQs:</em> “What is the distance from
+<span class="math inline">I(0;0;5)</span> to the plane <span
+class="math inline">z=0</span>?” (HS: <span class="math inline">5</span>
+m.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS tính theo
+cặp, viết phương trình và điểm cao nhất; GV hỗ trợ mẫu câu tiếng
+Anh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV liên hệ: tiếp xúc mặt đất giúp xác định bán kính chỉ từ độ cao
+của tâm. GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết bài: mọi bài toán mặt cầu quy về tâm
+và bán kính.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> A spherical tank with centre <span
+class="math inline">I(0;0;5)</span> is tangent to the ground <span
+class="math inline">z=0</span>, so <span class="math inline">R=5</span>
+and <span class="math inline">x^2+y^2+(z-5)^2=25</span>. The highest
+point is <span class="math inline">(0;0;10)</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 18 (Conditional Probability) in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sphere</td>
+<td>/sfɪə(r)/</td>
+<td>mặt cầu</td>
+<td>The sphere has radius <span class="math inline">5</span>.</td>
+</tr>
+<tr>
+<td>centre</td>
+<td>/ˈsentə(r)/</td>
+<td>tâm</td>
+<td>The centre is <span class="math inline">I(1;-2;3)</span>.</td>
+</tr>
+<tr>
+<td>radius</td>
+<td>/ˈreɪdiəs/</td>
+<td>bán kính</td>
+<td>The radius is <span class="math inline">4</span>, not <span
+class="math inline">16</span>.</td>
+</tr>
+<tr>
+<td>diameter</td>
+<td>/daɪˈæmɪtə(r)/</td>
+<td>đường kính</td>
+<td><span class="math inline">AB</span> is a diameter of the
+sphere.</td>
+</tr>
+<tr>
+<td>tangent</td>
+<td>/ˈtændʒənt/</td>
+<td>tiếp xúc</td>
+<td>The plane is tangent to the sphere.</td>
+</tr>
+<tr>
+<td>intersect</td>
+<td>/ˌɪntəˈsekt/</td>
+<td>cắt nhau</td>
+<td>The plane intersects the sphere in a circle.</td>
+</tr>
+<tr>
+<td>section</td>
+<td>/ˈsekʃn/</td>
+<td>giao tuyến, thiết diện</td>
+<td>The section is a circle of radius <span
+class="math inline">4</span>.</td>
+</tr>
+<tr>
+<td>inside</td>
+<td>/ˌɪnˈsaɪd/</td>
+<td>nằm trong</td>
+<td>The point lies inside the sphere.</td>
+</tr>
+<tr>
+<td>outside</td>
+<td>/ˌaʊtˈsaɪd/</td>
+<td>nằm ngoài</td>
+<td>The point lies outside the sphere.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Check the condition first.”
+(Kiểm tra điều kiện trước.); “Halve the coefficient and change the
+sign.” (Lấy một nửa hệ số rồi đổi dấu.); “Find the centre, then the
+radius.” (Tìm tâm trước, rồi tìm bán kính.); “Substitute the point to
+check.” (Thay điểm vào để kiểm tra.); “Hand in your exit ticket.” (Nộp
+exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 17. Phương trình mặt cầu (Worksheet —
+Lesson 17. Equation of a Sphere).</strong> Họ tên HS: ………… Lớp: …………
+<em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc.
+(Instructions: questions in English, Vietnamese hints in
+brackets.)</em></p>
+<p><strong>Question 1.</strong> Find the centre and the radius of the
+sphere <span class="math inline">(x+2)^2+(y-1)^2+z^2=9</span>. <em>(Tìm
+tâm và bán kính.)</em></p>
+<p><strong>Question 2.</strong> Show that <span
+class="math inline">x^2+y^2+z^2+6x-2y+4z+5=0</span> is the equation of a
+sphere, and find its centre and radius. <em>(Chứng tỏ là phương trình
+mặt cầu, tìm tâm và bán kính.)</em></p>
+<p><strong>Question 3.</strong> For which values of <span
+class="math inline">m</span> is <span
+class="math inline">x^2+y^2+z^2-2x+4y+2z+m=0</span> the equation of a
+sphere? <em>(Tìm <span class="math inline">m</span> để phương trình là
+phương trình mặt cầu.)</em></p>
+<p><strong>Question 4.</strong> A sphere has diameter <span
+class="math inline">AB</span> with <span
+class="math inline">A(-1;2;0)</span> and <span
+class="math inline">B(3;2;4)</span>. Write its equation. <em>(Lập phương
+trình mặt cầu có đường kính <span
+class="math inline">AB</span>.)</em></p>
+<p><strong>Question 5.</strong> The sphere <span
+class="math inline">x^2+y^2+z^2=25</span> is cut by the plane <span
+class="math inline">3x+4y-15=0</span>. Find the radius of the circular
+section. <em>(Tính bán kính đường tròn giao tuyến.)</em></p>
+<p><strong>Question 6.</strong> A sphere has centre <span
+class="math inline">I(1;2;3)</span> and is tangent to the plane <span
+class="math inline">x+2y+2z-20=0</span>. Write its equation. <em>(Lập
+phương trình mặt cầu tiếp xúc với mặt phẳng.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Mặt cầu <span
+class="math inline">(x-2)^2+(y+1)^2+(z-3)^2=16</span> có tâm và bán kính
+là: A. <span class="math inline">(2;-1;3)</span>, <span
+class="math inline">R=16</span> B. <span
+class="math inline">(2;-1;3)</span>, <span
+class="math inline">R=4</span> C. <span
+class="math inline">(-2;1;-3)</span>, <span
+class="math inline">R=4</span> D. <span
+class="math inline">(-2;1;-3)</span>, <span
+class="math inline">R=16</span>. 2. Phương trình <span
+class="math inline">x^2+y^2+z^2-2ax-2by-2cz+d=0</span> là phương trình
+mặt cầu khi: A. <span class="math inline">a^2+b^2+c^2-d&gt;0</span> B.
+<span class="math inline">a^2+b^2+c^2-d=0</span> C. <span
+class="math inline">a^2+b^2+c^2-d&lt;0</span> D. <span
+class="math inline">d&gt;0</span>. 3. Complete the sentence: “In <span
+class="math inline">(x-a)^2+(y-b)^2+(z-c)^2=R^2</span>, the point <span
+class="math inline">(a;b;c)</span> is the ………… of the sphere.” <em>(Điền
+từ tiếng Anh còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Mặt cầu có đường kính <span
+class="math inline">A(0;0;0)</span>, <span
+class="math inline">B(2;4;4)</span> có tâm và bán kính bằng bao nhiêu?
+2. Mặt cầu tâm <span class="math inline">I</span>, bán kính <span
+class="math inline">R=5</span>, mặt phẳng cách <span
+class="math inline">I</span> một khoảng <span
+class="math inline">h=6</span> thì mặt phẳng: A. cắt mặt cầu B. tiếp xúc
+mặt cầu C. không cắt mặt cầu D. đi qua tâm. 3. Write in English one
+sentence about a plane tangent to a sphere. <em>(Viết bằng tiếng Anh một
+câu về mặt phẳng tiếp xúc với mặt cầu.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: Tâm <span
+class="math inline">I(-2;1;0)</span>, <span
+class="math inline">R=3</span>. - Question 2: <span
+class="math inline">a=-3</span>, <span class="math inline">b=1</span>,
+<span class="math inline">c=-2</span>, <span
+class="math inline">d=5</span>, <span
+class="math inline">a^2+b^2+c^2-d=9+1+4-5=9&gt;0</span> nên là mặt cầu
+tâm <span class="math inline">I(-3;1;-2)</span>, <span
+class="math inline">R=3</span>. - Question 3: <span
+class="math inline">a=1</span>, <span class="math inline">b=-2</span>,
+<span class="math inline">c=-1</span>, điều kiện <span
+class="math inline">1+4+1-m&gt;0</span>, tức là <span
+class="math inline">m&lt;6</span>. - Question 4: Tâm là trung điểm <span
+class="math inline">I(1;2;2)</span>, <span
+class="math inline">AB=\sqrt{16+0+16}=4\sqrt{2}</span>, <span
+class="math inline">R=2\sqrt{2}</span>, phương trình <span
+class="math inline">(x-1)^2+(y-2)^2+(z-2)^2=8</span>. - Question 5: Tâm
+<span class="math inline">O(0;0;0)</span>, <span
+class="math inline">R=5</span>, <span
+class="math inline">h=\dfrac{|-15|}{\sqrt{9+16}}=3&lt;5</span>, bán kính
+giao tuyến <span class="math inline">r=\sqrt{25-9}=4</span>. - Question
+6: <span class="math inline">R=\dfrac{|1+4+6-20|}{3}=3</span>, phương
+trình <span class="math inline">(x-1)^2+(y-2)^2+(z-3)^2=9</span>.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-A; 3: centre.
+Tiết 2: 1: Tâm <span class="math inline">(1;2;2)</span>, <span
+class="math inline">AB=\sqrt{4+16+16}=6</span>, <span
+class="math inline">R=3</span>; 2-C; 3: một câu đúng bất kì, chẳng hạn
+“The plane is tangent to the sphere at exactly one point.”</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu phiếu học tập chấm theo ý:
+kiểm tra điều kiện mặt cầu trước khi kết luận, đọc đúng tâm và bán kính,
+lập phương trình qua hai bước tìm tâm và bán kính, so sánh đúng <span
+class="math inline">h</span> với <span class="math inline">R</span> khi
+xét vị trí tương đối. Lỗi chính tả, phát âm tiếng Anh nhỏ không trừ điểm
+toán; chỉ ghi nhận ở cột ngôn ngữ của rubric. HS viết đáp án bằng tiếng
+Việt vẫn được điểm toán đầy đủ nếu lập luận đúng, phần thuật ngữ tiếng
+Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Nhận diện, tìm tâm – bán kính, lập phương trình và xét vị trí tương
+đối đều đúng, có kiểm tra điều kiện</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như quên chia hệ số chung ở một
+câu</td>
+<td>Nhầm dấu tâm, nhầm <span class="math inline">R</span> với <span
+class="math inline">R^2</span>, hoặc kết luận mặt cầu khi chưa kiểm tra
+điều kiện</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 7 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 4–6 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 4 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm chứng mặt cầu và giao tuyến bằng GeoGebra 3D, không chia sẻ
+thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở GeoGebra 3D dựng sẵn
+mặt cầu <span class="math inline">(x-1)^2+(y+2)^2+(z-3)^2=16</span> và
+mặt cầu <span class="math inline">x^2+y^2+z^2=25</span> cùng ba mặt
+phẳng <span class="math inline">z=3</span>, <span
+class="math inline">z=5</span>, <span class="math inline">z=6</span>;
+cho HS dự đoán vị trí tương đối trước khi hiện hình, rồi đối chiếu:
+<span class="math inline">z=3</span> cắt theo đường tròn bán kính <span
+class="math inline">4</span>, <span class="math inline">z=5</span> tiếp
+xúc tại <span class="math inline">(0;0;5)</span>, <span
+class="math inline">z=6</span> không cắt. Chỉ GV thao tác trên máy
+chiếu; HS quan sát, dự đoán và ghi kết luận, không cần tài khoản, không
+nhập thông tin cá nhân. Nếu không có thiết bị, thay bằng quả bóng, tấm
+bìa và hình vẽ trên bảng.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 12, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương V. Phương pháp tọa độ trong
+không gian, Bài 17. Phương trình mặt cầu. - Công văn 5512/BGDĐT-GDTrH về
+xây dựng kế hoạch bài dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về
+khung năng lực số của người học. - Chương trình giáo dục phổ thông môn
+Toán (yêu cầu cần đạt về phương trình mặt cầu và vị trí tương đối của
+điểm, mặt phẳng đối với mặt cầu).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai17-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai17-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=12">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 12 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

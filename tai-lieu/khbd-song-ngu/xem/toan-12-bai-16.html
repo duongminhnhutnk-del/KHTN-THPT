@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 16. Công thức tính góc trong không gian — KHBD song ngữ Mức 2 Toán 12</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 12 Bài 16. Công thức tính góc trong không gian (Angle Formulas in Space): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=12">Danh mục KHBD song ngữ</a> · Toán 12</p>
+<h1>Bài 16. Công thức tính góc trong không gian</h1>
+<p class="en">Lesson 16. Angle Formulas in Space — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai16-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai16-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=12">← Các bài Toán 12</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 16. CÔNG THỨC TÍNH GÓC TRONG KHÔNG GIAN</strong>
+<em>(Lesson 16. Angle Formulas in Space)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+12 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 12,
+tập 2), Chương V. Phương pháp tọa độ trong không gian. Theo Phụ lục IV
+Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — góc giữa hai đường thẳng;
+góc giữa đường thẳng và mặt phẳng. Tiết 2 — góc giữa hai mặt phẳng; hệ
+thống ba công thức, các trường hợp đặc biệt và vận dụng.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để HS nắm chắc bản chất hình học trước khi diễn đạt bằng
+tiếng Anh. Kiến thức nền cần ôn: vectơ chỉ phương của đường thẳng, vectơ
+pháp tuyến của mặt phẳng, tích vô hướng và độ dài vectơ trong không gian
+<span class="math inline">Oxyz</span>.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nêu được định nghĩa góc giữa hai đường thẳng, góc giữa đường thẳng
+và mặt phẳng, góc giữa hai mặt phẳng; cả ba góc đều thuộc đoạn <span
+class="math inline">\left[0^{\circ};90^{\circ}\right]</span>.<br>• Tính
+được góc giữa hai đường thẳng bằng cosin qua hai vectơ chỉ phương, có
+dấu giá trị tuyệt đối ở tử số.<br>• Tính được góc giữa đường thẳng và
+mặt phẳng bằng sin qua vectơ chỉ phương và vectơ pháp tuyến, giải thích
+được vì sao dùng sin chứ không dùng cos.<br>• Tính được góc giữa hai mặt
+phẳng bằng cosin qua hai vectơ pháp tuyến.<br>• Nhận biết các trường hợp
+đặc biệt: vuông góc, song song hoặc trùng nhau, đường thẳng nằm trong
+mặt phẳng, và biết kiểm tra thêm một điểm để phân biệt.</td>
+<td>• State the definitions of the angle between two lines, between a
+line and a plane, and between two planes; each angle lies in <span
+class="math inline">\left[0^{\circ};90^{\circ}\right]</span>.<br>• Find
+the angle between two lines using cosine and two direction vectors, with
+the absolute value in the numerator.<br>• Find the angle between a line
+and a plane using sine, a direction vector and a normal vector, and
+explain why sine is used.<br>• Find the angle between two planes using
+cosine and two normal vectors.<br>• Recognise special cases:
+perpendicular, parallel or coincident, and a line lying in a plane.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: giải thích vì sao góc trong không
+gian không bao giờ là góc tù và vì sao phải lấy giá trị tuyệt đối.<br>•
+Mô hình hóa toán học: chuyển độ dốc của một đoạn dốc, mái nhà thành góc
+giữa đường thẳng và mặt phẳng nằm ngang.<br>• Giải quyết vấn đề toán
+học: chọn đúng cặp vectơ cho từng loại góc, giữ nguyên phân số và căn
+thức đến bước cuối mới làm tròn.<br>• Giao tiếp toán học: trình bày lời
+giải bằng tiếng Việt, kèm thuật ngữ và mẫu câu tiếng Anh như “The angle
+between the two lines is…”.<br>• Sử dụng công cụ, phương tiện học toán:
+dùng máy tính cầm tay tính <span class="math inline">\arccos</span>,
+<span class="math inline">\arcsin</span> và kiểm tra kết quả bằng
+GeoGebra 3D khi điều kiện cho phép.</td>
+<td>• Mathematical thinking and reasoning: explain why these angles are
+never obtuse and why the absolute value is needed.<br>• Mathematical
+modelling: model the slope of a ramp or a roof as an angle between a
+line and a horizontal plane.<br>• Problem solving: choose the correct
+pair of vectors and round only at the final step.<br>• Mathematical
+communication: present solutions in Vietnamese with English terms and
+sentence frames.<br>• Using mathematical tools: use a calculator for
+<span class="math inline">\arccos</span> and <span
+class="math inline">\arcsin</span>, and check with GeoGebra 3D when
+available.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự ghi bảng hệ thống ba công thức, tự kiểm tra
+bằng exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo cặp, phân
+công người đọc đề tiếng Anh, người tính toán, người trình bày.<br>• Giải
+quyết vấn đề và sáng tạo: tự đặt một cặp đường thẳng vuông góc và kiểm
+chứng bằng tích vô hướng.</td>
+<td>• Autonomy and self-study: build the three-formula summary table and
+check learning with the exit ticket.<br>• Communication and
+collaboration: work in pairs with clear roles — reader, calculator,
+presenter.<br>• Problem solving and creativity: create a pair of
+perpendicular lines and verify with the dot product.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi đúng kết quả tính toán, không sửa số liệu để góc
+ra số đẹp.<br>• Trách nhiệm: hoàn thành phiếu học tập, nộp exit ticket
+đúng thời gian.<br>• Chăm chỉ: luyện đọc thuật ngữ angle, direction
+vector, normal vector trong giờ và ở nhà.</td>
+<td>• Honesty: record calculation results accurately.<br>•
+Responsibility: finish the worksheet and hand in the exit ticket on
+time.<br>• Diligence: practise the English terms in class and at
+home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 9 thuật ngữ: angle, direction vector,
+normal vector, dot product, absolute value, perpendicular, parallel,
+projection, acute angle. Mẫu câu: “The angle between the two lines is
+<span class="math inline">60^{\circ}</span>.”; “We use sine because the
+angle is complementary to…”; “The two planes are perpendicular because
+the dot product is zero.”</td>
+<td>Students read, write and use 9 key terms: angle, direction vector,
+normal vector, dot product, absolute value, perpendicular, parallel,
+projection, acute angle, and use the sentence frames listed in the
+Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng GeoGebra 3D hoặc máy tính cầm
+tay kiểm chứng góc vừa tính bằng tay, đối chiếu với kết quả giải
+tích.<br>• Giao tiếp và hợp tác trong môi trường số: chia sẻ ảnh chụp
+bài làm qua kênh lớp học nếu nhà trường tổ chức; không đăng thông tin cá
+nhân.<br>• An toàn: không chia sẻ họ tên đầy đủ, số điện thoại, địa chỉ,
+ảnh cá nhân lên các trang công cộng; chỉ dùng tài khoản học tập do nhà
+trường cấp. GV không thu thập dữ liệu cá nhân của HS trong bài học này;
+HS làm bài trên giấy vẫn đạt mục tiêu toán và ngôn ngữ, phần năng lực số
+ghi “chưa quan sát được”.</td>
+<td>• Information and data literacy: check hand calculations with
+GeoGebra 3D or a calculator.<br>• Digital communication and
+collaboration: share work only through the class channel, with no
+personal information.<br>• Safety: do not share full names, phone
+numbers, addresses or personal photos on public sites. No personal data
+is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 12 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, ba công thức góc, ví dụ và đáp án ngắn bằng
+tiếng Anh; phiếu học tập song ngữ in sẵn (Phụ lục 2) và exit ticket; mô
+hình hai que thẳng và một tấm bìa để minh họa góc đường thẳng – mặt
+phẳng cùng hình chiếu vuông góc; máy chiếu, máy tính, máy tính cầm tay
+dự phòng; đồng hồ bấm giờ hiển thị trên màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), máy tính cầm tay có phím <span class="math inline">\arccos</span>,
+<span class="math inline">\arcsin</span>, thước kẻ, phiếu học tập và
+exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu GeoGebra 3D dựng sẵn hai đường thẳng, một đường thẳng và
+một mặt phẳng, hai mặt phẳng của các ví dụ trong bài để HS quan sát góc
+và đối chiếu số đo phần mềm với kết quả tính tay. HS không cần tài khoản
+cá nhân, không đăng nhập trang lạ, không gửi dữ liệu cá nhân; hướng dẫn
+thao tác ở Phụ lục 4.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV dùng hai que thẳng, tấm bìa và hình vẽ trên bảng
+theo đúng cột phải của các bảng tổ chức thực hiện; việc kiểm chứng góc
+thực hiện bằng máy tính cầm tay; phiếu học tập và exit ticket vẫn dùng
+bản giấy như bình thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận và tính
+toán, đổi vai ở hoạt động tiếp theo. GV nhắc HS: lỗi phát âm tiếng Anh
+nhỏ không làm mất điểm toán; điều quan trọng là chọn đúng cặp vectơ,
+đúng công thức sin hay cos và kết luận góc nhọn hoặc vuông.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Que thẳng nghiêng trên mặt bàn: góc nào cần đo?</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Góc giữa hai đường thẳng; 2B. Góc giữa đường thẳng và mặt
+phẳng</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tính góc hai đường thẳng; góc đường thẳng – mặt phẳng</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Độ dốc đoạn đường dốc, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn hai công thức Tiết 1; hai tấm bìa mở như quyển sách</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Góc giữa hai mặt phẳng; 2B. Trường hợp đặc biệt và bảng hệ thống
+ba công thức</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Góc hai mặt phẳng; bài toán tổng hợp ba loại góc</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Góc giữa hai mái nhà, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3
+id="tiết-1-period-1-góc-giữa-hai-đường-thẳng-góc-giữa-đường-thẳng-và-mặt-phẳng">TIẾT
+1 (Period 1): Góc giữa hai đường thẳng — góc giữa đường thẳng và mặt
+phẳng</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra trong không gian có ba loại
+góc cần đo (hai đường thẳng, đường thẳng – mặt phẳng, hai mặt phẳng) và
+góc đo được luôn là góc nhọn hoặc góc vuông; làm quen thuật ngữ angle,
+acute angle.</p>
+<p><strong>b) Nội dung:</strong> GV đặt một que thẳng nghiêng chạm mặt
+bàn, một que thứ hai nằm trên mặt bàn. HS dự đoán: góc giữa que nghiêng
+và mặt bàn đo bằng góc nào; nếu đổi chiều que nghiêng thì góc có đổi
+không. GV giới thiệu ba loại góc của bài học.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp nêu được: góc giữa que nghiêng
+và mặt bàn là góc giữa que và hình chiếu của nó trên mặt bàn; đổi chiều
+que không làm đổi góc, nên góc luôn nhọn hoặc vuông.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV thao tác
+với hai que và mặt bàn, nói tiếng Việt kèm lệnh tiếng Anh: “Look at the
+inclined stick. Which angle should we measure?” <em>ICQs:</em> “Do we
+measure the angle with the table or with the other stick?” (HS trả lời:
+góc với mặt bàn.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, chỉ tay mô tả hình chiếu của que nghiêng lên mặt bàn; GV gợi ý
+song ngữ: “Imagine the shadow of the stick on the table.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày dự đoán; lớp nhận xét. GV chốt: bóng (hình chiếu vuông góc) của que
+trên mặt bàn tạo với que góc cần đo.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài, ba loại góc và thuật ngữ angle, acute angle, projection, dẫn
+vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> angle /ˈæŋɡl/ — góc; acute angle
+/əˈkjuːt ˈæŋɡl/ — góc nhọn; projection /prəˈdʒekʃn/ — hình chiếu.</p>
+<p><strong>Three angles in space:</strong></p>
+<ol type="1">
+<li>the angle between two lines;</li>
+<li>the angle between a line and a plane;</li>
+<li>the angle between two planes.</li>
+</ol>
+<p>Each angle satisfies <span class="math inline">0^{\circ}\le\varphi\le
+90^{\circ}</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu và vận dụng được công thức cosin
+cho góc giữa hai đường thẳng, công thức sin cho góc giữa đường thẳng và
+mặt phẳng; giải thích được dấu giá trị tuyệt đối và lí do dùng sin.</p>
+<p><strong>b) Nội dung:</strong> 2A. Góc giữa hai đường thẳng <span
+class="math inline">d_1</span>, <span class="math inline">d_2</span> có
+vectơ chỉ phương <span class="math inline">\overrightarrow{u_1}</span>,
+<span class="math inline">\overrightarrow{u_2}</span>: <span
+class="math inline">\cos\varphi=\dfrac{\left|\overrightarrow{u_1}\cdot\overrightarrow{u_2}\right|}{\left|\overrightarrow{u_1}\right|\left|\overrightarrow{u_2}\right|}</span>.
+Ví dụ: <span class="math inline">\overrightarrow{u_1}=(1;1;0)</span>,
+<span class="math inline">\overrightarrow{u_2}=(1;0;1)</span> cho <span
+class="math inline">\cos\varphi=\dfrac{1}{2}</span>, <span
+class="math inline">\varphi=60^{\circ}</span>. 2B. Góc giữa đường thẳng
+<span class="math inline">d</span> (vectơ chỉ phương <span
+class="math inline">\overrightarrow{u}</span>) và mặt phẳng <span
+class="math inline">(P)</span> (vectơ pháp tuyến <span
+class="math inline">\overrightarrow{n}</span>): <span
+class="math inline">\sin\varphi=\dfrac{\left|\overrightarrow{u}\cdot\overrightarrow{n}\right|}{\left|\overrightarrow{u}\right|\left|\overrightarrow{n}\right|}</span>,
+vì <span class="math inline">\varphi</span> phụ với góc giữa <span
+class="math inline">d</span> và đường pháp tuyến. Ví dụ: <span
+class="math inline">\overrightarrow{u}=(1;1;1)</span>, <span
+class="math inline">(P)</span> là mặt phẳng <span
+class="math inline">z=0</span> có <span
+class="math inline">\overrightarrow{n}=(0;0;1)</span> cho <span
+class="math inline">\sin\varphi=\dfrac{1}{\sqrt{3}}</span>, <span
+class="math inline">\varphi\approx 35{,}3^{\circ}</span>.</p>
+<figure>
+<img alt="Hình 1. Góc giữa đường thẳng d và mặt phẳng (P) là góc giữa d và hình chiếu d&#x27; của nó trên (P)." src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAzEAAAHGCAIAAADL/JJfAAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR42u3df3RTdZ7/8U8roEsREG2JMMWi1YEKQa0Oo1RUJoBpHazSPZqiVXecFZ22ymQ96+ie9iSOPer4i7brnlnXHzDblJ3DHsGZBm3LqDOJxR9lNRFwpEKwoEwzyA8bBHql3z/ufD9zvW2htMlt7s3z8df9tCGkn6bJK58f709ab2+vAAAAwIhKpwsAAADIZAAAACCTAQAAkMkAAABAJgMAACCTAQAAgEwGAABAJgMAAACZDAAAgEwGAAAAMhkAAACZDAAAAGQyAAAAMhkAAADIZAAAAGQyAAAAkMkAAADIZAAAACCTAQAAkMkAAABAJgMAACCTAQAAgEwGAABAJgMAAACZDAAAgEwGAAAAMhkAAACZDAAAAGQyAAAAMhkAAPiuWCwW9/vs7e3dsWPH22+/Tfea0Si6AAAAg0WjUbvdfu+99z788MOjRg3rvdjv92/atGnXrl0dHR0ff/zxoUOHCgsLr7nmGjrZdBgnAwDAUIqi2O32vXv3VldXjx49WlGU4dzbxIkTp02bdvjw4XfeeefQoUNCiAULFtDJZpTW29tLLwAAYFggczqdra2t8is9PT3DHCoTQnR0dFx44YXqdXt7+2WXXUZXmw7jZAAAGMftdmsDmRBi+IFMCLFr1y714qyzzrrkkkvoZzIZAAAYkNfrra2tTcQ9v/nmm+rFddddl57OmzuZDAAADMDv91dXV8tmIBCI4503NzfLTEZXk8kAAED/gsFgUVGRbNbV1c2bNy9ed75///729nb1+kc/+hG9TSYDAAD9iEajJSUlsunxeMrLy+N4/xs3bjx+/LgQ4txzz505cyYdTiYDAAB6sVhMrXyhNh0Ox8MPPxzf/0JuGmCQzNSoGQsAQKIoilJcXCwDmd1u37Bhw/A3WnZ1dW3btm3ChAnqFsuWlhYyGZkMAAAMqKysTA5i2Wy21tbW4QSyb775ZtWqVU8//XR3d/fcuXM///zzKVOmPPfcczt27FBvsHDhQvrcvJi7BAAgIbxeb2Njo2yGQqHMzMwh39umTZvy8vLKy8vvuuuuzs7OdevWbd68+Zxzzvm3f/s39QZ5eXlTp06l282LcTIAAOLP5/PpKl8MJ5A999xzDz744NixY998882rr75aft3lcl1//fXq9aJFi+h2U2OcDACAOAsGg8uWLZPNhoaGfitf9Pb2DuaEwyeeeGLFihWKorz00kvaQCaEGD16tLx2Op30PJkMAAD8TTQaLSgokE2Px1NaWjrke3v++ecfeughIcSKFSuWLl3a9/9SL8aOHTt//nw6n0wGAAD+FpLsdrtsOhyOqqqqId/bBx98sGLFCiFETk7O448/3vcGe/bsUS+uu+66M844g/4nkwEAAKEoSmlpqbYU2YYNG4Z8b4cPH77llluOHTsmhPB4PGPGjOl7m02bNqkX2kMCQCYDACClA5nT6dRWvli3bt1wKl88++yzapGLvLy82267rd/bBINB9YLFZGQyAAAghBA1NTXaQBYKhTIyMoZ8b3/961+ffPJJ9fq+++5LT+/n/XrTpk1ffPGFEGLmzJk5OTn8CshkAACkuvr6em3li7Vr1w6n8oUQYvXq1YcOHRJCpKen913ar1q1apV6sXjxYn4FZDIAAFJdMBisqKiQzaampn4rX5ySNWvWqBfz58+32Wx9b7Bv376Ghgb1mspkZDIAAFJdJBLRVb4oLCwc5n12dXW9//776vWVV17Z720ef/zxr7/+WggxZswYqmCQyQAASGnRaFSbmVwu13AqX0ifffaZvD7//PP73mDLli319fUytA1n4RrIZAAAmJuiKA6HQ1v5YvXq1XG5587OTnk9bdo03XePHj16zz33zJo1S21ee+216sXBgwf9fj+/FzIZAACpFcicTmcoFFKbNpttw4YNw6l8oXXOOefI666uLu23jh07tnTp0uXLlx84cED9inra0rFjx1wu1+TJk/nVkMkAAEghbrdbV/liaIFMUZS+X8zLy0tLS1Ova2trjxw5ol53dHQsXrx4xowZLpdLLV0mhMjJyTly5MjSpUtvvfXW/Px8fjVkMgAAUoXX662trZXN5ubmoVW+SEtL0x4iLtlstjvvvFO9fv/99+fMmXPfffc5nc7Zs2dfccUVTz31VHd39/Hjx9Ub3HjjjbNmzbrhhhvKysr41Zha2mBOpAcAAKpgMKjdaBkIBIZc+UIdDOv3jfirr7666667XnvtNfmV7Oxsj8dz1113qc38/PzNmzcLIaZOnfr8888vWbKEXw2ZDACAVBEOh7VHjHs8nuFstDxBJlO1t7d/9NFHiqLk5ubOmzfv9NNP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eOMN9eLaa69NT0+nQ1JWTU1NCu7hM9kzXlEUh8Mhm9befwEAVtXb27tjx463335b9wr/hz/8Qb1m7jKVhcNheailEKK1tTVFylOb7IfkDCUAMCm/379p06Zdu3Z1dHR8/PHHhw4dKiwsvOaaa+QN3nvvvYMHDwohpk+frl1IhJSSCmcoDcRM42ScoQQA5jVx4sRp06YdPnz4nXfeOXTokBBiwYIF2hs0NzerFz/72c+YuExZqXCG0kBMUwuDM5QAwAI6OjouvPBC9bq9vf2yyy6T37rqqqva2trGjh27e/fus846i75KQSlyhtJATPNBhDOUAMACdu3apV6cddZZl1xyifz6gQMH3nvvPSHE7bffTiBLTalzhpK5MxlnKAGANbz55pvqxXXXXaedoNy4ceO3334rhCgvL6eXrOTYsWODudnQzlAa5J2TyeImHA5XVFTI5vr161lGBgAmJReNXXfddX2/vmDBglmzZtFL1qAoyj//8z8/8sgjg7mx2+2Ws2EOh2Mw0fzIkSOXXnqp3++3TI8l+3oyzlACAMvYv3//OeecoxaD3bp168yZM+W3pk+fHolEXn311eLiYjrKAo4cOfKP//iP3d3db7zxxpgxY0584yGfofTRRx/Nnz//3//932+77TYLdFqyDzhxhhIAWMbGjRvVQHbuuedqA9n27dsjkch555334x//mF6yhrKyso6OjnfeeeekgWw4ZyjNmTOntrb2zjvvzMzMXLx4MZksgThDCQCsRK4M/tGPfqT9ujpxed9995122mn0kgU89thj69ev37x584m3a3zxxRc9PT233367/Mo//dM/5eTk7NmzRwgxevTozMzMtLS0E/9fd9xxRzAYvPXWW999992LLrrI1P2WvHOX0Wg0KytLNkOhECX7AcBcurq6tm3bNmHCBHWL5QUXXLBjxw4hxMsvv3znnXfKm914440tLS27d++eNGkSnWZ2LS0tixcvfvTRR0+6kuzuu+/+3e9+19XVNdANRo8ePXXq1Ozs7Msuu8zlcs2dO7ffmx09evSHP/zhsWPHPvzww9GjR5PJ4kxRlPz8fFmyv66ujp04AGAW33zzzapVq55++unu7u65c+d+/vnnU6ZMee6552Rlst27d0+dOlW+4E+aNOmWW25hMsQCenp6Zs+e/e23327btu2kG/LC4bDdbtd98fzzz6+trc3Ozt69e/f27dtXrVr1f//3f+q3fvzjH7/88stnn31237tqamq64YYbnnzyyQcffNDE3deblCorK+UjdDgcPT09vQAAM2hra8vJyTnttNMee+wx+ep9xx133HLLLeqrel5envb2iqI89thjf/7zn+k6C3jmmWeEEK+88spJb9nd3W2z2frGkv/5n//R3fLZZ5+V383Ly+vu7u57b8ePH8/Lyxs3btyePXvM23vJmMkCgYDsfZvN1tXVxbMcAEzh2WefHTVq1Pjx4//4xz9qv/7666/LF/YHHniAjrKkaDQ6YcKEnJycwYykOByOficrDx061PfGN998s7zNL37xi37v8KWXXhJC3H777ebtwKSrTxaNRktKSmTzxRdfTJ3DRwHA1J544okVK1YoivLSSy9dffXVuvdaee10OukrS/qP//iPgwcP3nHHHSedtfT5fHLDx4QJE+TXCwoKzjzzzL6319b3/81vftPvfS5btuzcc89ds2bNX/7yF5N2YNJlMs5QAgAzev755x966CEhxIoVK5YuXdr387Z6MXbs2Pnz59Nd1tPb2/vKK68IIU5aKkx3hpK2fP9Ab/rZ2dnyevfu3bFYrO9txowZc/vtt/f09KxatYpMFgecoQQAZvTBBx+sWLFCCJGTk/P444/3vYFa3UAIcd11151xxhn0mPW8/fbbO3bs+P73v5+bm3uCm+nOUKqtrX3//fdlc6Ax1N7v7kdUj+HqS437//Vf/0UmGy7OUAIAMzp8+PAtt9yinjzo8Xj6rRG6adMm9UJbHRRW4vP5hBADlauQdGcozZ07d9++fWpz2rRpF198cb//Sv4TIcRZZ501fvz4fm82b9689PT07du3f/DBB2SyoVMUZdGiRbLZ0NCQk5PDUxwAkt+zzz6rVh3Ly8sbaN4qGAyqFywms6q33nrrpJnM7/fX1taq1zabzefzvfHGG/K7J3hutLW1yevrr79+oJtNnDhRPS/1j3/8I5ls6DhDCQDM6K9//euTTz6pXt93333p6f28rWzatOmLL74QQsycOZPP25a0d+/e7du3CyF+8IMfDHSbfs9Q0m7IHWgx2bFjx9asWSOby5cvP8EjUTeXkMmGjjOUAMCkVq9efejQISFEenp636X9Krnm2gInEqJfahGr008/vW8NWJWiKNrRlsrKynnz5h04cODdd99VvzJmzJgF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">
+<figcaption>
+Hình 1. Góc giữa đường thẳng d và mặt phẳng (P) là góc giữa d và hình
+chiếu d' của nó trên (P).
+</figcaption>
+</figure>
+<p><strong>c) Sản phẩm:</strong> HS ghi được hai công thức song ngữ vào
+vở; tính đúng hai ví dụ mẫu; nói được câu giải thích: đổi chiều một
+vectơ chỉ phương không đổi góc nên cần giá trị tuyệt đối; góc đường
+thẳng – mặt phẳng phụ với góc tới pháp tuyến nên dùng sin.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc định nghĩa tiếng Anh trên slide; giao nhiệm vụ
+cặp: “Find the direction vectors first, then use the cosine formula.”
+<em>ICQs:</em> “Which vectors do we need for two lines?” (HS: hai vectơ
+chỉ phương.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm ví dụ
+2A trong 5 phút: <span
+class="math inline">\overrightarrow{u_1}\cdot\overrightarrow{u_2}=1</span>,
+<span
+class="math inline">\left|\overrightarrow{u_1}\right|=\left|\overrightarrow{u_2}\right|=\sqrt{2}</span>
+nên <span class="math inline">\cos\varphi=\dfrac{1}{2}</span>, <span
+class="math inline">\varphi=60^{\circ}</span>; GV hỏi nếu thay <span
+class="math inline">\overrightarrow{u_2}</span> bằng vectơ ngược chiều
+thì tích vô hướng đổi dấu nhưng góc không đổi, từ đó chốt dấu giá trị
+tuyệt đối. Sau đó GV giảng 2B trong 5 phút bằng Hình 1 và mô hình que –
+tấm bìa: góc <span class="math inline">\varphi</span> giữa <span
+class="math inline">d</span> và hình chiếu <span
+class="math inline">d&#39;</span> phụ với góc giữa <span
+class="math inline">d</span> và pháp tuyến, nên <span
+class="math inline">\sin\varphi</span> bằng trị tuyệt đối của cosin góc
+tới pháp tuyến; HS tính ví dụ <span
+class="math inline">\sin\varphi=\dfrac{1}{\sqrt{3}}</span>, <span
+class="math inline">\varphi\approx 35{,}3^{\circ}</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B; lớp chất vấn: “Why do we use sine here, not
+cosine?” GV chốt lỗi thường gặp: quên giá trị tuyệt đối ra góc tù; dùng
+cos cho góc đường thẳng – mặt phẳng ra góc phụ với đáp số đúng; lấy điểm
+thuộc đường thẳng thay cho vectơ chỉ phương.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+hai công thức; HS đọc đồng thanh thuật ngữ direction vector, normal
+vector, absolute value và mẫu câu “The angle between the two lines is
+<span class="math inline">60^{\circ}</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> direction vector /dɪˈrekʃn
+ˈvektə(r)/ — vectơ chỉ phương; normal vector /ˈnɔːml ˈvektə(r)/ — vectơ
+pháp tuyến; dot product /dɒt ˈprɒdʌkt/ — tích vô hướng; absolute value
+/ˈæbsəluːt ˈvæljuː/ — giá trị tuyệt đối.</p>
+<p><strong>Angle between two lines:</strong> <span
+class="math inline">\cos\varphi=\dfrac{\left|\overrightarrow{u_1}\cdot\overrightarrow{u_2}\right|}{\left|\overrightarrow{u_1}\right|\left|\overrightarrow{u_2}\right|}</span>,
+<span class="math inline">0^{\circ}\le\varphi\le 90^{\circ}</span>.</p>
+<p><strong>Example A:</strong> <span
+class="math inline">\overrightarrow{u_1}=(1;1;0)</span>, <span
+class="math inline">\overrightarrow{u_2}=(1;0;1)</span> gives <span
+class="math inline">\cos\varphi=\dfrac{1}{\sqrt{2}\cdot\sqrt{2}}=\dfrac{1}{2}</span>,
+so <span class="math inline">\varphi=60^{\circ}</span>.</p>
+<p><strong>Angle between a line and a plane:</strong> <span
+class="math inline">\sin\varphi=\dfrac{\left|\overrightarrow{u}\cdot\overrightarrow{n}\right|}{\left|\overrightarrow{u}\right|\left|\overrightarrow{n}\right|}</span>.</p>
+<p><strong>Example B:</strong> <span
+class="math inline">\overrightarrow{u}=(1;1;1)</span>, <span
+class="math inline">\overrightarrow{n}=(0;0;1)</span> gives <span
+class="math inline">\sin\varphi=\dfrac{1}{\sqrt{3}}</span>, so <span
+class="math inline">\varphi\approx 35.3^{\circ}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tự chọn đúng cặp vectơ và đúng công
+thức sin hay cos; tính góc, làm tròn đến hàng phần mười của độ ở bước
+cuối.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: hai đường thẳng có vectơ chỉ
+phương <span class="math inline">\overrightarrow{u_1}=(2;-1;2)</span>,
+<span class="math inline">\overrightarrow{u_2}=(1;2;-2)</span>; tính góc
+giữa chúng. Bài 2: đường thẳng có vectơ chỉ phương <span
+class="math inline">\overrightarrow{u}=(1;2;2)</span> và mặt phẳng <span
+class="math inline">(P):x+2y-2z+1=0</span>; tính góc giữa đường thẳng và
+mặt phẳng. Chú ý tích vô hướng ở Bài 1 âm, phải lấy giá trị tuyệt
+đối.</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: <span
+class="math inline">\overrightarrow{u_1}\cdot\overrightarrow{u_2}=2-2-4=-4</span>,
+hai độ dài đều bằng <span class="math inline">3</span>, <span
+class="math inline">\cos\varphi=\dfrac{4}{9}</span>, <span
+class="math inline">\varphi\approx 63{,}6^{\circ}</span>. Bài 2: <span
+class="math inline">\overrightarrow{n}=(1;2;-2)</span>, <span
+class="math inline">\overrightarrow{u}\cdot\overrightarrow{n}=1+4-4=1</span>,
+<span class="math inline">\sin\varphi=\dfrac{1}{3\cdot
+3}=\dfrac{1}{9}</span>, <span class="math inline">\varphi\approx
+6{,}4^{\circ}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV phát đề
+song ngữ trên slide, lệnh: “Choose the vectors, write the formula, then
+calculate. Round to one decimal place.” <em>ICQs:</em> “For Problem 2,
+do we use sine or cosine?” (HS: sin, vì là góc đường thẳng – mặt
+phẳng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp, mỗi cặp làm cả hai bài, một HS tính, một HS kiểm tra dấu và độ lớn
+góc; GV đi quanh lớp, nhắc giữ phân số <span
+class="math inline">\dfrac{4}{9}</span>, <span
+class="math inline">\dfrac{1}{9}</span> đến bước cuối, gợi ý song ngữ:
+“Check the sign. Is your angle acute?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày, mỗi cặp một bài; lớp đối chiếu kết quả bấm máy <span
+class="math inline">\arccos\dfrac{4}{9}\approx 63{,}6^{\circ}</span>,
+<span class="math inline">\arcsin\dfrac{1}{9}\approx
+6{,}4^{\circ}</span>. GV chốt: tích vô hướng âm không cho góc tù; góc
+<span class="math inline">6{,}4^{\circ}</span> nhỏ vì đường thẳng gần
+song song với mặt phẳng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình ba bước: tìm vectơ — viết công thức — tính và kiểm tra góc
+thuộc <span
+class="math inline">\left[0^{\circ};90^{\circ}\right]</span>.</p>
+</div>
+<div>
+<p><strong>Practice 1:</strong> <span
+class="math inline">\overrightarrow{u_1}=(2;-1;2)</span>, <span
+class="math inline">\overrightarrow{u_2}=(1;2;-2)</span>. <span
+class="math inline">\overrightarrow{u_1}\cdot\overrightarrow{u_2}=-4</span>,
+so <span class="math inline">\cos\varphi=\dfrac{|-4|}{3\cdot
+3}=\dfrac{4}{9}</span> and <span class="math inline">\varphi\approx
+63.6^{\circ}</span>.</p>
+<p><strong>Practice 2:</strong> <span
+class="math inline">\overrightarrow{u}=(1;2;2)</span>, <span
+class="math inline">(P):x+2y-2z+1=0</span>, <span
+class="math inline">\overrightarrow{n}=(1;2;-2)</span>. <span
+class="math inline">\sin\varphi=\dfrac{|1|}{3\cdot
+3}=\dfrac{1}{9}</span>, so <span class="math inline">\varphi\approx
+6.4^{\circ}</span>.</p>
+<p><strong>Remember:</strong> lines — cosine; line and plane — sine. The
+angle is never obtuse.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS mô hình hóa độ dốc của đoạn đường
+dốc thành góc giữa đường thẳng và mặt phẳng nằm ngang; tự đánh giá qua
+exit ticket Tiết 1; nhận bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Một đoạn đường dốc được mô hình hóa bởi
+đường thẳng có vectơ chỉ phương <span
+class="math inline">\overrightarrow{u}=(4;0;3)</span> trong hệ trục có
+mặt phẳng nằm ngang là <span class="math inline">z=0</span>. Tính góc
+nghiêng của đoạn dốc so với mặt phẳng nằm ngang và nhận xét độ dốc. Exit
+ticket 3 câu ở Phụ lục 2 (phần Tiết 1). Bài về nhà: phiếu học tập câu
+1–3, học thuật ngữ Phụ lục 1 (nửa đầu), đọc trước phần góc giữa hai mặt
+phẳng.</p>
+<p><strong>c) Sản phẩm:</strong> <span
+class="math inline">\overrightarrow{n}=(0;0;1)</span>, <span
+class="math inline">\sin\varphi=\dfrac{3}{5}</span>, <span
+class="math inline">\varphi\approx 36{,}9^{\circ}</span>; đoạn dốc khá
+dốc so với đường dốc thông thường. Mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Model the ramp as a line. Which plane is the ground?”
+<em>ICQs:</em> “What is the normal vector of the ground?” (HS: <span
+class="math inline">\overrightarrow{n}=(0;0;1)</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, tính <span class="math inline">\sin\varphi=\dfrac{3}{5}</span>,
+<span class="math inline">\varphi\approx 36{,}9^{\circ}</span>, viết một
+câu nhận xét tiếng Việt kèm mẫu câu tiếng Anh; GV hỗ trợ diễn đạt.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV liên hệ: góc nghiêng càng lớn, đoạn dốc càng dốc và càng khó di
+chuyển. GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 học góc giữa hai mặt phẳng.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> A ramp has direction vector <span
+class="math inline">\overrightarrow{u}=(4;0;3)</span>; the ground is the
+plane <span class="math inline">z=0</span> with normal vector <span
+class="math inline">\overrightarrow{n}=(0;0;1)</span>.</p>
+<p><span class="math inline">\sin\varphi=\dfrac{3}{5}</span>, so the
+angle of inclination is <span class="math inline">\varphi\approx
+36.9^{\circ}</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first
+half of Appendix 1; read the part on the angle between two planes in
+advance.</p>
+</div>
+</div>
+<h3
+id="tiết-2-period-2-góc-giữa-hai-mặt-phẳng-hệ-thống-ba-công-thức">TIẾT 2
+(Period 2): Góc giữa hai mặt phẳng — hệ thống ba công thức</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn lại hai công thức Tiết 1 và dự
+đoán công thức góc giữa hai mặt phẳng qua mô hình quyển sách mở.</p>
+<p><strong>b) Nội dung:</strong> GV mở một quyển sách đặt trên bàn, hai
+trang sách là hai mặt phẳng cắt nhau. HS trả lời nhanh hai câu ôn: góc
+hai đường thẳng dùng sin hay cos, góc đường thẳng – mặt phẳng dùng sin
+hay cos; rồi dự đoán góc hai mặt phẳng tính qua hai vectơ nào.</p>
+<p><strong>c) Sản phẩm:</strong> HS trả lời đúng cos — sin; dự đoán được
+góc hai mặt phẳng tính qua hai vectơ pháp tuyến, vì mỗi mặt phẳng được
+xác định hướng bởi pháp tuyến của nó.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV giơ quyển
+sách mở, hỏi song ngữ: “Two lines — sine or cosine? A line and a plane —
+sine or cosine?” <em>ICQs:</em> “Answer with one word each.” (HS: cosine
+— sine.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp dự đoán: góc giữa hai trang sách liên hệ thế nào với hai pháp tuyến;
+GV gợi ý: “Each plane has a normal vector. What happens when the book
+opens wider?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp nêu dự
+đoán; GV ghi lại dự đoán đúng để kiểm chứng ở Hoạt động 2.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+nội dung Tiết 2 và thuật ngữ perpendicular, parallel.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> perpendicular /ˌpɜːpənˈdɪkjələ(r)/
+— vuông góc; parallel /ˈpærəlel/ — song song.</p>
+<p><strong>Recall:</strong> two lines — cosine; a line and a plane —
+sine.</p>
+<p><strong>Predict:</strong> the angle between two planes is found from
+their two normal vectors.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu và vận dụng được công thức góc
+giữa hai mặt phẳng; nhận biết các trường hợp đặc biệt của cả ba loại góc
+và lập bảng hệ thống.</p>
+<p><strong>b) Nội dung:</strong> 2A. Hai mặt phẳng <span
+class="math inline">(P)</span>, <span class="math inline">(Q)</span> có
+vectơ pháp tuyến <span class="math inline">\overrightarrow{n_1}</span>,
+<span class="math inline">\overrightarrow{n_2}</span>: <span
+class="math inline">\cos\varphi=\dfrac{\left|\overrightarrow{n_1}\cdot\overrightarrow{n_2}\right|}{\left|\overrightarrow{n_1}\right|\left|\overrightarrow{n_2}\right|}</span>.
+Ví dụ: <span class="math inline">(P):x+z-1=0</span>, <span
+class="math inline">(Q):x+y+2=0</span> có <span
+class="math inline">\overrightarrow{n_1}=(1;0;1)</span>, <span
+class="math inline">\overrightarrow{n_2}=(1;1;0)</span>, <span
+class="math inline">\cos\varphi=\dfrac{1}{2}</span>, <span
+class="math inline">\varphi=60^{\circ}</span>. 2B. Trường hợp đặc biệt:
+hai đường thẳng vuông góc khi tích vô hướng của hai vectơ chỉ phương
+bằng <span class="math inline">0</span>; đường thẳng song song hoặc nằm
+trong mặt phẳng khi <span
+class="math inline">\overrightarrow{u}\cdot\overrightarrow{n}=0</span>,
+vuông góc với mặt phẳng khi <span
+class="math inline">\overrightarrow{u}</span> cùng phương <span
+class="math inline">\overrightarrow{n}</span>; hai mặt phẳng vuông góc
+khi <span
+class="math inline">\overrightarrow{n_1}\cdot\overrightarrow{n_2}=0</span>,
+chẳng hạn <span class="math inline">(P):x+y+z=0</span> và <span
+class="math inline">(Q):x-y=0</span>; góc bằng <span
+class="math inline">0^{\circ}</span> chỉ cho biết song song hoặc trùng
+nhau (nằm trong), phải kiểm tra thêm một điểm để phân biệt. Cuối hoạt
+động lập bảng hệ thống ba công thức.</p>
+<p><strong>c) Sản phẩm:</strong> HS tính đúng ví dụ 2A; kiểm chứng được
+hai mặt phẳng <span class="math inline">x+y+z=0</span>, <span
+class="math inline">x-y=0</span> vuông góc; hoàn thành bảng hệ thống ba
+công thức vào vở.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A, đọc công thức tiếng Anh; giao nhiệm vụ: “Read the normal vectors
+from the equations, then use the cosine formula.” <em>ICQs:</em> “Where
+do the normal vectors come from?” (HS: hệ số của <span
+class="math inline">x</span>, <span class="math inline">y</span>, <span
+class="math inline">z</span> trong phương trình mặt phẳng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS tính ví dụ
+2A trong 5 phút: <span
+class="math inline">\overrightarrow{n_1}\cdot\overrightarrow{n_2}=1</span>,
+hai độ dài đều <span class="math inline">\sqrt{2}</span>, <span
+class="math inline">\cos\varphi=\dfrac{1}{2}</span>, <span
+class="math inline">\varphi=60^{\circ}</span>, đối chiếu dự đoán ở Hoạt
+động 1. Sau đó GV giảng 2B trong 5 phút: HS kiểm chứng <span
+class="math inline">\overrightarrow{n_1}=(1;1;1)</span>, <span
+class="math inline">\overrightarrow{n_2}=(1;-1;0)</span> có tích vô
+hướng <span class="math inline">0</span> nên hai mặt phẳng vuông góc;
+thảo luận vì sao góc <span class="math inline">0^{\circ}</span> chưa đủ
+kết luận song song mà còn khả năng trùng nhau hoặc nằm trong.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A và trường hợp vuông góc; lớp chất vấn: “If the angle is <span
+class="math inline">0^{\circ}</span>, are the planes always parallel?”
+GV chốt lỗi thường gặp: lấy điểm thuộc mặt phẳng thay pháp tuyến; kết
+luận song song chỉ từ góc <span class="math inline">0^{\circ}</span>;
+quên giá trị tuyệt đối.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV cùng HS
+lập bảng hệ thống ba công thức; HS đọc đồng thanh mẫu câu “The two
+planes are perpendicular because the dot product is zero.”</p>
+</div>
+<div>
+<p><strong>Angle between two planes:</strong> <span
+class="math inline">\cos\varphi=\dfrac{\left|\overrightarrow{n_1}\cdot\overrightarrow{n_2}\right|}{\left|\overrightarrow{n_1}\right|\left|\overrightarrow{n_2}\right|}</span>,
+<span class="math inline">0^{\circ}\le\varphi\le 90^{\circ}</span>.</p>
+<p><strong>Example:</strong> <span
+class="math inline">(P):x+z-1=0</span>, <span
+class="math inline">(Q):x+y+2=0</span> gives <span
+class="math inline">\cos\varphi=\dfrac{1}{2}</span>, so <span
+class="math inline">\varphi=60^{\circ}</span>.</p>
+<p><strong>Special cases:</strong> perpendicular <span
+class="math inline">\Leftrightarrow</span> dot product <span
+class="math inline">=0</span>. Angle <span
+class="math inline">0^{\circ}</span> means parallel or coincident (or
+the line lies in the plane) — check one point to decide.</p>
+<p><strong>Summary:</strong> lines–lines: cosine, direction vectors;
+line–plane: sine, direction and normal vectors; planes–planes: cosine,
+normal vectors.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính góc giữa hai mặt phẳng và xử lí
+bài toán tổng hợp, tự phân loại loại góc trước khi chọn công thức.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: tính góc giữa hai mặt phẳng
+<span class="math inline">(P):2x-y+z-1=0</span> và <span
+class="math inline">(Q):x+2y+z+3=0</span>. Bài 2 (tổng hợp): đường thẳng
+<span class="math inline">d</span> qua <span
+class="math inline">A(1;0;0)</span>, <span
+class="math inline">B(2;1;1)</span>; tính góc giữa <span
+class="math inline">d</span> và mặt phẳng <span
+class="math inline">(Oyz)</span> có phương trình <span
+class="math inline">x=0</span>, đồng thời xét <span
+class="math inline">d</span> có vuông góc với đường thẳng có vectơ chỉ
+phương <span class="math inline">(1;-1;0)</span> hay không.</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: <span
+class="math inline">\overrightarrow{n_1}=(2;-1;1)</span>, <span
+class="math inline">\overrightarrow{n_2}=(1;2;1)</span>, tích vô hướng
+<span class="math inline">2-2+1=1</span>, hai độ dài đều <span
+class="math inline">\sqrt{6}</span>, <span
+class="math inline">\cos\varphi=\dfrac{1}{6}</span>, <span
+class="math inline">\varphi\approx 80{,}4^{\circ}</span>. Bài 2: <span
+class="math inline">\overrightarrow{u}=\overrightarrow{AB}=(1;1;1)</span>,
+<span class="math inline">\overrightarrow{n}=(1;0;0)</span>, <span
+class="math inline">\sin\varphi=\dfrac{1}{\sqrt{3}}</span>, <span
+class="math inline">\varphi\approx 35{,}3^{\circ}</span>; <span
+class="math inline">(1;1;1)\cdot(1;-1;0)=0</span> nên hai đường thẳng
+vuông góc.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao đề,
+lệnh: “First classify the angle, then choose sine or cosine.”
+<em>ICQs:</em> “Problem 1: which vectors? Problem 2: which vectors?”
+(HS: hai pháp tuyến; vectơ chỉ phương và pháp tuyến.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV nhắc vectơ chỉ phương của <span class="math inline">d</span> là
+<span class="math inline">\overrightarrow{AB}</span>, pháp tuyến của
+<span class="math inline">(Oyz)</span> là <span
+class="math inline">(1;0;0)</span>; gợi ý song ngữ: “Classify first.
+Formula second.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày; lớp kiểm tra góc <span class="math inline">80{,}4^{\circ}</span>
+gần vuông nhưng chưa vuông, và điều kiện vuông góc qua tích vô hướng
+bằng <span class="math inline">0</span>. GV chốt quy trình phân loại
+trước khi tính.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+ba loại góc trên một sơ đồ duy nhất, chuẩn bị cho vận dụng.</p>
+</div>
+<div>
+<p><strong>Practice 1:</strong> <span
+class="math inline">\overrightarrow{n_1}=(2;-1;1)</span>, <span
+class="math inline">\overrightarrow{n_2}=(1;2;1)</span>, <span
+class="math inline">\cos\varphi=\dfrac{1}{\sqrt{6}\cdot\sqrt{6}}=\dfrac{1}{6}</span>,
+so <span class="math inline">\varphi\approx 80.4^{\circ}</span>.</p>
+<p><strong>Practice 2:</strong> <span
+class="math inline">\overrightarrow{u}=(1;1;1)</span>, <span
+class="math inline">\overrightarrow{n}=(1;0;0)</span>, <span
+class="math inline">\sin\varphi=\dfrac{1}{\sqrt{3}}</span>, so <span
+class="math inline">\varphi\approx 35.3^{\circ}</span>. Also <span
+class="math inline">(1;1;1)\cdot(1;-1;0)=0</span>, so the two lines are
+perpendicular.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng góc giữa hai mặt phẳng vào
+mô hình hai mái nhà; tự đánh giá qua exit ticket Tiết 2; nhận bài về nhà
+và hướng chuẩn bị bài tiếp theo.</p>
+<p><strong>b) Nội dung:</strong> Hai mặt mái của một ngôi nhà được mô
+hình hóa bởi hai mặt phẳng <span class="math inline">(P):x+z-4=0</span>
+và <span class="math inline">(Q):-x+z-4=0</span> (đơn vị mét). Tính góc
+giữa hai mặt mái và nhận xét. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết
+2). Bài về nhà: hoàn thành phiếu học tập câu 4–6, học toàn bộ thuật ngữ
+Phụ lục 1, đọc trước Bài 17. Phương trình mặt cầu.</p>
+<p><strong>c) Sản phẩm:</strong> <span
+class="math inline">\overrightarrow{n_1}=(1;0;1)</span>, <span
+class="math inline">\overrightarrow{n_2}=(-1;0;1)</span>, tích vô hướng
+<span class="math inline">0</span> nên góc giữa hai mặt mái bằng <span
+class="math inline">90^{\circ}</span>; mỗi mặt mái nghiêng <span
+class="math inline">45^{\circ}</span> so với mặt phẳng nằm ngang. Mỗi HS
+nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu mô
+hình mái nhà, lệnh: “Find the angle between the two roof planes.”
+<em>ICQs:</em> “Which vectors do we read from the equations?” (HS: hai
+vectơ pháp tuyến.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS tính theo
+cặp, nhận xét góc <span class="math inline">90^{\circ}</span> và độ
+nghiêng từng mái; GV hỗ trợ mẫu câu tiếng Anh.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV liên hệ thiết kế mái: góc giữa hai mái và độ nghiêng ảnh hưởng
+thoát nước mưa. GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết bài bằng bảng ba công thức.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Two roof planes <span
+class="math inline">(P):x+z-4=0</span> and <span
+class="math inline">(Q):-x+z-4=0</span> have normal vectors <span
+class="math inline">(1;0;1)</span> and <span
+class="math inline">(-1;0;1)</span> with dot product <span
+class="math inline">0</span>, so the angle between the roofs is <span
+class="math inline">90^{\circ}</span>.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 17 (Equation of a Sphere) in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>angle</td>
+<td>/ˈæŋɡl/</td>
+<td>góc</td>
+<td>The angle is <span class="math inline">60^{\circ}</span>.</td>
+</tr>
+<tr>
+<td>acute angle</td>
+<td>/əˈkjuːt ˈæŋɡl/</td>
+<td>góc nhọn</td>
+<td>The angle between two lines is acute or right.</td>
+</tr>
+<tr>
+<td>direction vector</td>
+<td>/dɪˈrekʃn ˈvektə(r)/</td>
+<td>vectơ chỉ phương</td>
+<td><span class="math inline">\overrightarrow{u}=(1;2;2)</span> is a
+direction vector.</td>
+</tr>
+<tr>
+<td>normal vector</td>
+<td>/ˈnɔːml ˈvektə(r)/</td>
+<td>vectơ pháp tuyến</td>
+<td>The normal vector of <span class="math inline">x=0</span> is <span
+class="math inline">(1;0;0)</span>.</td>
+</tr>
+<tr>
+<td>dot product</td>
+<td>/dɒt ˈprɒdʌkt/</td>
+<td>tích vô hướng</td>
+<td>The dot product is zero.</td>
+</tr>
+<tr>
+<td>absolute value</td>
+<td>/ˈæbsəluːt ˈvæljuː/</td>
+<td>giá trị tuyệt đối</td>
+<td>Take the absolute value in the numerator.</td>
+</tr>
+<tr>
+<td>perpendicular</td>
+<td>/ˌpɜːpənˈdɪkjələ(r)/</td>
+<td>vuông góc</td>
+<td>The two planes are perpendicular.</td>
+</tr>
+<tr>
+<td>parallel</td>
+<td>/ˈpærəlel/</td>
+<td>song song</td>
+<td>The line is parallel to the plane.</td>
+</tr>
+<tr>
+<td>projection</td>
+<td>/prəˈdʒekʃn/</td>
+<td>hình chiếu</td>
+<td>The projection of <span class="math inline">d</span> on <span
+class="math inline">(P)</span> is <span
+class="math inline">d&#39;</span>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Work in pairs.” (Làm việc theo cặp.); “Classify the angle first.” (Phân
+loại góc trước.); “Which vectors do we need?” (Ta cần những vectơ nào?);
+“Round to one decimal place.” (Làm tròn đến hàng phần mười.); “Check
+that your angle is acute.” (Kiểm tra góc có nhọn không.); “Hand in your
+exit ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 16. Công thức tính góc trong không gian
+(Worksheet — Lesson 16. Angle Formulas in Space).</strong> Họ tên HS:
+………… Lớp: ………… <em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng Việt
+trong ngoặc. Làm tròn góc đến hàng phần mười của độ khi cần.
+(Instructions: questions in English, Vietnamese hints in brackets. Round
+angles to one decimal place when needed.)</em></p>
+<p><strong>Question 1.</strong> Two lines have direction vectors <span
+class="math inline">\overrightarrow{u_1}=(1;2;2)</span> and <span
+class="math inline">\overrightarrow{u_2}=(2;1;-2)</span>. Find the angle
+between the two lines. <em>(Tính góc giữa hai đường thẳng.)</em></p>
+<p><strong>Question 2.</strong> A line has direction vector <span
+class="math inline">\overrightarrow{u}=(0;1;1)</span>. Find the angle
+between the line and the plane <span class="math inline">z=0</span>.
+<em>(Tính góc giữa đường thẳng và mặt phẳng <span
+class="math inline">z=0</span>.)</em></p>
+<p><strong>Question 3.</strong> Find the angle between the two planes
+<span class="math inline">(P):x+y+z-1=0</span> and <span
+class="math inline">(Q):x+y-z+2=0</span>. <em>(Tính góc giữa hai mặt
+phẳng.)</em></p>
+<p><strong>Question 4.</strong> True or false? Give a reason. <em>(Đúng
+hay sai? Nêu lí do.)</em> a) The angle between two lines can be <span
+class="math inline">120^{\circ}</span>. b) For a line and a plane, we
+use the sine formula. c) If the angle between two planes is <span
+class="math inline">0^{\circ}</span>, the planes must be parallel and
+distinct.</p>
+<p><strong>Question 5.</strong> A line passes through <span
+class="math inline">A(0;0;0)</span> and <span
+class="math inline">B(1;2;2)</span>. Find the angle between the line and
+the plane <span class="math inline">x=0</span>. <em>(Tính góc giữa đường
+thẳng <span class="math inline">AB</span> và mặt phẳng <span
+class="math inline">x=0</span>.)</em></p>
+<p><strong>Question 6.</strong> A solar panel lies in the plane <span
+class="math inline">(P):x+z-3=0</span> and the ground is the plane <span
+class="math inline">z=0</span> (units in metres). Find the angle between
+the panel and the ground, and comment on the tilt of the panel.
+<em>(Tính góc giữa tấm pin và mặt đất, nhận xét độ nghiêng.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Góc giữa hai đường thẳng có vectơ chỉ phương <span
+class="math inline">(1;0;0)</span> và <span
+class="math inline">(1;1;0)</span> bằng: A. <span
+class="math inline">30^{\circ}</span> B. <span
+class="math inline">45^{\circ}</span> C. <span
+class="math inline">60^{\circ}</span> D. <span
+class="math inline">90^{\circ}</span>. 2. Công thức góc giữa đường thẳng
+và mặt phẳng dùng: A. sin B. cos C. tan D. cot. 3. Complete the
+sentence: “The angle between two lines is never an ………… angle.”
+<em>(Điền từ tiếng Anh còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Hai mặt phẳng <span
+class="math inline">x+y+z=0</span> và <span
+class="math inline">x-y=0</span> có quan hệ gì? Giải thích bằng tích vô
+hướng. 2. Góc giữa hai mặt phẳng có vectơ pháp tuyến <span
+class="math inline">(1;0;1)</span> và <span
+class="math inline">(1;1;0)</span> bằng: A. <span
+class="math inline">30^{\circ}</span> B. <span
+class="math inline">45^{\circ}</span> C. <span
+class="math inline">60^{\circ}</span> D. <span
+class="math inline">90^{\circ}</span>. 3. Write in English one sentence
+about two perpendicular planes. <em>(Viết bằng tiếng Anh một câu về hai
+mặt phẳng vuông góc.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: <span
+class="math inline">\overrightarrow{u_1}\cdot\overrightarrow{u_2}=2+2-4=0</span>
+nên hai đường thẳng vuông góc, góc bằng <span
+class="math inline">90^{\circ}</span>. - Question 2: <span
+class="math inline">\overrightarrow{n}=(0;0;1)</span>, <span
+class="math inline">\sin\varphi=\dfrac{1}{\sqrt{2}}</span> nên <span
+class="math inline">\varphi=45^{\circ}</span>. - Question 3: <span
+class="math inline">\overrightarrow{n_1}=(1;1;1)</span>, <span
+class="math inline">\overrightarrow{n_2}=(1;1;-1)</span>, tích vô hướng
+bằng <span class="math inline">1</span>, <span
+class="math inline">\cos\varphi=\dfrac{1}{3}</span>, <span
+class="math inline">\varphi\approx 70{,}5^{\circ}</span>. - Question 4:
+a) Sai, góc giữa hai đường thẳng thuộc <span
+class="math inline">\left[0^{\circ};90^{\circ}\right]</span>. b) Đúng,
+vì góc đường thẳng – mặt phẳng phụ với góc tới pháp tuyến. c) Sai, góc
+<span class="math inline">0^{\circ}</span> còn có thể là hai mặt phẳng
+trùng nhau; phải kiểm tra thêm một điểm. - Question 5: <span
+class="math inline">\overrightarrow{u}=\overrightarrow{AB}=(1;2;2)</span>,
+<span class="math inline">\overrightarrow{n}=(1;0;0)</span>, <span
+class="math inline">\sin\varphi=\dfrac{1}{3}</span>, <span
+class="math inline">\varphi\approx 19{,}5^{\circ}</span>. - Question 6:
+<span class="math inline">\overrightarrow{n_1}=(1;0;1)</span>, <span
+class="math inline">\overrightarrow{n_2}=(0;0;1)</span>, <span
+class="math inline">\cos\varphi=\dfrac{1}{\sqrt{2}}</span>, <span
+class="math inline">\varphi=45^{\circ}</span>; tấm pin nghiêng <span
+class="math inline">45^{\circ}</span> so với mặt đất.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B (<span
+class="math inline">\cos\varphi=\dfrac{1}{\sqrt{2}}</span>); 2-A; 3:
+obtuse. Tiết 2: 1: Vuông góc vì <span
+class="math inline">(1;1;1)\cdot(1;-1;0)=0</span>; 2-C; 3: một câu đúng
+bất kì, chẳng hạn “The two planes are perpendicular because the dot
+product of their normal vectors is zero.”</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu phiếu học tập chấm theo ý:
+chọn đúng cặp vectơ, viết đúng công thức sin hay cos kèm giá trị tuyệt
+đối, tính đúng và kết luận góc thuộc <span
+class="math inline">\left[0^{\circ};90^{\circ}\right]</span>, làm tròn
+đúng ở bước cuối. Lỗi chính tả, phát âm tiếng Anh nhỏ không trừ điểm
+toán; chỉ ghi nhận ở cột ngôn ngữ của rubric. HS viết đáp án bằng tiếng
+Việt vẫn được điểm toán đầy đủ nếu lập luận đúng, phần thuật ngữ tiếng
+Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Phân loại đúng ba loại góc, chọn đúng vectơ và công thức, tính và
+làm tròn đúng, xử lí đúng trường hợp đặc biệt</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như quên giá trị tuyệt đối ở một
+câu</td>
+<td>Nhầm sin với cos, lấy nhầm vectơ, hoặc kết luận góc tù</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 7 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 4–6 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 4 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm chứng góc bằng máy tính cầm tay hoặc GeoGebra 3D, không chia
+sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở GeoGebra 3D dựng sẵn
+hai đường thẳng có vectơ chỉ phương <span
+class="math inline">(1;1;0)</span>, <span
+class="math inline">(1;0;1)</span>, đường thẳng có vectơ chỉ phương
+<span class="math inline">(1;1;1)</span> cùng mặt phẳng <span
+class="math inline">z=0</span>, và hai mặt phẳng <span
+class="math inline">x+z-1=0</span>, <span
+class="math inline">x+y+2=0</span>; cho HS dự đoán góc trước khi hiện số
+đo, rồi đối chiếu với <span class="math inline">60^{\circ}</span>,
+khoảng <span class="math inline">35{,}3^{\circ}</span> và <span
+class="math inline">60^{\circ}</span> đã tính bằng tay. Chỉ GV thao tác
+trên máy chiếu; HS quan sát, dự đoán và ghi kết luận, không cần tài
+khoản, không nhập thông tin cá nhân. Nếu không có thiết bị, thay bằng mô
+hình que thẳng, tấm bìa và máy tính cầm tay.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 12, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương V. Phương pháp tọa độ trong
+không gian, Bài 16. Công thức tính góc trong không gian. - Công văn
+5512/BGDĐT-GDTrH về xây dựng kế hoạch bài dạy, Phụ lục IV. - Thông tư
+02/2025/TT-BGDĐT về khung năng lực số của người học. - Chương trình giáo
+dục phổ thông môn Toán (yêu cầu cần đạt về góc giữa hai đường thẳng, góc
+giữa đường thẳng và mặt phẳng, góc giữa hai mặt phẳng trong không gian
+tọa độ).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ đời sống cho phù
+hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng mỗi
+tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai16-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai16-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=12">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 12 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

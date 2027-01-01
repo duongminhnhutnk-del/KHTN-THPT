@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 12. Tích phân — KHBD song ngữ Mức 2 Toán 12</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 12 Bài 12. Tích phân (Definite Integrals): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=12">Danh mục KHBD song ngữ</a> · Toán 12</p>
+<h1>Bài 12. Tích phân</h1>
+<p class="en">Lesson 12. Definite Integrals — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai12-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai12-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=12">← Các bài Toán 12</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 12. TÍCH PHÂN</strong> <em>(Lesson 12. Definite
+Integrals)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+12 · <strong>Thời lượng:</strong> 3 tiết (3 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 12,
+tập 2), Chương IV. Nguyên hàm và tích phân. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ ba tiết:</strong> Tiết 1 — định nghĩa tích phân, công
+thức <span class="math inline">F(b)-F(a)</span>, ý nghĩa hình học và
+diện tích có dấu, các tính chất. Tiết 2 — tính tích phân trực tiếp bằng
+bảng nguyên hàm và phương pháp đổi biến số. Tiết 3 — phương pháp tích
+phân từng phần, ứng dụng độ dịch chuyển và quãng đường, luyện tập tổng
+hợp.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, HS đạt các yêu cầu sau. Tiếng Anh dùng ở thuật ngữ, định
+nghĩa ngắn, lệnh hoạt động, ghi bảng và đề phiếu; giảng giải, biến đổi
+và chữa bài chủ yếu bằng tiếng Việt.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nêu định nghĩa <span class="math inline">\int_a^b
+f(x)\,\mathrm{d}x=F(b)-F(a)</span> với <span
+class="math inline">F</span> là một nguyên hàm của <span
+class="math inline">f</span> liên tục trên <span
+class="math inline">[a;b]</span>; gọi đúng cận dưới, cận trên, hàm dưới
+dấu tích phân, biến lấy tích phân; • Giải thích ý nghĩa hình học: <span
+class="math inline">f(x)\ge0</span> trên <span
+class="math inline">[a;b]</span> thì tích phân là diện tích dưới đồ thị;
+<span class="math inline">f</span> đổi dấu thì tích phân là diện tích có
+dấu; • Vận dụng tính chất: hai cận bằng nhau, đổi cận đổi dấu, tính
+tuyến tính, chèn cận, dấu của tích phân hàm không âm; • Tính tích phân
+trực tiếp bằng bảng nguyên hàm cơ bản, không cộng hằng số <span
+class="math inline">C</span>; • Vận dụng đổi biến số, đổi cả cận; tích
+phân từng phần <span class="math inline">\int_a^b
+u\,\mathrm{d}v=\left.uv\right\rvert_a^b-\int_a^b v\,\mathrm{d}u</span>;
+• Phân biệt độ dịch chuyển <span class="math inline">\int_a^b
+v(t)\,\mathrm{d}t</span> với quãng đường <span
+class="math inline">\int_a^b\lvert v(t)\rvert\,\mathrm{d}t</span>.</td>
+<td>• State <span class="math inline">\int_a^b
+f(x)\,\mathrm{d}x=F(b)-F(a)</span> for <span
+class="math inline">F</span> an antiderivative of continuous <span
+class="math inline">f</span> on <span class="math inline">[a;b]</span>;
+name the lower limit, upper limit, integrand and variable of
+integration; • Explain the geometric meaning: area under the graph if
+<span class="math inline">f(x)\ge0</span>, signed area if <span
+class="math inline">f</span> changes sign; • Use the properties: equal
+limits, swapping limits, linearity, splitting the interval, sign of a
+non-negative integrand; • Evaluate integrals directly from the
+antiderivative table, with no constant <span
+class="math inline">C</span>; • Use substitution with new limits and
+integration by parts <span class="math inline">\int_a^b
+u\,\mathrm{d}v=\left.uv\right\rvert_a^b-\int_a^b v\,\mathrm{d}u</span>;
+• Distinguish displacement <span class="math inline">\int_a^b
+v(t)\,\mathrm{d}t</span> from distance <span
+class="math inline">\int_a^b\lvert v(t)\rvert\,\mathrm{d}t</span>.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận: giải thích vì sao hằng số <span
+class="math inline">C</span> triệt tiêu, vì sao đổi biến phải đổi cận,
+vì sao tích phân có thể âm còn diện tích thì không; • Mô hình hóa:
+chuyển bài toán diện tích, độ dịch chuyển, lượng thay đổi thành tích
+phân xác định; • Giải quyết vấn đề: nhận diện dạng trực tiếp, đổi biến
+hay từng phần, kiểm tra điều kiện xác định trên đoạn lấy tích phân; •
+Giao tiếp: trình bày tiếng Việt kèm mẫu câu tiếng Anh; • Công cụ: vẽ đồ
+thị, tô diện tích có dấu bằng phần mềm và đối chiếu kết quả tính
+tay.</td>
+<td>• Explain why <span class="math inline">C</span> cancels, why
+substitution needs new limits, and why an integral can be negative while
+area cannot; • Model area, displacement and accumulated change as
+definite integrals; • Recognise direct, substitution and by-parts forms
+and check domains; • Present in Vietnamese with English frames; • Graph
+and shade signed area with software.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: lập thẻ tính chất tích phân, tự kiểm tra dấu và
+cận sau mỗi bài; • Giao tiếp và hợp tác: cặp tính tích phân, kiểm tra
+cận và dấu, đổi vai; • Giải quyết vấn đề và sáng tạo: tự đặt một tích
+phân đổi biến và một tích phân từng phần cho bạn giải.</td>
+<td>• Self-study with property cards and checking signs and limits; •
+Pair work as calculator and checker; • Create substitution and by-parts
+integrals for a partner.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi nhận tích phân âm khi đồ thị nằm dưới trục hoành,
+không tự đổi dấu cho đẹp; • Trách nhiệm: hoàn thành phiếu học tập và
+exit ticket đúng thời gian; • Chăm chỉ: luyện bảng nguyên hàm, đọc thuật
+ngữ tiếng Anh.</td>
+<td>• Honesty: accept a negative integral when the graph is below the
+axis; • Responsibility: finish the worksheet and exit ticket on time; •
+Diligence: practise the table and English terms.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: definite integral, lower
+limit, upper limit, integrand, signed area, substitution, integration by
+parts, displacement, distance, accumulated change. Mẫu câu: “The
+definite integral from <span class="math inline">a</span> to <span
+class="math inline">b</span> is…”; “Change the limits when you
+substitute.”; “The integral is negative because the graph is below the
+axis.”; “Displacement can be negative, but distance cannot.”</td>
+<td>Students read, write and use 10 key terms: definite integral, lower
+limit, upper limit, integrand, signed area, substitution, integration by
+parts, displacement, distance, accumulated change; they use the sentence
+frames listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác dữ liệu: vẽ đồ thị và tô diện tích có dấu bằng công cụ
+được phép, đối chiếu với kết quả tính tay; • Giao tiếp số: chia sẻ bài
+làm qua kênh lớp học nếu có, không đăng thông tin cá nhân; • An toàn:
+không nhập dữ liệu nhận diện cá nhân vào công cụ trực tuyến. GV không
+thu thập dữ liệu cá nhân; HS làm giấy ghi phần này “chưa quan sát
+được”.</td>
+<td>• Graph and shade signed area with an approved tool; • Share work
+only through the class channel; • Do not enter identifying data online.
+No personal data is collected.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 12 tập 2;
+slide/bảng phụ chứa Terminology Box, Hình 1 diện tích có dấu, bảng tính
+chất và đáp án ngắn tiếng Anh; phiếu học tập, exit ticket (Phụ lục 2);
+máy chiếu, máy tính cầm tay dự phòng.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu, máy tính cầm tay, phiếu học tập và exit ticket.</p>
+<p><strong>Học liệu số (Digital materials):</strong> GV chiếu đồ thị
+<span class="math inline">y=x-1</span> trên <span
+class="math inline">[0;3]</span>, tô phần dưới trục hoành và phần trên
+trục hoành bằng hai màu; HS dự đoán dấu và độ lớn của tích phân trước
+khi tính. HS không cần tài khoản, không gửi dữ liệu cá nhân.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu, GV vẽ Hình 1 lên bảng, tô phấn màu hai phần diện tích; tính chất
+và ví dụ ghi theo cột phải; phiếu học tập và exit ticket vẫn dùng bản
+giấy.</p>
+<p><strong>Lưu ý tổ chức:</strong> HS làm theo cặp, một HS tính, một HS
+kiểm tra cận, dấu và điều kiện xác định, đổi vai sau mỗi bài. Tích phân
+xác định không cộng <span class="math inline">+C</span>; lỗi phát âm nhỏ
+không làm mất điểm toán.</p>
+<figure>
+<img alt="Hình 1. Diện tích có dấu của hàm số y = x - 1 trên đoạn từ 0 đến 3" src="data:image/png;base64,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cvPNN1fyXzDJByh3vQ8hXHRRx5/85CcHfW9nnHFGcnLy+vXr8/PzP/nkk9TU1BDCk08++Ytf/KJRo0YHdFfLli3bunVrWT3MlJSU0h8pu/9uuOGGnTt3RrezsrL69+/vd0byASp871u3Tn/99cnx8Qf/FB0XF5eWljZx4sQQQm5ubmpq6saNG5966qkDvUTd3/72t169epXhI61ateqqVasaNmx4QP/q+eefnz9//pgxY3r06BFCqKAHKiQfQO/37P1DDx1S76POP//8kuT37t37nnvuufnmmw/0VfyOHTs+8cQTZfgxPI0aNTrQVf7SpUt/+9vfvvbaa+edd16NGjV27NixZMmS1atXN27c2C+P5ANU7N5XrVoGT87nnntudCM3N3fhwoVZWVl//vOfD/ROateufeuttx7F8SkuLv7Vr341ZMiQDh06hBDatm37zjvvhBDefffdPn36RPeZOHFihw4dateu7ddp33ysDkAM9j6E0KZNmypVqoQQcnJyfv3rXz/++OOHfuTgyBsyZEjTpk2HDBkS/bLkinszZ86Mbrz33nvPP/98+e996fMhSi4ML/kAel8GkpKSTjvttBDCihUrGjdufBDvZT8qMjMzr7766v/93//dsmXLE088MWPGjNGjR5fcWpL88ePHr1u3buHChf/xH//xzDPPlP/H9dlnn5Vsb9q06aj8DHFH6/8ah/dRxcUdxf9GARx679u2Dd9+OM7B69OnT2ZmZq1atRYvXnxw58kfYfn5+fXq1YuemR8XF9eoUaN58+aVfs2+qKiofv360WQmJSUVFha+8sor3bp1K+ePa+PGje3atSv5ZJ2WLVvOnj37yF/CzyofINbW9yWiH1M7bNiwCtH7EEKNGjVSUlKi2ykpKVOnTt3jHL34+PgBAwZEt4uLi5999tny3PtNmzb17du3U6dOjRs3Lv1Jerm5uQ0aNLj44ot79eq1x7WSrPKt8oFK1/syWeX37Nlzy5YtU6dOjT4rVgj5+flTpkzZtGlTr169atWq9f0dIpHIK6+8sn79+vT09ObNm/uNknzJByr2+v7Qkz9v3rzu3bv/85//LFk3U8k5sA9Q7np/6DZv3ty3b9/Ro0frPZIPELO9j0Qi/fr1u+GGG7p27WrkkXyA2Ox9CGHo0KG1atUaPHiwkUfyAWKn96+88so555xzyy23bN68OYTwwAMP5OTkjBo1ysizB6fvAZTH3u//6XtNmjRZtWpVCKFu3bq1a9du06bNiy++mJCQYPCxygeIkfV9VIsWLaIb+fn511xzTWZmpt5jlQ9QYXq//6v8rVu3vvDCCwUFBT179vQ+dSQfoIKt78vkUjxQmgP7AOWu9yD5AHoPkg+g9yD5AHqP5AOg90g+AHqP5AOg90g+gN6D5APoPUg+gN6D5APoPUg+gN6D5APoPZIPgN4j+QDoPZIPoPcg+QB6D5IPoPcg+QB6D5IPoPcg+QB6D5IPoPdIPgB6j+QD6D1IPoDeg+QD6D1IPoDeg+QD6D1IPoDeg+QD6D1IPoDeI/kAeg+SD6D3IPkAeg+SD6D3IPkAeg+SD6D3IPkAeg+SD6D3IPmA3hsZJB9A70HyAfQeJB9A70HyAfQeJB9A70HyAfQeJB9A70HyAb3Xe5B8QO9B8gH0HiQfQO9B8gH0HiQfQO9B8gH0HiQfQO9B8gG913uQfEDvAckH9B4kH0DvQfIB9B4kH0DvQfIB9B4kH0DvQfIBvdd7kHxA7wHJB/QekHxA70HyAfQeJB9A70HyAfQeJB9A70HyAb3Xe5B8QO8ByQf0HpB8QO8ByQf0HiQfQO9B8gH0HiQfQO9B8gG913uQfEDvAckH9B6QfEDvAckH9B4k3xAAeg+SD6D3IPkAeg+SD+i93oPkA3oPSD6g94DkA3oPSD6g94DkA3oPkg+g9yD5AHoPkg/ovd6D5AN6D0g+oPeA5AN6D0g+oPeA5AN6D0g+oPcg+QB6D5IP6L3eg+QDeg9IPqD3gOQDeg9IPqD3gOQDeg9IPqD3gOQDeg+SD+i93oPkA3oPSD6g94DkA3oPSD6g94DkA3oPSD6g94DkA3oPSD7ovd6D5AN6D0g+oPeA5AN6D0g+oPeA5AN6D0g+oPeA5AN6D0g+6L3eA5IPeg9IPqD3gOQDeg9IPqD3gOQDeg9IPqD3gOQDeg9IPqD3gOSD3gNIPug9IPmA3gOSD+g9IPmA3gOSD+g9IPmA3gOSD+g9IPmg9wCSD3oPIPmg94DkA3oPSD6g94DkA3oPSD6g94DkA3oPSD7oPYDkg94DSD7oPYDkg94Dkg/oPSD5gN4Dkg/oPSD5gN4Dkg96DyD5oPcAkg96X6kUFobiYsMAB8YTDeh9hTF3bpg2LSxYEDZvDnFxITk5tG4drroqnHSSsYEfFxeJRGLwUcXFhRBi8qGh95XTxo0hIyNkZ+9t4RIf+vYNffuGatVi6iG3bRsSE808ZcmBfdD78m7dunDLLXvvfQihqCi8+GK47z7jBD/CMw7ofbkWiYQHHwxr14bWrUPv3qFp05CQEJYtC4sWhbFjw/btJYMcJk0KXbsaMPhBDuyD3pdrr74aHn88XHdduPrqvaz+77//u9V/YmKYMCEce2yMPHAH9ilzDuyD3pdfu3eHsWND+/Z76X0IoV69cM893zV+584wd64xA8kHva+AsrPDli1hwIAf3KFOnf/zv4Hly40ZSD7ofQU0f37o0iUkJ+9rn5Ytv9vescOYwQ/yBAR6X3516PAjvQ8hNGv23XaDBsYMJB/0vgI67bQf36eo6Lvtxo2NGfwgB/ZB7yu21av/tVGjRmjTxniA5IPex6ilS/+10bFjqFHDeIDkg97HqKlTQwghPj706mUwQPJB72PU6tX/uhTP1VeHpk2NB0g+6H2M+utfQwjhpJNC794GAyQf9D5GLVwYJk8Oxx8fhg2LtY/RA8kHvedfiovDo4+GatXC/fd7bx5IPuh97Bo5MixbFn7/+5CaajBA8kHvY9TEieG118Idd4SLLjIYIPmg9zHqww/DyJFhwIDQrZvBAMkHvY9RH38c7r47XH99+MUvDAZIPuh9jPriizB4cOjVK/TpYzBA8kHvY9Tq1eG3vw1duoTrrvuR3caONVog+aD3FdO6deGOO0JaWrj11n3ttmNH+OMfncMPe+cJC/S+vNu8OdxxR2jQIPToEVas2Ps+RUVhzZrw17+GHTtCq1bGDCQf9L6iyc8Pv/tdWLkyrFwZrr32x/ff92EAqMwc2Ae9L7927gy//31YsmR/969WLVxyiWEDyQe9r2gefTQsXHgA+194YTj+eMMGexcXiURi8FHFxYUQYvKhofdUEm3bhsREw4BVPug9gOSD3gNIPug9IPmg93oPSD7oPYDkg94DSD7oPYDkg94DSD7oPYDkg94DSD7oPYDkg94Dkg96DyD5oPcAkg96DyD5oPcAkg96DyD5oPcAkg96DyD5oPcAko/eA0g+6D2A5IPeA0g+6D2A5IPeA0g+6D2A5IPeA0g+6D2A5KP3AEg+eg8g+aD3AJIPeg8g+aD3AJIPeg8g+aD3AJIPeg8g+eg9AJKP3gMg+eg9gOSD3gNIPug9gOSD3gNIPug9gOSD3gNIPnqv9wCSj94DIPnoPQCSj94DSD7oPYDkg94Dh8+kSZNyc3MPxz1v2LBh5syZn3322fdvKigomD9//vr162N1VOMikUgMPqq4uBBCTD60Cm3btm1JSUl6X97s2LGtRo0k41DetGy5rW7dyjsv0afxwsLC+PgyeDaIRCIffPDBq6++OmnSpOzs7BBCfHz8rFmzzjvvvJJ9pkyZ0r9//7y8vPj4+JkzZ7Zr184qHw7escceq/flUNeuxxqE8uaii+KSkyv1vNx+++0hhHnz5pXJvS1atOjvf//72WefnZGRccIJJ4QQioqKRo4cWbLDhAkTunbtmpeXF71p/vz5VvlW+RzqvJSeFL0vP3V55x1/LOVuUir5k1hubm6rVq3S09OnTZtWtvf8+OOPDxw4MIRQr169r7/+Ovpc1KNHjzFjxiQnJ48bN27Hjh1Dhw6tU6eO5Es+ZZN8vZd8JH/fUlJS8vLyli1bdtJJJ5Xh3S5durRFixbR7U8//TQ5Ofmss8566aWXLrzwwpgfUgf2OQr0HvhRI0aMCCHccMMNRUVFZXi3zZs3jx7bDyF8+OGHN910U//+/StD7yUfvQfKqSuvvDI9PX369OnPPPNM2d5zyVPQ8OHDP/7447vvvruSDKnko/dAeRQfHz927NgQwoABAyZNmnQ4kr9o0aKnnnqqWrVqkg9lT++B/VevXr2srKwQQrdu3TIyMsrqbi+44ILoRkJCQvv27SvPeEo+R259X/pLvQf2R7t27bKysho2bDh06NAzzzxzj2eSg5OamlqzZs0Qwq5duxYvXlx5BvNgnnCj58OXfxXl56yE9B48iR2EnJyctLS0Vq1azZkz5/vX9dp/GzZsqFq1anR77ty5p59+emX5jTqIN4FUlN/CyDvv+AspF+v73Ny0228v+bJ69cRatRp4Lis/1q5d3qDBScahvE2KQdh3+1u2bHnQ//znP//5tGnTtm/fHkK47rrrXnjhBav8H05puX+rqJyU296np6dPnjy5TK6gSRn+veTlLTMO5fBJzMVFooqKii699NLp06eHEHr37j18+PBDeaf+888/P3/+/DFjxvTo0SOEMGvWrEr0exXLl+Kxyi9nvQ9ld8VsyvbvRVokv9xat25dq1at8vLyGjZsOHfu3EO8LM/SpUvbtGnz2muvnXfeebVq1dqxY0cIYdWqVY0bN64Mg+n0PY7c+j6EoPfAAa3v09PT8/Ly0tPTV65ceYi9Ly4u/tWvfjVkyJAOHTpUr169bdu20e+/++67JftMnDhx06ZNkg+H1PvJkycbFuCADB8+PCcnJ3ql/UNfMAwZMqRp06ZDhgyJfllyxb2ZM2dGN957773nn3++du3asTqeDuxzhHofHx/vAHK5/XsxL+X0Saxyz0v0k3UaNmyYk5NTr169g7iHzMzMSZMmde7c+bLLLhszZsyoUaOysrKOOeaY6K2zZs3q0KFDCKFmzZqff/752rVre/ToMWPGjJLL8Uq+5HOQvZcWyUfyD0inTp2mT5/+5ptvdu3a9SD+eX5+fr169Xbu3Bkdz0aNGs2bN6/0a/ZFRUX169ePHsZPSkoqLCx85ZVXunXrFsND6sA+R6j3APtv3bp106dPb9iw4cH1PoRQo0aNlJSU6HZKSsrUqVP3OEcvPj5+wIAB0e3i4uJnn302tnsfDu5NeqD3wGE1bty4EMJdd9110PdQtWrVnJycKVOmbNq0qVevXrVq1fr+Pvfee2+rVq3Wr1+fnp7evHnzmB9VB/Y5cr13ALnc/r2Yl3L6JFaJ5yUlJSUvLy8/P/9QrrLHHmLzwP5JDRrofTlc3+tK+WReyuekVPJ5SU1NHTlypN6XLQddOUK9B9h/06ZNMwhW+eg9AJJf0RUX6z0Akh/TPvooDBgQXn9d7wE4TDxBH23//GcYPTrk5IQQwsUX6z0Akh9zcnPD6NFhwYIK94PrPYDks39WrQp/+UtITAw/+1lYty6sWqX3AEh+LEpKCoMHh2rVQgjh1FPDHXfoPQCSH4tKfzJj3bp6D8AR4Iz9oy0uTu8BkHz0HgDJR+8BqOTJ3+1jQspx74sr2kUGY1tBQUFRUZFxKFeKior8mSD5+7Jp06aMjIw2bdokJiau+Prrut27X/jrX2fOmFHo6azc9P7tt99OS0t75plnjO1R98Ybb1x11VUNGjRITExMSEho2rRp//79P/74YyNzFC1atKhfv36NGzeuXr36Mccck5qa2qdPn+zsbCOD5P8fr7/++sknnzx06NBWrVr94x//aFqv3mv33x+JRPoMG3berbeu/PprM310ez9z5swOHTp07Nhx9uzZxvboysvLu+iiiy677LJx48Z9/fXXkUhk9+7dK1eu/Mtf/nLWWWfde++9BQUFRukI27Zt2+DBg88666wxY8asWbMmEokUFBQsWrQoMzOzdevWt912mw84pkzEwiuyr776ao8ePSKRyF133TVs2LAQQpUqVdJatpzxyCNd7rxzxkcfnXPTTfOeeurEhg3N95HvfVZW1tChQ99++22jWh6sWrUqLS3tyy+/3OutBQUF9913X3Z29quvvmqsjpiCgoIuXbpkZWWdeuqpF198cbNmzVavXj1nzpwPPvgghLB79+4nn3zy5JNP/s1vfmOsqOyr/C+++KJ///6RSOSMM87IyMj4P/+dqVp19ODBCdWqrd206Yr/+q8du3aZ7yPZ+88//7xv374vvfRSly5dTj31VAN71EUikWuvvfbLL79MT0+fOnXqihUr1q1b98477wwfPvz4448v2W3ixImjRo0yXEfMLbfcsmDBgpdeeumTTz55+umn77zzzscee2z+/Pkvvvhi9erVo/sMGTLka0crkfzrr79+y5YtIYQ//OEPVars+XCa1K9/dadOIYQFS5Y8OmGC+T6S6/uaNWuOHj36f/7nf373u989/fTTxvaoe/LJJ2fMmDFs2LBp06Z16tSpSZMmycnJF1544e9///uPP/64Q4cOJXsOHDhw8+bNRuwIeP/998ePH//WW29dffXVezyD9evX75577oluFxYW/uMf/zBcVOrkf/TRRzNnzgwhJCQkdO/efa/79LrwwujGwy+/vDk/35Qfmd6HEOrXr1+yRklJSTG8R9fu3bv/9Kc/9ezZ86677vr+rY0bN3755Zdrf3tdyPz8/DfffNOgHQH//d///cQTT7Rr126vt/7mN7+pWrVqdNt5fFT25P/5z3+OblxwwQXHHXfcXve58Kc/TaxWLYSwedu2MVOnmvIj0/s9f8+quALEUfbuu++uW7fuscce+6EdGjZsePfdd5d8uWjRIoN2uBUWFqakpPTr1++HdqhRo0bJi2J16tQxYlTe5O/atWvCt8fqW7du/UO7Va9WLbVZs+j232fNMuVHvveUB1OnTu3fv3+jRo32sU9aWlrJdr5DYodftWrVRo4cue99tm7dGkKIi4tr3769EeMQVeDn9Hnz5u3cuTO63bJly33s2ap58w8++yyE8F5OzsatW+uUOlMJva8kevbsue/ehxBSU1Pj4uKi7wc78cQTDdpRl5eXt3r16hBCr169/u3f/s2AUHlX+bNKLdmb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">
+<figcaption>
+Hình 1. Diện tích có dấu của hàm số y = x - 1 trên đoạn từ 0 đến 3
+</figcaption>
+</figure>
+<p>Trong Hình 1, phần đồ thị dưới trục hoành trên <span
+class="math inline">[0;1]</span> đóng góp <span
+class="math inline">-\dfrac{1}{2}</span>, phần trên trục hoành trên
+<span class="math inline">[1;3]</span> đóng góp <span
+class="math inline">2</span>. Do đó <span
+class="math inline">\int_0^3(x-1)\,\mathrm{d}x=2-\dfrac{1}{2}=\dfrac{3}{2}</span>,
+trong khi tổng diện tích hình học bằng <span
+class="math inline">\dfrac{5}{2}</span>.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Diện tích dưới đường cong và bài toán ngược đạo hàm</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Định nghĩa, ý nghĩa hình học; 2B. Các tính chất</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tính tích phân đơn giản, dùng tính chất suy ra tích phân chưa
+biết</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Diện tích có dấu, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn bảng nguyên hàm, dự đoán tích phân trực tiếp</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Tính trực tiếp; 2B. Đổi biến số và đổi cận</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tích phân trực tiếp và đổi biến</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Bắt lỗi quên đổi cận, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Tích của đa thức với hàm mũ, lượng giác, lôgarit</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Tích phân từng phần; 2B. Độ dịch chuyển và quãng đường</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Luyện tập tổng hợp ba phương pháp</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Lượng thay đổi tích lũy, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3 id="tiết-1-period-1-định-nghĩa-ý-nghĩa-hình-học-và-tính-chất">TIẾT 1
+(Period 1): Định nghĩa, ý nghĩa hình học và tính chất</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nối bài toán diện tích dưới đồ thị
+với nguyên hàm đã học ở Bài 11.</p>
+<p><strong>b) Nội dung:</strong> Diện tích hình phẳng giới hạn bởi đồ
+thị <span class="math inline">y=2x</span>, trục hoành và hai đường thẳng
+<span class="math inline">x=0</span>, <span
+class="math inline">x=2</span> là tam giác có diện tích <span
+class="math inline">4</span>. Hỏi diện tích này liên hệ thế nào với
+nguyên hàm <span class="math inline">F(x)=x^2</span> của <span
+class="math inline">2x</span>: tính <span
+class="math inline">F(2)-F(0)</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính được diện tích tam giác
+<span class="math inline">\dfrac{1}{2}\cdot2\cdot4=4</span> và <span
+class="math inline">F(2)-F(0)=4-0=4</span>, nhận xét hai kết quả bằng
+nhau.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu đồ
+thị <span class="math inline">y=2x</span> trên <span
+class="math inline">[0;2]</span>, nói tiếng Việt kèm lệnh tiếng Anh:
+“Find the area under the graph from <span class="math inline">0</span>
+to <span class="math inline">2</span>.” <em>ICQs:</em> “Which shape is
+under the graph?” (HS trả lời: hình tam giác.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, tính diện tích tam giác và <span
+class="math inline">F(2)-F(0)</span> với <span
+class="math inline">F(x)=x^2</span>; GV gợi ý: “Compare the two
+answers.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo; lớp nhận xét sự bằng nhau không phải ngẫu nhiên.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tích phân xác định <span class="math inline">\int_a^b
+f(x)\,\mathrm{d}x=F(b)-F(a)</span>.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> definite integral /ˈdefɪnət
+ˈɪntɪɡrəl/ — tích phân xác định; lower limit — cận dưới; upper limit —
+cận trên; integrand /ˈɪntɪɡrənd/ — hàm dưới dấu tích phân.</p>
+<p><strong>Warm-up:</strong> Area under <span
+class="math inline">y=2x</span> from <span class="math inline">0</span>
+to <span class="math inline">2</span>: triangle area <span
+class="math inline">=\dfrac{1}{2}\cdot2\cdot4=4</span>.</p>
+<p>An antiderivative is <span class="math inline">F(x)=x^2</span> and
+<span class="math inline">F(2)-F(0)=4</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu định nghĩa tích phân, tính bằng
+<span class="math inline">F(b)-F(a)</span>, giải thích diện tích có dấu
+và vận dụng các tính chất cơ bản.</p>
+<p><strong>b) Nội dung:</strong> 2A. Định nghĩa với <span
+class="math inline">f</span> liên tục trên <span
+class="math inline">[a;b]</span>, kí hiệu <span
+class="math inline">\left.F(x)\right\rvert_a^b=F(b)-F(a)</span>, không
+cộng <span class="math inline">C</span> vì hằng số triệt tiêu, kết quả
+không phụ thuộc tên biến. Ý nghĩa hình học qua Hình 1: <span
+class="math inline">\int_0^3(x-1)\,\mathrm{d}x=\dfrac{3}{2}</span>. Ví
+dụ <span class="math inline">\int_0^2(3x^2-2x+1)\,\mathrm{d}x=6</span>.
+2B. Tính chất: <span class="math inline">\int_a^a
+f(x)\,\mathrm{d}x=0</span>; đổi cận đổi dấu; tính tuyến tính với tổng,
+hiệu, hằng số nhân; chèn cận; <span class="math inline">a&lt;b</span> và
+<span class="math inline">f(x)\ge0</span> trên <span
+class="math inline">[a;b]</span> thì tích phân không âm.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa và năm tính chất song
+ngữ; tính đúng hai ví dụ 2A và giải thích vì sao tích phân trong Hình 1
+nhỏ hơn tổng diện tích hình học.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+định nghĩa 2A, đọc định nghĩa tiếng Anh; giao nhiệm vụ cặp tính <span
+class="math inline">\int_0^2(3x^2-2x+1)\,\mathrm{d}x</span>. Lệnh: “Find
+an antiderivative first. Then substitute the upper limit, then the lower
+limit.” <em>ICQs:</em> “Do you add <span class="math inline">+C</span>
+in a definite integral?” (HS: không, hằng số triệt tiêu khi lấy
+hiệu.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS tính ví dụ
+2A trong 5 phút, GV dùng Hình 1 giảng diện tích có dấu. GV trình bày
+tính chất 2B trong 5 phút; HS áp dụng ngay: biết <span
+class="math inline">\int_1^3f(x)\,\mathrm{d}x=5</span> và <span
+class="math inline">\int_3^5f(x)\,\mathrm{d}x=-2</span>, tính <span
+class="math inline">\int_1^5f(x)\,\mathrm{d}x</span>, <span
+class="math inline">\int_5^1f(x)\,\mathrm{d}x</span> và <span
+class="math inline">\int_1^5[2f(x)+1]\,\mathrm{d}x</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: cộng thêm <span
+class="math inline">C</span>; thay cận dưới trước rồi trừ ngược; nhầm
+tích phân với diện tích hình học; tách tích phân của một tích thành tích
+các tích phân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+định nghĩa và tính chất; HS đọc mẫu câu “The definite integral from
+<span class="math inline">a</span> to <span class="math inline">b</span>
+is <span class="math inline">F(b)-F(a)</span>.”</p>
+</div>
+<div>
+<p><strong>Definition:</strong> if <span
+class="math inline">F&#39;(x)=f(x)</span> on <span
+class="math inline">[a;b]</span>, then</p>
+<p><span class="math display">\int_a^b
+f(x)\,\mathrm{d}x=F(b)-F(a)=\left.F(x)\right\rvert_a^b.</span></p>
+<p><strong>Signed area:</strong> <span
+class="math inline">\int_0^3(x-1)\,\mathrm{d}x=2-\dfrac{1}{2}=\dfrac{3}{2}</span>.</p>
+<p><strong>Example:</strong> <span
+class="math inline">\int_0^2(3x^2-2x+1)\,\mathrm{d}x=\left.\left(x^3-x^2+x\right)\right\rvert_0^2=6</span>.</p>
+<p><strong>Properties:</strong> <span class="math inline">\int_a^a
+f=0</span>; <span class="math inline">\int_a^b f=-\int_b^a f</span>;
+linearity for sums and constant multiples; <span
+class="math inline">\int_a^b f=\int_a^c f+\int_c^b f</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính tích phân đơn giản và suy ra
+tích phân chưa biết từ các tích phân đã cho bằng tính chất.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: <span
+class="math inline">\int_0^2(x^2+1)\,\mathrm{d}x</span> và <span
+class="math inline">\int_2^0(x^2+1)\,\mathrm{d}x</span>. Bài 2: biết
+<span class="math inline">\int_1^3f(x)\,\mathrm{d}x=5</span>, <span
+class="math inline">\int_3^5f(x)\,\mathrm{d}x=-2</span>; tính <span
+class="math inline">\int_1^5f(x)\,\mathrm{d}x</span>, <span
+class="math inline">\int_5^1f(x)\,\mathrm{d}x</span>, <span
+class="math inline">\int_1^5[2f(x)+1]\,\mathrm{d}x</span>. Bài 3: xét
+dấu <span class="math inline">\int_0^1(x-2)\,\mathrm{d}x</span> bằng đồ
+thị rồi tính kiểm chứng.</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: <span
+class="math inline">\dfrac{14}{3}</span> và <span
+class="math inline">-\dfrac{14}{3}</span>. Bài 2: <span
+class="math inline">3</span>, <span class="math inline">-3</span> và
+<span class="math inline">2\cdot3+4=10</span>. Bài 3: tích phân âm vì
+<span class="math inline">x-2&lt;0</span> trên <span
+class="math inline">[0;1]</span>, giá trị <span
+class="math inline">\left.\left(\dfrac{x^2}{2}-2x\right)\right\rvert_0^1=-\dfrac{3}{2}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh: “For Question 2, use the properties. You do not need a
+formula for <span class="math inline">f</span>.” <em>ICQs:</em> “Can you
+find <span class="math inline">\int_1^5f</span> without knowing <span
+class="math inline">f</span>?” (HS: được, bằng tính chất chèn cận.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp, một HS tính, một HS kiểm tra dấu và cận; GV quan sát, nhắc <span
+class="math inline">\int_1^5 1\,\mathrm{d}x=5-1=4</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày Bài 2 và Bài 3; lớp đối chiếu đáp án trên slide.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống:
+tính chất cho phép biến đổi tích phân mà không cần nguyên hàm cụ thể;
+dấu tích phân gắn với vị trí đồ thị so với trục hoành.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong> <span
+class="math inline">\int_0^2(x^2+1)\,\mathrm{d}x=\dfrac{14}{3}</span>;
+<span
+class="math inline">\int_2^0(x^2+1)\,\mathrm{d}x=-\dfrac{14}{3}</span>.</p>
+<p><span class="math inline">\int_1^5f=5+(-2)=3</span>; <span
+class="math inline">\int_5^1f=-3</span>; <span
+class="math inline">\int_1^5[2f(x)+1]\,\mathrm{d}x=2\cdot3+4=10</span>.</p>
+<p><span
+class="math inline">\int_0^1(x-2)\,\mathrm{d}x=-\dfrac{3}{2}</span>
+(negative: the graph is below the axis).</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS phân biệt tích phân, diện tích hình
+học trong tình huống đồ thị cắt trục hoành; hoàn thành exit ticket Tiết
+1 và nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Với <span
+class="math inline">f(x)=x-1</span> trên <span
+class="math inline">[0;3]</span> ở Hình 1: tích phân bằng <span
+class="math inline">\dfrac{3}{2}</span>, tổng diện tích hình học giữa đồ
+thị và trục hoành bằng <span class="math inline">\dfrac{5}{2}</span>.
+Hỏi đại lượng nào dùng khi cần diện tích mặt cắt, đại lượng nào xuất
+hiện khi tính lượng thay đổi có dấu? Exit ticket 3 câu ở Phụ lục 2. Bài
+về nhà: phiếu học tập câu 1–2, học 6 thuật ngữ đầu ở Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> HS kết luận diện tích mặt cắt dùng
+<span class="math inline">\dfrac{5}{2}</span> với giá trị tuyệt đối từng
+phần, lượng thay đổi có dấu dùng tích phân <span
+class="math inline">\dfrac{3}{2}</span>. Mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+Hình 1, lệnh: “Which value is the area, and which is the signed
+integral?” <em>ICQs:</em> “Can an area be negative?” (HS: diện tích hình
+học không âm.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS viết giải
+thích cá nhân tiếng Việt kèm một mẫu câu tiếng Anh; đổi vở kiểm tra
+chéo.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Hai HS đọc
+giải thích; GV nhận xét, phát exit ticket để HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 tính trực tiếp và đổi biến.</p>
+</div>
+<div>
+<p><strong>Signed area:</strong> integral <span
+class="math inline">\int_0^3(x-1)\,\mathrm{d}x=\dfrac{3}{2}</span>;
+total geometric area <span
+class="math inline">=\dfrac{1}{2}+2=\dfrac{5}{2}</span>.</p>
+<p>Use <span class="math inline">\lvert f(x)\rvert</span> and split the
+interval when you need geometric area.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–2; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-tính-trực-tiếp-và-đổi-biến-số">TIẾT 2 (Period
+2): Tính trực tiếp và đổi biến số</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn bảng nguyên hàm cơ bản và dự đoán
+các tích phân tính trực tiếp.</p>
+<p><strong>b) Nội dung:</strong> Nêu một nguyên hàm của <span
+class="math inline">\dfrac{1}{x}</span>, <span
+class="math inline">e^x</span>, <span class="math inline">\sin x</span>,
+<span class="math inline">\cos x</span>, <span
+class="math inline">\dfrac{1}{\cos^2x}</span>. Dự đoán <span
+class="math inline">\int_1^e\dfrac{1}{x}\,\mathrm{d}x</span> và <span
+class="math inline">\int_0^{\pi}\sin x\,\mathrm{d}x</span> trước khi
+tính.</p>
+<p><strong>c) Sản phẩm:</strong> HS nêu đúng <span
+class="math inline">\ln\lvert x\rvert</span>, <span
+class="math inline">e^x</span>, <span class="math inline">-\cos
+x</span>, <span class="math inline">\sin x</span>, <span
+class="math inline">\tan x</span>; dự đoán hai tích phân đều là số không
+âm vì hàm dưới dấu tích phân không âm trên đoạn lấy tích phân.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu năm
+hàm số, lệnh: “Name one antiderivative for each function.”
+<em>ICQs:</em> “Which one needs an absolute value sign?” (HS: <span
+class="math inline">\ln\lvert x\rvert</span> cho <span
+class="math inline">\dfrac{1}{x}</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, kiểm tra dấu nguyên hàm <span class="math inline">\sin x</span> và
+điều kiện đoạn lấy tích phân không chứa điểm không xác định.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo; lớp bổ sung điều kiện với <span
+class="math inline">\dfrac{1}{x}</span> và <span
+class="math inline">\dfrac{1}{\cos^2x}</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn vào
+tính tích phân trực tiếp bằng bảng nguyên hàm.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> substitution /ˌsʌbstɪˈtjuːʃn/ —
+phép đổi biến số; signed area — diện tích có dấu.</p>
+<p><strong>Quick review:</strong> antiderivatives of <span
+class="math inline">\dfrac{1}{x}</span>, <span
+class="math inline">e^x</span>, <span class="math inline">\sin x</span>,
+<span class="math inline">\cos x</span>, <span
+class="math inline">\dfrac{1}{\cos^2x}</span> are <span
+class="math inline">\ln\lvert x\rvert</span>, <span
+class="math inline">e^x</span>, <span class="math inline">-\cos
+x</span>, <span class="math inline">\sin x</span>, <span
+class="math inline">\tan x</span>.</p>
+<p>Predict the signs of <span
+class="math inline">\int_1^e\dfrac{1}{x}\,\mathrm{d}x</span> and <span
+class="math inline">\int_0^{\pi}\sin x\,\mathrm{d}x</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính tích phân trực tiếp bằng bảng
+cơ bản và vận dụng đổi biến số có đổi cận.</p>
+<p><strong>b) Nội dung:</strong> 2A. Quy trình kiểm tra hàm xác định,
+liên tục trên đoạn lấy tích phân; tách tổng, đưa hằng số ra ngoài; tìm
+một nguyên hàm; thay cận trên trừ cận dưới. Ví dụ: <span
+class="math inline">\int_1^e\dfrac{1}{x}\,\mathrm{d}x=1</span>, <span
+class="math inline">\int_0^{\pi}\sin x\,\mathrm{d}x=2</span>, <span
+class="math inline">\int_0^1e^x\,\mathrm{d}x=e-1</span>. 2B. Đặt <span
+class="math inline">u=u(x)</span>, <span
+class="math inline">\mathrm{d}u=u&#39;(x)\,\mathrm{d}x</span>, đổi cận
+<span class="math inline">u(a)</span>, <span
+class="math inline">u(b)</span>; dấu hiệu biểu thức kèm đạo hàm của nó.
+Ví dụ: <span class="math inline">\int_0^1 2xe^{x^2}\,\mathrm{d}x</span>
+đặt <span class="math inline">u=x^2</span>, cận mới <span
+class="math inline">0</span> đến <span class="math inline">1</span>, kết
+quả <span class="math inline">e-1</span>; <span
+class="math inline">\int_1^e\dfrac{\ln x}{x}\,\mathrm{d}x</span> đặt
+<span class="math inline">u=\ln x</span>, cận mới <span
+class="math inline">0</span> đến <span class="math inline">1</span>, kết
+quả <span class="math inline">\dfrac{1}{2}</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS tính đúng ba ví dụ 2A và hai ví dụ
+2B, trình bày đủ bước đặt biến, đổi cận, tính tích phân theo biến
+mới.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+quy trình 2A, giao ba ví dụ trực tiếp. Lệnh: “Check the domain first.
+Then find an antiderivative.” <em>ICQs:</em> “Why must <span
+class="math inline">[1;e]</span> not contain <span
+class="math inline">0</span> for <span
+class="math inline">\dfrac{1}{x}</span>?” (HS: hàm số không xác định tại
+<span class="math inline">0</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS tính 2A
+trong 4 phút. GV giảng 2B trong 6 phút: nhận diện <span
+class="math inline">2x</span> là đạo hàm của <span
+class="math inline">x^2</span>, <span
+class="math inline">\dfrac{1}{x}</span> là đạo hàm của <span
+class="math inline">\ln x</span>; HS làm hai ví dụ đổi biến theo cặp,
+ghi rõ bảng đổi cận <span class="math inline">x</span> và <span
+class="math inline">u</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: quên đổi cận khi đã
+đổi biến; giữ cận cũ cho biến mới; bỏ dấu giá trị tuyệt đối trong <span
+class="math inline">\ln\lvert x\rvert</span>; lấy tích phân qua điểm
+không xác định.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+dấu hiệu đổi biến và quy tắc đổi cận; HS đọc mẫu câu “Change the limits
+when you substitute.”</p>
+</div>
+<div>
+<p><strong>Direct evaluation:</strong> <span
+class="math inline">\int_1^e\dfrac{1}{x}\,\mathrm{d}x=\left.\ln
+x\right\rvert_1^e=1</span>; <span class="math inline">\int_0^{\pi}\sin
+x\,\mathrm{d}x=\left.(-\cos x)\right\rvert_0^{\pi}=2</span>; <span
+class="math inline">\int_0^1e^x\,\mathrm{d}x=e-1</span>.</p>
+<p><strong>Substitution:</strong> <span class="math inline">\int_a^b
+f(u(x))u&#39;(x)\,\mathrm{d}x=\int_{u(a)}^{u(b)}f(u)\,\mathrm{d}u</span>.</p>
+<p><span class="math inline">\int_0^1 2xe^{x^2}\,\mathrm{d}x</span>: let
+<span class="math inline">u=x^2</span>, limits <span
+class="math inline">0\to1</span>, integral <span
+class="math inline">=\int_0^1e^u\,\mathrm{d}u=e-1</span>.</p>
+<p><span class="math inline">\int_1^e\dfrac{\ln
+x}{x}\,\mathrm{d}x</span>: let <span class="math inline">u=\ln x</span>,
+limits <span class="math inline">0\to1</span>, integral <span
+class="math inline">=\int_0^1u\,\mathrm{d}u=\dfrac{1}{2}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tính trực tiếp và đổi biến, tự
+nhận diện phương pháp trước khi tính.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: <span
+class="math inline">\int_0^{\frac{\pi}{2}}\cos x\,\mathrm{d}x</span>.
+Bài 2: <span class="math inline">\int_0^1x(x^2+1)^3\,\mathrm{d}x</span>.
+Bài 3: <span
+class="math inline">\int_0^1\dfrac{2x}{x^2+1}\,\mathrm{d}x</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: <span
+class="math inline">1</span>. Bài 2: đặt <span
+class="math inline">u=x^2+1</span>, cận <span
+class="math inline">1</span> đến <span class="math inline">2</span>, kết
+quả <span
+class="math inline">\dfrac{1}{2}\int_1^2u^3\,\mathrm{d}u=\dfrac{15}{8}</span>.
+Bài 3: đặt <span class="math inline">u=x^2+1</span>, kết quả <span
+class="math inline">\int_1^2\dfrac{1}{u}\,\mathrm{d}u=\ln2</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh: “Name the method first: direct or substitution?”
+<em>ICQs:</em> “In Question 2, what is the derivative of <span
+class="math inline">x^2+1</span>?” (HS: <span
+class="math inline">2x</span>, nên thừa số <span
+class="math inline">x</span> còn thiếu hệ số <span
+class="math inline">\dfrac{1}{2}</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp, ghi bảng đổi cận; GV quan sát, nhắc hệ số <span
+class="math inline">\dfrac{1}{2}</span> ở Bài 2 và cận mới <span
+class="math inline">1</span> đến <span class="math inline">2</span> ở
+Bài 2, Bài 3.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày Bài 2 và Bài 3; lớp đối chiếu đáp án trên slide.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+dấu hiệu đổi biến: biểu thức trong kèm đạo hàm của nó, có thể sai khác
+một hằng số nhân.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong> <span
+class="math inline">\int_0^{\frac{\pi}{2}}\cos
+x\,\mathrm{d}x=1</span>.</p>
+<p><span class="math inline">\int_0^1x(x^2+1)^3\,\mathrm{d}x</span>: let
+<span class="math inline">u=x^2+1</span>, limits <span
+class="math inline">1\to2</span>, integral <span
+class="math inline">=\dfrac{1}{2}\int_1^2u^3\,\mathrm{d}u=\dfrac{15}{8}</span>.</p>
+<p><span
+class="math inline">\int_0^1\dfrac{2x}{x^2+1}\,\mathrm{d}x</span>: let
+<span class="math inline">u=x^2+1</span>, integral <span
+class="math inline">=\int_1^2\dfrac{1}{u}\,\mathrm{d}u=\ln2</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS phát hiện lỗi quên đổi cận trong bài
+làm mẫu; hoàn thành exit ticket Tiết 2 và nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Bài làm sai: <span
+class="math inline">\int_0^1
+2xe^{x^2}\,\mathrm{d}x=\int_0^1e^u\,\mathrm{d}u</span> nhưng HS viết cận
+theo <span class="math inline">u</span> là <span
+class="math inline">0</span> đến <span class="math inline">1</span> do
+trùng hợp, rồi áp dụng máy móc cho <span class="math inline">\int_1^2
+2xe^{x^2}\,\mathrm{d}x=\int_1^2e^u\,\mathrm{d}u=e^2-e</span>. Hỏi lỗi ở
+đâu, kết quả đúng là gì? Exit ticket 3 câu ở Phụ lục 2. Bài về nhà:
+phiếu học tập câu 3–4, học tính chất và dấu hiệu đổi biến.</p>
+<p><strong>c) Sản phẩm:</strong> HS chỉ ra khi <span
+class="math inline">x=1</span> thì <span class="math inline">u=1</span>,
+khi <span class="math inline">x=2</span> thì <span
+class="math inline">u=4</span> nên <span class="math inline">\int_1^2
+2xe^{x^2}\,\mathrm{d}x=\int_1^4e^u\,\mathrm{d}u=e^4-e</span>. Mỗi HS nộp
+exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu bài
+làm sai, lệnh: “Find the mistake. What are the new limits?”
+<em>ICQs:</em> “When <span class="math inline">x=2</span>, what is <span
+class="math inline">u=x^2</span>?” (HS: <span
+class="math inline">u=4</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, sửa bài và viết bảng đổi cận; GV gợi ý kiểm tra bằng nguyên hàm
+<span class="math inline">e^{x^2}</span> thay cận trực tiếp.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Hai cặp báo
+cáo; GV chốt hai cách làm đúng: đổi cả cận theo biến mới, hoặc quay về
+biến <span class="math inline">x</span> trước khi thay cận. GV phát exit
+ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 3 học tích phân từng phần.</p>
+</div>
+<div>
+<p><strong>Find the mistake:</strong> <span class="math inline">\int_1^2
+2xe^{x^2}\,\mathrm{d}x</span> with <span
+class="math inline">u=x^2</span> has new limits <span
+class="math inline">1\to4</span>, not <span
+class="math inline">1\to2</span>.</p>
+<p><span class="math display">\int_1^2
+2xe^{x^2}\,\mathrm{d}x=\int_1^4e^u\,\mathrm{d}u=e^4-e.</span></p>
+<p><strong>Homework:</strong> Worksheet Questions 3–4; learn the
+properties and substitution signs.</p>
+</div>
+</div>
+<h3 id="tiết-3-period-3-tích-phân-từng-phần-và-ứng-dụng">TIẾT 3 (Period
+3): Tích phân từng phần và ứng dụng</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-2">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra tích phân của tích đa thức
+với hàm mũ, lượng giác, lôgarit không xử lí được bằng tách tổng hay đổi
+biến đơn giản.</p>
+<p><strong>b) Nội dung:</strong> Xét <span
+class="math inline">\int_0^1xe^x\,\mathrm{d}x</span>, <span
+class="math inline">\int_1^e\ln x\,\mathrm{d}x</span>, <span
+class="math inline">\int_0^{\pi}x\sin x\,\mathrm{d}x</span>. Hỏi vì sao
+không tách thành tích hai tích phân, phần nào đơn giản đi khi lấy đạo
+hàm?</p>
+<p><strong>c) Sản phẩm:</strong> HS nêu được <span
+class="math inline">\int f(x)g(x)\,\mathrm{d}x</span> nói chung khác
+tích hai tích phân; <span class="math inline">x</span> lấy đạo hàm thành
+<span class="math inline">1</span>, <span class="math inline">\ln
+x</span> lấy đạo hàm thành <span class="math inline">\dfrac{1}{x}</span>
+nên chọn làm <span class="math inline">u</span> trong từng phần.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu ba
+tích phân, lệnh: “Which part becomes simpler when you differentiate it?”
+<em>ICQs:</em> “Can you split a product into a product of integrals?”
+(HS: không, chỉ tách được tổng, hiệu và hằng số nhân.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, thử chọn <span class="math inline">u</span> cho từng tích phân; GV
+gợi ý: “Differentiate <span class="math inline">x</span> and <span
+class="math inline">\ln x</span>.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp báo
+cáo cách chọn <span class="math inline">u</span>; lớp bổ sung phần còn
+lại phải tìm được nguyên hàm dễ dàng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+công thức tích phân từng phần.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> integration by parts — tích phân
+từng phần; displacement /dɪsˈpleɪsmənt/ — độ dịch chuyển; distance
+/ˈdɪstəns/ — quãng đường.</p>
+<p><strong>Warm-up:</strong> <span
+class="math inline">\int_0^1xe^x\,\mathrm{d}x</span>, <span
+class="math inline">\int_1^e\ln x\,\mathrm{d}x</span>, <span
+class="math inline">\int_0^{\pi}x\sin x\,\mathrm{d}x</span>.</p>
+<p>Which part becomes simpler after differentiation?</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-2">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng tích phân từng phần và phân
+biệt độ dịch chuyển với quãng đường trong bài toán chuyển động.</p>
+<p><strong>b) Nội dung:</strong> 2A. Công thức <span
+class="math inline">\int_a^b
+u\,\mathrm{d}v=\left.uv\right\rvert_a^b-\int_a^b v\,\mathrm{d}u</span>;
+nguyên tắc chọn <span class="math inline">u</span> đơn giản đi khi lấy
+đạo hàm, thường là <span class="math inline">\ln x</span> hoặc đa thức.
+Ví dụ: <span class="math inline">\int_0^1xe^x\,\mathrm{d}x=1</span> với
+<span class="math inline">u=x</span>, <span
+class="math inline">\mathrm{d}v=e^x\,\mathrm{d}x</span>; <span
+class="math inline">\int_1^e\ln x\,\mathrm{d}x=1</span> với <span
+class="math inline">u=\ln x</span>, <span
+class="math inline">\mathrm{d}v=\mathrm{d}x</span>. 2B. Độ dịch chuyển
+<span class="math inline">\int_a^b v(t)\,\mathrm{d}t</span>, quãng đường
+<span class="math inline">\int_a^b\lvert v(t)\rvert\,\mathrm{d}t</span>;
+ví dụ <span class="math inline">v(t)=t-1</span> trên <span
+class="math inline">[0;3]</span> cho độ dịch chuyển <span
+class="math inline">\dfrac{3}{2}</span> và quãng đường <span
+class="math inline">\dfrac{1}{2}+2=\dfrac{5}{2}</span>; tổng quát lượng
+thay đổi của đại lượng bằng tích phân tốc độ thay đổi của nó.</p>
+<p><strong>c) Sản phẩm:</strong> HS trình bày đủ bước chọn <span
+class="math inline">u</span>, <span
+class="math inline">\mathrm{d}v</span>, tính <span
+class="math inline">\mathrm{d}u</span>, <span
+class="math inline">v</span> và thay cận cho hai ví dụ 2A; tính đúng độ
+dịch chuyển, quãng đường và giải thích dấu của vận tốc trong ví dụ
+2B.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+công thức 2A, giao ví dụ <span
+class="math inline">\int_0^1xe^x\,\mathrm{d}x</span>. Lệnh: “Choose
+<span class="math inline">u</span> so that <span
+class="math inline">\mathrm{d}u</span> is simpler.” <em>ICQs:</em> “Do
+you choose <span class="math inline">u=x</span> or <span
+class="math inline">u=e^x</span>?” (HS: <span
+class="math inline">u=x</span> vì đạo hàm thành <span
+class="math inline">1</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm hai ví
+dụ 2A trong 5 phút, GV chốt cách đặt <span class="math inline">u=\ln
+x</span>, <span class="math inline">\mathrm{d}v=\mathrm{d}x</span> cho
+tích phân chứa lôgarit. GV giảng 2B trong 5 phút bằng đồ thị vận tốc
+<span class="math inline">v(t)=t-1</span> cắt trục hoành tại <span
+class="math inline">t=1</span>; HS tính độ dịch chuyển và quãng đường
+theo cặp, chia khoảng theo dấu của <span
+class="math inline">v(t)</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: chọn <span
+class="math inline">u</span> làm tích phân mới phức tạp hơn; quên số
+hạng <span class="math inline">\left.uv\right\rvert_a^b</span>; nhầm độ
+dịch chuyển với quãng đường khi vận tốc đổi dấu.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+công thức từng phần và hai công thức chuyển động; HS đọc mẫu câu
+“Displacement can be negative, but distance cannot.”</p>
+</div>
+<div>
+<p><strong>Integration by parts:</strong> <span
+class="math inline">\int_a^b
+u\,\mathrm{d}v=\left.uv\right\rvert_a^b-\int_a^b
+v\,\mathrm{d}u</span>.</p>
+<p><span
+class="math inline">\int_0^1xe^x\,\mathrm{d}x=\left.xe^x\right\rvert_0^1-\int_0^1e^x\,\mathrm{d}x=e-(e-1)=1</span>.</p>
+<p><span class="math inline">\int_1^e\ln x\,\mathrm{d}x=\left.x\ln
+x\right\rvert_1^e-\int_1^e1\,\mathrm{d}x=e-(e-1)=1</span>.</p>
+<p><strong>Motion:</strong> displacement <span
+class="math inline">=\int_a^b v(t)\,\mathrm{d}t</span>; distance <span
+class="math inline">=\int_a^b\lvert v(t)\rvert\,\mathrm{d}t</span>.</p>
+<p><span class="math inline">v(t)=t-1</span> on <span
+class="math inline">[0;3]</span>: displacement <span
+class="math inline">=\dfrac{3}{2}</span>; distance <span
+class="math inline">=\dfrac{1}{2}+2=\dfrac{5}{2}</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-2">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tập tổng hợp, tự chọn phương
+pháp trực tiếp, đổi biến hay từng phần cho từng tích phân.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: <span
+class="math inline">\int_0^{\pi}x\sin x\,\mathrm{d}x</span>. Bài 2:
+<span class="math inline">\int_1^e\dfrac{\ln x}{x}\,\mathrm{d}x</span>.
+Bài 3: <span class="math inline">\int_0^2(3x^2-2x+1)\,\mathrm{d}x</span>
+và nêu phương pháp đã dùng cho từng bài.</p>
+<p><strong>c) Sản phẩm:</strong> Bài 1: từng phần với <span
+class="math inline">u=x</span>, <span
+class="math inline">\mathrm{d}v=\sin x\,\mathrm{d}x</span>, kết quả
+<span class="math inline">\pi</span>. Bài 2: đổi biến <span
+class="math inline">u=\ln x</span>, kết quả <span
+class="math inline">\dfrac{1}{2}</span>. Bài 3: trực tiếp, kết quả <span
+class="math inline">6</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh: “Choose the method first: direct, substitution or by parts?”
+<em>ICQs:</em> “Which question is a product with a polynomial?” (HS: Bài
+1, dùng từng phần.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp, ghi tên phương pháp cạnh mỗi bài; GV quan sát, nhắc nguyên hàm của
+<span class="math inline">\sin x</span> là <span
+class="math inline">-\cos x</span> nên dấu trong từng phần cần cẩn
+thận.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày Bài 1 và cách phân biệt Bài 1 với Bài 2; lớp đối chiếu đáp án trên
+slide.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+cây quyết định: tổng hàm cơ bản thì trực tiếp; biểu thức kèm đạo hàm của
+nó thì đổi biến; tích đa thức, lôgarit với hàm mũ, lượng giác thì từng
+phần.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong> <span
+class="math inline">\int_0^{\pi}x\sin x\,\mathrm{d}x=\left.(-x\cos
+x)\right\rvert_0^{\pi}+\int_0^{\pi}\cos x\,\mathrm{d}x=\pi</span> (by
+parts).</p>
+<p><span class="math inline">\int_1^e\dfrac{\ln
+x}{x}\,\mathrm{d}x=\dfrac{1}{2}</span> (substitution <span
+class="math inline">u=\ln x</span>).</p>
+<p><span class="math inline">\int_0^2(3x^2-2x+1)\,\mathrm{d}x=6</span>
+(direct).</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-2">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng tích phân vào lượng thay
+đổi tích lũy; hoàn thành exit ticket Tiết 3; nhận bài về nhà và chuẩn bị
+bài ứng dụng hình học tiếp theo.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: nước chảy vào bể với lưu
+lượng <span class="math inline">r(t)=4t+2</span> lít trên phút. Tính
+lượng nước chảy thêm từ phút <span class="math inline">0</span> đến phút
+<span class="math inline">3</span> bằng tích phân, so sánh với <span
+class="math inline">V(3)-V(0)</span> ở Bài 11 khi <span
+class="math inline">V(t)=2t^2+2t+10</span>. Exit ticket 3 câu ở Phụ lục
+2. Bài về nhà: phiếu học tập câu 5–6, học toàn bộ thuật ngữ Phụ lục 1,
+đọc trước bài ứng dụng tích phân tính diện tích và thể tích.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính được <span
+class="math inline">\int_0^3(4t+2)\,\mathrm{d}t=\left.(2t^2+2t)\right\rvert_0^3=24</span>
+lít và nhận xét bằng <span class="math inline">V(3)-V(0)=34-10=24</span>
+lít. Mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “The accumulated change is the integral of the rate.”
+<em>ICQs:</em> “Which function do you integrate, <span
+class="math inline">V(t)</span> or <span
+class="math inline">r(t)</span>?” (HS: lưu lượng <span
+class="math inline">r(t)</span> từ <span class="math inline">0</span>
+đến <span class="math inline">3</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, tính tích phân và đối chiếu hiệu <span
+class="math inline">V(3)-V(0)</span>; GV hỗ trợ cụm “accumulated
+change”.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt mối liên hệ nguyên hàm, tích phân, lượng thay đổi. GV phát
+exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết ba tiết: định nghĩa và tính chất, đổi
+biến, từng phần và ứng dụng.</p>
+</div>
+<div>
+<p><strong>Accumulated change:</strong> <span
+class="math inline">\int_0^3(4t+2)\,\mathrm{d}t=\left.(2t^2+2t)\right\rvert_0^3=24</span>
+litres.</p>
+<p>This equals <span class="math inline">V(3)-V(0)=34-10=24</span>
+litres.</p>
+<p><strong>Homework:</strong> Worksheet Questions 5–6; learn all terms
+in Appendix 1; read the next lesson on applications in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>definite integral</td>
+<td>/ˈdefɪnət ˈɪntɪɡrəl/</td>
+<td>tích phân xác định</td>
+<td><span
+class="math inline">\int_0^2(3x^2-2x+1)\,\mathrm{d}x=6</span>.</td>
+</tr>
+<tr>
+<td>lower limit</td>
+<td>/ˈləʊə(r) ˈlɪmɪt/</td>
+<td>cận dưới</td>
+<td>The lower limit is <span class="math inline">0</span>.</td>
+</tr>
+<tr>
+<td>upper limit</td>
+<td>/ˈʌpə(r) ˈlɪmɪt/</td>
+<td>cận trên</td>
+<td>The upper limit is <span class="math inline">2</span>.</td>
+</tr>
+<tr>
+<td>integrand</td>
+<td>/ˈɪntɪɡrənd/</td>
+<td>hàm dưới dấu tích phân</td>
+<td>The integrand is <span class="math inline">3x^2-2x+1</span>.</td>
+</tr>
+<tr>
+<td>signed area</td>
+<td>/saɪnd ˈeəriə/</td>
+<td>diện tích có dấu</td>
+<td>The signed area is <span
+class="math inline">\dfrac{3}{2}</span>.</td>
+</tr>
+<tr>
+<td>substitution</td>
+<td>/ˌsʌbstɪˈtjuːʃn/</td>
+<td>phép đổi biến số</td>
+<td>Let <span class="math inline">u=x^2</span> in the substitution.</td>
+</tr>
+<tr>
+<td>integration by parts</td>
+<td>/ˌɪntɪˈɡreɪʃn baɪ pɑːts/</td>
+<td>tích phân từng phần</td>
+<td>Use integration by parts for <span
+class="math inline">xe^x</span>.</td>
+</tr>
+<tr>
+<td>displacement</td>
+<td>/dɪsˈpleɪsmənt/</td>
+<td>độ dịch chuyển</td>
+<td>The displacement is <span
+class="math inline">\dfrac{3}{2}</span>.</td>
+</tr>
+<tr>
+<td>distance</td>
+<td>/ˈdɪstəns/</td>
+<td>quãng đường</td>
+<td>The distance is <span class="math inline">\dfrac{5}{2}</span>.</td>
+</tr>
+<tr>
+<td>accumulated change</td>
+<td>/əˈkjuːmjəleɪtɪd tʃeɪndʒ/</td>
+<td>lượng thay đổi tích lũy</td>
+<td>The accumulated change is <span class="math inline">24</span>
+litres.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Find an antiderivative first.” (Tìm một nguyên hàm trước.); “Substitute
+the upper limit, then the lower limit.” (Thay cận trên, rồi cận dưới.);
+“Change the limits when you substitute.” (Đổi cận khi đổi biến.);
+“Choose <span class="math inline">u</span> so that <span
+class="math inline">\mathrm{d}u</span> is simpler.” (Chọn <span
+class="math inline">u</span> để <span
+class="math inline">\mathrm{d}u</span> đơn giản hơn.); “Which method:
+direct, substitution or by parts?” (Phương pháp nào: trực tiếp, đổi biến
+hay từng phần?); “Hand in your exit ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 12. Tích phân (Worksheet — Lesson 12.
+Definite Integrals).</strong> Họ tên HS: ………… Lớp: ………… <em>Hướng dẫn:
+đề bài bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc. (Instructions:
+questions in English, Vietnamese hints in brackets.)</em></p>
+<p><strong>Question 1.</strong> Calculate <span
+class="math inline">\int_0^2(3x^2-2x+1)\,\mathrm{d}x</span> and <span
+class="math inline">\int_0^3(x-1)\,\mathrm{d}x</span>. Explain the sign
+of the second integral using signed area. <em>(Tính hai tích phân; giải
+thích dấu của tích phân thứ hai bằng diện tích có dấu.)</em></p>
+<p><strong>Question 2.</strong> Given <span
+class="math inline">\int_1^3f(x)\,\mathrm{d}x=5</span> and <span
+class="math inline">\int_3^5f(x)\,\mathrm{d}x=-2</span>, find <span
+class="math inline">\int_1^5f(x)\,\mathrm{d}x</span>, <span
+class="math inline">\int_5^1f(x)\,\mathrm{d}x</span> and <span
+class="math inline">\int_1^5[2f(x)+1]\,\mathrm{d}x</span>. <em>(Dùng
+tính chất tích phân để tìm ba tích phân.)</em></p>
+<p><strong>Question 3.</strong> Calculate <span
+class="math inline">\int_1^e\dfrac{1}{x}\,\mathrm{d}x</span>, <span
+class="math inline">\int_0^{\pi}\sin x\,\mathrm{d}x</span> and <span
+class="math inline">\int_0^{\frac{\pi}{2}}\cos x\,\mathrm{d}x</span>.
+<em>(Tính ba tích phân trực tiếp.)</em></p>
+<p><strong>Question 4.</strong> Calculate <span
+class="math inline">\int_0^1 2xe^{x^2}\,\mathrm{d}x</span> and <span
+class="math inline">\int_0^1x(x^2+1)^3\,\mathrm{d}x</span> by
+substitution. State the new limits. <em>(Tính bằng đổi biến và nêu cận
+mới.)</em></p>
+<p><strong>Question 5.</strong> Calculate <span
+class="math inline">\int_0^1xe^x\,\mathrm{d}x</span>, <span
+class="math inline">\int_1^e\ln x\,\mathrm{d}x</span> and <span
+class="math inline">\int_0^{\pi}x\sin x\,\mathrm{d}x</span> by parts.
+<em>(Tính bằng tích phân từng phần.)</em></p>
+<p><strong>Question 6.</strong> An object moves with velocity <span
+class="math inline">v(t)=t-1</span> on <span
+class="math inline">[0;3]</span>. Find its displacement and the distance
+travelled. Write one English sentence using the words
+<em>displacement</em> and <em>distance</em>. <em>(Tìm độ dịch chuyển và
+quãng đường; viết một câu tiếng Anh dùng hai thuật ngữ đã cho.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Nếu <span class="math inline">F</span> là một nguyên
+hàm của <span class="math inline">f</span> trên <span
+class="math inline">[a;b]</span> thì <span class="math inline">\int_a^b
+f(x)\,\mathrm{d}x</span> bằng: A. <span
+class="math inline">F(a)-F(b)</span> B. <span
+class="math inline">F(b)-F(a)</span> C. <span
+class="math inline">F(b)+F(a)</span> D. <span
+class="math inline">F&#39;(b)-F&#39;(a)</span>. 2. <span
+class="math inline">\int_2^2 f(x)\,\mathrm{d}x</span> bằng bao nhiêu?
+Đổi cận của một tích phân thì dấu thay đổi thế nào? 3. Complete the
+sentence: “If the graph is below the axis, the integral is ………… .”
+<em>(Điền từ tiếng Anh còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. <span
+class="math inline">\int_1^e\dfrac{1}{x}\,\mathrm{d}x</span> bằng: A.
+<span class="math inline">0</span> B. <span class="math inline">1</span>
+C. <span class="math inline">e</span> D. <span
+class="math inline">\dfrac{1}{e}</span>. 2. Đặt <span
+class="math inline">u=x^2</span> trong <span
+class="math inline">\int_1^2 2xe^{x^2}\,\mathrm{d}x</span> thì cận mới
+là: A. <span class="math inline">1</span> đến <span
+class="math inline">2</span> B. <span class="math inline">0</span> đến
+<span class="math inline">4</span> C. <span class="math inline">1</span>
+đến <span class="math inline">4</span> D. <span
+class="math inline">2</span> đến <span class="math inline">4</span>. 3.
+Write one English sentence: “Change the ………… when you substitute.”
+<em>(Hoàn thành câu tiếng Anh.)</em></p>
+<p><strong>Exit ticket — Tiết 3 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Trong <span
+class="math inline">\int_0^1xe^x\,\mathrm{d}x</span> bằng từng phần,
+chọn <span class="math inline">u</span> và <span
+class="math inline">\mathrm{d}v</span> thế nào? 2. Vận tốc đổi dấu trên
+đoạn đang xét thì độ dịch chuyển và quãng đường có bằng nhau không? Vì
+sao? 3. Complete the sentence: “Displacement can be negative, but …………
+cannot.” <em>(Điền từ tiếng Anh còn thiếu.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: <span
+class="math inline">\int_0^2(3x^2-2x+1)\,\mathrm{d}x=6</span>; <span
+class="math inline">\int_0^3(x-1)\,\mathrm{d}x=\dfrac{3}{2}</span>, gồm
+đóng góp <span class="math inline">-\dfrac{1}{2}</span> từ phần đồ thị
+dưới trục hoành và <span class="math inline">2</span> từ phần trên trục
+hoành. - Question 2: <span
+class="math inline">\int_1^5f(x)\,\mathrm{d}x=3</span>; <span
+class="math inline">\int_5^1f(x)\,\mathrm{d}x=-3</span>; <span
+class="math inline">\int_1^5[2f(x)+1]\,\mathrm{d}x=10</span>. - Question
+3: <span class="math inline">1</span>; <span
+class="math inline">2</span>; <span class="math inline">1</span>. -
+Question 4: <span class="math inline">\int_0^1
+2xe^{x^2}\,\mathrm{d}x=e-1</span> với <span
+class="math inline">u=x^2</span>, cận mới <span
+class="math inline">0</span> đến <span class="math inline">1</span>;
+<span
+class="math inline">\int_0^1x(x^2+1)^3\,\mathrm{d}x=\dfrac{15}{8}</span>
+với <span class="math inline">u=x^2+1</span>, cận mới <span
+class="math inline">1</span> đến <span class="math inline">2</span>. -
+Question 5: <span class="math inline">1</span>; <span
+class="math inline">1</span>; <span class="math inline">\pi</span>. -
+Question 6: Độ dịch chuyển <span
+class="math inline">\dfrac{3}{2}</span>, quãng đường <span
+class="math inline">\dfrac{5}{2}</span> (đơn vị độ dài tương ứng). Câu
+mẫu: “The displacement is <span class="math inline">\dfrac{3}{2}</span>,
+but the distance travelled is <span
+class="math inline">\dfrac{5}{2}</span> because the velocity changes
+sign.”</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2: bằng <span
+class="math inline">0</span>, đổi cận thì đổi dấu; 3: negative. Tiết 2:
+1-B; 2-C; 3: limits. Tiết 3: 1: <span class="math inline">u=x</span>,
+<span class="math inline">\mathrm{d}v=e^x\,\mathrm{d}x</span>; 2: không
+bằng nhau nói chung vì quãng đường dùng <span class="math inline">\lvert
+v(t)\rvert</span> còn độ dịch chuyển giữ dấu của vận tốc; 3:
+distance.</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu chấm theo ý: chọn đúng
+phương pháp, kiểm tra điều kiện xác định, đổi đúng cận khi đổi biến,
+chọn đúng <span class="math inline">u</span> và <span
+class="math inline">\mathrm{d}v</span> khi từng phần, thay cận trên trừ
+cận dưới, kết luận đúng dấu và đơn vị. Lỗi chính tả, phát âm tiếng Anh
+nhỏ không trừ điểm toán; chỉ ghi nhận ở cột ngôn ngữ của rubric. HS viết
+đáp án bằng tiếng Việt vẫn được điểm toán đầy đủ nếu lập luận đúng,
+thuật ngữ tiếng Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Tính đúng trực tiếp, đổi biến, từng phần; phân biệt tích phân, diện
+tích, độ dịch chuyển và quãng đường</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như thiếu đơn vị hoặc chưa nêu cận
+mới</td>
+<td>Quên đổi cận, tách tích thành tích các tích phân, hoặc nhầm tích
+phân với diện tích</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự vẽ đồ thị, tô diện tích có dấu bằng công cụ được phép, không chia
+sẻ thông tin cá nhân</td>
+<td>Dùng công cụ vẽ đồ thị khi GV hướng dẫn, tuân thủ an toàn thông
+tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở công cụ vẽ đồ thị, vẽ
+<span class="math inline">y=x-1</span> trên <span
+class="math inline">[0;3]</span>, tô hai phần diện tích hai phía trục
+hoành bằng hai màu và cho HS dự đoán dấu, độ lớn của tích phân trước khi
+tính tay. Có thể vẽ thêm <span class="math inline">y=2x</span> trên
+<span class="math inline">[0;2]</span> để đối chiếu diện tích tam giác
+với <span class="math inline">F(2)-F(0)</span>. Không nhập thông tin cá
+nhân, không cần tài khoản. Không có thiết bị thì dùng Hình 1 vẽ tay trên
+bảng.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 12, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương IV. Nguyên hàm và tích phân,
+Bài 12. Tích phân. - Công văn 5512/BGDĐT-GDTrH về xây dựng kế hoạch bài
+dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về khung năng lực số của
+người học. - Chương trình giáo dục phổ thông môn Toán (yêu cầu cần đạt
+về tích phân, tính chất, đổi biến, từng phần và ứng dụng).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ thực tiễn cho
+phù hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng
+mỗi tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai12-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai12-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=12">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 12 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

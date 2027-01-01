@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 14. Phương trình mặt phẳng — KHBD song ngữ Mức 2 Toán 12</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 12 Bài 14. Phương trình mặt phẳng (Equations of a Plane): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=12">Danh mục KHBD song ngữ</a> · Toán 12</p>
+<h1>Bài 14. Phương trình mặt phẳng</h1>
+<p class="en">Lesson 14. Equations of a Plane — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai14-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai14-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=12">← Các bài Toán 12</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 14. PHƯƠNG TRÌNH MẶT PHẲNG</strong> <em>(Lesson 14.
+Equation of a Plane)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+12 · <strong>Thời lượng:</strong> 3 tiết (3 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 12,
+tập 2), Chương V. Phương pháp tọa độ trong không gian. Theo Phụ lục IV
+Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ các tiết:</strong> Tiết 1 — vectơ pháp tuyến, phương
+trình tổng quát, phương trình mặt phẳng qua một điểm biết vectơ pháp
+tuyến, các trường hợp đặc biệt và phương trình theo đoạn chắn. Tiết 2 —
+vectơ pháp tuyến từ tích có hướng của hai vectơ chỉ phương, mặt phẳng
+qua ba điểm, điều kiện song song và vuông góc của hai mặt phẳng. Tiết 3
+— khoảng cách từ một điểm đến một mặt phẳng, khoảng cách giữa hai mặt
+phẳng song song và vận dụng thực tiễn.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt. Ý tưởng xuyên suốt của bài là: một mặt phẳng được xác định
+bởi một điểm thuộc nó và một vectơ pháp tuyến; mọi dạng toán đều quay về
+việc tìm hai dữ kiện đó rồi kiểm tra lại bằng phép thay điểm.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Nhận biết vectơ pháp tuyến của mặt phẳng, đọc vectơ pháp tuyến
+<span class="math inline">\overrightarrow{n}=(a;b;c)</span> từ phương
+trình tổng quát <span class="math inline">ax+by+cz+d=0</span> với <span
+class="math inline">a^2+b^2+c^2&gt;0</span>, xét điểm thuộc mặt phẳng
+bằng phép thay tọa độ.<br>• Viết phương trình mặt phẳng qua <span
+class="math inline">M_0(x_0;y_0;z_0)</span> có vectơ pháp tuyến <span
+class="math inline">(a;b;c)</span>: <span
+class="math inline">a(x-x_0)+b(y-y_0)+c(z-z_0)=0</span>; nhận xét các
+trường hợp đặc biệt và viết phương trình theo đoạn chắn <span
+class="math inline">\dfrac{x}{a}+\dfrac{y}{b}+\dfrac{z}{c}=1</span>.<br>•
+Tìm vectơ pháp tuyến bằng tích có hướng <span
+class="math inline">[\overrightarrow{u},\overrightarrow{v}]</span> của
+hai vectơ chỉ phương không cùng phương; viết phương trình mặt phẳng qua
+ba điểm không thẳng hàng.<br>• Xét hai mặt phẳng song song, trùng nhau,
+vuông góc qua vectơ pháp tuyến và hệ số tự do.<br>• Tính khoảng cách từ
+một điểm đến một mặt phẳng và khoảng cách giữa hai mặt phẳng song song;
+vận dụng vào bài toán an toàn khoảng cách trong không gian.</td>
+<td>• Identify a normal vector <span
+class="math inline">\overrightarrow{n}=(a;b;c)</span> from <span
+class="math inline">ax+by+cz+d=0</span> and test whether a point lies in
+the plane.<br>• Write the plane through <span
+class="math inline">M_0(x_0;y_0;z_0)</span> with normal <span
+class="math inline">(a;b;c)</span> and use the intercept form <span
+class="math inline">\dfrac{x}{a}+\dfrac{y}{b}+\dfrac{z}{c}=1</span>.<br>•
+Find a normal vector as the cross product <span
+class="math inline">[\overrightarrow{u},\overrightarrow{v}]</span> and
+write the plane through three non-collinear points.<br>• Decide whether
+two planes are parallel, coincident or perpendicular.<br>• Find the
+distance from a point to a plane and between two parallel planes.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: giải thích vì sao một mặt phẳng có vô
+số vectơ pháp tuyến cùng phương, vì sao vectơ pháp tuyến cùng phương mới
+cho kết luận song song hoặc trùng nhau.<br>• Mô hình hóa toán học: mô tả
+mặt mái, mặt tường, mặt phẳng bay an toàn bằng phương trình mặt phẳng
+trong hệ tọa độ <span class="math inline">Oxyz</span>.<br>• Giải quyết
+vấn đề toán học: chọn đường tìm vectơ pháp tuyến phù hợp dữ kiện — đọc
+trực tiếp, mượn của mặt phẳng song song, hay tính tích có hướng; luôn
+kiểm tra lại bằng phép thay điểm.<br>• Giao tiếp toán học: trình bày
+tiếng Việt kèm thuật ngữ và mẫu câu tiếng Anh như “A normal vector is
+…”.<br>• Sử dụng công cụ, phương tiện học toán: dùng phần mềm hình học
+không gian để quay mặt phẳng, kiểm tra điểm thuộc và khoảng cách.</td>
+<td>• Mathematical thinking and reasoning: explain why parallel normal
+vectors give parallel or coincident planes.<br>• Mathematical modelling:
+describe a roof, a wall or a safe flight plane by an equation in <span
+class="math inline">Oxyz</span>.<br>• Problem solving: choose how to
+obtain a normal vector and always check by substitution.<br>•
+Mathematical communication: present in Vietnamese with English terms and
+sentence frames.<br>• Using mathematical tools: rotate the plane in 3D
+software and check points and distances.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, tự kiểm tra bằng exit
+ticket cuối mỗi tiết.<br>• Giao tiếp và hợp tác: thảo luận theo cặp với
+vai người đọc đề tiếng Anh, người tính toán, người kiểm tra thay điểm;
+đổi vai giữa các hoạt động.<br>• Giải quyết vấn đề và sáng tạo: đề xuất
+nhiều vectơ pháp tuyến khác nhau cho cùng một mặt phẳng và chọn vectơ
+gọn nhất.</td>
+<td>• Autonomy and self-study: read the Terminology Box and check
+learning with the exit ticket.<br>• Communication and collaboration:
+work in pairs as reader, calculator and checker.<br>• Problem solving
+and creativity: give several normal vectors for one plane and choose the
+simplest.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: kiểm tra lại phương trình bằng phép thay điểm, ghi
+nhận sai dấu thay vì bỏ qua.<br>• Trách nhiệm: hoàn thành phiếu học tập,
+nộp exit ticket đúng thời gian.<br>• Chăm chỉ: luyện thuật ngữ tiếng Anh
+và quy trình kiểm tra hai bước sau mỗi bài viết phương trình.</td>
+<td>• Honesty: check every equation by substitution and face sign
+errors.<br>• Responsibility: finish the worksheet and hand in the exit
+ticket on time.<br>• Diligence: practise the English terms and the
+checking routine.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: plane, normal vector,
+direction vector, general equation, intercept, parallel, coincident,
+perpendicular, cross product, distance. Mẫu câu: “A normal vector of the
+plane is …”; “The point lies in the plane because …”; “The two planes
+are parallel because …”; “The distance from the point to the plane is
+…”.</td>
+<td>Students read, write and use 10 key terms: plane, normal vector,
+direction vector, general equation, intercept, parallel, coincident,
+perpendicular, cross product, distance, and use the sentence frames
+listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng phần mềm hình học không gian
+được GV cho phép để quan sát mặt phẳng, vectơ pháp tuyến và khoảng
+cách.<br>• Giao tiếp và hợp tác trong môi trường số: trình chiếu lời
+giải của nhóm qua kênh lớp học nếu nhà trường tổ chức, không kèm thông
+tin cá nhân.<br>• An toàn: không chia sẻ họ tên đầy đủ, số điện thoại,
+địa chỉ, ảnh cá nhân lên trang công cộng; chỉ dùng tài khoản học tập do
+nhà trường cấp. GV không thu thập dữ liệu cá nhân của HS trong bài học
+này; HS làm bài trên giấy vẫn đạt mục tiêu toán và ngôn ngữ, phần năng
+lực số ghi “chưa quan sát được”.</td>
+<td>• Information and data literacy: use approved 3D geometry software
+to view planes, normal vectors and distances.<br>• Digital communication
+and collaboration: share a group solution through the class channel with
+no personal information.<br>• Safety: do not share full names, phone
+numbers, addresses or personal photos on public sites. No personal data
+is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 12 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box, hình mặt phẳng cắt ba trục tọa độ, bảng trường hợp đặc biệt và đáp
+án ngắn bằng tiếng Anh; phiếu học tập song ngữ in sẵn (Phụ lục 2) và
+exit ticket của ba tiết; mô hình hộp hoặc quyển sách để minh họa mặt
+phẳng và vectơ pháp tuyến; máy chiếu, máy tính, đồng hồ bấm giờ.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu, máy tính cầm tay, thước kẻ, phiếu học tập và exit ticket do GV
+phát; một quyển sách hoặc tờ bìa cứng để mô phỏng mặt phẳng khi thảo
+luận cặp.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu mô hình không gian <span class="math inline">Oxyz</span>
+bằng phần mềm hình học (chẳng hạn GeoGebra 3D): vẽ mặt phẳng <span
+class="math inline">2x-3y+z-6=0</span>, vectơ pháp tuyến, các giao điểm
+với ba trục và đoạn vuông góc từ một điểm tới mặt phẳng. HS quan sát và
+dự đoán, không cần tài khoản cá nhân, không gửi dữ liệu cá nhân. Hướng
+dẫn ở Phụ lục 4.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV dùng quyển sách làm mặt phẳng, bút chì đặt vuông
+góc làm vectơ pháp tuyến, vẽ hệ trục <span
+class="math inline">Oxyz</span> và tam giác đoạn chắn lên bảng theo cột
+phải; phiếu học tập và exit ticket vẫn dùng bản giấy.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong ba tiết.
+GV thống nhất quy ước đọc: trục <span class="math inline">Ox</span>,
+<span class="math inline">Oy</span>, <span class="math inline">Oz</span>
+và mặt phẳng <span class="math inline">(Oxy)</span>, <span
+class="math inline">(Oyz)</span>, <span
+class="math inline">(Ozx)</span>; lỗi phát âm tiếng Anh nhỏ không làm
+mất điểm toán.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Mặt bàn, cây bút vuông góc và ý tưởng vectơ pháp tuyến</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Phương trình tổng quát; 2B. Qua một điểm, trường hợp đặc biệt,
+đoạn chắn</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Đọc vectơ pháp tuyến, xét điểm thuộc, viết phương trình, giao điểm
+trục</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Mặt phẳng song song với mặt tường, exit ticket, bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Hai hướng nằm trong mặt phẳng xác định mặt phẳng</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Tích có hướng, mặt phẳng qua ba điểm; 2B. Song song, trùng,
+vuông góc</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Ba điểm, hai vectơ chỉ phương, phân loại hai mặt phẳng</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Mặt mái qua ba điểm đo, exit ticket, bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Khoảng cách ngắn nhất tới mặt phẳng là đoạn vuông góc</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Khoảng cách điểm–mặt phẳng; 2B. Hai mặt phẳng song song</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Khoảng cách, điểm thuộc, tổng hợp viết phương trình</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Khoảng cách an toàn của thiết bị bay, exit ticket, bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3
+id="tiết-1-period-1-vectơ-pháp-tuyến-và-phương-trình-tổng-quát-normal-vector-and-general-equation">TIẾT
+1 (Period 1): Vectơ pháp tuyến và phương trình tổng quát (Normal vector
+and general equation)</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS hình thành trực giác: hướng của một
+mặt phẳng được mô tả bởi một vectơ vuông góc với nó; làm quen thuật ngữ
+plane, normal vector.</p>
+<p><strong>b) Nội dung:</strong> GV đặt quyển sách nghiêng làm mặt
+phẳng, cắm cây bút vuông góc với bìa sách. Câu hỏi: nếu biết một điểm
+trên bìa sách và hướng của cây bút, mặt phẳng bìa sách có xác định
+không; cây bút dài gấp đôi hay quay ngược hướng thì mặt phẳng có đổi
+không.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp kết luận: một điểm cộng một
+hướng vuông góc xác định mặt phẳng; nhân vectơ pháp tuyến với số khác
+<span class="math inline">0</span> không làm đổi mặt phẳng.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV làm mẫu
+với sách và bút, lệnh tiếng Anh: “The pen is perpendicular to the book.
+What does the pen tell us about the plane?” <em>ICQs:</em> “Do we need
+the length of the pen, or only its direction?” (HS: chỉ cần hướng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp với sách và bút của mình, thử đổi độ dài, đổi chiều cây bút; GV gợi
+ý song ngữ: “Same direction, different length — same plane?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày kết luận; lớp bổ sung trường hợp cây bút quay sang hướng khác thì
+mặt phẳng đổi.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài, thuật ngữ normal vector và ý tưởng xuyên suốt: tìm một điểm và
+một vectơ pháp tuyến.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> plane /pleɪn/ — mặt phẳng; normal
+vector /ˈnɔːml ˈvektə(r)/ — vectơ pháp tuyến; perpendicular to — vuông
+góc với.</p>
+<p><strong>Warm-up:</strong> A book is a plane. A pen perpendicular to
+the book shows its direction.</p>
+<p>One point + one normal direction determine the plane. <span
+class="math inline">\overrightarrow{n}</span>, <span
+class="math inline">2\overrightarrow{n}</span> and <span
+class="math inline">-\overrightarrow{n}</span> describe the same
+plane.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS đọc được vectơ pháp tuyến từ phương
+trình tổng quát, xét điểm thuộc mặt phẳng, viết phương trình mặt phẳng
+qua một điểm biết vectơ pháp tuyến, nhận xét trường hợp đặc biệt và
+phương trình theo đoạn chắn.</p>
+<p><strong>b) Nội dung:</strong> 2A. Mặt phẳng <span
+class="math inline">(P):2x-3y+z-6=0</span> có vectơ pháp tuyến <span
+class="math inline">(2;-3;1)</span>; xét <span
+class="math inline">A(1;0;4)</span>, <span
+class="math inline">B(0;0;6)</span>, <span
+class="math inline">C(1;1;1)</span>; giao điểm với <span
+class="math inline">Ox</span> là <span
+class="math inline">(3;0;0)</span>, với <span
+class="math inline">Oy</span> là <span
+class="math inline">(0;-2;0)</span>, với <span
+class="math inline">Oz</span> là <span
+class="math inline">(0;0;6)</span> nên phương trình đoạn chắn là <span
+class="math inline">\dfrac{x}{3}+\dfrac{y}{-2}+\dfrac{z}{6}=1</span>.
+2B. Mặt phẳng qua <span class="math inline">M(1;-2;3)</span> có vectơ
+pháp tuyến <span class="math inline">(2;1;-1)</span>: <span
+class="math inline">2(x-1)+(y+2)-(z-3)=0</span>, tức <span
+class="math inline">2x+y-z+3=0</span>. Bảng trường hợp đặc biệt: hệ số
+nào bằng <span class="math inline">0</span> thì mặt phẳng song song hoặc
+chứa trục, mặt phẳng tọa độ tương ứng; phân biệt bằng kiểm tra gốc tọa
+độ.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi định nghĩa và hai dạng phương
+trình song ngữ; tự thay tọa độ ba điểm <span
+class="math inline">A</span>, <span class="math inline">B</span>, <span
+class="math inline">C</span> (được <span class="math inline">0</span>,
+<span class="math inline">0</span>, <span class="math inline">-6</span>)
+và tự khai triển phương trình qua <span class="math inline">M</span> rồi
+kiểm tra lại bằng phép thay <span class="math inline">M</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A, giao nhiệm vụ cặp: “Read the normal vector. Which points lie in the
+plane?” <em>ICQs:</em> “Is the constant term <span
+class="math inline">-6</span> part of the normal vector?” (HS: không,
+chỉ ba hệ số của <span class="math inline">x</span>, <span
+class="math inline">y</span>, <span class="math inline">z</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút, GV chốt cách tìm giao điểm trục bằng cách cho hai tọa độ
+bằng <span class="math inline">0</span> và giới thiệu phương trình đoạn
+chắn, Hình 1. GV giảng 2B trong 5 phút: HS viết phương trình qua <span
+class="math inline">M</span>, chú ý <span
+class="math inline">y_0=-2</span> cho thừa số <span
+class="math inline">(y+2)</span>, khai triển và thay <span
+class="math inline">M</span> kiểm tra; GV giới thiệu nhanh bảng trường
+hợp đặc biệt bằng ví dụ <span class="math inline">y+2z-4=0</span> song
+song trục <span class="math inline">Ox</span>, <span
+class="math inline">z=3</span> song song mặt phẳng <span
+class="math inline">(Oxy)</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo cáo
+2A, 2B và một trường hợp đặc biệt. GV chốt lỗi thường gặp: lấy hệ số tự
+do làm thành phần vectơ pháp tuyến; sai dấu khi thay điểm có tọa độ âm;
+kết luận song song trục khi chưa kiểm tra chứa trục.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng
+khung: phương trình tổng quát, phương trình qua một điểm, đoạn chắn. HS
+đọc mẫu câu “A normal vector of the plane is <span
+class="math inline">(2;-3;1)</span>.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> general equation — phương trình
+tổng quát; intercept /ˈɪntəsept/ — giao điểm với trục, đoạn chắn; lie in
+the plane — thuộc mặt phẳng.</p>
+<p><strong>General equation:</strong> <span
+class="math inline">ax+by+cz+d=0</span> with <span
+class="math inline">a^2+b^2+c^2&gt;0</span>; a normal vector is <span
+class="math inline">\overrightarrow{n}=(a;b;c)</span>.</p>
+<p><strong>Example 2A:</strong> <span
+class="math inline">(P):2x-3y+z-6=0</span>, <span
+class="math inline">\overrightarrow{n}=(2;-3;1)</span>. <span
+class="math inline">A(1;0;4)</span> and <span
+class="math inline">B(0;0;6)</span> lie in <span
+class="math inline">(P)</span>; <span
+class="math inline">C(1;1;1)</span> does not. Intercepts: <span
+class="math inline">(3;0;0)</span>, <span
+class="math inline">(0;-2;0)</span>, <span
+class="math inline">(0;0;6)</span>, so <span
+class="math inline">\dfrac{x}{3}+\dfrac{y}{-2}+\dfrac{z}{6}=1</span>.</p>
+<p><strong>Through a point:</strong> <span
+class="math inline">a(x-x_0)+b(y-y_0)+c(z-z_0)=0</span>.</p>
+<p><strong>Example 2B:</strong> Through <span
+class="math inline">M(1;-2;3)</span>, <span
+class="math inline">\overrightarrow{n}=(2;1;-1)</span>: <span
+class="math inline">2x+y-z+3=0</span>.</p>
+<p><strong>Special cases:</strong> <span class="math inline">a=0</span>:
+parallel to or containing <span class="math inline">Ox</span>; <span
+class="math inline">c=0</span>: parallel to or containing <span
+class="math inline">Oz</span>; <span class="math inline">a=b=0</span>:
+parallel to or coinciding with <span class="math inline">(Oxy)</span>;
+<span class="math inline">d=0</span>: through the origin.</p>
+<figure>
+<img alt="Hình 1. Mặt phẳng cắt ba trục tọa độ tại (3;0;0), (0;-2;0), (0;0;6) và vectơ pháp tuyến" src="data:image/png;base64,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/z//+U+1YbNt2zZt3LZtWztbamdal5WVffXVV9aPf+TIkY0bN46Ojv7666/tP1Qv352InD59+r333lPj4OBg6xWkc9Qp6dZ/CADCpg5ISUnR3nc3bNjQOnhcYTabv/vuOxG57bbb7Gy2a9cubVxpYlX6U6PRqI3ffvvtDz/88MqVK/v373/66aftPyov352IpKena8ugu+66q3nz5idOnHj99defeuqpgQMHPvzww88999znn39e7nA5OxU227dvLysr49kL+BTK1VSptLT0lVde0b4cNmyYzaWaTsvKyhKRRo0aacejqsokbdyiRQs7W4aHh2vjb7/9VhurMxQUFW++c3cismTJEm0cHR39zDPPLF68uKSkxHqb119/vWfPnosXL46Li6v2BtVK8cKFCwcOHLB/JBAAKxtfsXXr1ry8PO3LBx54wF23nJubKyI33XST/bKbZ86c0cbaR/eVsv7pxYsXtfEjjzyiLkEVkUcffdT+o/Ly3ZlMpj179mhfLliw4OzZs0uWLMnOzt6zZ8+SJUt69eqlfrR79+6+ffvu3Lmz2omNiIiwnmEArGzqgNWrV+uZHBh47733uuuWjx49KiL2y27avPqrS+tr+urfp0+fL7744pNPPomOjq5YxbJ27+7w4cPaOCAgYOPGjffcc4/2nW7duo0dO/ZPf/rTvHnzROTnn39+6qmn9u3bp4VZpQwGwzXXXPPzzz+bTCaewABhUzd8+umn2rh79+7Wx45cpF4KVVUYO65cuaJFnbq6vsq9GKTvx6KiIusfxcfHx8fHO/KovHx3x48f18bjx4+3ThotgebOnbt79251Gen+/fsXL15c7UdBzZs3//nnn1WcA/Ad9f8wWkFBgclkUlf8qS8d+a3S0lLrV8ObbrrJjQ/p/PnzjoRN8+bN1aCsrMz+J97WDZLDwsKce1Revjvr6e3Xr19Vm/3+97/XxqrmgiN/xdmzZ/m/DRA2XpKXl9e6desmTZp06NDh/vvvV99s0qRJQEDA6NGjrT+PqejkyZPWL7j2z86qqcLCQhFRNfwdefWvuICwoV0fI9V9tu87d2c9/3ZWjQMGDLjlllu0nVLthzHqr1AzDICw8YbExETrM6yspaenx8TE7Nixo6rfPXHihPWX7g2bS5cuiYh185tKtWrVyiaf7KeXi0sNL9+d9cLOznWyAQEBd9xxh/Zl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">
+<figcaption>
+Hình 1. Mặt phẳng cắt ba trục tọa độ tại (3;0;0), (0;-2;0), (0;0;6) và
+vectơ pháp tuyến
+</figcaption>
+</figure>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện đọc vectơ pháp tuyến, xét điểm
+thuộc, viết phương trình qua một điểm và nhận xét vị trí đặc biệt.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: cho <span
+class="math inline">(P):3x-2y+4z-5=0</span>, nêu một vectơ pháp tuyến và
+xét điểm <span class="math inline">(1;1;1)</span>. Bài 2: viết phương
+trình mặt phẳng qua <span class="math inline">N(0;1;2)</span> có vectơ
+pháp tuyến <span class="math inline">(1;-2;3)</span>. Bài 3: nhận xét vị
+trí của các mặt phẳng <span class="math inline">y+2z-4=0</span>, <span
+class="math inline">z=3</span>, <span class="math inline">x+y-2=0</span>
+so với trục và mặt phẳng tọa độ, phân biệt song song với chứa,
+trùng.</p>
+<p><strong>c) Sản phẩm:</strong> Đáp án: Bài 1 vectơ pháp tuyến <span
+class="math inline">(3;-2;4)</span>, thay <span
+class="math inline">(1;1;1)</span> được <span
+class="math inline">0</span> nên điểm thuộc <span
+class="math inline">(P)</span>. Bài 2: <span
+class="math inline">x-2y+3z-4=0</span>. Bài 3: <span
+class="math inline">y+2z-4=0</span> song song trục <span
+class="math inline">Ox</span> (gốc tọa độ không thuộc), <span
+class="math inline">z=3</span> song song mặt phẳng <span
+class="math inline">(Oxy)</span>, <span
+class="math inline">x+y-2=0</span> song song trục <span
+class="math inline">Oz</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh: “Check your equation by substituting the point.”
+<em>ICQs:</em> “What must the substitution give?” (HS: bằng <span
+class="math inline">0</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát dấu khi thay tọa độ, nhắc Bài 3 phải kiểm tra gốc tọa
+độ để phân biệt song song với chứa trục. Cặp xong sớm tìm giao điểm của
+mặt phẳng Bài 1 với trục <span class="math inline">Oz</span>: <span
+class="math inline">(0;0;\dfrac{5}{4})</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày; lớp đối chiếu đáp án và cách lập luận trường hợp đặc biệt.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình: đọc vectơ pháp tuyến, thay điểm kiểm tra, nhận xét hệ số bằng
+<span class="math inline">0</span>; HS ghi mẫu câu “The point lies in
+the plane because …”.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> normal vector — vectơ pháp tuyến;
+intercept — đoạn chắn.</p>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">(P):3x-2y+4z-5=0</span>: <span
+class="math inline">\overrightarrow{n}=(3;-2;4)</span>; <span
+class="math inline">(1;1;1)</span> gives <span
+class="math inline">3-2+4-5=0</span>, so the point lies in <span
+class="math inline">(P)</span>.</p></li>
+<li><p>Through <span class="math inline">N(0;1;2)</span>, <span
+class="math inline">\overrightarrow{n}=(1;-2;3)</span>: <span
+class="math inline">x-2(y-1)+3(z-2)=0</span>, i.e. <span
+class="math inline">x-2y+3z-4=0</span>.</p></li>
+<li><p><span class="math inline">y+2z-4=0</span>: parallel to <span
+class="math inline">Ox</span>. <span class="math inline">z=3</span>:
+parallel to <span class="math inline">(Oxy)</span>. <span
+class="math inline">x+y-2=0</span>: parallel to <span
+class="math inline">Oz</span>.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS viết phương trình mặt phẳng song
+song với một mặt phẳng cho trước qua một điểm; hoàn thành exit ticket
+Tiết 1; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Một mặt tường có phương trình <span
+class="math inline">(Q):x-2y+3z-1=0</span>. Viết phương trình mặt phẳng
+qua điểm <span class="math inline">N(0;1;2)</span> song song với mặt
+tường, và giải thích vì sao mặt phẳng tìm được không trùng mặt tường.
+Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 1). Bài về nhà: phiếu học tập
+câu 1–2; học 6 thuật ngữ đầu ở Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp dùng vectơ pháp tuyến của <span
+class="math inline">(Q)</span> là <span
+class="math inline">(1;-2;3)</span>, được <span
+class="math inline">x-2y+3z-4=0</span>, hệ số tự do <span
+class="math inline">-4</span> khác <span class="math inline">-1</span>
+nên song song thật sự; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Terminology Box:</strong> wall — mặt tường; parallel planes —
+hai mặt phẳng song song.</p>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống mặt tường, lệnh: “Parallel planes share a normal direction.”
+<em>ICQs:</em> “Which normal vector do you use?” (HS: vectơ pháp tuyến
+của mặt tường.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp, kiểm tra thay <span class="math inline">N</span> và so hệ số tự do;
+GV gợi ý câu giải thích không trùng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp trình
+bày; GV chốt cách mượn vectơ pháp tuyến của mặt phẳng song song. GV phát
+exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 tìm vectơ pháp tuyến khi đề không
+cho sẵn mà cho hai hướng nằm trong mặt phẳng.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> cross product — tích có hướng;
+coincident — trùng nhau.</p>
+<p><strong>In real life:</strong> A wall is <span
+class="math inline">(Q):x-2y+3z-1=0</span>. The plane through <span
+class="math inline">N(0;1;2)</span> parallel to the wall has normal
+vector <span class="math inline">(1;-2;3)</span>:</p>
+<p><span class="math display">x-2y+3z-4=0.</span></p>
+<p>The constant term <span class="math inline">-4</span> differs from
+<span class="math inline">-1</span>, so the planes are parallel, not
+coincident.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–2; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3
+id="tiết-2-period-2-tích-có-hướng-và-vị-trí-tương-đối-cross-product-and-relative-position">TIẾT
+2 (Period 2): Tích có hướng và vị trí tương đối (Cross product and
+relative position)</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra hai hướng không cùng phương
+nằm trong mặt phẳng xác định hướng của mặt phẳng; ôn vectơ chỉ
+phương.</p>
+<p><strong>b) Nội dung:</strong> GV đặt hai cây bút nằm trên bìa sách
+theo hai hướng khác nhau. Câu hỏi: biết một điểm và hai hướng nằm trong
+mặt phẳng, có tìm được vectơ vuông góc với cả hai hướng không; nếu hai
+cây bút cùng phương thì sao.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp kết luận: hai hướng không cùng
+phương xác định mặt phẳng và vectơ vuông góc với cả hai là vectơ pháp
+tuyến; hai hướng cùng phương thì chưa đủ xác định mặt phẳng.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Terminology Box:</strong> roof — mặt mái; sensor — cảm
+biến.</p>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV làm mẫu
+hai bút trên bìa sách, lệnh: “Two directions lie in the plane. What
+vector is perpendicular to both?” <em>ICQs:</em> “Must the two
+directions be parallel or not parallel?” (HS: không cùng phương.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, thử đặt cây bút thứ ba vuông góc với bìa sách; GV gợi ý song ngữ:
+“Perpendicular to both directions means normal to the plane.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; GV chốt nhu cầu một phép toán cho vectơ vuông góc với hai vectơ cho
+trước.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ direction vector, cross product và dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> direction vector — vectơ chỉ
+phương; cross product /krɒs ˈprɒdʌkt/ — tích có hướng; non-collinear
+points — ba điểm không thẳng hàng.</p>
+<p><strong>Warm-up:</strong> Two non-parallel directions in a plane
+determine the plane. A vector perpendicular to both is a normal
+vector.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính tích có hướng để được vectơ
+pháp tuyến, viết phương trình mặt phẳng qua ba điểm; xét song song,
+trùng nhau, vuông góc của hai mặt phẳng.</p>
+<p><strong>b) Nội dung:</strong> 2A. Ba điểm <span
+class="math inline">A(1;0;0)</span>, <span
+class="math inline">B(0;2;0)</span>, <span
+class="math inline">C(0;0;3)</span>: <span
+class="math inline">\overrightarrow{AB}=(-1;2;0)</span>, <span
+class="math inline">\overrightarrow{AC}=(-1;0;3)</span>, tích có hướng
+<span
+class="math inline">[\overrightarrow{AB},\overrightarrow{AC}]=(6;3;2)</span>,
+phương trình <span class="math inline">6(x-1)+3y+2z=0</span>, tức <span
+class="math inline">6x+3y+2z-6=0</span>, dạng đoạn chắn <span
+class="math inline">\dfrac{x}{1}+\dfrac{y}{2}+\dfrac{z}{3}=1</span>. 2B.
+Hai mặt phẳng song song hoặc trùng khi vectơ pháp tuyến cùng phương,
+phân biệt bằng hệ số tự do; vuông góc khi tích vô hướng hai vectơ pháp
+tuyến bằng <span class="math inline">0</span>. Ví dụ: <span
+class="math inline">(P):x+2y-z+1=0</span> vuông góc <span
+class="math inline">(Q):2x-y+3=0</span> vì <span
+class="math inline">1\cdot 2+2\cdot(-1)+(-1)\cdot 0=0</span>.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi công thức tích có hướng và điều
+kiện vị trí tương đối song ngữ; tự tính tích có hướng của 2A, kiểm tra
+vectơ pháp tuyến vuông góc với <span
+class="math inline">\overrightarrow{AB}</span> và <span
+class="math inline">\overrightarrow{AC}</span>, thay cả ba điểm vào
+phương trình cuối.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+công thức tích có hướng, giao nhiệm vụ cặp tính <span
+class="math inline">[\overrightarrow{AB},\overrightarrow{AC}]</span>;
+lệnh: “Check: your normal vector must be perpendicular to both direction
+vectors.” <em>ICQs:</em> “How do you check perpendicular?” (HS: tích vô
+hướng bằng <span class="math inline">0</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 6 phút: tính hai vectơ chỉ phương, tích có hướng, rút gọn nếu có
+ước chung, viết phương trình, thay ba điểm kiểm tra. GV giảng 2B trong 4
+phút bằng ba cặp mặt phẳng mẫu: song song, trùng nhau, vuông góc; HS tự
+kiểm tra hệ số tự do và tích vô hướng.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo
+cáo; GV chốt lỗi thường gặp: sai thành phần giữa của tích có hướng (thứ
+tự <span class="math inline">u_3v_1-u_1v_3</span>), kết luận song song
+khi mới thấy vectơ pháp tuyến cùng phương mà chưa loại trừ trùng
+nhau.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+quy trình mặt phẳng qua ba điểm và bảng điều kiện song song, trùng,
+vuông góc; HS đọc mẫu câu “The two planes are parallel because their
+normal vectors are parallel and …”.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> parallel /ˈpærəlel/ — song song;
+coincident /kəʊˈɪnsɪdənt/ — trùng nhau; perpendicular planes — hai mặt
+phẳng vuông góc.</p>
+<p><strong>Cross product:</strong> <span
+class="math inline">[\overrightarrow{u},\overrightarrow{v}]=(u_2v_3-u_3v_2;\
+u_3v_1-u_1v_3;\ u_1v_2-u_2v_1)</span>, perpendicular to both <span
+class="math inline">\overrightarrow{u}</span> and <span
+class="math inline">\overrightarrow{v}</span>.</p>
+<p><strong>Example 2A:</strong> <span
+class="math inline">A(1;0;0)</span>, <span
+class="math inline">B(0;2;0)</span>, <span
+class="math inline">C(0;0;3)</span>: <span
+class="math inline">[\overrightarrow{AB},\overrightarrow{AC}]=(6;3;2)</span>,
+plane <span class="math inline">6x+3y+2z-6=0</span>, i.e. <span
+class="math inline">\dfrac{x}{1}+\dfrac{y}{2}+\dfrac{z}{3}=1</span>.</p>
+<p><strong>Two planes:</strong> normal vectors parallel <span
+class="math inline">\Rightarrow</span> parallel or coincident (compare
+constant terms); <span
+class="math inline">\overrightarrow{n}\cdot\overrightarrow{n&#39;}=0</span>
+<span class="math inline">\Rightarrow</span> perpendicular.</p>
+<p><strong>Example 2B:</strong> <span
+class="math inline">(P):x+2y-z+1=0</span> and <span
+class="math inline">(Q):2x-y+3=0</span> are perpendicular because <span
+class="math inline">(1;2;-1)\cdot(2;-1;0)=0</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện viết phương trình mặt phẳng
+qua một điểm biết hai vectơ chỉ phương và phân loại vị trí tương đối của
+hai mặt phẳng.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: mặt phẳng qua <span
+class="math inline">A(1;2;-1)</span> có hai vectơ chỉ phương <span
+class="math inline">\overrightarrow{u}=(1;0;2)</span>, <span
+class="math inline">\overrightarrow{v}=(0;1;-1)</span>. Bài 2: phân loại
+các cặp: <span class="math inline">(P):x+2y+2z-3=0</span> với <span
+class="math inline">(Q):2x+4y+4z-6=0</span>; <span
+class="math inline">(P)</span> với <span
+class="math inline">(R):2x+4y+4z+12=0</span>. Bài 3: tìm <span
+class="math inline">m</span> để mặt phẳng <span
+class="math inline">x+my-z+2=0</span> vuông góc với mặt phẳng <span
+class="math inline">2x-y+3z-1=0</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Đáp án: Bài 1 <span
+class="math inline">[\overrightarrow{u},\overrightarrow{v}]=(-2;1;1)</span>,
+phương trình <span class="math inline">-2x+y+z+1=0</span>. Bài 2: <span
+class="math inline">(P)</span> trùng <span
+class="math inline">(Q)</span> vì mọi hệ số tỉ lệ <span
+class="math inline">1:2</span> kể cả hệ số tự do; <span
+class="math inline">(P)</span> song song <span
+class="math inline">(R)</span> vì hệ số tự do không theo tỉ lệ. Bài 3:
+<span class="math inline">2-m-3=0</span> nên <span
+class="math inline">m=-1</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh: “Parallel normal vectors are not enough. Check the constant
+term.” <em>ICQs:</em> “What else do you compare?” (HS: hệ số tự do theo
+cùng tỉ lệ.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát thành phần giữa của tích có hướng Bài 1 và điều kiện
+tích vô hướng Bài 3. Cặp xong sớm kiểm tra lại Bài 1 bằng cách thay
+<span class="math inline">A</span> và kiểm tra vectơ pháp tuyến vuông
+góc hai vectơ chỉ phương.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày; lớp đối chiếu, đặc biệt phân biệt trùng nhau với song song ở Bài
+2.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+ba quyết định: tìm vectơ pháp tuyến, so tỉ lệ hệ số, tích vô hướng bằng
+<span class="math inline">0</span>; HS ghi vào vở.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> distance — khoảng cách; square root
+— căn bậc hai.</p>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span
+class="math inline">[\overrightarrow{u},\overrightarrow{v}]=(-2;1;1)</span>;
+plane through <span class="math inline">A(1;2;-1)</span>: <span
+class="math inline">-2(x-1)+(y-2)+(z+1)=0</span>, i.e. <span
+class="math inline">-2x+y+z+1=0</span>.</p></li>
+<li><p><span class="math inline">(P):x+2y+2z-3=0</span> and <span
+class="math inline">(Q):2x+4y+4z-6=0</span> are coincident. <span
+class="math inline">(P)</span> and <span
+class="math inline">(R):2x+4y+4z+12=0</span> are parallel.</p></li>
+<li><p>Perpendicular: <span
+class="math inline">(1;m;-1)\cdot(2;-1;3)=2-m-3=0</span>, so <span
+class="math inline">m=-1</span>.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS viết phương trình mặt mái qua ba
+điểm đo được và kiểm tra một điểm có nằm trên mặt mái không; hoàn thành
+exit ticket Tiết 2; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Ba điểm đo trên một mặt mái nghiêng là
+<span class="math inline">A(1;0;0)</span>, <span
+class="math inline">B(0;2;0)</span>, <span
+class="math inline">C(0;0;3)</span> (đơn vị mét). Một cảm biến đặt tại
+<span class="math inline">D(1;1;1)</span>: cảm biến có nằm trên mặt mái
+không, nếu không thì biểu thức <span
+class="math inline">6x+3y+2z-6</span> tại <span
+class="math inline">D</span> cho biết điều gì về phía của cảm biến so
+với mặt mái. Exit ticket 3 câu ở Phụ lục 2 (phần Tiết 2). Bài về nhà:
+phiếu học tập câu 3–4; học thuật ngữ còn lại ở Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp dùng phương trình <span
+class="math inline">6x+3y+2z-6=0</span> của Hoạt động 2, thay <span
+class="math inline">D</span> được <span class="math inline">6+3+2-6=5\ne
+0</span> nên cảm biến không nằm trên mặt mái; dấu của biểu thức cho biết
+cảm biến ở một phía xác định của mặt phẳng. Mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Terminology Box:</strong> safety rule — quy định an toàn; at
+least — ít nhất.</p>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống mặt mái và cảm biến, lệnh: “Substitute the sensor point into the
+plane equation.” <em>ICQs:</em> “What value means the point is in the
+plane?” (HS: bằng <span class="math inline">0</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp, thảo luận ý nghĩa dấu của biểu thức; GV gợi ý so với điểm <span
+class="math inline">O</span> cho giá trị <span
+class="math inline">-6</span>, ngược dấu với <span
+class="math inline">D</span> nên <span class="math inline">D</span> và
+<span class="math inline">O</span> ở hai phía của mặt mái.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp trình
+bày; GV chốt: thay điểm vừa kiểm tra thuộc mặt phẳng vừa cho biết phía.
+GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 3 đo khoảng cách ngắn nhất từ điểm
+tới mặt phẳng.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> A roof passes through <span
+class="math inline">A(1;0;0)</span>, <span
+class="math inline">B(0;2;0)</span>, <span
+class="math inline">C(0;0;3)</span>: <span
+class="math inline">6x+3y+2z-6=0</span>.</p>
+<p>Sensor <span class="math inline">D(1;1;1)</span>: <span
+class="math inline">6+3+2-6=5\ne 0</span>, so <span
+class="math inline">D</span> is not on the roof. The sign shows which
+side of the plane <span class="math inline">D</span> is on.</p>
+<p><strong>Homework:</strong> Worksheet Questions 3–4; learn the
+remaining terms (Appendix 1).</p>
+</div>
+</div>
+<h3
+id="tiết-3-period-3-khoảng-cách-từ-một-điểm-đến-một-mặt-phẳng-distance-from-a-point-to-a-plane">TIẾT
+3 (Period 3): Khoảng cách từ một điểm đến một mặt phẳng (Distance from a
+point to a plane)</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-2">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra khoảng cách từ một điểm đến
+một mặt phẳng là độ dài đoạn vuông góc, không phải đoạn xiên bất kì; ôn
+điều kiện điểm thuộc mặt phẳng.</p>
+<p><strong>b) Nội dung:</strong> GV giữ cây bút xiên và cây bút vuông
+góc từ một điểm tới bìa sách. Câu hỏi: đoạn nào ngắn nhất; nếu điểm nằm
+ngay trên mặt phẳng thì khoảng cách bằng bao nhiêu và điều đó khớp với
+phép thay tọa độ như thế nào.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp kết luận đoạn vuông góc là ngắn
+nhất; điểm thuộc mặt phẳng thì khoảng cách bằng <span
+class="math inline">0</span>, khớp với biểu thức phương trình bằng <span
+class="math inline">0</span> khi thay điểm.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV làm mẫu
+hai cây bút tới bìa sách, lệnh: “Which segment is the shortest distance
+to the plane?” <em>ICQs:</em> “The perpendicular one or a slanted one?”
+(HS: đoạn vuông góc.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, liên hệ khoảng cách bằng <span class="math inline">0</span> với
+điểm thuộc mặt phẳng đã học ở Tiết 1; GV gợi ý song ngữ: “Distance zero
+means the point lies in the plane.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; GV chốt nhu cầu công thức tính độ dài đoạn vuông góc từ tọa độ.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ distance và dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> distance /ˈdɪstəns/ — khoảng cách;
+shortest distance — khoảng cách ngắn nhất; foot of the perpendicular —
+chân đường vuông góc.</p>
+<p><strong>Warm-up:</strong> The shortest distance from a point to a
+plane is the perpendicular segment. Distance <span
+class="math inline">0</span> means the point lies in the plane.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-2">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS dùng được công thức khoảng cách từ
+một điểm đến một mặt phẳng, suy ra khoảng cách giữa hai mặt phẳng song
+song và kiểm tra trường hợp khoảng cách bằng <span
+class="math inline">0</span>.</p>
+<p><strong>b) Nội dung:</strong> 2A. Khoảng cách từ <span
+class="math inline">M(1;2;3)</span> đến mặt phẳng <span
+class="math inline">(P):2x-2y+z-4=0</span> là <span
+class="math inline">d=\dfrac{\left|2-4+3-4\right|}{\sqrt{2^2+(-2)^2+1^2}}=\dfrac{3}{3}=1</span>.
+Giải thích mẫu số là độ dài vectơ pháp tuyến, tử số có dấu giá trị tuyệt
+đối. 2B. Hai mặt phẳng song song <span
+class="math inline">(P):x+2y+2z-3=0</span> và <span
+class="math inline">(Q):x+2y+2z+6=0</span>: lấy điểm <span
+class="math inline">(3;0;0)</span> thuộc <span
+class="math inline">(P)</span>, khoảng cách tới <span
+class="math inline">(Q)</span> là <span
+class="math inline">\dfrac{\left|3+6\right|}{3}=3</span>, đó là khoảng
+cách giữa hai mặt phẳng.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi công thức song ngữ; tự tính 2A,
+2B; nêu được hai chỗ dễ quên: dấu giá trị tuyệt đối ở tử số và căn bậc
+hai ở mẫu số; kiểm tra điểm thuộc mặt phẳng cho khoảng cách <span
+class="math inline">0</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+công thức 2A, giao nhiệm vụ cặp tính và kiểm tra điểm <span
+class="math inline">(1;0;2)</span> thuộc <span
+class="math inline">(P)</span> cho khoảng cách <span
+class="math inline">0</span>; lệnh: “Do not forget the absolute value
+and the square root.” <em>ICQs:</em> “What is under the square root?”
+(HS: <span class="math inline">a^2+b^2+c^2</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút. GV giảng 2B trong 5 phút: khoảng cách hai mặt phẳng song
+song bằng khoảng cách từ một điểm bất kì của mặt này tới mặt kia; HS
+chọn điểm thuận tiện trên <span class="math inline">(P)</span> bằng cách
+cho hai tọa độ bằng <span class="math inline">0</span>, rồi tính. GV lưu
+ý nếu hai phương trình chưa cùng bộ hệ số <span
+class="math inline">a</span>, <span class="math inline">b</span>, <span
+class="math inline">c</span> thì vẫn lấy điểm của mặt này thay vào
+phương trình mặt kia.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo
+cáo; GV chốt lỗi thường gặp: quên giá trị tuyệt đối nên khoảng cách âm,
+quên căn ở mẫu, lấy điểm không thuộc mặt phẳng nào khi tính khoảng cách
+hai mặt phẳng song song.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+công thức khoảng cách và hệ quả điểm thuộc; HS đọc mẫu câu “The distance
+from the point to the plane is <span class="math inline">1</span>
+unit.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> absolute value — giá trị tuyệt đối;
+square root — căn bậc hai; parallel planes — hai mặt phẳng song
+song.</p>
+<p><strong>Distance from a point to a plane:</strong> <span
+class="math inline">d\left(M_0,(P)\right)=\dfrac{\left|ax_0+by_0+cz_0+d\right|}{\sqrt{a^2+b^2+c^2}}</span>.</p>
+<p><strong>Example 2A:</strong> <span
+class="math inline">M(1;2;3)</span>, <span
+class="math inline">(P):2x-2y+z-4=0</span>: <span
+class="math inline">d=\dfrac{\left|2-4+3-4\right|}{3}=1</span>.</p>
+<p><strong>Parallel planes:</strong> distance <span
+class="math inline">=</span> distance from any point of one plane to the
+other plane.</p>
+<p><strong>Example 2B:</strong> <span
+class="math inline">(P):x+2y+2z-3=0</span>, <span
+class="math inline">(Q):x+2y+2z+6=0</span>. Point <span
+class="math inline">(3;0;0)</span> is in <span
+class="math inline">(P)</span>; <span
+class="math inline">d=\dfrac{\left|3+6\right|}{3}=3</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-2">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tính khoảng cách, kết hợp viết
+phương trình mặt phẳng và tính khoảng cách trong một bài tổng hợp
+ngắn.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: khoảng cách từ gốc tọa độ <span
+class="math inline">O</span> đến mặt phẳng <span
+class="math inline">x+2y+2z-2=0</span>. Bài 2: viết phương trình mặt
+phẳng qua <span class="math inline">A(2;-1;1)</span> có vectơ pháp tuyến
+<span class="math inline">(1;2;2)</span> rồi tính khoảng cách từ <span
+class="math inline">O</span> đến mặt phẳng đó. Bài 3: cho <span
+class="math inline">(P):2x-2y+z-4=0</span>, điểm nào trong hai điểm
+<span class="math inline">M(1;2;3)</span>, <span
+class="math inline">N(1;0;2)</span> thuộc <span
+class="math inline">(P)</span>, điểm còn lại cách <span
+class="math inline">(P)</span> bao nhiêu.</p>
+<p><strong>c) Sản phẩm:</strong> Đáp án: Bài 1 <span
+class="math inline">d=\dfrac{2}{3}</span>. Bài 2 phương trình <span
+class="math inline">x+2y+2z-2=0</span>, khoảng cách từ <span
+class="math inline">O</span> là <span
+class="math inline">\dfrac{2}{3}</span>, khớp Bài 1. Bài 3: <span
+class="math inline">N</span> thuộc <span class="math inline">(P)</span>
+vì <span class="math inline">2-0+2-4=0</span>; <span
+class="math inline">M</span> cách <span class="math inline">(P)</span>
+một khoảng <span class="math inline">1</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh: “First write the equation, then use the distance formula.”
+<em>ICQs:</em> “In Question 2, which point do you substitute to check?”
+(HS: điểm <span class="math inline">A</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát bước khai triển phương trình Bài 2: <span
+class="math inline">(x-2)+2(y+1)+2(z-1)=0</span> rút gọn thành <span
+class="math inline">x+2y+2z-2=0</span>. Cặp xong sớm giải thích vì sao
+đáp án Bài 1 và Bài 2 bằng nhau.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày; lớp đối chiếu và nhận xét mối liên hệ giữa các bài.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình tổng hợp của cả bài: tìm điểm và vectơ pháp tuyến, viết phương
+trình, thay điểm kiểm tra, tính khoảng cách khi cần.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span
+class="math inline">d\left(O,(P)\right)=\dfrac{\left|-2\right|}{\sqrt{1+4+4}}=\dfrac{2}{3}</span>
+for <span class="math inline">(P):x+2y+2z-2=0</span>.</p></li>
+<li><p>Through <span class="math inline">A(2;-1;1)</span>, <span
+class="math inline">\overrightarrow{n}=(1;2;2)</span>: <span
+class="math inline">x+2y+2z-2=0</span>; distance from <span
+class="math inline">O</span> is <span
+class="math inline">\dfrac{2}{3}</span>.</p></li>
+<li><p><span class="math inline">N(1;0;2)</span> lies in <span
+class="math inline">(P):2x-2y+z-4=0</span>; <span
+class="math inline">M(1;2;3)</span> is at distance <span
+class="math inline">1</span> from <span
+class="math inline">(P)</span>.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-2">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng khoảng cách điểm–mặt phẳng
+vào kiểm tra an toàn, ra quyết định kèm lí do; hoàn thành exit ticket
+Tiết 3; nhận bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Một thiết bị bay nhỏ ở vị trí <span
+class="math inline">D(1;1;5)</span> (đơn vị mét), mặt mái nghiêng có
+phương trình <span class="math inline">x+2y+2z-3=0</span>. Quy định an
+toàn: thiết bị phải cách mặt mái ít nhất <span
+class="math inline">3</span> m. Thiết bị có đạt quy định không. Exit
+ticket 3 câu ở Phụ lục 2 (phần Tiết 3). Bài về nhà: phiếu học tập câu
+5–6, học toàn bộ thuật ngữ Phụ lục 1, đọc trước Bài 15. Phương trình
+đường thẳng trong không gian.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính khoảng cách <span
+class="math inline">\dfrac{\left|1+2+10-3\right|}{3}=\dfrac{10}{3}\approx
+3{,}33</span> m, lớn hơn <span class="math inline">3</span> m nên đạt
+quy định, kèm lưu ý đây là khoảng cách ngắn nhất tới mặt phẳng chứa mặt
+mái; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống an toàn, lệnh: “Compute the distance, then compare with <span
+class="math inline">3</span> metres.” <em>ICQs:</em> “Is a larger
+distance safer here?” (HS: đúng, xa mặt mái hơn.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp, trình bày quyết định một câu tiếng Việt kèm một mẫu câu tiếng Anh;
+GV hỗ trợ làm tròn <span class="math inline">\dfrac{10}{3}\approx
+3{,}33</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo quyết định; lớp nhận xét giới hạn mô hình: mặt mái thật là một phần
+của mặt phẳng. GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết bài: một điểm, một vectơ pháp tuyến,
+kiểm tra bằng phép thay điểm.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> A small flying device is at <span
+class="math inline">D(1;1;5)</span> metres. A sloped roof lies in the
+plane <span class="math inline">x+2y+2z-3=0</span>. Safety rule: at
+least <span class="math inline">3</span> m from the roof.</p>
+<p><span
+class="math display">d=\dfrac{\left|1+2+10-3\right|}{\sqrt{1+4+4}}=\dfrac{10}{3}\approx
+3.33\ \mathrm{m}&gt;3\ \mathrm{m}.</span></p>
+<p>The device satisfies the safety rule.</p>
+<p><strong>Homework:</strong> Worksheet Questions 5–6; learn all terms
+in Appendix 1; read Lesson 15 (Equation of a Line in Space) in
+advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plane</td>
+<td>/pleɪn/</td>
+<td>mặt phẳng</td>
+<td>The point lies in the plane.</td>
+</tr>
+<tr>
+<td>normal vector</td>
+<td>/ˈnɔːml ˈvektə(r)/</td>
+<td>vectơ pháp tuyến</td>
+<td>A normal vector is <span class="math inline">(2;-3;1)</span>.</td>
+</tr>
+<tr>
+<td>direction vector</td>
+<td>/dəˈrekʃn ˈvektə(r)/</td>
+<td>vectơ chỉ phương</td>
+<td>Two direction vectors lie in the plane.</td>
+</tr>
+<tr>
+<td>general equation</td>
+<td>/ˈdʒenrəl ɪˈkweɪʒn/</td>
+<td>phương trình tổng quát</td>
+<td>Write the general equation of the plane.</td>
+</tr>
+<tr>
+<td>intercept</td>
+<td>/ˈɪntəsept/</td>
+<td>giao điểm với trục, đoạn chắn</td>
+<td>The <span class="math inline">x</span>-intercept is <span
+class="math inline">(3;0;0)</span>.</td>
+</tr>
+<tr>
+<td>parallel</td>
+<td>/ˈpærəlel/</td>
+<td>song song</td>
+<td>The two planes are parallel.</td>
+</tr>
+<tr>
+<td>coincident</td>
+<td>/kəʊˈɪnsɪdənt/</td>
+<td>trùng nhau</td>
+<td>The planes are coincident, not parallel.</td>
+</tr>
+<tr>
+<td>perpendicular</td>
+<td>/ˌpɜːpənˈdɪkjələ(r)/</td>
+<td>vuông góc</td>
+<td>The normal vectors are perpendicular.</td>
+</tr>
+<tr>
+<td>cross product</td>
+<td>/krɒs ˈprɒdʌkt/</td>
+<td>tích có hướng</td>
+<td>Use the cross product to find a normal vector.</td>
+</tr>
+<tr>
+<td>distance</td>
+<td>/ˈdɪstəns/</td>
+<td>khoảng cách</td>
+<td>The distance is <span class="math inline">1</span> unit.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Read the normal vector.” (Đọc vectơ pháp tuyến.); “Substitute the point
+to check.” (Thay điểm để kiểm tra.); “Parallel normal vectors are not
+enough.” (Vectơ pháp tuyến cùng phương là chưa đủ.); “Compare the
+constant terms.” (So sánh hệ số tự do.); “Do not forget the square
+root.” (Đừng quên căn bậc hai.); “Hand in your exit ticket.” (Nộp exit
+ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 14. Phương trình mặt phẳng (Worksheet —
+Lesson 14. Equation of a Plane).</strong> Họ tên HS: ………… Lớp: …………
+<em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng Việt trong ngoặc.
+(Instructions: questions in English, Vietnamese hints in
+brackets.)</em></p>
+<p><strong>Question 1.</strong> For the plane <span
+class="math inline">(P):2x-3y+z-6=0</span>, give a normal vector and
+decide which of <span class="math inline">A(1;0;4)</span>, <span
+class="math inline">C(1;1;1)</span> lies in <span
+class="math inline">(P)</span>. <em>(Đọc vectơ pháp tuyến, thay tọa độ
+xét điểm thuộc.)</em></p>
+<p><strong>Question 2.</strong> Write the equation of the plane through
+<span class="math inline">M(2;0;-1)</span> with normal vector <span
+class="math inline">\overrightarrow{n}=(1;-2;2)</span>. <em>(Viết phương
+trình rồi thay <span class="math inline">M</span> kiểm tra.)</em></p>
+<p><strong>Question 3.</strong> A plane meets the axes at <span
+class="math inline">A(1;0;0)</span>, <span
+class="math inline">B(0;2;0)</span>, <span
+class="math inline">C(0;0;3)</span>. Write its equation in intercept
+form and in general form. <em>(Viết dạng đoạn chắn rồi chuyển về dạng
+tổng quát.)</em></p>
+<p><strong>Question 4.</strong> Write the equation of the plane through
+<span class="math inline">A(0;1;0)</span>, <span
+class="math inline">B(2;0;0)</span>, <span
+class="math inline">C(0;0;4)</span>. <em>(Tính tích có hướng của <span
+class="math inline">\overrightarrow{AB}</span> và <span
+class="math inline">\overrightarrow{AC}</span>, rút gọn vectơ pháp
+tuyến.)</em></p>
+<p><strong>Question 5.</strong> Decide whether each pair of planes is
+parallel, coincident or perpendicular: a) <span
+class="math inline">x+2y+2z-3=0</span> and <span
+class="math inline">2x+4y+4z+12=0</span>; b) <span
+class="math inline">x+2y-z+1=0</span> and <span
+class="math inline">2x-y+3=0</span>. <em>(So tỉ lệ hệ số kể cả hệ số tự
+do; xét tích vô hướng hai vectơ pháp tuyến.)</em></p>
+<p><strong>Question 6.</strong> A sensor is at <span
+class="math inline">D(2;2;2)</span> metres and a sloped roof lies in the
+plane <span class="math inline">x+2y+2z-3=0</span>. Find the distance
+from the sensor to the roof plane. Is it at least <span
+class="math inline">2</span> m? <em>(Dùng công thức khoảng cách, so sánh
+với <span class="math inline">2</span> m.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Vectơ pháp tuyến của mặt phẳng <span
+class="math inline">3x-2y+4z-5=0</span> là: A. <span
+class="math inline">(3;-2;-5)</span> B. <span
+class="math inline">(3;-2;4)</span> C. <span
+class="math inline">(-2;4;-5)</span> D. <span
+class="math inline">(3;4;-5)</span>. 2. Mặt phẳng <span
+class="math inline">z=3</span> song song với: A. trục <span
+class="math inline">Ox</span> B. trục <span
+class="math inline">Oz</span> C. mặt phẳng <span
+class="math inline">(Oxy)</span> D. mặt phẳng <span
+class="math inline">(Oyz)</span>. 3. Complete the sentence: “A …………
+vector is perpendicular to the plane.” <em>(Điền từ tiếng Anh còn
+thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Hai mặt phẳng có vectơ pháp tuyến cùng phương thì
+chúng: A. luôn song song B. luôn trùng nhau C. song song hoặc trùng nhau
+D. luôn vuông góc. 2. Tích có hướng <span
+class="math inline">[\overrightarrow{u},\overrightarrow{v}]</span> vuông
+góc với: A. chỉ <span class="math inline">\overrightarrow{u}</span> B.
+chỉ <span class="math inline">\overrightarrow{v}</span> C. cả <span
+class="math inline">\overrightarrow{u}</span> và <span
+class="math inline">\overrightarrow{v}</span> D. không vectơ nào. 3.
+Write in English one sentence saying two planes are perpendicular.
+<em>(Viết bằng tiếng Anh một câu nói hai mặt phẳng vuông góc.)</em></p>
+<p><strong>Exit ticket — Tiết 3 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Khoảng cách từ <span
+class="math inline">M(1;2;3)</span> đến mặt phẳng <span
+class="math inline">2x-2y+z-4=0</span> bằng: A. <span
+class="math inline">3</span> B. <span class="math inline">1</span> C.
+<span class="math inline">-1</span> D. <span
+class="math inline">\dfrac{1}{3}</span>. 2. Khoảng cách từ một điểm đến
+mặt phẳng bằng <span class="math inline">0</span> khi: A. điểm ở gốc tọa
+độ B. điểm thuộc mặt phẳng C. vectơ pháp tuyến bằng vectơ không D. hệ số
+tự do bằng <span class="math inline">0</span>. 3. Complete the sentence:
+“The shortest ………… from a point to a plane is the perpendicular
+segment.” <em>(Điền từ tiếng Anh còn thiếu.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: <span
+class="math inline">\overrightarrow{n}=(2;-3;1)</span>; <span
+class="math inline">A</span> thuộc <span class="math inline">(P)</span>
+vì <span class="math inline">2-0+4-6=0</span>; <span
+class="math inline">C</span> không thuộc vì <span
+class="math inline">2-3+1-6=-6\ne 0</span>. - Question 2: <span
+class="math inline">(x-2)-2y+2(z+1)=0</span>, tức <span
+class="math inline">x-2y+2z=0</span>; thay <span
+class="math inline">M</span> được <span
+class="math inline">2-0-2=0</span>, đúng. - Question 3: Dạng đoạn chắn
+<span
+class="math inline">\dfrac{x}{1}+\dfrac{y}{2}+\dfrac{z}{3}=1</span>;
+dạng tổng quát <span class="math inline">6x+3y+2z-6=0</span>. - Question
+4: <span class="math inline">\overrightarrow{AB}=(2;-1;0)</span>, <span
+class="math inline">\overrightarrow{AC}=(0;-1;4)</span>, <span
+class="math inline">[\overrightarrow{AB},\overrightarrow{AC}]=(-4;-8;-2)</span>
+cùng phương với <span class="math inline">(2;4;1)</span>; phương trình
+qua <span class="math inline">B(2;0;0)</span>: <span
+class="math inline">2(x-2)+4y+z=0</span>, tức <span
+class="math inline">2x+4y+z-4=0</span>. Thay <span
+class="math inline">A</span>, <span class="math inline">B</span>, <span
+class="math inline">C</span> đều thỏa mãn. - Question 5: a) Song song:
+hệ số của <span class="math inline">x</span>, <span
+class="math inline">y</span>, <span class="math inline">z</span> tỉ lệ
+<span class="math inline">1:2</span> nhưng hệ số tự do <span
+class="math inline">-3</span> và <span class="math inline">12</span>
+không theo tỉ lệ đó. b) Vuông góc: <span
+class="math inline">(1;2;-1)\cdot(2;-1;0)=0</span>. - Question 6: <span
+class="math inline">d=\dfrac{\left|2+4+4-3\right|}{3}=\dfrac{7}{3}\approx
+2{,}33</span> m, lớn hơn <span class="math inline">2</span> m nên đạt
+yêu cầu ít nhất <span class="math inline">2</span> m.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-C; 3: normal.
+Tiết 2: 1-C; 2-C; 3: một câu đúng bất kì, chẳng hạn “The two planes are
+perpendicular.” Tiết 3: 1-B; 2-B; 3: distance.</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu chấm theo ý: tìm đúng vectơ
+pháp tuyến, viết đúng phương trình, kiểm tra bằng phép thay điểm, kết
+luận vị trí tương đối có lí do, khoảng cách không âm kèm đơn vị khi có
+bối cảnh. Kết luận song song mà chưa loại trừ trùng nhau chỉ được một
+phần điểm ý đó. Lỗi chính tả, phát âm tiếng Anh nhỏ không trừ điểm toán;
+chỉ ghi nhận ở cột ngôn ngữ của rubric.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Tìm vectơ pháp tuyến bằng mọi đường, viết và kiểm tra phương trình,
+phân loại hai mặt phẳng, tính khoảng cách đều đúng</td>
+<td>Đúng phần lớn, còn một lỗi dấu hoặc quên kiểm tra hệ số tự do</td>
+<td>Lấy hệ số tự do vào vectơ pháp tuyến, sai dấu thay điểm, khoảng cách
+âm</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm tra mặt phẳng, điểm thuộc, khoảng cách bằng phần mềm hình
+học được phép, không chia sẻ thông tin cá nhân</td>
+<td>Dùng phần mềm khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở phần mềm hình học không
+gian, vẽ mặt phẳng <span class="math inline">2x-3y+z-6=0</span> cùng ba
+giao điểm trục và vectơ pháp tuyến, cho HS dự đoán điểm nào thuộc mặt
+phẳng trước khi hiện kết quả; ở Tiết 3, dựng đoạn vuông góc từ <span
+class="math inline">M(1;2;3)</span> tới mặt phẳng <span
+class="math inline">2x-2y+z-4=0</span> và hiện độ dài <span
+class="math inline">1</span> để đối chiếu công thức. Chỉ GV thao tác
+trên máy chiếu; HS quan sát, dự đoán, ghi kết luận, không cần tài khoản,
+không nhập thông tin cá nhân. Nếu không có thiết bị, thay bằng sách, bút
+và Hình 1.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 12, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương V. Phương pháp tọa độ trong
+không gian, Bài 14. Phương trình mặt phẳng. - Công văn 5512/BGDĐT-GDTrH
+về xây dựng kế hoạch bài dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về
+khung năng lực số của người học. - Chương trình giáo dục phổ thông môn
+Toán (yêu cầu cần đạt về phương trình mặt phẳng, vectơ pháp tuyến, điều
+kiện song song, vuông góc và khoảng cách).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ thực tiễn cho
+phù hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng
+mỗi tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai14-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai14-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=12">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 12 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

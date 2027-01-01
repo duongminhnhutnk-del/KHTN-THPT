@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 8. Biểu thức tọa độ của các phép toán vectơ — KHBD song ngữ Mức 2 Toán 12</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 12 Bài 8. Biểu thức tọa độ của các phép toán vectơ (Coordinate Expressions of Vector Operations): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=12">Danh mục KHBD song ngữ</a> · Toán 12</p>
+<h1>Bài 8. Biểu thức tọa độ của các phép toán vectơ</h1>
+<p class="en">Lesson 8. Coordinate Expressions of Vector Operations — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai08-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai08-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=12">← Các bài Toán 12</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 8. BIỂU THỨC TỌA ĐỘ CỦA CÁC PHÉP TOÁN VECTƠ</strong>
+<em>(Lesson 8. Coordinate Expressions for Vector Operations)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+12 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 12,
+tập 1), Chương II. Vectơ và hệ trục tọa độ trong không gian. Theo Phụ
+lục IV Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — biểu thức tọa độ của phép
+cộng, phép trừ, phép nhân vectơ với một số; hai vectơ bằng nhau, cùng
+phương, ba điểm thẳng hàng; trung điểm và trọng tâm. Tiết 2 — tích vô
+hướng, độ dài vectơ, khoảng cách hai điểm, góc giữa hai vectơ và điều
+kiện vuông góc.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Tiếng Anh được
+dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và đề
+phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng tiếng
+Việt để HS nắm chắc bản chất toán học trước khi diễn đạt bằng tiếng Anh.
+GV nhắc rõ: lỗi phát âm hoặc lỗi ngữ pháp tiếng Anh nhỏ không làm mất
+điểm toán, nhưng HS phải dùng đúng thuật ngữ trọng tâm và đọc đúng các
+kí hiệu.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Viết biểu thức tọa độ của tổng, hiệu hai vectơ và tích của vectơ
+với một số.<br>• Xét hai vectơ bằng nhau, cùng phương và ba điểm thẳng
+hàng bằng tọa độ.<br>• Tính tọa độ trung điểm của đoạn thẳng và trọng
+tâm của tam giác.<br>• Tính tích vô hướng, độ dài vectơ, khoảng cách hai
+điểm, góc giữa hai vectơ và xét điều kiện vuông góc bằng tọa độ.</td>
+<td>• Write coordinate expressions for the sum, difference and scalar
+multiple of vectors.<br>• Test equal vectors, parallel vectors and
+collinear points using coordinates.<br>• Find the midpoint of a segment
+and the centroid of a triangle.<br>• Compute dot products, vector
+lengths, distances, angles between vectors and perpendicularity using
+coordinates.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: tránh chia cho tọa độ bằng <span
+class="math inline">0</span> khi xét cùng phương, phân biệt tích vô
+hướng là một số với vectơ.<br>• Mô hình hóa toán học: biểu diễn vị trí
+và độ dịch chuyển trong không gian bằng tọa độ để tính khoảng cách,
+góc.<br>• Giải quyết vấn đề toán học: chọn đúng công thức tọa độ cho
+từng yêu cầu và kiểm tra điều kiện vectơ khác vectơ-không.<br>• Giao
+tiếp toán học: đọc công thức và kết luận bằng tiếng Anh ngắn gọn, giải
+thích bằng tiếng Việt.<br>• Sử dụng công cụ, phương tiện học toán: dùng
+máy tính cầm tay kiểm chứng căn thức, góc và đối chiếu mô hình ba
+chiều.</td>
+<td>• Mathematical thinking and reasoning: avoid dividing by a zero
+coordinate; recognise the dot product as a number.<br>• Mathematical
+modelling: use coordinates to compute distances and angles in
+space.<br>• Problem solving: choose the right coordinate formula and
+check non-zero conditions.<br>• Mathematical communication: read
+formulas and conclusions in English, explain in Vietnamese.<br>• Using
+mathematical tools: check roots and angles with a calculator and a 3D
+model.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, ghi thẻ thuật ngữ, tự
+kiểm tra bằng exit ticket.<br>• Giao tiếp và hợp tác: thảo luận theo
+cặp, phân công người đọc đề tiếng Anh, người lập luận tiếng Việt, người
+trình bày.<br>• Giải quyết vấn đề và sáng tạo: tự đặt một ví dụ hoặc một
+câu hỏi biến thể của riêng mình.</td>
+<td>• Autonomy and self-study: read the Terminology Box, make term
+cards, check learning with the exit ticket.<br>• Communication and
+collaboration: work in pairs with clear roles — reader, reasoner,
+presenter.<br>• Problem solving and creativity: create your own example
+or a variant question.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi rõ điều kiện và miền giá trị, không sửa số liệu để
+ép ra đáp số đẹp.<br>• Trách nhiệm: hoàn thành phiếu học tập, nộp exit
+ticket đúng thời gian.<br>• Chăm chỉ: luyện đọc thuật ngữ và mẫu câu
+tiếng Anh trong giờ và ở nhà.</td>
+<td>• Honesty: state conditions and domains clearly; do not change data
+to force a nice answer.<br>• Responsibility: finish the worksheet and
+hand in the exit ticket on time.<br>• Diligence: practise the English
+terms and sentence frames in class and at home.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 8 thuật ngữ: dot product, length,
+distance, angle, perpendicular, parallel, collinear, midpoint. Mẫu câu:
+“The vectors are perpendicular because their dot product is zero.”; “The
+distance between <span class="math inline">A</span> and <span
+class="math inline">B</span> is …”.</td>
+<td>Students read, write and use 8 key terms: dot product, length,
+distance, angle, perpendicular, parallel, collinear, midpoint, with the
+sentence frames listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: quan sát mô hình hai vectơ ba
+chiều, đối chiếu dấu tích vô hướng với góc giữa hai vectơ.<br>• Sáng tạo
+nội dung số: khi được GV hướng dẫn, HS vẽ hai vectơ bằng công cụ số và
+ghi tọa độ, không đăng thông tin cá nhân.<br>• An toàn: không chia sẻ
+thông tin cá nhân lên các trang công cộng; chỉ dùng tài khoản học tập do
+nhà trường cấp. GV không thu thập dữ liệu cá nhân; HS làm bài trên giấy
+vẫn đạt mục tiêu toán và ngôn ngữ, phần năng lực số ghi “chưa quan sát
+được”.</td>
+<td>• Information and data literacy: observe two vectors in 3D and match
+the sign of the dot product with the angle.<br>• Digital content
+creation: draw vectors with approved tools under guidance, with no
+personal information.<br>• Safety: do not share personal details on
+public sites. No personal data is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 12 tập 1
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, hình vẽ và đáp án ngắn bằng tiếng Anh; phiếu học
+tập song ngữ in sẵn (Phụ lục 2) cùng exit ticket của từng tiết; máy
+chiếu, máy tính, thước thẳng, phấn màu và đồng hồ bấm giờ hiển thị trên
+màn hình để HS tự điều tiết thời gian thảo luận. GV chuẩn bị bảng tóm
+tắt công thức tọa độ để trống một số ô cho HS tự điền; máy tính cầm tay
+để kiểm chứng căn thức và góc.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), máy tính cầm tay, thước thẳng, phiếu học tập và exit ticket do GV
+phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu hai vectơ trong hệ trục ba chiều và thay đổi tọa độ để HS
+quan sát góc giữa chúng khi tích vô hướng đổi dấu; HS chỉ quan sát. HS
+không cần tài khoản cá nhân, không đăng nhập trang lạ, không gửi dữ liệu
+cá nhân; GV không thu thập dữ liệu cá nhân của HS trong bài học này.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV viết Terminology Box, hình vẽ và ví dụ lên bảng
+theo đúng cột phải của các bảng tổ chức thực hiện; mọi tính toán thực
+hiện bằng tính nhẩm, biến đổi đại số và máy tính cầm tay; phiếu học tập
+và exit ticket vẫn dùng bản giấy như bình thường, mục tiêu toán và ngôn
+ngữ không thay đổi.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết;
+mỗi cặp có một HS đọc đề tiếng Anh thành tiếng, một HS lập luận tiếng
+Việt, đổi vai ở hoạt động tiếp theo. Khi trình bày, HS nói kết luận bằng
+một mẫu câu tiếng Anh ngắn rồi giải thích lí do bằng tiếng Việt.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1</td>
+<td>Mở đầu (Warm-up)</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2</td>
+<td>Hình thành kiến thức mới (New knowledge)</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3</td>
+<td>Luyện tập (Practice)</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4</td>
+<td>Vận dụng (Application)</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1</td>
+<td>Mở đầu (Warm-up)</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2</td>
+<td>Hình thành kiến thức mới (New knowledge)</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3</td>
+<td>Luyện tập (Practice)</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4</td>
+<td>Vận dụng (Application)</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó; exit ticket nằm trong Hoạt động 4 của mỗi tiết.</p>
+<h3
+id="tiết-1-period-1-phép-toán-vectơ-theo-tọa-độ-cùng-phương-thẳng-hàng-trung-điểm-trọng-tâm">TIẾT
+1 (Period 1): Phép toán vectơ theo tọa độ — cùng phương, thẳng hàng,
+trung điểm, trọng tâm</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhớ lại tọa độ <span
+class="math inline">\overrightarrow{AB}</span> và dự đoán cách cộng hai
+vectơ theo từng thành phần tọa độ.</p>
+<p><strong>b) Nội dung:</strong> GV cho hai độ dịch chuyển theo tọa độ
+và hỏi độ dịch chuyển tổng hợp có tọa độ thế nào. HS thảo luận theo cặp,
+liên hệ với phép cộng vectơ hình học đã học.</p>
+<p><strong>c) Sản phẩm:</strong> Dự đoán cộng từng thành phần tương ứng
+kèm lí do từ phân tích theo <span class="math inline">\vec{i}</span>,
+<span class="math inline">\vec{j}</span>, <span
+class="math inline">\vec{k}</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1’).</strong> GV nói tiếng
+Việt kèm lệnh tiếng Anh: “Add the two displacements component by
+component.” <em>ICQs:</em> “Do we add <span class="math inline">x</span>
+with <span class="math inline">x</span> or <span
+class="math inline">x</span> with <span class="math inline">y</span>?”
+<strong>Bước 2 – Thực hiện nhiệm vụ (2’).</strong> HS thảo luận theo cặp
+với ví dụ số cụ thể; GV gợi ý viết mỗi vectơ dưới dạng tổ hợp vectơ đơn
+vị. <strong>Bước 3 – Báo cáo, thảo luận (1’).</strong> Hai cặp báo cáo;
+lớp thống nhất nguyên tắc cộng theo từng thành phần. <strong>Bước 4 –
+Kết luận, nhận định (1’).</strong> GV dẫn vào biểu thức tọa độ của các
+phép toán vectơ.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> component /kəmˈpəʊnənt/ — thành
+phần tọa độ; parallel /ˈpærəlel/ — cùng phương.</p>
+<p><em>Key idea:</em> Add, subtract and scale vectors component by
+component.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nắm biểu thức tọa độ của phép cộng,
+trừ, nhân với một số; điều kiện bằng nhau, cùng phương, thẳng hàng; tọa
+độ trung điểm và trọng tâm.</p>
+<p><strong>b) Nội dung:</strong> 2A. Ba phép toán theo tọa độ và hai
+vectơ bằng nhau. 2B. Cùng phương qua đẳng thức <span
+class="math inline">\vec{u}=k\vec{v}</span>, ba điểm thẳng hàng, trung
+điểm và trọng tâm; lưu ý không chia cho tọa độ bằng <span
+class="math inline">0</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Vở ghi có bảng công thức và ví dụ mẫu;
+HS phân biệt được cách xét cùng phương khi có tọa độ bằng <span
+class="math inline">0</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (3’).</strong> GV giao nhiệm
+vụ: “Compute <span class="math inline">2\vec{u}-3\vec{v}</span> and test
+whether the vectors are parallel.” <em>ICQs:</em> “What if a coordinate
+is zero?” <strong>Bước 2 – Thực hiện nhiệm vụ (9’).</strong> HS điền
+bảng công thức theo cặp từ phân tích vectơ đơn vị, làm ví dụ số và bài
+xét thẳng hàng; GV kiểm tra cách xử lí tọa độ bằng <span
+class="math inline">0</span>. <strong>Bước 3 – Báo cáo, thảo luận
+(5’).</strong> Đại diện trình bày; lớp thảo luận vì sao tỉ lệ tọa độ chỉ
+dùng được khi các mẫu số khác <span class="math inline">0</span>.
+<strong>Bước 4 – Kết luận, nhận định (3’).</strong> GV đóng khung bảng
+công thức và điều kiện cùng phương dạng <span
+class="math inline">\vec{u}=k\vec{v}</span>; chốt lỗi thường gặp: trừ
+ngược tọa độ, chia cho <span class="math inline">0</span>.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> collinear /kəˈlɪniə(r)/ — thẳng
+hàng; midpoint /ˈmɪdpɔɪnt/ — trung điểm; centroid /ˈsentrɔɪd/ — trọng
+tâm.</p>
+<p>For <span class="math inline">\vec{u}=(x_1;y_1;z_1)</span>, <span
+class="math inline">\vec{v}=(x_2;y_2;z_2)</span>:</p>
+<p><span
+class="math inline">\vec{u}+\vec{v}=(x_1+x_2;\,y_1+y_2;\,z_1+z_2)</span>,
+<span class="math inline">k\vec{u}=(kx_1;\,ky_1;\,kz_1)</span>.</p>
+<p><em>Example.</em> <span class="math inline">\vec{u}=(2;-1;3)</span>,
+<span class="math inline">\vec{v}=(1;4;-2)</span>: <span
+class="math inline">2\vec{u}-3\vec{v}=(1;-14;12)</span>.</p>
+<p><span class="math inline">\vec{u}</span> and <span
+class="math inline">\vec{v}</span> are parallel iff <span
+class="math inline">\vec{u}=k\vec{v}</span> for some <span
+class="math inline">k</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tập phép toán tọa độ, xét
+thẳng hàng và tính trung điểm, trọng tâm với số liệu cụ thể.</p>
+<p><strong>b) Nội dung:</strong> Bài tập theo cặp: tính tổ hợp vectơ,
+xét ba điểm có thẳng hàng không, tìm trung điểm và trọng tâm của tam
+giác cho trước.</p>
+<p><strong>c) Sản phẩm:</strong> Lời giải của mỗi cặp; HS nêu rõ hệ số
+<span class="math inline">k</span> khi kết luận cùng phương hoặc lí do
+không tồn tại <span class="math inline">k</span>.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2’).</strong> GV phát bài,
+lệnh tiếng Anh: “Decide whether the three points are collinear.”
+<em>ICQs:</em> “Which two vectors do we compare?” <strong>Bước 2 – Thực
+hiện nhiệm vụ (6’).</strong> HS làm theo cặp, lập bảng ba cột tọa độ để
+tránh nhầm dấu; GV hỗ trợ nhóm yếu bằng câu hỏi gợi mở. <strong>Bước 3 –
+Báo cáo, thảo luận (3’).</strong> Hai cặp trình bày; lớp nhận xét cách
+kiểm tra nhanh bằng tỉ lệ khi tọa độ đều khác <span
+class="math inline">0</span>. <strong>Bước 4 – Kết luận, nhận định
+(2’).</strong> GV chốt đáp án, nhấn mạnh trung điểm lấy trung bình cộng
+tọa độ hai đầu, trọng tâm lấy trung bình cộng tọa độ ba đỉnh.</p>
+</div>
+<div>
+<p><strong>Practice.</strong> (a) <span
+class="math inline">A(1;2;3)</span>, <span
+class="math inline">B(4;6;3)</span>: midpoint <span
+class="math inline">I\left(\dfrac{5}{2};4;3\right)</span>.</p>
+<ol start="2" type="a">
+<li><p><span class="math inline">A(0;1;2)</span>, <span
+class="math inline">B(2;3;4)</span>, <span
+class="math inline">C(4;5;6)</span> are collinear because <span
+class="math inline">\overrightarrow{AC}=2\overrightarrow{AB}</span>.</p></li>
+<li><p>Centroid of <span class="math inline">A(0;0;0)</span>, <span
+class="math inline">B(3;0;0)</span>, <span
+class="math inline">C(0;3;3)</span> is <span
+class="math inline">G(1;1;1)</span>.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng tọa độ vectơ vào bài toán
+tìm điểm thỏa mãn điều kiện, hoàn thành exit ticket và nhận bài về
+nhà.</p>
+<p><strong>b) Nội dung:</strong> Tìm tọa độ điểm <span
+class="math inline">D</span> để tứ giác là hình bình hành bằng đẳng thức
+vectơ theo tọa độ. Exit ticket 3 câu của Tiết 1 và giao bài về nhà.</p>
+<p><strong>c) Sản phẩm:</strong> Tọa độ điểm cần tìm kèm lập luận; exit
+ticket nộp cuối tiết; HS ghi bài về nhà.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1’).</strong> GV nêu bài toán,
+lệnh tiếng Anh: “Find <span class="math inline">D</span> so that <span
+class="math inline">ABCD</span> is a parallelogram.” <em>ICQs:</em>
+“Which vectors must be equal?” <strong>Bước 2 – Thực hiện nhiệm vụ
+(3’).</strong> HS làm cá nhân bài vận dụng rồi exit ticket; GV nhắc chọn
+đúng cặp vectơ bằng nhau theo thứ tự đỉnh. <strong>Bước 3 – Báo cáo,
+thảo luận (2’).</strong> Một HS nêu cách lập hệ tọa độ; GV thu exit
+ticket, nhận xét nhanh. <strong>Bước 4 – Kết luận, nhận định
+(1’).</strong> GV giao bài về nhà: phiếu học tập câu 1–2, đọc trước tích
+vô hướng và góc giữa hai vectơ.</p>
+</div>
+<div>
+<p><strong>Application.</strong> For <span
+class="math inline">ABCD</span> to be a parallelogram, <span
+class="math inline">\overrightarrow{AB}=\overrightarrow{DC}</span>;
+compare coordinates to find <span class="math inline">D</span>.</p>
+<p><em>Homework:</em> Worksheet questions 1–2; read about the dot
+product.</p>
+</div>
+</div>
+<h3 id="tiết-2-period-2-tích-vô-hướng-độ-dài-khoảng-cách-và-góc">TIẾT 2
+(Period 2): Tích vô hướng — độ dài, khoảng cách và góc</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS dự đoán cách tính khoảng cách hai
+điểm trong không gian từ định lí Pythagore mở rộng.</p>
+<p><strong>b) Nội dung:</strong> GV cho hai điểm trong mô hình hộp và
+hỏi khoảng cách giữa chúng tính thế nào khi biết hiệu ba tọa độ. HS thảo
+luận theo cặp.</p>
+<p><strong>c) Sản phẩm:</strong> Dự đoán công thức căn của tổng bình
+phương ba hiệu tọa độ kèm lí do.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1’).</strong> GV hỏi tiếng
+Việt kèm tiếng Anh: “How far apart are the two points?” <em>ICQs:</em>
+“How many coordinate differences do we need?” <strong>Bước 2 – Thực hiện
+nhiệm vụ (2’).</strong> HS thảo luận theo cặp, áp dụng Pythagore hai lần
+trên hình hộp; GV gợi ý chiếu lên mặt phẳng đáy trước. <strong>Bước 3 –
+Báo cáo, thảo luận (1’).</strong> Hai cặp báo cáo; lớp thống nhất công
+thức khoảng cách trong không gian. <strong>Bước 4 – Kết luận, nhận định
+(1’).</strong> GV dẫn vào tích vô hướng, độ dài vectơ và khoảng cách hai
+điểm theo tọa độ.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> distance /ˈdɪstəns/ — khoảng cách;
+length /leŋθ/ — độ dài.</p>
+<p><em>Key idea:</em> <span
+class="math inline">AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}</span>.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nắm tích vô hướng theo tọa độ, độ
+dài vectơ, khoảng cách hai điểm, công thức cosin góc giữa hai vectơ và
+điều kiện vuông góc.</p>
+<p><strong>b) Nội dung:</strong> 2A. Tích vô hướng là một số, độ dài
+vectơ và khoảng cách hai điểm. 2B. Góc giữa hai vectơ, dấu tích vô hướng
+cho biết góc nhọn, vuông, tù và điều kiện vuông góc <span
+class="math inline">\vec{u}\cdot\vec{v}=0</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Vở ghi có bảng công thức và ví dụ mẫu;
+HS phân biệt được tích vô hướng với vectơ và nêu điều kiện vectơ khác
+vectơ-không khi xét góc.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (3’).</strong> GV giao nhiệm
+vụ: “Compute the dot product, the lengths and the angle.” <em>ICQs:</em>
+“Is the dot product a number or a vector?” <strong>Bước 2 – Thực hiện
+nhiệm vụ (9’).</strong> HS làm ví dụ theo cặp, kiểm chứng căn thức bằng
+máy tính cầm tay; GV nhắc điều kiện hai vectơ khác vectơ-không.
+<strong>Bước 3 – Báo cáo, thảo luận (5’).</strong> Đại diện trình bày;
+lớp thảo luận ý nghĩa dấu của tích vô hướng và trường hợp vuông góc.
+<strong>Bước 4 – Kết luận, nhận định (3’).</strong> GV đóng khung công
+thức cosin và điều kiện vuông góc; chốt lỗi thường gặp: quên căn ở độ
+dài, nhầm tích vô hướng là vectơ.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> dot product /dɒt ˈprɒdʌkt/ — tích
+vô hướng; angle /ˈæŋɡl/ — góc; perpendicular /ˌpɜːpənˈdɪkjələ(r)/ —
+vuông góc.</p>
+<p><span
+class="math inline">\vec{u}\cdot\vec{v}=x_1x_2+y_1y_2+z_1z_2</span>,
+<span class="math inline">|\vec{u}|=\sqrt{x_1^2+y_1^2+z_1^2}</span>.</p>
+<p><span
+class="math inline">\cos\varphi=\dfrac{\vec{u}\cdot\vec{v}}{|\vec{u}|\,|\vec{v}|}</span>;
+<span class="math inline">\vec{u}\perp\vec{v}</span> iff <span
+class="math inline">\vec{u}\cdot\vec{v}=0</span>.</p>
+<p><em>Example.</em> <span class="math inline">\vec{u}=(2;-1;3)</span>,
+<span class="math inline">\vec{v}=(1;4;-2)</span>: <span
+class="math inline">\vec{u}\cdot\vec{v}=-8&lt;0</span>, so the angle is
+obtuse.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện tập tính tích vô hướng, khoảng
+cách, góc và tìm tham số để hai vectơ vuông góc.</p>
+<p><strong>b) Nội dung:</strong> Bài tập theo cặp: khoảng cách hai điểm
+có đáp số nguyên, góc giữa hai vectơ đặc biệt, tìm tham số <span
+class="math inline">m</span> để hai vectơ vuông góc.</p>
+<p><strong>c) Sản phẩm:</strong> Lời giải của mỗi cặp kèm kết luận góc
+nhọn, vuông hay tù dựa trên dấu tích vô hướng.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2’).</strong> GV phát bài,
+lệnh tiếng Anh: “Find <span class="math inline">m</span> so that the
+vectors are perpendicular.” <em>ICQs:</em> “Which equation do we solve?”
+<strong>Bước 2 – Thực hiện nhiệm vụ (6’).</strong> HS làm theo cặp, kiểm
+tra chéo phép nhân từng thành phần; GV hỗ trợ nhóm yếu bằng bảng ba cột.
+<strong>Bước 3 – Báo cáo, thảo luận (3’).</strong> Hai cặp trình bày;
+lớp nhận xét cách nhận biết góc vuông, góc <span
+class="math inline">60^{\circ}</span> từ giá trị cosin. <strong>Bước 4 –
+Kết luận, nhận định (2’).</strong> GV chốt đáp án, nhấn mạnh luôn kiểm
+tra hai vectơ khác vectơ-không trước khi kết luận về góc.</p>
+</div>
+<div>
+<p><strong>Practice.</strong> (a) <span
+class="math inline">A(1;2;3)</span>, <span
+class="math inline">B(4;6;3)</span>: <span
+class="math inline">AB=\sqrt{3^2+4^2+0^2}=5</span>.</p>
+<ol start="2" type="a">
+<li><p><span class="math inline">\vec{u}=(1;0;0)</span>, <span
+class="math inline">\vec{v}=(1;\sqrt{3};0)</span>: <span
+class="math inline">\cos\varphi=\dfrac{1}{2}</span>, so <span
+class="math inline">\varphi=60^{\circ}</span>.</p></li>
+<li><p><span class="math inline">\vec{u}=(m;2;-1)</span>, <span
+class="math inline">\vec{v}=(1;-1;2)</span> are perpendicular iff <span
+class="math inline">m-2-2=0</span>, i.e. <span
+class="math inline">m=4</span>.</p></li>
+</ol>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng tổng hợp tọa độ vectơ vào
+mô hình thực tế, hoàn thành exit ticket cuối bài và nhận bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Mô hình hai hướng di chuyển trong không
+gian; HS xét hai hướng có vuông góc không và tính khoảng cách giữa hai
+vị trí. Exit ticket 3 câu; giao bài về nhà.</p>
+<p><strong>c) Sản phẩm:</strong> Bài vận dụng ngắn kèm exit ticket; HS
+ghi bài về nhà và tự đánh giá mức nắm bảng công thức tọa độ.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1’).</strong> GV giao nhiệm
+vụ: “Are the two directions perpendicular? How far apart are the
+positions?” <em>ICQs:</em> “Dot product or distance — which formula
+first?” <strong>Bước 2 – Thực hiện nhiệm vụ (3’).</strong> HS làm cá
+nhân bài vận dụng ngắn rồi exit ticket; GV nhắc viết một mẫu câu tiếng
+Anh trong kết luận. <strong>Bước 3 – Báo cáo, thảo luận (2’).</strong>
+Một HS chia sẻ cách chọn công thức; GV thu exit ticket và nhận xét
+nhanh. <strong>Bước 4 – Kết luận, nhận định (1’).</strong> GV giao bài
+về nhà: hoàn thành phiếu học tập, ôn 8 thuật ngữ và bảng công thức;
+chuẩn bị bài tiếp theo theo phân phối chương trình.</p>
+</div>
+<div>
+<p><strong>Exit ticket.</strong> 1) Compute <span
+class="math inline">(2;-1;3)\cdot(1;4;-2)</span>. 2) Find <span
+class="math inline">|(1;2;2)|</span>. 3) When are two non-zero vectors
+perpendicular?</p>
+<p><em>Homework:</em> Finish the worksheet; learn the 8 key terms.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<thead>
+<tr>
+<th>English term</th>
+<th>IPA</th>
+<th>Tiếng Việt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dot product</td>
+<td>/dɒt ˈprɒdʌkt/</td>
+<td>tích vô hướng</td>
+</tr>
+<tr>
+<td>length</td>
+<td>/leŋθ/</td>
+<td>độ dài vectơ</td>
+</tr>
+<tr>
+<td>distance</td>
+<td>/ˈdɪstəns/</td>
+<td>khoảng cách</td>
+</tr>
+<tr>
+<td>angle</td>
+<td>/ˈæŋɡl/</td>
+<td>góc</td>
+</tr>
+<tr>
+<td>perpendicular</td>
+<td>/ˌpɜːpənˈdɪkjələ(r)/</td>
+<td>vuông góc</td>
+</tr>
+<tr>
+<td>parallel</td>
+<td>/ˈpærəlel/</td>
+<td>cùng phương</td>
+</tr>
+<tr>
+<td>collinear</td>
+<td>/kəˈlɪniə(r)/</td>
+<td>thẳng hàng</td>
+</tr>
+<tr>
+<td>midpoint</td>
+<td>/ˈmɪdpɔɪnt/</td>
+<td>trung điểm</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Cụm từ sư phạm (Classroom phrases)</th>
+<th>Nghĩa tiếng Việt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work in pairs, please.</td>
+<td>Làm việc theo cặp nhé.</td>
+</tr>
+<tr>
+<td>Explain your reasoning.</td>
+<td>Hãy giải thích lập luận của em.</td>
+</tr>
+<tr>
+<td>Check the conditions first.</td>
+<td>Hãy kiểm tra điều kiện trước.</td>
+</tr>
+<tr>
+<td>Compare your answer with your partner’s.</td>
+<td>So sánh đáp án với bạn cùng cặp.</td>
+</tr>
+<tr>
+<td>Write the conclusion with units.</td>
+<td>Viết kết luận kèm đơn vị.</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>Phiếu học tập (Worksheet).</strong> <em>Read each question in
+English. You may explain your reasoning in Vietnamese. (Đọc đề bằng
+tiếng Anh; có thể trình bày lập luận bằng tiếng Việt.)</em></p>
+<ol type="1">
+<li>Given <span class="math inline">\vec{u}=(2;-1;3)</span> and <span
+class="math inline">\vec{v}=(1;4;-2)</span>, compute <span
+class="math inline">\vec{u}+\vec{v}</span>, <span
+class="math inline">\vec{u}-\vec{v}</span> and <span
+class="math inline">2\vec{u}-3\vec{v}</span>. (Tính theo từng thành
+phần.)</li>
+<li>Decide whether <span class="math inline">A(0;1;2)</span>, <span
+class="math inline">B(2;3;4)</span> and <span
+class="math inline">C(5;6;7)</span> are collinear. Explain your
+answer.</li>
+<li>Find the midpoint of <span class="math inline">A(1;2;3)</span> and
+<span class="math inline">B(4;6;3)</span>, and the centroid of the
+triangle with vertices <span class="math inline">A(0;0;0)</span>, <span
+class="math inline">B(3;0;0)</span>, <span
+class="math inline">C(0;3;3)</span>.</li>
+<li>Compute <span class="math inline">\vec{u}\cdot\vec{v}</span>, <span
+class="math inline">|\vec{u}|</span> and <span
+class="math inline">|\vec{v}|</span> for <span
+class="math inline">\vec{u}=(2;-1;3)</span> and <span
+class="math inline">\vec{v}=(1;4;-2)</span>. Is the angle between them
+acute, right or obtuse? (Xét dấu tích vô hướng.)</li>
+<li>Find <span class="math inline">m</span> so that <span
+class="math inline">\vec{u}=(m;2;-1)</span> and <span
+class="math inline">\vec{v}=(1;-1;2)</span> are perpendicular, and
+compute the distance between <span class="math inline">A(1;2;3)</span>
+and <span class="math inline">B(4;6;3)</span>.</li>
+</ol>
+<p><strong>Exit ticket (cuối Tiết 2; exit ticket cuối Tiết 1 dùng ba câu
+đầu của phiếu theo hướng dẫn của GV).</strong></p>
+<ol type="1">
+<li>Compute <span class="math inline">(2;-1;3)\cdot(1;4;-2)</span>.</li>
+<li>Find the length of the vector <span
+class="math inline">(1;2;2)</span>.</li>
+<li>When are two non-zero vectors perpendicular? (Nêu điều kiện bằng
+tích vô hướng.)</li>
+</ol>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<ul>
+<li><p><strong>Câu 1.</strong> <span
+class="math inline">\vec{u}+\vec{v}=(3;3;1)</span>; <span
+class="math inline">\vec{u}-\vec{v}=(1;-5;5)</span>; <span
+class="math inline">2\vec{u}-3\vec{v}=(1;-14;12)</span>.</p></li>
+<li><p><strong>Câu 2.</strong> <span
+class="math inline">\overrightarrow{AB}=(2;2;2)</span>, <span
+class="math inline">\overrightarrow{AC}=(5;5;5)=\dfrac{5}{2}\overrightarrow{AB}</span>
+nên hai vectơ cùng phương, ba điểm thẳng hàng.</p></li>
+<li><p><strong>Câu 3.</strong> Trung điểm <span
+class="math inline">I\left(\dfrac{5}{2};4;3\right)</span>; trọng tâm
+<span class="math inline">G(1;1;1)</span>.</p></li>
+<li><p><strong>Câu 4.</strong> <span
+class="math inline">\vec{u}\cdot\vec{v}=2-4-6=-8</span>; <span
+class="math inline">|\vec{u}|=\sqrt{14}</span>; <span
+class="math inline">|\vec{v}|=\sqrt{21}</span>; tích vô hướng âm nên góc
+giữa hai vectơ là góc tù.</p></li>
+<li><p><strong>Câu 5.</strong> <span
+class="math inline">\vec{u}\cdot\vec{v}=m-2-2=0</span> cho <span
+class="math inline">m=4</span>; <span
+class="math inline">AB=\sqrt{3^2+4^2+0^2}=5</span>.</p></li>
+<li><p><strong>Exit ticket 1.</strong> <span
+class="math inline">(2;-1;3)\cdot(1;4;-2)=2-4-6=-8</span>.</p></li>
+<li><p><strong>Exit ticket 2.</strong> <span
+class="math inline">|(1;2;2)|=\sqrt{1+4+4}=3</span>.</p></li>
+<li><p><strong>Exit ticket 3.</strong> Hai vectơ khác vectơ-không vuông
+góc khi và chỉ khi tích vô hướng của chúng bằng <span
+class="math inline">0</span>.</p></li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức đạt tốt</th>
+<th>Mức đạt</th>
+<th>Cần hỗ trợ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Lập luận chặt chẽ, đủ điều kiện, kết luận kèm đơn vị hoặc diễn giải
+đúng</td>
+<td>Đúng ý chính, còn thiếu một bước phụ hoặc một điều kiện</td>
+<td>Nhầm khái niệm trọng tâm hoặc bỏ qua điều kiện của bài toán</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng thuật ngữ và mẫu câu, đọc đúng kí hiệu</td>
+<td>Dùng được thuật ngữ chính, còn lỗi phát âm nhỏ</td>
+<td>Chưa dùng được thuật ngữ trọng tâm dù hiểu bài bằng tiếng Việt</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm chứng bằng công cụ số được phép và đối chiếu kết quả</td>
+<td>Dùng công cụ theo hướng dẫn của GV</td>
+<td>Chưa quan sát được (HS làm bài trên giấy ghi “chưa quan sát được”,
+không bị trừ điểm toán)</td>
+</tr>
+</tbody>
+</table>
+<p>Không trừ điểm toán vì lỗi tiếng Anh nhỏ; điểm ngôn ngữ ghi nhận
+riêng theo tiêu chí CLIL. HS làm bài trên giấy vẫn đạt mục tiêu toán và
+ngôn ngữ.</p>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở mô hình hai vectơ trong
+không gian, cố định một vectơ và xoay vectơ còn lại, yêu cầu HS dự đoán
+dấu tích vô hướng theo góc nhọn, vuông hay tù trước khi hiện số. Nếu
+không có thiết bị, HS tính tích vô hướng bằng tọa độ và kết luận theo
+dấu như bình thường; phần năng lực số ghi “chưa quan sát được”.</p>
+<p><strong>Tài liệu tham khảo:</strong> Sách giáo khoa Toán 12 tập 1, bộ
+sách Kết nối tri thức với cuộc sống; Công văn 5512/BGDĐT-GDTrH về xây
+dựng kế hoạch bài dạy (Phụ lục IV); Thông tư 02/2025/TT-BGDĐT về khung
+năng lực số của người học.</p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai08-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai08-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=12">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 12 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 10. Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm — KHBD song ngữ Mức 2 Toán 12</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 12 Bài 10. Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm (Variance and Standard Deviation of Grouped Data): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=12">Danh mục KHBD song ngữ</a> · Toán 12</p>
+<h1>Bài 10. Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm</h1>
+<p class="en">Lesson 10. Variance and Standard Deviation of Grouped Data — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai10-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai10-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=12">← Các bài Toán 12</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 10. PHƯƠNG SAI VÀ ĐỘ LỆCH CHUẨN CỦA MẪU SỐ LIỆU GHÉP
+NHÓM</strong> <em>(Lesson 10. Variance and Standard Deviation of Grouped
+Data)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+12 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 12,
+tập 1), Chương III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu
+ghép nhóm. Theo Phụ lục IV Công văn 5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ hai tiết:</strong> Tiết 1 — giá trị đại diện, số
+trung bình của mẫu ghép nhóm, phương sai theo định nghĩa và công thức
+tính nhanh, độ lệch chuẩn. Tiết 2 — ý nghĩa và so sánh mức độ phân tán,
+ảnh hưởng của phép cộng và nhân hằng số, tìm đại lượng chưa biết từ số
+trung bình.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Tiếng Anh được
+dùng ở thuật ngữ, định nghĩa ngắn, lệnh hoạt động, nội dung ghi bảng và
+đề phiếu học tập; phần giảng giải, lập bảng tính và kết luận chủ yếu
+bằng tiếng Việt để HS nắm chắc bản chất thống kê trước khi diễn đạt bằng
+tiếng Anh.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Xác định giá trị đại diện <span
+class="math inline">c_i=\dfrac{a_i+b_i}{2}</span> của mỗi nhóm và tính
+số trung bình <span class="math inline">\overline{x}=\dfrac{1}{n}\sum
+m_ic_i</span> của mẫu ghép nhóm; • Tính phương sai <span
+class="math inline">s^2=\dfrac{1}{n}\sum m_i(c_i-\overline{x})^2</span>
+và bằng công thức tính nhanh <span
+class="math inline">s^2=\dfrac{1}{n}\sum m_ic_i^2-\overline{x}^2</span>;
+• Tính độ lệch chuẩn <span class="math inline">s=\sqrt{s^2}</span>, ghi
+đúng đơn vị và phân biệt đơn vị của <span class="math inline">s^2</span>
+với đơn vị của <span class="math inline">s</span>; • Giải thích ý nghĩa:
+<span class="math inline">s</span> càng nhỏ số liệu càng tập trung quanh
+số trung bình; so sánh hai mẫu cùng đơn vị, số trung bình bằng nhau hoặc
+xấp xỉ nhau; • Vận dụng quy luật <span class="math inline">y=ax+b</span>
+thì <span class="math inline">\overline{y}=a\overline{x}+b</span>, <span
+class="math inline">s_y^2=a^2s_x^2</span>, <span
+class="math inline">s_y=\lvert a\rvert s_x</span>, kể cả đổi đơn vị
+đo.</td>
+<td>• Find the midpoint <span
+class="math inline">c_i=\dfrac{a_i+b_i}{2}</span> of each class and
+calculate the mean <span
+class="math inline">\overline{x}=\dfrac{1}{n}\sum m_ic_i</span> of
+grouped data; • Calculate the variance <span
+class="math inline">s^2=\dfrac{1}{n}\sum m_i(c_i-\overline{x})^2</span>
+and by the shortcut <span class="math inline">s^2=\dfrac{1}{n}\sum
+m_ic_i^2-\overline{x}^2</span>; • Calculate the standard deviation <span
+class="math inline">s=\sqrt{s^2}</span> with correct units; • Interpret
+<span class="math inline">s</span>: a smaller <span
+class="math inline">s</span> means data are more concentrated around the
+mean; compare samples with the same unit and equal or close means; • Use
+<span class="math inline">y=ax+b</span> implies <span
+class="math inline">\overline{y}=a\overline{x}+b</span>, <span
+class="math inline">s_y^2=a^2s_x^2</span>, <span
+class="math inline">s_y=\lvert a\rvert s_x</span>, including unit
+conversion.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: giải thích vì sao phải bình phương độ
+lệch, vì sao chia cho cỡ mẫu <span class="math inline">n</span> chứ
+không chia cho số nhóm; • Mô hình hóa toán học: dùng giá trị đại diện
+thay cho các số liệu trong nhóm để ước lượng số trung bình và độ phân
+tán của thời gian làm bài, khối lượng sản phẩm; • Giải quyết vấn đề toán
+học: lập bảng phụ <span class="math inline">c_i</span>, <span
+class="math inline">m_ic_i</span>, <span
+class="math inline">m_ic_i^2</span>, chọn công thức phù hợp, kiểm tra
+<span class="math inline">s^2\ge0</span> và tính hợp lí của kết quả; •
+Giao tiếp toán học: kết luận bằng tiếng Việt kèm mẫu câu tiếng Anh như
+“The standard deviation is about…”; • Sử dụng công cụ, phương tiện học
+toán: dùng máy tính cầm tay hoặc bảng tính để tính các tổng có trọng số
+và kiểm chứng hai công thức phương sai cho cùng kết quả.</td>
+<td>• Mathematical thinking and reasoning: explain why deviations are
+squared and why we divide by <span class="math inline">n</span>, not by
+the number of classes; • Mathematical modelling: use class midpoints to
+estimate the mean and dispersion of test times and product masses; •
+Problem solving: build a table of <span class="math inline">c_i</span>,
+<span class="math inline">m_ic_i</span>, <span
+class="math inline">m_ic_i^2</span>, choose a suitable formula and check
+<span class="math inline">s^2\ge0</span>; • Mathematical communication:
+conclude in Vietnamese with English sentence frames; • Using
+mathematical tools: check weighted sums and both variance formulas with
+a calculator or spreadsheet.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự lập bảng phụ, tự kiểm tra tổng tần số bằng cỡ
+mẫu trước khi tính; • Giao tiếp và hợp tác: làm việc theo cặp, phân công
+người lập bảng, người tính, người kiểm tra đơn vị và đổi vai; • Giải
+quyết vấn đề và sáng tạo: đề xuất tình huống cần độ lệch chuẩn để đánh
+giá độ ổn định của một quy trình.</td>
+<td>• Autonomy and self-study: build the working table and check that
+frequencies sum to <span class="math inline">n</span>; • Communication
+and collaboration: work in pairs as table maker, calculator and unit
+checker, then swap roles; • Problem solving and creativity: suggest
+situations where standard deviation measures stability.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi đúng tần số và kết quả tính, không làm tròn giữa
+chừng để kết quả đẹp; • Trách nhiệm: hoàn thành phiếu học tập và exit
+ticket đúng thời gian; • Chăm chỉ: luyện đọc thuật ngữ thống kê bằng
+tiếng Anh, kiểm tra lại phép tính bằng công thức thứ hai.</td>
+<td>• Honesty: record frequencies and results accurately; do not round
+too early; • Responsibility: finish the worksheet and exit ticket on
+time; • Diligence: practise statistical terms in English and recheck
+with the second formula.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: mean, midpoint,
+representative value, deviation, variance, standard deviation,
+frequency, grouped data, concentrated, stable. Mẫu câu: “The mean is
+<span class="math inline">\overline{x}=\ldots</span>”; “The variance is
+<span class="math inline">s^2=\ldots</span>”; “The standard deviation is
+about <span class="math inline">4.56</span> minutes.”; “A smaller
+standard deviation means the data are more stable.”</td>
+<td>Students read, write and use 10 key terms: mean, midpoint,
+representative value, deviation, variance, standard deviation,
+frequency, grouped data, concentrated, stable; they use the sentence
+frames listed in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: nhập nhóm, tần số vào bảng tính
+được GV cho phép để tính <span class="math inline">m_ic_i</span>, <span
+class="math inline">m_ic_i^2</span> và đối chiếu với tính tay; • Giao
+tiếp và hợp tác trong môi trường số: chia sẻ bảng tính kết quả qua kênh
+lớp học nếu nhà trường tổ chức, không đăng thông tin cá nhân; • An toàn:
+không nhập họ tên, số điện thoại hay dữ liệu nhận diện cá nhân vào công
+cụ trực tuyến. GV không thu thập dữ liệu cá nhân của HS; HS làm giấy vẫn
+đạt mục tiêu toán và ngôn ngữ, phần năng lực số ghi “chưa quan sát
+được”.</td>
+<td>• Information and data literacy: use an approved spreadsheet for
+<span class="math inline">m_ic_i</span> and <span
+class="math inline">m_ic_i^2</span>, then compare with hand calculation;
+• Digital communication and collaboration: share results only through
+the class channel, with no personal information; • Safety: do not enter
+names, phone numbers or identifying data into online tools. No personal
+data is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 12 tập 1
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box, bảng thời gian làm bài của <span class="math inline">20</span> học
+sinh, bảng khối lượng sản phẩm, hình so sánh hai mẫu cùng số trung bình
+và đáp án ngắn bằng tiếng Anh; phiếu học tập song ngữ và exit ticket in
+sẵn (Phụ lục 2); máy chiếu, máy tính, máy tính cầm tay dự phòng; đồng hồ
+bấm giờ trên màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi lập luận tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), máy tính cầm tay, phiếu học tập và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu bảng tính có cột nhóm, tần số, giá trị đại diện, <span
+class="math inline">m_ic_i</span> và <span
+class="math inline">m_ic_i^2</span> của bảng thời gian làm bài. HS dự
+đoán số trung bình nằm gần nhóm nào trước khi GV hiện kết quả, sau đó
+đối chiếu phương sai tính theo định nghĩa với công thức tính nhanh. HS
+không cần tài khoản cá nhân, không đăng nhập trang lạ, không gửi dữ liệu
+cá nhân; số liệu dùng trong bài là số liệu giả định phục vụ học tập.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV kẻ bảng phụ lên bảng theo cột phải của các bảng
+tổ chức thực hiện; HS tính bằng máy tính cầm tay hoặc tính tay; phiếu
+học tập và exit ticket vẫn dùng bản giấy.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp làm việc theo cặp cố định trong
+hai tiết. Một HS đọc đề tiếng Anh và lập bảng phụ, một HS tính và kiểm
+tra đơn vị, sau mỗi bài hai HS đổi vai. GV nhắc: chỉ làm tròn ở bước
+cuối; lỗi phát âm tiếng Anh nhỏ không làm mất điểm toán.</p>
+<figure>
+<img alt="Hình 1. Hai mẫu thời gian làm bài cùng số trung bình 20 phút, mẫu B tập trung hơn mẫu A" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABgcAAAIfCAIAAADbn5sYAAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR42uzdf3SU9Z0v8E8w9Vd0ay3RoQUN1HUtmlAqakW8Qg20RrraW/XehNbWpZyLtxDaQ3e7tT3u1etxe+45rIVQa5dit7QJrau19ABuIVaqgnKVS5sIVooQF7qmxN8ltsJI7h/pRn6E+aHwzCTzev01meeTQN6TMzPPe77P85T19PQEAAAAACVmiAgAAAAASpBWCAAAAKAUaYUAAAAASpFWCAAAAKAUaYUAAAAASpFWCAAAAKAUaYUAAAAASpFWCAAAAKAUaYUAAAAASpFWCAAAAKAUaYUAAAAASpFWCAAAAKAUaYUAAAAASpFWCAAAAKAUaYUAAAAASpFWCAAAAKAUaYUAAAAASpFWCAAAAKAUaYUAAAAASpFWCAAAAKAUaYUAAAAASpFWCAAAAKAUaYUAAAAASpFWCAAAAKAUaYUAAAAASpFWCAAAAKAUaYUAAAAASpFWCAAAAKAUaYUAICF79uxJp9Pv5Cf88Y9/FCMAAEeKVggAjq7ly5f/9//+308//fTjjz/+uOOOO+OMM2644YbNmzfn+O0vv/zyrbfeev755x9//PEnnnjie9/73okTJy5dunTv3r2yBQDgndAKAcDR0tnZOWnSpE984hM//vGPd+3a1dPTs2/fvh07dvzLv/zL2LFj/9f/+l979uzJ/BN+9rOfjRo16h/+4R9qamr+7//9v6+88sqyZct6enoaGhouvvjiHTt2CBkAgLetrKenRwoAcMTt3LlzwoQJzz33XIaZq6+++v777z/c1vvvv/9Tn/pUT0/P1772tdtuu63v/nQ6/fGPf/zBBx88/fTT169ff+aZZ0obAIC3QSsEAEdeT0/P5MmTH3zwwdra2r/7u78755xzTjjhhKeeeuqxxx77xje+8dprr/VNLl68+G/+5m8O/Qnbtm378Ic//Oqrr44ePbq9vX3IkAOW9+7YseMv//Iv33jjjbFjx65du/aEE06QOQAA+XIEGQAFVvZ2FfMv9a1vfevBBx+87bbbVq9ePXny5BEjRgwdOnTixIlf/epXN2/efNlll/VNzpkz55VXXjn0J0yfPv3VV1+NiJtuuumgSigiRowY8ZnPfCYiNm7ceMcdd/grAgDg7bwVt1YIAI6sffv2nXnmmR/5yEf+9V//td+Bzs7O0aNHv/zyy71f/vCHP5w2bdr+A//v//2/888/PyKOO+64rq6uk08++dAfsmrVqo997GMRccopp2zfvv2UU06RPAAAebFWCACOsF/+8pddXV3z588/3EAqlfr617/e9+WmTZsOGvjmN7/Ze+PSSy/ttxKKiIkTJx5//PER8corr/zgBz8QOwAA+dIKAcARtmrVqhtuuOF973tfhpkJEyb03d69e/f+m954442+RUYf/vCHD/cTjj322PPOO6/39n333Sd2AADyVS4CADiyrrnmmsyVUEScd955ZWV/Po77oIuIrV+//k9/+lPv7erq6gw/pKam5sknn4yIRx555KWXXjr11FOFDwBA7qwVAqDovPjii2vWrNmyZcuhm/bs2fPEE0+88MILxfz/P//884cNG5Z5Zu/evX2n9vvABz6w/6aHH3647/YZZ5yR4YeMGDGi98a+fft+/etf+8sBACAvWiEAikJPT88TTzxx0003fehDHxo6dOikSZPOPffcxx57bP+Zf/u3fzvzzDMvvPDCYcOGrV27dkD/vlu3bu29cfLJJ0+ePHn/TY8//njf7czt0v5b29ra/BUBAJAXrRAARWHTpk333XffuHHjbr311uHDh0dEOp1uamrqG/jXf/3Xurq6zs7O3k1PPPHEgP59+5b21NfXV1RU7L+p93fsNXTo0Aw/pLKysu92v0urAAAgA+cVAqAonHfeed/4xjd6b3d0dMyZMyciWltbe+9Zu3bt7Nmzf/7znw8dOvTHP/7xH//4x+uvvz7rz3z99dc3b978xhtvHJH/4THHHHPWWWdlrmlyt2TJkog49thjv/SlLx20af/j43qvMnY4+2999dVX/RUBAJAXrRAARefKK6/sbYW6urqeeeaZoUOH1tfX/+hHP5o4cWJEjB07NsefM3fu3LvuuusI/sfOOeecp59++p3/nGeffbb35EFf//rXzznnnIO27t8KHXfccRl+jlYIAIB3QisEQNH5wAc+MHz48J07d0bEhg0b7r///htuuKG3EsrL3/7t355//vlHcK3QmDFjjsiPuv3223t6es4777yvfOUrh2598803e28MGTJkyJBMx3qXl7/1On6kfk0AAEqHVgiAYjRhwoQf/ehH8Z8FSktLy9v4IaNGjRo1alSx/Wrr1q373ve+N3To0J/+9KfHHnvsoQOnnnrqf/zHf0TEvn379u3bl6EY2rNnT9/t9773vf5sAADIi7NNA1CMJkyY0Htj06ZNd95557ve9a7B8Xul0+kbb7zxuOOOW7Zs2UEXpO9z6qmn9t3OvALoT3/6U9/tI3XCIwAASodWCIBidOmll/beOO644/7Lf/kvg+b3mjNnzlNPPfX9739//Pjxh5s5/fTT+26//vrrGX7a/lutFQIAIF9aIQCK0Xnnnffud787It54441nnnlmcPxSd95557e//e1//ud/vu666zKMffjDH+67/fvf/z7D5P5bP/jBD/qzAQAgL1ohAIrRiy++eMwxx/TefuyxxwbBb9Ta2jpnzpz58+dPnz498+QFF1zQd/v555/PMNnZ2dl3u++YOwAAyJGzTQNQjGbMmNF30pxHH330hhtueBs/ZO/evdu2bdv/5DvvxDHHHHPmmWeefPLJb+N7169f/8lPfvJ//+//PXv27KzDF110Ud/tbdu2XX755Yeb3LZtW++NkSNHvv/97/dnAwBAXrRCABSd7373u0888cQPfvCDT33qUxHx8MMPv72f86Uvfelb3/rWEfyPnXvuuU899VS+39Xe3n7FFVd86Utf+vu///tc5s8444wLLrjgiSeeiIhf//rXGSY3btzYe2PKlCn+bAAAyJdWCIDi8uyzz375y19etmzZxRdffMIJJ/zxj3/cunXr7373u7exFuYLX/jCBz7wgf0v3/5ODBkyZP8z/uRo69atU6ZM+dznPnfrrbdmHrv33nv7aqPrr7++txV6/PHHD/ctL7300m9/+9u+39RfDgAA+Srr6emRAgBF4s0335wwYcJVV13V24989KMffeihhyKiubm5oaGhd+anP/3pZZdd9p73vKf4f52dO3dOmDDh4x//+F133ZVhrLu7e9KkSfPmzeu78toLL7xQVVXV3d0dEc8999wZZ5xx6Hd9//vf/9znPhcRl19+eWtrqz8eAADy5WzTABSRv//7vz/jjDP6lsxMnDix98aaNWt6bzzyyCPf/e53B0Ql1NXVVVtbe+aZZ86ZM+eZw2hvb1+2bNlHP/rR3bt391VCETF06NB/+Id/6L1999139/vzFy9eHBHHHHPMLbfc4i8HAIC3wVohAApp6dKlK1eu/NjHPvaJT3ziBz/4wd133/3oo4+eeOKJvVsffvjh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yw9+8IPXXnstIn7605/mMr9jx4777rvvv/23/+ZxgsGkoyPXSigifvhDrRBJ+973cp1sbY2urqislBnJ+eUvc62EImL58pg1S2YAwGElegTZwoULy8vLn3vuuT9ldO211/Z9yze/+U0PEgwymzfnMbx0qcBIWmtrHsNbtgiMRD35ZB7D69YJDADIJLlW6MEHH9y8efMnPvGJM84447iMGhsb+77r8ccfX79+vccJSnaXJsKpW0hUR0d+8xs3yoxEPfJIHsOKdQAgs+RaoX/6p3+KiBk5nDx2woQJY8aM6fvyjjvu8DjBYPLiizIAAAAovIRaoaeffvqBBx4YMWLExz72sVzmZ+13EPx99923Y8cODxUMGrk9DbzFSVtIUr6n5h07VmYk6tJL8xiurxcYAJBJQq3Q//k//6enp2f69OlDhuT0L9bX15900km9t9PpdFNTk4cKBo3Ro+3SUNRqa/MYPvtsgZGocePyGB4/XmAAQCZJtELPPvtsc3NzRHz84x/P8VsqKiquvvrqvi+//e1vv/DCCx4tGByqqqKmJtfhT39aYCTthhtynayttZaNpF12WaRSuQ5PnSowACCTJFqhL3/5y3v37o2Iv/qrv8r9u8bt91nY7t27b731Vo8WDBrLluU0Vl/vsvQUQENDrsuFWlqkRdIqKmLx4pwmm5ryPiISACg1R7cV2rdv39y5c3/605/2fnn33Xfv27cvl2/cs2fP448/vv89CxcuvPvuuz1gMDhUVUXWA0NTqVi0SFQURktL9uUYK1ZYKERh1NXFftdr7V9tbcycKSoAIIuynp6eo/Sjf/azn33mM5957bXX9r9z6NChEyZMuP/++w/3XY8//vjnP//57du3v/7664duPf3003/0ox9NnDjRIweDQHt7TJkSnZ39bGpsjHnzorxcSBRMOh3XX9//hb1ramLZMqswKLCVK2P69P6fQpubo6FBQgBAdkexFQLIZcf7nnti/fpYsyba2qK+PsaPj8sui+pq2VAU1q6NjRtj3bpYujRqa+PSS2PcuJgyRWVJUejujmXLYv36uOeeiIhJk2Lq1Bg/XmUJAORKKwQAAABQioaIAAAAAKAEaYUAAAAASpFWCAAAAKAUOVvm4NfdHdu2RXt7LF8elZVx0UXOQ0lx6eiIzZvjySfjN7+JqVOjujpGjYqKCsFQLE+hv/rVn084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">
+<figcaption>
+Hình 1. Hai mẫu thời gian làm bài cùng số trung bình 20 phút, mẫu B tập
+trung hơn mẫu A
+</figcaption>
+</figure>
+<p>Hình 1 đặt các giá trị đại diện <span
+class="math inline">12,16,20,24,28</span> phút của hai mẫu cạnh nhau.
+Hai mẫu cùng có số trung bình <span class="math inline">20</span> phút
+nhưng mẫu B dồn nhiều số liệu quanh <span class="math inline">20</span>
+hơn; Tiết 2 sẽ lượng hóa nhận xét này bằng độ lệch chuẩn.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Cùng số trung bình, độ tập trung khác nhau</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Giá trị đại diện và số trung bình; 2B. Phương sai, độ lệch
+chuẩn</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Khối lượng sản phẩm của <span class="math inline">20</span> sản
+phẩm</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Diễn giải độ lệch chuẩn, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Ôn công thức; dự đoán mẫu nào ổn định hơn trong Hình 1</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. So sánh hai mẫu; 2B. Cộng, nhân hằng số và đổi đơn vị</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Tìm tần số chưa biết từ số trung bình, rồi tính <span
+class="math inline">s</span></td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Đánh giá độ ổn định quy trình, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3 id="tiết-1-period-1-số-trung-bình-phương-sai-và-độ-lệch-chuẩn">TIẾT
+1 (Period 1): Số trung bình, phương sai và độ lệch chuẩn</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS thấy số trung bình chưa đủ để mô tả
+một mẫu số liệu, cần thêm số đo độ phân tán quanh số trung bình.</p>
+<p><strong>b) Nội dung:</strong> Hai mẫu điểm giả định cùng có số trung
+bình <span class="math inline">7</span>: mẫu A gồm <span
+class="math inline">6,7,7,8,7</span>; mẫu B gồm <span
+class="math inline">3,5,7,9,11</span>. Câu hỏi: mẫu nào đồng đều hơn?
+Nếu chỉ báo cáo số trung bình <span class="math inline">7</span> thì
+thông tin nào bị mất?</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp kết luận mẫu A đồng đều hơn vì
+các giá trị gần <span class="math inline">7</span>; số trung bình không
+cho biết mức độ xa gần của số liệu quanh nó.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu hai
+mẫu, nói tiếng Việt kèm lệnh tiếng Anh: “Both means are <span
+class="math inline">7</span>. Which sample is more consistent?”
+<em>ICQs:</em> “Do you compare the means or the spread around the mean?”
+(HS trả lời: so sánh độ trải quanh số trung bình.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, tính độ lệch của từng giá trị so với <span
+class="math inline">7</span>; GV gợi ý: “How far is each value from
+<span class="math inline">7</span>?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp báo
+cáo; lớp nhận xét. GV chốt: cần một số đo tổng hợp các độ lệch, nhưng
+cộng trực tiếp các độ lệch có dấu sẽ triệt tiêu nhau nên phải bình
+phương.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+phương sai và độ lệch chuẩn của mẫu ghép nhóm, nối với khoảng biến thiên
+và khoảng tứ phân vị đã học ở Bài 9.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> mean /miːn/ — số trung bình;
+deviation /ˌdiːviˈeɪʃn/ — độ lệch; variance /ˈveəriəns/ — phương sai;
+standard deviation — độ lệch chuẩn.</p>
+<p><strong>Warm-up:</strong> Sample A: <span
+class="math inline">6,7,7,8,7</span>. Sample B: <span
+class="math inline">3,5,7,9,11</span>. Both means are <span
+class="math inline">7</span>.</p>
+<p>Sample A is more consistent because its values are closer to the
+mean.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính được giá trị đại diện, số trung
+bình, phương sai theo hai công thức và độ lệch chuẩn của mẫu ghép nhóm,
+ghi đúng đơn vị.</p>
+<p><strong>b) Nội dung:</strong> 2A. Giá trị đại diện <span
+class="math inline">c_i</span> là trung điểm nhóm; số trung bình có
+trọng số tần số. Ví dụ thời gian hoàn thành bài kiểm tra của <span
+class="math inline">20</span> học sinh: nhóm <span
+class="math inline">[10;14)</span>, <span
+class="math inline">[14;18)</span>, <span
+class="math inline">[18;22)</span>, <span
+class="math inline">[22;26)</span>, <span
+class="math inline">[26;30)</span> phút, tần số <span
+class="math inline">2,5,6,5,2</span>; giá trị đại diện <span
+class="math inline">12,16,20,24,28</span>; <span
+class="math inline">\overline{x}=20</span> phút. 2B. Phương sai là trung
+bình có trọng số của bình phương độ lệch; công thức tính nhanh; <span
+class="math inline">s^2=20{,}8</span> phút<span
+class="math inline">^2</span>, <span
+class="math inline">s\approx4{,}56</span> phút.</p>
+<p><strong>c) Sản phẩm:</strong> HS lập bảng phụ <span
+class="math inline">c_i</span>, <span class="math inline">m_i</span>,
+<span class="math inline">m_ic_i</span>; tính đúng <span
+class="math inline">\overline{x}</span>, <span
+class="math inline">s^2</span>, <span class="math inline">s</span> và
+viết câu diễn giải: thời gian làm bài thường lệch khỏi mức trung bình
+khoảng <span class="math inline">4{,}56</span> phút.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giới
+thiệu bảng thời gian, giao nhiệm vụ 2A: tìm giá trị đại diện và số trung
+bình. Lệnh tiếng Anh: “Find the midpoint of each class first.”
+<em>ICQs:</em> “Do you use the left endpoint or the midpoint?” (HS:
+trung điểm của nhóm.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 4 phút: <span class="math inline">c_i</span> lần lượt <span
+class="math inline">12,16,20,24,28</span>; <span
+class="math inline">\overline{x}=\dfrac{400}{20}=20</span> phút. GV
+giảng 2B trong 6 phút: phương sai theo định nghĩa, lí do bình phương độ
+lệch và chia cho <span class="math inline">n</span>; HS thay số tính
+<span class="math inline">s^2=\dfrac{416}{20}=20{,}8</span>, rồi <span
+class="math inline">s=\sqrt{20{,}8}\approx4{,}56</span> phút. GV giới
+thiệu công thức tính nhanh và cho cặp nhanh kiểm chứng hai công thức cho
+cùng kết quả.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo bảng phụ và phép tính. GV chốt lỗi thường gặp: lấy đầu mút nhóm thay
+giá trị đại diện; chia cho số nhóm thay vì cỡ mẫu; quên trọng số tần số;
+nhầm <span class="math inline">s^2</span> với <span
+class="math inline">s</span> và ghi sai đơn vị.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+ba công thức <span class="math inline">\overline{x}</span>, <span
+class="math inline">s^2</span>, <span class="math inline">s</span>; HS
+đọc mẫu câu “The standard deviation is about <span
+class="math inline">4.56</span> minutes.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> midpoint /ˈmɪdpɔɪnt/ — trung điểm,
+giá trị đại diện; representative value — giá trị đại diện; frequency
+/ˈfriːkwənsi/ — tần số.</p>
+<p><strong>Mean:</strong> <span
+class="math inline">c_i=\dfrac{a_i+b_i}{2}</span>, <span
+class="math inline">\overline{x}=\dfrac{1}{n}\sum m_ic_i</span>.</p>
+<p><strong>Variance:</strong> <span
+class="math inline">s^2=\dfrac{1}{n}\sum
+m_i(c_i-\overline{x})^2=\dfrac{1}{n}\sum
+m_ic_i^2-\overline{x}^2</span>.</p>
+<p><strong>Standard deviation:</strong> <span
+class="math inline">s=\sqrt{s^2}</span>.</p>
+<p><strong>Example:</strong> midpoints <span
+class="math inline">12,16,20,24,28</span>; frequencies <span
+class="math inline">2,5,6,5,2</span>; <span
+class="math inline">n=20</span>.</p>
+<p><span
+class="math inline">\overline{x}=\dfrac{2\cdot12+5\cdot16+6\cdot20+5\cdot24+2\cdot28}{20}=20</span>
+minutes.</p>
+<p><span class="math inline">s^2=\dfrac{416}{20}=20.8</span>; <span
+class="math inline">s=\sqrt{20.8}\approx4.56</span> minutes.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tự lập bảng phụ và tính <span
+class="math inline">\overline{x}</span>, <span
+class="math inline">s^2</span>, <span class="math inline">s</span> cho
+một bảng mới, chọn công thức tính nhanh khi thuận tiện.</p>
+<p><strong>b) Nội dung:</strong> Khối lượng của <span
+class="math inline">20</span> sản phẩm: nhóm <span
+class="math inline">[40;45)</span>, <span
+class="math inline">[45;50)</span>, <span
+class="math inline">[50;55)</span>, <span
+class="math inline">[55;60)</span> gam, tần số <span
+class="math inline">2,6,8,4</span>. Tính số trung bình, phương sai và độ
+lệch chuẩn.</p>
+<p><strong>c) Sản phẩm:</strong> Giá trị đại diện <span
+class="math inline">42{,}5</span>; <span
+class="math inline">47{,}5</span>; <span
+class="math inline">52{,}5</span>; <span
+class="math inline">57{,}5</span> gam; <span
+class="math inline">\overline{x}=51</span> gam; <span
+class="math inline">s^2=20{,}25</span> gam<span
+class="math inline">^2</span>; <span class="math inline">s=4{,}5</span>
+gam.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh: “Build a table with <span class="math inline">c_i</span>, <span
+class="math inline">m_ic_i</span> and <span
+class="math inline">m_ic_i^2</span>.” <em>ICQs:</em> “What is the sample
+size <span class="math inline">n</span>?” (HS: <span
+class="math inline">n=20</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc kiểm tra tổng tần số và chỉ làm tròn ở bước cuối.
+Cặp nhanh tính lại <span class="math inline">s^2</span> bằng công thức
+còn lại để đối chiếu.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày bảng phụ và kết quả; lớp đối chiếu đáp án trên slide, đặc biệt đơn
+vị của <span class="math inline">s^2</span> và <span
+class="math inline">s</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+quy trình: giá trị đại diện, số trung bình, phương sai, độ lệch chuẩn,
+diễn giải kèm đơn vị.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong> midpoints <span
+class="math inline">42.5,47.5,52.5,57.5</span> g; <span
+class="math inline">n=20</span>.</p>
+<p><span
+class="math inline">\overline{x}=\dfrac{2\cdot42.5+6\cdot47.5+8\cdot52.5+4\cdot57.5}{20}=51</span>
+g.</p>
+<p><span class="math inline">s^2=\dfrac{405}{20}=20.25</span>; <span
+class="math inline">s=\sqrt{20.25}=4.5</span> g.</p>
+<p>The masses typically differ from the mean by about <span
+class="math inline">4.5</span> g.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS diễn giải độ lệch chuẩn trong ngữ
+cảnh kiểm soát chất lượng; hoàn thành exit ticket Tiết 1 và nắm bài về
+nhà.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: hai dây chuyền đóng gói
+cùng có khối lượng trung bình <span class="math inline">51</span> gam,
+độ lệch chuẩn lần lượt <span class="math inline">4{,}5</span> gam và
+<span class="math inline">1{,}2</span> gam. Dây chuyền nào ổn định hơn,
+vì sao? Thông tin nào cần thêm trước khi kết luận về chất lượng? Exit
+ticket 3 câu ở Phụ lục 2. Bài về nhà: phiếu học tập câu 1–3, học 6 thuật
+ngữ đầu ở Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> HS kết luận dây chuyền có <span
+class="math inline">s=1{,}2</span> gam ổn định hơn vì khối lượng tập
+trung gần trung bình hơn; cần thêm yêu cầu khối lượng cho phép để đánh
+giá đạt chuẩn hay không. Mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Which line is more stable? Give one reason.”
+<em>ICQs:</em> “Do the two lines have the same mean?” (HS: cùng số trung
+bình <span class="math inline">51</span> gam.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS viết kết
+luận cá nhân bằng tiếng Việt kèm một mẫu câu tiếng Anh; đổi vở kiểm tra
+chéo. GV gợi ý cụm “more concentrated around the mean”.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Hai HS đọc kết
+luận; GV nhận xét, phát exit ticket để HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 so sánh hai mẫu và xét phép cộng,
+nhân hằng số.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Two packing lines both have mean mass
+<span class="math inline">51</span> g. Line 1: <span
+class="math inline">s=4.5</span> g. Line 2: <span
+class="math inline">s=1.2</span> g.</p>
+<p>Line 2 is more stable because its masses are more concentrated around
+the mean.</p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3
+id="tiết-2-period-2-so-sánh-độ-phân-tán-và-phép-biến-đổi-hằng-số">TIẾT 2
+(Period 2): So sánh độ phân tán và phép biến đổi hằng số</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn ba công thức của Tiết 1 và dự
+đoán mẫu ổn định hơn trong Hình 1 trước khi tính.</p>
+<p><strong>b) Nội dung:</strong> Mẫu A ở Tiết 1 có <span
+class="math inline">\overline{x}=20</span> phút, <span
+class="math inline">s\approx4{,}56</span> phút. Mẫu B có cùng các nhóm
+thời gian nhưng tần số <span class="math inline">1,4,10,4,1</span>. Câu
+hỏi: số trung bình của B có bằng <span class="math inline">20</span>
+phút không, độ lệch chuẩn của B lớn hơn hay nhỏ hơn của A?</p>
+<p><strong>c) Sản phẩm:</strong> HS dự đoán <span
+class="math inline">\overline{x}</span> của B vẫn bằng <span
+class="math inline">20</span> phút do tần số đối xứng quanh nhóm giữa,
+và <span class="math inline">s</span> của B nhỏ hơn vì nhiều số liệu dồn
+quanh <span class="math inline">20</span> phút.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+Hình 1, lệnh: “Predict: is the standard deviation of B larger or smaller
+than that of A?” <em>ICQs:</em> “What stays the same in the two
+samples?” (HS: các nhóm và số trung bình.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, kiểm tra tính đối xứng của tần số mẫu B; GV gợi ý so sánh số học
+sinh ở nhóm giữa.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Một cặp nêu dự
+đoán kèm lí do; lớp biểu quyết nhanh.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV dẫn vào
+Hoạt động 2: tính chính xác để kiểm chứng dự đoán và rút điều kiện so
+sánh.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> concentrated /ˈkɒnsntreɪtɪd/ — tập
+trung; stable /ˈsteɪbl/ — ổn định; grouped data — mẫu số liệu ghép
+nhóm.</p>
+<p><strong>Quick review:</strong> <span
+class="math inline">\overline{x}=\dfrac{1}{n}\sum m_ic_i</span>; <span
+class="math inline">s^2=\dfrac{1}{n}\sum m_i(c_i-\overline{x})^2</span>;
+<span class="math inline">s=\sqrt{s^2}</span>.</p>
+<p>Sample B frequencies: <span class="math inline">1,4,10,4,1</span>.
+Predict its mean and standard deviation.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính và so sánh độ lệch chuẩn của
+hai mẫu cùng số trung bình; vận dụng quy luật cộng, nhân hằng số và đổi
+đơn vị đo.</p>
+<p><strong>b) Nội dung:</strong> 2A. Mẫu B: <span
+class="math inline">\overline{x}=20</span> phút, <span
+class="math inline">s^2=12{,}8</span>, <span
+class="math inline">s\approx3{,}58</span> phút, nhỏ hơn mẫu A nên ổn
+định hơn; điều kiện so sánh trực tiếp là cùng đơn vị, số trung bình bằng
+nhau hoặc xấp xỉ nhau. 2B. Nếu <span class="math inline">y=ax+b</span>
+thì <span class="math inline">\overline{y}=a\overline{x}+b</span>, <span
+class="math inline">s_y^2=a^2s_x^2</span>, <span
+class="math inline">s_y=\lvert a\rvert s_x</span>; cộng hằng số không
+đổi độ phân tán; đổi khối lượng sản phẩm từ gam sang ki-lô-gam là nhân
+với <span class="math inline">\dfrac{1}{1000}</span> nên <span
+class="math inline">s</span> từ <span class="math inline">4{,}5</span>
+gam thành <span class="math inline">0{,}0045</span> ki-lô-gam.</p>
+<p><strong>c) Sản phẩm:</strong> HS tính đúng <span
+class="math inline">\overline{x}</span>, <span
+class="math inline">s^2</span>, <span class="math inline">s</span> của
+mẫu B, viết kết luận so sánh có nêu điều kiện; tính đúng số trung bình
+và độ lệch chuẩn sau khi cộng <span class="math inline">5</span> phút
+vào mọi thời gian và sau khi đổi đơn vị khối lượng.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao
+nhiệm vụ 2A tính cho mẫu B, lệnh: “Calculate the mean, variance and
+standard deviation of Sample B.” <em>ICQs:</em> “Which midpoints do you
+use?” (HS: <span class="math inline">12,16,20,24,28</span> phút như mẫu
+A.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS tính 2A
+trong 5 phút và so sánh với mẫu A. GV giảng 2B trong 5 phút: cộng cùng
+một hằng số chỉ dịch chuyển mẫu nên độ lệch không đổi; nhân với <span
+class="math inline">a</span> làm độ lệch nhân với <span
+class="math inline">\lvert a\rvert</span>. HS áp dụng: cộng <span
+class="math inline">5</span> phút vào mẫu A được <span
+class="math inline">\overline{y}=25</span> phút, <span
+class="math inline">s</span> vẫn khoảng <span
+class="math inline">4{,}56</span> phút; đổi <span
+class="math inline">4{,}5</span> gam sang ki-lô-gam được <span
+class="math inline">0{,}0045</span> ki-lô-gam.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Hai cặp báo
+cáo 2A, hai cặp báo cáo 2B. GV chốt lỗi thường gặp: cho rằng cộng hằng
+số làm tăng độ lệch chuẩn; nhân độ lệch chuẩn với <span
+class="math inline">a^2</span> thay vì <span class="math inline">\lvert
+a\rvert</span>; so sánh <span class="math inline">s</span> của hai mẫu
+khác đơn vị hoặc số trung bình chênh lệch nhiều mà không thận trọng.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+điều kiện so sánh và ba công thức biến đổi; HS đọc mẫu câu “Adding a
+constant does not change the standard deviation.”</p>
+</div>
+<div>
+<p><strong>Sample B:</strong> <span
+class="math inline">\overline{x}=20</span> minutes; <span
+class="math inline">s^2=\dfrac{256}{20}=12.8</span>; <span
+class="math inline">s\approx3.58</span> minutes.</p>
+<p><strong>Comparison:</strong> Same unit and same mean. Sample B has a
+smaller standard deviation, so it is more stable.</p>
+<p><strong>Adding and multiplying:</strong> if <span
+class="math inline">y=ax+b</span>, then <span
+class="math inline">\overline{y}=a\overline{x}+b</span>, <span
+class="math inline">s_y^2=a^2s_x^2</span>, <span
+class="math inline">s_y=\lvert a\rvert s_x</span>.</p>
+<p>Adding <span class="math inline">5</span> minutes: mean <span
+class="math inline">25</span> minutes, <span
+class="math inline">s</span> unchanged. Changing grams to kilograms:
+<span class="math inline">s=4.5</span> g <span
+class="math inline">=0.0045</span> kg.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tìm tần số chưa biết từ số trung
+bình cho trước, sau đó tính phương sai và độ lệch chuẩn của mẫu hoàn
+chỉnh.</p>
+<p><strong>b) Nội dung:</strong> Điểm kiểm tra của một lớp: nhóm <span
+class="math inline">[4;6)</span>, <span
+class="math inline">[6;8)</span>, <span
+class="math inline">[8;10)</span>, số học sinh lần lượt <span
+class="math inline">2</span>, <span class="math inline">x</span>, <span
+class="math inline">6</span>. Biết điểm trung bình là <span
+class="math inline">7{,}5</span>. Tìm <span
+class="math inline">x</span>, rồi tính phương sai và độ lệch chuẩn, làm
+tròn độ lệch chuẩn đến hai chữ số thập phân.</p>
+<p><strong>c) Sản phẩm:</strong> Giá trị đại diện <span
+class="math inline">5,7,9</span>; phương trình <span
+class="math inline">\dfrac{64+7x}{8+x}=7{,}5</span> cho <span
+class="math inline">x=8</span>; <span
+class="math inline">s^2=1{,}75</span>, <span
+class="math inline">s\approx1{,}32</span> điểm.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao bài,
+lệnh: “Use the mean to find <span class="math inline">x</span> first.
+Remember <span class="math inline">x</span> is also in the sample size.”
+<em>ICQs:</em> “Does <span class="math inline">x</span> appear only in
+the numerator?” (HS: <span class="math inline">x</span> xuất hiện ở cả
+tử số và mẫu số <span class="math inline">n=8+x</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp: lập phương trình, giải được <span class="math inline">x=8</span>,
+kiểm tra <span class="math inline">x</span> là số nguyên không âm, rồi
+tính <span class="math inline">s^2</span> và <span
+class="math inline">s</span>. GV quan sát, nhắc không bỏ qua <span
+class="math inline">x</span> ở mẫu số.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Hai cặp trình
+bày phương trình và phép tính phương sai; lớp đối chiếu đáp án trên
+slide.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+dạng bài tìm đại lượng chưa biết: gọi ẩn, lập phương trình từ dữ kiện,
+đối chiếu điều kiện, tính tiếp đại lượng yêu cầu.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong> midpoints <span
+class="math inline">5,7,9</span>.</p>
+<p><span class="math inline">\dfrac{2\cdot5+7x+6\cdot9}{8+x}=7.5</span>,
+so <span class="math inline">\dfrac{64+7x}{8+x}=7.5</span> and <span
+class="math inline">x=8</span>.</p>
+<p><span
+class="math inline">s^2=\dfrac{2(5-7.5)^2+8(7-7.5)^2+6(9-7.5)^2}{16}=\dfrac{28}{16}=1.75</span>;
+<span class="math inline">s\approx1.32</span> points.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng độ lệch chuẩn và phép đổi
+đơn vị vào đánh giá độ ổn định; hoàn thành exit ticket Tiết 2; nhận bài
+về nhà và chuẩn bị chương mới.</p>
+<p><strong>b) Nội dung:</strong> Tình huống: một quy trình đóng gói có
+khối lượng trung bình <span class="math inline">51</span> gam, độ lệch
+chuẩn <span class="math inline">4{,}5</span> gam. Sau khi hiệu chỉnh,
+mọi sản phẩm nặng thêm đúng <span class="math inline">2</span> gam. Hỏi
+số trung bình và độ lệch chuẩn mới; quy trình có ổn định hơn không? Nếu
+báo cáo bằng ki-lô-gam thì độ lệch chuẩn là bao nhiêu? Exit ticket 3 câu
+ở Phụ lục 2. Bài về nhà: phiếu học tập câu 4–6, học toàn bộ thuật ngữ
+Phụ lục 1, đọc trước Bài 11. Nguyên hàm.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp kết luận số trung bình mới
+<span class="math inline">53</span> gam, độ lệch chuẩn vẫn <span
+class="math inline">4{,}5</span> gam nên độ ổn định không đổi; đổi sang
+ki-lô-gam, <span class="math inline">s=0{,}0045</span> ki-lô-gam. Mỗi HS
+nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống, lệnh: “Every mass increases by <span class="math inline">2</span>
+g. What happens to the mean and the standard deviation?” <em>ICQs:</em>
+“Is this adding a constant or multiplying by a constant?” (HS: cộng hằng
+số.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS thảo luận
+cặp, viết kết luận tiếng Việt kèm một mẫu câu tiếng Anh; GV hỗ trợ cụm
+“does not change”.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp báo
+cáo; GV chốt phân biệt dịch chuyển mẫu với thay đổi độ phân tán. GV phát
+exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết chương: <span
+class="math inline">R</span> và <span
+class="math inline">\Delta_Q</span> đo độ trải theo vị trí, <span
+class="math inline">s</span> đo độ phân tán quanh số trung bình.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> Mean mass <span
+class="math inline">51</span> g, <span class="math inline">s=4.5</span>
+g. Every mass increases by <span class="math inline">2</span> g.</p>
+<p>New mean: <span class="math inline">53</span> g. Standard deviation:
+still <span class="math inline">4.5</span> g <span
+class="math inline">=0.0045</span> kg. Stability does not change.</p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 11 in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>grouped data</td>
+<td>/ɡruːpt ˈdeɪtə/</td>
+<td>mẫu số liệu ghép nhóm</td>
+<td>The test times are grouped data.</td>
+</tr>
+<tr>
+<td>frequency</td>
+<td>/ˈfriːkwənsi/</td>
+<td>tần số</td>
+<td>The frequency of <span class="math inline">[18;22)</span> is <span
+class="math inline">6</span>.</td>
+</tr>
+<tr>
+<td>midpoint</td>
+<td>/ˈmɪdpɔɪnt/</td>
+<td>trung điểm nhóm</td>
+<td>The midpoint of <span class="math inline">[18;22)</span> is <span
+class="math inline">20</span>.</td>
+</tr>
+<tr>
+<td>representative value</td>
+<td>/ˌreprɪˈzentətɪv ˈvæljuː/</td>
+<td>giá trị đại diện</td>
+<td>We use <span class="math inline">20</span> as the representative
+value.</td>
+</tr>
+<tr>
+<td>mean</td>
+<td>/miːn/</td>
+<td>số trung bình</td>
+<td>The mean is <span class="math inline">\overline{x}=20</span>
+minutes.</td>
+</tr>
+<tr>
+<td>deviation</td>
+<td>/ˌdiːviˈeɪʃn/</td>
+<td>độ lệch</td>
+<td>The deviation is <span
+class="math inline">c_i-\overline{x}</span>.</td>
+</tr>
+<tr>
+<td>variance</td>
+<td>/ˈveəriəns/</td>
+<td>phương sai</td>
+<td>The variance is <span class="math inline">s^2=20.8</span>.</td>
+</tr>
+<tr>
+<td>standard deviation</td>
+<td>/ˈstændəd ˌdiːviˈeɪʃn/</td>
+<td>độ lệch chuẩn</td>
+<td>The standard deviation is about <span
+class="math inline">4.56</span> minutes.</td>
+</tr>
+<tr>
+<td>concentrated</td>
+<td>/ˈkɒnsntreɪtɪd/</td>
+<td>tập trung</td>
+<td>The data are concentrated around the mean.</td>
+</tr>
+<tr>
+<td>stable</td>
+<td>/ˈsteɪbl/</td>
+<td>ổn định</td>
+<td>A smaller <span class="math inline">s</span> means a more stable
+process.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Find the midpoint of each class first.” (Tìm trung điểm của mỗi nhóm
+trước.); “Build a table with <span class="math inline">c_i</span>, <span
+class="math inline">m_ic_i</span> and <span
+class="math inline">m_ic_i^2</span>.” (Lập bảng gồm các cột đã nêu.);
+“Check the unit of your answer.” (Kiểm tra đơn vị của đáp án.); “Which
+sample is more stable?” (Mẫu nào ổn định hơn?); “Adding a constant does
+not change the standard deviation.” (Cộng hằng số không làm thay đổi độ
+lệch chuẩn.); “Hand in your exit ticket.” (Nộp exit ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 10. Phương sai và độ lệch chuẩn
+(Worksheet — Lesson 10. Variance and Standard Deviation).</strong> Họ
+tên HS: ………… Lớp: ………… <em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý tiếng
+Việt trong ngoặc. (Instructions: questions in English, Vietnamese hints
+in brackets.)</em></p>
+<p><strong>Question 1.</strong> Test times (minutes) of <span
+class="math inline">20</span> students are grouped as <span
+class="math inline">[10;14)</span>, <span
+class="math inline">[14;18)</span>, <span
+class="math inline">[18;22)</span>, <span
+class="math inline">[22;26)</span>, <span
+class="math inline">[26;30)</span> with frequencies <span
+class="math inline">2,5,6,5,2</span>. Find the midpoints, the mean, the
+variance and the standard deviation. <em>(Tìm giá trị đại diện, số trung
+bình, phương sai và độ lệch chuẩn.)</em></p>
+<p><strong>Question 2.</strong> Explain in Vietnamese why the variance
+formula divides by <span class="math inline">n</span> and not by the
+number of classes. <em>(Giải thích vì sao công thức phương sai chia cho
+cỡ mẫu mà không chia cho số nhóm.)</em></p>
+<p><strong>Question 3.</strong> A sample has variance <span
+class="math inline">s^2=36</span> cm<span class="math inline">^2</span>.
+Find the standard deviation and state its unit. <em>(Tìm độ lệch chuẩn
+và nêu đơn vị.)</em></p>
+<p><strong>Question 4.</strong> Product masses (g) are grouped as <span
+class="math inline">[40;45)</span>, <span
+class="math inline">[45;50)</span>, <span
+class="math inline">[50;55)</span>, <span
+class="math inline">[55;60)</span> with frequencies <span
+class="math inline">2,6,8,4</span>. Calculate the mean, variance and
+standard deviation. Then write the standard deviation in kilograms.
+<em>(Tính số trung bình, phương sai, độ lệch chuẩn; đổi độ lệch chuẩn
+sang ki-lô-gam.)</em></p>
+<p><strong>Question 5.</strong> Scores are grouped as <span
+class="math inline">[4;6)</span>, <span
+class="math inline">[6;8)</span>, <span
+class="math inline">[8;10)</span> with frequencies <span
+class="math inline">2,x,6</span>. The mean score is <span
+class="math inline">7.5</span>. Find <span class="math inline">x</span>,
+the variance and the standard deviation. <em>(Tìm tần số chưa biết,
+phương sai và độ lệch chuẩn.)</em></p>
+<p><strong>Question 6.</strong> Every value in a data set is multiplied
+by <span class="math inline">3</span> and then increased by <span
+class="math inline">5</span>. The original mean is <span
+class="math inline">10</span> and the original standard deviation is
+<span class="math inline">2</span>. Find the new mean and the new
+standard deviation. Write one English sentence explaining the effect of
+adding <span class="math inline">5</span>. <em>(Mỗi số liệu nhân với
+<span class="math inline">3</span> rồi cộng <span
+class="math inline">5</span>; tìm số trung bình và độ lệch chuẩn mới;
+viết một câu tiếng Anh giải thích ảnh hưởng của phép cộng <span
+class="math inline">5</span>.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Giá trị đại diện của nhóm <span
+class="math inline">[14;18)</span> là: A. <span
+class="math inline">14</span> B. <span class="math inline">16</span> C.
+<span class="math inline">18</span> D. <span
+class="math inline">32</span>. 2. Nếu <span
+class="math inline">s^2=20{,}8</span> phút<span
+class="math inline">^2</span> thì độ lệch chuẩn <span
+class="math inline">s</span> xấp xỉ: A. <span
+class="math inline">20{,}8</span> phút B. <span
+class="math inline">10{,}4</span> phút C. <span
+class="math inline">4{,}56</span> phút D. <span
+class="math inline">432{,}64</span> phút. 3. Complete the sentence: “The
+standard deviation is the square root of the ………… .” <em>(Điền thuật ngữ
+tiếng Anh còn thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Cộng <span class="math inline">5</span> vào mọi số
+liệu của một mẫu. Số trung bình và độ lệch chuẩn thay đổi thế nào? 2.
+Hai mẫu cùng đơn vị, cùng số trung bình, mẫu A có <span
+class="math inline">s=3</span>, mẫu B có <span
+class="math inline">s=5</span>. Mẫu nào ổn định hơn? A. Mẫu A B. Mẫu B
+C. Hai mẫu như nhau D. Không kết luận được. 3. Write one English
+sentence: “A smaller standard deviation means the data are more …………
+around the mean.” <em>(Hoàn thành câu tiếng Anh.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: Giá trị đại diện
+<span class="math inline">12,16,20,24,28</span> phút; <span
+class="math inline">\overline{x}=20</span> phút; <span
+class="math inline">s^2=20{,}8</span> phút<span
+class="math inline">^2</span>; <span
+class="math inline">s\approx4{,}56</span> phút. - Question 2: Phương sai
+là trung bình của các bình phương độ lệch trên toàn bộ <span
+class="math inline">n</span> số liệu, trong đó mỗi nhóm đóng góp <span
+class="math inline">m_i</span> số liệu cùng dùng giá trị đại diện <span
+class="math inline">c_i</span>; chia cho số nhóm sẽ bỏ qua trọng số tần
+số và không còn là trung bình trên từng số liệu. - Question 3: <span
+class="math inline">s=\sqrt{36}=6</span> cm. - Question 4: <span
+class="math inline">\overline{x}=51</span> gam; <span
+class="math inline">s^2=20{,}25</span> gam<span
+class="math inline">^2</span>; <span class="math inline">s=4{,}5</span>
+gam <span class="math inline">=0{,}0045</span> ki-lô-gam. - Question 5:
+<span class="math inline">x=8</span>; <span
+class="math inline">s^2=1{,}75</span>; <span
+class="math inline">s\approx1{,}32</span> điểm. - Question 6: Số trung
+bình mới <span class="math inline">3\cdot10+5=35</span>; độ lệch chuẩn
+mới <span class="math inline">\lvert3\rvert\cdot2=6</span>. Câu mẫu:
+“Adding <span class="math inline">5</span> shifts the mean but does not
+change the standard deviation.”</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-C; 3: variance.
+Tiết 2: 1: Số trung bình tăng thêm <span class="math inline">5</span>,
+độ lệch chuẩn không đổi; 2-A; 3: concentrated.</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu chấm theo ý: đúng giá trị
+đại diện, đúng bảng phụ và tổng có trọng số, chia cho <span
+class="math inline">n</span>, lấy căn để được <span
+class="math inline">s</span>, ghi đúng đơn vị, kết luận so sánh có nêu
+điều kiện cùng đơn vị và số trung bình gần bằng nhau. Lỗi chính tả, phát
+âm tiếng Anh nhỏ không trừ điểm toán; chỉ ghi nhận ở cột ngôn ngữ của
+rubric. HS viết đáp án bằng tiếng Việt vẫn được điểm toán đầy đủ nếu lập
+luận đúng, thuật ngữ tiếng Anh chấm riêng ở cột ngôn ngữ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Tính đúng <span class="math inline">\overline{x}</span>, <span
+class="math inline">s^2</span>, <span class="math inline">s</span>; so
+sánh và biến đổi hằng số đúng, có đơn vị</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như làm tròn hoặc thiếu đơn vị</td>
+<td>Lấy đầu mút thay giá trị đại diện, chia cho số nhóm, hoặc nhầm <span
+class="math inline">s^2</span> với <span
+class="math inline">s</span></td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự lập bảng tính <span class="math inline">m_ic_i</span>, <span
+class="math inline">m_ic_i^2</span> bằng công cụ được phép, không chia
+sẻ thông tin cá nhân</td>
+<td>Dùng bảng tính khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở bảng tính trống, nhập
+các nhóm thời gian và tần số <span class="math inline">2,5,6,5,2</span>;
+thêm cột giá trị đại diện <span
+class="math inline">12,16,20,24,28</span>, cột <span
+class="math inline">m_ic_i</span> và cột <span
+class="math inline">m_ic_i^2</span> bằng công thức nhân hai cột tương
+ứng; dùng hàm tổng để tính <span class="math inline">\sum m_ic_i</span>,
+<span class="math inline">\sum m_ic_i^2</span>, rồi tính <span
+class="math inline">\overline{x}</span>, <span
+class="math inline">s^2</span> theo công thức tính nhanh và <span
+class="math inline">s=\sqrt{s^2}</span>. Cho HS dự đoán trước, tính tay
+một phần, sau đó đối chiếu với bảng tính. Chỉ dùng số liệu giả định của
+bài học; HS không nhập thông tin cá nhân, không cần tài khoản. Nếu không
+có thiết bị, thay bằng bảng phụ kẻ tay và máy tính cầm tay.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 12, tập 1,
+bộ Kết nối tri thức với cuộc sống, Chương III. Các số đặc trưng đo mức
+độ phân tán của mẫu số liệu ghép nhóm, Bài 10. Phương sai và độ lệch
+chuẩn của mẫu số liệu ghép nhóm. - Công văn 5512/BGDĐT-GDTrH về xây dựng
+kế hoạch bài dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về khung năng
+lực số của người học. - Chương trình giáo dục phổ thông môn Toán (yêu
+cầu cần đạt về phương sai và độ lệch chuẩn của mẫu số liệu ghép
+nhóm).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể thay bảng số liệu giả định bằng
+số liệu phù hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời
+lượng mỗi tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai10-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai10-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=12">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 12 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>

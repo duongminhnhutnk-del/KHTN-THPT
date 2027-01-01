@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 13. Ứng dụng hình học của tích phân — KHBD song ngữ Mức 2 Toán 12</title>
+<meta name="description" content="Kế hoạch bài dạy song ngữ Mức 2 Toán 12 Bài 13. Ứng dụng hình học của tích phân (Geometric Applications of Integrals): xem trực tiếp trên web, tải file Word khi cần.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--navy:#16324f;--gold:#b8860b;--bg:#faf7ef;--mut:#5b6b7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:#1d2b38;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 20px}header .wrap,main{max-width:980px;margin:0 auto}
+header a{color:#f2c94c}header h1{margin:6px 0;font-size:clamp(20px,3.6vw,30px);line-height:1.3}
+header .en{color:#d8e2ec;font-style:italic;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit;border:1px solid #f2c94c}
+.btn.dl{background:#f2c94c;color:#16324f}.btn.ghost{background:transparent;color:#fff;border-color:#7d94a9;text-decoration:none}
+main{padding:24px 20px 50px;background:#fff;margin-top:18px;margin-bottom:30px;border:1px solid var(--line);border-radius:14px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-top:34px}
+h3{color:var(--navy);margin-top:26px}h4{color:#8a6508;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ecd9;color:var(--navy)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.twocol>div{padding:12px 16px}.twocol>div:first-child{border-right:1px solid var(--line);background:#fffdf6}
+.twocol>div:last-child{background:#f4f8fc}
+.twocol .colhead{font-weight:700;color:var(--navy);background:#f3ecd9;margin:-12px -16px 10px;padding:8px 16px}
+figure{text-align:center;margin:16px 0}figure img{max-width:min(560px,100%);height:auto}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.katex{font-size:1.04em}.math.display{display:block;overflow-x:auto;padding:6px 0}
+footer{text-align:center;color:var(--mut);padding:0 20px 30px;font-size:14px}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.twocol>div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<header><div class="wrap">
+<p style="margin:0"><a href="../../../">← Cổng tài nguyên TOÁN THPT</a> · <a href="../?lop=12">Danh mục KHBD song ngữ</a> · Toán 12</p>
+<h1>Bài 13. Ứng dụng hình học của tích phân</h1>
+<p class="en">Lesson 13. Geometric Applications of Integrals — Bilingual lesson plan, CLIL Level 2</p>
+<div class="actions">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai13-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai13-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" href="../?lop=12">← Các bài Toán 12</a>
+</div>
+</div></header>
+<main>
+<p><strong>SỞ GD&amp;ĐT …………</strong> — <strong>CỘNG HÒA XÃ HỘI CHỦ
+NGHĨA VIỆT NAM</strong> — <em>Độc lập - Tự do - Hạnh phúc</em></p>
+<p><strong>TRƯỜNG …………</strong> — <strong>TỔ TOÁN</strong> — …………, ngày
+…… tháng …… năm ……</p>
+<p><strong>Giáo viên thực hiện:</strong> ………… | <strong>Giáo viên Tiếng
+Anh phối hợp rà soát:</strong> …………</p>
+<p><strong>Bài 13. ỨNG DỤNG HÌNH HỌC CỦA TÍCH PHÂN</strong> <em>(Lesson
+13. Geometric Applications of Integrals)</em></p>
+<p><strong>Môn học:</strong> Toán (Mathematics) · <strong>Lớp:</strong>
+12 · <strong>Thời lượng:</strong> 2 tiết (2 <span
+class="math inline">\times</span> 45 phút)</p>
+<p><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống (Toán 12,
+tập 2), Chương IV. Nguyên hàm và tích phân. Theo Phụ lục IV Công văn
+5512/BGDĐT-GDTrH.</p>
+<p><strong>Mức độ triển khai Tiếng Anh (CLIL):</strong> ☑ Mức 2 (Có tích
+hợp tiếng Anh): thuật ngữ, đề bài, lệnh hoạt động và tóm tắt bằng tiếng
+Anh; giảng giải kết hợp tiếng Việt (mục tiêu khoảng 25% tiếng Anh – 75%
+tiếng Việt).</p>
+<p><strong>Phân bổ các tiết:</strong> Tiết 1 — diện tích hình phẳng giới
+hạn bởi đồ thị hàm số với trục hoành và bởi hai đồ thị hàm số. Tiết 2 —
+thể tích vật thể khi biết diện tích thiết diện và thể tích khối tròn
+xoay quanh trục <span class="math inline">Ox</span>, vận dụng vào bài
+toán thực tiễn.</p>
+<h2 id="i.-mục-tiêu-objectives">I. MỤC TIÊU (OBJECTIVES)</h2>
+<p>Sau bài học, học sinh (HS) đạt được các yêu cầu sau. Phần tiếng Anh
+chỉ dùng ở mức thuật ngữ, định nghĩa ngắn, lệnh hoạt động, ghi bảng và
+đề phiếu học tập; phần giảng giải, lập luận và chữa bài chủ yếu bằng
+tiếng Việt để bảo đảm HS nắm chắc bản chất toán học trước khi diễn đạt
+bằng tiếng Anh. Điểm xuyên suốt của bài là phân biệt tích phân có dấu
+với đại lượng hình học luôn không âm: diện tích và thể tích.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung Tiếng Việt</th>
+<th>Nội dung Tiếng Anh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiến thức (Knowledge)</td>
+<td>• Tính diện tích hình phẳng giới hạn bởi đồ thị <span
+class="math inline">y=f(x)</span>, trục hoành, <span
+class="math inline">x=a</span>, <span class="math inline">x=b</span>
+bằng <span
+class="math inline">S=\int_a^b\left|f(x)\right|\,\mathrm{d}x</span>,
+biết chia khoảng theo nghiệm của <span class="math inline">f(x)=0</span>
+để bỏ dấu giá trị tuyệt đối.<br>• Tính diện tích hình phẳng giới hạn bởi
+hai đồ thị <span class="math inline">y=f(x)</span>, <span
+class="math inline">y=g(x)</span> bằng <span
+class="math inline">S=\int_a^b\left|f(x)-g(x)\right|\,\mathrm{d}x</span>,
+tự tìm cận từ phương trình hoành độ giao điểm <span
+class="math inline">f(x)=g(x)</span>.<br>• Tính thể tích vật thể khi
+biết diện tích thiết diện <span class="math inline">S(x)</span> bằng
+<span class="math inline">V=\int_a^b S(x)\,\mathrm{d}x</span>.<br>• Tính
+thể tích khối tròn xoay quanh trục <span class="math inline">Ox</span>
+bằng <span
+class="math inline">V=\pi\int_a^b\left[f(x)\right]^2\,\mathrm{d}x</span>,
+phân biệt rõ khi nào có thừa số <span class="math inline">\pi</span> và
+bình phương.<br>• Vận dụng vào diện tích mảnh đất, thể tích bồn chứa, lọ
+hoa và diễn giải kết quả kèm đơn vị.</td>
+<td>• Find the area between a curve <span
+class="math inline">y=f(x)</span> and the <span
+class="math inline">x</span>-axis by <span
+class="math inline">S=\int_a^b\left|f(x)\right|\,\mathrm{d}x</span>,
+splitting the interval at the zeros of <span
+class="math inline">f</span>.<br>• Find the area between two curves by
+<span
+class="math inline">S=\int_a^b\left|f(x)-g(x)\right|\,\mathrm{d}x</span>,
+finding the limits from <span class="math inline">f(x)=g(x)</span>.<br>•
+Find the volume of a solid from its cross-sectional area <span
+class="math inline">S(x)</span> by <span class="math inline">V=\int_a^b
+S(x)\,\mathrm{d}x</span>.<br>• Find the volume of a solid of revolution
+about the <span class="math inline">x</span>-axis by <span
+class="math inline">V=\pi\int_a^b\left[f(x)\right]^2\,\mathrm{d}x</span>.<br>•
+Apply these formulas to land area and container volume, with correct
+units.</td>
+</tr>
+<tr>
+<td>Năng lực Toán học (Mathematical competencies)</td>
+<td>• Tư duy và lập luận toán học: giải thích vì sao diện tích luôn
+không âm trong khi tích phân có dấu có thể âm hoặc bằng <span
+class="math inline">0</span>, vì sao phải chia khoảng tại giao
+điểm.<br>• Mô hình hóa toán học: chuyển mảnh đất, mặt cắt, bồn chứa
+thành miền phẳng hoặc vật thể mô tả bằng hàm số, chọn hệ trục và đơn vị
+phù hợp.<br>• Giải quyết vấn đề toán học: chọn đúng một trong bốn công
+thức diện tích, thể tích; kiểm tra tính hợp lí của độ lớn kết quả.<br>•
+Giao tiếp toán học: trình bày lời giải tiếng Việt kèm thuật ngữ và mẫu
+câu tiếng Anh như “The area is … square units.”<br>• Sử dụng công cụ,
+phương tiện học toán: dùng phần mềm vẽ đồ thị để nhìn miền phẳng, kiểm
+tra giao điểm và ước lượng diện tích trước khi tính chính xác.</td>
+<td>• Mathematical thinking and reasoning: explain why area is never
+negative although a signed integral can be.<br>• Mathematical modelling:
+turn land, cross-sections and containers into regions or solids
+described by functions.<br>• Problem solving: choose the right area or
+volume formula and check that the size of the answer is reasonable.<br>•
+Mathematical communication: present solutions in Vietnamese with English
+terms and sentence frames.<br>• Using mathematical tools: graph the
+region and check intersection points before computing exactly.</td>
+</tr>
+<tr>
+<td>Năng lực chung (General competencies)</td>
+<td>• Tự chủ và tự học: tự đọc Terminology Box, tự kiểm tra bằng exit
+ticket cuối mỗi tiết, ghi lại lỗi sai của bản thân.<br>• Giao tiếp và
+hợp tác: thảo luận theo cặp với vai rõ ràng — người đọc đề tiếng Anh,
+người lập luận tiếng Việt, người trình bày; đổi vai giữa các hoạt
+động.<br>• Giải quyết vấn đề và sáng tạo: đề xuất cách đặt hệ trục khác
+nhau cho cùng một mảnh đất và so sánh độ đơn giản của tích phân.</td>
+<td>• Autonomy and self-study: read the Terminology Box and check
+learning with the exit ticket.<br>• Communication and collaboration:
+work in pairs with clear roles — reader, reasoner, presenter.<br>•
+Problem solving and creativity: suggest different coordinate choices for
+the same land plot and compare them.</td>
+</tr>
+<tr>
+<td>Phẩm chất (Qualities)</td>
+<td>• Trung thực: ghi nhận kết quả âm là dấu hiệu sai cách làm đối với
+diện tích, thể tích, không tự đổi dấu cho “đẹp”.<br>• Trách nhiệm: hoàn
+thành phiếu học tập, nộp exit ticket đúng thời gian, ghi đơn vị đầy
+đủ.<br>• Chăm chỉ: luyện thuật ngữ tiếng Anh và quy trình bốn bước của
+mỗi dạng toán.</td>
+<td>• Honesty: treat a negative area or volume as a sign of an error,
+not something to fix by changing the sign.<br>• Responsibility: finish
+the worksheet, hand in the exit ticket on time and always write
+units.<br>• Diligence: practise the English terms and the four-step
+routine for each problem type.</td>
+</tr>
+<tr>
+<td>Mục tiêu ngôn ngữ CLIL (CLIL language objectives)</td>
+<td>HS đọc, viết và dùng đúng 10 thuật ngữ: area, region, curve,
+intersection point, cross-section, solid, volume, solid of revolution,
+radius, square units (cubic units). Mẫu câu: “The region is bounded by
+…”; “First, solve <span class="math inline">f(x)=g(x)</span> to find the
+limits.”; “The area is <span class="math inline">\dfrac{4}{3}</span>
+square units.”; “The volume is <span class="math inline">8\pi</span>
+cubic units.”</td>
+<td>Students read, write and use 10 key terms: area, region, curve,
+intersection point, cross-section, solid, volume, solid of revolution,
+radius, square units (cubic units), and use the sentence frames listed
+in the Vietnamese column.</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence, Thông tư 02/2025/TT-BGDĐT)</td>
+<td>• Khai thác thông tin và dữ liệu: dùng công cụ vẽ đồ thị được GV cho
+phép để kiểm tra giao điểm, dấu của hàm số và hình dạng miền phẳng.<br>•
+Sáng tạo nội dung số: chụp hoặc trình chiếu lời giải của nhóm theo kênh
+lớp học nếu nhà trường tổ chức, không kèm thông tin cá nhân.<br>• An
+toàn: không chia sẻ họ tên đầy đủ, số điện thoại, địa chỉ, ảnh cá nhân
+lên trang công cộng; chỉ dùng tài khoản học tập do nhà trường cấp. GV
+không thu thập dữ liệu cá nhân của HS trong bài học này; HS làm bài trên
+giấy vẫn đạt mục tiêu toán và ngôn ngữ, phần năng lực số ghi “chưa quan
+sát được”.</td>
+<td>• Information and data literacy: use an approved graphing tool to
+check intersection points and the sign of a function.<br>• Digital
+content creation: share a group solution through the class channel with
+no personal information.<br>• Safety: do not share full names, phone
+numbers, addresses or personal photos on public sites. No personal data
+is collected in this lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii.-thiết-bị-dạy-học-và-học-liệu-teaching-aids-materials">II.
+THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU (TEACHING AIDS &amp; MATERIALS)</h2>
+<p><strong>Giáo viên (Teacher):</strong> sách giáo khoa Toán 12 tập 2
+(Kết nối tri thức với cuộc sống); slide hoặc bảng phụ chứa Terminology
+Box của từng hoạt động, hình miền phẳng tô màu, hình khối tròn xoay và
+đáp án ngắn bằng tiếng Anh; phiếu học tập song ngữ in sẵn (Phụ lục 2) và
+exit ticket của hai tiết; máy chiếu, máy tính, máy tính cầm tay dự
+phòng; đồng hồ bấm giờ hiển thị trên màn hình.</p>
+<p><strong>Học sinh (Students):</strong> sách giáo khoa, vở ghi, bút hai
+màu (một màu ghi nội dung tiếng Việt, một màu gạch chân thuật ngữ tiếng
+Anh), máy tính cầm tay, thước kẻ để phác họa miền phẳng, phiếu học tập
+và exit ticket do GV phát.</p>
+<p><strong>Học liệu số (Digital materials):</strong> khi điều kiện cho
+phép, GV chiếu đồ thị bằng phần mềm vẽ đồ thị (chẳng hạn GeoGebra) để tô
+màu miền giới hạn bởi <span class="math inline">y=x^2</span> và <span
+class="math inline">y=2x</span>, kéo điểm trên trục <span
+class="math inline">Ox</span> cho HS thấy thiết diện tròn bán kính <span
+class="math inline">\left|f(x)\right|</span> của khối tròn xoay. HS quan
+sát và dự đoán, không cần tài khoản cá nhân, không đăng nhập trang lạ,
+không gửi dữ liệu cá nhân. Hướng dẫn thao tác ở Phụ lục 4.</p>
+<p><strong>Phương án dự phòng (Backup plan):</strong> nếu không có máy
+chiếu hoặc mất điện, GV vẽ miền phẳng và mặt cắt khối tròn xoay lên bảng
+theo cột phải của các bảng tổ chức thực hiện, dùng phấn màu tô miền;
+phiếu học tập và exit ticket vẫn dùng bản giấy như bình thường.</p>
+<p><strong>Lưu ý tổ chức:</strong> lớp chia cặp cố định trong hai tiết.
+GV nhắc ngay từ đầu: diện tích và thể tích không bao giờ âm; nếu tính ra
+số âm thì phải kiểm tra lại dấu và cận. Lỗi phát âm tiếng Anh nhỏ không
+làm mất điểm toán.</p>
+<h2 id="iii.-tiến-trình-dạy-học-teaching-procedure">III. TIẾN TRÌNH DẠY
+HỌC (TEACHING PROCEDURE)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Hoạt động</th>
+<th>Nội dung chính</th>
+<th>Thời lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Tích phân có dấu bằng <span class="math inline">0</span> nhưng diện
+tích bằng <span class="math inline">1</span></td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Diện tích với trục hoành; 2B. Diện tích giữa hai đồ thị</td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Diện tích parabol, hai đường cong, đọc từ tích phân cho sẵn</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>1</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Diện tích mảnh đất, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ1. Mở đầu (Warm-up)</td>
+<td>Thể tích hình trụ và ý tưởng thiết diện</td>
+<td>5 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ2. Hình thành kiến thức mới (New knowledge)</td>
+<td>2A. Thể tích theo diện tích thiết diện; 2B. Khối tròn xoay quanh
+<span class="math inline">Ox</span></td>
+<td>20 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ3. Luyện tập (Practice)</td>
+<td>Thiết diện cho sẵn, khối tròn xoay, phân biệt hai công thức</td>
+<td>13 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HĐ4. Vận dụng (Application)</td>
+<td>Thể tích lọ hoa, exit ticket, giao bài về nhà</td>
+<td>7 phút</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng mỗi tiết: <span class="math inline">5+20+13+7=45</span> phút.
+Thời lượng từng bước trong mỗi hoạt động cộng khớp với thời lượng của
+hoạt động đó.</p>
+<h3
+id="tiết-1-period-1-diện-tích-hình-phẳng-area-of-a-plane-region">TIẾT 1
+(Period 1): Diện tích hình phẳng (Area of a plane region)</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nhận ra tích phân có dấu có thể bằng
+<span class="math inline">0</span> trong khi diện tích hình phẳng vẫn là
+số không âm; làm quen thuật ngữ area, region, bounded by.</p>
+<p><strong>b) Nội dung:</strong> Đồ thị <span
+class="math inline">y=x-1</span> trên đoạn <span
+class="math inline">[0;2]</span> cắt trục hoành tại <span
+class="math inline">x=1</span>. GV cho sẵn <span
+class="math inline">\int_0^2 (x-1)\,\mathrm{d}x=0</span> và hỏi diện
+tích hình phẳng giới hạn bởi đồ thị, trục hoành, <span
+class="math inline">x=0</span>, <span class="math inline">x=2</span> có
+bằng <span class="math inline">0</span> không. HS dự đoán, tính diện
+tích hai tam giác vuông cân cạnh <span class="math inline">1</span> ở
+hai phía trục hoành.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp kết luận diện tích bằng <span
+class="math inline">\dfrac{1}{2}+\dfrac{1}{2}=1</span> (đơn vị diện
+tích), khác tích phân có dấu bằng <span class="math inline">0</span> vì
+phần dưới trục hoành đóng góp giá trị âm triệt tiêu phần trên.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu đồ
+thị và câu hỏi, nói tiếng Việt kèm lệnh tiếng Anh: “The signed integral
+is zero. Is the area also zero?” <em>ICQs:</em> “Do you answer about the
+integral or about the area?” (HS: về diện tích hình phẳng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+theo cặp, phác họa hai tam giác và tính diện tích từng phần; GV gợi ý
+song ngữ: “Look below the <span class="math inline">x</span>-axis. Is
+that part counted with a minus sign?”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày hai cách nhìn: hình học (hai tam giác) và tích phân (phần âm triệt
+tiêu phần không âm). Lớp nhận xét, GV chốt điểm khác nhau giữa tích phân
+có dấu và diện tích.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+tên bài, thuật ngữ area, region và câu hỏi dẫn: muốn tính diện tích bằng
+tích phân thì phải xử lí dấu như thế nào. Dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> area /ˈeəriə/ — diện tích; region
+/ˈriːdʒən/ — miền, hình phẳng; bounded by /ˈbaʊndɪd baɪ/ — giới hạn bởi;
+<span class="math inline">x</span>-axis — trục hoành.</p>
+<p><strong>Warm-up:</strong> <span class="math inline">y=x-1</span> on
+<span class="math inline">[0;2]</span>, <span
+class="math inline">\int_0^2 (x-1)\,\mathrm{d}x=0</span>.</p>
+<p>The region consists of two triangles, each of area <span
+class="math inline">\dfrac{1}{2}</span>.</p>
+<p><span class="math display">\text{Area}=\dfrac{1}{2}+\dfrac{1}{2}=1\
+\text{square unit} \ne 0.</span></p>
+<p>Signed integral <span class="math inline">\ne</span> area. The part
+below the <span class="math inline">x</span>-axis contributes a negative
+value.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS nêu và dùng được hai công thức diện
+tích: với trục hoành <span
+class="math inline">S=\int_a^b\left|f(x)\right|\,\mathrm{d}x</span> và
+giữa hai đồ thị <span
+class="math inline">S=\int_a^b\left|f(x)-g(x)\right|\,\mathrm{d}x</span>;
+biết tìm cận từ giao điểm và chia khoảng theo dấu.</p>
+<p><strong>b) Nội dung:</strong> 2A. Diện tích giới hạn bởi <span
+class="math inline">y=x^2-4</span>, trục hoành, <span
+class="math inline">x=0</span>, <span class="math inline">x=3</span>:
+nghiệm <span class="math inline">x=2</span> trong đoạn, hàm âm trên
+<span class="math inline">[0;2)</span>, không âm trên <span
+class="math inline">(2;3]</span>, diện tích <span
+class="math inline">\dfrac{16}{3}+\dfrac{7}{3}=\dfrac{23}{3}</span>. 2B.
+Diện tích giới hạn bởi <span class="math inline">y=x^2</span> và <span
+class="math inline">y=2x</span>: giải <span
+class="math inline">x^2=2x</span> được cận <span
+class="math inline">x=0</span>, <span class="math inline">x=2</span>;
+trên <span class="math inline">(0;2)</span> đường thẳng nằm trên parabol
+nên <span
+class="math inline">S=\int_0^2\left(2x-x^2\right)\,\mathrm{d}x=\dfrac{4}{3}</span>.
+Hình 1 minh họa miền của 2B.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi hai công thức song ngữ; tự làm
+lại bước xét dấu của 2A và bước tìm cận của 2B; nêu được quy trình: tìm
+giao điểm, xét dấu, bỏ dấu giá trị tuyệt đối từng khoảng, cộng các phần
+không âm.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A bằng tiếng Việt, đọc công thức tiếng Anh trên slide; giao nhiệm vụ
+cặp: “Where does the graph cross the <span
+class="math inline">x</span>-axis? Split the interval there.”
+<em>ICQs:</em> “What do you find first: the zeros or the integral?” (HS:
+nghiệm để chia khoảng trước.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút theo cặp, GV chốt cách bỏ dấu giá trị tuyệt đối và lưu ý
+chỉ khi hàm không đổi dấu mới được viết <span
+class="math inline">S=\left|\int_a^b f(x)\,\mathrm{d}x\right|</span>.
+Sau đó GV giảng 2B trong 5 phút: HS tự giải <span
+class="math inline">x^2=2x</span>, xác định đồ thị nào nằm trên bằng một
+điểm thử <span class="math inline">x=1</span> (<span
+class="math inline">2&gt;1</span>) rồi tính tích phân. GV chiếu hình
+miền tô màu hoặc vẽ lên bảng nếu không có máy chiếu.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo
+cáo: một cặp 2A, một cặp bước tìm cận 2B, một cặp kết quả <span
+class="math inline">\dfrac{4}{3}</span>. GV chốt lỗi thường gặp: lấy cận
+tùy ý khi đề không cho <span class="math inline">a</span>, <span
+class="math inline">b</span>; cộng tích phân có dấu thay vì cộng diện
+tích từng phần; viết <span class="math inline">f(x)-g(x)</span> ngược
+thứ tự nhưng quên dấu giá trị tuyệt đối.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+hai công thức và quy trình bốn bước; HS đọc đồng thanh thuật ngữ
+intersection point và mẫu câu “First, solve <span
+class="math inline">f(x)=g(x)</span> to find the limits.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> curve /kɜːv/ — đường cong, đồ thị;
+intersection point — giao điểm; absolute value — giá trị tuyệt đối;
+square units — đơn vị diện tích.</p>
+<p><strong>Area and the <span
+class="math inline">x</span>-axis:</strong> <span
+class="math inline">S=\displaystyle\int_a^b\left|f(x)\right|\,\mathrm{d}x</span>.
+Split at the zeros of <span class="math inline">f(x)</span>.</p>
+<p><strong>Example 2A:</strong> <span
+class="math inline">S=\int_0^3\left|x^2-4\right|\,\mathrm{d}x=\int_0^2\left(4-x^2\right)\,\mathrm{d}x+\int_2^3\left(x^2-4\right)\,\mathrm{d}x=\dfrac{16}{3}+\dfrac{7}{3}=\dfrac{23}{3}</span>.</p>
+<p><strong>Area between two curves:</strong> <span
+class="math inline">S=\displaystyle\int_a^b\left|f(x)-g(x)\right|\,\mathrm{d}x</span>.</p>
+<p><strong>Example 2B:</strong> <span class="math inline">x^2=2x</span>
+gives <span class="math inline">x=0</span>, <span
+class="math inline">x=2</span>; <span
+class="math inline">S=\int_0^2\left(2x-x^2\right)\,\mathrm{d}x=\dfrac{4}{3}</span>
+square units.</p>
+<figure>
+<img alt="Hình 1. Miền giới hạn bởi y = x bình phương và y = 2x, giao điểm tại x = 0 và x = 2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAokAAAKQCAIAAAB8bHclAAAACXBIWXMAAC4jAAAuIwF4pT92AAAgAElEQVR42uzdfVxUdf7//ydGXoSa142mZqvt9jNh1+hCxbK2yRatXItUsFytrbQU6uunVauPLnxKaovdNUntm1ergnmxpZ8tddG2VLDM/JKoaUFpIEageIV4wSC/P2Y6M8OViDBzZuZxv+1tO4cZYeacmfOc15nzfr2DKioqBAAATKMJmwAAALIZAACQzQAAkM0AAIBsBgCAbAYAAGQzAABkMwAAIJsBACCbAQAA2QwAAMhmAADIZgAAQDYDAEA2AwAAshkAALIZAACQzQAAkM0AAIBsBgAAZDMAAGQzAAAgmwEAIJsBAADZDAAA2QwAAMhmAADIZgAAQDbX07lz57Kysr788stqbz179uy2bdtKSkrY8QAA0wqqqKjw9edw8ODBFStWZGZm7tq1Kzs7u7y8PDg4eP/+/T179nS9m81m+8UvfpGXl9elS5ctW7ZUuhUAAOrmBmOz2UJDQ4cPH96vX7/y8nL7T956661Kd/vxxx/z8vIkHT58OCkpiX0PACCbG0uvXr2GDBkycuTIRYsWPf300/YfLl269Pz5865369at2xtvvNGkSRNJ586dY98DAMhmT4iPj2/evLmkY8eOrV+/vtKt//Vf/7V8+XJJnNAGAJDNHnLNNdc8+OCD9uU1a9ZUvcMDDzwQFBR03333se8BAGSzh4waNcq+8OGHH9q/fna1Z8+e7t27h4eHs+8BAGSzhwwePNh+WvvIkSOfffZZpVtXrlz51FNPseMBAGSz54SEhAwaNMi+vHHjRtebzp07t3LlyvHjx7PjAQBks0f97ne/sy9s27bN9ecLFy588MEH27Vrx44HAJiWP/QeqWrv3r19+vSR1LJly+PHj19xxRWSzp4926dPny1btnTp0oUdDwCgbvao3r17d+jQQVJJScm+ffvsP3z77bcfeughghkAQDZ742xAUNDAgQPty7t375ZUXFw8Z86cqVOnsssBAGSzdwwYMMA1m6dPnz5hwgS+aQYAkM1ec/vttxvZvGfPnvT09Oeee479DQAwP/+8FkzS6dOnW7dufeHChe7du99www3Tp0+/88472d8AAOpmrwkJCfnVr34lKTc399prryWYAQBks/f95je/kdSmTZs33niDPQ0AIJu97/rrr5f0yiuvdOrUiT0NAPAVfvt9s6SoqKgTJ06kpaUFBQWxpwEAviLYX5/Y9u3bt27d+tVXXxHMAADf4p/ntI8fPz569OhFixZ17tyZfQwA8C1+eE67oqJi2LBhERERU6ZMYQcDAMhm75s+ffrBgweXLFnC3gUA+CKfP6f9/vvv33rrrc8888zx48clJSYmZmVlLVy4kF0LAKBu9o5u3bodOnRIUvv27du2bRseHv6Pf/yjWbNm7FoAAHWzd/Tq1cu+UFJS8oc//GH58uUEMwCAutmbTp48uWDBgvPnz0dFRfXs2ZM9CgAgmwEAQENqwiYAAIBsBgAAZDMAAGQzAAAgmwEAIJsBAADZDAAA2QwAAMhmAADIZgCA+RUVqXNnJSSoqIiNQTYDAExg7lwVFGjGDHXqpIMH2R5+iH7aAOBLbDZ166aCAkkKC9OuXWwS6mYAgFdt3+4IZklTprA9qJt98gOm7dixYx07dmRPA/APv/61srIcyyUlCglhk1A3+5qVK1fGxcWxmwH4h4MHncEcG0swUzf7ZtHcrVu3goKCAwcO9OjRg50NwNclJGjGDMdyVpZCQ9kk1M0+WDQXFBRIevHFF9nTAHy/3nAGc1gYwUzd7MtFs32V0hmAr1u3TkOHOpZTUhQTwyahbvbZotmO0hmAr5s2zbk8YgTbg7rZx4tmSmcAvu7gQV1/vWM5Pl7Tp7NJqJt9vGimdAbg6/72N+fymDFsD+pmvyiaKZ0B+K7Tp9WypWOZXmDUzf5TNFM6A/Bda9c6lxMT2R7UzT5bNFsslrS0tLCwMEmFhYVWqzUrK4vSGYAvcu0FVlam4GA2CXWzDxbNVqs1Jycn9OfRfx07dty5c2dsbCylMwCfs3u3M5jj4wlm6mbfLJpfeumliRMnOp5eUJAk4zmuW7du6NChlM4AfEhcnN56y7FcWCjmByCbfcy6deu6desW6tIsp1I2SyoqKlqxYoUR3gBgZq5XgVmt2riRTUI2+8HTq5LNAOBDkpM1aZJjOT1dERFsErKZbAYAr+rc2TFbs8WivDy+bA4UTdgEAGBOGRkyBoROmEAwUzdTNwOAt917rzZtciyXlDBbM3UzAMCrioqcwRwdTTCTzQAAb5s717n87LNsj8DCOW0AMB2bTVde6VimgTZ1MwDA+9LSnMtTprA9qJupmwHA21wbaHMVGHUzAMDLDh50a6BNMJPNAAAv+9vfnMtjxrA9AhHntAHARFwbaHMVGHUzAMD71q51Licmsj2om6mbAcDbaKAN6mYAMJFKDbQvXDjvu8+loqKirKyMfUo2A4Bve/tt5/Jtt33ep0+fn376yUefS2ZmZnh4+HfffcduJZsBwFcVFWn5csfyXXf9e+TI+2bNmnXNNdf46NO5+eabJ02aFBER8dVXX7FzyWYA8EkuDbS/3Lbt96+//npkZORF/9X58+dtNptXHvC5c+dOnDhRy4nrJ598MjIyMjIy8tChQ+xfshkAfIzNZmTzT1dcMfyRRx4eP358Lff/8MMPR40adc011zRv3rxZs2bdu3cfN27c119/7bEHfPbs2ZtvvrlNmzYrV66s5W5z5sy55pprhg0bdubMGfYy2QwAviQtzX4VWIU0IiTk/KxZs2q6Z0FBwd133/3AAw+sWLGisLCwoqLiwoULeXl5ixcv7tu375///Ofz5z1xBdmf/vSnunwUaNGixerVq7/99tvY2Fj2MtkMAL5k2jT7f5dJW9544y/t27ev9m6HDh3q16/fp59+Wu2t58+fj4+PHzlyZGM/2g0bNiQnJ9fxzr169Ro/fvyCBQu2b9/OjiabAcA37N5tb6B9Wprarl2vJ554tNq7VVRUjB079ocffrBarWlpabm5uUVFRZ988snMmTNbt25t3G3NmjULFy5svEd75MiRcePGXVLfiLi4uODg4IkTJ164cIHdTTYDgA+YP9/+35nS4T/9aeoVV1xR7d3efvvtjz/++JVXXtm4ceO9997brVu3Dh063HXXXdOmTfv6668HDRrkmoXHjx9vpEf75JNPtmrV6pIuIO/atWt0dPSXX365ePFidndd0BcMALzp5wbapZKlSZMLJ04UtDQaaru4cOHCdddd169fv1WrVlX7ewoKCnr37n3s2DH76rJly0aPHt3gj/bdd9995plnMjIyRo4cefDgwbr/od27d4eFhYWGhmYZc2yBuhkAzGnRIvt/V0un7r13eLXBLGnz5s1FRUW1XCNmsVhefvllY3Xv3r0N/lBzcnKef/756dOn33bbbZf6b0NDQ2+77bbdu3d/8cUX7HSyGQDMy2bTq6/aFxdKeuyxoTXdMy0tbdy4cV26dKnltw0cONBYLikpaeiHahs9enRoaOiLL75Yv99w55132itv9jvZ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0nvSvx9/fGhwox+Zt27d+sknnzhHbTW+lJQUm8327LPPBgeTOxfHOW0AaEQHD+r66x3L0dFKTXW/OSbGGMp8oGPH3idP3nb77Zs3b27Uh7R///4777zz5Zdfjo2N9cxGKCsr69WrV0VFxf79+/myuS44pw0AjaiWoVOVeoxc//HHU6ZO3bJlizGtU2NYv379oEGDXnjhBY8Fs6TFixfn5ua+/vrrBDN1M3UzAC87fVotWzqWw8K0a5fLbcnJbkOZ09MVEXHmzJnevXu3adNmx44djXTud/Lkyfa5mT22EY4dO9a7d+9f/OIXl3SdOXUzAKBRLFrkXHYbOlVDj5EWLVosX7583759VduGNJSkpCRPBrOk559/vry8fLlrF1JQN1M3A/AKm03dulU3dCojQ5V6jLgPZV66dOmTTz65adOmga53803vvffemDFjNm3aRC+wS8L1cgDQKLZvdw6deumln4O5qEhRUc47VekxIumxxx47ePDg8OHDP//88549e/ruFti2bdsTTzzx7rvvEszUzdTNAEzh1792zr9cUqKQEKmoSGFhzsSutcfI7Nmzk5OTP//887Zt2/ri08/Jyfntb3/7xhtvGLM7g2wmmwF40+7dCgtz1sazZkk2m8LDnXFdh+ZfX3311U033XTllVf64hY4ceJEYWHhDTfcwIuBbCabAZiCy7hlHTigHl1tiox0ThJpsSgry3VWZoBsBoBG5Dp0ymrVxo3uWU0w42IYQwUADSwpybn85z9X7jGitDSCGdTN1M0APMdmk/EFscWiH1+qpscIWwnUzQDgOStXOpeXPF19jxGAupm6GYDnGEOnIpSRrtp6jABkMwA0OqPlV0cVfd8ytGXJT44bHOOoALKZbAbgWffeq02b1FFFWQqzqE49RgCyGQAai32q5mDZdio8TJfQYwSohGvBAKBh/O1vCpZtvSKdwWyxKDWVYAZ1M3UzAC/44YeiHj2Uqrho0WME1M0A4CVFRUUJCQmdO3cOCgrq0aOT1ClGyztLCdJB0WME1M3UzQA8KzU1dfTo0bXcYfbs2RMnTmRDgWwmmwF4QkZGxsCBAy96t/T09AiajeDScU4bAC7ZStfuXzV7++232VYgmwHAE+6777663G3AgAFsK9QD57QB4JLZbLbIyMhNxnzM1bFarevXrw9mABWomwHAA4KDgzeuX5/SvXtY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hISUlZW9//77lS5AayRN2NMAAF8xZMiQhjqD3aJFi86dO9uXO3funJaWVumCr+Dg4Ek/z8VQXl7+zjvveCaYqZsBAIGrpKRkw4YNx44de+SRR9q0aVP1DhUVFe+///6RI0esVmvPnj09F15kMwAApsI5bQAAyGYAAEA2AwBANgNAoDh//rzNZmM7oKGYaB6q/fv3Z2Rk5OXl5efnt27dumvXrlarNTQ0lJ0EwJw+/PDDZcuWffLJJ0VFRUFBQddee+0999zzwgsv9O7dm42Dy+H967RPnTqVnJz83nvvZWVlNW/evGfPnq1bt96zZ8+pU6ck3XTTTX/5y1+GDBlSz6fHddoAGkFBQUF0dLTRytFV06ZNp02b9uKLLzZt2pQNhfrx5jltm802b968Xr16vfjii23atPnf//3f06dP79mzZ9u2bSdOnPj8889vvPHGvXv3Dh069Mknn+R8EQCTOHToUL9+/aoNZknnz5+Pj48fOXIkGwq+Vzfn5eVFRUV98cUXwcHBf//735999tmq9zl9+vR9992XkZEhaeTIke+99x51MwDvqqiouPfeez/++GOr1fqnP/3pxhtvbNGixZ49ez777LPXXnvt5MmTxj0XLFjw+OOPs8VQz9eZ53388cf2uRqbN2/+8ccf13LP7du3Gw917ty5l/qHvPgcAfil2bNnS3rllVeq3nTo0CH71Ah2LVu2PHbsGFsM9eCFuvnDDz8cPny4/Rz10qVLH3300drvf8899/znP/+R1L59+9zcXGOGEOpmAB524cKF6667rl+/fqtWrar2DgUFBb179zbm9122bNno0aPZbrhUnv6+edu2bSNGjLAH8+TJky8azJKMS7WPHj26ZMkS9hkAb9m8eXNRUdGsWbNquoPFYnn55ZeN1b1797LRYPZs/vrrrx944IEzZ85I6tq1a0JCQl3+1Q033GAsp6Wlsc8AeEtaWtq4ceO6dOlSy30GDhxoLJeUlLDRUA+eG9989uzZYcOGFRcX21cTExPreHa6efPmxrLr188A4GFRUVG1B7OkPn36BAU5vi687rrr2GgwdTYnJibm5OTYl8PDw+v+HcyPP/5oLBvRDgCeFx4eftH7lJWVGde4eHJWQfgTD53Tzs7Ofv31143VyZMn26/SutRsPnfuHPsMgJkZRUirVq3uvfdeNgjMm83PP/+8Eavt27d/6KGH6v5v8/PzjeVu3bqxzwCY2a5du+wL0dHRISEhbBCYNJvz8vLWr19vrI4ZM6ZZs2Z1/+eff/65sfyrX/2KfQbAzOzDSZo2bfr888+zNWDebE5NTb1w4YKxOnbs2Lr/23379v3000/G6o033sg+A2Ba33333ZYtWyS9/PLLHK9g6mxeunSpsWyxWMLCwur+byt1rI2IiGCfATCtmTNnVlRU9OnTZ8qUKWwNmDeb8/PzXUffW63WS/rnrgOaW7Vq9eCDD7LPAJjTtm3bFi1a1KFDhzVr1jAJFUydzQcPHnRdvaSrFouKij766CNjdfjw4S1atGCfATAhm802YcKEZs2arV27lqFTuEyNPr65UjbffPPNdf+3ixcvLisrM1b/+Mc/ssMAmFNcXNyePXuWL18+YMAAtgbMns25ubmuq5c0CGr+/PnG8u9///s77riDHQbAhObMmTN37tx33313xIgRbA1cvkY/p33FFVcYyyEhIVdffXUd/+G//vWvb7/91r7ctGnTN954g70FwIQ2bdoUFxc3a9asJ554gq0B38hm+zzNdm3btq3jvyorK3vhhReM1RdeeKFXr17sLQD/f3v3Dwp/HwBw/HsyyGS6K4si/SbXjZYbrggZuIEih8WozmaVMrosMjErpVA2N5jOcAYlyp/FlXBFnBD5DVdSz/N4/Dx+z3NPvV7T97pP3d3nO7z7dH0/n0qTy+WSyeT09PT4+LjZ4H/T5lgs9nZ9fn7+/kHnD8zPzx8eHpavOzs7p6am3Cqg0uzt7XV1dU1MTExOTpoNvlHobU/23+T19TUcDl9dXZVfFgqFvz3FpVAotLS0lA8nb25u3tnZqaur++LPC4XK38GdBr7X0dFRPB4fGBiYnZ39eNjKyop4U1nr5lAoNDY29vYyn89/PP7h4aG3t7cc5qamps3NzS+HGeA3OTs7a2tr6+np+TjMpVJpcHDQpklU3Lo5CIKLi4sfP35cX18HQZBIJLa2tv5q5PPz89DQ0PLychAEra2ta2tr7/+utm4GKsHl5WU8Ho9EIgsLC1VVf77CeXp6Ojk5mZmZub293d/fN2lUXJuDIFhdXX07e2pjY6O7u/uPY4rFYl9fXzabDYJgdHR0fn7+n+80os3A97q5uUkkEru7u58cn8lk0um0eeOX/EtnRCaTycXFxerq6iAIent75+bmXl5e3t69u7vLZDLRaDSbzUaj0e3t7aWlJVuAAZXm/v6+u7v782GuqakZHh42b1Tourksl8ul0+nymY+1tbWxWKy+vv709PTg4ODx8bG9vT2VSvX3979/JNq6GagcIyMj5SMgPymVSv3SePgP2lyWz+fX19ePj4+LxWIkEmloaGhsbOzo6AiHw9/+WaVSydnmAGgzAPB1VaYAALQZANBmANBmAECbAUCbAQBtBgBtBgC0GQC0GQDQZgBAmwFAmwEAbQYAbQYAtBkAtBkA0GYA0GYAQJsBAG0GAG0GALQZALQZANBmANBmAECbAUCbAQBtBgBtBgAqwE/es7igkZXDBwAAAABJRU5ErkJggg==">
+<figcaption>
+Hình 1. Miền giới hạn bởi y = x bình phương và y = 2x, giao điểm tại x =
+0 và x = 2
+</figcaption>
+</figure>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút">Hoạt động 3. Luyện tập
+(Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS vận dụng hai công thức diện tích vào
+parabol cắt trục hoành, hai đường cong cắt nhau và bài toán đọc diện
+tích từ giá trị tích phân cho sẵn.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: diện tích giới hạn bởi <span
+class="math inline">y=4-x^2</span> và trục hoành (tự tìm cận <span
+class="math inline">x=-2</span>, <span class="math inline">x=2</span>).
+Bài 2: diện tích giới hạn bởi <span class="math inline">y=x^2</span> và
+<span class="math inline">y=x</span>. Bài 3: cho <span
+class="math inline">f(x)\ge 0</span> trên <span
+class="math inline">[0;3]</span>, <span class="math inline">f(x)\le
+0</span> trên <span class="math inline">[3;5]</span>, <span
+class="math inline">\int_0^3 f(x)\,\mathrm{d}x=5</span>, <span
+class="math inline">\int_3^5 f(x)\,\mathrm{d}x=-2</span>; tính diện tích
+giới hạn bởi đồ thị, trục hoành, <span class="math inline">x=0</span>,
+<span class="math inline">x=5</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Bài làm cặp có đáp án kèm bước tìm cận
+và xét dấu: Bài 1 <span class="math inline">S=\dfrac{32}{3}</span>; Bài
+2 <span class="math inline">S=\dfrac{1}{6}</span>; Bài 3 <span
+class="math inline">S=5+2=7</span> (đơn vị diện tích).</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh tiếng Anh: “Find the limits first, then check the sign.”
+<em>ICQs:</em> “In Question 3, do you add <span
+class="math inline">5</span> and <span class="math inline">-2</span>, or
+<span class="math inline">5</span> and <span
+class="math inline">2</span>?” (HS: cộng diện tích từng phần <span
+class="math inline">5+2</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp, phân công mỗi người một bài rồi kiểm tra chéo bài còn lại; GV quan
+sát, nhắc Bài 1 cận là nghiệm của <span
+class="math inline">4-x^2=0</span>, Bài 2 điểm thử <span
+class="math inline">x=\dfrac{1}{2}</span> cho thấy <span
+class="math inline">x&gt;x^2</span>. Cặp xong sớm thử ước lượng Bài 1
+bằng hình chữ nhật bao <span class="math inline">4\times 4=16</span> để
+thấy <span class="math inline">\dfrac{32}{3}\approx 10{,}7</span> là hợp
+lí.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày ba bài; lớp đối chiếu đáp án slide, đặc biệt lí do Bài 3 không cộng
+trực tiếp <span class="math inline">5+(-2)=3</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+ba tình huống: cho sẵn cận, tự tìm cận từ giao điểm, đọc từ tích phân
+cho sẵn; HS ghi mẫu câu “The area is … square units.”</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> area /ˈeəriə/ — diện tích; square
+units — đơn vị diện tích.</p>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">4-x^2=0</span> gives <span
+class="math inline">x=-2</span>, <span class="math inline">x=2</span>;
+<span
+class="math inline">S=\int_{-2}^{2}\left(4-x^2\right)\,\mathrm{d}x=\dfrac{32}{3}</span>.</p></li>
+<li><p><span class="math inline">x^2=x</span> gives <span
+class="math inline">x=0</span>, <span class="math inline">x=1</span>;
+<span
+class="math inline">S=\int_0^1\left(x-x^2\right)\,\mathrm{d}x=\dfrac{1}{6}</span>.</p></li>
+<li><p>Area above the axis: <span class="math inline">5</span>. Area
+below the axis: <span class="math inline">-\int_3^5
+f(x)\,\mathrm{d}x=2</span>. Total area <span
+class="math inline">S=5+2=7</span> square units.</p></li>
+</ol>
+<p><strong>Remember:</strong> never add signed integrals to get an area;
+add the areas of the parts.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút">Hoạt động 4. Vận dụng
+(Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS mô hình hóa diện tích mảnh đất bằng
+tích phân, diễn giải kết quả kèm đơn vị mét vuông; hoàn thành exit
+ticket Tiết 1; nắm bài về nhà.</p>
+<p><strong>b) Nội dung:</strong> Mảnh đất là miền giới hạn bởi đường
+cong <span class="math inline">y=2+\sqrt{x}</span>, trục hoành và hai
+đường thẳng <span class="math inline">x=0</span>, <span
+class="math inline">x=4</span>, với <span class="math inline">x</span>,
+<span class="math inline">y</span> tính bằng mét. Tính diện tích mảnh
+đất, làm tròn đến một chữ số thập phân. Exit ticket 3 câu ở Phụ lục 2
+(phần Tiết 1). Bài về nhà: phiếu học tập câu 1–3; học 6 thuật ngữ đầu ở
+Phụ lục 1.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính được <span
+class="math inline">S=\int_0^4\left(2+\sqrt{x}\right)\,\mathrm{d}x=\dfrac{40}{3}\approx
+13{,}3\ \mathrm{m}^2</span> và giải thích được vì sao không cần dấu giá
+trị tuyệt đối (hàm không âm trên <span
+class="math inline">[0;4]</span>); mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Terminology Box:</strong> land plot — mảnh đất; approximately
+— xấp xỉ.</p>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống mảnh đất, lệnh: “Model the land as a region, then write the
+integral.” <em>ICQs:</em> “What are the units of the answer?” (HS: mét
+vuông.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp; GV gợi ý kiểm tra dấu của <span
+class="math inline">2+\sqrt{x}</span> và nguyên hàm của <span
+class="math inline">\sqrt{x}</span> là <span
+class="math inline">\dfrac{2}{3}x\sqrt{x}</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp trình
+bày; lớp nhận xét tính hợp lí: chiều rộng <span
+class="math inline">4</span> m, chiều cao từ <span
+class="math inline">2</span> m đến <span class="math inline">4</span> m
+nên diện tích khoảng <span class="math inline">13{,}3\
+\mathrm{m}^2</span> là hợp lí. GV phát exit ticket, HS làm cá nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, nhắc Tiết 2 chuyển từ diện tích sang thể tích
+bằng ý tưởng thiết diện.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> cross-section — thiết diện; volume
+— thể tích.</p>
+<p><strong>In real life:</strong> A land plot is bounded by <span
+class="math inline">y=2+\sqrt{x}</span>, the <span
+class="math inline">x</span>-axis, <span class="math inline">x=0</span>
+and <span class="math inline">x=4</span> (metres).</p>
+<p><span
+class="math display">S=\int_0^4\left(2+\sqrt{x}\right)\,\mathrm{d}x=\left[2x+\dfrac{2}{3}x\sqrt{x}\right]_0^4=\dfrac{40}{3}\approx
+13.3\ \mathrm{m}^2.</span></p>
+<p><strong>Homework:</strong> Worksheet Questions 1–3; learn the first 6
+terms (Appendix 1).</p>
+</div>
+</div>
+<h3
+id="tiết-2-period-2-thể-tích-vật-thể-và-khối-tròn-xoay-volume-and-solids-of-revolution">TIẾT
+2 (Period 2): Thể tích vật thể và khối tròn xoay (Volume and solids of
+revolution)</h3>
+<h4 id="hoạt-động-1.-mở-đầu-warm-up-5-phút-1">Hoạt động 1. Mở đầu
+(Warm-up) — 5 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS ôn thể tích hình trụ và hình thành ý
+tưởng cộng dồn các thiết diện mỏng để tính thể tích vật thể bất kì.</p>
+<p><strong>b) Nội dung:</strong> Hình trụ bán kính <span
+class="math inline">2</span>, chiều cao <span
+class="math inline">3</span> có thể tích <span
+class="math inline">V=\pi\cdot 2^2\cdot 3=12\pi</span>. GV hỏi: nếu cắt
+vật thể bởi các mặt phẳng vuông góc với trục <span
+class="math inline">Ox</span> thành nhiều lát mỏng, mỗi lát gần đúng là
+hình trụ thấp có diện tích đáy là diện tích thiết diện <span
+class="math inline">S(x)</span> và chiều cao <span
+class="math inline">\Delta x</span>, thì thể tích gần đúng bằng tổng
+nào, và khi lát càng mỏng tổng đó tiến tới tích phân nào.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp viết được <span
+class="math inline">V\approx \sum S(x_i)\,\Delta x</span> và dự đoán
+<span class="math inline">V=\int_a^b S(x)\,\mathrm{d}x</span>; tính đúng
+thể tích hình trụ <span class="math inline">12\pi</span> (đơn vị thể
+tích).</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Terminology Box:</strong> vase /vɑːz/ — lọ hoa; litre —
+lít.</p>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV chiếu
+hình trụ và hình vật thể bị cắt lát, lệnh: “Slice the solid into thin
+pieces. What is the volume of one piece?” <em>ICQs:</em> “Is one thin
+piece exactly a cylinder or approximately a cylinder?” (HS: gần
+đúng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (2 phút).</strong> HS thảo luận
+cặp, viết thể tích một lát mỏng và tổng các lát; GV gợi ý song ngữ:
+“Area of the slice times its thickness.”</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (1 phút).</strong> Hai cặp trình
+bày; GV chốt: lát càng mỏng, tổng càng gần tích phân, đó là nguồn gốc
+công thức thể tích theo thiết diện.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV giới thiệu
+thuật ngữ cross-section, solid, volume và dẫn vào Hoạt động 2.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> cross-section /ˈkrɒs sekʃn/ — thiết
+diện; solid /ˈsɒlɪd/ — vật thể, khối; volume /ˈvɒljuːm/ — thể tích;
+slice — lát cắt.</p>
+<p><strong>Warm-up:</strong> Cylinder with radius <span
+class="math inline">2</span> and height <span
+class="math inline">3</span>: <span class="math inline">V=\pi\cdot
+2^2\cdot 3=12\pi</span> cubic units.</p>
+<p>One thin slice: volume <span class="math inline">\approx S(x)\,\Delta
+x</span>. Adding all slices and letting <span class="math inline">\Delta
+x\to 0</span> gives an integral.</p>
+</div>
+</div>
+<h4
+id="hoạt-động-2.-hình-thành-kiến-thức-mới-new-knowledge-20-phút-1">Hoạt
+động 2. Hình thành kiến thức mới (New knowledge) — 20 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS dùng được công thức <span
+class="math inline">V=\int_a^b S(x)\,\mathrm{d}x</span> khi biết diện
+tích thiết diện và công thức <span
+class="math inline">V=\pi\int_a^b\left[f(x)\right]^2\,\mathrm{d}x</span>
+cho khối tròn xoay quanh trục <span class="math inline">Ox</span>; giải
+thích được thừa số <span class="math inline">\pi</span> và bình phương
+từ diện tích thiết diện tròn <span
+class="math inline">S(x)=\pi\left[f(x)\right]^2</span>.</p>
+<p><strong>b) Nội dung:</strong> 2A. Vật thể giữa hai mặt phẳng <span
+class="math inline">x=0</span>, <span class="math inline">x=3</span>,
+diện tích thiết diện <span class="math inline">S(x)=(x+1)^2</span>; thể
+tích <span class="math inline">V=\int_0^3
+(x+1)^2\,\mathrm{d}x=21</span>. 2B. Quay hình phẳng giới hạn bởi <span
+class="math inline">y=\sqrt{x}</span>, trục hoành, <span
+class="math inline">x=0</span>, <span class="math inline">x=4</span>
+quanh trục <span class="math inline">Ox</span>: bán kính thiết diện
+<span class="math inline">R=\sqrt{x}</span>, <span
+class="math inline">V=\pi\int_0^4 x\,\mathrm{d}x=8\pi</span>. Đối chiếu
+thêm hình trụ ở mở đầu: quay <span class="math inline">y=2</span> trên
+<span class="math inline">[0;3]</span> quanh <span
+class="math inline">Ox</span> cho <span
+class="math inline">V=\pi\int_0^3 4\,\mathrm{d}x=12\pi</span>, khớp công
+thức hình trụ.</p>
+<p><strong>c) Sản phẩm:</strong> HS ghi hai công thức song ngữ kèm điều
+kiện dùng; tự tính lại 2A, 2B; nêu được: đề cho <span
+class="math inline">S(x)</span> thì không nhân <span
+class="math inline">\pi</span>, không bình phương; đề cho đường sinh
+<span class="math inline">y=f(x)</span> quay quanh <span
+class="math inline">Ox</span> thì phải có <span
+class="math inline">\pi</span> và bình phương.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV trình bày
+2A, giao nhiệm vụ cặp tính thể tích và kiểm tra <span
+class="math inline">S(x)\ge 0</span>; lệnh: “The cross-sectional area is
+given. Do you multiply by <span class="math inline">\pi</span>?”
+<em>ICQs:</em> “Where would <span class="math inline">\pi</span> come
+from?” (HS: chỉ khi thiết diện là hình tròn tính từ bán kính.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (10 phút).</strong> HS làm 2A
+trong 5 phút. GV giảng 2B trong 5 phút: tại hoành độ <span
+class="math inline">x</span>, thiết diện là hình tròn bán kính <span
+class="math inline">R=\left|f(x)\right|</span> nên <span
+class="math inline">S(x)=\pi\left[f(x)\right]^2</span>, thay vào công
+thức 2A được công thức khối tròn xoay; HS tính ví dụ <span
+class="math inline">y=\sqrt{x}</span> và đối chiếu hình trụ <span
+class="math inline">y=2</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (5 phút).</strong> Ba cặp báo
+cáo; GV chốt hai lỗi mất điểm phổ biến nhất: quên bình phương <span
+class="math inline">f(x)</span> và quên thừa số <span
+class="math inline">\pi</span>; ngược lại, nhân thừa <span
+class="math inline">\pi</span> khi đề đã cho <span
+class="math inline">S(x)</span> cũng sai.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (3 phút).</strong> GV đóng khung
+bảng phân biệt hai công thức; HS đọc mẫu câu “The volume is <span
+class="math inline">8\pi</span> cubic units.” và thuật ngữ solid of
+revolution, radius.</p>
+</div>
+<div>
+<p><strong>Terminology Box:</strong> solid of revolution — khối tròn
+xoay; radius /ˈreɪdiəs/ — bán kính; cubic units — đơn vị thể tích;
+rotate about the <span class="math inline">x</span>-axis — quay quanh
+trục <span class="math inline">Ox</span>.</p>
+<p><strong>Volume from cross-sections:</strong> <span
+class="math inline">V=\displaystyle\int_a^b S(x)\,\mathrm{d}x</span> (no
+extra <span class="math inline">\pi</span>, no squaring <span
+class="math inline">S(x)</span>).</p>
+<p><strong>Example 2A:</strong> <span class="math inline">V=\int_0^3
+(x+1)^2\,\mathrm{d}x=\left[\dfrac{(x+1)^3}{3}\right]_0^3=21</span> cubic
+units.</p>
+<p><strong>Solid of revolution about <span
+class="math inline">Ox</span>:</strong> <span
+class="math inline">V=\pi\displaystyle\int_a^b\left[f(x)\right]^2\,\mathrm{d}x</span>,
+because <span class="math inline">S(x)=\pi R^2</span> with <span
+class="math inline">R=\left|f(x)\right|</span>.</p>
+<p><strong>Example 2B:</strong> <span
+class="math inline">y=\sqrt{x}</span> on <span
+class="math inline">[0;4]</span>: <span
+class="math inline">V=\pi\int_0^4 x\,\mathrm{d}x=8\pi</span>. Check:
+<span class="math inline">y=2</span> on <span
+class="math inline">[0;3]</span> gives <span
+class="math inline">V=12\pi</span>, the cylinder of the warm-up.</p>
+</div>
+</div>
+<h4 id="hoạt-động-3.-luyện-tập-practice-13-phút-1">Hoạt động 3. Luyện
+tập (Practice) — 13 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS luyện chọn đúng công thức thể tích
+trong ba tình huống: cho diện tích thiết diện, cho đường sinh quay quanh
+<span class="math inline">Ox</span>, cho thiết diện hình vuông theo
+cạnh.</p>
+<p><strong>b) Nội dung:</strong> Bài 1: vật thể giữa <span
+class="math inline">x=0</span>, <span class="math inline">x=2</span>,
+<span class="math inline">S(x)=6x</span>. Bài 2: quay hình phẳng giới
+hạn bởi <span class="math inline">y=x</span>, trục hoành, <span
+class="math inline">x=0</span>, <span class="math inline">x=3</span>
+quanh <span class="math inline">Ox</span> (hình nón). Bài 3: thiết diện
+vuông góc với <span class="math inline">Ox</span> là hình vuông cạnh
+<span class="math inline">2x</span> với <span class="math inline">0\le
+x\le 3</span>; tính thể tích. Câu mở rộng cho cặp nhanh: quay miền dưới
+<span class="math inline">y=\sqrt{9-x^2}</span> trên <span
+class="math inline">[0;3]</span> quanh <span
+class="math inline">Ox</span> được nửa khối cầu bán kính <span
+class="math inline">3</span>, kiểm tra thể tích <span
+class="math inline">18\pi</span>.</p>
+<p><strong>c) Sản phẩm:</strong> Đáp án kèm lí do chọn công thức: Bài 1
+<span class="math inline">V=12</span>; Bài 2 <span
+class="math inline">V=9\pi</span>; Bài 3 <span
+class="math inline">S(x)=4x^2</span> nên <span
+class="math inline">V=36</span>; mở rộng <span
+class="math inline">V=\pi\int_0^3\left(9-x^2\right)\,\mathrm{d}x=18\pi</span>
+(đơn vị thể tích).</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (2 phút).</strong> GV giao ba
+bài, lệnh: “Decide first: is <span class="math inline">S(x)</span>
+given, or is a curve rotated?” <em>ICQs:</em> “In which question do you
+need <span class="math inline">\pi</span>?” (HS: Bài 2 và câu mở
+rộng.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (6 phút).</strong> HS làm theo
+cặp; GV quan sát, nhắc Bài 3 phải tính <span
+class="math inline">S(x)=(2x)^2=4x^2</span> trước khi tích phân, Bài 2
+bình phương <span class="math inline">y=x</span> thành <span
+class="math inline">x^2</span> rồi mới nhân <span
+class="math inline">\pi</span>. Cặp nhanh làm câu mở rộng và đối chiếu
+công thức nửa khối cầu <span class="math inline">\dfrac{2}{3}\pi
+R^3</span> với <span class="math inline">R=3</span>.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (3 phút).</strong> Ba cặp trình
+bày; lớp đối chiếu đáp án, GV nhấn mạnh bước quyết định là nhận diện dữ
+kiện đề cho: <span class="math inline">S(x)</span>, bán kính <span
+class="math inline">R(x)</span> hay đường sinh <span
+class="math inline">f(x)</span>.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (2 phút).</strong> GV hệ thống
+bảng ba tình huống và hai lỗi quên <span class="math inline">\pi</span>,
+quên bình phương; HS ghi vào vở cạnh hai công thức đã đóng khung.</p>
+</div>
+<div>
+<p><strong>Practice (answers):</strong></p>
+<ol type="1">
+<li><p><span class="math inline">S(x)=6x</span> given: <span
+class="math inline">V=\int_0^2 6x\,\mathrm{d}x=12</span>.</p></li>
+<li><p>Rotating <span class="math inline">y=x</span> on <span
+class="math inline">[0;3]</span>: <span
+class="math inline">V=\pi\int_0^3 x^2\,\mathrm{d}x=9\pi</span> (a
+cone).</p></li>
+<li><p>Square cross-section, side <span class="math inline">2x</span>:
+<span class="math inline">S(x)=4x^2</span>, <span
+class="math inline">V=\int_0^3 4x^2\,\mathrm{d}x=36</span>.</p></li>
+</ol>
+<p><strong>Extension:</strong> <span
+class="math inline">y=\sqrt{9-x^2}</span> on <span
+class="math inline">[0;3]</span> rotated about <span
+class="math inline">Ox</span>: <span
+class="math inline">V=\pi\int_0^3\left(9-x^2\right)\,\mathrm{d}x=18\pi</span>,
+half a sphere of radius <span class="math inline">3</span>.</p>
+</div>
+</div>
+<h4 id="hoạt-động-4.-vận-dụng-application-7-phút-1">Hoạt động 4. Vận
+dụng (Application) — 7 phút</h4>
+<p><strong>a) Mục tiêu:</strong> HS tính thể tích vật thể thực tế dạng
+lọ hoa từ đường sinh, diễn giải sức chứa; hoàn thành exit ticket Tiết 2;
+nhận bài về nhà và hướng chuẩn bị bài sau.</p>
+<p><strong>b) Nội dung:</strong> Một lọ hoa có dạng khối tròn xoay khi
+quay đường cong <span class="math inline">y=\sqrt{x}+1</span> trên <span
+class="math inline">[0;4]</span> quanh trục <span
+class="math inline">Ox</span>, đơn vị trên trục là đề-xi-mét. Tính thể
+tích lọ, làm tròn đến hàng đơn vị của lít (biết <span
+class="math inline">1\ \mathrm{dm}^3=1</span> lít). Exit ticket 3 câu ở
+Phụ lục 2 (phần Tiết 2). Bài về nhà: phiếu học tập câu 4–6, học toàn bộ
+thuật ngữ Phụ lục 1, đọc trước Bài 14. Phương trình mặt phẳng.</p>
+<p><strong>c) Sản phẩm:</strong> Mỗi cặp tính được <span
+class="math inline">V=\pi\int_0^4\left(\sqrt{x}+1\right)^2\,\mathrm{d}x=\dfrac{68\pi}{3}\approx
+71\ \mathrm{dm}^3</span>, tức khoảng <span class="math inline">71</span>
+lít, và nhận xét được độ lớn này ứng với lọ lớn, cần kiểm tra đơn vị nếu
+dùng cho lọ thật; mỗi HS nộp exit ticket.</p>
+<p><strong>d) Tổ chức thực hiện:</strong></p>
+<div class="twocol" data-left="Hoạt động của GV và HS"
+data-right="Nội dung ghi bảng / slide (English)">
+<div>
+<p><strong>Bước 1 – Chuyển giao nhiệm vụ (1 phút).</strong> GV nêu tình
+huống lọ hoa, lệnh: “Expand the square first, then integrate.”
+<em>ICQs:</em> “What is <span
+class="math inline">\left(\sqrt{x}+1\right)^2</span>?” (HS: <span
+class="math inline">x+2\sqrt{x}+1</span>.)</p>
+<p><strong>Bước 2 – Thực hiện nhiệm vụ (3 phút).</strong> HS làm theo
+cặp; GV hỗ trợ khai triển bình phương và nguyên hàm của <span
+class="math inline">2\sqrt{x}</span>, nhắc giữ <span
+class="math inline">\pi</span> đến bước cuối mới làm tròn.</p>
+<p><strong>Bước 3 – Báo cáo, thảo luận (2 phút).</strong> Một cặp trình
+bày; lớp thảo luận tính hợp lí của <span class="math inline">71</span>
+lít và vai trò của đơn vị đề-xi-mét. GV phát exit ticket, HS làm cá
+nhân.</p>
+<p><strong>Bước 4 – Kết luận, nhận định (1 phút).</strong> GV thu exit
+ticket, giao bài về nhà, tổng kết bài bằng bốn công thức: hai diện tích,
+hai thể tích.</p>
+</div>
+<div>
+<p><strong>In real life:</strong> A vase is formed by rotating <span
+class="math inline">y=\sqrt{x}+1</span> on <span
+class="math inline">[0;4]</span> about the <span
+class="math inline">x</span>-axis (decimetres).</p>
+<p><span
+class="math display">V=\pi\int_0^4\left(\sqrt{x}+1\right)^2\,\mathrm{d}x=\pi\int_0^4\left(x+2\sqrt{x}+1\right)\,\mathrm{d}x=\dfrac{68\pi}{3}\approx
+71\ \mathrm{dm}^3\approx 71\ \text{litres}.</span></p>
+<p><strong>Homework:</strong> Worksheet Questions 4–6; learn all terms
+in Appendix 1; read Lesson 14 (Equation of a Plane) in advance.</p>
+</div>
+</div>
+<h2 id="iv.-phụ-lục-appendices">IV. PHỤ LỤC (APPENDICES)</h2>
+<h3
+id="phụ-lục-1.-thuật-ngữ-anhviệt-kèm-ipa-và-cụm-từ-sư-phạm-glossary">Phụ
+lục 1. Thuật ngữ Anh–Việt kèm IPA và cụm từ sư phạm (Glossary)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>English</th>
+<th>IPA (Anh–Anh)</th>
+<th>Tiếng Việt</th>
+<th>Ví dụ ngắn (Example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>area</td>
+<td>/ˈeəriə/</td>
+<td>diện tích</td>
+<td>The area is <span class="math inline">\dfrac{4}{3}</span> square
+units.</td>
+</tr>
+<tr>
+<td>region</td>
+<td>/ˈriːdʒən/</td>
+<td>miền, hình phẳng</td>
+<td>The region is bounded by two curves.</td>
+</tr>
+<tr>
+<td>curve</td>
+<td>/kɜːv/</td>
+<td>đường cong, đồ thị</td>
+<td>The curve crosses the <span class="math inline">x</span>-axis at
+<span class="math inline">x=2</span>.</td>
+</tr>
+<tr>
+<td>intersection point</td>
+<td>/ˌɪntəˈsekʃn pɔɪnt/</td>
+<td>giao điểm</td>
+<td>Find the intersection points first.</td>
+</tr>
+<tr>
+<td>cross-section</td>
+<td>/ˈkrɒs sekʃn/</td>
+<td>thiết diện</td>
+<td>The cross-section is a circle.</td>
+</tr>
+<tr>
+<td>solid</td>
+<td>/ˈsɒlɪd/</td>
+<td>vật thể, khối</td>
+<td>Slice the solid into thin pieces.</td>
+</tr>
+<tr>
+<td>volume</td>
+<td>/ˈvɒljuːm/</td>
+<td>thể tích</td>
+<td>The volume is <span class="math inline">8\pi</span> cubic
+units.</td>
+</tr>
+<tr>
+<td>solid of revolution</td>
+<td>/ˈsɒlɪd əv ˌrevəˈluːʃn/</td>
+<td>khối tròn xoay</td>
+<td>Rotating the region gives a solid of revolution.</td>
+</tr>
+<tr>
+<td>radius</td>
+<td>/ˈreɪdiəs/</td>
+<td>bán kính</td>
+<td>The radius is <span
+class="math inline">R=\left|f(x)\right|</span>.</td>
+</tr>
+<tr>
+<td>square / cubic units</td>
+<td>/skweə ˈjuːnɪts/</td>
+<td>đơn vị diện tích / thể tích</td>
+<td>Write square units for area, cubic units for volume.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cụm từ sư phạm dùng trong lớp (Classroom phrases):</strong>
+“Find the limits first.” (Tìm cận trước.); “Check the sign of <span
+class="math inline">f(x)</span>.” (Xét dấu của <span
+class="math inline">f(x)</span>.); “Which curve is on top?” (Đồ thị nào
+nằm phía trên?); “Decide: is <span class="math inline">S(x)</span>
+given, or is a curve rotated?” (Quyết định: đề cho <span
+class="math inline">S(x)</span> hay cho đường cong quay?); “Check the
+units.” (Kiểm tra đơn vị.); “Hand in your exit ticket.” (Nộp exit
+ticket.)</p>
+<h3
+id="phụ-lục-2.-phiếu-học-tập-song-ngữ-và-exit-ticket-worksheet-exit-tickets">Phụ
+lục 2. Phiếu học tập song ngữ và exit ticket (Worksheet &amp; Exit
+tickets)</h3>
+<p><strong>PHIẾU HỌC TẬP — Bài 13. Ứng dụng hình học của tích phân
+(Worksheet — Lesson 13. Geometric Applications of Integrals).</strong>
+Họ tên HS: ………… Lớp: ………… <em>Hướng dẫn: đề bài bằng tiếng Anh, gợi ý
+tiếng Việt trong ngoặc. (Instructions: questions in English, Vietnamese
+hints in brackets.)</em></p>
+<p><strong>Question 1.</strong> Find the area of the region bounded by
+the curve <span class="math inline">y=x^2</span>, the <span
+class="math inline">x</span>-axis and the lines <span
+class="math inline">x=1</span>, <span class="math inline">x=2</span>.
+<em>(Tính diện tích hình phẳng giới hạn bởi đồ thị, trục hoành và hai
+đường thẳng đã cho.)</em></p>
+<p><strong>Question 2.</strong> Find the area of the region bounded by
+the curves <span class="math inline">y=x^2</span> and <span
+class="math inline">y=4x</span>. <em>(Tìm cận từ giao điểm rồi tính diện
+tích giữa hai đồ thị.)</em></p>
+<p><strong>Question 3.</strong> Find the area of the region bounded by
+the curve <span class="math inline">y=x^2-1</span>, the <span
+class="math inline">x</span>-axis and the lines <span
+class="math inline">x=0</span>, <span class="math inline">x=2</span>.
+<em>(Chia khoảng tại nghiệm của <span class="math inline">x^2-1=0</span>
+nằm trong đoạn.)</em></p>
+<p><strong>Question 4.</strong> A solid lies between the planes <span
+class="math inline">x=0</span> and <span class="math inline">x=2</span>.
+Its cross-sectional area perpendicular to the <span
+class="math inline">x</span>-axis is <span
+class="math inline">S(x)=3x^2</span>. Find its volume. <em>(Đề cho diện
+tích thiết diện; không nhân thêm <span
+class="math inline">\pi</span>.)</em></p>
+<p><strong>Question 5.</strong> The region bounded by <span
+class="math inline">y=3-x</span>, the <span
+class="math inline">x</span>-axis and the lines <span
+class="math inline">x=0</span>, <span class="math inline">x=3</span> is
+rotated about the <span class="math inline">x</span>-axis. Find the
+volume of the solid of revolution. <em>(Nhớ bình phương và thừa số <span
+class="math inline">\pi</span>.)</em></p>
+<p><strong>Question 6.</strong> A garden plot is bounded by the curve
+<span class="math inline">y=2+\sqrt{x}</span>, the <span
+class="math inline">x</span>-axis and the lines <span
+class="math inline">x=0</span>, <span class="math inline">x=4</span>,
+with <span class="math inline">x</span> and <span
+class="math inline">y</span> in metres. A path of area <span
+class="math inline">3{,}3\ \mathrm{m}^2</span> inside the plot is not
+planted. Find the planted area, to one decimal place. <em>(Tính diện
+tích mảnh đất rồi trừ diện tích lối đi.)</em></p>
+<p><strong>Exit ticket — Tiết 1 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Diện tích giới hạn bởi <span
+class="math inline">y=x-1</span>, trục hoành, <span
+class="math inline">x=0</span>, <span class="math inline">x=2</span>
+bằng: A. <span class="math inline">0</span> B. <span
+class="math inline">1</span> C. <span class="math inline">2</span> D.
+<span class="math inline">\dfrac{1}{2}</span>. 2. Muốn tính diện tích
+giữa hai đồ thị khi đề không cho cận, bước đầu tiên là: A. tính nguyên
+hàm B. giải <span class="math inline">f(x)=g(x)</span> C. lấy cận <span
+class="math inline">0</span> và <span class="math inline">1</span> D.
+nhân với <span class="math inline">\pi</span>. 3. Complete the sentence:
+“The region is ………… by the two curves.” <em>(Điền từ tiếng Anh còn
+thiếu.)</em></p>
+<p><strong>Exit ticket — Tiết 2 (3 câu, làm cá nhân trong 3
+phút):</strong> 1. Thể tích khối tròn xoay khi quay miền dưới <span
+class="math inline">y=2</span> trên <span
+class="math inline">[0;3]</span> quanh <span
+class="math inline">Ox</span> bằng: A. <span
+class="math inline">6\pi</span> B. <span
+class="math inline">12\pi</span> C. <span class="math inline">6</span>
+D. <span class="math inline">12</span>. 2. Đề cho diện tích thiết diện
+<span class="math inline">S(x)</span> thì công thức thể tích là: A.
+<span class="math inline">V=\pi\int_a^b S(x)\,\mathrm{d}x</span> B.
+<span
+class="math inline">V=\int_a^b\left[S(x)\right]^2\,\mathrm{d}x</span> C.
+<span class="math inline">V=\int_a^b S(x)\,\mathrm{d}x</span> D. <span
+class="math inline">V=\pi\int_a^b\left[S(x)\right]^2\,\mathrm{d}x</span>.
+3. Write in English one sentence giving a volume with its unit.
+<em>(Viết bằng tiếng Anh một câu nêu thể tích kèm đơn vị.)</em></p>
+<h3
+id="phụ-lục-3.-đáp-án-hướng-dẫn-chấm-và-rubric-answer-key-rubric">Phụ
+lục 3. Đáp án, hướng dẫn chấm và rubric (Answer key &amp; Rubric)</h3>
+<p><strong>Đáp án phiếu học tập:</strong> - Question 1: <span
+class="math inline">S=\int_1^2
+x^2\,\mathrm{d}x=\left[\dfrac{x^3}{3}\right]_1^2=\dfrac{7}{3}</span>
+(đơn vị diện tích). - Question 2: <span
+class="math inline">x^2=4x</span> cho <span
+class="math inline">x=0</span>, <span class="math inline">x=4</span>;
+trên <span class="math inline">(0;4)</span> có <span
+class="math inline">4x&gt;x^2</span> nên <span
+class="math inline">S=\int_0^4\left(4x-x^2\right)\,\mathrm{d}x=\dfrac{32}{3}</span>
+(đơn vị diện tích). - Question 3: <span
+class="math inline">x^2-1=0</span> tại <span
+class="math inline">x=1</span> trong đoạn <span
+class="math inline">[0;2]</span>; <span
+class="math inline">S=\int_0^1\left(1-x^2\right)\,\mathrm{d}x+\int_1^2\left(x^2-1\right)\,\mathrm{d}x=\dfrac{2}{3}+\dfrac{4}{3}=2</span>
+(đơn vị diện tích). - Question 4: <span class="math inline">V=\int_0^2
+3x^2\,\mathrm{d}x=\left[x^3\right]_0^2=8</span> (đơn vị thể tích); không
+nhân <span class="math inline">\pi</span> vì đề đã cho <span
+class="math inline">S(x)</span>. - Question 5: <span
+class="math inline">V=\pi\int_0^3 (3-x)^2\,\mathrm{d}x=9\pi</span> (đơn
+vị thể tích), là thể tích hình nón bán kính <span
+class="math inline">3</span>, chiều cao <span
+class="math inline">3</span>. - Question 6: Diện tích mảnh đất <span
+class="math inline">\dfrac{40}{3}\approx 13{,}3\ \mathrm{m}^2</span>;
+diện tích trồng cây khoảng <span
+class="math inline">13{,}3-3{,}3=10{,}0\ \mathrm{m}^2</span>.</p>
+<p><strong>Đáp án exit ticket:</strong> Tiết 1: 1-B; 2-B; 3: bounded.
+Tiết 2: 1-B; 2-C; 3: một câu đúng bất kì, chẳng hạn “The volume is <span
+class="math inline">8\pi</span> cubic units.”</p>
+<p><strong>Hướng dẫn chấm:</strong> Mỗi câu chấm theo ý: chọn đúng công
+thức, tìm đúng cận, xét dấu hoặc bình phương đúng, kết quả kèm đơn vị.
+Kết quả diện tích, thể tích âm là sai bản chất, không cho điểm ý kết quả
+nhưng vẫn xét điểm các ý lập luận trước đó nếu đúng. Lỗi chính tả, phát
+âm tiếng Anh nhỏ không trừ điểm toán; chỉ ghi nhận ở cột ngôn ngữ của
+rubric. HS viết đáp án bằng tiếng Việt vẫn được điểm toán đầy đủ nếu lập
+luận đúng.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Mức 3 (Tốt)</th>
+<th>Mức 2 (Đạt)</th>
+<th>Mức 1 (Cần hỗ trợ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toán học (Mathematics)</td>
+<td>Chọn đúng bốn công thức, tự tìm cận, chia khoảng theo dấu, ghi đơn
+vị và kiểm tra độ lớn</td>
+<td>Đúng phần lớn, còn một lỗi nhỏ như quên đơn vị hoặc làm tròn
+sớm</td>
+<td>Cộng tích phân có dấu thành diện tích, quên <span
+class="math inline">\pi</span> hoặc quên bình phương, kết quả âm</td>
+</tr>
+<tr>
+<td>Ngôn ngữ CLIL (Language)</td>
+<td>Dùng đúng ít nhất 8 thuật ngữ và 2 mẫu câu tiếng Anh</td>
+<td>Dùng đúng 5–7 thuật ngữ, mẫu câu còn lỗi nhỏ không đổi nghĩa</td>
+<td>Dùng dưới 5 thuật ngữ hoặc chưa viết được mẫu câu</td>
+</tr>
+<tr>
+<td>Năng lực số (Digital competence)</td>
+<td>Tự kiểm tra giao điểm, miền phẳng bằng công cụ vẽ đồ thị được phép,
+không chia sẻ thông tin cá nhân</td>
+<td>Dùng công cụ khi GV hướng dẫn, tuân thủ an toàn thông tin</td>
+<td>Chưa quan sát được (HS làm bài trên giấy) hoặc cần nhắc về an toàn
+thông tin</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phụ-lục-4.-hướng-dẫn-học-liệu-số-và-tài-liệu-tham-khảo-digital-guide-references">Phụ
+lục 4. Hướng dẫn học liệu số và tài liệu tham khảo (Digital guide &amp;
+References)</h3>
+<p><strong>Hướng dẫn học liệu số:</strong> GV mở phần mềm vẽ đồ thị, vẽ
+<span class="math inline">y=x^2</span> và <span
+class="math inline">y=2x</span>, tô màu miền giữa hai đồ thị trên <span
+class="math inline">[0;2]</span> và cho HS dự đoán diện tích trước khi
+tính; sau đó vẽ <span class="math inline">y=\sqrt{x}</span> trên <span
+class="math inline">[0;4]</span>, dựng đoạn thẳng đứng tại một hoành độ
+<span class="math inline">x</span> để HS thấy bán kính thiết diện tròn.
+Chỉ GV thao tác trên máy chiếu; HS quan sát, dự đoán và ghi kết luận,
+không cần tài khoản, không nhập thông tin cá nhân. Nếu không có thiết
+bị, thay bằng Hình 1 và hình vẽ bảng theo cột phải.</p>
+<p><strong>Tài liệu tham khảo:</strong> - Sách giáo khoa Toán 12, tập 2,
+bộ Kết nối tri thức với cuộc sống, Chương IV. Nguyên hàm và tích phân,
+Bài 13. Ứng dụng hình học của tích phân. - Công văn 5512/BGDĐT-GDTrH về
+xây dựng kế hoạch bài dạy, Phụ lục IV. - Thông tư 02/2025/TT-BGDĐT về
+khung năng lực số của người học. - Chương trình giáo dục phổ thông môn
+Toán (yêu cầu cần đạt về ứng dụng hình học của tích phân: diện tích hình
+phẳng, thể tích vật thể và khối tròn xoay).</p>
+<p><em>Hết kế hoạch bài dạy. GV có thể điều chỉnh ví dụ thực tiễn cho
+phù hợp lớp học, giữ nguyên cấu trúc song ngữ Mức 2 và tổng thời lượng
+mỗi tiết 45 phút.</em></p>
+
+<div class="actions" style="margin-top:30px">
+<button class="btn dl" data-file="../toan-12/KHBD-Toan12-Bai13-Song-ngu-Muc2.docx.b64" data-name="KHBD-Toan12-Bai13-Song-ngu-Muc2.docx">Tải file Word (.docx)</button>
+<a class="btn ghost" style="color:var(--navy);border-color:var(--line)" href="../?lop=12">← Quay về danh mục</a>
+</div>
+</main>
+<footer>KHBD song ngữ Mức 2 · Toán 12 · Kết nối tri thức với cuộc sống</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script>
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  const old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
+  try{
+    const t=await (await fetch(b.dataset.file)).text();
+    const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const a=document.createElement('a');a.href=url;a.download=b.dataset.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent=old;
+  }catch(e){b.textContent='Lỗi tải, thử lại'}
+  b.disabled=false;
+});
+document.querySelectorAll('.twocol').forEach(t=>{
+  const labels=[t.dataset.left,t.dataset.right];
+  [...t.children].forEach((c,i)=>{if(labels[i]){const h=document.createElement('div');h.className='colhead';h.textContent=labels[i];c.prepend(h)}});
+});
+</script>
+</body></html>
