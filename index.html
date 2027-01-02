@@ -423,7 +423,7 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
 
 <div class="stats-strip" aria-label="Số liệu nội dung của web">
   <div class="wrap stats-in">
-    <div class="stat"><b>23</b><span>đề Toán THPT</span></div>
+    <div class="stat"><b>25</b><span>đề Toán THPT</span></div>
     <div class="stat"><b>4</b><span>đề thi thử TN THPT</span></div>
     <div class="stat"><b>6</b><span>app bài học Toán 10 – 11 – 12</span></div>
     <div class="stat"><b>8</b><span>chuyên mục chính</span></div>
@@ -878,6 +878,64 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
 </div>
 </template>
 
+<template id="derivativeTpl">
+<div class="modal-body">
+  <div class="handbook-intro">
+    <p>Đây là tài liệu tham khảo của cổng TOÁN THPT. Ứng dụng đạo hàm là chuyên đề nền của Toán 12 trong đề thi Tốt nghiệp: gần như mọi câu khảo sát hàm số đều đi qua một quy trình duy nhất — <b>tập xác định → đạo hàm → xét dấu → bảng biến thiên → kết luận</b>. Thuộc quy trình này, các câu đơn điệu, cực trị, giá trị lớn nhất – nhỏ nhất và đọc đồ thị đều trở thành câu lấy điểm chắc.</p>
+  </div>
+
+  <h4>1 · Tính đơn điệu và cực trị: xét dấu \(f'(x)\)</h4>
+  <ul>
+    <li>Trên một khoảng, \(f'(x) &gt; 0\) thì \(f\) đồng biến, \(f'(x) &lt; 0\) thì \(f\) nghịch biến trên khoảng đó.</li>
+    <li>\(x_0\) là điểm cực đại nếu \(f'\) đổi dấu từ dương sang âm khi qua \(x_0\); là điểm cực tiểu nếu \(f'\) đổi dấu từ âm sang dương. Chỉ có \(f'(x_0)=0\) mà không đổi dấu thì \(x_0\) <b>không</b> là điểm cực trị.</li>
+    <li>Phân biệt ba khái niệm hay bị trộn: <b>điểm cực đại</b> \(x_0\), <b>giá trị cực đại</b> \(f(x_0)\) và <b>điểm cực đại của đồ thị</b> \((x_0;f(x_0))\). Đọc kĩ đề hỏi cái nào.</li>
+  </ul>
+  <p><b>Ví dụ 1.</b> Cho \(f(x)=x^3-3x^2+2\). Ta có \(f'(x)=3x^2-6x=3x(x-2)\), \(f'(x)=0\) khi \(x=0\) hoặc \(x=2\).</p>
+  <table class="formula-table">
+    <thead><tr><th>\(x\)</th><th>\(-\infty\)</th><th>\(0\)</th><th></th><th>\(2\)</th><th>\(+\infty\)</th></tr></thead>
+    <tbody>
+      <tr><td>\(f'(x)\)</td><td>\(+\)</td><td>\(0\)</td><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td></tr>
+      <tr><td>\(f(x)\)</td><td>\(-\infty\ \nearrow\)</td><td>\(2\)</td><td>\(\searrow\)</td><td>\(-2\)</td><td>\(\nearrow\ +\infty\)</td></tr>
+    </tbody>
+  </table>
+  <p>Hàm số đồng biến trên các khoảng \((-\infty;0)\) và \((2;+\infty)\), nghịch biến trên \((0;2)\); đạt cực đại tại \(x=0\) với giá trị cực đại \(f(0)=2\), đạt cực tiểu tại \(x=2\) với giá trị cực tiểu \(f(2)=-2\).</p>
+
+  <h4>2 · Giá trị lớn nhất – giá trị nhỏ nhất trên một đoạn</h4>
+  <p>Trên đoạn \([a;b]\), giá trị lớn nhất và nhỏ nhất của hàm liên tục chỉ có thể đạt tại <b>hai đầu mút</b> hoặc tại <b>điểm trong khoảng mà đạo hàm bằng 0 hay không xác định</b>. Quy trình: tính \(f'\), tìm các điểm tới hạn thuộc \((a;b)\), tính giá trị của \(f\) tại các điểm đó và tại \(a\), \(b\), rồi so sánh. Quên xét hai đầu mút là lỗi mất điểm phổ biến nhất của dạng này.</p>
+  <p><b>Ví dụ 2.</b> Tìm giá trị lớn nhất, nhỏ nhất của \(g(x)=x^4-2x^2+3\) trên đoạn \([-2;2]\). \(g'(x)=4x^3-4x=4x(x^2-1)=0\) khi \(x\in\{-1;0;1\}\), đều thuộc \((-2;2)\). Tính: \(g(-2)=11\), \(g(-1)=2\), \(g(0)=3\), \(g(1)=2\), \(g(2)=11\). Vậy \(\displaystyle\max_{[-2;2]}g(x)=11\) tại \(x=\pm2\) và \(\displaystyle\min_{[-2;2]}g(x)=2\) tại \(x=\pm1\) — giá trị lớn nhất đạt ở đầu mút, không phải ở điểm cực trị.</p>
+
+  <h4>3 · Tiệm cận và đọc đồ thị</h4>
+  <ul>
+    <li>Đường thẳng \(x=x_0\) là <b>tiệm cận đứng</b> nếu ít nhất một giới hạn một bên của \(f(x)\) khi \(x\to x_0\) bằng \(+\infty\) hoặc \(-\infty\).</li>
+    <li>Đường thẳng \(y=y_0\) là <b>tiệm cận ngang</b> nếu \(\displaystyle\lim_{x\to+\infty}f(x)=y_0\) hoặc \(\displaystyle\lim_{x\to-\infty}f(x)=y_0\).</li>
+    <li>Với hàm phân thức bậc nhất trên bậc nhất \(y=\dfrac{ax+b}{cx+d}\) (\(c\ne0\), \(ad-bc\ne0\)): tiệm cận đứng \(x=-\dfrac{d}{c}\), tiệm cận ngang \(y=\dfrac{a}{c}\), tâm đối xứng là giao điểm hai tiệm cận.</li>
+    <li>Đọc bảng biến thiên/đồ thị theo thứ tự: tập xác định → chiều biến thiên → cực trị → tiệm cận → giao điểm với hai trục. Câu hỏi về số nghiệm của \(f(x)=m\) chính là đếm giao điểm của đồ thị với đường thẳng ngang \(y=m\).</li>
+  </ul>
+  <p><b>Ví dụ 3.</b> Đồ thị hàm số \(y=\dfrac{2x+1}{x-1}\) có tiệm cận đứng \(x=1\) (mẫu bằng 0, tử tại \(x=1\) bằng \(3\ne0\)) và tiệm cận ngang \(y=2\) vì \(\displaystyle\lim_{x\to\pm\infty}\dfrac{2x+1}{x-1}=2\).</p>
+
+  <h4>4 · Tiếp tuyến và bài toán tối ưu</h4>
+  <p>Tiếp tuyến của đồ thị \(y=f(x)\) tại điểm \((x_0;f(x_0))\) có hệ số góc \(k=f'(x_0)\) và phương trình \(y=f'(x_0)(x-x_0)+f(x_0)\). Với bài toán thực tế (diện tích lớn nhất, chi phí nhỏ nhất…), lập hàm một biến kèm <b>điều kiện của biến</b>, rồi tìm cực trị trên đúng miền đó và kết luận kèm đơn vị.</p>
+  <p><b>Ví dụ 4.</b> Dùng \(36\) m lưới rào một mảnh vườn hình chữ nhật dựa vào một bức tường có sẵn (chỉ rào ba cạnh còn lại). Gọi \(x\) (m) là chiều rộng vuông góc với tường, \(0&lt;x&lt;18\); cạnh song song với tường dài \(36-2x\) (m). Diện tích \(A(x)=x(36-2x)=36x-2x^2\), \(A'(x)=36-4x=0\) khi \(x=9\). Vì \(A'\) đổi dấu từ dương sang âm qua \(x=9\) nên diện tích lớn nhất khi \(x=9\) m, cạnh dọc tường dài \(18\) m, diện tích lớn nhất \(A(9)=162\ \text{m}^2\).</p>
+
+  <div class="pitfall"><b>5 bẫy hay mất điểm ở chuyên đề này</b>
+    <ul>
+      <li>Kết luận đồng biến trên toàn tập xác định khi hàm chỉ đồng biến trên từng khoảng rời nhau.</li>
+      <li>Thấy \(f'(x_0)=0\) là kết luận cực trị mà không kiểm tra đổi dấu.</li>
+      <li>Tìm GTLN – GTNN trên đoạn mà quên tính giá trị tại hai đầu mút.</li>
+      <li>Nhầm điểm cực đại \(x_0\) với giá trị cực đại \(f(x_0)\).</li>
+      <li>Bài tối ưu thực tế quên điều kiện của biến và quên đơn vị khi kết luận.</li>
+    </ul>
+  </div>
+  <div class="handbook-links">
+    <a href="#" data-open-handbook>Sổ tay công thức 10–11–12</a>
+    <a href="app/toan-12-tap-1/">App Toán 12 Tập 1 →</a>
+    <a href="https://duongminhnhutnk-del.github.io/TOAN-12/" target="_blank" rel="noopener">Luyện đề tại web đề Toán ↗</a>
+    <a href="https://duongminhnhutnk-del.github.io/TOAN-12/tro-choi-toan-12/" target="_blank" rel="noopener">Trò chơi Toán 12 ↗</a>
+  </div>
+  <p class="sample-note">Tài liệu tham khảo của cổng TOÁN THPT. Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</p>
+</div>
+</template>
+
 <template id="casioTpl">
 <div class="modal-body">
   <div class="handbook-intro">
@@ -1021,7 +1079,7 @@ var BRANCHES = [
       groups:[{hk:'Học kì I',chapters:[{name:"Chương I. Mệnh đề và tập hợp",lessons:[{n:1,name:"Mệnh đề",url:'tai-lieu/toan-10/Toan10-Bai01-Tom-tat-bai-hoc.pdf'},{n:2,name:"Tập hợp và các phép toán trên tập hợp",url:'tai-lieu/toan-10/Toan10-Bai02-Tom-tat-bai-hoc.pdf'}]},{name:"Chương II. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",lessons:[{n:3,name:"Bất phương trình bậc nhất hai ẩn",url:'tai-lieu/toan-10/Toan10-Bai03-Tom-tat-bai-hoc.pdf'},{n:4,name:"Hệ bất phương trình bậc nhất hai ẩn",url:'tai-lieu/toan-10/Toan10-Bai04-Tom-tat-bai-hoc.pdf'}]},{name:"Chương III. Hệ thức lượng trong tam giác",lessons:[{n:5,name:"Giá trị lượng giác của một góc từ 0° đến 180°",url:'tai-lieu/toan-10/Toan10-Bai05-Tom-tat-bai-hoc.pdf'},{n:6,name:"Hệ thức lượng trong tam giác",url:'tai-lieu/toan-10/Toan10-Bai06-Tom-tat-bai-hoc.pdf'}]},{name:"Chương IV. Vectơ",lessons:[{n:7,name:"Các khái niệm mở đầu",url:'tai-lieu/toan-10/Toan10-Bai07-Tom-tat-bai-hoc.pdf'},{n:8,name:"Tổng và hiệu của hai vectơ",url:'tai-lieu/toan-10/Toan10-Bai08-Tom-tat-bai-hoc.pdf'},{n:9,name:"Tích của một vectơ với một số",url:'tai-lieu/toan-10/Toan10-Bai09-Tom-tat-bai-hoc.pdf'},{n:10,name:"Vectơ trong mặt phẳng tọa độ",url:'tai-lieu/toan-10/Toan10-Bai10-Tom-tat-bai-hoc.pdf'},{n:11,name:"Tích vô hướng của hai vectơ",url:'tai-lieu/toan-10/Toan10-Bai11-Tom-tat-bai-hoc.pdf'}]},{name:"Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm",lessons:[{n:12,name:"Số gần đúng và sai số",url:'tai-lieu/toan-10/Toan10-Bai12-Tom-tat-bai-hoc.pdf'},{n:13,name:"Các số đặc trưng đo xu thế trung tâm",url:'tai-lieu/toan-10/Toan10-Bai13-Tom-tat-bai-hoc.pdf'},{n:14,name:"Các số đặc trưng đo độ phân tán",url:'tai-lieu/toan-10/Toan10-Bai14-Tom-tat-bai-hoc.pdf'}]}]},{hk:'Học kì II',chapters:[{name:"Chương VI. Hàm số, đồ thị và ứng dụng",lessons:[{n:15,name:"Hàm số",url:'tai-lieu/toan-10/Toan10-Bai15-Tom-tat-bai-hoc.pdf'},{n:16,name:"Hàm số bậc hai",url:'tai-lieu/toan-10/Toan10-Bai16-Tom-tat-bai-hoc.pdf'},{n:17,name:"Dấu của tam thức bậc hai",url:'tai-lieu/toan-10/Toan10-Bai17-Tom-tat-bai-hoc.pdf'},{n:18,name:"Phương trình quy về phương trình bậc hai",url:'tai-lieu/toan-10/Toan10-Bai18-Tom-tat-bai-hoc.pdf'}]},{name:"Chương VII. Phương pháp tọa độ trong mặt phẳng",lessons:[{n:19,name:"Phương trình đường thẳng",url:'tai-lieu/toan-10/Toan10-Bai19-Tom-tat-bai-hoc.pdf'},{n:20,name:"Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",url:'tai-lieu/toan-10/Toan10-Bai20-Tom-tat-bai-hoc.pdf'},{n:21,name:"Đường tròn trong mặt phẳng tọa độ",url:'tai-lieu/toan-10/Toan10-Bai21-Tom-tat-bai-hoc.pdf'},{n:22,name:"Ba đường conic",url:'tai-lieu/toan-10/Toan10-Bai22-Tom-tat-bai-hoc.pdf'}]},{name:"Chương VIII. Đại số tổ hợp",lessons:[{n:23,name:"Quy tắc đếm",url:'tai-lieu/toan-10/Toan10-Bai23-Tom-tat-bai-hoc.pdf'},{n:24,name:"Hoán vị, chỉnh hợp và tổ hợp",url:'tai-lieu/toan-10/Toan10-Bai24-Tom-tat-bai-hoc.pdf'},{n:25,name:"Nhị thức Newton",url:'tai-lieu/toan-10/Toan10-Bai25-Tom-tat-bai-hoc.pdf'}]},{name:"Chương IX. Tính xác suất theo định nghĩa cổ điển",lessons:[{n:26,name:"Biến cố và định nghĩa cổ điển của xác suất",url:'tai-lieu/toan-10/Toan10-Bai26-Tom-tat-bai-hoc.pdf'},{n:27,name:"Thực hành tính xác suất theo định nghĩa cổ điển",url:'tai-lieu/toan-10/Toan10-Bai27-Tom-tat-bai-hoc.pdf'}]}]}],
       keywords:'chuong trinh hoc ki 1 2 toan 10 tom tat bai hoc pdf tai lieu dang toan bai tap chuong'},
      {title:'Kiểm tra & Đề thi Toán 10', meta:'Toán 10 · Web đề Toán · 4 chế độ mỗi đề', status:'open',
-      desc:'Hiện có 3 đề Toán 10 (Giữa kì 1, Cuối kì 1) tại web đề Toán; đề Học kì 2 sắp cập nhật. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
+      desc:'Hiện có 4 đề Toán 10 (Giữa kì 1, Cuối kì 1) tại web đề Toán; đề Học kì 2 sắp cập nhật. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
       url:URL_DE, external:true, keywords:'kiem tra de thi toan 10 giua ki cuoi ki'}
    ]},
   {id:'nhanh-2', num:2, icon:'math', tab:'Toán 11', title:'TOÁN 11 (Bứt phá)', c:'var(--violet)', cbg:'var(--violet-bg)',
@@ -1043,7 +1101,7 @@ var BRANCHES = [
       groups:[{hk:'Học kì I',chapters:[{name:"Chương I. Hàm số lượng giác và phương trình lượng giác",lessons:[{n:1,name:"Giá trị lượng giác của góc lượng giác",url:'tai-lieu/toan-11/Toan11-Bai01-Tom-tat-bai-hoc.pdf'},{n:2,name:"Công thức lượng giác",url:'tai-lieu/toan-11/Toan11-Bai02-Tom-tat-bai-hoc.pdf'},{n:3,name:"Hàm số lượng giác",url:'tai-lieu/toan-11/Toan11-Bai03-Tom-tat-bai-hoc.pdf'},{n:4,name:"Phương trình lượng giác cơ bản",url:'tai-lieu/toan-11/Toan11-Bai04-Tom-tat-bai-hoc.pdf'}]},{name:"Chương II. Dãy số. Cấp số cộng và cấp số nhân",lessons:[{n:5,name:"Dãy số",url:'tai-lieu/toan-11/Toan11-Bai05-Tom-tat-bai-hoc.pdf'},{n:6,name:"Cấp số cộng",url:'tai-lieu/toan-11/Toan11-Bai06-Tom-tat-bai-hoc.pdf'},{n:7,name:"Cấp số nhân",url:'tai-lieu/toan-11/Toan11-Bai07-Tom-tat-bai-hoc.pdf'}]},{name:"Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",lessons:[{n:8,name:"Mẫu số liệu ghép nhóm",url:'tai-lieu/toan-11/Toan11-Bai08-Tom-tat-bai-hoc.pdf'},{n:9,name:"Các số đặc trưng đo xu thế trung tâm",url:'tai-lieu/toan-11/Toan11-Bai09-Tom-tat-bai-hoc.pdf'}]},{name:"Chương IV. Quan hệ song song trong không gian",lessons:[{n:10,name:"Đường thẳng và mặt phẳng trong không gian",url:'tai-lieu/toan-11/Toan11-Bai10-Tom-tat-bai-hoc.pdf'},{n:11,name:"Hai đường thẳng song song",url:'tai-lieu/toan-11/Toan11-Bai11-Tom-tat-bai-hoc.pdf'},{n:12,name:"Đường thẳng và mặt phẳng song song",url:'tai-lieu/toan-11/Toan11-Bai12-Tom-tat-bai-hoc.pdf'},{n:13,name:"Hai mặt phẳng song song",url:'tai-lieu/toan-11/Toan11-Bai13-Tom-tat-bai-hoc.pdf'},{n:14,name:"Phép chiếu song song",url:'tai-lieu/toan-11/Toan11-Bai14-Tom-tat-bai-hoc.pdf'}]},{name:"Chương V. Giới hạn. Hàm số liên tục",lessons:[{n:15,name:"Giới hạn của dãy số",url:'tai-lieu/toan-11/Toan11-Bai15-Tom-tat-bai-hoc.pdf'},{n:16,name:"Giới hạn của hàm số",url:'tai-lieu/toan-11/Toan11-Bai16-Tom-tat-bai-hoc.pdf'},{n:17,name:"Hàm số liên tục",url:'tai-lieu/toan-11/Toan11-Bai17-Tom-tat-bai-hoc.pdf'}]}]},{hk:'Học kì II',chapters:[{name:"Chương VI. Hàm số mũ và hàm số lôgarit",lessons:[{n:18,name:"Lũy thừa với số mũ thực",url:'tai-lieu/toan-11/Toan11-Bai18-Tom-tat-bai-hoc.pdf'},{n:19,name:"Lôgarit",url:'tai-lieu/toan-11/Toan11-Bai19-Tom-tat-bai-hoc.pdf'},{n:20,name:"Hàm số mũ và hàm số lôgarit",url:'tai-lieu/toan-11/Toan11-Bai20-Tom-tat-bai-hoc.pdf'},{n:21,name:"Phương trình, bất phương trình mũ và lôgarit",url:'tai-lieu/toan-11/Toan11-Bai21-Tom-tat-bai-hoc.pdf'}]},{name:"Chương VII. Quan hệ vuông góc trong không gian",lessons:[{n:22,name:"Hai đường thẳng vuông góc",url:'tai-lieu/toan-11/Toan11-Bai22-Tom-tat-bai-hoc.pdf'},{n:23,name:"Đường thẳng vuông góc với mặt phẳng",url:'tai-lieu/toan-11/Toan11-Bai23-Tom-tat-bai-hoc.pdf'},{n:24,name:"Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng",url:'tai-lieu/toan-11/Toan11-Bai24-Tom-tat-bai-hoc.pdf'},{n:25,name:"Hai mặt phẳng vuông góc",url:'tai-lieu/toan-11/Toan11-Bai25-Tom-tat-bai-hoc.pdf'},{n:26,name:"Khoảng cách",url:'tai-lieu/toan-11/Toan11-Bai26-Tom-tat-bai-hoc.pdf'},{n:27,name:"Thể tích",url:'tai-lieu/toan-11/Toan11-Bai27-Tom-tat-bai-hoc.pdf'}]},{name:"Chương VIII. Các quy tắc tính xác suất",lessons:[{n:28,name:"Biến cố hợp, biến cố giao, biến cố độc lập",url:'tai-lieu/toan-11/Toan11-Bai28-Tom-tat-bai-hoc.pdf'},{n:29,name:"Công thức cộng xác suất",url:'tai-lieu/toan-11/Toan11-Bai29-Tom-tat-bai-hoc.pdf'},{n:30,name:"Công thức nhân xác suất cho hai biến cố độc lập",url:'tai-lieu/toan-11/Toan11-Bai30-Tom-tat-bai-hoc.pdf'}]},{name:"Chương IX. Đạo hàm",lessons:[{n:31,name:"Định nghĩa và ý nghĩa của đạo hàm",url:'tai-lieu/toan-11/Toan11-Bai31-Tom-tat-bai-hoc.pdf'},{n:32,name:"Các quy tắc tính đạo hàm",url:'tai-lieu/toan-11/Toan11-Bai32-Tom-tat-bai-hoc.pdf'},{n:33,name:"Đạo hàm cấp hai",url:'tai-lieu/toan-11/Toan11-Bai33-Tom-tat-bai-hoc.pdf'}]}]}],
       keywords:'chuong trinh hoc ki 1 2 toan 11 tom tat bai hoc pdf tai lieu dang toan bai tap chuong'},
      {title:'Kiểm tra & Đề thi Toán 11', meta:'Toán 11 · Web đề Toán · 4 chế độ mỗi đề', status:'open',
-      desc:'Hiện có 4 đề Toán 11 tại web đề Toán. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
+      desc:'Hiện có 5 đề Toán 11 tại web đề Toán. Mỗi đề đủ Bài giảng – Luyện tập – Làm bài – Trình chiếu, ghi rõ nguồn.',
       url:URL_DE, external:true, keywords:'kiem tra de thi toan 11 giua ki cuoi ki'}
    ]},
   {id:'nhanh-3', num:3, icon:'target', tab:'Toán 12', title:'TOÁN 12 (Tăng tốc)', c:'var(--navy)', cbg:'var(--gold-bg)',
@@ -1082,14 +1140,17 @@ var BRANCHES = [
      {title:'Lỗi mất điểm Đúng/Sai và Trả lời ngắn — cách tránh bẫy', meta:'Ôn thi TN THPT · Bài đọc ngay trên trang', status:'open',
       desc:'Phân tích các bẫy thường gặp ở câu Đúng/Sai 4 ý và câu Trả lời ngắn: điều kiện xác định, từ tuyệt đối, đơn vị, làm tròn và định dạng đáp án, kèm 2 ví dụ đã kiểm chứng — bấm để đọc ngay trên trang.',
       action:'pitfalls', keywords:'loi mat diem dung sai tra loi ngan tranh bay dieu kien lam tron don vi'},
+     {title:'Chuyên đề Ứng dụng đạo hàm: đơn điệu, cực trị, GTLN – GTNN, tiệm cận', meta:'Ôn thi TN THPT · Chuyên đề trọng tâm Toán 12', status:'open',
+      desc:'Quy trình xét dấu đạo hàm lập bảng biến thiên, tìm cực trị và giá trị lớn nhất – nhỏ nhất trên đoạn, tiệm cận đứng/ngang, tiếp tuyến và bài toán tối ưu thực tế, kèm 4 ví dụ đã kiểm chứng và các bẫy hay mất điểm — bấm để đọc ngay trên trang.',
+      action:'derivative', keywords:'chuyen de ung dung dao ham don dieu cuc tri gia tri lon nhat nho nhat gtnn gtln tiem can tiep tuyen bang bien thien toi uu'},
      {title:'Ngân hàng đề thi thử TN THPT', meta:'Ôn thi TN THPT · Web đề Toán', status:'open',
       desc:'Hiện có 4 đề thi thử: Cụm chuyên môn số 1 Bắc Ninh mã 2008, THPT chuyên Phan Bội Châu (Nghệ An) mã 0101, Khối thi đua số 1 Phú Thọ mã 115 và THPT Bãi Cháy (Quảng Ninh) mã 102, có đáp án và lời giải chi tiết tại web đề Toán, mỗi đề ghi rõ nguồn. Đề minh họa và đề chính thức TN THPT chưa có.',
       url:URL_DE, external:true, keywords:'ngan hang de thi thu bac ninh 2008 phan boi chau 0101 phu tho 115 de minh hoa'},
      {title:'Phòng thi trực tuyến 90 phút', meta:'Ôn thi TN THPT · Chế độ Làm bài tại web đề Toán', status:'open',
-      desc:'Thi thử tính giờ và chấm điểm ngay bằng chế độ Làm bài của từng đề tại web đề Toán — 23 đề Toán THPT, mỗi đề ghi rõ nguồn.',
+      desc:'Thi thử tính giờ và chấm điểm ngay bằng chế độ Làm bài của từng đề tại web đề Toán — 25 đề Toán THPT, mỗi đề ghi rõ nguồn.',
       url:URL_DE, external:true, keywords:'phong thi truc tuyen 90 phut bam gio cham diem lam bai'},
-     {title:'Cập nhật ôn thi — 01/01/2027', meta:'Ôn thi TN THPT · Nhật ký bổ sung nội dung', status:'info', statusLabel:'Mới cập nhật', wide:true,
-      desc:'Ngày 01/01/2027: bổ sung bài “Lỗi mất điểm Đúng/Sai và Trả lời ngắn — cách tránh bẫy” kèm ví dụ đã kiểm chứng; đồng bộ ngân hàng đề thi thử lên 4 đề (thêm THPT Bãi Cháy, Quảng Ninh, mã 102), tổng 23 đề Toán THPT. Nội dung ôn thi sẽ tiếp tục được hoàn thiện và ghi tại đây.',
+     {title:'Cập nhật ôn thi — 02/01/2027', meta:'Ôn thi TN THPT · Nhật ký bổ sung nội dung', status:'info', statusLabel:'Mới cập nhật', wide:true,
+      desc:'Ngày 02/01/2027: bổ sung chuyên đề “Ứng dụng đạo hàm: đơn điệu, cực trị, GTLN – GTNN, tiệm cận” kèm 4 ví dụ đã kiểm chứng; đồng bộ số đề với web đề Toán lên 25 đề (Toán 10: 4, Toán 11: 5, Toán 12: 12, thi thử TN THPT: 4). Nội dung ôn thi sẽ tiếp tục được hoàn thiện và ghi tại đây.',
       keywords:'cap nhat on thi nhat ky bo sung so tay cong thuc'}
    ]},
   {id:'nhanh-5', num:5, icon:'plan', tab:'Kế hoạch bài dạy', title:'KẾ HOẠCH BÀI DẠY (Góc Giáo viên)', c:'var(--violet)', cbg:'var(--violet-bg)',
@@ -1144,9 +1205,10 @@ var BRANCHES = [
       desc:'Kế hoạch bài dạy Toán song ngữ Mức 2 theo Kết nối tri thức: thân bài tiếng Việt, thuật ngữ – đề bài – ghi bảng tiếng Anh, kèm phiếu học tập, exit ticket, đáp án và rubric. Đủ 79 bài: Toán 10 (27 bài), Toán 11 (33 bài), Toán 12 (19 bài). Xem PDF từng bài ngay trên web, thấy hay thì tải bản Word về sửa dùng.',
       links:[{label:'KHBD Toán 10 ↗', url:'tai-lieu/khbd-song-ngu/?lop=10'},{label:'KHBD Toán 11 ↗', url:'tai-lieu/khbd-song-ngu/?lop=11'},{label:'KHBD Toán 12 ↗', url:'tai-lieu/khbd-song-ngu/?lop=12'},{label:'Tất cả 79 bài ↗', url:'tai-lieu/khbd-song-ngu/'}],
       keywords:'khbd song ngu muc 2 clil ke hoach bai day tieng anh bilingual lesson plan'},
-     {title:'Ngân hàng câu hỏi Toán Tiếng Anh', meta:'Song ngữ · Câu hỏi theo chủ đề kèm đáp án', status:'soon',
-      desc:'Câu hỏi Toán bằng tiếng Anh chuẩn hóa theo chủ đề kèm đáp án — sắp cập nhật.',
-      keywords:'ngan hang cau hoi toan tieng anh song ngu'},
+     {title:'Ngân hàng câu hỏi Toán Tiếng Anh', meta:'Song ngữ · 60 câu theo chủ đề kèm đáp án', status:'open', wide:true,
+      desc:'60 câu trắc nghiệm Toán bằng tiếng Anh chuẩn hóa theo 15 chủ đề Toán 10, 11, 12 (mỗi khối 20 câu, mỗi chủ đề 4 câu), kèm đáp án, lời giải ngắn tiếng Anh và thuật ngữ khóa tiếng Việt. Bấm chọn phương án để chấm ngay, lọc theo lớp/chủ đề, tìm kiếm không dấu, xáo trộn câu và theo dõi tỉ lệ đúng.',
+      links:[{label:'Làm tất cả 60 câu ↗', url:'tai-lieu/cau-hoi-toan-tieng-anh/'},{label:'Toán 10 ↗', url:'tai-lieu/cau-hoi-toan-tieng-anh/?lop=10'},{label:'Toán 11 ↗', url:'tai-lieu/cau-hoi-toan-tieng-anh/?lop=11'},{label:'Toán 12 ↗', url:'tai-lieu/cau-hoi-toan-tieng-anh/?lop=12'}],
+      keywords:'ngan hang cau hoi toan tieng anh song ngu trac nghiem english math questions chu de dap an loi giai derivative integral probability'},
      {title:'Luyện thuật ngữ nhanh (Flashcards / Audio)', meta:'Song ngữ · 456 thẻ ghi nhớ lật 2 mặt · Nghe đọc mẫu', status:'open', wide:true,
       desc:'Thẻ ghi nhớ lật hai mặt cho đủ 456 thuật ngữ Toán 10 (195), Toán 11 (205), Toán 12 (56): mặt trước thuật ngữ tiếng Anh kèm IPA, lật xem nghĩa tiếng Việt và ví dụ; luyện hai chiều Anh → Việt hoặc Việt → Anh, nghe đọc mẫu thuật ngữ và ví dụ, xáo trộn thẻ, đánh dấu Đã thuộc / Chưa thuộc và lọc riêng thẻ chưa thuộc — tiến độ được nhớ trên trình duyệt.',
       links:[{label:'Luyện tất cả 456 thẻ ↗', url:'tai-lieu/flashcards-thuat-ngu/'},{label:'Toán 10 ↗', url:'tai-lieu/flashcards-thuat-ngu/?lop=10'},{label:'Toán 11 ↗', url:'tai-lieu/flashcards-thuat-ngu/?lop=11'},{label:'Toán 12 ↗', url:'tai-lieu/flashcards-thuat-ngu/?lop=12'}],
@@ -1280,6 +1342,7 @@ document.querySelectorAll('[data-branch-action]').forEach(function(b){
     else if (a === 'handbook') openHandbook();
     else if (a === 'pitfalls') openPitfalls();
     else if (a === 'casio') openCasio();
+    else if (a === 'derivative') openDerivative();
     else if (a === 'stem') openStem();
     else if (a === 'tool') scrollToId('cong-cu');
   });
@@ -1344,6 +1407,12 @@ function openPitfalls(){
   document.getElementById('modalBox').scrollTop = 0;
 }
 
+function openDerivative(){
+  openModal('Chuyên đề Ứng dụng đạo hàm: đơn điệu, cực trị, GTLN – GTNN, tiệm cận',
+    document.getElementById('derivativeTpl').innerHTML, true);
+  document.getElementById('modalBox').scrollTop = 0;
+}
+
 function openCasio(){
   openModal('Thủ thuật máy tính cầm tay (Casio fx-580VN X, fx-880BTG)',
     document.getElementById('casioTpl').innerHTML, true);
@@ -1389,7 +1458,7 @@ BRANCHES.forEach(function(br){
       action:it.action, goto:br.id, keywords:(it.keywords||'')+' '+it.desc});
   });
 });
-SEARCH_INDEX.push({title:'23 đề Toán THPT — Toán 10/11/12 & ôn thi TN THPT', meta:'Web đề Toán · Mỗi đề 4 chế độ, ghi nguồn', url:URL_DE, external:true, keywords:'de thi de on tap 23 de'});
+SEARCH_INDEX.push({title:'25 đề Toán THPT — Toán 10/11/12 & ôn thi TN THPT', meta:'Web đề Toán · Mỗi đề 4 chế độ, ghi nguồn', url:URL_DE, external:true, keywords:'de thi de on tap 25 de'});
 SEARCH_INDEX.push({title:'Công cụ Toán tương tác: 8 công cụ Toán 10 – 11 – 12', meta:'STEM & Mô hình hóa', goto:'cong-cu', keywords:'cong cu tuong tac parabol duong tron luong giac geogebra'});
 SEARCH_INDEX.push({title:'Đồ thị parabol y = ax² — kéo hệ số a', meta:'Công cụ tương tác · Toán 10', goto:'cong-cu-parabol', keywords:'parabol he so a do thi ham so bac hai cong cu'});
 SEARCH_INDEX.push({title:'Đường tròn lượng giác — kéo góc α', meta:'Công cụ tương tác · Toán 11', goto:'cong-cu-duong-tron', keywords:'duong tron luong giac goc alpha sin cos tan cong cu'});
@@ -1426,6 +1495,7 @@ function runSearchItem(it){
   else if (it.action === 'handbook'){ openHandbook(); }
   else if (it.action === 'pitfalls'){ openPitfalls(); }
   else if (it.action === 'casio'){ openCasio(); }
+  else if (it.action === 'derivative'){ openDerivative(); }
   else if (it.action === 'stem'){ openStem(); }
   else if (it.action === 'tool'){ scrollToId('cong-cu'); }
   else if (it.goto){
