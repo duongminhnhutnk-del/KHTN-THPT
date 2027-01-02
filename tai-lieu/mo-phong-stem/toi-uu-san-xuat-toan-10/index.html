@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tối ưu sản xuất – Mô phỏng Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+tr.best td{background:#fef3c7;font-weight:700}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tối ưu sản xuất bằng hệ bất phương trình</h1>
+  <span class="tag">Toán 10 · Bài 4. Hệ bất phương trình bậc nhất hai ẩn · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Miền nghiệm của hệ bất phương trình và điểm tối ưu sản xuất. Kéo điểm thử màu đỏ để kiểm tra phương án."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán</h2>
+      <div class="problem">
+        Một xưởng sản xuất sản phẩm A (<span class="var">x</span> đơn vị) và sản phẩm B (<span class="var">y</span> đơn vị).
+        Mỗi đơn vị A dùng 2 giờ máy và 1 giờ nhân công; mỗi đơn vị B dùng 1 giờ máy và 2 giờ nhân công.
+        Lãi mỗi đơn vị A là <span class="var">a</span> triệu đồng, mỗi đơn vị B là <span class="var">b</span> triệu đồng.
+        Hãy chọn <span class="var">x</span>, <span class="var">y</span> để lãi
+        <span class="var">F</span> = <span class="var">a</span><span class="var">x</span> + <span class="var">b</span><span class="var">y</span> lớn nhất.
+      </div>
+      <p class="note" style="margin-top:8px">Kéo <b style="color:var(--accent2)">điểm thử đỏ</b> trên hình để thử một phương án bất kì.</p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="pa">Lãi sản phẩm A, <span class="var">a</span></label><output id="pav"></output>
+        <input type="range" id="pa" min="1" max="6" step="0.5" value="3"></div>
+      <div class="ctrl"><label for="pb">Lãi sản phẩm B, <span class="var">b</span></label><output id="pbv"></output>
+        <input type="range" id="pb" min="1" max="6" step="0.5" value="4"></div>
+      <div class="ctrl"><label for="m1">Giờ máy tối đa</label><output id="m1v"></output>
+        <input type="range" id="m1" min="60" max="140" step="5" value="100"></div>
+      <div class="ctrl"><label for="m2">Giờ nhân công tối đa</label><output id="m2v"></output>
+        <input type="range" id="m2" min="50" max="120" step="5" value="80"></div>
+      <div class="ctrl"><label for="lvl">Đường mức lãi thử <span class="var">F</span></label><output id="lvlv"></output>
+        <input type="range" id="lvl" min="0" max="320" step="5" value="160"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkOpt" checked> Hiện điểm tối ưu</label>
+        <label><input type="checkbox" id="chkLvl" checked> Hiện đường mức lãi</label>
+        <label><input type="checkbox" id="chkLab" checked> Hiện nhãn ràng buộc</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả</h2>
+      <div class="readout">
+        <div class="hot"><small>Phương án tối ưu (<span class="var">x</span>*; <span class="var">y</span>*)</small><b id="rOpt">–</b></div>
+        <div class="hot"><small>Lãi lớn nhất <span class="var">F</span><sub>max</sub></small><b id="rFmax">–</b></div>
+        <div><small>Phương án nguyên tốt nhất</small><b id="rInt">–</b></div>
+        <div><small>Lãi phương án nguyên</small><b id="rFint">–</b></div>
+        <div><small>Điểm thử (<span class="var">x</span>; <span class="var">y</span>)</small><b id="rTest">–</b></div>
+        <div><small>Lãi tại điểm thử</small><b id="rFtest">–</b></div>
+      </div>
+      <p class="note" id="rFeas" style="margin-top:8px"></p>
+    </div>
+
+    <div class="card">
+      <h2>Lãi tại các đỉnh miền nghiệm</h2>
+      <table>
+        <thead><tr><th>Đỉnh (<span class="var">x</span>; <span class="var">y</span>)</th><th><span class="var">F</span> (triệu đồng)</th></tr></thead>
+        <tbody id="tbVertex"></tbody>
+      </table>
+      <p class="note" style="margin-top:8px">Hàm mục tiêu tuyến tính đạt giá trị lớn nhất tại một đỉnh của miền nghiệm (hoặc trên cả một cạnh).</p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh biểu diễn được miền nghiệm của hệ bất phương trình bậc nhất hai ẩn, hiểu đường mức của hàm mục tiêu và giải thích vì sao phương án tối ưu nằm tại một đỉnh của miền nghiệm.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Kéo điểm thử đỏ vào trong và ra ngoài miền xanh, quan sát điều kiện khả thi. 2) Tăng dần đường mức lãi thử (nét đứt đỏ) cho tới khi đường thẳng vừa rời khỏi miền nghiệm. 3) Đổi lãi <span class="var">a</span>, <span class="var">b</span> và nguồn lực, dự đoán đỉnh tối ưu trước khi bật ô “Hiện điểm tối ưu”. 4) Ghi số liệu vài phương án rồi xuất CSV để so sánh.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p><span class="var">x</span>, <span class="var">y</span> xét như số thực không âm; lãi và mức dùng nguồn lực tỉ lệ tuyến tính, không có chi phí cố định hay giảm giá theo số lượng. Sản phẩm thật phải nguyên nên mô phỏng hiện thêm phương án nguyên tốt nhất. Nếu đường mức song song với một cạnh của miền nghiệm thì mọi điểm trên cạnh đó đều tối ưu.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Nếu lãi sản phẩm B tăng mạnh, đỉnh tối ưu dịch về phía nào?</summary>
+      <p>Gợi ý: thử tăng <span class="var">b</span> lên 6 và giữ nguyên các số còn lại. Đường mức dốc hơn hay thoải hơn, và nó chạm miền nghiệm tại đỉnh nào?</p></details>
+    <details><summary>2. Thêm giờ máy có luôn làm tăng lãi tối đa không?</summary>
+      <p>Gợi ý: tăng giờ máy từng nấc 5 giờ, ghi số liệu. Khi nào nhân công trở thành ràng buộc “thắt cổ chai” khiến thêm giờ máy không còn tác dụng?</p></details>
+    <details><summary>3. Vì sao không cần xét mọi điểm trong miền nghiệm?</summary>
+      <p>Gợi ý: các đường mức <span class="var">a</span><span class="var">x</span> + <span class="var">b</span><span class="var">y</span> = <span class="var">F</span> là các đường thẳng song song. Kéo <span class="var">F</span> tăng dần: điểm cuối cùng của miền nghiệm mà đường mức còn chạm tới luôn là một đỉnh (hoặc một cạnh).</p></details>
+    <details><summary>4. Phương án tối ưu thực và nguyên khác nhau khi nào?</summary>
+      <p>Gợi ý: chọn giờ máy 105 giờ. So sánh hai dòng kết quả và giải thích vì sao làm tròn tùy tiện có thể vi phạm ràng buộc.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th><span class="var">a</span></th><th><span class="var">b</span></th><th>Giờ máy</th><th>Giờ nhân công</th><th><span class="var">x</span>*</th><th><span class="var">y</span>*</th><th><span class="var">F</span><sub>max</sub> (triệu)</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu phương án hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const trim = x => fmt(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 2);
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  // Ràng buộc: x ≥ 0, y ≥ 0, 2x + y ≤ M1 (giờ máy), x + 2y ≤ M2 (giờ nhân công)
+  // Mục tiêu: F = a·x + b·y lớn nhất
+  const P = { a: 3, b: 4, M1: 100, M2: 80, lvl: 160 };
+  const test = { x: 20, y: 15 };
+  const records = [];
+
+  function vertices() {
+    const pts = [[0, 0],
+      [Math.min(P.M1 / 2, P.M2), 0],
+      [0, Math.min(P.M1, P.M2 / 2)]];
+    const xi = (2 * P.M1 - P.M2) / 3, yi = (2 * P.M2 - P.M1) / 3;
+    if (xi > 1e-9 && yi > 1e-9) pts.push([xi, yi]);
+    // khử điểm trùng, sắp xếp quanh trọng tâm để tô đa giác
+    const uniq = pts.filter((p, i) => pts.findIndex(q => Math.hypot(p[0]-q[0], p[1]-q[1]) < 1e-9) === i);
+    const cx = uniq.reduce((s, p) => s + p[0], 0) / uniq.length;
+    const cy = uniq.reduce((s, p) => s + p[1], 0) / uniq.length;
+    return uniq.sort((p, q) => Math.atan2(p[1]-cy, p[0]-cx) - Math.atan2(q[1]-cy, q[0]-cx));
+  }
+  const profit = (x, y) => P.a * x + P.b * y;
+  const feasible = (x, y) => x >= -1e-9 && y >= -1e-9 && 2*x + y <= P.M1 + 1e-9 && x + 2*y <= P.M2 + 1e-9;
+  function optimum() {
+    let best = null;
+    for (const [x, y] of vertices()) {
+      const F = profit(x, y);
+      if (!best || F > best.F + 1e-9) best = { x, y, F };
+    }
+    return best;
+  }
+  function optimumInteger() {
+    let best = { x: 0, y: 0, F: 0 };
+    for (let x = 0; x <= Math.floor(P.M1 / 2); x++)
+      for (let y = 0; y <= Math.floor(P.M2 / 2); y++)
+        if (feasible(x, y) && profit(x, y) > best.F) best = { x, y, F: profit(x, y) };
+    return best;
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+  function computeView() {
+    const padL = 52, padB = 44, padT = 24, padR = 24;
+    // Khung nhìn bám miền nghiệm (không lấy giao điểm xa của đường biên)
+    const xFeas = Math.min(P.M1 / 2, P.M2), yFeas = Math.min(P.M1, P.M2 / 2);
+    const xMax = Math.max(30, Math.ceil(xFeas * 1.35 / 10) * 10);
+    const yMax = Math.max(30, Math.ceil(yFeas * 1.45 / 10) * 10);
+    const scale = Math.min((W - padL - padR) / xMax, (H - padT - padB) / yMax);
+    view = { padL, padB, scale, xMax, yMax,
+             X: x => padL + x * scale,
+             Y: y => H - padB - y * scale };
+  }
+  function lineInBox(a, b, c) { // đoạn của a·x + b·y = c trong khung [0,xMax]×[0,yMax]
+    const pts = [];
+    const add = (x, y) => { if (x >= -1e-9 && x <= view.xMax + 1e-9 && y >= -1e-9 && y <= view.yMax + 1e-9) pts.push([x, y]); };
+    if (Math.abs(b) > 1e-9) { add(0, c / b); add(view.xMax, (c - a * view.xMax) / b); }
+    if (Math.abs(a) > 1e-9) { add(c / a, 0); add((c - b * view.yMax) / a, view.yMax); }
+    const uniq = pts.filter((p, i) => pts.findIndex(q => Math.hypot(p[0]-q[0], p[1]-q[1]) < 1e-7) === i);
+    return uniq.length >= 2 ? [uniq[0], uniq[1]] : null;
+  }
+  function drawLine(a, b, c, color, width, dash) {
+    const seg = lineInBox(a, b, c); if (!seg) return null;
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []);
+    ctx.beginPath();
+    ctx.moveTo(view.X(seg[0][0]), view.Y(seg[0][1]));
+    ctx.lineTo(view.X(seg[1][0]), view.Y(seg[1][1]));
+    ctx.stroke(); ctx.setLineDash([]);
+    return seg;
+  }
+  function label(text, x, y, color, align) {
+    ctx.fillStyle = color; ctx.font = "600 13px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+  }
+  function render() {
+    if (!W || !H) return;
+    computeView();
+    ctx.clearRect(0, 0, W, H);
+    // lưới + trục
+    ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let gx = 0; gx <= view.xMax; gx += 10) {
+      ctx.strokeStyle = gx === 0 ? "#94a3b8" : "#e8edf6"; ctx.lineWidth = gx === 0 ? 2 : 1;
+      ctx.beginPath(); ctx.moveTo(view.X(gx), view.Y(0)); ctx.lineTo(view.X(gx), view.Y(view.yMax)); ctx.stroke();
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText(String(gx), view.X(gx), view.Y(0) + 6);
+    }
+    for (let gy = 0; gy <= view.yMax; gy += 10) {
+      ctx.strokeStyle = gy === 0 ? "#94a3b8" : "#e8edf6"; ctx.lineWidth = gy === 0 ? 2 : 1;
+      ctx.beginPath(); ctx.moveTo(view.X(0), view.Y(gy)); ctx.lineTo(view.X(view.xMax), view.Y(gy)); ctx.stroke();
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillText(String(gy), view.X(0) - 7, view.Y(gy));
+    }
+    label("x (sản phẩm A)", view.X(view.xMax), view.Y(0) + 28, "#334155", "right");
+    label("y (sản phẩm B)", view.X(0) + 4, view.Y(view.yMax) - 2, "#334155", "left");
+
+    // miền nghiệm
+    const vs = vertices();
+    ctx.beginPath();
+    vs.forEach(([x, y], i) => i ? ctx.lineTo(view.X(x), view.Y(y)) : ctx.moveTo(view.X(x), view.Y(y)));
+    ctx.closePath();
+    ctx.fillStyle = "rgba(37,99,235,.16)"; ctx.fill();
+    ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2; ctx.stroke();
+    if ($("chkLab").checked) label("Miền nghiệm", view.X(2), view.Y(Math.min(P.M1, P.M2 / 2) * 0.62), "#1d4ed8", "left");
+
+    // đường biên ràng buộc
+    drawLine(2, 1, P.M1, "#0f766e", 2);
+    drawLine(1, 2, P.M2, "#7c3aed", 2);
+    if ($("chkLab").checked) {
+      const xm = Math.min(P.M1 / 2, P.M2) * 0.86;
+      label("2x + y = " + trim(P.M1) + " (giờ máy)", view.X(xm) + 8, view.Y(Math.max(P.M1 - 2 * xm, 0)) - 14, "#0f766e", "left");
+      label("x + 2y = " + trim(P.M2) + " (nhân công)", view.X(2), view.Y(Math.min(P.M2 / 2, view.yMax)) - 14, "#7c3aed", "left");
+    }
+
+    // đường mức lãi thử
+    if ($("chkLvl").checked) {
+      const seg = drawLine(P.a, P.b, P.lvl, "#e11d48", 2, [7, 5]);
+      if (seg && $("chkLab").checked) {
+        const mx = (seg[0][0] + seg[1][0]) / 2, my = (seg[0][1] + seg[1][1]) / 2;
+        label("F = " + trim(P.lvl), view.X(mx) + 8, view.Y(my) - 12, "#e11d48", "left");
+      }
+    }
+
+    // các đỉnh
+    ctx.fillStyle = "#1d4ed8";
+    for (const [x, y] of vs) { ctx.beginPath(); ctx.arc(view.X(x), view.Y(y), 4, 0, 2 * Math.PI); ctx.fill(); }
+
+    // điểm tối ưu
+    if ($("chkOpt").checked) {
+      const o = optimum();
+      ctx.fillStyle = "#f59e0b"; ctx.strokeStyle = "#92400e"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(view.X(o.x), view.Y(o.y), 9, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      label("Tối ưu (" + trim(o.x) + "; " + trim(o.y) + ")",
+            Math.min(view.X(o.x) + 14, W - 150), Math.max(view.Y(o.y) - 16, 16), "#92400e", "left");
+    }
+
+    // điểm thử kéo được
+    const ok = feasible(test.x, test.y);
+    ctx.fillStyle = ok ? "#e11d48" : "#9ca3af"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(view.X(test.x), view.Y(test.y), 9, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    label("(" + trim(test.x) + "; " + trim(test.y) + ")",
+          Math.min(view.X(test.x) + 13, W - 90), view.Y(test.y) + 14, ok ? "#be123c" : "#6b7280", "left");
+  }
+
+  // ---------- CHỮ / BẢNG ----------
+  function updateText() {
+    $("pav").textContent = trim(P.a) + " triệu";
+    $("pbv").textContent = trim(P.b) + " triệu";
+    $("m1v").textContent = trim(P.M1) + " giờ";
+    $("m2v").textContent = trim(P.M2) + " giờ";
+    $("lvlv").textContent = trim(P.lvl) + " triệu";
+    const o = optimum(), oi = optimumInteger();
+    $("rOpt").textContent = "(" + trim(o.x) + "; " + trim(o.y) + ")";
+    $("rFmax").textContent = trim(o.F) + " triệu đồng";
+    $("rInt").textContent = "(" + oi.x + "; " + oi.y + ")";
+    $("rFint").textContent = trim(oi.F) + " triệu đồng";
+    $("rTest").textContent = "(" + trim(test.x) + "; " + trim(test.y) + ")";
+    $("rFtest").textContent = trim(profit(test.x, test.y)) + " triệu đồng";
+    $("rFeas").textContent = feasible(test.x, test.y)
+      ? "Điểm thử khả thi: dùng " + trim(2*test.x + test.y) + "/" + trim(P.M1) + " giờ máy và " +
+        trim(test.x + 2*test.y) + "/" + trim(P.M2) + " giờ nhân công."
+      : "Điểm thử KHÔNG khả thi: dùng " + trim(2*test.x + test.y) + "/" + trim(P.M1) + " giờ máy và " +
+        trim(test.x + 2*test.y) + "/" + trim(P.M2) + " giờ nhân công.";
+    $("rFeas").style.color = feasible(test.x, test.y) ? "var(--ok)" : "var(--accent2)";
+    const tb = $("tbVertex"); tb.innerHTML = "";
+    for (const [x, y] of vertices()) {
+      const tr = document.createElement("tr");
+      if (Math.abs(profit(x, y) - o.F) < 1e-9) tr.className = "best";
+      tr.innerHTML = "<td>(" + trim(x) + "; " + trim(y) + ")</td><td>" + trim(profit(x, y)) + "</td>";
+      tb.appendChild(tr);
+    }
+  }
+  function refresh() { render(); updateText(); }
+
+  // ---------- SỰ KIỆN ----------
+  const bind = (id, key) => $(id).addEventListener("input", e => { P[key] = +e.target.value; refresh(); });
+  bind("pa", "a"); bind("pb", "b"); bind("m1", "M1"); bind("m2", "M2"); bind("lvl", "lvl");
+  ["chkOpt", "chkLvl", "chkLab"].forEach(id => $(id).addEventListener("change", render));
+
+  let dragging = false;
+  const toData = e => {
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left - view.padL) / view.scale,
+             y: (H - view.padB - (e.clientY - r.top)) / view.scale };
+  };
+  cv.addEventListener("pointerdown", e => {
+    if (!view) return;
+    const d = toData(e);
+    if (Math.hypot(d.x - test.x, d.y - test.y) * view.scale < 28) {
+      dragging = true; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing";
+    }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const d = toData(e);
+    test.x = Math.round(Math.min(Math.max(d.x, 0), view.xMax) * 2) / 2;
+    test.y = Math.round(Math.min(Math.max(d.y, 0), view.yMax) * 2) / 2;
+    refresh();
+  });
+  const stopDrag = () => { dragging = false; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  $("btnRec").addEventListener("click", () => {
+    const o = optimum();
+    records.push({ a: P.a, b: P.b, M1: P.M1, M2: P.M2, x: o.x, y: o.y, F: o.F });
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + trim(P.a) + "</td><td>" + trim(P.b) +
+      "</td><td>" + trim(P.M1) + "</td><td>" + trim(P.M2) + "</td><td>" + trim(o.x) +
+      "</td><td>" + trim(o.y) + "</td><td>" + trim(o.F) + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi phương án lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan","a","b","Gio may","Gio nhan cong","x*","y*","Fmax (trieu)"]]
+      .concat(records.map((r, i) => [i + 1, r.a, r.b, r.M1, r.M2, r.x, r.y, r.F]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-toi-uu-san-xuat.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    Object.assign(P, { a: 3, b: 4, M1: 100, M2: 80, lvl: 160 });
+    test.x = 20; test.y = 15;
+    $("pa").value = 3; $("pb").value = 4; $("m1").value = 100; $("m2").value = 80; $("lvl").value = 160;
+    $("chkOpt").checked = $("chkLvl").checked = $("chkLab").checked = true;
+    $("msg").textContent = "";
+    refresh();
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>
