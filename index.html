@@ -343,6 +343,14 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
   a.sub-card,button.sub-card,.parent-tab,.toast,.btn{transition:none}
   a.sub-card:hover,button.sub-card:hover{transform:none}
 }
+
+.stem-sim-bar{margin:18px 0 4px;padding:14px 16px;border:1px solid var(--line,#e3dccb);border-radius:14px;background:var(--card,#fffdf7)}
+.stem-sim-bar .lab{font-weight:700;margin-bottom:8px}
+.stem-sim-bar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stem-sim-bar input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--line,#ddd);border-radius:10px;font:inherit}
+.stem-sim-bar .chip{cursor:pointer}
+.stem-sim-bar .count{color:var(--muted,#667);font-size:.92em;margin-top:8px}
+.stem-sim-hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -1407,6 +1415,69 @@ BRANCHES.forEach(function(br){
   });
   branchesEl.appendChild(sec);
 });
+
+/* Tab 6: ẩn bớt mô phỏng STEM, mặc định hiện 3 thẻ tượng trưng 3 khối */
+(function(){
+  var sec=document.getElementById('nhanh-6'); if(!sec) return;
+  var grid=sec.querySelector('.sub-grid'); if(!grid) return;
+  var reps=['Mô phỏng STEM: Tối ưu sản xuất (Toán 10 · Bài 4)',
+            'Mô phỏng STEM: Cấp số nhân — lãi kép, dân số và phân rã phóng xạ (Toán 11 · Bài 7)',
+            'Mô phỏng STEM: Xác suất Bayes qua xét nghiệm bệnh (Toán 12 · Bài 19)'];
+  function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
+  var sims=[];
+  grid.querySelectorAll('.sub-card').forEach(function(card){
+    var h=card.querySelector('h3,h4'); var title=h?h.textContent.trim():'';
+    if(title.indexOf('Mô phỏng STEM:')===0){
+      var m=title.match(/Toán (10|11|12)/);
+      sims.push({card:card,title:title,grade:m?m[1]:'',rep:reps.indexOf(title)>=0,
+                 hay:norm(title+' '+card.textContent)});
+    }
+  });
+  if(!sims.length) return;
+  var bar=document.createElement('div'); bar.className='stem-sim-bar'; bar.id='stemSimBar';
+  bar.innerHTML='<div class="lab">Mô phỏng STEM theo bài học ('+sims.length+' mô phỏng)</div>'+
+    '<div class="row"><input type="search" id="stemSimSearch" placeholder="Tìm mô phỏng: gõ không dấu, ví dụ Bayes, lai kep, parabol..." aria-label="Tìm mô phỏng STEM">'+
+    '<button type="button" class="chip on" data-stem-grade="all">Tất cả</button>'+
+    '<button type="button" class="chip" data-stem-grade="10">Toán 10</button>'+
+    '<button type="button" class="chip" data-stem-grade="11">Toán 11</button>'+
+    '<button type="button" class="chip" data-stem-grade="12">Toán 12</button>'+
+    '<button type="button" class="chip" id="stemSimToggle"></button></div>'+
+    '<div class="count" id="stemSimCount" aria-live="polite"></div>';
+  grid.parentNode.insertBefore(bar,grid);
+  var expanded=false, grade='all';
+  var input=bar.querySelector('#stemSimSearch'), toggle=bar.querySelector('#stemSimToggle'),
+      count=bar.querySelector('#stemSimCount');
+  function apply(){
+    var q=norm(input.value.trim()); var shown=0;
+    sims.forEach(function(x){
+      var ok;
+      if(q) ok=x.hay.indexOf(q)>=0 && (grade==='all'||x.grade===grade);
+      else if(grade!=='all') ok=x.grade===grade;
+      else ok=expanded||x.rep;
+      x.card.classList.toggle('stem-sim-hidden',!ok); if(ok) shown++;
+    });
+    toggle.textContent=expanded?'Thu gọn':'Xem thêm '+(sims.length-3)+' mô phỏng';
+    count.textContent=q||grade!=='all'
+      ? 'Đang hiện '+shown+'/'+sims.length+' mô phỏng khớp lựa chọn. Xóa tìm kiếm và chọn Tất cả để về 3 thẻ tượng trưng.'
+      : 'Đang hiện '+shown+'/'+sims.length+' mô phỏng'+(expanded?'.':' tượng trưng cho Toán 10, 11, 12 — bấm Xem thêm hoặc tìm theo tên bài.');
+  }
+  input.addEventListener('input',apply);
+  bar.querySelectorAll('[data-stem-grade]').forEach(function(b){
+    b.addEventListener('click',function(){
+      grade=b.dataset.stemGrade;
+      bar.querySelectorAll('[data-stem-grade]').forEach(function(x){x.classList.toggle('on',x===b);});
+      apply();
+    });
+  });
+  toggle.addEventListener('click',function(){
+    expanded=!expanded; if(expanded){input.value='';grade='all';
+      bar.querySelectorAll('[data-stem-grade]').forEach(function(x){x.classList.toggle('on',x.dataset.stemGrade==='all');});}
+    apply();
+    if(!expanded) bar.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  apply();
+})();
+
 /* Đưa công cụ tương tác vào trong mục 6 */
 document.getElementById('branch6Tools').appendChild(document.getElementById('cong-cu'));
 /* Scrollspy: tô nổi mục đang xem */
