@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đường thẳng và mặt phẳng trong không gian – Mô phỏng Toán 11</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.sel{margin-bottom:10px}
+.sel label{display:block;font-size:.9rem;margin-bottom:4px}
+.sel select{width:100%;padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.preset{padding:6px 10px;font-size:.85rem}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Đường thẳng và mặt phẳng trong không gian</h1>
+  <span class="tag">Toán 11 · Bài 10. Đường thẳng và mặt phẳng trong không gian · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Hình hộp ABCD.A phẩy B phẩy C phẩy D phẩy xoay được bằng cách kéo. Cạnh khuất vẽ nét đứt, cạnh thấy vẽ nét liền."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán</h2>
+      <div class="problem">
+        Cho hình hộp <span class="var">ABCD.A′B′C′D′</span> với đáy <span class="var">ABCD</span> và đáy trên
+        <span class="var">A′B′C′D′</span> (<span class="var">AA′</span>, <span class="var">BB′</span>, <span class="var">CC′</span>, <span class="var">DD′</span> là các cạnh bên).
+        Chọn hai đối tượng (đường thẳng hoặc mặt phẳng) để xét quan hệ thuộc, song song, cắt nhau, chéo nhau
+        và tìm giao điểm hoặc giao tuyến của chúng.
+      </div>
+      <p class="note" style="margin-top:8px">Kéo trên hình để xoay hình hộp. <b>Cạnh thấy vẽ nét liền, cạnh khuất vẽ nét đứt</b> —
+      khi xoay sang góc nhìn khác, cạnh khuất cũng thay đổi theo.</p>
+    </div>
+
+    <div class="card">
+      <h2>Chọn đối tượng</h2>
+      <div class="sel"><label for="obj1" style="color:var(--accent);font-weight:700">Đối tượng 1 (màu xanh)</label>
+        <select id="obj1"></select></div>
+      <div class="sel"><label for="obj2" style="color:var(--accent2);font-weight:700">Đối tượng 2 (màu đỏ)</label>
+        <select id="obj2"></select></div>
+      <div class="sel"><label for="ptCheck">Điểm kiểm tra thuộc mặt phẳng</label>
+        <select id="ptCheck"></select></div>
+      <div class="btns" id="presets"></div>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả</h2>
+      <div class="readout">
+        <div class="hot"><small>Quan hệ giữa hai đối tượng</small><b id="rRel">–</b></div>
+        <div><small>Giao điểm / giao tuyến</small><b id="rInter">–</b></div>
+        <div><small>Các đỉnh thuộc mặt phẳng đã chọn</small><b id="rBelong">–</b></div>
+        <div><small>Kiểm tra điểm</small><b id="rPoint">–</b></div>
+      </div>
+      <p class="note" id="rWhy" style="margin-top:8px"></p>
+    </div>
+
+    <div class="card">
+      <h2>Góc nhìn · Ghi số liệu</h2>
+      <div class="ctrl"><label for="yaw">Xoay quanh trục đứng</label><output id="yawv"></output>
+        <input type="range" id="yaw" min="-180" max="180" step="1" value="-35"></div>
+      <div class="ctrl"><label for="pitch">Nghiêng góc nhìn (lên / xuống)</label><output id="pitchv"></output>
+        <input type="range" id="pitch" min="-65" max="65" step="1" value="22"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkExt" checked> Hiện phần kéo dài của đường thẳng đã chọn</label>
+        <label><input type="checkbox" id="chkLab" checked> Hiện nhãn đỉnh</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh nhận biết được quan hệ thuộc, song song, cắt nhau giữa đường thẳng và mặt phẳng, giữa hai mặt phẳng; phân biệt hai đường thẳng song song, cắt nhau và chéo nhau; xác định được giao tuyến của hai mặt phẳng và kiểm tra một điểm có thuộc một mặt phẳng hay không.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Bấm từng nút tình huống mẫu, dự đoán quan hệ trước khi đọc kết quả. 2) Kéo để xoay hình hộp, kiểm tra cạnh nào là cạnh khuất (nét đứt) ở mỗi góc nhìn. 3) Tự chọn hai đối tượng bất kì trong hai danh sách, chẳng hạn đường thẳng <span class="var">A′C′</span> và mặt phẳng (<span class="var">ABCD</span>), rồi đối chiếu với kết quả. 4) Đổi điểm kiểm tra để xét điểm thuộc hay không thuộc mặt phẳng đã chọn. 5) Ghi số liệu các cặp đối tượng đã xét và xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Hình hộp được vẽ theo phép chiếu song song lên mặt phẳng màn hình; đường thẳng và mặt phẳng được hiểu là vô hạn, phần tô màu và đoạn đậm chỉ là phần nằm trong hình hộp để dễ quan sát. Nét đứt/nét liền xác định theo góc nhìn hiện tại: cạnh thuộc mặt khuất của hình hộp vẽ nét đứt. Kích thước hình hộp chỉ để minh họa, không dùng để đo độ dài hay góc.</p></details>
+  </div>
+
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Đường thẳng <span class="var">AB</span> và <span class="var">DD′</span> song song, cắt nhau hay chéo nhau?</summary>
+      <p>Gợi ý: bấm nút tình huống tương ứng rồi xoay hình. Hai đường thẳng chéo nhau khi chúng không cùng nằm trong một mặt phẳng nào — chúng không cắt nhau dù hình chiếu có thể trông như cắt nhau.</p></details>
+    <details><summary>2. Vì sao <span class="var">A′C′</span> song song với mặt phẳng (<span class="var">ABCD</span>)?</summary>
+      <p>Gợi ý: <span class="var">A′C′</span> song song với <span class="var">AC</span> nằm trong (<span class="var">ABCD</span>) và <span class="var">A′C′</span> không nằm trong mặt phẳng đó. Đây là dấu hiệu nhận biết đường thẳng song song với mặt phẳng.</p></details>
+    <details><summary>3. Giao tuyến của (<span class="var">A′BD</span>) và (<span class="var">ABCD</span>) là đường thẳng nào?</summary>
+      <p>Gợi ý: tìm hai điểm chung của hai mặt phẳng. <span class="var">B</span> và <span class="var">D</span> thuộc cả hai mặt phẳng nên giao tuyến là đường thẳng <span class="var">BD</span> (nét đứt vàng trên hình vì nằm ở mặt đáy khuất).</p></details>
+    <details><summary>4. Điểm <span class="var">A′</span> thuộc những mặt phẳng nào trong danh sách?</summary>
+      <p>Gợi ý: lần lượt chọn từng mặt phẳng làm đối tượng 1, giữ điểm kiểm tra là <span class="var">A′</span> và đọc dòng “Kiểm tra điểm”. Có bao nhiêu mặt phẳng trong danh sách chứa <span class="var">A′</span>?</p></details>
+  </div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>Đối tượng 1</th><th>Đối tượng 2</th><th>Quan hệ</th><th>Giao điểm / giao tuyến</th><th>Xoá</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu cặp đối tượng và quan hệ hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  // Hình hộp ABCD.A'B'C'D': đáy ABCD (z = 0), đáy trên A'B'C'D' (z = 2,6)
+  const PTS = {
+    "A": [0,0,0], "B": [4,0,0], "C": [4,3,0], "D": [0,3,0],
+    "A′": [0,0,2.6], "B′": [4,0,2.6], "C′": [4,3,2.6], "D′": [0,3,2.6],
+    "O": [2,1.5,0], "O′": [2,1.5,2.6]
+  };
+  const VERTS = ["A","B","C","D","A′","B′","C′","D′"];
+  const LINES = {
+    "AB": ["A","B"], "BC": ["B","C"], "CD": ["C","D"], "DA": ["D","A"],
+    "AA′": ["A","A′"], "BB′": ["B","B′"], "CC′": ["C","C′"], "DD′": ["D","D′"],
+    "AC": ["A","C"], "BD": ["B","D"], "A′C′": ["A′","C′"], "B′D′": ["B′","D′"],
+    "A′B": ["A′","B"], "A′D": ["A′","D"], "BC′": ["B","C′"]
+  };
+  const PLANES = {
+    "ABCD": ["A","B","C","D"], "A′B′C′D′": ["A′","B′","C′","D′"],
+    "ABB′A′": ["A","B","B′","A′"], "BCC′B′": ["B","C","C′","B′"],
+    "CDD′C′": ["C","D","D′","C′"], "ADD′A′": ["A","D","D′","A′"],
+    "ACC′A′": ["A","C","C′","A′"], "BDD′B′": ["B","D","D′","B′"],
+    "A′BD": ["A′","B","D"]
+  };
+  // 6 mặt của hình hộp: đỉnh + vectơ pháp tuyến hướng ra ngoài
+  const FACES = [
+    { v: ["A","B","C","D"],    n: [0,0,-1] },
+    { v: ["A′","B′","C′","D′"], n: [0,0,1] },
+    { v: ["A","B","B′","A′"],  n: [0,-1,0] },
+    { v: ["B","C","C′","B′"],  n: [1,0,0] },
+    { v: ["C","D","D′","C′"],  n: [0,1,0] },
+    { v: ["A","D","D′","A′"],  n: [-1,0,0] }
+  ];
+  const EDGES = [["A","B"],["B","C"],["C","D"],["D","A"],
+                 ["A′","B′"],["B′","C′"],["C′","D′"],["D′","A′"],
+                 ["A","A′"],["B","B′"],["C","C′"],["D","D′"]];
+
+  const sub = (a,b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
+  const add = (a,b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]];
+  const mul = (a,k) => [a[0]*k, a[1]*k, a[2]*k];
+  const dot = (a,b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+  const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const norm = a => Math.hypot(a[0], a[1], a[2]);
+  const EPS = 1e-9;
+
+  function lineObj(name) {
+    const [p, q] = LINES[name];
+    return { type: "line", name, label: "Đường thẳng " + name, p: PTS[p], dir: sub(PTS[q], PTS[p]), ends: [p, q] };
+  }
+  function planeObj(name) {
+    const v = PLANES[name];
+    const n = cross(sub(PTS[v[1]], PTS[v[0]]), sub(PTS[v[2]], PTS[v[0]]));
+    return { type: "plane", name, label: "Mặt phẳng (" + name + ")", p: PTS[v[0]], n, poly: v };
+  }
+  const parseObj = val => val.startsWith("line:") ? lineObj(val.slice(5)) : planeObj(val.slice(6));
+  const inPlane = (pt, pl) => Math.abs(dot(sub(pt, pl.p), pl.n)) < 1e-7;
+  function nameOfPoint(pt) {
+    for (const k of Object.keys(PTS)) if (norm(sub(pt, PTS[k])) < 1e-6) return k;
+    return null;
+  }
+
+  // Quan hệ hai đường thẳng: trùng / song song / cắt nhau / chéo nhau
+  function relLineLine(l1, l2) {
+    const cr = cross(l1.dir, l2.dir);
+    if (norm(cr) < EPS) {
+      const onLine = norm(cross(sub(l2.p, l1.p), l1.dir)) < 1e-7;
+      return onLine ? { kind: "trung", text: "Hai đường thẳng trùng nhau.", inter: "Trùng nhau" }
+                    : { kind: "song-song", text: "Hai đường thẳng " + l1.name + " và " + l2.name + " song song với nhau.", inter: "Không có điểm chung" };
+    }
+    const triple = dot(sub(l2.p, l1.p), cr);
+    if (Math.abs(triple) > 1e-7)
+      return { kind: "cheo", text: "Hai đường thẳng " + l1.name + " và " + l2.name + " chéo nhau.", inter: "Không có điểm chung" };
+    // giải p1 + t·d1 = p2 + s·d2 theo hai tọa độ có định thức lớn nhất
+    let best = null;
+    for (const [i, j] of [[0,1],[0,2],[1,2]]) {
+      const det = l1.dir[i] * (-l2.dir[j]) - l1.dir[j] * (-l2.dir[i]);
+      if (!best || Math.abs(det) > Math.abs(best.det)) best = { i, j, det };
+    }
+    const { i, j, det } = best, rhs = sub(l2.p, l1.p);
+    const t = (rhs[i] * (-l2.dir[j]) - rhs[j] * (-l2.dir[i])) / det;
+    const pt = add(l1.p, mul(l1.dir, t));
+    const nm = nameOfPoint(pt);
+    return { kind: "cat", point: pt, pointName: nm,
+             text: "Hai đường thẳng " + l1.name + " và " + l2.name + " cắt nhau" + (nm ? " tại " + nm : "") + ".",
+             inter: "Giao điểm " + (nm || "chung của hai đường thẳng") };
+  }
+  // Quan hệ đường thẳng – mặt phẳng: thuộc (nằm trong) / song song / cắt nhau
+  function relLinePlane(ln, pl) {
+    if (Math.abs(dot(ln.dir, pl.n)) < EPS) {
+      if (inPlane(ln.p, pl))
+        return { kind: "thuoc", text: "Đường thẳng " + ln.name + " nằm trong mặt phẳng (" + pl.name + ").", inter: "Mọi điểm của " + ln.name + " đều thuộc (" + pl.name + ")" };
+      return { kind: "song-song", text: "Đường thẳng " + ln.name + " song song với mặt phẳng (" + pl.name + ").", inter: "Không có điểm chung" };
+    }
+    const t = dot(sub(pl.p, ln.p), pl.n) / dot(ln.dir, pl.n);
+    const pt = add(ln.p, mul(ln.dir, t));
+    const nm = nameOfPoint(pt);
+    return { kind: "cat", point: pt, pointName: nm,
+             text: "Đường thẳng " + ln.name + " cắt mặt phẳng (" + pl.name + ")" + (nm ? " tại " + nm : "") + ".",
+             inter: "Giao điểm " + (nm || "chung của đường thẳng và mặt phẳng") };
+  }
+  // Quan hệ hai mặt phẳng: trùng / song song / cắt nhau theo giao tuyến
+  function relPlanePlane(p1, p2) {
+    if (norm(cross(p1.n, p2.n)) < EPS) {
+      if (inPlane(p2.p, p1))
+        return { kind: "trung", text: "Hai mặt phẳng (" + p1.name + ") và (" + p2.name + ") trùng nhau.", inter: "Trùng nhau" };
+      return { kind: "song-song", text: "Hai mặt phẳng (" + p1.name + ") và (" + p2.name + ") song song với nhau.", inter: "Không có điểm chung" };
+    }
+    const common = Object.keys(PTS).filter(k => inPlane(PTS[k], p1) && inPlane(PTS[k], p2));
+    let pair = null, bestD = -1;
+    for (const a of common) for (const b of common) {
+      const d = norm(sub(PTS[a], PTS[b]));
+      if (d > bestD) { bestD = d; pair = [a, b]; }
+    }
+    const lineName = pair ? pair[0] + pair[1] : "";
+    return { kind: "cat", lineEnds: pair, lineName,
+             text: "Hai mặt phẳng (" + p1.name + ") và (" + p2.name + ") cắt nhau theo giao tuyến " + lineName + ".",
+             inter: "Giao tuyến " + lineName };
+  }
+  function relation(o1, o2) {
+    if (o1.type === "line" && o2.type === "line") return relLineLine(o1, o2);
+    if (o1.type === "plane" && o2.type === "plane") return relPlanePlane(o1, o2);
+    return o1.type === "line" ? relLinePlane(o1, o2) : relLinePlane(o2, o1);
+  }
+  const WHY = {
+    "line-line": "Hai đường thẳng trong không gian có thể song song, cắt nhau, trùng nhau hoặc chéo nhau (không cùng nằm trong một mặt phẳng).",
+    "line-plane": "Đường thẳng song song với mặt phẳng nếu nó song song với một đường thẳng nằm trong mặt phẳng và không nằm trong mặt phẳng đó.",
+    "plane-plane": "Hai mặt phẳng cắt nhau thì giao tuyến là một đường thẳng; hai điểm chung phân biệt xác định giao tuyến đó."
+  };
+
+  // ---------- TRẠNG THÁI ----------
+  const DEFAULTS = { obj1: "plane:A′BD", obj2: "plane:ABCD", pt: "A′", yaw: -35, pitch: 22 };
+  let yaw = DEFAULTS.yaw, pitch = DEFAULTS.pitch;
+  const records = [];
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); render();
+  }
+  // Phép chiếu: quay quanh trục đứng (yaw) rồi nghiêng (pitch); depth nhỏ = gần người nhìn
+  function rotate(p) {
+    const cy = Math.cos(yaw * Math.PI / 180), sy = Math.sin(yaw * Math.PI / 180);
+    const cp = Math.cos(pitch * Math.PI / 180), sp = Math.sin(pitch * Math.PI / 180);
+    const x = p[0] - 2, y = p[1] - 1.5, z = p[2] - 1.3;
+    const x1 = x * cy - y * sy, y1 = x * sy + y * cy;
+    return { sx: x1, sy: y1 * sp + z * cp, depth: y1 * cp - z * sp };
+  }
+  function projector() {
+    const scale = Math.min((W - 90) / 6.6, (H - 110) / 5.4);
+    return p => { const r = rotate(p); return [W / 2 + r.sx * scale, H / 2 + 16 - r.sy * scale]; };
+  }
+  // Mặt hướng về người nhìn? Pháp tuyến sau khi quay có thành phần depth âm
+  function faceFront(face) {
+    const cy = Math.cos(yaw * Math.PI / 180), sy = Math.sin(yaw * Math.PI / 180);
+    const cp = Math.cos(pitch * Math.PI / 180), sp = Math.sin(pitch * Math.PI / 180);
+    const [nx, ny, nz] = face.n;
+    const y1 = nx * sy + ny * cy;
+    return (y1 * cp - nz * sp) < -1e-9;
+  }
+  // Đoạn nối hai đỉnh là nét thấy nếu thuộc ít nhất một mặt hướng về người nhìn
+  function segmentVisible(a, b) {
+    const faces = FACES.filter(f => f.v.includes(a) && f.v.includes(b));
+    if (!faces.length) return true;
+    return faces.some(faceFront);
+  }
+  function drawSeg(P, a, b, color, width, dashed) {
+    ctx.strokeStyle = color; ctx.lineWidth = width;
+    ctx.setLineDash(dashed ? [7, 6] : []);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function render() {
+    const o1 = parseObj($("obj1").value), o2 = parseObj($("obj2").value);
+    const rel = relation(o1, o2);
+    updateText(o1, o2, rel);
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    const P = projector();
+    const scr = {}; VERTS.forEach(v => scr[v] = P(PTS[v]));
+
+    // tô mặt phẳng đã chọn
+    [[o2, "rgba(225,29,72,.18)", "#e11d48"], [o1, "rgba(37,99,235,.20)", "#1d4ed8"]].forEach(([o, fill, stroke]) => {
+      if (o.type !== "plane") return;
+      ctx.fillStyle = fill; ctx.beginPath();
+      o.poly.forEach((v, i) => i ? ctx.lineTo(scr[v][0], scr[v][1]) : ctx.moveTo(scr[v][0], scr[v][1]));
+      ctx.closePath(); ctx.fill();
+      o.poly.forEach((v, i) => {
+        const w = o.poly[(i + 1) % o.poly.length];
+        drawSeg(P, scr[v], scr[w], stroke, 2, !segmentVisible(v, w));
+      });
+    });
+
+    // cạnh hình hộp: khuất nét đứt xám, thấy nét liền đậm
+    EDGES.forEach(([a, b]) => {
+      if (segmentVisible(a, b)) drawSeg(P, scr[a], scr[b], "#334155", 2, false);
+    });
+    EDGES.forEach(([a, b]) => {
+      if (!segmentVisible(a, b)) drawSeg(P, scr[a], scr[b], "#94a3b8", 1.8, true);
+    });
+
+    // đường thẳng đã chọn: đoạn đậm + phần kéo dài nét chấm
+    [[o1, "#1d4ed8"], [o2, "#e11d48"]].forEach(([o, color]) => {
+      if (o.type !== "line") return;
+      const [a, b] = o.ends, hidden = !segmentVisible(a, b);
+      if ($("chkExt").checked) {
+        const d = mul(o.dir, 0.16);
+        drawSeg(P, P(sub(PTS[a], d)), scr[a], color, 1.6, true);
+        drawSeg(P, scr[b], P(add(PTS[b], d)), color, 1.6, true);
+      }
+      drawSeg(P, scr[a], scr[b], color, 4, hidden);
+    });
+
+    // giao tuyến / giao điểm màu vàng đồng
+    if (rel.kind === "cat" && rel.lineEnds) {
+      const [a, b] = rel.lineEnds;
+      drawSeg(P, scr[a] || P(PTS[a]), scr[b] || P(PTS[b]), "#d97706", 4.5, !segmentVisible(a, b));
+    }
+    if (rel.kind === "cat" && rel.point) {
+      const q = P(rel.point);
+      ctx.fillStyle = "#d97706"; ctx.beginPath(); ctx.arc(q[0], q[1], 6, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(q[0], q[1], 2.4, 0, 2 * Math.PI); ctx.fill();
+    }
+
+    // đỉnh + nhãn
+    const center = P([2, 1.5, 1.3]);
+    VERTS.forEach(v => {
+      const q = scr[v];
+      const hidden = EDGES.filter(e => e.includes(v)).every(([a, b]) => !segmentVisible(a, b));
+      ctx.fillStyle = hidden ? "#fff" : "#1d2433";
+      ctx.strokeStyle = hidden ? "#94a3b8" : "#1d2433"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(q[0], q[1], 4, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      if ($("chkLab").checked) {
+        let dx = q[0] - center[0], dy = q[1] - center[1];
+        const len = Math.hypot(dx, dy) || 1; dx = dx / len * 15; dy = dy / len * 15;
+        ctx.fillStyle = hidden ? "#64748b" : "#1d2433";
+        ctx.font = "bold 16px 'Times New Roman', serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(v, q[0] + dx, q[1] + dy);
+      }
+    });
+
+    // chú thích nét vẽ
+    ctx.font = "12px 'Segoe UI', Arial, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    drawSeg(P, [16, 22], [46, 22], "#334155", 2, false);
+    ctx.fillStyle = "#334155"; ctx.fillText("cạnh thấy", 52, 22);
+    drawSeg(P, [16, 42], [46, 42], "#94a3b8", 1.8, true);
+    ctx.fillText("cạnh khuất", 52, 42);
+    ctx.fillStyle = "#5b6478"; ctx.textAlign = "right";
+    ctx.fillText("Kéo để xoay hình hộp", W - 16, H - 16);
+  }
+
+  function updateText(o1, o2, rel) {
+    $("yawv").textContent = Math.round(yaw) + "°";
+    $("pitchv").textContent = Math.round(pitch) + "°";
+    $("rRel").textContent = rel.text;
+    $("rInter").textContent = rel.inter;
+    const planes = [o1, o2].filter(o => o.type === "plane");
+    $("rBelong").textContent = planes.length
+      ? planes.map(pl => "(" + pl.name + "): " + VERTS.filter(v => inPlane(PTS[v], pl)).join(", ")).join(" · ")
+      : "Chưa chọn mặt phẳng nào.";
+    const ptName = $("ptCheck").value;
+    $("rPoint").textContent = planes.length
+      ? planes.map(pl => ptName + (inPlane(PTS[ptName], pl) ? " thuộc (" : " không thuộc (") + pl.name + ")").join("; ") + "."
+      : "Hãy chọn một mặt phẳng để kiểm tra điểm " + ptName + ".";
+    const key = [o1.type, o2.type].sort().join("-");
+    $("rWhy").textContent = WHY[key] || "";
+  }
+
+  // ---------- ĐIỀU KHIỂN ----------
+  function fillSelect(sel) {
+    const g1 = document.createElement("optgroup"); g1.label = "Đường thẳng";
+    Object.keys(LINES).forEach(n => { const op = document.createElement("option"); op.value = "line:" + n; op.textContent = "Đường thẳng " + n; g1.appendChild(op); });
+    const g2 = document.createElement("optgroup"); g2.label = "Mặt phẳng";
+    Object.keys(PLANES).forEach(n => { const op = document.createElement("option"); op.value = "plane:" + n; op.textContent = "Mặt phẳng (" + n + ")"; g2.appendChild(op); });
+    sel.appendChild(g1); sel.appendChild(g2);
+  }
+  fillSelect($("obj1")); fillSelect($("obj2"));
+  [...VERTS, "O", "O′"].forEach(v => {
+    const op = document.createElement("option"); op.value = v; op.textContent = "Điểm " + v; $("ptCheck").appendChild(op);
+  });
+  $("obj1").value = DEFAULTS.obj1; $("obj2").value = DEFAULTS.obj2; $("ptCheck").value = DEFAULTS.pt;
+
+  const PRESETS = [
+    ["AB // CD", "line:AB", "line:CD"],
+    ["AB chéo DD′", "line:AB", "line:DD′"],
+    ["AA′ cắt (ABCD)", "line:AA′", "plane:ABCD"],
+    ["A′C′ // (ABCD)", "line:A′C′", "plane:ABCD"],
+    ["(ABCD) ∩ (ACC′A′)", "plane:ABCD", "plane:ACC′A′"],
+    ["(A′BD) ∩ (ABCD)", "plane:A′BD", "plane:ABCD"]
+  ];
+  PRESETS.forEach(([label, v1, v2]) => {
+    const btn = document.createElement("button");
+    btn.className = "secondary preset"; btn.textContent = label;
+    btn.addEventListener("click", () => { $("obj1").value = v1; $("obj2").value = v2; render(); });
+    $("presets").appendChild(btn);
+  });
+
+  ["obj1", "obj2", "ptCheck"].forEach(id => $(id).addEventListener("change", render));
+  ["chkExt", "chkLab"].forEach(id => $(id).addEventListener("change", render));
+  $("yaw").addEventListener("input", e => { yaw = +e.target.value; render(); });
+  $("pitch").addEventListener("input", e => { pitch = +e.target.value; render(); });
+
+  // kéo để xoay
+  let drag = null;
+  cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => {
+    if (!drag) return;
+    yaw += (e.clientX - drag.x) * 0.45;
+    pitch += (e.clientY - drag.y) * 0.35;
+    pitch = Math.max(-65, Math.min(65, pitch));
+    yaw = ((yaw + 540) % 360) - 180;
+    drag = { x: e.clientX, y: e.clientY };
+    $("yaw").value = Math.round(yaw); $("pitch").value = Math.round(pitch);
+    render();
+  });
+  const endDrag = () => { drag = null; };
+  cv.addEventListener("pointerup", endDrag);
+  cv.addEventListener("pointercancel", endDrag);
+
+  function renderRecords() {
+    const tb = $("tbRec"); tb.innerHTML = "";
+    records.forEach((r, i) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + (i + 1) + "</td><td>" + r.o1 + "</td><td>" + r.o2 + "</td><td>" + r.rel + "</td><td>" + r.inter + "</td>";
+      const td = document.createElement("td");
+      const btn = document.createElement("button");
+      btn.className = "secondary"; btn.textContent = "✕"; btn.setAttribute("aria-label", "Xoá dòng " + (i + 1));
+      btn.style.padding = "2px 9px";
+      btn.addEventListener("click", () => { records.splice(i, 1); renderRecords(); });
+      td.appendChild(btn); tr.appendChild(td); tb.appendChild(tr);
+    });
+  }
+  $("btnRec").addEventListener("click", () => {
+    const o1 = parseObj($("obj1").value), o2 = parseObj($("obj2").value), rel = relation(o1, o2);
+    records.push({ o1: o1.label, o2: o2.label, rel: rel.text, inter: rel.inter });
+    renderRecords();
+    $("msg").textContent = "Đã ghi quan hệ của cặp đối tượng hiện tại.";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có dòng số liệu nào. Hãy bấm “Ghi số liệu” trước."; return; }
+    const lines = ["Lan;Doi tuong 1;Doi tuong 2;Quan he;Giao diem / giao tuyen"];
+    records.forEach((r, i) => lines.push([i + 1, r.o1, r.o2, r.rel, r.inter].join(";")));
+    const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "duong-thang-mat-phang-toan-11.csv"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    $("msg").textContent = "Đã xuất bảng số liệu ra file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    $("obj1").value = DEFAULTS.obj1; $("obj2").value = DEFAULTS.obj2; $("ptCheck").value = DEFAULTS.pt;
+    yaw = DEFAULTS.yaw; pitch = DEFAULTS.pitch;
+    $("yaw").value = yaw; $("pitch").value = pitch;
+    $("chkExt").checked = $("chkLab").checked = true;
+    records.length = 0; renderRecords(); $("msg").textContent = "";
+    render();
+  });
+
+  new ResizeObserver(resize).observe($("stage"));
+  render(); resize();
+})();
+</script>
+</body>
+</html>

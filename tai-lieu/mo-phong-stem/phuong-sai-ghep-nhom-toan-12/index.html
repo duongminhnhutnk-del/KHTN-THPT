@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm – Mô phỏng Toán 12</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:ns-resize}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.preset{background:#e0eaff;color:var(--accent);padding:7px 10px;font-size:.88rem}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+.verdict{margin-top:10px;border-radius:10px;padding:10px;font-weight:700;text-align:center}
+.verdict.ok{background:#d1fae5;color:#065f46}
+.verdict.bad{background:#ffe4e6;color:#9f1239}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{border:1px solid var(--line);padding:4px 5px;text-align:center;font-variant-numeric:tabular-nums}
+td input{width:52px;font:inherit;text-align:center;border:1px solid var(--line);border-radius:6px;padding:2px}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.ov{text-decoration:overline}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 3px}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 5px}
+.frac .den{padding:0 5px}
+.formula{font-size:1.02rem;text-align:center;margin:8px 0;line-height:1.9}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:360px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm</h1>
+  <span class="tag">Toán 12 · Bài 10. Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Biểu đồ tần số khối lượng gói sản phẩm theo nhóm. Kéo đỉnh mỗi cột lên hoặc xuống để thay đổi tần số của nhóm."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán kiểm soát chất lượng</h2>
+      <div class="problem">
+        Một dây chuyền đóng gói sản phẩm ghi trên bao bì là 500 gam. Kiểm tra một mẫu gồm
+        <span class="var">n</span> gói, khối lượng được ghép vào 6 nhóm có độ dài 5 gam.
+        Giá trị đại diện của nhóm thứ <span class="var">i</span> là <span class="var">c</span><sub><span class="var">i</span></sub>,
+        tần số là <span class="var">m</span><sub><span class="var">i</span></sub>.
+        Dây chuyền đạt chuẩn khi khối lượng trung bình gần 500 gam <b>và</b> độ lệch chuẩn đủ nhỏ.
+      </div>
+      <p class="formula">
+        <span class="var ov">x</span> =
+        <span class="frac"><span class="num"><span class="var">m</span><sub>1</sub><span class="var">c</span><sub>1</sub> + <span class="var">m</span><sub>2</sub><span class="var">c</span><sub>2</sub> + … + <span class="var">m</span><sub>6</sub><span class="var">c</span><sub>6</sub></span><span class="den"><span class="var">n</span></span></span>,
+        &nbsp;<span class="var">s</span>² =
+        <span class="frac"><span class="num"><span class="var">m</span><sub>1</sub>(<span class="var">c</span><sub>1</sub> − <span class="var ov">x</span>)² + … + <span class="var">m</span><sub>6</sub>(<span class="var">c</span><sub>6</sub> − <span class="var ov">x</span>)²</span><span class="den"><span class="var">n</span></span></span>,
+        &nbsp;<span class="var">s</span> = √(<span class="var">s</span>²)
+      </p>
+      <p class="note"><b>Kéo đỉnh mỗi cột</b> trên biểu đồ lên hoặc xuống để đổi tần số, hoặc sửa trực tiếp số
+      <span class="var">m</span><sub><span class="var">i</span></sub> trong bảng dưới đây.</p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="btns" style="margin:0 0 12px">
+        <button class="preset" id="btnA">Dây chuyền A: ổn định</button>
+        <button class="preset" id="btnB">Dây chuyền B: phân tán</button>
+        <button class="preset" id="btnC">Dây chuyền C: lệch tâm</button>
+      </div>
+      <div class="ctrl"><label for="sMax">Ngưỡng độ lệch chuẩn cho phép <span class="var">s</span><sub>max</sub></label><output id="sMaxv"></output>
+        <input type="range" id="sMax" min="2" max="12" step="0.5" value="6"></div>
+      <div class="ctrl"><label for="tol">Dung sai trung bình |<span class="var ov">x</span> − 500| tối đa</label><output id="tolv"></output>
+        <input type="range" id="tol" min="1" max="10" step="0.5" value="3"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkBand" checked> Hiện dải <span class="var ov">x</span> ± <span class="var">s</span></label>
+        <label><input type="checkbox" id="chkTarget" checked> Hiện mốc chuẩn 500 gam</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả</h2>
+      <div class="readout">
+        <div><small>Cỡ mẫu <span class="var">n</span> (gói)</small><b id="rN">–</b></div>
+        <div class="hot"><small>Trung bình <span class="var ov">x</span> (gam)</small><b id="rMean">–</b></div>
+        <div><small>Phương sai <span class="var">s</span>² (gam²)</small><b id="rVar">–</b></div>
+        <div class="hot"><small>Độ lệch chuẩn <span class="var">s</span> (gam)</small><b id="rSd">–</b></div>
+        <div><small>Lệch tâm |<span class="var ov">x</span> − 500| (gam)</small><b id="rDev">–</b></div>
+        <div><small>Hệ số biến thiên <span class="var">s</span> so với <span class="var ov">x</span></small><b id="rCv">–</b></div>
+      </div>
+      <div class="verdict ok" id="verdict">–</div>
+      <p class="note" style="margin-top:8px">Phương sai có đơn vị gam² nên khó diễn giải trực tiếp;
+      độ lệch chuẩn <span class="var">s</span> cùng đơn vị gam với khối lượng nên dùng để đặt ngưỡng kiểm soát.</p>
+    </div>
+
+    <div class="card">
+      <h2>Bảng số liệu ghép nhóm</h2>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr>
+          <th>Nhóm (gam)</th><th><span class="var">c</span><sub><span class="var">i</span></sub></th>
+          <th><span class="var">m</span><sub><span class="var">i</span></sub></th>
+          <th><span class="var">m</span><sub><span class="var">i</span></sub><span class="var">c</span><sub><span class="var">i</span></sub></th>
+          <th><span class="var">m</span><sub><span class="var">i</span></sub>(<span class="var">c</span><sub><span class="var">i</span></sub> − <span class="var ov">x</span>)²</th>
+        </tr></thead>
+        <tbody id="tbGroup"></tbody>
+        <tfoot><tr><th>Tổng</th><th></th><th id="tN">–</th><th id="tMC">–</th><th id="tDev">–</th></tr></tfoot>
+      </table>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh tính được số trung bình, phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm bằng giá trị đại diện của mỗi nhóm, đồng thời dùng độ lệch chuẩn để so sánh mức độ phân tán và ra quyết định trong kiểm soát chất lượng.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Chọn lần lượt ba dây chuyền A, B, C và ghi số liệu để so sánh: dây chuyền nào lệch tâm, dây chuyền nào phân tán? 2) Kéo các cột dồn về hai nhóm giữa rồi kéo dồn ra hai nhóm biên, quan sát dải trung bình ± độ lệch chuẩn giãn ra hay thu hẹp. 3) Tự sửa tần số sao cho trung bình vẫn đúng 500 gam nhưng độ lệch chuẩn vượt ngưỡng. 4) Xuất CSV bảng đã ghi để làm báo cáo.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Mọi gói trong một nhóm được thay bằng giá trị đại diện (trung điểm của nhóm) đúng như công thức sách giáo khoa, nên kết quả là giá trị gần đúng của mẫu gốc: ghép nhóm càng thô, sai lệch so với số liệu chưa ghép càng lớn. Phương sai ở đây chia cho cỡ mẫu <span class="var">n</span> theo định nghĩa của mẫu ghép nhóm trong sách giáo khoa. Ngưỡng đạt chuẩn là quy ước minh họa của bài toán, không phải tiêu chuẩn công nghiệp thật.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Hai dây chuyền A và B cùng trung bình 500 gam, vì sao B bị loại?</summary>
+      <p>Gợi ý: so sánh độ lệch chuẩn của hai dây chuyền với ngưỡng cho phép. Trung bình chỉ nói về “tâm”, còn độ lệch chuẩn nói về mức phân tán quanh tâm: B có nhiều gói quá nhẹ hoặc quá nặng dù trung bình vẫn đúng chuẩn.</p></details>
+    <details><summary>2. Dây chuyền C có độ lệch chuẩn nhỏ hơn A, vì sao vẫn bị loại?</summary>
+      <p>Gợi ý: nhìn lệch tâm |<span class="var ov">x</span> − 500|. C đóng gói rất đều nhưng đều ở mức nặng hơn ghi trên bao bì: nhà sản xuất lỗ nguyên liệu, và trung bình không đạt dung sai.</p></details>
+    <details><summary>3. Chuyển 5 gói từ nhóm giữa ra nhóm biên thì phương sai thay đổi thế nào?</summary>
+      <p>Gợi ý: kéo thử và ghi số liệu trước, sau. Trong công thức, độ lệch của giá trị đại diện so với trung bình được bình phương nên các nhóm xa tâm đóng góp vào phương sai nhiều hơn hẳn các nhóm gần tâm.</p></details>
+    <details><summary>4. Nếu nhân đôi tần số của mọi nhóm, độ lệch chuẩn có nhân đôi không?</summary>
+      <p>Gợi ý: thử sửa bảng tần số gấp đôi. Cả tử số và mẫu số <span class="var">n</span> cùng nhân đôi nên phương sai và độ lệch chuẩn không đổi: chúng đo mức phân tán tương đối của phân bố, không phụ thuộc cỡ mẫu khi tỉ lệ các nhóm giữ nguyên.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>Tần số các nhóm</th><th><span class="var">n</span></th>
+      <th><span class="var ov">x</span> (gam)</th><th><span class="var">s</span>² (gam²)</th><th><span class="var">s</span> (gam)</th><th>Kết luận</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  // 6 nhóm [485;490), ..., [510;515); giá trị đại diện c_i là trung điểm nhóm.
+  const LO = 485, WIDTH = 5, K = 6, TARGET = 500, FMAX = 30;
+  const C = Array.from({ length: K }, (_, i) => LO + WIDTH * i + WIDTH / 2);
+  const PRESETS = {
+    A: [2, 8, 20, 20, 8, 2],      // ổn định: trung bình 500, s nhỏ
+    B: [12, 10, 8, 8, 10, 12],    // phân tán: trung bình 500, s lớn
+    C: [0, 2, 6, 16, 22, 14]      // lệch tâm: s nhỏ, trung bình cao
+  };
+  const P = { m: PRESETS.A.slice(), sMax: 6, tol: 3 };
+  const records = [];
+
+  function stats() {
+    const n = P.m.reduce((s, v) => s + v, 0);
+    if (n === 0) return { n: 0, mean: NaN, variance: NaN, sd: NaN, dev: NaN, cv: NaN, sumMC: 0, sumDev: NaN, pass: false };
+    const sumMC = P.m.reduce((s, v, i) => s + v * C[i], 0);
+    const mean = sumMC / n;
+    const sumDev = P.m.reduce((s, v, i) => s + v * (C[i] - mean) ** 2, 0);
+    const variance = sumDev / n;
+    const sd = Math.sqrt(variance);
+    return { n, mean, variance, sd, dev: Math.abs(mean - TARGET), cv: sd / mean * 100,
+             sumMC, sumDev, pass: sd <= P.sMax && Math.abs(mean - TARGET) <= P.tol };
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+  function computeView() {
+    const padL = 46, padR = 18, padT = 54, padB = 66;
+    view = { padL, padR, padT, padB,
+             X: g => padL + (g - LO) / (WIDTH * K) * (W - padL - padR),
+             Y: f => H - padB - f / FMAX * (H - padT - padB) };
+  }
+  function label(text, x, y, color, align, size, weight) {
+    ctx.fillStyle = color;
+    ctx.font = (weight || 600) + " " + (size || 13) + "px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+  }
+  function render() {
+    if (!W || !H) return;
+    computeView();
+    const st = stats();
+    ctx.clearRect(0, 0, W, H);
+    label(W < 460 ? "Tần số (số gói)" : "Tần số (số gói) — kéo đỉnh cột để đổi tần số", view.padL, 20, "#334155", "left", W < 460 ? 12 : 13, 700);
+
+    // lưới ngang + trục tung
+    ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let f = 0; f <= FMAX; f += 5) {
+      ctx.strokeStyle = f === 0 ? "#94a3b8" : "#e8edf6"; ctx.lineWidth = f === 0 ? 2 : 1;
+      ctx.beginPath(); ctx.moveTo(view.X(LO), view.Y(f)); ctx.lineTo(view.X(LO + WIDTH * K), view.Y(f)); ctx.stroke();
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillText(String(f), view.X(LO) - 7, view.Y(f));
+    }
+
+    // dải trung bình ± s (vẽ trước cột để cột nổi lên trên)
+    if ($("chkBand").checked && Number.isFinite(st.mean)) {
+      const x1 = view.X(Math.max(LO, st.mean - st.sd)), x2 = view.X(Math.min(LO + WIDTH * K, st.mean + st.sd));
+      ctx.fillStyle = "rgba(245,158,11,.20)";
+      ctx.fillRect(x1, view.padT - 14, x2 - x1, H - view.padB - view.padT + 14);
+      ctx.strokeStyle = "rgba(180,83,9,.55)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
+      for (const gx of [st.mean - st.sd, st.mean + st.sd]) {
+        if (gx < LO || gx > LO + WIDTH * K) continue;
+        ctx.beginPath(); ctx.moveTo(view.X(gx), view.padT - 14); ctx.lineTo(view.X(gx), view.Y(0)); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      label("dải trung bình ± s", (x1 + x2) / 2, view.padT - 24, "#92400e", "center", 12);
+    }
+
+    // cột tần số
+    const colW = view.X(LO + WIDTH) - view.X(LO);
+    for (let i = 0; i < K; i++) {
+      const x = view.X(LO + WIDTH * i) + 3, w = colW - 6;
+      const yTop = view.Y(P.m[i]);
+      const grad = ctx.createLinearGradient(0, yTop, 0, view.Y(0));
+      grad.addColorStop(0, "#3b82f6"); grad.addColorStop(1, "#1d4ed8");
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, yTop, w, view.Y(0) - yTop);
+      // tay nắm kéo ở đỉnh cột
+      ctx.fillStyle = "#e11d48"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x + w / 2, yTop, 7, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      label(String(P.m[i]), x + w / 2, yTop - 17, "#1d4ed8", "center", 13, 700);
+      // giá trị đại diện dưới chân cột
+      label(fmt(C[i], 1), x + w / 2, view.Y(0) + 15, "#5b6478", "center", 11.5, 500);
+    }
+    // mốc biên nhóm trên trục hoành
+    ctx.fillStyle = "#334155"; ctx.font = "11.5px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    for (let i = 0; i <= K; i++) ctx.fillText(String(LO + WIDTH * i), view.X(LO + WIDTH * i), view.Y(0) + 27);
+    label(W < 460 ? "Khối lượng (gam)" : "Khối lượng (gam); số nhỏ dưới mỗi cột là giá trị đại diện của nhóm",
+          view.X(LO + WIDTH * K), H - 11, "#334155", "right", W < 460 ? 11 : 12);
+
+    // mốc chuẩn 500 gam
+    if ($("chkTarget").checked) {
+      ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(view.X(TARGET), view.padT - 8); ctx.lineTo(view.X(TARGET), view.Y(0)); ctx.stroke();
+      label("chuẩn 500", view.X(TARGET) - 7, view.padT + 26, "#92400e", "right", 12, 700);
+    }
+    // đường trung bình
+    if (Number.isFinite(st.mean)) {
+      ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 2.5; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(view.X(st.mean), view.padT - 8); ctx.lineTo(view.X(st.mean), view.Y(0)); ctx.stroke();
+      ctx.setLineDash([]);
+      const lx = Math.min(Math.max(view.X(st.mean) + 8, view.padL), W - 168);
+      label("trung bình = " + fmt(st.mean, 2) + " gam", lx, view.padT + 6, "#be123c", "left", 12.5, 700);
+    }
+  }
+
+  // ---------- CHỮ / BẢNG ----------
+  const inputs = [];
+  function buildGroupTable() {
+    const tb = $("tbGroup"); tb.innerHTML = ""; inputs.length = 0;
+    for (let i = 0; i < K; i++) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td>[" + (LO + WIDTH * i) + "; " + (LO + WIDTH * (i + 1)) + ")</td>" +
+        "<td>" + fmt(C[i], 1) + "</td>" +
+        "<td><input type='number' min='0' max='" + FMAX + "' step='1' value='" + P.m[i] +
+        "' aria-label='Tần số nhóm " + (i + 1) + "'></td>" +
+        "<td class='mc'></td><td class='dv'></td>";
+      const inp = tr.querySelector("input");
+      inp.addEventListener("input", () => {
+        let v = Math.round(+inp.value);
+        if (!Number.isFinite(v)) v = 0;
+        P.m[i] = Math.min(FMAX, Math.max(0, v));
+        refresh();
+      });
+      inp.addEventListener("change", () => { inp.value = P.m[i]; });
+      inputs.push(inp);
+      tb.appendChild(tr);
+    }
+  }
+  function updateText() {
+    const st = stats();
+    $("sMaxv").textContent = fmt(P.sMax, 1) + " gam";
+    $("tolv").textContent = fmt(P.tol, 1) + " gam";
+    $("rN").textContent = st.n + " gói";
+    $("rMean").textContent = fmt(st.mean) + " gam";
+    $("rVar").textContent = fmt(st.variance) + " gam²";
+    $("rSd").textContent = fmt(st.sd) + " gam";
+    $("rDev").textContent = fmt(st.dev) + " gam";
+    $("rCv").textContent = fmt(st.cv, 2) + " %";
+    const vd = $("verdict");
+    if (st.n === 0) { vd.className = "verdict bad"; vd.textContent = "Chưa có dữ liệu: hãy kéo ít nhất một cột lên."; }
+    else if (st.pass) { vd.className = "verdict ok"; vd.textContent = "ĐẠT CHUẨN: trung bình trong dung sai và s ≤ " + fmt(P.sMax, 1) + " gam."; }
+    else {
+      const reasons = [];
+      if (st.dev > P.tol) reasons.push("trung bình lệch tâm " + fmt(st.dev) + " gam");
+      if (st.sd > P.sMax) reasons.push("độ lệch chuẩn " + fmt(st.sd) + " gam vượt ngưỡng");
+      vd.className = "verdict bad";
+      vd.textContent = "KHÔNG ĐẠT: " + reasons.join("; ") + ".";
+    }
+    const rows = $("tbGroup").rows;
+    for (let i = 0; i < K; i++) {
+      if (document.activeElement !== inputs[i]) inputs[i].value = P.m[i];
+      rows[i].querySelector(".mc").textContent = fmt(P.m[i] * C[i], 1);
+      rows[i].querySelector(".dv").textContent = Number.isFinite(st.mean) ? fmt(P.m[i] * (C[i] - st.mean) ** 2, 1) : "–";
+    }
+    $("tN").textContent = st.n;
+    $("tMC").textContent = fmt(st.sumMC, 1);
+    $("tDev").textContent = fmt(st.sumDev, 1);
+  }
+  function refresh() { render(); updateText(); }
+
+  // ---------- SỰ KIỆN ----------
+  function setPreset(key) { P.m = PRESETS[key].slice(); refresh(); }
+  $("btnA").addEventListener("click", () => setPreset("A"));
+  $("btnB").addEventListener("click", () => setPreset("B"));
+  $("btnC").addEventListener("click", () => setPreset("C"));
+  $("sMax").addEventListener("input", e => { P.sMax = +e.target.value; refresh(); });
+  $("tol").addEventListener("input", e => { P.tol = +e.target.value; refresh(); });
+  ["chkBand", "chkTarget"].forEach(id => $(id).addEventListener("change", render));
+
+  let dragCol = -1;
+  const colAt = e => {
+    const r = cv.getBoundingClientRect();
+    const g = LO + (e.clientX - r.left - view.padL) / (W - view.padL - view.padR) * WIDTH * K;
+    const i = Math.floor((g - LO) / WIDTH);
+    return i >= 0 && i < K ? i : -1;
+  };
+  const freqAt = e => {
+    const r = cv.getBoundingClientRect();
+    const f = (H - view.padB - (e.clientY - r.top)) / (H - view.padT - view.padB) * FMAX;
+    return Math.min(FMAX, Math.max(0, Math.round(f)));
+  };
+  cv.addEventListener("pointerdown", e => {
+    if (!view) return;
+    const i = colAt(e); if (i < 0) return;
+    dragCol = i; cv.setPointerCapture(e.pointerId);
+    P.m[i] = freqAt(e); refresh();
+  });
+  cv.addEventListener("pointermove", e => {
+    if (dragCol < 0) return;
+    P.m[dragCol] = freqAt(e); refresh();
+  });
+  const stopDrag = () => { dragCol = -1; };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  $("btnRec").addEventListener("click", () => {
+    const st = stats();
+    if (st.n === 0) { $("msg").textContent = "Chưa có dữ liệu để ghi."; return; }
+    records.push({ m: P.m.slice(), n: st.n, mean: st.mean, variance: st.variance, sd: st.sd, pass: st.pass });
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + P.m.join("; ") + "</td><td>" + st.n +
+      "</td><td>" + fmt(st.mean) + "</td><td>" + fmt(st.variance) + "</td><td>" + fmt(st.sd) +
+      "</td><td>" + (st.pass ? "Đạt" : "Không đạt") + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi trạng thái lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const head = ["Lan", "m1", "m2", "m3", "m4", "m5", "m6", "n", "Trung binh (gam)", "Phuong sai (gam2)", "Do lech chuan (gam)", "Ket luan"];
+    const rows = [head].concat(records.map((r, i) =>
+      [i + 1].concat(r.m, [r.n, r.mean.toFixed(4), r.variance.toFixed(4), r.sd.toFixed(4), r.pass ? "Dat" : "Khong dat"])));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-phuong-sai-ghep-nhom.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    P.m = PRESETS.A.slice(); P.sMax = 6; P.tol = 3;
+    $("sMax").value = 6; $("tol").value = 3;
+    $("chkBand").checked = $("chkTarget").checked = true;
+    $("msg").textContent = "";
+    refresh();
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  buildGroupTable();
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>

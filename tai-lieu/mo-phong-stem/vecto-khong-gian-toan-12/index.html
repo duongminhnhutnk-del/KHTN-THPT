@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectơ trong không gian – Mô phỏng Toán 12</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:8px}
+.ctrl label{font-size:.9rem}.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.group{font-weight:700;font-size:.92rem;margin:10px 0 6px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.mode{background:#e7ecf6;color:var(--ink);padding:8px 10px;font-size:.88rem}
+button.mode.on{background:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums;font-size:.95rem}.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.vec{position:relative;display:inline-block;font-style:italic;font-family:"Times New Roman",serif;padding-top:.18em}
+.vec::after{content:"→";position:absolute;left:50%;top:-.52em;transform:translateX(-50%) scaleX(.75);font-size:.72em;font-style:normal;font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1}
+.vec + sub{margin-left:-.12em}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.formula{background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:10px;font-size:.95rem;margin-top:8px;text-align:center}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 .15em}
+.frac .num{border-bottom:1px solid currentColor;padding:0 .3em}.frac .den{padding:0 .3em}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Vectơ trong không gian: tổng, tích với một số, đồng phẳng</h1><span class="tag">Toán 12 · Bài 6. Vectơ trong không gian · Mô phỏng STEM</span></header>
+<main class="app">
+  <section class="card stage" id="stage"><canvas id="cv" aria-label="Ba vectơ a, b, c trong không gian, hình hộp, quy tắc hình bình hành, vectơ k nhân a và hình chiếu của c lên mặt phẳng chứa a, b. Kéo để xoay hình."></canvas></section>
+  <aside class="side">
+    <div class="card"><h2>Bài toán</h2><div class="problem">Cho ba vectơ <span class="vec">a</span>, <span class="vec">b</span>, <span class="vec">c</span> cùng đặt tại gốc <span class="var">O</span>. Vectơ tổng <span class="vec">a</span> + <span class="vec">b</span> là đường chéo hình bình hành dựng trên <span class="vec">a</span>, <span class="vec">b</span>; đường chéo hình hộp dựng trên ba vectơ là <span class="vec">a</span> + <span class="vec">b</span> + <span class="vec">c</span>. Ba vectơ đồng phẳng khi <span class="vec">c</span> nằm trong mặt phẳng chứa <span class="vec">a</span>, <span class="vec">b</span>, tức là <span class="vec">c</span> = <span class="var">m</span><span class="vec">a</span> + <span class="var">n</span><span class="vec">b</span>.</div></div>
+    <div class="card"><h2>Điều khiển</h2><p class="group" style="color:#dc2626">Vectơ <span class="vec">a</span></p><div class="ctrl"><label for="ax">Toạ độ <span class="var">a</span><sub>x</sub></label><output id="axv"></output><input type="range" id="ax" min="-3" max="4" step="1" value="3"></div><div class="ctrl"><label for="ay">Toạ độ <span class="var">a</span><sub>y</sub></label><output id="ayv"></output><input type="range" id="ay" min="-3" max="4" step="1" value="1"></div><div class="ctrl"><label for="az">Toạ độ <span class="var">a</span><sub>z</sub></label><output id="azv"></output><input type="range" id="az" min="-3" max="4" step="1" value="1"></div><p class="group" style="color:#16a34a">Vectơ <span class="vec">b</span></p><div class="ctrl"><label for="bx">Toạ độ <span class="var">b</span><sub>x</sub></label><output id="bxv"></output><input type="range" id="bx" min="-3" max="4" step="1" value="1"></div><div class="ctrl"><label for="by">Toạ độ <span class="var">b</span><sub>y</sub></label><output id="byv"></output><input type="range" id="by" min="-3" max="4" step="1" value="3"></div><div class="ctrl"><label for="bz">Toạ độ <span class="var">b</span><sub>z</sub></label><output id="bzv"></output><input type="range" id="bz" min="-3" max="4" step="1" value="1"></div><p class="group" style="color:#2563eb">Vectơ <span class="vec">c</span></p><div class="ctrl"><label for="cx">Toạ độ <span class="var">c</span><sub>x</sub></label><output id="cxv"></output><input type="range" id="cx" min="-3" max="4" step="1" value="1"></div><div class="ctrl"><label for="cy">Toạ độ <span class="var">c</span><sub>y</sub></label><output id="cyv"></output><input type="range" id="cy" min="-3" max="4" step="1" value="1"></div><div class="ctrl"><label for="cz">Toạ độ <span class="var">c</span><sub>z</sub></label><output id="czv"></output><input type="range" id="cz" min="-3" max="4" step="1" value="3"></div><p class="group" style="color:#ea580c">Tích với một số</p><div class="ctrl"><label for="k">Số <span class="var">k</span> nhân với <span class="vec">a</span></label><output id="kv"></output><input type="range" id="k" min="-2" max="2" step="0.5" value="1.5"></div><p class="group">Góc nhìn</p><div class="ctrl"><label for="vaz">Góc xoay ngang hình nhìn (°)</label><output id="vazv"></output><input type="range" id="vaz" min="5" max="65" step="1" value="18"></div><div class="ctrl"><label for="vel">Góc nâng hình nhìn (°)</label><output id="velv"></output><input type="range" id="vel" min="10" max="60" step="1" value="34"></div>
+      <div class="checks"><label><input type="checkbox" id="chkBox" checked> Hiện hình hộp dựng trên a, b, c</label>
+<label><input type="checkbox" id="chkPar" checked> Hiện quy tắc hình bình hành a + b</label>
+<label><input type="checkbox" id="chkPlane" checked> Hiện mặt phẳng chứa a, b và hình chiếu của c</label>
+<label><input type="checkbox" id="chkKa" checked> Hiện vectơ k·a</label></div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+    <div class="card"><h2>Kết quả</h2><div class="readout"><div class="hot"><small>a + b</small><b id="rSum">–</b></div>
+<div class="hot"><small>|a + b|</small><b id="rSumLen">–</b></div>
+<div><small>Đường chéo hộp a + b + c</small><b id="rDiag">–</b></div>
+<div><small>|a + b + c|</small><b id="rDiagLen">–</b></div>
+<div><small>k·a</small><b id="rKa">–</b></div>
+<div><small>|k·a| so với |k|·|a|</small><b id="rKaLen">–</b></div>
+<div><small>Hệ số m; n của hình chiếu c lên (a, b)</small><b id="rMn">–</b></div>
+<div><small>Phần lệch của c khỏi mặt phẳng (a, b)</small><b id="rRes">–</b></div></div>
+      <p class="note" id="rNote" style="margin-top:8px"></p></div>
+  </aside>
+</main>
+<section class="below">
+  <div class="card"><h2>Mục tiêu · Hướng dẫn</h2><details open><summary>Mục tiêu học tập</summary><p>Sau mô phỏng, học sinh cộng được hai vectơ trong không gian theo quy tắc hình bình hành và quy tắc hình hộp, nhân một vectơ với một số, và kiểm tra điều kiện đồng phẳng của ba vectơ: <span class="vec">c</span> đồng phẳng với <span class="vec">a</span>, <span class="vec">b</span> khi tồn tại hai số <span class="var">m</span>, <span class="var">n</span> sao cho <span class="vec">c</span> = <span class="var">m</span><span class="vec">a</span> + <span class="var">n</span><span class="vec">b</span> (với <span class="vec">a</span>, <span class="vec">b</span> không cùng phương).</p></details>
+<details><summary>Hướng dẫn thao tác</summary><p>1) Kéo trên hình để xoay góc nhìn; ba cạnh tại đỉnh khuất nhất của hình hộp vẽ nét đứt. 2) Đổi toạ độ của <span class="vec">a</span>, <span class="vec">b</span> và quan sát vectơ tổng vàng là đường chéo hình bình hành. 3) Kéo <span class="var">k</span> qua các giá trị âm, 0, dương để thấy chiều và độ dài của <span class="var">k</span>·<span class="vec">a</span>. 4) Chỉnh <span class="vec">c</span> cho tới khi phần lệch bằng 0, chẳng hạn <span class="vec">c</span> = (4; 4; 2), rồi đọc hệ số <span class="var">m</span>, <span class="var">n</span>. 5) Ghi số liệu và xuất CSV.</p></details>
+<details><summary>Giả định · Giới hạn mô hình</summary><p>Ba vectơ cùng đặt tại gốc <span class="var">O</span>; toạ độ nguyên từ −3 đến 4 để dễ đọc, <span class="var">k</span> từ −2 đến 2. Hình vẽ dùng phép chiếu song song nên độ dài trên hình bị rút ngắn theo hướng nhìn; mọi số đo tính từ toạ độ thật. Khi <span class="vec">a</span>, <span class="vec">b</span> cùng phương hoặc một trong hai là vectơ không, mặt phẳng chứa chúng không xác định duy nhất nên mô phỏng không tính hệ số <span class="var">m</span>, <span class="var">n</span>.</p></details></div>
+  <div class="card"><h2>Câu hỏi dự đoán · khám phá</h2><details><summary>1. Với a = (3; 1; 1), b = (1; 3; 1), c = (1; 1; 3), đường chéo hình hộp a + b + c bằng bao nhiêu?</summary><p>Gợi ý: cộng từng toạ độ: (3 + 1 + 1; 1 + 3 + 1; 1 + 1 + 3) = (5; 5; 5), độ dài 5√3 ≈ 8,66. Đây là quy tắc hình hộp: đường chéo bằng tổng ba vectơ cạnh.</p></details>
+<details><summary>2. Khi k = −1, vectơ k·a có quan hệ gì với a? Khi k = 0 thì sao?</summary><p>Gợi ý: k = −1 cho vectơ đối của a: cùng độ dài, ngược chiều. k = 0 cho vectơ không. Kéo thanh k và quan sát mũi tên cam đổi chiều khi k đổi dấu.</p></details>
+<details><summary>3. Vectơ c = (4; 4; 2) có đồng phẳng với a = (3; 1; 1), b = (1; 3; 1) không?</summary><p>Gợi ý: c = a + b nên m = n = 1 và phần lệch bằng 0: ba vectơ đồng phẳng. Đặt các toạ độ của c thành 4; 4; 2 để kiểm tra.</p></details>
+<details><summary>4. Vì sao mặc định c = (1; 1; 3) không đồng phẳng với a, b dù hình chiếu của nó vẫn viết được dạng m·a + n·b?</summary><p>Gợi ý: hình chiếu chỉ là phần của c nằm trong mặt phẳng (a, b); c còn một phần lệch vuông góc với mặt phẳng đó (đoạn nét đứt). Đồng phẳng khi và chỉ khi phần lệch bằng 0.</p></details></div>
+  <div class="card" style="grid-column:1/-1"><h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto"><table><thead><tr><th>Lần</th><th>a</th><th>b</th><th>c</th><th>k</th><th>a + b</th><th>a + b + c</th><th>Đồng phẳng</th><th>Phần lệch</th></tr></thead><tbody id="tbRec"></tbody></table></div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+<footer>Giáo viên Dương Minh Nhựt</footer>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace(".",","):"–";
+const trim=x=>Number.isFinite(x)?fmt(x,Math.abs(x-Math.round(x))<1e-9?0:2):"–";
+const DEG=Math.PI/180;
+const cv=$("cv"),ctx=cv.getContext("2d");let W=0,H=0;
+function resize(){const dpr=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);render();}
+function line(x1,y1,x2,y2,c,w,dash){ctx.strokeStyle=c;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function poly(pts,fill,stroke,w,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+  ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);}}
+function dot(x,y,c,r){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r||5,0,2*Math.PI);ctx.fill();
+  ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke();}
+function txt(s,x,y,c,size,align,italic){ctx.fillStyle=c||"#1d2433";ctx.font=(italic?"italic ":"600 ")+(size||14)+"px 'Segoe UI',Arial,sans-serif";
+  ctx.textAlign=align||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y);}
+function arrow(x1,y1,x2,y2,c,w,dash){line(x1,y1,x2,y2,c,w||2.5,dash);const a=Math.atan2(y2-y1,x2-x1);
+  if(Math.hypot(x2-x1,y2-y1)<4)return;
+  ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-10*Math.cos(a-.42),y2-10*Math.sin(a-.42));
+  ctx.lineTo(x2-10*Math.cos(a+.42),y2-10*Math.sin(a+.42));ctx.closePath();ctx.fill();}
+// ---- vectơ 3D ----
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=a=>Math.hypot(a[0],a[1],a[2]);
+const unit=a=>{const n=norm(a);return n>1e-12?mul(a,1/n):[0,0,0];};
+const vtxt=a=>"("+a.map(trim).join("; ")+")";
+const getVec=p=>[+$(p+"x").value,+$(p+"y").value,+$(p+"z").value];
+function setOut(p,a){["x","y","z"].forEach((s,i)=>$(p+s+"v").textContent=trim(a[i]));}
+// ---- phép chiếu song song, kéo để xoay ----
+function projRaw(p){const az=+$("vaz").value*DEG,el=+$("vel").value*DEG;
+  const x1=p[0]*Math.cos(az)-p[1]*Math.sin(az);
+  const y1=p[0]*Math.sin(az)+p[1]*Math.cos(az);
+  return [x1,y1*Math.sin(el)-p[2]*Math.cos(el)];}
+function depth(p){const az=+$("vaz").value*DEG,el=+$("vel").value*DEG;
+  return (p[0]*Math.sin(az)+p[1]*Math.cos(az))*Math.cos(el)+p[2]*Math.sin(el);}
+function makeView(anchors){
+  const all=anchors.map(projRaw);
+  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const sc=Math.min((W-76)/Math.max(maxx-minx,1e-6),(H-96)/Math.max(maxy-miny,1e-6));
+  const ox=(W-(maxx-minx)*sc)/2-minx*sc,oy=(H-(maxy-miny)*sc)/2-miny*sc;
+  return p=>{const q=projRaw(p);return [ox+q[0]*sc,oy+q[1]*sc];};
+}
+function drawAxes(P,len){
+  const ax=[[[1,0,0],"#dc2626","x"],[[0,1,0],"#16a34a","y"],[[0,0,1],"#2563eb","z"]];
+  ax.forEach(([d,c,name])=>{
+    line(...P(mul(d,-1)),...P([0,0,0]),c,1.2,[4,4]);
+    arrow(...P([0,0,0]),...P(mul(d,len)),c,1.8);
+    const p=P(mul(d,len));txt(name,p[0]+11,p[1]-8,c,16,"center",true);
+  });
+  const pO=P([0,0,0]);dot(...pO,"#1d2433",4.5);txt("O",pO[0]-13,pO[1]+11,"#1d2433",15,"center",true);
+}
+function drawBox(P,a,b,c){
+  const V=[[0,0,0],a,b,c,add(a,b),add(a,c),add(b,c),add(add(a,b),c)];
+  const E=[[0,1],[0,2],[0,3],[1,4],[1,5],[2,4],[2,6],[3,5],[3,6],[4,7],[5,7],[6,7]];
+  const F=[[0,1,4,2],[3,5,7,6],[0,1,5,3],[2,4,7,6],[0,2,6,3],[1,4,7,5]];
+  const az=+$("vaz").value*DEG,el=+$("vel").value*DEG;
+  const cam=[Math.sin(az)*Math.cos(el),Math.cos(az)*Math.cos(el),Math.sin(el)];
+  const center=mul(add(add(a,b),c),0.5);
+  // mặt hướng về người nhìn khi pháp tuyến ngoài có thành phần theo hướng máy quay dương
+  const front=F.map(f=>{
+    const fc=mul(f.reduce((s,i)=>add(s,V[i]),[0,0,0]),0.25);
+    let n=cross(sub(V[f[1]],V[f[0]]),sub(V[f[3]],V[f[0]]));
+    if(dot3(n,sub(fc,center))<0)n=mul(n,-1);
+    return dot3(n,cam)>1e-9;
+  });
+  E.forEach(([i,j])=>{
+    // cạnh khuất khi cả hai mặt kề đều quay lưng về người nhìn
+    const hid=F.every((f,fi)=>!(f.includes(i)&&f.includes(j))||!front[fi]);
+    line(...P(V[i]),...P(V[j]),hid?"#94a3b8":"#475569",hid?1.5:2,hid?[6,5]:[]);});
+  return V;
+}
+function planeBasis(n){const u=unit(n);
+  const t=Math.abs(u[2])<0.9?[0,0,1]:[1,0,0];
+  const e1=unit(cross(u,t)),e2=cross(u,e1);return [e1,e2];}
+function drawPlane(P,center,n,r,fill,stroke){
+  const [e1,e2]=planeBasis(n);
+  const cor=[add(add(center,mul(e1,r)),mul(e2,r)),add(add(center,mul(e1,-r)),mul(e2,r)),
+             add(add(center,mul(e1,-r)),mul(e2,-r)),add(add(center,mul(e1,r)),mul(e2,-r))];
+  poly(cor.map(P),fill,stroke,1.8);
+  for(let s=-1;s<=1;s++){if(!s)continue;
+    line(...P(add(add(center,mul(e1,s*r/2)),mul(e2,-r))),...P(add(add(center,mul(e1,s*r/2)),mul(e2,r))),"rgba(100,116,139,.25)",1);
+    line(...P(add(add(center,mul(e1,-r)),mul(e2,s*r/2))),...P(add(add(center,mul(e1,r)),mul(e2,s*r/2))),"rgba(100,116,139,.25)",1);}
+}
+function drawArc(P,center,u,v,r,c,label){
+  const a=unit(u),b=unit(v);if(norm(a)<.5||norm(b)<.5)return;
+  const cosT=Math.max(-1,Math.min(1,dot3(a,b))),th=Math.acos(cosT);
+  if(th<1e-4)return;
+  ctx.strokeStyle=c;ctx.lineWidth=2.4;ctx.beginPath();
+  for(let i=0;i<=40;i++){const t=i/40;
+    const w=Math.abs(Math.sin(th))<1e-6?a:add(mul(a,Math.sin((1-t)*th)/Math.sin(th)),mul(b,Math.sin(t*th)/Math.sin(th)));
+    const p=P(add(center,mul(w,r)));i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}
+  ctx.stroke();
+  const mid=unit(add(a,b));const lp=P(add(center,mul(norm(mid)>.1?mid:a,r*1.35)));
+  txt(label||"φ",lp[0],lp[1],c,16,"center",true);
+}
+let recN=0;const recRows=[];
+
+const SLIDERS=["ax","ay","az","bx","by","bz","cx","cy","cz","k","vaz","vel"];
+const CHKS=["chkBox","chkPar","chkPlane","chkKa"];
+const DEF={ax:3,ay:1,az:1,bx:1,by:3,bz:1,cx:1,cy:1,cz:3,k:1.5,vaz:18,vel:34};
+const CSVHEAD=["Lan","a","b","c","k","a+b","a+b+c","Dong phang","Phan lech"];
+const CSVNAME="vecto-khong-gian-toan-12.csv";
+let M={};
+function model(){
+  const a=getVec("a"),b=getVec("b"),c=getVec("c"),k=+$("k").value;
+  setOut("a",a);setOut("b",b);setOut("c",c);
+  $("kv").textContent=trim(k);
+  $("vazv").textContent=trim(+$("vaz").value)+"°";$("velv").textContent=trim(+$("vel").value)+"°";
+  const sum=add(a,b),diag=add(sum,c),ka=mul(a,k);
+  // hình chiếu của c lên mặt phẳng (a,b): giải hệ Gram tìm m,n
+  const aa=dot3(a,a),bb=dot3(b,b),ab=dot3(a,b),det=aa*bb-ab*ab;
+  let m=NaN,n=NaN,proj=null,res=NaN;
+  if(det>1e-9){const ac=dot3(a,c),bc=dot3(b,c);
+    m=(ac*bb-bc*ab)/det;n=(bc*aa-ac*ab)/det;
+    proj=add(mul(a,m),mul(b,n));res=norm(sub(c,proj));}
+  const coplanar=Number.isFinite(res)&&res<1e-9;
+  M={a,b,c,k,sum,diag,ka,m,n,proj,res,coplanar,det};
+  $("rSum").textContent=vtxt(sum);
+  $("rSumLen").textContent=fmt(norm(sum),3);
+  $("rDiag").textContent=vtxt(diag);
+  $("rDiagLen").textContent=fmt(norm(diag),3);
+  $("rKa").textContent=vtxt(ka);
+  $("rKaLen").textContent=fmt(norm(ka),3)+" = "+fmt(Math.abs(k)*norm(a),3);
+  $("rMn").textContent=Number.isFinite(m)?("m = "+fmt(m,3)+"; n = "+fmt(n,3)):"–";
+  $("rRes").textContent=Number.isFinite(res)?fmt(res,3):"–";
+  $("rNote").textContent = det<=1e-9
+    ? "a và b cùng phương (hoặc có vectơ không) nên mặt phẳng chứa a, b không xác định duy nhất; hãy đổi toạ độ để a, b không cùng phương."
+    : coplanar
+      ? "Phần lệch bằng 0: c = "+fmt(m,3)+"·a + "+fmt(n,3)+"·b nên a, b, c đồng phẳng. Hình hộp khi đó dẹt thành hình bình hành."
+      : "c = "+fmt(m,3)+"·a + "+fmt(n,3)+"·b + phần lệch vuông góc với mặt phẳng (a, b), độ dài phần lệch "+fmt(res,3)+". Vì phần lệch khác 0 nên a, b, c không đồng phẳng và dựng được hình hộp thật sự.";
+}
+function render(){
+  model();if(!W||!H)return;
+  ctx.clearRect(0,0,W,H);
+  const {a,b,c,k,sum,diag,ka,proj}=M;
+  const anchors=[[0,0,0],a,b,c,sum,diag,ka,add(a,c),add(b,c),[4.2,0,0],[0,4.2,0],[0,0,4.2],[-1,0,0],[0,-1,0],[0,0,-1]];
+  if(proj)anchors.push(proj);
+  const P=makeView(anchors);
+  if($("chkPlane").checked&&M.det>1e-9){
+    const s=1.25;
+    poly([[0,0,0],mul(a,s),mul(sum,s),mul(b,s)].map(P),"rgba(37,99,235,.10)","rgba(37,99,235,.45)",1.5);
+  }
+  if($("chkBox").checked)drawBox(P,a,b,c);
+  drawAxes(P,4.2);
+  if($("chkPar").checked){
+    line(...P(a),...P(sum),"#b45309",1.8,[6,4]);
+    line(...P(b),...P(sum),"#b45309",1.8,[6,4]);
+    arrow(...P([0,0,0]),...P(sum),"#d97706",3.4);
+    const p=P(sum);txt("a + b",p[0]+16,p[1]-12,"#92400e",15,"left",true);
+  }
+  if($("chkPlane").checked&&proj){
+    line(...P(proj),...P(c),"#7c3aed",2,[5,4]);
+    dot(...P(proj),"#7c3aed",5);
+    const p=P(proj);txt("m·a + n·b",p[0]-6,p[1]+20,"#7c3aed",13,"left",true);
+  }
+  arrow(...P([0,0,0]),...P(diag),"#7c3aed",3);
+  const pd=P(diag);txt("a + b + c",pd[0]+12,pd[1]-14,"#7c3aed",15,"left",true);
+  if($("chkKa").checked&&Math.abs(k)>1e-9){
+    arrow(...P([0,0,0]),...P(ka),"#ea580c",3,[8,4]);
+    const p=P(ka);txt("k·a",p[0]+12,p[1]+14,"#ea580c",15,"left",true);
+  }
+  arrow(...P([0,0,0]),...P(a),"#dc2626",3.6);
+  arrow(...P([0,0,0]),...P(b),"#16a34a",3.6);
+  arrow(...P([0,0,0]),...P(c),"#2563eb",3.6);
+  [["a",a,"#dc2626"],["b",b,"#16a34a"],["c",c,"#2563eb"]].forEach(([s,v,col])=>{
+    const p=P(v);txt(s,p[0]+12,p[1]-12,col,17,"left",true);});
+  txt("Kéo trên hình để xoay góc nhìn",W/2,H-16,"#64748b",12.5);
+}
+function update(){render();}
+function recordRow(){return [vtxt(M.a),vtxt(M.b),vtxt(M.c),trim(M.k),vtxt(M.sum),vtxt(M.diag),
+  M.det<=1e-9?"Khong xac dinh":(M.coplanar?"Co":"Khong"),Number.isFinite(M.res)?fmt(M.res,3):"–"];}
+
+// ---- điều khiển chung ----
+let drag=null;
+cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);});
+cv.addEventListener("pointermove",e=>{if(!drag)return;
+  $("vaz").value=Math.max(5,Math.min(65,+$("vaz").value+(e.clientX-drag[0])*.35));
+  $("vel").value=Math.max(10,Math.min(60,+$("vel").value-(e.clientY-drag[1])*.3));
+  drag=[e.clientX,e.clientY];update();});
+cv.addEventListener("pointerup",()=>drag=null);
+cv.addEventListener("pointercancel",()=>drag=null);
+SLIDERS.forEach(id=>$(id).addEventListener("input",update));
+CHKS.forEach(id=>$(id).addEventListener("change",update));
+$("btnRec").addEventListener("click",()=>{
+  const r=recordRow();recRows.push(r);recN++;
+  const tr=document.createElement("tr");
+  tr.innerHTML="<td>"+recN+"</td>"+r.map(v=>"<td>"+v+"</td>").join("");
+  $("tbRec").appendChild(tr);$("msg").textContent="Đã ghi số liệu lần "+recN+".";});
+$("btnCsv").addEventListener("click",()=>{
+  if(!recRows.length){$("msg").textContent="Chưa có số liệu — bấm “Ghi số liệu” trước.";return;}
+  const esc=v=>{v=String(v);return /[;"]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  const csv=[CSVHEAD.map(esc).join(";")].concat(recRows.map((r,i)=>[i+1].concat(r).map(esc).join(";"))).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+  a.download=CSVNAME;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  $("msg").textContent="Đã xuất bảng số liệu CSV.";});
+$("btnReset").addEventListener("click",()=>{
+  Object.keys(DEF).forEach(id=>{$(id).value=DEF[id];});
+  CHKS.forEach(id=>$(id).checked=true);
+  if(typeof resetExtra==="function")resetExtra();
+  recRows.length=0;recN=0;$("tbRec").innerHTML="";$("msg").textContent="";update();});
+new ResizeObserver(resize).observe($("stage"));
+update();resize();
+})();
+</script>
+</body>
+</html>

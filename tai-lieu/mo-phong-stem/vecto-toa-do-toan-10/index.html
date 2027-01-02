@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectơ trong mặt phẳng tọa độ – Mô phỏng Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--teal:#0f766e;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.legend{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.85rem;display:flex;flex-direction:column;gap:3px;pointer-events:none}
+.legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.sel{background:#e7ecf6;color:var(--ink);flex:1}
+button.sel.active{background:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.vec{position:relative;display:inline-block;font-style:italic;font-family:"Times New Roman",serif;padding-top:.18em}
+.vec::after{content:"→";position:absolute;left:50%;top:-.52em;transform:translateX(-50%) scaleX(.75);font-size:.72em;font-style:normal;font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 .12em;font-size:.82em;line-height:1.15}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em}
+.frac>span:last-child{padding:0 .25em}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Vectơ trong mặt phẳng tọa độ</h1>
+  <span class="tag">Toán 10 · Bài 10. Vectơ trong mặt phẳng tọa độ · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Mặt phẳng tọa độ Oxy với tam giác ABC kéo được ba đỉnh, vectơ AB, trung điểm của BC và trọng tâm G cập nhật theo tọa độ."></canvas>
+    <div class="legend">
+      <span><i class="dot" style="background:#1d4ed8"></i>đỉnh A (kéo được)</span>
+      <span><i class="dot" style="background:#0f766e"></i>đỉnh B (kéo được)</span>
+      <span><i class="dot" style="background:#7c3aed"></i>đỉnh C (kéo được)</span>
+      <span><i class="dot" style="background:#e11d48"></i>trọng tâm G</span>
+      <span><i class="dot" style="background:#f59e0b"></i>trung điểm M của BC</span>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Ý tưởng chính</h2>
+      <div class="problem">
+        Với <span class="var">A</span>(<span class="var">x</span><sub>A</sub>; <span class="var">y</span><sub>A</sub>) và
+        <span class="var">B</span>(<span class="var">x</span><sub>B</sub>; <span class="var">y</span><sub>B</sub>) thì
+        <span class="vec">AB</span> = (<span class="var">x</span><sub>B</sub> − <span class="var">x</span><sub>A</sub>;
+        <span class="var">y</span><sub>B</sub> − <span class="var">y</span><sub>A</sub>) và
+        |<span class="vec">AB</span>| = √((<span class="var">x</span><sub>B</sub> − <span class="var">x</span><sub>A</sub>)² +
+        (<span class="var">y</span><sub>B</sub> − <span class="var">y</span><sub>A</sub>)²).
+        Trung điểm và trọng tâm là trung bình cộng tọa độ các đỉnh.
+      </div>
+      <p class="note" style="margin-top:8px">Kéo trực tiếp ba đỉnh A, B, C trên lưới, hoặc chọn một đỉnh rồi dùng hai thanh trượt để đặt tọa độ chính xác.</p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="btns" style="margin:0 0 12px">
+        <button class="sel active" id="selA">Điểm A</button>
+        <button class="sel" id="selB">Điểm B</button>
+        <button class="sel" id="selC">Điểm C</button>
+      </div>
+      <div class="ctrl"><label for="px">Hoành độ <span class="var">x</span> của điểm đang chọn</label><output id="pxv"></output>
+        <input type="range" id="px" min="-7" max="7" step="0.5" value="-3"></div>
+      <div class="ctrl"><label for="py">Tung độ <span class="var">y</span> của điểm đang chọn</label><output id="pyv"></output>
+        <input type="range" id="py" min="-5" max="5" step="0.5" value="-2"></div>
+      <div class="btns">
+        <button class="secondary" id="btn345">Tam giác vuông 3 – 4 – 5</button>
+        <button class="secondary" id="btnIso">Tam giác cân</button>
+        <button class="secondary" id="btnShift">Tịnh tiến cả tam giác →</button>
+      </div>
+      <div class="checks" style="margin-top:8px">
+        <label><input type="checkbox" id="chkVec" checked> Hiện vectơ <span class="vec">AB</span> và phân tích theo <span class="vec">i</span>, <span class="vec">j</span></label>
+        <label><input type="checkbox" id="chkMid" checked> Hiện trung tuyến <span class="var">AM</span> và trung điểm <span class="var">M</span></label>
+        <label><input type="checkbox" id="chkPar"> Hiện điểm <span class="var">D</span> để <span class="var">ABDC</span> là hình bình hành</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Số đo đồng bộ</h2>
+      <div class="readout">
+        <div><small>Tọa độ A · B · C</small><b id="rPts">–</b></div>
+        <div class="hot"><small><span class="vec">AB</span> = (<span class="var">x</span><sub>B</sub> − <span class="var">x</span><sub>A</sub>; <span class="var">y</span><sub>B</sub> − <span class="var">y</span><sub>A</sub>)</small><b id="rAB">–</b></div>
+        <div><small><span class="vec">AC</span> · <span class="vec">BC</span></small><b id="rACBC">–</b></div>
+        <div><small>Độ dài AB · BC · CA</small><b id="rLens">–</b></div>
+        <div class="hot"><small>Trung điểm M của BC</small><b id="rM">–</b></div>
+        <div class="hot"><small>Trọng tâm G của tam giác ABC</small><b id="rG">–</b></div>
+        <div><small><span class="vec">AB</span> phân tích theo <span class="vec">i</span>, <span class="vec">j</span></small><b id="rIJ">–</b></div>
+        <div><small>Kiểm tra <span class="vec">GA</span> + <span class="vec">GB</span> + <span class="vec">GC</span></small><b id="rSum">–</b></div>
+      </div>
+      <p class="note" id="verdict" style="margin-top:8px"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh đọc được tọa độ điểm và tọa độ vectơ trên mặt phẳng <span class="var">Oxy</span>, biểu diễn vectơ qua hai vectơ đơn vị <span class="vec">i</span>, <span class="vec">j</span>, tính được độ dài đoạn thẳng, tọa độ trung điểm và tọa độ trọng tâm bằng công thức trung bình cộng.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Kéo từng đỉnh và quan sát tọa độ <span class="vec">AB</span> thay đổi theo hiệu tọa độ hai đầu. 2) Chọn một đỉnh rồi đặt tọa độ bằng thanh trượt để kiểm tra một bài toán cụ thể. 3) Bấm “Tịnh tiến cả tam giác” vài lần: tọa độ các đỉnh đổi nhưng <span class="vec">AB</span> và độ dài các cạnh giữ nguyên. 4) Bật điểm <span class="var">D</span> để thấy ứng dụng tìm đỉnh thứ tư của hình bình hành. 5) Ghi số liệu ở vài vị trí rồi xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Các đỉnh bắt vào lưới nửa đơn vị, hoành độ từ −7 đến 7 và tung độ từ −5 đến 5 để hình vừa khung; 1 ô lưới ứng với 1 đơn vị. Khi ba đỉnh thẳng hàng hoặc trùng nhau, hình không còn là tam giác: công thức trung điểm và trọng tâm vẫn tính được nhưng ý nghĩa hình học mất đi, mô phỏng sẽ cảnh báo. Điểm <span class="var">D</span> của hình bình hành có thể nằm ngoài miền kéo của các đỉnh, khi đó hình tự thu nhỏ tỉ lệ để vẫn nhìn thấy.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Kéo cả tam giác sang phải 2 đơn vị thì tọa độ <span class="vec">AB</span> và trọng tâm <span class="var">G</span> đổi thế nào?</summary>
+      <p>Gợi ý: bấm nút tịnh tiến hai lần và so sánh thẻ số đo. Tọa độ <span class="vec">AB</span> không đổi vì là hiệu tọa độ; hoành độ của <span class="var">G</span> tăng đúng bằng lượng tịnh tiến, tung độ giữ nguyên.</p></details>
+    <details><summary>2. Với <span class="var">A</span>(−3; −2), <span class="var">B</span>(1; −2), <span class="var">C</span>(−3; 1), dự đoán độ dài <span class="var">BC</span> và tọa độ trọng tâm.</summary>
+      <p>Gợi ý: bấm “Tam giác vuông 3 – 4 – 5”. <span class="vec">BC</span> = (−4; 3) nên |<span class="vec">BC</span>| = √(4² + 3²) = 5. Trọng tâm là trung bình cộng ba đỉnh: <span class="var">G</span>(−<span class="frac"><span>5</span><span>3</span></span>; −1) ≈ (−1,67; −1).</p></details>
+    <details><summary>3. Vì sao <span class="vec">GA</span> + <span class="vec">GB</span> + <span class="vec">GC</span> luôn bằng vectơ-không?</summary>
+      <p>Gợi ý: kéo các đỉnh tùy ý và xem thẻ kiểm tra. Vì tọa độ <span class="var">G</span> là trung bình cộng tọa độ ba đỉnh nên tổng ba hiệu tọa độ triệt tiêu từng thành phần; đây là tính chất đặc trưng của trọng tâm.</p></details>
+    <details><summary>4. Tìm điểm <span class="var">D</span> để <span class="var">ABDC</span> là hình bình hành bằng tọa độ thế nào?</summary>
+      <p>Gợi ý: bật ô hiện điểm <span class="var">D</span>. Điều kiện <span class="vec">AB</span> = <span class="vec">CD</span> cho <span class="var">D</span> = <span class="var">B</span> + <span class="var">C</span> − <span class="var">A</span> theo từng tọa độ; kéo các đỉnh và kiểm tra hai cặp cạnh đối vẫn song song, bằng nhau.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>A</th><th>B</th><th>C</th><th><span class="vec">AB</span></th><th>|<span class="vec">AB</span>|</th><th>Trung điểm M của BC</th><th>Trọng tâm G</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",").replace("-0,00", "0,00") : "–";
+  const trim = x => fmt(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : (Math.abs(x * 10 - Math.round(x * 10)) < 1e-9 ? 1 : 2));
+  const pt = p => "(" + trim(p.x) + "; " + trim(p.y) + ")";
+
+  // ---------- MÔ HÌNH ----------
+  const DEF = { A: { x: -3, y: -2 }, B: { x: 3, y: -1 }, C: { x: -1, y: 3 }, sel: "A" };
+  const S = JSON.parse(JSON.stringify(DEF));
+  const records = [];
+  const sub = (p, q) => ({ x: p.x - q.x, y: p.y - q.y });
+  const len = p => Math.hypot(p.x, p.y);
+  function model() {
+    const AB = sub(S.B, S.A), AC = sub(S.C, S.A), BC = sub(S.C, S.B);
+    const M = { x: (S.B.x + S.C.x) / 2, y: (S.B.y + S.C.y) / 2 };
+    const G = { x: (S.A.x + S.B.x + S.C.x) / 3, y: (S.A.y + S.B.y + S.C.y) / 3 };
+    const D = { x: S.B.x + S.C.x - S.A.x, y: S.B.y + S.C.y - S.A.y };
+    const area2 = Math.abs(AB.x * AC.y - AB.y * AC.x); // hai lần diện tích
+    const sum = { x: (S.A.x - G.x) + (S.B.x - G.x) + (S.C.x - G.x),
+                  y: (S.A.y - G.y) + (S.B.y - G.y) + (S.C.y - G.y) };
+    return { AB, AC, BC, M, G, D, area2, sum };
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+  function computeView() {
+    let ex = 8, ey = 5.8;
+    if ($("chkPar").checked) {
+      const { D } = model();
+      ex = Math.max(ex, Math.abs(D.x) + 1.2);
+      ey = Math.max(ey, Math.abs(D.y) + 1.2);
+    }
+    const scale = Math.min(W / (2 * ex), H / (2 * ey));
+    view = { scale, ex, ey, X: x => W / 2 + x * scale, Y: y => H / 2 - y * scale };
+  }
+  function label(text, x, y, color, align, size) {
+    ctx.font = "600 " + (size || 14) + "px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.9)";
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = color; ctx.fillText(text, x, y);
+  }
+  function vecLabel(text, x, y, color, align) {
+    ctx.font = "italic 600 16px 'Times New Roman', serif";
+    const w = ctx.measureText(text).width;
+    let x0 = x; if (align === "center") x0 = x - w / 2; if (align === "right") x0 = x - w;
+    ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.9)";
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.strokeText(text, x0, y);
+    ctx.fillStyle = color; ctx.fillText(text, x0, y);
+    ctx.strokeStyle = color; ctx.lineWidth = 1.6;
+    const ay = y - 12;
+    ctx.beginPath(); ctx.moveTo(x0 + 1, ay); ctx.lineTo(x0 + w - 1, ay); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x0 + w - 1, ay);
+    ctx.lineTo(x0 + w - 6, ay - 3); ctx.lineTo(x0 + w - 6, ay + 3); ctx.closePath();
+    ctx.fillStyle = color; ctx.fill();
+  }
+  function arrow(p, q, color, width, dash) {
+    const x1 = view.X(p.x), y1 = view.Y(p.y), x2 = view.X(q.x), y2 = view.Y(q.y);
+    const d = Math.hypot(x2 - x1, y2 - y1);
+    ctx.strokeStyle = color; ctx.lineWidth = width || 3; ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
+    if (d < 6) return;
+    const a = Math.atan2(y2 - y1, x2 - x1), s = 11;
+    ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - s * Math.cos(a - 0.42), y2 - s * Math.sin(a - 0.42));
+    ctx.lineTo(x2 - s * Math.cos(a + 0.42), y2 - s * Math.sin(a + 0.42));
+    ctx.closePath(); ctx.fill();
+  }
+  function dot(p, color, r) {
+    ctx.fillStyle = color; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(view.X(p.x), view.Y(p.y), r || 7, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+  }
+  function render() {
+    if (!W || !H) return;
+    computeView();
+    ctx.clearRect(0, 0, W, H);
+    const m = model();
+    // lưới + trục tọa độ
+    const gx = Math.ceil(view.ex), gy = Math.ceil(view.ey);
+    ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let i = -gx; i <= gx; i++) {
+      ctx.strokeStyle = i === 0 ? "#94a3b8" : "#e8edf6"; ctx.lineWidth = i === 0 ? 2 : 1;
+      ctx.beginPath(); ctx.moveTo(view.X(i), 0); ctx.lineTo(view.X(i), H); ctx.stroke();
+      if (i !== 0 && (view.scale >= 26 || i % 2 === 0)) label(String(i), view.X(i), view.Y(0) + 13, "#64748b", "center", 11);
+    }
+    for (let j = -gy; j <= gy; j++) {
+      ctx.strokeStyle = j === 0 ? "#94a3b8" : "#e8edf6"; ctx.lineWidth = j === 0 ? 2 : 1;
+      ctx.beginPath(); ctx.moveTo(0, view.Y(j)); ctx.lineTo(W, view.Y(j)); ctx.stroke();
+      if (j !== 0 && (view.scale >= 26 || j % 2 === 0)) label(String(j), view.X(0) - 12, view.Y(j), "#64748b", "center", 11);
+    }
+    label("O", view.X(0) - 13, view.Y(0) + 14, "#334155", "center");
+    label("x", W - 14, view.Y(0) - 14, "#334155", "center");
+    label("y", view.X(0) + 14, 14, "#334155", "center");
+    // vectơ đơn vị i, j
+    arrow({ x: 0, y: 0 }, { x: 1, y: 0 }, "#334155", 2.5);
+    arrow({ x: 0, y: 0 }, { x: 0, y: 1 }, "#334155", 2.5);
+    vecLabel("i", view.X(0.5), view.Y(0) + 18, "#334155", "center");
+    vecLabel("j", view.X(0) - 16, view.Y(0.5), "#334155", "center");
+
+    // hình bình hành ABDC
+    if ($("chkPar").checked) {
+      ctx.strokeStyle = "rgba(180,83,9,.65)"; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.moveTo(view.X(S.B.x), view.Y(S.B.y));
+      ctx.lineTo(view.X(m.D.x), view.Y(m.D.y));
+      ctx.lineTo(view.X(S.C.x), view.Y(S.C.y));
+      ctx.stroke(); ctx.setLineDash([]);
+      dot(m.D, "#b45309", 8);
+      label("D " + pt(m.D), view.X(m.D.x), view.Y(m.D.y) - 20, "#92400e", "center", 13);
+    }
+    // tam giác
+    ctx.beginPath();
+    ctx.moveTo(view.X(S.A.x), view.Y(S.A.y));
+    ctx.lineTo(view.X(S.B.x), view.Y(S.B.y));
+    ctx.lineTo(view.X(S.C.x), view.Y(S.C.y));
+    ctx.closePath();
+    ctx.fillStyle = "rgba(37,99,235,.10)"; ctx.fill();
+    ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2; ctx.stroke();
+    // trung tuyến AM, trọng tâm trên AM với AG = 2GM
+    if ($("chkMid").checked) {
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2.5; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(view.X(S.A.x), view.Y(S.A.y)); ctx.lineTo(view.X(m.M.x), view.Y(m.M.y)); ctx.stroke();
+      ctx.setLineDash([]);
+      dot(m.M, "#f59e0b", 7);
+      label("M " + pt(m.M), view.X(m.M.x) + 12, view.Y(m.M.y) - 14, "#92400e", "left", 13);
+    }
+    // vectơ AB + phân tích theo i, j (đường chiếu đứt nét)
+    if ($("chkVec").checked) {
+      const corner = { x: S.B.x, y: S.A.y };
+      ctx.strokeStyle = "rgba(225,29,72,.5)"; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(view.X(S.A.x), view.Y(S.A.y)); ctx.lineTo(view.X(corner.x), view.Y(corner.y));
+      ctx.lineTo(view.X(S.B.x), view.Y(S.B.y));
+      ctx.stroke(); ctx.setLineDash([]);
+      arrow(S.A, S.B, "#e11d48", 4);
+      const abLen = Math.max(len(m.AB), 0.001);
+      const nx = m.AB.y / abLen, ny = m.AB.x / abLen; // pháp tuyến (tọa độ màn hình đã lật y)
+      vecLabel("AB", view.X((S.A.x + S.B.x) / 2) + nx * 20, view.Y((S.A.y + S.B.y) / 2) + ny * 20, "#be123c", "center");
+      if (Math.abs(m.AB.x) > 0.01)
+        label(trim(m.AB.x) + "i", view.X(S.A.x + m.AB.x * 0.3), view.Y(S.A.y) + (m.AB.y >= 0 ? 16 : -16), "#be123c", "center", 12);
+      if (Math.abs(m.AB.y) > 0.01)
+        label(trim(m.AB.y) + "j", view.X(S.B.x) + (m.AB.x >= 0 ? 18 : -18), view.Y((S.A.y + S.B.y) / 2), "#be123c", "center", 12);
+    }
+    dot(m.G, "#e11d48", 8);
+    label("G " + pt(m.G), view.X(m.G.x) - 12, view.Y(m.G.y) - 18, "#be123c", "right", 13);
+    const cols = { A: "#1d4ed8", B: "#0f766e", C: "#7c3aed" };
+    for (const name of ["A", "B", "C"]) {
+      const p = S[name];
+      if (S.sel === name) {
+        ctx.strokeStyle = cols[name]; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(view.X(p.x), view.Y(p.y), 14, 0, 2 * Math.PI); ctx.stroke();
+      }
+      dot(p, cols[name], 9);
+      label(name + " " + pt(p), view.X(p.x), view.Y(p.y) + (name === "C" ? -22 : 24), cols[name], "center", 13);
+    }
+  }
+
+  // ---------- CHỮ ----------
+  function syncSliders() {
+    const p = S[S.sel];
+    $("px").value = p.x; $("py").value = p.y;
+    $("pxv").textContent = trim(p.x); $("pyv").textContent = trim(p.y);
+    for (const name of ["A", "B", "C"]) $("sel" + name).classList.toggle("active", S.sel === name);
+  }
+  function updateText() {
+    const m = model();
+    syncSliders();
+    $("rPts").textContent = "A" + pt(S.A) + " · B" + pt(S.B) + " · C" + pt(S.C);
+    $("rAB").textContent = pt(m.AB);
+    $("rACBC").textContent = pt(m.AC) + " · " + pt(m.BC);
+    $("rLens").textContent = fmt(len(m.AB)) + " · " + fmt(len(m.BC)) + " · " + fmt(len(m.AC));
+    $("rM").textContent = pt(m.M);
+    $("rG").textContent = pt(m.G);
+    const sign = m.AB.y < 0 ? "− " + trim(Math.abs(m.AB.y)) : "+ " + trim(m.AB.y);
+    $("rIJ").innerHTML = trim(m.AB.x) + '<span class="vec">i</span> ' + sign + '<span class="vec">j</span>';
+    $("rSum").textContent = pt(m.sum) + " (vectơ-không)";
+    $("verdict").textContent = m.area2 < 1e-9
+      ? "Ba điểm A, B, C đang thẳng hàng hoặc trùng nhau nên không tạo thành tam giác; công thức trung điểm và trọng tâm vẫn cho số như trên."
+      : "Trọng tâm G nằm trên trung tuyến AM và chia trung tuyến theo tỉ số AG : GM = 2 : 1. Diện tích tam giác ABC bằng " +
+        fmt(m.area2 / 2) + " đơn vị diện tích.";
+    $("verdict").style.color = m.area2 < 1e-9 ? "var(--accent2)" : "";
+  }
+  function refresh() { render(); updateText(); }
+
+  // ---------- SỰ KIỆN ----------
+  for (const name of ["A", "B", "C"])
+    $("sel" + name).addEventListener("click", () => { S.sel = name; refresh(); });
+  $("px").addEventListener("input", e => { S[S.sel].x = +e.target.value; refresh(); });
+  $("py").addEventListener("input", e => { S[S.sel].y = +e.target.value; refresh(); });
+  ["chkVec", "chkMid", "chkPar"].forEach(id => $(id).addEventListener("change", render));
+  $("btn345").addEventListener("click", () => {
+    S.A = { x: -3, y: -2 }; S.B = { x: 1, y: -2 }; S.C = { x: -3, y: 1 };
+    $("msg").textContent = "Đã đặt tam giác vuông tại A với AB = 4, AC = 3, BC = 5.";
+    refresh();
+  });
+  $("btnIso").addEventListener("click", () => {
+    S.A = { x: -3.5, y: -2 }; S.B = { x: 3.5, y: -2 }; S.C = { x: 0, y: 3 };
+    $("msg").textContent = "Đã đặt tam giác cân tại C; trọng tâm nằm trên trục đối xứng x = 0.";
+    refresh();
+  });
+  $("btnShift").addEventListener("click", () => {
+    if (Math.max(S.A.x, S.B.x, S.C.x) >= 7) {
+      $("msg").textContent = "Tam giác đã chạm biên phải của lưới, không tịnh tiến thêm được.";
+      return;
+    }
+    for (const name of ["A", "B", "C"]) S[name].x = Math.min(7, S[name].x + 1);
+    $("msg").textContent = "Đã tịnh tiến cả tam giác sang phải 1 đơn vị: tọa độ AB không đổi.";
+    refresh();
+  });
+
+  let drag = null;
+  const toData = e => {
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left - W / 2) / view.scale, y: (H / 2 - (e.clientY - r.top)) / view.scale };
+  };
+  const snap = v => Math.round(v * 2) / 2;
+  cv.addEventListener("pointerdown", e => {
+    if (!view) return;
+    const d = toData(e);
+    for (const name of ["A", "B", "C"]) {
+      if (Math.hypot(d.x - S[name].x, d.y - S[name].y) * view.scale < 30) {
+        drag = name; S.sel = name;
+        cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing";
+        refresh(); return;
+      }
+    }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const d = toData(e);
+    S[drag] = { x: Math.min(Math.max(snap(d.x), -7), 7), y: Math.min(Math.max(snap(d.y), -5), 5) };
+    refresh();
+  });
+  const stopDrag = () => { drag = null; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  $("btnRec").addEventListener("click", () => {
+    const m = model();
+    const row = [pt(S.A), pt(S.B), pt(S.C), pt(m.AB), fmt(len(m.AB)), pt(m.M), pt(m.G)];
+    records.push(row);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td>" + row.map(c => "<td>" + c + "</td>").join("");
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi số liệu lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan", "A", "B", "C", "AB", "Do dai AB", "Trung diem M cua BC", "Trong tam G"]]
+      .concat(records.map((r, i) => [i + 1].concat(r)));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-vecto-toa-do.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    Object.assign(S, JSON.parse(JSON.stringify(DEF)));
+    $("chkVec").checked = $("chkMid").checked = true;
+    $("chkPar").checked = false;
+    $("msg").textContent = "";
+    refresh();
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>

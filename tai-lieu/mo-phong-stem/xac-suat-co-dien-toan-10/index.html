@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biến cố và xác suất cổ điển – Mô phỏng Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(84vh,720px);min-height:560px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.seg{background:#e7ecf6;color:var(--ink);padding:7px 10px;font-size:.9rem}
+button.seg.on{background:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+select{font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:9px;width:100%;background:#fff;color:var(--ink)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.94rem}
+.formula{text-align:center;font-size:1.12rem;padding:8px 4px;font-family:"Times New Roman",serif}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.12}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em}
+.frac>span:last-child{padding:0 .3em}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:78vh;min-height:600px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Biến cố và định nghĩa cổ điển của xác suất</h1>
+  <span class="tag">Toán 10 · Bài 26. Biến cố và định nghĩa cổ điển của xác suất · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Thí nghiệm ngẫu nhiên: hình xúc xắc, đồng xu hoặc hộp bi, không gian mẫu, biến cố thuận lợi và đồ thị tần suất hội tụ về xác suất."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán</h2>
+      <div class="problem">
+        Chọn một thí nghiệm ngẫu nhiên và một biến cố <span class="var">A</span>. Đếm số kết quả thuận lợi
+        <span class="var">n</span>(<span class="var">A</span>) và số phần tử của không gian mẫu
+        <span class="var">n</span>(Ω), tính xác suất theo định nghĩa cổ điển, rồi lặp lại thí nghiệm nhiều lần
+        để xem tần suất xuất hiện của <span class="var">A</span> tiến gần tới xác suất đó như thế nào.
+      </div>
+      <div class="formula"><span class="var">P</span>(<span class="var">A</span>) =
+        <span class="frac"><span><span class="var">n</span>(<span class="var">A</span>)</span><span><span class="var">n</span>(Ω)</span></span>
+        <span id="formulaVal"></span>
+      </div>
+      <p class="note" id="eventDesc" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="btns" id="expBtns" role="group" aria-label="Chọn thí nghiệm">
+        <button class="seg on" data-exp="dice">Tung xúc xắc</button>
+        <button class="seg" data-exp="coin">Tung đồng xu</button>
+        <button class="seg" data-exp="balls">Rút bi trong hộp</button>
+      </div>
+      <div style="margin-top:12px">
+        <label for="eventSel" style="font-size:.9rem;display:block;margin-bottom:4px">Biến cố <span class="var">A</span></label>
+        <select id="eventSel"></select>
+      </div>
+      <div class="ctrl" style="margin-top:12px"><label for="red">Số bi đỏ trong hộp</label><output id="redv"></output>
+        <input type="range" id="red" min="1" max="10" step="1" value="3"></div>
+      <div class="ctrl"><label for="blue">Số bi xanh trong hộp</label><output id="bluev"></output>
+        <input type="range" id="blue" min="1" max="10" step="1" value="5"></div>
+      <p class="note">Hai thanh trượt số bi chỉ dùng cho thí nghiệm rút bi. Đổi thí nghiệm, biến cố hoặc số bi sẽ bắt đầu lại việc đếm tần suất.</p>
+      <div class="btns">
+        <button data-run="1">Thử 1 lần</button>
+        <button data-run="10">Thử 10 lần</button>
+        <button data-run="100">Thử 100 lần</button>
+        <button data-run="1000">Thử 1 000 lần</button>
+      </div>
+      <div class="btns">
+        <button id="btnRec" class="secondary">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Số đo</h2>
+      <div class="readout">
+        <div><small><span class="var">n</span>(Ω) — số kết quả có thể</small><b id="rOmega">–</b></div>
+        <div><small><span class="var">n</span>(<span class="var">A</span>) — số kết quả thuận lợi</small><b id="rNA">–</b></div>
+        <div class="hot"><small>Xác suất <span class="var">P</span>(<span class="var">A</span>)</small><b id="rP">–</b></div>
+        <div><small>Kết quả lần thử gần nhất</small><b id="rLast">chưa thử</b></div>
+        <div><small>Số lần thử</small><b id="rTrials">0</b></div>
+        <div><small>Số lần <span class="var">A</span> xuất hiện</small><b id="rHits">0</b></div>
+        <div class="hot"><small>Tần suất của <span class="var">A</span></small><b id="rFreq">–</b></div>
+        <div><small>Độ lệch |tần suất − <span class="var">P</span>(<span class="var">A</span>)|</small><b id="rDev">–</b></div>
+      </div>
+      <p class="note" style="margin-top:8px">Tần suất dao động mạnh khi thử ít lần, nhưng càng thử nhiều lần càng tiến gần
+        <span class="var">P</span>(<span class="var">A</span>) — đây là ý nghĩa thực nghiệm của xác suất.</p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh mô tả được không gian mẫu Ω và biến cố <span class="var">A</span> của một thí nghiệm ngẫu nhiên có các kết quả đồng khả năng, tính được xác suất theo định nghĩa cổ điển và giải thích được vì sao tần suất thực nghiệm tiến gần xác suất khi số lần thử tăng.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Chọn thí nghiệm và biến cố, đọc Ω và <span class="var">A</span> trên hình: các kết quả thuận lợi được tô vàng. 2) Dự đoán <span class="var">P</span>(<span class="var">A</span>) trước khi nhìn thẻ số đo. 3) Bấm thử 10 lần, ghi số liệu; thử tiếp tới 100 rồi 1 000 lần, quan sát đường tần suất bám dần đường đứt nét <span class="var">P</span>(<span class="var">A</span>). 4) Với hộp bi, kéo hai thanh trượt để đổi tỉ lệ bi đỏ — bi xanh rồi dự đoán lại.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Xúc xắc và đồng xu được coi là cân đối, các mặt đồng khả năng; các viên bi giống hệt nhau ngoài màu sắc và được rút ngẫu nhiên, rút xong trả lại hộp nên xác suất không đổi qua các lần thử. Định nghĩa cổ điển chỉ áp dụng khi không gian mẫu hữu hạn và các kết quả đồng khả năng. Tần suất sau hữu hạn lần thử không bao giờ “bằng chắc chắn” xác suất, chỉ dao động quanh nó với biên độ giảm dần.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Tung xúc xắc, biến cố “mặt chẵn” và “mặt lẻ” có xác suất bằng nhau không?</summary>
+      <p>Gợi ý: liệt kê Ω = {1; 2; 3; 4; 5; 6}. Biến cố mặt chẵn là {2; 4; 6}, mặt lẻ là {1; 3; 5} — cùng có 3 phần tử nên cùng xác suất bằng một phần hai. Thử 1 000 lần cho mỗi biến cố và so tần suất.</p></details>
+    <details><summary>2. Hộp có 3 bi đỏ, 5 bi xanh. Cần thêm bao nhiêu bi đỏ để xác suất rút được bi đỏ bằng một phần hai?</summary>
+      <p>Gợi ý: kéo thanh trượt số bi đỏ tới khi <span class="var">P</span>(<span class="var">A</span>) hiện 0,500. Số bi đỏ phải bằng số bi xanh, tức thêm 2 bi đỏ.</p></details>
+    <details><summary>3. Thử 10 lần mà tần suất lệch xa xác suất thì có kết luận được xúc xắc bị lệch không?</summary>
+      <p>Gợi ý: bấm “Đặt lại” rồi thử 10 lần nhiều lượt khác nhau, ghi lại tần suất mỗi lượt. Dao động ở 10 lần là bình thường; chỉ khi thử rất nhiều lần mà tần suất vẫn lệch hẳn mới đáng nghi ngờ tính cân đối.</p></details>
+    <details><summary>4. Biến cố “mặt 6 chấm” hiếm hơn biến cố “mặt không nhỏ hơn 5” bao nhiêu lần?</summary>
+      <p>Gợi ý: so sánh <span class="var">n</span>(<span class="var">A</span>) của hai biến cố: {6} có 1 phần tử, {5; 6} có 2 phần tử nên xác suất gấp đôi. Kiểm chứng bằng 1 000 lần thử cho từng biến cố.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần ghi</th><th>Thí nghiệm</th><th>Biến cố <span class="var">A</span></th><th><span class="var">n</span>(Ω)</th><th><span class="var">n</span>(<span class="var">A</span>)</th><th><span class="var">P</span>(<span class="var">A</span>)</th><th>Số lần thử</th><th>Số lần <span class="var">A</span> xuất hiện</th><th>Tần suất</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 3) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  // Mỗi thí nghiệm: danh sách kết quả của Ω (đồng khả năng) và các biến cố chọn được.
+  const EXPERIMENTS = {
+    dice: {
+      name: "Tung xúc xắc",
+      outcomes: () => [1, 2, 3, 4, 5, 6].map(v => ({ id: "d" + v, label: String(v), value: v })),
+      events: [
+        { id: "chan", name: "Mặt chẵn", test: o => o.value % 2 === 0 },
+        { id: "le", name: "Mặt lẻ", test: o => o.value % 2 === 1 },
+        { id: "ge5", name: "Mặt không nhỏ hơn 5", test: o => o.value >= 5 },
+        { id: "eq6", name: "Mặt 6 chấm", test: o => o.value === 6 },
+        { id: "le2", name: "Mặt không lớn hơn 2", test: o => o.value <= 2 },
+        { id: "prime", name: "Mặt là số nguyên tố", test: o => [2, 3, 5].includes(o.value) }
+      ]
+    },
+    coin: {
+      name: "Tung đồng xu",
+      outcomes: () => [{ id: "S", label: "S", value: "Sấp" }, { id: "N", label: "N", value: "Ngửa" }],
+      events: [
+        { id: "sap", name: "Mặt sấp", test: o => o.id === "S" },
+        { id: "ngua", name: "Mặt ngửa", test: o => o.id === "N" }
+      ]
+    },
+    balls: {
+      name: "Rút bi trong hộp",
+      outcomes: () => {
+        const arr = [];
+        for (let i = 1; i <= P.red; i++) arr.push({ id: "R" + i, label: "Đ" + i, value: "đỏ", color: "red" });
+        for (let i = 1; i <= P.blue; i++) arr.push({ id: "B" + i, label: "X" + i, value: "xanh", color: "blue" });
+        return arr;
+      },
+      events: [
+        { id: "do", name: "Rút được bi đỏ", test: o => o.color === "red" },
+        { id: "xanh", name: "Rút được bi xanh", test: o => o.color === "blue" }
+      ]
+    }
+  };
+  const P = { exp: "dice", eventId: "chan", red: 3, blue: 5 };
+  const S = { trials: 0, hits: 0, history: [], last: null, lastHit: false };
+  const records = [];
+
+  const outcomes = () => EXPERIMENTS[P.exp].outcomes();
+  const currentEvent = () => EXPERIMENTS[P.exp].events.find(e => e.id === P.eventId) || EXPERIMENTS[P.exp].events[0];
+  function model() {
+    const om = outcomes(), ev = currentEvent();
+    const fav = om.filter(ev.test);
+    return { om, ev, fav, nOmega: om.length, nA: fav.length, prob: fav.length / om.length };
+  }
+  function runTrials(k) {
+    const m = model();
+    for (let i = 0; i < k; i++) {
+      const o = m.om[Math.floor(Math.random() * m.om.length)];
+      S.trials++; S.last = o; S.lastHit = m.ev.test(o);
+      if (S.lastHit) S.hits++;
+      S.history.push(S.hits / S.trials);
+    }
+  }
+  function resetTrials() {
+    S.trials = 0; S.hits = 0; S.history = []; S.last = null; S.lastHit = false;
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); render();
+  }
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function drawDice(cx, cy, size, value) {
+    const x = cx - size / 2, y = cy - size / 2;
+    ctx.fillStyle = "#fff"; ctx.strokeStyle = "#334155"; ctx.lineWidth = 2.5;
+    roundRect(x, y, size, size, size * 0.16); ctx.fill(); ctx.stroke();
+    const pips = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]],
+      4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]],
+      6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] }[value] || [];
+    ctx.fillStyle = value === 1 ? "#e11d48" : "#1d2433";
+    for (const [dx, dy] of pips) {
+      ctx.beginPath(); ctx.arc(cx + dx * size * 0.26, cy + dy * size * 0.26, size * 0.085, 0, 2 * Math.PI); ctx.fill();
+    }
+  }
+  function drawCoin(cx, cy, r, label) {
+    ctx.fillStyle = "#fde68a"; ctx.strokeStyle = "#b45309"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "#d97706"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, r * 0.8, 0, 2 * Math.PI); ctx.stroke();
+    ctx.fillStyle = "#92400e"; ctx.font = "700 " + Math.round(r * 0.95) + "px 'Times New Roman',serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(label, cx, cy + 2);
+  }
+  function drawBox(cx, cy, w, h) {
+    // hộp đựng bi: các viên bi xếp lưới, viên vừa rút được khoanh vòng
+    const m = model();
+    ctx.fillStyle = "#eff6ff"; ctx.strokeStyle = "#334155"; ctx.lineWidth = 2.5;
+    roundRect(cx - w / 2, cy - h / 2, w, h, 14); ctx.fill(); ctx.stroke();
+    const n = m.om.length, cols = Math.ceil(Math.sqrt(n * w / h)), rows = Math.ceil(n / cols);
+    const cell = Math.min(w / (cols + 0.6), h / (rows + 0.6)), r = cell * 0.36;
+    m.om.forEach((o, i) => {
+      const col = i % cols, row = Math.floor(i / cols);
+      const bx = cx + (col - (cols - 1) / 2) * cell, by = cy + (row - (rows - 1) / 2) * cell;
+      ctx.fillStyle = o.color === "red" ? "#e11d48" : "#2563eb";
+      ctx.beginPath(); ctx.arc(bx, by, r, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.55)";
+      ctx.beginPath(); ctx.arc(bx - r * 0.35, by - r * 0.35, r * 0.28, 0, 2 * Math.PI); ctx.fill();
+      if (S.last && S.last.id === o.id) {
+        ctx.strokeStyle = "#b45309"; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.arc(bx, by, r + 5, 0, 2 * Math.PI); ctx.stroke();
+      }
+    });
+  }
+  function render() {
+    if (!W || !H) return;
+    const m = model();
+    ctx.clearRect(0, 0, W, H);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+
+    // --- Khu trên: hình thí nghiệm + kết quả gần nhất ---
+    const topH = H * 0.34, cx = W / 2, cy = topH / 2 + 8;
+    ctx.fillStyle = "#1d2433"; ctx.font = "700 16px 'Segoe UI',sans-serif";
+    ctx.fillText(EXPERIMENTS[P.exp].name, cx, 20);
+    if (P.exp === "dice") drawDice(cx, cy + 12, Math.min(110, topH - 62), S.last ? S.last.value : 6);
+    else if (P.exp === "coin") drawCoin(cx, cy + 12, Math.min(54, (topH - 62) / 2), S.last ? S.last.label : "S");
+    else drawBox(cx, cy + 12, Math.min(W - 70, 330), Math.min(118, topH - 58));
+    ctx.font = "600 14px 'Segoe UI',sans-serif";
+    if (S.last) {
+      ctx.fillStyle = S.lastHit ? "#059669" : "#5b6478";
+      const what = P.exp === "dice" ? "mặt " + S.last.value + " chấm"
+        : P.exp === "coin" ? "mặt " + String(S.last.value).toLowerCase()
+        : "bi " + S.last.value;
+      ctx.fillText("Lần thử gần nhất: " + what + (S.lastHit ? " — biến cố A xuất hiện ✓" : " — biến cố A không xuất hiện"), cx, topH + 2);
+    } else {
+      ctx.fillStyle = "#5b6478";
+      ctx.fillText("Chưa thử lần nào — bấm nút thử ở bảng điều khiển", cx, topH + 2);
+    }
+
+    // --- Khu giữa: không gian mẫu Ω, kết quả thuận lợi tô vàng ---
+    const midY = topH + 34;
+    ctx.fillStyle = "#1d2433"; ctx.font = "700 14px 'Segoe UI',sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("Không gian mẫu Ω (vàng = thuận lợi cho A):", 18, midY);
+    const chipR = P.exp === "balls" && m.om.length > 12 ? 15 : 19;
+    const gap = chipR * 2 + 9;
+    const perRow = Math.max(2, Math.floor((W - 36) / gap));
+    m.om.forEach((o, i) => {
+      const row = Math.floor(i / perRow), col = i % perRow;
+      const rowCount = Math.min(perRow, m.om.length - row * perRow);
+      const x = W / 2 + (col - (rowCount - 1) / 2) * gap;
+      const y = midY + 30 + row * (chipR * 2 + 8);
+      const fav = m.ev.test(o);
+      ctx.fillStyle = fav ? "#fde68a" : "#eef2f7";
+      ctx.strokeStyle = fav ? "#b45309" : "#94a3b8"; ctx.lineWidth = fav ? 2.5 : 1.5;
+      ctx.beginPath(); ctx.arc(x, y, chipR, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#1d2433"; ctx.font = "700 " + (chipR > 16 ? 14 : 11) + "px 'Segoe UI',sans-serif";
+      ctx.textAlign = "center"; ctx.fillText(o.label, x, y + 1);
+    });
+    const chipRows = Math.ceil(m.om.length / perRow);
+
+    // --- Khu dưới: đồ thị tần suất hội tụ về P(A) ---
+    const gTop = midY + 30 + chipRows * (chipR * 2 + 8) + 16;
+    const gL = 52, gR = W - 18, gB = H - 34;
+    if (gB - gTop < 70) return;
+    ctx.fillStyle = "#1d2433"; ctx.font = "700 14px 'Segoe UI',sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("Tần suất của A theo số lần thử", 18, gTop - 2);
+    const plotT = gTop + 14;
+    const Y = f => gB - f * (gB - plotT);
+    ctx.strokeStyle = "#dde3ee"; ctx.lineWidth = 1; ctx.fillStyle = "#5b6478";
+    ctx.font = "12px 'Segoe UI',sans-serif"; ctx.textAlign = "right";
+    for (const f of [0, 0.25, 0.5, 0.75, 1]) {
+      ctx.beginPath(); ctx.moveTo(gL, Y(f)); ctx.lineTo(gR, Y(f)); ctx.stroke();
+      ctx.fillText(fmt(f, 2), gL - 6, Y(f));
+    }
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(gL, plotT); ctx.lineTo(gL, gB); ctx.lineTo(gR, gB); ctx.stroke();
+    // đường xác suất lí thuyết
+    ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 2; ctx.setLineDash([7, 5]);
+    ctx.beginPath(); ctx.moveTo(gL, Y(m.prob)); ctx.lineTo(gR, Y(m.prob)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#e11d48"; ctx.font = "700 13px 'Segoe UI',sans-serif"; ctx.textAlign = "right";
+    ctx.fillText("P(A) = " + fmt(m.prob), gR - 4, Y(m.prob) - 11);
+    // đường tần suất (lấy mẫu thưa nếu rất nhiều lần thử)
+    const n = S.history.length;
+    const xMax = Math.max(10, n);
+    const X = t => gL + (t / xMax) * (gR - gL);
+    if (n > 0) {
+      const step = Math.max(1, Math.floor(n / 900));
+      ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let i = 0; i < n; i += step) {
+        const x = X(i + 1), y = Y(S.history[i]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.lineTo(X(n), Y(S.history[n - 1])); ctx.stroke();
+      ctx.fillStyle = "#1d4ed8";
+      ctx.beginPath(); ctx.arc(X(n), Y(S.history[n - 1]), 4.5, 0, 2 * Math.PI); ctx.fill();
+    }
+    ctx.fillStyle = "#5b6478"; ctx.font = "12px 'Segoe UI',sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("0", gL, gB + 14);
+    ctx.fillText("số lần thử: " + n, (gL + gR) / 2, gB + 14);
+    ctx.textAlign = "right"; ctx.fillText(String(xMax), gR, gB + 14);
+  }
+
+  // ---------- CẬP NHẬT CHỮ / SỐ ĐO ----------
+  function fracHTML(a, b) {
+    const g = gcd(a, b);
+    return '<span class="frac"><span>' + (a / g) + '</span><span>' + (b / g) + '</span></span>';
+  }
+  function updateText() {
+    const m = model();
+    $("redv").textContent = P.red + " bi";
+    $("bluev").textContent = P.blue + " bi";
+    $("formulaVal").innerHTML = "= " + fracHTML(m.nA, m.nOmega) + " = " + fmt(m.prob);
+    const favLabels = P.exp === "balls"
+      ? m.nA + " viên bi " + (P.eventId === "do" ? "đỏ" : "xanh")
+      : "{" + m.fav.map(o => o.label).join("; ") + "}";
+    const omLabels = P.exp === "balls"
+      ? P.red + " bi đỏ và " + P.blue + " bi xanh"
+      : "{" + m.om.map(o => o.label).join("; ") + "}";
+    $("eventDesc").innerHTML = "Ω gồm " + omLabels + ". Biến cố <span class=\"var\">A</span>: “" +
+      m.ev.name.toLowerCase() + "” gồm " + favLabels + ".";
+    $("rOmega").textContent = m.nOmega;
+    $("rNA").textContent = m.nA;
+    $("rP").innerHTML = fracHTML(m.nA, m.nOmega) + " = " + fmt(m.prob);
+    $("rLast").textContent = !S.last ? "chưa thử"
+      : (P.exp === "dice" ? "mặt " + S.last.value : P.exp === "coin" ? "mặt " + String(S.last.value).toLowerCase() : "bi " + S.last.value)
+        + (S.lastHit ? " ✓" : "");
+    $("rTrials").textContent = S.trials;
+    $("rHits").textContent = S.hits;
+    if (S.trials > 0) {
+      const f = S.hits / S.trials;
+      $("rFreq").textContent = fmt(f);
+      $("rDev").textContent = fmt(Math.abs(f - m.prob));
+    } else {
+      $("rFreq").textContent = "–"; $("rDev").textContent = "–";
+    }
+  }
+  function refresh() { render(); updateText(); }
+
+  function fillEvents() {
+    const sel = $("eventSel");
+    sel.innerHTML = "";
+    for (const e of EXPERIMENTS[P.exp].events) {
+      const opt = document.createElement("option");
+      opt.value = e.id; opt.textContent = e.name;
+      sel.appendChild(opt);
+    }
+    P.eventId = EXPERIMENTS[P.exp].events[0].id;
+    sel.value = P.eventId;
+  }
+
+  // ---------- SỰ KIỆN ----------
+  document.querySelectorAll("#expBtns button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      P.exp = btn.dataset.exp;
+      document.querySelectorAll("#expBtns button").forEach(b => b.classList.toggle("on", b === btn));
+      fillEvents(); resetTrials(); $("msg").textContent = ""; refresh();
+    });
+  });
+  $("eventSel").addEventListener("change", e => {
+    P.eventId = e.target.value; resetTrials(); $("msg").textContent = ""; refresh();
+  });
+  $("red").addEventListener("input", e => { P.red = +e.target.value; if (P.exp === "balls") resetTrials(); refresh(); });
+  $("blue").addEventListener("input", e => { P.blue = +e.target.value; if (P.exp === "balls") resetTrials(); refresh(); });
+  document.querySelectorAll("[data-run]").forEach(btn => {
+    btn.addEventListener("click", () => { runTrials(+btn.dataset.run); $("msg").textContent = ""; refresh(); });
+  });
+  $("btnReset").addEventListener("click", () => {
+    resetTrials(); $("msg").textContent = "Đã đặt lại số lần thử về 0."; refresh();
+  });
+  $("btnRec").addEventListener("click", () => {
+    const m = model();
+    const freq = S.trials > 0 ? S.hits / S.trials : NaN;
+    const rec = { exp: EXPERIMENTS[P.exp].name, event: m.ev.name, nOmega: m.nOmega, nA: m.nA,
+      prob: m.prob, trials: S.trials, hits: S.hits, freq };
+    records.push(rec);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + rec.exp + "</td><td>" + rec.event + "</td><td>" +
+      rec.nOmega + "</td><td>" + rec.nA + "</td><td>" + fmt(rec.prob) + "</td><td>" + rec.trials +
+      "</td><td>" + rec.hits + "</td><td>" + fmt(rec.freq) + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi dòng số liệu thứ " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có dòng số liệu nào để xuất. Hãy bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan ghi", "Thi nghiem", "Bien co A", "n(Omega)", "n(A)", "P(A)", "So lan thu", "So lan A xuat hien", "Tan suat"]];
+    records.forEach((r, i) => rows.push([i + 1, r.exp, r.event, r.nOmega, r.nA,
+      fmt(r.prob), r.trials, r.hits, fmt(r.freq)]));
+    const csv = "﻿" + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(";")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "xac-suat-co-dien-toan-10.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    $("msg").textContent = "Đã xuất bảng số liệu ra file CSV.";
+  });
+
+  new ResizeObserver(resize).observe($("stage"));
+  fillEvents(); refresh(); resize();
+})();
+</script>
+</body>
+</html>

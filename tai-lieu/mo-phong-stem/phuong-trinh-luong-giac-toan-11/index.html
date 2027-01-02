@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phương trình lượng giác cơ bản – Mô phỏng Toán 11</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(82vh,700px);min-height:520px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.seg{background:#e7ecf6;color:var(--ink);padding:7px 10px;font-size:.92rem}
+button.seg.on{background:var(--accent);color:#fff}
+button.spec{background:#fff7ed;color:var(--gold);border:1px solid #fed7aa;padding:5px 9px;font-size:.9rem}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+.readout .wide{grid-column:1/-1}
+h2{font-size:1rem;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.94rem}
+.formula{text-align:center;font-size:1.02rem;padding:8px 4px;font-family:"Times New Roman",serif;line-height:1.9}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.12}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em}
+.frac>span:last-child{padding:0 .3em}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:86vh;min-height:640px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Phương trình lượng giác cơ bản</h1>
+  <span class="tag">Toán 11 · Bài 4. Phương trình lượng giác cơ bản · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Đường tròn lượng giác và đồ thị hàm số trên đoạn từ trừ hai pi đến hai pi, nghiệm của phương trình được đánh dấu đồng thời trên cả hai hình. Kéo trên hình để thay đổi m."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán</h2>
+      <div class="problem">
+        Giải phương trình lượng giác cơ bản với tham số <span class="var">m</span> thay đổi.
+        Nghiệm hiện đồng thời trên <b>đường tròn lượng giác</b> (điểm nghiệm và đường thẳng cắt đường tròn)
+        và trên <b>đồ thị hàm số</b> trên đoạn [−2π; 2π] (giao điểm với đường ngang
+        <span class="var">y</span> = <span class="var">m</span>). Kéo trực tiếp trên hình hoặc kéo thanh trượt để đổi <span class="var">m</span>.
+      </div>
+      <div class="formula" id="formula" aria-live="polite"></div>
+      <p class="note" id="formulaNote"></p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="btns" id="eqBtns" role="group" aria-label="Chọn phương trình">
+        <button class="seg on" data-eq="sin">sin <span class="var">x</span> = <span class="var">m</span></button>
+        <button class="seg" data-eq="cos">cos <span class="var">x</span> = <span class="var">m</span></button>
+        <button class="seg" data-eq="tan">tan <span class="var">x</span> = <span class="var">m</span></button>
+      </div>
+      <div class="ctrl" style="margin-top:12px"><label for="m">Giá trị <span class="var">m</span></label><output id="mv"></output>
+        <input type="range" id="m" min="-1.5" max="1.5" step="0.01" value="0.5"></div>
+      <p class="note">Giá trị đặc biệt (bấm để đặt đúng giá trị):</p>
+      <div class="btns" id="specBtns"></div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Số đo</h2>
+      <div class="readout">
+        <div><small>Phương trình</small><b id="rEq">–</b></div>
+        <div><small><span class="var">m</span></small><b id="rM">–</b></div>
+        <div><small>Góc cơ sở α</small><b id="rAlpha">–</b></div>
+        <div><small>Trạng thái</small><b id="rState">–</b></div>
+        <div class="hot wide"><small>Nghiệm trên đoạn [−2π; 2π]</small><b id="rSols">–</b></div>
+      </div>
+      <p class="note" style="margin-top:8px">Các điểm vàng trên đồ thị chiếu xuống trục hoành cho đúng các nghiệm liệt kê ở trên;
+        cộng thêm bội nguyên của chu kì sẽ được mọi nghiệm còn lại.</p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh giải được các phương trình sin <span class="var">x</span> = <span class="var">m</span>, cos <span class="var">x</span> = <span class="var">m</span>, tan <span class="var">x</span> = <span class="var">m</span>, viết đúng công thức nghiệm tổng quát, nhận biết trường hợp vô nghiệm khi |<span class="var">m</span>| &gt; 1 đối với sin và cos, và liên hệ nghiệm với điểm trên đường tròn lượng giác cùng giao điểm trên đồ thị.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Chọn phương trình, kéo <span class="var">m</span> chậm từ −1 tới 1 và quan sát hai điểm nghiệm di chuyển trên đường tròn. 2) Kéo <span class="var">m</span> vượt quá 1 với sin hoặc cos để thấy đường thẳng không còn cắt đường tròn. 3) Bấm các giá trị đặc biệt để đọc công thức nghiệm dạng phân số của π. 4) Ghi số liệu vài trường hợp rồi xuất CSV để đối chiếu bài làm.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Góc <span class="var">x</span> đo bằng radian, <span class="var">k</span> là số nguyên. Đồ thị chỉ vẽ trên đoạn [−2π; 2π] nên số nghiệm nhìn thấy là hữu hạn; nghiệm tổng quát thu được bằng cách cộng bội nguyên của 2π (sin, cos) hoặc của π (tan). Với tan, đồ thị bị cắt tại các tiệm cận đứng <span class="var">x</span> = <span class="frac"><span>π</span><span>2</span></span> + <span class="var">k</span>π, nơi hàm số không xác định.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Phương trình sin <span class="var">x</span> bằng một phần hai có mấy nghiệm trên đoạn [−2π; 2π]?</summary>
+      <p>Gợi ý: bấm giá trị đặc biệt tương ứng và đếm điểm vàng trên đồ thị. Hai họ nghiệm, mỗi họ đóng góp hai nghiệm trong đoạn dài hai chu kì, tổng cộng bốn nghiệm.</p></details>
+    <details><summary>2. Vì sao sin <span class="var">x</span> = 1,2 vô nghiệm nhưng tan <span class="var">x</span> = 1,2 có nghiệm?</summary>
+      <p>Gợi ý: kéo <span class="var">m</span> tới 1,2 ở cả hai phương trình. Đường ngang nằm ngoài dải giá trị của sin nên không cắt đồ thị, còn đồ thị tan nhận mọi giá trị thực trên mỗi nhánh.</p></details>
+    <details><summary>3. Khi <span class="var">m</span> tiến tới 1, hai điểm nghiệm của sin <span class="var">x</span> = <span class="var">m</span> di chuyển thế nào?</summary>
+      <p>Gợi ý: kéo <span class="var">m</span> từ 0 lên 1. Hai điểm tiến lại gần nhau và trùng nhau tại điểm cao nhất của đường tròn khi <span class="var">m</span> = 1, nên hai họ nghiệm gộp thành một.</p></details>
+    <details><summary>4. Vì sao nghiệm của tan chỉ cần cộng <span class="var">k</span>π mà không cần cộng <span class="var">k</span>2π?</summary>
+      <p>Gợi ý: trên đường tròn, đường thẳng qua gốc tọa độ cắt đường tròn tại hai điểm đối xứng qua tâm, ứng với hai góc hơn kém nhau π; cả hai cùng cho một giá trị tan vì hàm tan có chu kì π.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần ghi</th><th>Phương trình</th><th><span class="var">m</span></th><th>α (rad)</th><th>α (độ)</th><th>Số nghiệm trên [−2π; 2π]</th><th>Nghiệm tổng quát</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trường hợp hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const PI = Math.PI, TAU = 2 * Math.PI;
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  const SQ3 = Math.sqrt(3), SQ2 = Math.sqrt(2);
+  const frac = (a, b) => '<span class="frac"><span>' + a + '</span><span>' + b + '</span></span>';
+  const CONFIG = {
+    sin: { range: 1.5, yRange: 1.6, fn: Math.sin,
+      specials: [[-1, "−1"], [-SQ3 / 2, "−" + frac("√3", "2")], [-SQ2 / 2, "−" + frac("√2", "2")],
+        [-0.5, "−" + frac("1", "2")], [0, "0"], [0.5, frac("1", "2")],
+        [SQ2 / 2, frac("√2", "2")], [SQ3 / 2, frac("√3", "2")], [1, "1"]] },
+    cos: { range: 1.5, yRange: 1.6, fn: Math.cos,
+      specials: [[-1, "−1"], [-SQ3 / 2, "−" + frac("√3", "2")], [-SQ2 / 2, "−" + frac("√2", "2")],
+        [-0.5, "−" + frac("1", "2")], [0, "0"], [0.5, frac("1", "2")],
+        [SQ2 / 2, frac("√2", "2")], [SQ3 / 2, frac("√3", "2")], [1, "1"]] },
+    tan: { range: 3, yRange: 3.6, fn: Math.tan,
+      specials: [[-SQ3, "−√3"], [-1, "−1"], [-1 / SQ3, "−" + frac("1", "√3")], [0, "0"],
+        [1 / SQ3, frac("1", "√3")], [1, "1"], [SQ3, "√3"]] }
+  };
+  const P = { eq: "sin", m: 0.5 };
+  const records = [];
+
+  // Góc cơ sở α: sin/cos chỉ có nghiệm khi |m| ≤ 1
+  function solve() {
+    const { eq, m } = P;
+    if ((eq === "sin" || eq === "cos") && Math.abs(m) > 1 + 1e-12)
+      return { exists: false, alpha: NaN, bases: [], period: TAU, circle: [], sols: [] };
+    const alpha = eq === "sin" ? Math.asin(Math.max(-1, Math.min(1, m)))
+      : eq === "cos" ? Math.acos(Math.max(-1, Math.min(1, m)))
+      : Math.atan(m);
+    const bases = eq === "sin" ? [alpha, PI - alpha]
+      : eq === "cos" ? [alpha, -alpha]
+      : [alpha];
+    const period = eq === "tan" ? PI : TAU;
+    // điểm nghiệm trên đường tròn (khử trùng theo modulo 2π)
+    const circle = [];
+    const seeds = eq === "tan" ? [alpha, alpha + PI] : bases;
+    for (const a of seeds) {
+      const norm = ((a % TAU) + TAU) % TAU;
+      if (!circle.some(b => Math.abs(((b - norm + PI) % TAU + TAU) % TAU - PI) < 1e-9)) circle.push(a);
+    }
+    // nghiệm trên đoạn [−2π; 2π]
+    const sols = [];
+    for (const b of bases)
+      for (let k = -4; k <= 4; k++) {
+        const x = b + k * period;
+        if (x >= -TAU - 1e-9 && x <= TAU + 1e-9 && !sols.some(s => Math.abs(s - x) < 1e-9)) sols.push(x);
+      }
+    sols.sort((a, b) => a - b);
+    return { exists: true, alpha, bases, period, circle, sols };
+  }
+
+  // Viết góc dạng phân số của π bằng HTML, trả null nếu không phải góc đặc biệt
+  function piFracHTML(angle) {
+    const r = angle / PI;
+    for (let q = 1; q <= 6; q++) {
+      const p = Math.round(r * q);
+      if (Math.abs(r - p / q) < 2e-4) {
+        if (p === 0) return "0";
+        const g = gcd(Math.abs(p), q), pp = Math.abs(p) / g, qq = q / g;
+        const num = pp === 1 ? "π" : pp + "π";
+        return (p < 0 ? "−" : "") + (qq === 1 ? num : frac(num, String(qq)));
+      }
+    }
+    return null;
+  }
+  function piFracText(angle) {
+    const r = angle / PI;
+    for (let q = 1; q <= 6; q++) {
+      const p = Math.round(r * q);
+      if (Math.abs(r - p / q) < 2e-4) {
+        if (p === 0) return "0";
+        const g = gcd(Math.abs(p), q), pp = Math.abs(p) / g, qq = q / g;
+        const num = pp === 1 ? "π" : pp + "π";
+        return (p < 0 ? "−" : "") + (qq === 1 ? num : num + "/" + qq);
+      }
+    }
+    return fmt(angle, 3);
+  }
+  const X = '<span class="var">x</span>', K = '<span class="var">k</span>';
+  function formulaHTML(s) {
+    const { eq, m } = P;
+    if (!s.exists)
+      return "Phương trình <b>vô nghiệm</b> vì |<span class=\"var\">m</span>| = " + fmt(Math.abs(m)) + " &gt; 1";
+    const aHTML = piFracHTML(s.alpha);
+    const aName = eq === "sin" ? "arcsin <span class=\"var\">m</span>"
+      : eq === "cos" ? "arccos <span class=\"var\">m</span>" : "arctan <span class=\"var\">m</span>";
+    const a = aHTML !== null ? aHTML : "α";
+    const head = aHTML !== null ? "" : "Đặt α = " + aName + " ≈ " + fmt(s.alpha, 3) + " rad. ";
+    const near = v => Math.abs(m - v) < 1e-9;
+    if (eq === "sin") {
+      if (near(1)) return X + " = " + frac("π", "2") + " + " + K + "2π &nbsp;(" + K + " ∈ ℤ)";
+      if (near(-1)) return X + " = −" + frac("π", "2") + " + " + K + "2π &nbsp;(" + K + " ∈ ℤ)";
+      if (near(0)) return X + " = " + K + "π &nbsp;(" + K + " ∈ ℤ)";
+      const b = aHTML !== null ? piFracHTML(PI - s.alpha) : "π − α";
+      return head + X + " = " + a + " + " + K + "2π &nbsp;hoặc&nbsp; " + X + " = " + b + " + " + K + "2π &nbsp;(" + K + " ∈ ℤ)";
+    }
+    if (eq === "cos") {
+      if (near(1)) return X + " = " + K + "2π &nbsp;(" + K + " ∈ ℤ)";
+      if (near(-1)) return X + " = π + " + K + "2π &nbsp;(" + K + " ∈ ℤ)";
+      if (near(0)) return X + " = " + frac("π", "2") + " + " + K + "π &nbsp;(" + K + " ∈ ℤ)";
+      return head + X + " = ±" + a + " + " + K + "2π &nbsp;(" + K + " ∈ ℤ)";
+    }
+    if (near(0)) return X + " = " + K + "π &nbsp;(" + K + " ∈ ℤ)";
+    return head + X + " = " + a + " + " + K + "π &nbsp;(" + K + " ∈ ℤ)";
+  }
+  function formulaText(s) {
+    const { eq, m } = P;
+    if (!s.exists) return "vô nghiệm";
+    const a = piFracText(s.alpha), near = v => Math.abs(m - v) < 1e-9;
+    if (eq === "sin") {
+      if (near(1)) return "x = π/2 + k2π";
+      if (near(-1)) return "x = −π/2 + k2π";
+      if (near(0)) return "x = kπ";
+      return "x = " + a + " + k2π hoặc x = " + piFracText(PI - s.alpha) + " + k2π";
+    }
+    if (eq === "cos") {
+      if (near(1)) return "x = k2π";
+      if (near(-1)) return "x = π + k2π";
+      if (near(0)) return "x = π/2 + kπ";
+      return "x = ±" + a + " + k2π";
+    }
+    if (near(0)) return "x = kπ";
+    return "x = " + a + " + kπ";
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, geom = null;
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); render();
+  }
+  function render() {
+    if (!W || !H) return;
+    const s = solve(), cfg = CONFIG[P.eq];
+    ctx.clearRect(0, 0, W, H);
+    ctx.textBaseline = "middle";
+
+    // bố cục: rộng thì hai hình cạnh nhau, hẹp thì xếp dọc
+    const wide = W >= 680;
+    const cBox = wide ? { x: 8, y: 8, w: W * 0.40, h: H - 16 }
+                      : { x: 8, y: 8, w: W - 16, h: H * 0.46 };
+    const gBox = wide ? { x: W * 0.42, y: 8, w: W * 0.58 - 8, h: H - 16 }
+                      : { x: 8, y: H * 0.48, w: W - 16, h: H * 0.52 - 8 };
+
+    // ----- Đường tròn lượng giác -----
+    const cx = cBox.x + cBox.w / 2, cy = cBox.y + cBox.h / 2 + 14;
+    const R = Math.min(cBox.w, cBox.h - 44) / 2 - 26;
+    geom = { cx, cy, R, cBox, gBox };
+    ctx.fillStyle = "#1d2433"; ctx.font = "700 15px 'Segoe UI',sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("Đường tròn lượng giác", cx, cBox.y + 16);
+    // trục
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(cx - R - 18, cy); ctx.lineTo(cx + R + 18, cy);
+    ctx.moveTo(cx, cy - R - 18); ctx.lineTo(cx, cy + R + 18); ctx.stroke();
+    ctx.fillStyle = "#5b6478"; ctx.font = "italic 14px 'Times New Roman',serif";
+    ctx.fillText("x", cx + R + 14, cy - 12); ctx.fillText("y", cx + 12, cy - R - 12);
+    ctx.font = "12px 'Segoe UI',sans-serif";
+    ctx.fillText("1", cx + R, cy + 14); ctx.fillText("−1", cx - R, cy + 14);
+    ctx.fillText("1", cx - 13, cy - R); ctx.fillText("−1", cx - 15, cy + R);
+    ctx.fillText("O", cx - 11, cy + 13);
+    // đường tròn đơn vị
+    ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+
+    // đường thẳng cắt đường tròn theo từng phương trình
+    ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 2; ctx.setLineDash([7, 5]);
+    ctx.beginPath();
+    if (P.eq === "sin") { const y = cy - P.m * R; ctx.moveTo(cx - R - 18, y); ctx.lineTo(cx + R + 18, y); }
+    else if (P.eq === "cos") { const x = cx + P.m * R; ctx.moveTo(x, cy - R - 18); ctx.lineTo(x, cy + R + 18); }
+    else {
+      const a = Math.atan(P.m), L = R + 26;
+      ctx.moveTo(cx - L * Math.cos(a), cy + L * Math.sin(a));
+      ctx.lineTo(cx + L * Math.cos(a), cy - L * Math.sin(a));
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#e11d48"; ctx.font = "700 13px 'Segoe UI',sans-serif";
+    if (P.eq === "sin") { ctx.textAlign = "center"; ctx.fillText("y = m", cx + R * 0.58, cy - P.m * R - 12); }
+    else if (P.eq === "cos") { ctx.textAlign = "left"; ctx.fillText("x = m", cx + P.m * R + 6, cy - R - 10); }
+    else { ctx.textAlign = "left"; ctx.fillText("đường thẳng qua O, hệ số góc m", cx - R, cy + R + 30); }
+    if (P.eq === "tan") { // trục tang x = 1
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(cx + R, cy - R - 18); ctx.lineTo(cx + R, cy + R + 18); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#5b6478"; ctx.font = "12px 'Segoe UI',sans-serif"; ctx.textAlign = "left";
+      ctx.fillText("trục tang", cx + R + 4, cy + R + 14);
+      if (Math.abs(P.m) <= 1.25) {
+        ctx.fillStyle = "#e11d48";
+        ctx.beginPath(); ctx.arc(cx + R, cy - P.m * R, 4.5, 0, TAU); ctx.fill();
+      }
+    }
+    // cung góc α và điểm nghiệm
+    if (s.exists) {
+      ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.34, 0, -s.alpha, s.alpha > 0); ctx.stroke();
+      ctx.fillStyle = "#b45309"; ctx.font = "italic 700 15px 'Times New Roman',serif"; ctx.textAlign = "center";
+      const mid = s.alpha / 2;
+      if (Math.abs(s.alpha) > 0.04) ctx.fillText("α", cx + R * 0.46 * Math.cos(mid), cy - R * 0.46 * Math.sin(mid));
+      s.circle.forEach((a, i) => {
+        const px = cx + R * Math.cos(a), py = cy - R * Math.sin(a);
+        ctx.strokeStyle = "rgba(180,83,9,.45)"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.fillStyle = "#f59e0b"; ctx.strokeStyle = "#92400e"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(px, py, 7, 0, TAU); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#92400e"; ctx.font = "700 13px 'Segoe UI',sans-serif";
+        const lx = Math.max(cBox.x + 15, Math.min(cBox.x + cBox.w - 15, px + 17 * Math.cos(a)));
+        ctx.fillText("M" + (i + 1), lx, py - 17 * Math.sin(a) - (Math.abs(Math.sin(a)) < 0.2 ? 15 : 0));
+      });
+    } else {
+      ctx.fillStyle = "#e11d48"; ctx.font = "700 14px 'Segoe UI',sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("Đường thẳng không cắt đường tròn", cx, cy + R + 30);
+    }
+
+    // ----- Đồ thị trên [−2π; 2π] -----
+    const gL = gBox.x + 42, gR = gBox.x + gBox.w - 14;
+    const gT = gBox.y + 40, gB = gBox.y + gBox.h - 34;
+    const yR = cfg.yRange;
+    const GX = x => gL + (x + TAU) / (2 * TAU) * (gR - gL);
+    const GY = y => (gT + gB) / 2 - y / yR * (gB - gT) / 2;
+    geom.graph = { gL, gR, gT, gB, yR };
+    ctx.fillStyle = "#1d2433"; ctx.font = "700 15px 'Segoe UI',sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("Đồ thị y = " + P.eq + " x trên [−2π; 2π]", (gL + gR) / 2, gBox.y + 16);
+    // lưới ngang + nhãn tung độ
+    ctx.font = "12px 'Segoe UI',sans-serif"; ctx.textAlign = "right";
+    const yTicks = P.eq === "tan" ? [-3, -2, -1, 0, 1, 2, 3] : [-1, -0.5, 0, 0.5, 1];
+    for (const yv of yTicks) {
+      ctx.strokeStyle = "#eef2f7"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(gL, GY(yv)); ctx.lineTo(gR, GY(yv)); ctx.stroke();
+      ctx.fillStyle = "#5b6478";
+      ctx.fillText(fmt(yv, Number.isInteger(yv) ? 0 : 1), gL - 6, GY(yv));
+    }
+    // tiệm cận đứng của tan
+    if (P.eq === "tan") {
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.5; ctx.setLineDash([5, 5]);
+      for (const xa of [-3 * PI / 2, -PI / 2, PI / 2, 3 * PI / 2]) {
+        ctx.beginPath(); ctx.moveTo(GX(xa), gT); ctx.lineTo(GX(xa), gB); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    }
+    // trục tọa độ
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(gL, GY(0)); ctx.lineTo(gR, GY(0));
+    ctx.moveTo(GX(0), gT); ctx.lineTo(GX(0), gB); ctx.stroke();
+    ctx.fillStyle = "#5b6478"; ctx.font = "italic 14px 'Times New Roman',serif"; ctx.textAlign = "left";
+    ctx.textAlign = "right"; ctx.fillText("x", gR - 2, GY(0) + 15);
+    ctx.textAlign = "left"; ctx.fillText("y", GX(0) + 7, gT + 4);
+    ctx.font = "12.5px 'Segoe UI',sans-serif"; ctx.textAlign = "center";
+    for (const [xv, lab] of [[-TAU, "−2π"], [-PI, "−π"], [0, "0"], [PI, "π"], [TAU, "2π"]]) {
+      ctx.strokeStyle = "#94a3b8";
+      ctx.beginPath(); ctx.moveTo(GX(xv), GY(0) - 4); ctx.lineTo(GX(xv), GY(0) + 4); ctx.stroke();
+      ctx.fillText(lab, GX(xv), gB + 16);
+    }
+    for (const xv of [-3 * PI / 2, -PI / 2, PI / 2, 3 * PI / 2]) {
+      ctx.beginPath(); ctx.moveTo(GX(xv), GY(0) - 3); ctx.lineTo(GX(xv), GY(0) + 3); ctx.stroke();
+    }
+    // đường cong (ngắt tại tiệm cận / ngoài khung)
+    ctx.save();
+    ctx.beginPath(); ctx.rect(gL, gT, gR - gL, gB - gT); ctx.clip();
+    ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.6; ctx.beginPath();
+    let pen = false;
+    for (let i = 0; i <= 900; i++) {
+      const x = -TAU + (i / 900) * 2 * TAU, y = cfg.fn(x);
+      if (!Number.isFinite(y) || Math.abs(y) > yR * 1.02) { pen = false; continue; }
+      if (!pen) { ctx.moveTo(GX(x), GY(y)); pen = true; } else ctx.lineTo(GX(x), GY(y));
+    }
+    ctx.stroke();
+    // đường ngang y = m
+    if (Math.abs(P.m) <= yR) {
+      ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 2; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(gL, GY(P.m)); ctx.lineTo(gR, GY(P.m)); ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.restore();
+    ctx.fillStyle = "#e11d48"; ctx.font = "700 13px 'Segoe UI',sans-serif"; ctx.textAlign = "right";
+    if (Math.abs(P.m) <= yR) ctx.fillText("y = m = " + fmt(P.m), gR - 16, GY(P.m) - 12);
+    // giao điểm = nghiệm trên đoạn
+    if (s.exists) {
+      for (const x of s.sols) {
+        ctx.strokeStyle = "rgba(180,83,9,.4)"; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(GX(x), GY(P.m)); ctx.lineTo(GX(x), GY(0)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = "#f59e0b"; ctx.strokeStyle = "#92400e"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(GX(x), GY(P.m), 6, 0, TAU); ctx.fill(); ctx.stroke();
+      }
+    } else {
+      ctx.fillStyle = "#e11d48"; ctx.font = "700 14px 'Segoe UI',sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("Đường ngang không cắt đồ thị: vô nghiệm", (gL + gR) / 2, gB - 14);
+    }
+  }
+
+  // ---------- CẬP NHẬT CHỮ / SỐ ĐO ----------
+  function updateText() {
+    const s = solve();
+    $("mv").textContent = fmt(P.m);
+    $("formula").innerHTML = formulaHTML(s);
+    $("formulaNote").textContent = !s.exists
+      ? "Tập giá trị của hàm " + P.eq + " là đoạn [−1; 1], nên khi |m| > 1 phương trình không có nghiệm nào."
+      : P.eq === "tan"
+        ? "Hàm tan có chu kì π và nhận mọi giá trị thực, nên phương trình luôn có nghiệm với mọi m."
+        : "Hai điểm nghiệm trên đường tròn cho hai họ nghiệm; khi m = ±1 hai điểm trùng nhau nên chỉ còn một họ.";
+    $("rEq").innerHTML = P.eq + " <span class=\"var\">x</span> = " + fmt(P.m);
+    $("rM").textContent = fmt(P.m);
+    $("rAlpha").textContent = s.exists
+      ? fmt(s.alpha, 3) + " rad (" + fmt(s.alpha * 180 / PI, 1) + "°)" : "–";
+    $("rState").textContent = s.exists ? "Có nghiệm" : "Vô nghiệm";
+    $("rSols").innerHTML = !s.exists ? "không có nghiệm"
+      : s.sols.length + " nghiệm: " + s.sols.map(x => {
+          const h = piFracHTML(x);
+          return h !== null ? h : fmt(x, 3);
+        }).join(" &nbsp;;&nbsp; ");
+  }
+  function refresh() { render(); updateText(); }
+  function setM(m) {
+    const lim = CONFIG[P.eq].range;
+    P.m = Math.max(-lim, Math.min(lim, m));
+    $("m").value = P.m;
+    refresh();
+  }
+  function fillSpecials() {
+    const box = $("specBtns");
+    box.innerHTML = "";
+    for (const [v, lab] of CONFIG[P.eq].specials) {
+      const b = document.createElement("button");
+      b.className = "spec"; b.innerHTML = lab;
+      b.setAttribute("aria-label", "Đặt m bằng giá trị đặc biệt");
+      b.addEventListener("click", () => { setM(v); $("msg").textContent = ""; });
+      box.appendChild(b);
+    }
+  }
+
+  // ---------- SỰ KIỆN ----------
+  document.querySelectorAll("#eqBtns button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      P.eq = btn.dataset.eq;
+      document.querySelectorAll("#eqBtns button").forEach(b => b.classList.toggle("on", b === btn));
+      const lim = CONFIG[P.eq].range, slider = $("m");
+      slider.min = -lim; slider.max = lim;
+      fillSpecials(); setM(P.m); $("msg").textContent = "";
+    });
+  });
+  $("m").addEventListener("input", e => { P.m = +e.target.value; refresh(); });
+
+  // Kéo trực tiếp trên hình: trong khung đường tròn đổi m theo tọa độ điểm kéo,
+  // trong khung đồ thị đổi m theo chiều cao đường ngang.
+  let dragging = false;
+  function dragTo(e) {
+    if (!geom) return;
+    const rect = cv.getBoundingClientRect();
+    const px = e.clientX - rect.left, py = e.clientY - rect.top;
+    const { cx, cy, R, gBox, graph } = geom;
+    let m = null;
+    if (px >= geom.cBox.x && px <= geom.cBox.x + geom.cBox.w && py <= geom.cBox.y + geom.cBox.h) {
+      const dx = (px - cx) / R, dy = (cy - py) / R;
+      if (P.eq === "sin") m = dy;
+      else if (P.eq === "cos") m = dx;
+      else if (Math.abs(dx) > 0.06) m = dy / dx;
+    } else if (graph && px >= gBox.x) {
+      const mid = (graph.gT + graph.gB) / 2;
+      m = (mid - py) / ((graph.gB - graph.gT) / 2) * graph.yR;
+    }
+    if (m !== null && Number.isFinite(m)) setM(Math.round(m * 100) / 100);
+  }
+  cv.addEventListener("pointerdown", e => { dragging = true; cv.setPointerCapture(e.pointerId); dragTo(e); });
+  cv.addEventListener("pointermove", e => { if (dragging) dragTo(e); });
+  cv.addEventListener("pointerup", () => { dragging = false; });
+  cv.addEventListener("pointercancel", () => { dragging = false; });
+
+  $("btnReset").addEventListener("click", () => {
+    P.eq = "sin";
+    document.querySelectorAll("#eqBtns button").forEach(b => b.classList.toggle("on", b.dataset.eq === "sin"));
+    const slider = $("m"); slider.min = -1.5; slider.max = 1.5;
+    records.length = 0; $("tbRec").innerHTML = "";
+    fillSpecials(); setM(0.5);
+    $("msg").textContent = "Đã đặt lại về phương trình sin x với m = 0,50 và xóa bảng số liệu.";
+  });
+  $("btnRec").addEventListener("click", () => {
+    const s = solve();
+    const rec = { eq: P.eq + " x = " + fmt(P.m), m: P.m,
+      alpha: s.exists ? s.alpha : NaN, count: s.sols.length, formula: formulaText(s) };
+    records.push(rec);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + rec.eq + "</td><td>" + fmt(rec.m) + "</td><td>" +
+      fmt(rec.alpha, 3) + "</td><td>" + (Number.isFinite(rec.alpha) ? fmt(rec.alpha * 180 / PI, 1) : "–") +
+      "</td><td>" + rec.count + "</td><td>" + rec.formula + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi dòng số liệu thứ " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có dòng số liệu nào để xuất. Hãy bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan ghi", "Phuong trinh", "m", "alpha (rad)", "alpha (do)", "So nghiem tren [-2pi; 2pi]", "Nghiem tong quat"]];
+    records.forEach((r, i) => rows.push([i + 1, r.eq, fmt(r.m), fmt(r.alpha, 3),
+      Number.isFinite(r.alpha) ? fmt(r.alpha * 180 / PI, 1) : "–", r.count, r.formula]));
+    const csv = "﻿" + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(";")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "phuong-trinh-luong-giac-toan-11.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    $("msg").textContent = "Đã xuất bảng số liệu ra file CSV.";
+  });
+
+  new ResizeObserver(resize).observe($("stage"));
+  fillSpecials(); refresh(); resize();
+})();
+</script>
+</body>
+</html>

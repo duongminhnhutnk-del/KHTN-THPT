@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vị trí tương đối giữa hai đường thẳng – Mô phỏng Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--ok:#059669;--line:#dde3ee;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:8px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 13px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.preset{background:#eef2ff;color:var(--accent);border:1px solid #c7d2fe}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px;min-width:0}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.readout .hot{background:#fef3c7}
+.readout .wide{grid-column:1/-1}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.eq{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;font-size:.95rem;overflow-x:auto;white-space:nowrap}
+.eq small{display:block;color:var(--muted);font-size:.78rem;margin-bottom:3px;white-space:normal}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span{padding:0 5px;line-height:1.25}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Vị trí tương đối giữa hai đường thẳng</h1>
+  <span class="tag">Toán 10 · Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Mặt phẳng toạ độ với hai đường thẳng d1 và d2 kéo được, điểm M, hình chiếu vuông góc H và giao điểm của hai đường thẳng."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán</h2>
+      <div class="problem">
+        Cho hai đường thẳng <span class="var">d</span><sub>1</sub> qua điểm <span class="var">P</span> và
+        <span class="var">d</span><sub>2</sub> qua điểm <span class="var">Q</span>, cùng một điểm <span class="var">M</span>.
+        Hãy xét vị trí tương đối của hai đường thẳng, góc giữa chúng và các khoảng cách
+        từ <span class="var">M</span> tới mỗi đường thẳng.
+      </div>
+      <p class="note" style="margin-top:8px">Kéo <b style="color:var(--accent)">điểm P xanh</b> trên <span class="var">d</span><sub>1</sub>, <b style="color:var(--accent2)">điểm Q đỏ</b> trên <span class="var">d</span><sub>2</sub> và <b style="color:var(--ok)">điểm M xanh lá</b>; dùng thanh trượt để quay từng đường thẳng quanh điểm của nó.</p>
+      <div class="btns" role="group" aria-label="Trường hợp mẫu">
+        <button class="preset" id="preCat">Cắt nhau</button>
+        <button class="preset" id="preSong">Song song</button>
+        <button class="preset" id="preVuong">Vuông góc</button>
+        <button class="preset" id="preTrung">Trùng nhau</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="sT1">Góc của <span class="var">d</span><sub>1</sub> với trục <span class="var">Ox</span></label><output id="sT1v"></output>
+        <input type="range" id="sT1" min="0" max="175" step="5" value="30"></div>
+      <div class="ctrl"><label for="sT2">Góc của <span class="var">d</span><sub>2</sub> với trục <span class="var">Ox</span></label><output id="sT2v"></output>
+        <input type="range" id="sT2" min="0" max="175" step="5" value="80"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkFoot" checked> Hiện hình chiếu <span class="var">H</span> của <span class="var">M</span> trên <span class="var">d</span><sub>1</sub></label>
+        <label><input type="checkbox" id="chkAngle" checked> Hiện cung góc giữa hai đường thẳng</label>
+        <label><input type="checkbox" id="chkGrid" checked> Hiện lưới toạ độ</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnClear" class="secondary">Xoá bảng</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Số đo</h2>
+      <div class="readout">
+        <div class="hot wide"><small>Vị trí tương đối của <span class="var">d</span><sub>1</sub> và <span class="var">d</span><sub>2</sub></small><b id="rRel">–</b></div>
+        <div><small>Giao điểm <span class="var">I</span></small><b id="rI">–</b></div>
+        <div class="hot"><small>Góc giữa hai đường thẳng</small><b id="rAngle">–</b></div>
+        <div><small>Khoảng cách từ <span class="var">M</span> tới <span class="var">d</span><sub>1</sub></small><b id="rD1">–</b></div>
+        <div><small>Khoảng cách từ <span class="var">M</span> tới <span class="var">d</span><sub>2</sub></small><b id="rD2">–</b></div>
+        <div class="wide"><small>Khoảng cách giữa hai đường thẳng song song</small><b id="rDpar">–</b></div>
+        <div><small>Điểm <span class="var">P</span> trên <span class="var">d</span><sub>1</sub></small><b id="rP">–</b></div>
+        <div><small>Điểm <span class="var">Q</span> trên <span class="var">d</span><sub>2</sub></small><b id="rQ">–</b></div>
+        <div><small>Điểm <span class="var">M</span></small><b id="rM">–</b></div>
+        <div><small>Hình chiếu <span class="var">H</span> trên <span class="var">d</span><sub>1</sub></small><b id="rH">–</b></div>
+      </div>
+      <p class="note" style="margin-top:8px">Góc giữa hai đường thẳng luôn lấy góc nhọn (hoặc vuông), từ 0° tới 90°. Khoảng cách từ một điểm tới một đường thẳng là độ dài đoạn vuông góc kẻ từ điểm đó tới đường thẳng.</p>
+    </div>
+
+    <div class="card">
+      <h2>Phương trình tổng quát</h2>
+      <div class="eq"><small>Đường thẳng <span class="var">d</span><sub>1</sub> (hệ số làm tròn tới hai chữ số thập phân)</small><span id="eq1">–</span></div>
+      <div class="eq"><small>Đường thẳng <span class="var">d</span><sub>2</sub> (hệ số làm tròn tới hai chữ số thập phân)</small><span id="eq2">–</span></div>
+      <p class="note">Hai đường thẳng song song hoặc trùng nhau khi các vectơ pháp tuyến tỉ lệ với nhau; chúng vuông góc khi tích vô hướng của hai vectơ pháp tuyến bằng 0.</p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh phân biệt được ba vị trí tương đối của hai đường thẳng (cắt nhau, song song, trùng nhau), tính được góc giữa hai đường thẳng và khoảng cách từ một điểm tới một đường thẳng, kể cả khoảng cách giữa hai đường thẳng song song.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Bấm lần lượt bốn trường hợp mẫu và đọc kết luận vị trí tương đối. 2) Giữ nguyên <span class="var">d</span><sub>1</sub>, quay <span class="var">d</span><sub>2</sub> bằng thanh trượt cho tới khi hai góc bằng nhau, quan sát góc giữa hai đường thẳng tiến về 0°. 3) Kéo điểm <span class="var">M</span> ra xa và lại gần <span class="var">d</span><sub>1</sub>, so sánh độ dài đoạn <span class="var">MH</span> với số đo khoảng cách. 4) Ghi số liệu vài trường hợp rồi xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Góc quay chỉnh theo nấc 5° và toạ độ điểm kéo theo nấc 0,5 nên hai đường thẳng được coi là song song khi hai góc bằng nhau đúng theo nấc chỉnh. Hệ số phương trình tổng quát hiển thị làm tròn hai chữ số thập phân, nhưng mọi số đo (giao điểm, góc, khoảng cách) đều tính từ giá trị chính xác chưa làm tròn. Đường thẳng kéo dài vô hạn; giao điểm có thể nằm ngoài khung hình khi hai đường gần song song, khi đó mô phỏng vẫn báo toạ độ giao điểm ở phần số đo.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Chỉ nhìn hai góc với trục <span class="var">Ox</span>, khi nào hai đường thẳng song song hoặc trùng nhau?</summary>
+      <p>Gợi ý: bấm “Song song” rồi “Trùng nhau”. Cả hai trường hợp hai góc đều bằng nhau; điểm khác nhau là <span class="var">Q</span> có nằm trên <span class="var">d</span><sub>1</sub> hay không, tức khoảng cách từ <span class="var">Q</span> tới <span class="var">d</span><sub>1</sub> bằng 0 hay dương.</p></details>
+    <details><summary>2. Góc giữa hai đường thẳng liên hệ thế nào với hiệu hai góc quay?</summary>
+      <p>Gợi ý: ghi số liệu khi hiệu hai góc là 20°, 50°, 90°, 130°. Góc giữa hai đường thẳng bằng hiệu đó nếu hiệu không quá 90°, và bằng 180° trừ hiệu nếu hiệu lớn hơn 90°, vì luôn lấy góc nhọn.</p></details>
+    <details><summary>3. Khi <span class="var">M</span> nằm ngay trên <span class="var">d</span><sub>1</sub> thì khoảng cách và điểm <span class="var">H</span> thế nào?</summary>
+      <p>Gợi ý: kéo <span class="var">M</span> chạm vào đường màu xanh. Khoảng cách bằng 0 và hình chiếu <span class="var">H</span> trùng với chính <span class="var">M</span>. Kéo <span class="var">M</span> dọc theo một đường song song với <span class="var">d</span><sub>1</sub> thì khoảng cách không đổi.</p></details>
+    <details><summary>4. Khoảng cách giữa hai đường thẳng song song tính bằng cách nào?</summary>
+      <p>Gợi ý: bấm “Song song” rồi kéo <span class="var">Q</span> dọc theo <span class="var">d</span><sub>2</sub>: khoảng cách giữa hai đường không đổi và bằng khoảng cách từ một điểm bất kì trên đường này tới đường kia. Kéo <span class="var">Q</span> ra xa theo phương vuông góc thì khoảng cách tăng.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>Góc <span class="var">d</span><sub>1</sub></th><th>Góc <span class="var">d</span><sub>2</sub></th><th>Vị trí tương đối</th><th>Giao điểm <span class="var">I</span></th><th>Góc giữa hai đường</th><th><span class="var">d</span>(<span class="var">M</span>, <span class="var">d</span><sub>1</sub>)</th><th><span class="var">d</span>(<span class="var">M</span>, <span class="var">d</span><sub>2</sub>)</th><th>Khoảng cách hai đường song song</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trường hợp hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",").replace("-", "−") : "–";
+  const trim = x => {
+    if (!Number.isFinite(x)) return "–";
+    let s = x.toFixed(2).replace(/\.?0+$/, "");
+    if (s === "-0" || s === "") s = "0";
+    return s.replace(".", ",").replace("-", "−");
+  };
+  const V = s => '<span class="var">' + s + "</span>";
+  const DEG = Math.PI / 180;
+
+  // ---------- MÔ HÌNH ----------
+  // d1 qua P, góc t1 với Ox; d2 qua Q, góc t2 với Ox; M là điểm đo khoảng cách
+  const DEF = { P: { x: -3, y: 0 }, Q: { x: 2, y: -1 }, M: { x: 0, y: 4.5 }, t1: 30, t2: 80 };
+  const S = { P: { ...DEF.P }, Q: { ...DEF.Q }, M: { ...DEF.M }, t1: DEF.t1, t2: DEF.t2 };
+  const records = [];
+
+  function line(P, tDeg) {
+    const t = tDeg * DEG;
+    const u = { x: Math.cos(t), y: Math.sin(t) };       // vectơ chỉ phương đơn vị
+    const n = { x: -Math.sin(t), y: Math.cos(t) };      // vectơ pháp tuyến đơn vị
+    // phương trình tổng quát a x + b y + c = 0 với (a; b) = n
+    return { P, u, n, a: n.x, b: n.y, c: -(n.x * P.x + n.y * P.y) };
+  }
+  const distPt = (M, L) => Math.abs(L.a * M.x + L.b * M.y + L.c); // |n| = 1
+  function foot(M, L) {
+    const d = L.a * M.x + L.b * M.y + L.c;
+    return { x: M.x - d * L.a, y: M.y - d * L.b };
+  }
+  function model() {
+    const L1 = line(S.P, S.t1), L2 = line(S.Q, S.t2);
+    const cross = L1.u.x * L2.u.y - L1.u.y * L2.u.x;    // sin(t2 − t1)
+    const dot = Math.abs(L1.u.x * L2.u.x + L1.u.y * L2.u.y);
+    const angle = Math.acos(Math.min(1, dot)) / DEG;     // góc nhọn 0..90
+    const parallel = Math.abs(cross) < 1e-9;
+    const dQ1 = distPt(S.Q, L1);
+    let rel, I = null;
+    if (parallel) {
+      rel = dQ1 < 1e-7 ? "Trùng nhau" : "Song song (phân biệt)";
+    } else {
+      rel = Math.abs(angle - 90) < 1e-7 ? "Cắt nhau và vuông góc" : "Cắt nhau";
+      // giải L1: P + s·u1 = Q + r·u2
+      const s = ((S.Q.x - S.P.x) * L2.u.y - (S.Q.y - S.P.y) * L2.u.x) / cross;
+      I = { x: S.P.x + s * L1.u.x, y: S.P.y + s * L1.u.y };
+    }
+    return {
+      L1, L2, parallel, rel, I, angle,
+      d1: distPt(S.M, L1), d2: distPt(S.M, L2),
+      dPar: parallel ? dQ1 : NaN,
+      H: foot(S.M, L1)
+    };
+  }
+  function eqHTML(L, name) {
+    const term = (coef, v, first) => {
+      if (Math.abs(coef) < 0.005) return "";
+      const mag = Math.abs(Math.abs(coef) - 1) < 0.005 && v ? "" : trim(Math.abs(coef));
+      const body = mag + (v ? V(v) : "");
+      return first ? (coef < 0 ? "−" : "") + body : (coef < 0 ? " − " : " + ") + body;
+    };
+    let s = term(L.a, "x", true); s += term(L.b, "y", s === ""); s += term(L.c, "", s === "");
+    return name + ": " + (s || "0") + " = 0";
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+  const R = 6.1;
+  function view() {
+    const s = Math.min(W, H) / (2 * R);
+    return { s, cx: W / 2, cy: H / 2, xR: W / (2 * s), yR: H / (2 * s),
+             X: x => W / 2 + x * s, Y: y => H / 2 - y * s };
+  }
+  function arrow(x1, y1, x2, y2, color, wdt) {
+    const d = Math.hypot(x2 - x1, y2 - y1); if (d < 4) return;
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = ctx.fillStyle = color; ctx.lineWidth = wdt || 2.5;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 11 * Math.cos(a - .42), y2 - 11 * Math.sin(a - .42));
+    ctx.lineTo(x2 - 11 * Math.cos(a + .42), y2 - 11 * Math.sin(a + .42));
+    ctx.closePath(); ctx.fill();
+  }
+  function label(text, x, y, color, size) {
+    ctx.font = "italic 600 " + (size || 15) + "px 'Times New Roman', serif";
+    ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(text, Math.max(20, Math.min(W - 20, x)), Math.max(12, Math.min(H - 12, y)));
+  }
+  function drawLine(v, L, color, dashed) {
+    const T = 30;
+    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.lineCap = "round";
+    ctx.setLineDash(dashed ? [9, 6] : []);
+    ctx.beginPath();
+    ctx.moveTo(v.X(L.P.x - T * L.u.x), v.Y(L.P.y - T * L.u.y));
+    ctx.lineTo(v.X(L.P.x + T * L.u.x), v.Y(L.P.y + T * L.u.y));
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  function render() {
+    if (!W || !H) return;
+    const v = view(), m = model();
+    ctx.clearRect(0, 0, W, H);
+    if ($("chkGrid").checked) {
+      ctx.lineWidth = 1;
+      for (let i = -Math.ceil(v.xR); i <= Math.ceil(Math.max(v.xR, v.yR)); i++) {
+        ctx.strokeStyle = i === 0 ? "#cbd5e1" : "#e8edf5";
+        if (Math.abs(i) <= v.xR) { ctx.beginPath(); ctx.moveTo(v.X(i), v.Y(-v.yR)); ctx.lineTo(v.X(i), v.Y(v.yR)); ctx.stroke(); }
+        if (Math.abs(i) <= v.yR) { ctx.beginPath(); ctx.moveTo(v.X(-v.xR), v.Y(i)); ctx.lineTo(v.X(v.xR), v.Y(i)); ctx.stroke(); }
+        if (i !== 0) {
+          ctx.font = "11px 'Segoe UI', sans-serif"; ctx.fillStyle = "#94a3b8";
+          ctx.textAlign = "center"; ctx.textBaseline = "top";
+          if (Math.abs(i) <= v.xR) ctx.fillText(String(i).replace("-", "−"), v.X(i), v.Y(0) + 4);
+          ctx.textAlign = "right"; ctx.textBaseline = "middle";
+          if (Math.abs(i) <= v.yR) ctx.fillText(String(i).replace("-", "−"), v.X(0) - 5, v.Y(i));
+        }
+      }
+    }
+    arrow(v.X(-v.xR), v.Y(0), v.X(v.xR), v.Y(0), "#64748b", 1.8);
+    arrow(v.X(0), v.Y(-v.yR), v.X(0), v.Y(v.yR), "#64748b", 1.8);
+    label("x", v.X(v.xR) - 8, v.Y(0) - 14, "#475569");
+    label("y", v.X(0) + 14, v.Y(v.yR) + 10, "#475569");
+    label("O", v.X(0) - 13, v.Y(0) + 13, "#475569", 13);
+
+    const coincident = m.rel === "Trùng nhau";
+    drawLine(v, m.L1, "#1d4ed8", false);
+    drawLine(v, m.L2, "#e11d48", coincident); // trùng nhau: d2 nét đứt đè lên d1 để thấy cả hai
+    // nhãn d1, d2 ở hai đầu thuận tiện
+    const lab = (L, t, color, name) => {
+      let x = L.P.x + t * L.u.x, y = L.P.y + t * L.u.y;
+      x = Math.max(-v.xR + 0.7, Math.min(v.xR - 0.7, x)); y = Math.max(-v.yR + 0.7, Math.min(v.yR - 0.7, y));
+      label(name, v.X(x) + 14, v.Y(y) - 14, color, 16);
+    };
+    lab(m.L1, -5.5, "#1d4ed8", "d₁");
+    lab(m.L2, coincident ? 5.5 : -5.5, "#e11d48", "d₂");
+    // mũi tên hướng trên mỗi đường
+    arrow(v.X(S.P.x), v.Y(S.P.y), v.X(S.P.x + 1.5 * m.L1.u.x), v.Y(S.P.y + 1.5 * m.L1.u.y), "#1d4ed8", 3);
+    arrow(v.X(S.Q.x), v.Y(S.Q.y), v.X(S.Q.x + 1.5 * m.L2.u.x), v.Y(S.Q.y + 1.5 * m.L2.u.y), "#e11d48", 3);
+
+    // cung góc tại giao điểm (nếu trong khung)
+    if ($("chkAngle").checked && m.I && Math.abs(m.I.x) < 6.2 && Math.abs(m.I.y) < 6.2 && m.angle > 0.5) {
+      const a1 = Math.atan2(-m.L1.u.y, m.L1.u.x);
+      let a2 = Math.atan2(-m.L2.u.y, m.L2.u.x);
+      // chọn chiều của d2 sao cho cung là góc nhọn
+      const norm = a => Math.atan2(Math.sin(a), Math.cos(a));
+      if (Math.abs(norm(a2 - a1)) > Math.PI / 2) a2 += Math.PI;
+      const d = norm(a2 - a1);
+      ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(v.X(m.I.x), v.Y(m.I.y), 0.95 * v.s, a1, a1 + d, d < 0); ctx.stroke();
+      const mid = a1 + d / 2;
+      label(fmt(m.angle, 0) + "°", v.X(m.I.x) + 1.45 * v.s * Math.cos(mid), v.Y(m.I.y) + 1.45 * v.s * Math.sin(mid), "#b45309", 14);
+    }
+    // đoạn vuông góc M-H
+    if ($("chkFoot").checked) {
+      ctx.setLineDash([6, 5]); ctx.strokeStyle = "#059669"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(v.X(S.M.x), v.Y(S.M.y)); ctx.lineTo(v.X(m.H.x), v.Y(m.H.y)); ctx.stroke();
+      ctx.setLineDash([]);
+      // dấu góc vuông tại H
+      const e1 = m.L1.u, e2 = { x: (S.M.x - m.H.x), y: (S.M.y - m.H.y) };
+      const len = Math.hypot(e2.x, e2.y);
+      if (len > 0.25) {
+        const w = { x: e2.x / len, y: e2.y / len }, q = 0.32;
+        ctx.strokeStyle = "#059669"; ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(v.X(m.H.x + q * e1.x), v.Y(m.H.y + q * e1.y));
+        ctx.lineTo(v.X(m.H.x + q * e1.x + q * w.x), v.Y(m.H.y + q * e1.y + q * w.y));
+        ctx.lineTo(v.X(m.H.x + q * w.x), v.Y(m.H.y + q * w.y));
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#059669"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(v.X(m.H.x), v.Y(m.H.y), 6, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      label("H", v.X(m.H.x) + 14, v.Y(m.H.y) + 14, "#059669", 14);
+    }
+    // giao điểm I
+    if (m.I && Math.abs(m.I.x) < v.xR && Math.abs(m.I.y) < v.yR) {
+      ctx.fillStyle = "#b45309"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(v.X(m.I.x), v.Y(m.I.y), 8, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      label("I (" + fmt(m.I.x) + "; " + fmt(m.I.y) + ")", v.X(m.I.x), v.Y(m.I.y) - 20, "#b45309", 14);
+    }
+    const dot = (P, color, name) => {
+      ctx.fillStyle = color; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(v.X(P.x), v.Y(P.y), 9, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      label(name + " (" + trim(P.x) + "; " + trim(P.y) + ")", v.X(P.x), v.Y(P.y) - 20, color, 14);
+    };
+    dot(S.P, "#1d4ed8", "P");
+    dot(S.Q, "#e11d48", "Q");
+    dot(S.M, "#059669", "M");
+  }
+
+  // ---------- CẬP NHẬT CHỮ ----------
+  function updateText() {
+    const m = model();
+    $("sT1v").textContent = S.t1 + "°";
+    $("sT2v").textContent = S.t2 + "°";
+    $("rRel").textContent = m.rel;
+    $("rI").textContent = m.I ? "(" + fmt(m.I.x) + "; " + fmt(m.I.y) + ")" : "Không có giao điểm duy nhất";
+    $("rAngle").textContent = fmt(m.angle, 1) + "°";
+    $("rD1").textContent = fmt(m.d1, 2);
+    $("rD2").textContent = fmt(m.d2, 2);
+    $("rDpar").textContent = m.parallel
+      ? fmt(m.dPar, 2) + (m.rel === "Trùng nhau" ? " (hai đường trùng nhau)" : "")
+      : "– (hai đường cắt nhau)";
+    $("rP").textContent = "(" + trim(S.P.x) + "; " + trim(S.P.y) + ")";
+    $("rQ").textContent = "(" + trim(S.Q.x) + "; " + trim(S.Q.y) + ")";
+    $("rM").textContent = "(" + trim(S.M.x) + "; " + trim(S.M.y) + ")";
+    $("rH").textContent = "(" + fmt(m.H.x) + "; " + fmt(m.H.y) + ")";
+    $("eq1").innerHTML = eqHTML(m.L1, V("d") + "<sub>1</sub>");
+    $("eq2").innerHTML = eqHTML(m.L2, V("d") + "<sub>2</sub>");
+  }
+  function refresh() {
+    $("sT1").value = S.t1; $("sT2").value = S.t2;
+    updateText(); render();
+  }
+
+  // ---------- SỰ KIỆN ----------
+  $("sT1").addEventListener("input", e => { S.t1 = +e.target.value; updateText(); render(); });
+  $("sT2").addEventListener("input", e => { S.t2 = +e.target.value; updateText(); render(); });
+  ["chkFoot", "chkAngle", "chkGrid"].forEach(id => $(id).addEventListener("change", render));
+
+  const preset = (P, Q, M, t1, t2) => () => {
+    S.P = { ...P }; S.Q = { ...Q }; S.M = { ...M }; S.t1 = t1; S.t2 = t2; refresh();
+  };
+  $("preCat").addEventListener("click", preset({ x: -3, y: 0 }, { x: 2, y: -1 }, { x: 0, y: 4.5 }, 30, 80));
+  $("preSong").addEventListener("click", preset({ x: -3, y: 1 }, { x: 1, y: -2 }, { x: 0, y: 4.5 }, 30, 30));
+  $("preVuong").addEventListener("click", preset({ x: -3, y: 0 }, { x: 1, y: -2 }, { x: 0, y: 4.5 }, 30, 120));
+  // Q nằm đúng trên d1 qua P góc 30°: Q = P + 4·(cos30°; sin30°)
+  $("preTrung").addEventListener("click", preset(
+    { x: -2.5, y: -1 },
+    { x: -2.5 + 4 * Math.cos(30 * DEG), y: -1 + 4 * Math.sin(30 * DEG) },
+    { x: 0, y: 4.5 }, 30, 30));
+  $("btnReset").addEventListener("click", preset(DEF.P, DEF.Q, DEF.M, DEF.t1, DEF.t2));
+
+  // kéo điểm P, Q, M
+  let drag = null;
+  const pos = e => { const r = cv.getBoundingClientRect(); return { px: e.clientX - r.left, py: e.clientY - r.top }; };
+  cv.addEventListener("pointerdown", e => {
+    const v = view(), { px, py } = pos(e);
+    const cand = [["P", S.P], ["Q", S.Q], ["M", S.M]]
+      .map(([k, P]) => [k, Math.hypot(px - v.X(P.x), py - v.Y(P.y))])
+      .sort((a, b) => a[1] - b[1]);
+    if (cand[0][1] <= 26) {
+      drag = cand[0][0];
+      cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing";
+    }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const v = view(), { px, py } = pos(e);
+    const snap = t => Math.max(-6, Math.min(6, Math.round(t * 2) / 2));
+    S[drag].x = snap((px - v.cx) / v.s);
+    S[drag].y = snap((v.cy - py) / v.s);
+    updateText(); render();
+  });
+  const endDrag = () => { drag = null; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", endDrag);
+  cv.addEventListener("pointercancel", endDrag);
+
+  // bảng số liệu + CSV
+  $("btnRec").addEventListener("click", () => {
+    const m = model();
+    const row = {
+      t1: S.t1 + "°", t2: S.t2 + "°", rel: m.rel,
+      I: m.I ? "(" + fmt(m.I.x) + "; " + fmt(m.I.y) + ")" : "–",
+      angle: fmt(m.angle, 1) + "°",
+      d1: fmt(m.d1, 2), d2: fmt(m.d2, 2),
+      dPar: m.parallel ? fmt(m.dPar, 2) : "–"
+    };
+    records.push(row);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + row.t1 + "</td><td>" + row.t2 + "</td><td>" + row.rel +
+      "</td><td>" + row.I + "</td><td>" + row.angle + "</td><td>" + row.d1 + "</td><td>" + row.d2 + "</td><td>" + row.dPar + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi trường hợp " + records.length + " vào bảng số liệu.";
+  });
+  $("btnClear").addEventListener("click", () => {
+    records.length = 0; $("tbRec").innerHTML = "";
+    $("msg").textContent = "Đã xoá bảng số liệu.";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Bảng đang trống: hãy bấm “Ghi số liệu” trước khi xuất CSV."; return; }
+    const lines = ["Lần;Góc d1 (độ);Góc d2 (độ);Vị trí tương đối;Giao điểm I;Góc giữa hai đường (độ);d(M, d1);d(M, d2);Khoảng cách hai đường song song"];
+    records.forEach((r, i) => lines.push([i + 1, r.t1.replace("°", ""), r.t2.replace("°", ""), r.rel, r.I, r.angle.replace("°", ""), r.d1, r.d2, r.dPar].join(";")));
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "so-lieu-vi-tri-hai-duong-thang-toan-10.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    $("msg").textContent = "Đã xuất bảng số liệu ra tệp CSV.";
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  refresh(); resize();
+})();
+</script>
+</body>
+</html>

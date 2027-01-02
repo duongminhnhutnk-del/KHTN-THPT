@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xác suất có điều kiện – Mô phỏng Toán 12</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:460px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.preset{background:#e0eaff;color:var(--accent);padding:7px 10px;font-size:.88rem}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+.insight{margin-top:10px;border-radius:10px;padding:10px;font-weight:600;background:#fffbeb;border:1px solid #fde68a}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:5px 6px;text-align:center;font-variant-numeric:tabular-nums}
+td.tp{background:#ffe4e6;font-weight:700}
+td.fp{background:#fef3c7;font-weight:700}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.ov{text-decoration:overline}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 3px}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 5px}
+.frac .den{padding:0 5px}
+.formula{font-size:1.02rem;text-align:center;margin:8px 0;line-height:1.9}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:66vh;min-height:420px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Xác suất có điều kiện qua bài toán xét nghiệm</h1>
+  <span class="tag">Toán 12 · Bài 18. Xác suất có điều kiện · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Cây xác suất xét nghiệm bệnh và biểu đồ so sánh xác suất dương tính khi mắc bệnh với xác suất mắc bệnh khi dương tính."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán</h2>
+      <div class="problem">
+        Gọi <span class="var">A</span> là biến cố “người được xét nghiệm mắc bệnh”,
+        <span class="var">B</span> là biến cố “kết quả xét nghiệm dương tính”.
+        Xét nghiệm có độ nhạy <span class="var">P</span>(<span class="var">B</span>|<span class="var">A</span>) rất cao,
+        nhưng nếu bệnh hiếm thì một người dương tính có thật sự dễ mắc bệnh không?
+      </div>
+      <p class="formula">
+        <span class="var">P</span>(<span class="var">A</span>|<span class="var">B</span>) =
+        <span class="frac"><span class="num"><span class="var">P</span>(<span class="var">A</span> ∩ <span class="var">B</span>)</span><span class="den"><span class="var">P</span>(<span class="var">B</span>)</span></span> =
+        <span class="frac"><span class="num"><span class="var">P</span>(<span class="var">A</span>)<span class="var">P</span>(<span class="var">B</span>|<span class="var">A</span>)</span><span class="den"><span class="var">P</span>(<span class="var">A</span>)<span class="var">P</span>(<span class="var">B</span>|<span class="var">A</span>) + <span class="var">P</span>(<span class="var ov">A</span>)<span class="var">P</span>(<span class="var">B</span>|<span class="var ov">A</span>)</span></span>
+      </p>
+      <p class="note">Lưu ý: <span class="var">P</span>(<span class="var">A</span>|<span class="var">B</span>) (mắc bệnh, biết dương tính)
+      khác hẳn <span class="var">P</span>(<span class="var">B</span>|<span class="var">A</span>) (dương tính, biết mắc bệnh, tức độ nhạy).
+      Hai thanh ở cuối biểu đồ đặt hai xác suất này cạnh nhau.</p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="btns" style="margin:0 0 12px">
+        <button class="preset" id="btnRare">Bệnh hiếm 1 %</button>
+        <button class="preset" id="btnCommon">Bệnh phổ biến 10 %</button>
+        <button class="preset" id="btnScreen">Sàng lọc cộng đồng 0,5 %</button>
+      </div>
+      <div class="ctrl"><label for="prev">Tỉ lệ mắc bệnh <span class="var">P</span>(<span class="var">A</span>)</label><output id="prevv"></output>
+        <input type="range" id="prev" min="0.1" max="20" step="0.1" value="1"></div>
+      <div class="ctrl"><label for="sens">Độ nhạy <span class="var">P</span>(<span class="var">B</span>|<span class="var">A</span>)</label><output id="sensv"></output>
+        <input type="range" id="sens" min="50" max="99.9" step="0.1" value="99"></div>
+      <div class="ctrl"><label for="spec">Độ đặc hiệu <span class="var">P</span>(<span class="var ov">B</span>|<span class="var ov">A</span>)</label><output id="specv"></output>
+        <input type="range" id="spec" min="50" max="99.9" step="0.1" value="95"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkJoint" checked> Hiện xác suất từng lá của cây</label>
+        <label><input type="checkbox" id="chkBars" checked> Hiện thanh so sánh hai chiều điều kiện</label>
+      </div>
+      <div class="btns">
+        <button id="btnMC">Mô phỏng 1.000 người</button>
+        <button id="btnMC10" class="secondary">Mô phỏng 10.000 người</button>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả lí thuyết</h2>
+      <div class="readout">
+        <div><small><span class="var">P</span>(<span class="var">B</span>) dương tính</small><b id="rPB">–</b></div>
+        <div class="hot"><small><span class="var">P</span>(<span class="var">A</span>|<span class="var">B</span>) mắc bệnh khi dương tính</small><b id="rPAB">–</b></div>
+        <div><small><span class="var">P</span>(<span class="var ov">A</span>|<span class="var">B</span>) dương tính giả trong số dương tính</small><b id="rPnAB">–</b></div>
+        <div><small><span class="var">P</span>(<span class="var">A</span>|<span class="var ov">B</span>) mắc bệnh khi âm tính</small><b id="rPAnB">–</b></div>
+      </div>
+      <div class="insight" id="insight">–</div>
+      <p class="note" id="mcText" style="margin-top:8px">Chưa chạy mô phỏng Monte Carlo.</p>
+    </div>
+
+    <div class="card">
+      <h2>Bảng hai chiều: số người kì vọng trong 10.000 người</h2>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th></th><th>Dương tính <span class="var">B</span></th><th>Âm tính <span class="var ov">B</span></th><th>Tổng</th></tr></thead>
+        <tbody>
+          <tr><th>Mắc bệnh <span class="var">A</span></th><td class="tp" id="tTP">–</td><td id="tFN">–</td><td id="tRowA">–</td></tr>
+          <tr><th>Không mắc <span class="var ov">A</span></th><td class="fp" id="tFP">–</td><td id="tTN">–</td><td id="tRowN">–</td></tr>
+          <tr><th>Tổng</th><td id="tColB">–</td><td id="tColN">–</td><td>10.000</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note" style="margin-top:8px">Đọc theo cột dương tính:
+      <span class="var">P</span>(<span class="var">A</span>|<span class="var">B</span>) bằng ô đỏ chia cho tổng cột dương tính
+      (ô đỏ cộng ô vàng). Số kì vọng có thể không nguyên.</p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh dùng được công thức xác suất có điều kiện và sơ đồ cây, phân biệt được <span class="var">P</span>(<span class="var">A</span>|<span class="var">B</span>) với <span class="var">P</span>(<span class="var">B</span>|<span class="var">A</span>), và giải thích được vì sao tỉ lệ mắc bệnh ban đầu quyết định ý nghĩa của một kết quả dương tính.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Bắt đầu ở “Bệnh hiếm 1 %”: dự đoán trước <span class="var">P</span>(<span class="var">A</span>|<span class="var">B</span>) rồi mới nhìn kết quả. 2) Giữ nguyên xét nghiệm, tăng dần tỉ lệ mắc bệnh và ghi số liệu. 3) Chạy mô phỏng Monte Carlo nhiều lần, so tỉ lệ mắc bệnh trong số người dương tính của mô phỏng với giá trị lí thuyết. 4) Xuất CSV để vẽ đồ thị hoặc viết nhận xét.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Tỉ lệ mắc bệnh, độ nhạy và độ đặc hiệu được coi là hằng số đã biết và như nhau cho mọi người; kết quả xét nghiệm của từng người độc lập với nhau. Mô phỏng Monte Carlo dùng số ngẫu nhiên nên tỉ lệ thực nghiệm dao động quanh giá trị lí thuyết, càng nhiều người càng gần. Đây là mô hình minh họa cho bài học, không thay thế tư vấn y tế.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Độ nhạy 99 % mà dương tính chỉ có khoảng 16,7 % khả năng mắc bệnh, vì sao?</summary>
+      <p>Gợi ý: nhìn bảng hai chiều trong 10.000 người. Chỉ có 100 người mắc bệnh nên dương tính thật khoảng 99 người, trong khi 9.900 người khỏe với 5 % dương tính giả cho tới khoảng 495 người. Mẫu số của <span class="var">P</span>(<span class="var">A</span>|<span class="var">B</span>) bị chi phối bởi nhóm khỏe đông hơn nhiều.</p></details>
+    <details><summary>2. Muốn kết quả dương tính đáng tin hơn, tăng độ nhạy hay độ đặc hiệu hiệu quả hơn?</summary>
+      <p>Gợi ý: ở bệnh hiếm 1 %, thử tăng độ nhạy lên 99,9 % rồi đặt lại và tăng độ đặc hiệu lên 99,9 %, ghi số liệu cả hai lần. Dương tính giả đến từ độ đặc hiệu nên cải thiện độ đặc hiệu thường tác động mạnh hơn khi bệnh hiếm.</p></details>
+    <details><summary>3. Cùng một xét nghiệm, vì sao ở vùng bệnh phổ biến dương tính lại đáng tin hơn?</summary>
+      <p>Gợi ý: bấm “Bệnh phổ biến 10 %” và so sánh bảng hai chiều. Tỉ lệ mắc bệnh ban đầu lớn làm ô dương tính thật phình lên so với ô dương tính giả, dù độ nhạy và độ đặc hiệu không đổi nhiều.</p></details>
+    <details><summary>4. Mô phỏng 1.000 người cho tỉ lệ lệch xa lí thuyết, có phải mô hình sai không?</summary>
+      <p>Gợi ý: với bệnh hiếm, 1.000 người chỉ có khoảng 59 người dương tính nên tỉ lệ thực nghiệm dao động mạnh. Chạy thêm tới 10.000 rồi 100.000 người bằng cách bấm nhiều lần và quan sát tỉ lệ tiến gần giá trị lí thuyết: đó là luật số lớn.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th><span class="var">P</span>(<span class="var">A</span>)</th>
+      <th>Độ nhạy</th><th>Độ đặc hiệu</th><th><span class="var">P</span>(<span class="var">B</span>)</th>
+      <th><span class="var">P</span>(<span class="var">A</span>|<span class="var">B</span>) lí thuyết</th>
+      <th><span class="var">P</span>(<span class="var">A</span>|<span class="var">B</span>) Monte Carlo</th><th>Số người đã mô phỏng</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const pct = (x, d = 1) => Number.isFinite(x) ? fmt(x * 100, d) + " %" : "–";
+  const pctSmart = x => {
+    if (!Number.isFinite(x)) return "–";
+    const v = x * 100;
+    return fmt(v, v >= 10 ? 1 : v >= 1 ? 2 : v >= 0.1 ? 3 : 4) + " %";
+  };
+  const numVN = x => Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  // A: mắc bệnh; B: dương tính. p = P(A), sens = P(B|A), spec = P(B̄|Ā).
+  const P = { p: 0.01, sens: 0.99, spec: 0.95 };
+  const MC = { total: 0, pos: 0, tp: 0 };
+  const records = [];
+
+  function model() {
+    const tp = P.p * P.sens;                 // P(A ∩ B)
+    const fn = P.p * (1 - P.sens);           // P(A ∩ B̄)
+    const fp = (1 - P.p) * (1 - P.spec);     // P(Ā ∩ B)
+    const tn = (1 - P.p) * P.spec;           // P(Ā ∩ B̄)
+    const pB = tp + fp, pBn = fn + tn;
+    return { tp, fn, fp, tn, pB, pBn,
+             pAgB: pB > 0 ? tp / pB : NaN,
+             pNagB: pB > 0 ? fp / pB : NaN,
+             pAgBn: pBn > 0 ? fn / pBn : NaN };
+  }
+  function runMC(n) {
+    for (let i = 0; i < n; i++) {
+      const sick = Math.random() < P.p;
+      const positive = Math.random() < (sick ? P.sens : 1 - P.spec);
+      MC.total++;
+      if (positive) { MC.pos++; if (sick) MC.tp++; }
+    }
+  }
+  const mcRate = () => MC.pos > 0 ? MC.tp / MC.pos : NaN;
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+  function label(text, x, y, color, align, size, weight) {
+    ctx.fillStyle = color;
+    ctx.font = (weight || 600) + " " + (size || 12.5) + "px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+  }
+  function node(x, y, text, fill, r) {
+    ctx.fillStyle = fill; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fff";
+    ctx.font = "700 " + Math.round(r * 0.95) + "px 'Times New Roman', serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y + 1);
+  }
+  function branch(x1, y1, x2, y2, text, color, width, dy) {
+    ctx.strokeStyle = color; ctx.lineWidth = width;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + (dy || -13);
+    ctx.font = "700 " + (W < 460 ? 11 : 12.5) + "px 'Segoe UI', Roboto, Arial, sans-serif";
+    const tw = ctx.measureText(text).width;
+    ctx.fillStyle = "rgba(251,252,255,.92)";
+    ctx.fillRect(mx - tw / 2 - 3, my - 9, tw + 6, 18);
+    label(text, mx, my, color, "center", W < 460 ? 11 : 12.5, 700);
+  }
+  function render() {
+    if (!W || !H) return;
+    const m = model();
+    ctx.clearRect(0, 0, W, H);
+    const small = W < 460;
+    label("Cây xác suất: mắc bệnh rồi xét nghiệm", 16, 20, "#334155", "left", small ? 12.5 : 13.5, 700);
+
+    const treeTop = 44, treeH = H * 0.60;
+    const x0 = small ? 36 : 64, x1 = W * (small ? 0.36 : 0.34), x2 = W * (small ? 0.66 : 0.62);
+    const yRoot = treeTop + treeH / 2;
+    const yA = treeTop + treeH * 0.22, yN = treeTop + treeH * 0.78;
+    const leafDy = treeH * 0.13;
+    const leaves = [
+      { y: yA - leafDy, name: "Mắc · dương", joint: m.tp, color: "#e11d48" },
+      { y: yA + leafDy, name: "Mắc · âm", joint: m.fn, color: "#7c3aed" },
+      { y: yN - leafDy, name: "Khỏe · dương", joint: m.fp, color: "#b45309" },
+      { y: yN + leafDy, name: "Khỏe · âm", joint: m.tn, color: "#059669" }
+    ];
+    const r = small ? 15 : 19;
+
+    // nhánh cấp 1
+    branch(x0 + r, yRoot, x1 - r, yA, "P(A) = " + pct(P.p, P.p < 0.01 ? 2 : 1), "#e11d48", 2.5, -14);
+    branch(x0 + r, yRoot, x1 - r, yN, "P(Ā) = " + pct(1 - P.p, P.p < 0.01 ? 2 : 1), "#059669", 2.5, 14);
+    // nhánh cấp 2
+    branch(x1 + r, yA, x2 - r, leaves[0].y, "P(B|A) = " + pct(P.sens), "#e11d48", 2.5, -13);
+    branch(x1 + r, yA, x2 - r, leaves[1].y, "P(B̄|A) = " + pct(1 - P.sens), "#7c3aed", 2, 13);
+    branch(x1 + r, yN, x2 - r, leaves[2].y, "P(B|Ā) = " + pct(1 - P.spec), "#b45309", 2.5, -13);
+    branch(x1 + r, yN, x2 - r, leaves[3].y, "P(B̄|Ā) = " + pct(P.spec), "#059669", 2, 13);
+
+    node(x0, yRoot, "?", "#334155", r);
+    label("1 người", x0, yRoot + r + 13, "#5b6478", "center", 11.5, 600);
+    node(x1, yA, "A", "#e11d48", r);
+    node(x1, yN, "Ā", "#059669", r);
+    label("mắc bệnh", x1 - r - 5, yA - 6, "#be123c", "right", 11.5, 700);
+    label("không mắc", x1 - r - 5, yN + 6, "#047857", "right", 11.5, 700);
+    node(x2, leaves[0].y, "B", "#e11d48", r - 2);
+    node(x2, leaves[1].y, "B̄", "#7c3aed", r - 2);
+    node(x2, leaves[2].y, "B", "#b45309", r - 2);
+    node(x2, leaves[3].y, "B̄", "#059669", r - 2);
+
+    // nhãn lá: tên + xác suất đồng thời
+    for (const lf of leaves) {
+      label(lf.name, x2 + r + 6, lf.y - 9, lf.color, "left", small ? 11.5 : 12.5, 700);
+      if ($("chkJoint").checked)
+        label(pctSmart(lf.joint), x2 + r + 6, lf.y + 10, "#5b6478", "left", small ? 11.5 : 12.5, 600);
+    }
+
+    // thanh so sánh hai chiều điều kiện + Monte Carlo
+    if ($("chkBars").checked) {
+      const barX = small ? 16 : 28, barW = W - barX - (small ? 76 : 96);
+      let by = treeTop + treeH + 34;
+      label("Đừng nhầm hai chiều điều kiện", barX, by - 16, "#334155", "left", small ? 12.5 : 13.5, 700);
+      const bars = [
+        { name: "P(B|A) độ nhạy", v: P.sens, color: "#2563eb" },
+        { name: "P(A|B) mắc bệnh khi dương tính", v: m.pAgB, color: "#e11d48" }
+      ];
+      if (MC.total > 0) bars.push({ name: "P(A|B) Monte Carlo (" + numVN(MC.total) + " người)", v: mcRate(), color: "#b45309" });
+      for (const b of bars) {
+        label(b.name, barX, by, "#334155", "left", small ? 11.5 : 12.5, 600);
+        by += 13;
+        ctx.fillStyle = "#e7ecf6";
+        ctx.fillRect(barX, by, barW, 15);
+        if (Number.isFinite(b.v)) {
+          ctx.fillStyle = b.color;
+          ctx.fillRect(barX, by, Math.max(2, barW * Math.min(1, b.v)), 15);
+        }
+        label(pctSmart(b.v), barX + barW + 8, by + 8, b.color, "left", 12.5, 700);
+        by += 34;
+      }
+    }
+  }
+
+  // ---------- CHỮ / BẢNG ----------
+  function updateText() {
+    const m = model();
+    $("prevv").textContent = pct(P.p, P.p < 0.01 ? 2 : 1);
+    $("sensv").textContent = pct(P.sens);
+    $("specv").textContent = pct(P.spec);
+    $("rPB").textContent = pctSmart(m.pB);
+    $("rPAB").textContent = pctSmart(m.pAgB);
+    $("rPnAB").textContent = pctSmart(m.pNagB);
+    $("rPAnB").textContent = pctSmart(m.pAgBn);
+    const per100 = m.pAgB * 100;
+    $("insight").textContent = Number.isFinite(per100)
+      ? "Trong 100 người có kết quả dương tính, chỉ khoảng " +
+        (per100 < 1 ? "chưa tới 1 người" : fmt(per100, per100 < 10 ? 1 : 0) + " người") +
+        " thật sự mắc bệnh; phần còn lại là dương tính giả."
+      : "Không có kết quả dương tính nào trong mô hình này.";
+    $("mcText").textContent = MC.total === 0
+      ? "Chưa chạy mô phỏng Monte Carlo."
+      : "Monte Carlo: đã mô phỏng " + numVN(MC.total) + " người, có " + numVN(MC.pos) +
+        " người dương tính, trong đó " + numVN(MC.tp) + " người thật sự mắc bệnh, tỉ lệ " +
+        pctSmart(mcRate()) + " so với lí thuyết " + pctSmart(m.pAgB) + ".";
+    const K = 10000;
+    $("tTP").textContent = fmt(m.tp * K, 1);
+    $("tFN").textContent = fmt(m.fn * K, 1);
+    $("tFP").textContent = fmt(m.fp * K, 1);
+    $("tTN").textContent = fmt(m.tn * K, 1);
+    $("tRowA").textContent = fmt(P.p * K, 1);
+    $("tRowN").textContent = fmt((1 - P.p) * K, 1);
+    $("tColB").textContent = fmt(m.pB * K, 1);
+    $("tColN").textContent = fmt(m.pBn * K, 1);
+  }
+  function refresh() { render(); updateText(); }
+  function setParams(p, sens, spec) {
+    P.p = p; P.sens = sens; P.spec = spec;
+    $("prev").value = p * 100; $("sens").value = sens * 100; $("spec").value = spec * 100;
+    MC.total = MC.pos = MC.tp = 0;
+    refresh();
+  }
+
+  // ---------- SỰ KIỆN ----------
+  $("btnRare").addEventListener("click", () => setParams(0.01, 0.99, 0.95));
+  $("btnCommon").addEventListener("click", () => setParams(0.10, 0.95, 0.98));
+  $("btnScreen").addEventListener("click", () => setParams(0.005, 0.99, 0.99));
+  const bind = (id, key) => $(id).addEventListener("input", e => {
+    P[key] = +e.target.value / 100;
+    MC.total = MC.pos = MC.tp = 0;   // đổi tham số thì mô phỏng cũ không còn cùng mô hình
+    refresh();
+  });
+  bind("prev", "p"); bind("sens", "sens"); bind("spec", "spec");
+  ["chkJoint", "chkBars"].forEach(id => $(id).addEventListener("change", render));
+  $("btnMC").addEventListener("click", () => { runMC(1000); refresh(); });
+  $("btnMC10").addEventListener("click", () => { runMC(10000); refresh(); });
+
+  $("btnRec").addEventListener("click", () => {
+    const m = model();
+    records.push({ p: P.p, sens: P.sens, spec: P.spec, pB: m.pB, pAgB: m.pAgB, mc: mcRate(), total: MC.total });
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + pct(P.p, P.p < 0.01 ? 2 : 1) +
+      "</td><td>" + pct(P.sens) + "</td><td>" + pct(P.spec) + "</td><td>" + pctSmart(m.pB) +
+      "</td><td>" + pctSmart(m.pAgB) + "</td><td>" + (MC.total ? pctSmart(mcRate()) : "–") +
+      "</td><td>" + (MC.total ? numVN(MC.total) : "–") + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi trạng thái lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const head = ["Lan", "P(A)", "Do nhay P(B|A)", "Do dac hieu", "P(B)", "P(A|B) li thuyet", "P(A|B) Monte Carlo", "So nguoi mo phong"];
+    const rows = [head].concat(records.map((r, i) =>
+      [i + 1, r.p.toFixed(4), r.sens.toFixed(4), r.spec.toFixed(4), r.pB.toFixed(6), r.pAgB.toFixed(6),
+       Number.isFinite(r.mc) ? r.mc.toFixed(6) : "", r.total]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-xac-suat-co-dieu-kien.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    $("chkJoint").checked = $("chkBars").checked = true;
+    $("msg").textContent = "";
+    setParams(0.01, 0.99, 0.95);
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>

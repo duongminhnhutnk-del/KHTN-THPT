@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Độ phân tán của mẫu số liệu – Mô phỏng Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.preset{background:#eef2ff;color:var(--accent);border:1px solid #c7d2fe;padding:7px 10px;font-size:.88rem}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.over{border-top:1.5px solid currentColor;padding-top:1px}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 6px 1px}
+.frac>span:last-child{padding:1px 6px 0}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+.sorted{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);word-break:break-word}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kéo dữ liệu, thấy độ phân tán</h1>
+  <span class="tag">Toán 10 · Bài 14. Các số đặc trưng đo độ phân tán · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Biểu đồ chấm và biểu đồ hộp của mẫu điểm. Kéo từng điểm chấm theo chiều ngang để thay đổi số liệu."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Mẫu số liệu</h2>
+      <div class="problem">
+        Mẫu gồm <span class="var">n</span> điểm kiểm tra trên thang 10. Hãy <b>kéo từng điểm chấm</b> trên hình,
+        hoặc chọn một mẫu có sẵn, rồi quan sát khoảng biến thiên, khoảng tứ phân vị, phương sai,
+        độ lệch chuẩn và biểu đồ hộp thay đổi ra sao.
+      </div>
+      <div class="btns">
+        <button class="preset" data-preset="0">Mẫu thường</button>
+        <button class="preset" data-preset="1">Tập trung</button>
+        <button class="preset" data-preset="2">Phân tán mạnh</button>
+        <button class="preset" data-preset="3">Có giá trị bất thường</button>
+      </div>
+      <p class="note" style="margin-top:8px">Mẫu đã sắp xếp không giảm:</p>
+      <p class="sorted" id="sortedTxt">–</p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="selVal">Giá trị điểm đang chọn</label><output id="selValOut"></output>
+        <input type="range" id="selVal" min="0" max="10" step="0.5" value="4"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkMean" checked> Hiện đường số trung bình</label>
+        <label><input type="checkbox" id="chkFence" checked> Hiện hàng rào giá trị bất thường</label>
+        <label><input type="checkbox" id="chkLab" checked> Hiện nhãn trên biểu đồ hộp</label>
+      </div>
+      <div class="btns">
+        <button id="btnAdd" class="secondary">＋ Thêm điểm</button>
+        <button id="btnDel" class="secondary">− Xoá điểm đang chọn</button>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Số đo độ phân tán</h2>
+      <div class="readout">
+        <div><small>Cỡ mẫu <span class="var">n</span> · Số trung bình <span class="var over">x</span></small><b id="rMean">–</b></div>
+        <div><small>Nhỏ nhất · Lớn nhất</small><b id="rMinMax">–</b></div>
+        <div class="hot"><small>Khoảng biến thiên <span class="var">R</span></small><b id="rR">–</b></div>
+        <div class="hot"><small>Khoảng tứ phân vị Δ<span class="var">Q</span> = <span class="var">Q</span><sub>3</sub> − <span class="var">Q</span><sub>1</sub></small><b id="rDQ">–</b></div>
+        <div><small><span class="var">Q</span><sub>1</sub> · <span class="var">Q</span><sub>2</sub> (trung vị) · <span class="var">Q</span><sub>3</sub></small><b id="rQ">–</b></div>
+        <div><small>Phương sai <span class="var">s</span>² (chia cho <span class="var">n</span>)</small><b id="rVar">–</b></div>
+        <div class="hot"><small>Độ lệch chuẩn <span class="var">s</span> = √<span style="border-top:1.5px solid currentColor;padding:0 2px"><span class="var">s</span>²</span></small><b id="rSd">–</b></div>
+        <div><small>Hàng rào bất thường</small><b id="rFence">–</b></div>
+      </div>
+      <p class="note" id="rOut" style="margin-top:8px"></p>
+      <p class="note" style="margin-top:6px">
+        <span class="var">s</span>² =
+        <span class="frac"><span>(<span class="var">x</span><sub>1</sub> − <span class="var over">x</span>)² + ⋯ + (<span class="var">x</span><sub><span class="var">n</span></sub> − <span class="var over">x</span>)²</span><span><span class="var">n</span></span></span>
+        theo quy ước mẫu số liệu không ghép nhóm trong sách giáo khoa.
+      </p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh tính và giải thích được khoảng biến thiên, khoảng tứ phân vị, phương sai, độ lệch chuẩn của mẫu số liệu không ghép nhóm; đọc được biểu đồ hộp và nhận biết giá trị bất thường bằng quy tắc 1,5Δ<span class="var">Q</span>.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Kéo một điểm ở hai đầu ra xa hoặc vào gần, để ý số đo nào đổi mạnh nhất. 2) Kéo một điểm ở giữa mà không vượt qua các điểm kề, so sánh <span class="var">R</span>, Δ<span class="var">Q</span> và <span class="var">s</span>. 3) Bấm lần lượt bốn mẫu có sẵn, ghi số liệu từng mẫu rồi xuất CSV để đối chiếu. 4) Thêm hoặc xoá điểm để thấy cách tìm tứ phân vị khi <span class="var">n</span> chẵn và khi <span class="var">n</span> lẻ.</p></details>
+    <details><summary>Cách tìm tứ phân vị · Giả định và giới hạn</summary>
+      <p>Sắp xếp mẫu không giảm; <span class="var">Q</span><sub>2</sub> là trung vị, <span class="var">Q</span><sub>1</sub> là trung vị của nửa dưới, <span class="var">Q</span><sub>3</sub> là trung vị của nửa trên; khi <span class="var">n</span> lẻ, hai nửa không lấy <span class="var">Q</span><sub>2</sub>. Phương sai ở đây chia cho <span class="var">n</span> đúng quy ước của bài học, không chia cho <span class="var">n</span> − 1. Điểm bị giới hạn trong thang 0 đến 10 và làm tròn đến 0,5. Biểu đồ hộp vẽ râu tới giá trị nhỏ nhất và lớn nhất (tóm tắt năm số); hàng rào bất thường được vẽ riêng bằng nét đứt đỏ. Giá trị bất thường chỉ là dấu hiệu cần kiểm tra lại số liệu, không tự động bị loại bỏ.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Kéo điểm lớn nhất từ 9 lên 10 thì số đo nào thay đổi nhiều nhất theo tỉ lệ?</summary>
+      <p>Gợi ý: ghi số liệu trước và sau khi kéo. <span class="var">R</span> chỉ phụ thuộc hai đầu nên tăng ngay 1; Δ<span class="var">Q</span> có thể không đổi nếu điểm đó vẫn nằm ngoài hộp; <span class="var">s</span> tăng ít hơn vì độ lệch của một điểm được chia đều cho cả mẫu.</p></details>
+    <details><summary>2. Hai mẫu có cùng khoảng biến thiên có chắc phân tán như nhau không?</summary>
+      <p>Gợi ý: giữ hai đầu cố định, kéo các điểm giữa dồn về một phía rồi ghi số liệu. So sánh Δ<span class="var">Q</span> và <span class="var">s</span> trong hai lần ghi.</p></details>
+    <details><summary>3. Vì sao khoảng tứ phân vị ít bị giá trị bất thường làm lệch hơn khoảng biến thiên?</summary>
+      <p>Gợi ý: chọn mẫu “Có giá trị bất thường”, kéo điểm 10 xuống 8. Δ<span class="var">Q</span> phản ánh 50% số liệu chính giữa, còn <span class="var">R</span> dùng đúng hai giá trị ở hai đầu.</p></details>
+    <details><summary>4. Cộng cùng một hằng số vào mọi điểm thì độ phân tán đổi thế nào?</summary>
+      <p>Gợi ý: tưởng tượng cả biểu đồ chấm dịch sang phải. Số trung bình và các tứ phân vị cùng tăng theo hằng số đó, còn <span class="var">R</span>, Δ<span class="var">Q</span>, <span class="var">s</span>² và <span class="var">s</span> giữ nguyên vì mọi độ lệch so với số trung bình không đổi.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng độ lệch so với số trung bình</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr id="devHead"></tr></thead>
+      <tbody><tr id="devVal"></tr><tr id="devDev"></tr><tr id="devSq"></tr></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Hàng cuối cộng lại rồi chia cho <span class="var">n</span> cho phương sai <span class="var">s</span>². Độ lệch chuẩn <span class="var">s</span> cùng đơn vị điểm với số liệu gốc, còn phương sai có đơn vị điểm bình phương.</p>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th><span class="var">n</span></th><th><span class="var over">x</span></th><th><span class="var">R</span></th><th>Δ<span class="var">Q</span></th><th><span class="var">s</span>²</th><th><span class="var">s</span></th><th>Số giá trị bất thường</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const trim = x => fmt(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : (Math.abs(x * 10 - Math.round(x * 10)) < 1e-9 ? 1 : 2));
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  const PRESETS = [
+    [4, 5, 6, 6.5, 7, 7.5, 8, 8.5, 9],
+    [6.5, 7, 7, 7.5, 7.5, 7.5, 8, 8, 8],
+    [1, 2.5, 4, 5, 6, 7.5, 8.5, 9.5, 10],
+    [5, 5.5, 6, 6, 6.5, 7, 7, 7.5, 10]
+  ];
+  let data = PRESETS[0].slice();
+  let selected = 0;
+  const records = [];
+
+  const median = a => {
+    const m = a.length >> 1;
+    return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  };
+  function stats() {
+    const a = data.slice().sort((p, q) => p - q);
+    const n = a.length;
+    const mean = a.reduce((s, v) => s + v, 0) / n;
+    const half = Math.floor(n / 2);
+    const lower = a.slice(0, half);
+    const upper = a.slice(n % 2 ? half + 1 : half);
+    const Q1 = median(lower), Q2 = median(a), Q3 = median(upper);
+    const dQ = Q3 - Q1;
+    const variance = a.reduce((s, v) => s + (v - mean) * (v - mean), 0) / n;
+    const fenceLo = Q1 - 1.5 * dQ, fenceHi = Q3 + 1.5 * dQ;
+    return {
+      sorted: a, n, mean, min: a[0], max: a[n - 1], R: a[n - 1] - a[0],
+      Q1, Q2, Q3, dQ, variance, sd: Math.sqrt(variance), fenceLo, fenceHi,
+      outliers: a.filter(v => v < fenceLo || v > fenceHi)
+    };
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null, pointXY = [];
+  function computeView() {
+    const padL = 46, padR = 26;
+    view = { padL, padR, X: v => padL + (v / 10) * (W - padL - padR),
+             invX: px => (px - padL) / (W - padL - padR) * 10 };
+  }
+  function label(text, x, y, color, align, bold) {
+    ctx.fillStyle = color;
+    ctx.font = (bold ? "700 " : "600 ") + "13px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.strokeStyle = "rgba(251,252,255,.9)"; ctx.lineWidth = 4; ctx.lineJoin = "round";
+    ctx.strokeText(text, x, y);
+    ctx.fillText(text, x, y);
+  }
+  function lanes() {
+    // Xếp điểm vào các hàng để điểm gần nhau không che nhau (theo thứ tự đã sắp xếp)
+    const order = data.map((v, i) => [v, i]).sort((p, q) => p[0] - q[0]);
+    const laneLast = [], laneOf = new Array(data.length).fill(0);
+    for (const [v, i] of order) {
+      let l = laneLast.findIndex(last => v - last >= 0.85);
+      if (l < 0) { laneLast.push(v); l = laneLast.length - 1; } else laneLast[l] = v;
+      laneOf[i] = Math.min(l, 5);
+    }
+    return laneOf;
+  }
+  function render() {
+    if (!W || !H) return;
+    computeView();
+    const st = stats();
+    ctx.clearRect(0, 0, W, H);
+    const axisY = Math.round(H * 0.52);
+    const boxY = Math.round(H * 0.74), boxH = 52;
+
+    label("Biểu đồ chấm — kéo từng điểm", view.padL, 24, "#334155", "left", true);
+    label("Biểu đồ hộp", view.padL, boxY - boxH / 2 - 34, "#334155", "left", true);
+
+    // lưới dọc + trục điểm
+    ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let g = 0; g <= 10; g++) {
+      ctx.strokeStyle = "#e8edf6"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(view.X(g), 40); ctx.lineTo(view.X(g), boxY + boxH / 2 + 44); ctx.stroke();
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText(String(g), view.X(g), axisY + 8);
+    }
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(view.X(0), axisY); ctx.lineTo(view.X(10), axisY); ctx.stroke();
+    label("Điểm", view.X(10), axisY + 30, "#334155", "right", true);
+
+    // dải 50% số liệu chính giữa giữa Q1 và Q3
+    ctx.fillStyle = "rgba(37,99,235,.08)";
+    ctx.fillRect(view.X(st.Q1), 44, Math.max(view.X(st.Q3) - view.X(st.Q1), 2), axisY - 44);
+    if (view.X(st.Q3) - view.X(st.Q1) > 150)
+      label("50% chính giữa", (view.X(st.Q1) + view.X(st.Q3)) / 2, 104, "#1d4ed8", "center");
+
+    // hàng rào bất thường
+    if ($("chkFence").checked) {
+      ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 1.6; ctx.setLineDash([6, 5]);
+      for (const f of [st.fenceLo, st.fenceHi]) {
+        if (f < 0 || f > 10) continue;
+        ctx.beginPath(); ctx.moveTo(view.X(f), 44); ctx.lineTo(view.X(f), boxY + boxH / 2 + 30); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      if (st.fenceHi <= 10) label("hàng rào trên " + trim(st.fenceHi), Math.min(view.X(st.fenceHi) + 6, W - 128), 52, "#be123c", "left");
+      if (st.fenceLo >= 0) label("hàng rào dưới " + trim(st.fenceLo), Math.max(view.X(st.fenceLo) - 6, 120), 52, "#be123c", "right");
+    }
+
+    // đường số trung bình
+    if ($("chkMean").checked) {
+      ctx.strokeStyle = "#059669"; ctx.lineWidth = 2; ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.moveTo(view.X(st.mean), 44); ctx.lineTo(view.X(st.mean), boxY + boxH / 2 + 30); ctx.stroke();
+      ctx.setLineDash([]);
+      label("x̄ = " + fmt(st.mean), Math.min(Math.max(view.X(st.mean), 70), W - 70), 76, "#047857", "center", true);
+    }
+
+    // điểm chấm
+    const laneOf = lanes();
+    pointXY = data.map((v, i) => [view.X(v), axisY - 24 - laneOf[i] * 30]);
+    data.forEach((v, i) => {
+      const [px, py] = pointXY[i];
+      const isOut = v < st.fenceLo || v > st.fenceHi;
+      ctx.beginPath(); ctx.arc(px, py, i === selected ? 12 : 10, 0, 2 * Math.PI);
+      ctx.fillStyle = isOut ? "#e11d48" : (i === selected ? "#f59e0b" : "#2563eb");
+      ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.stroke();
+      if (isOut) { ctx.beginPath(); ctx.arc(px, py, 15, 0, 2 * Math.PI); ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 1.6; ctx.stroke(); }
+    });
+    const [sx, sy] = pointXY[selected] || [0, 0];
+    const selTxt = trim(data[selected]);
+    const lx = Math.min(Math.max(sx, 30), W - 30), ly = Math.max(sy - 26, 48);
+    ctx.font = "700 13px 'Segoe UI', Roboto, Arial, sans-serif";
+    const tw = ctx.measureText(selTxt).width + 12;
+    ctx.fillStyle = "rgba(255,251,235,.95)"; ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.roundRect(lx - tw / 2, ly - 10, tw, 20, 6); ctx.fill(); ctx.stroke();
+    label(selTxt, lx, ly, "#92400e", "center", true);
+
+    // biểu đồ hộp: râu tới nhỏ nhất và lớn nhất
+    const yTop = boxY - boxH / 2, yBot = boxY + boxH / 2;
+    ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(view.X(st.min), boxY); ctx.lineTo(view.X(st.max), boxY); ctx.stroke();
+    for (const v of [st.min, st.max]) {
+      ctx.beginPath(); ctx.moveTo(view.X(v), yTop + 8); ctx.lineTo(view.X(v), yBot - 8); ctx.stroke();
+    }
+    ctx.fillStyle = "rgba(37,99,235,.20)";
+    ctx.fillRect(view.X(st.Q1), yTop, Math.max(view.X(st.Q3) - view.X(st.Q1), 2), boxH);
+    ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.4;
+    ctx.strokeRect(view.X(st.Q1), yTop, Math.max(view.X(st.Q3) - view.X(st.Q1), 2), boxH);
+    ctx.strokeStyle = "#b45309"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(view.X(st.Q2), yTop); ctx.lineTo(view.X(st.Q2), yBot); ctx.stroke();
+
+    if ($("chkLab").checked) {
+      const marks = [[st.min, "nhỏ nhất"], [st.Q1, "Q₁"], [st.Q2, "Q₂"], [st.Q3, "Q₃"], [st.max, "lớn nhất"]];
+      marks.forEach(([v, name], i) => {
+        const x = Math.min(Math.max(view.X(v), 44), W - 44);
+        label(name + " " + trim(v), x, yBot + 20 + (i % 2) * 18, i === 2 ? "#92400e" : "#334155", "center");
+      });
+      // ngoặc khoảng biến thiên phía trên hộp
+      const by = yTop - 14;
+      ctx.strokeStyle = "#7c3aed"; ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(view.X(st.min), by + 5); ctx.lineTo(view.X(st.min), by);
+      ctx.lineTo(view.X(st.max), by); ctx.lineTo(view.X(st.max), by + 5);
+      ctx.stroke();
+      label("R = " + trim(st.R), (view.X(st.min) + view.X(st.max)) / 2, by - 11, "#6d28d9", "center", true);
+    }
+  }
+
+  // ---------- CHỮ / BẢNG ----------
+  function updateText() {
+    const st = stats();
+    $("sortedTxt").textContent = st.sorted.map(trim).join("  ·  ");
+    $("selVal").value = data[selected];
+    $("selValOut").textContent = trim(data[selected]) + " điểm";
+    $("rMean").textContent = "n = " + st.n + " · x̄ = " + fmt(st.mean);
+    $("rMinMax").textContent = trim(st.min) + " · " + trim(st.max);
+    $("rR").textContent = trim(st.max) + " − " + trim(st.min) + " = " + trim(st.R);
+    $("rDQ").textContent = trim(st.Q3) + " − " + trim(st.Q1) + " = " + trim(st.dQ);
+    $("rQ").textContent = trim(st.Q1) + " · " + trim(st.Q2) + " · " + trim(st.Q3);
+    $("rVar").textContent = fmt(st.variance) + " điểm²";
+    $("rSd").textContent = fmt(st.sd) + " điểm";
+    $("rFence").textContent = "[" + fmt(st.fenceLo) + " ; " + fmt(st.fenceHi) + "]";
+    $("rOut").textContent = st.outliers.length
+      ? "Giá trị bất thường: " + st.outliers.map(trim).join(", ") + " (nằm ngoài hàng rào, tô đỏ trên hình)."
+      : "Không có giá trị bất thường theo quy tắc 1,5ΔQ.";
+    $("rOut").style.color = st.outliers.length ? "var(--accent2)" : "var(--ok)";
+
+    const head = ["<th></th>"].concat(st.sorted.map((v, i) =>
+      "<th><span class=\"var\">x</span><sub>" + (i + 1) + "</sub></th>")).join("");
+    $("devHead").innerHTML = head;
+    $("devVal").innerHTML = "<th>Giá trị</th>" + st.sorted.map(v => "<td>" + trim(v) + "</td>").join("");
+    $("devDev").innerHTML = "<th>Độ lệch</th>" + st.sorted.map(v => "<td>" + fmt(v - st.mean) + "</td>").join("");
+    $("devSq").innerHTML = "<th>Bình phương độ lệch</th>" + st.sorted.map(v => "<td>" + fmt((v - st.mean) * (v - st.mean)) + "</td>").join("");
+  }
+  function refresh() { render(); updateText(); }
+
+  // ---------- SỰ KIỆN ----------
+  document.querySelectorAll("[data-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      data = PRESETS[+btn.dataset.preset].slice();
+      selected = 0;
+      $("msg").textContent = "Đã nạp mẫu: " + btn.textContent + ".";
+      refresh();
+    });
+  });
+  $("selVal").addEventListener("input", e => { data[selected] = +e.target.value; refresh(); });
+  ["chkMean", "chkFence", "chkLab"].forEach(id => $(id).addEventListener("change", render));
+
+  let dragging = false;
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener("pointerdown", e => {
+    const [px, py] = pos(e);
+    let best = -1, bestD = 34;
+    pointXY.forEach(([x, y], i) => {
+      const d = Math.hypot(x - px, y - py);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    if (best >= 0) {
+      selected = best; dragging = true;
+      cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing";
+      refresh();
+    }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!dragging || !view) return;
+    const [px] = pos(e);
+    data[selected] = Math.round(Math.min(Math.max(view.invX(px), 0), 10) * 2) / 2;
+    refresh();
+  });
+  const stopDrag = () => { dragging = false; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  $("btnAdd").addEventListener("click", () => {
+    if (data.length >= 15) { $("msg").textContent = "Mẫu đã đủ 15 điểm, hãy xoá bớt trước khi thêm."; return; }
+    const st = stats();
+    data.push(Math.round(st.mean * 2) / 2);
+    selected = data.length - 1;
+    $("msg").textContent = "Đã thêm một điểm tại gần số trung bình, kéo để di chuyển.";
+    refresh();
+  });
+  $("btnDel").addEventListener("click", () => {
+    if (data.length <= 5) { $("msg").textContent = "Cần giữ ít nhất 5 điểm để tìm tứ phân vị."; return; }
+    data.splice(selected, 1);
+    selected = Math.min(selected, data.length - 1);
+    $("msg").textContent = "Đã xoá điểm đang chọn.";
+    refresh();
+  });
+  $("btnRec").addEventListener("click", () => {
+    const st = stats();
+    records.push(st);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + st.n + "</td><td>" + fmt(st.mean) +
+      "</td><td>" + trim(st.R) + "</td><td>" + trim(st.dQ) + "</td><td>" + fmt(st.variance) +
+      "</td><td>" + fmt(st.sd) + "</td><td>" + st.outliers.length + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi số liệu lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan", "n", "Trung binh", "Khoang bien thien R", "Khoang tu phan vi", "Phuong sai", "Do lech chuan", "So gia tri bat thuong"]]
+      .concat(records.map((r, i) => [i + 1, r.n, fmt(r.mean), trim(r.R), trim(r.dQ), fmt(r.variance), fmt(r.sd), r.outliers.length]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-do-phan-tan.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    data = PRESETS[0].slice(); selected = 0;
+    $("chkMean").checked = $("chkFence").checked = $("chkLab").checked = true;
+    $("msg").textContent = "";
+    refresh();
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khoảng cách trong không gian – Mô phỏng STEM</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.on{background:var(--gold);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+.tblwrap{overflow-x:auto}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Khoảng cách trong không gian</h1>
+  <span class="tag">Toán 11 · Bài 26. Khoảng cách · Mô phỏng STEM</span>
+</header>
+<main class="app">
+  <section class="card stage" id="stage"><canvas id="cv" aria-label="Ba chế độ khoảng cách điểm mặt phẳng, đường thẳng song song mặt phẳng, hai đường chéo nhau. Kéo để xoay hình."></canvas></section>
+  <aside class="side">
+    <div class="card"><h2>Bài toán</h2><div class="problem">Khoảng cách luôn đo bằng <b>đoạn vuông góc</b> — đoạn ngắn nhất. Ba tình huống: điểm <span class="var">M</span> tới
+ mặt phẳng (P); đường thẳng <span class="var">d</span> song song (P); hai đường thẳng chéo nhau <span class="var">d</span><sub>1</sub>,
+ <span class="var">d</span><sub>2</sub> với đoạn vuông góc chung <span class="var">EF</span>. Chuyển chế độ, chỉnh chiều cao <span class="var">h</span> và
+ vị trí <span class="var">d</span>, kéo hình để xoay và kiểm chứng.</div></div>
+    <div class="card"><h2>Điều khiển</h2><div class="btns"><button id="btnM0" class="on">Điểm – mặt phẳng</button><button id="btnM1" class="secondary">Đường ∥ mặt phẳng</button><button id="btnM2" class="secondary">Hai đường chéo nhau</button></div><div class="ctrl"><label for="h">Chiều cao / khoảng cách <span class="var">h</span></label><output id="hv"></output><input type="range" id="h" min="0.5" max="5" step="0.1" value="3"></div><div class="ctrl"><label for="d">Vị trí <span class="var">d</span> (HB hoặc hoành độ EF)</label><output id="dv"></output><input type="range" id="d" min="0.5" max="4" step="0.1" value="2.5"></div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+    <div class="card"><h2>Kết quả</h2><div class="readout"><div class="hot"><small>Khoảng cách cần đo</small><b id="rDist">–</b></div><div><small>Loại khoảng cách</small><b id="rKind">–</b></div><div><small>Đoạn xiên <span class="var">MB</span> (chế độ điểm)</small><b id="rMB">–</b></div><div><small>Tính chất đoạn đo</small><b id="rNote">–</b></div></div></div>
+    
+    <div class="card"><h2>Bảng ghi số liệu</h2><div class="tblwrap"><table>
+      <thead><tr><th>Lần</th><th>Loại khoảng cách</th><th>h (m)</th><th>d (m)</th><th>Khoảng cách (m)</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <p class="note" style="margin-top:8px">Đổi tham số, ghi lại nhiều dòng rồi xuất CSV để rút ra quy luật.</p>
+    </div>
+  </aside>
+</main>
+<section class="below">
+  <div class="card"><h2>Mục tiêu học tập</h2><p>Sau mô phỏng, học sinh xác định và tính được khoảng cách điểm–mặt phẳng, đường thẳng song song mặt phẳng và hai đường thẳng chéo nhau qua đoạn vuông góc chung.</p>
+    <h2 style="margin-top:14px">Hướng dẫn thao tác</h2><p>Bấm ba nút chế độ để chuyển tình huống. Kéo hình để xoay; chỉnh h và d, quan sát đoạn đo màu đỏ/xanh lá luôn vuông góc và ngắn hơn mọi đoạn xiên.</p></div>
+  <div class="card"><h2>Câu hỏi dự đoán</h2><details><summary>Vì sao khoảng cách từ M tới (P) không đo bằng đoạn MB xiên?</summary><p><b>Gợi ý:</b> MB là cạnh huyền của tam giác vuông MHB nên MB > MH. Khoảng cách định nghĩa là độ dài đoạn vuông góc MH, đoạn ngắn nhất từ M tới (P).</p></details><details><summary>Đường thẳng d song song (P), lấy điểm nào trên d để đo cũng cho cùng kết quả vì sao?</summary><p><b>Gợi ý:</b> Mọi điểm của d cách (P) một khoảng bằng nhau vì d song song (P); các đoạn vuông góc từ các điểm đó bằng nhau.</p></details><details><summary>Hai đường chéo nhau, đoạn vuông góc chung EF có tính chất gì đặc biệt?</summary><p><b>Gợi ý:</b> EF vuông góc với cả hai đường và là đoạn ngắn nhất nối hai đường; khoảng cách giữa hai đường chéo nhau bằng độ dài EF.</p></details>
+    <h2 style="margin-top:14px">Giả định &amp; giới hạn mô hình</h2><p>Các mặt phẳng/đường thẳng coi là lí tưởng, hộp ở chế độ chéo nhau chỉ là khung minh họa vị trí; hai đường chéo nhau được đặt ở hai cao độ khác nhau nên đoạn vuông góc chung thẳng đứng. Hình chiếu song song rút gọn, số đo ghi kèm là số đo thật của mô hình.</p></div>
+</section>
+<footer>Giáo viên Dương Minh Nhựt</footer>
+<script>
+(() => {
+"use strict";
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace(".",","):"–";
+const DEG=Math.PI/180;
+const cv=$("cv"),ctx=cv.getContext("2d");
+let W=0,H=0;
+function resize(){const dpr=window.devicePixelRatio||1;W=Math.max(220,cv.clientWidth);H=Math.max(280,cv.clientHeight);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);render();}
+function line(x1,y1,x2,y2,c,w,dash){ctx.strokeStyle=c;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function dot(x,y,c,r){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r||5,0,2*Math.PI);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke();}
+function label(t,x,y,c,size,align){ctx.font="600 "+(size||15)+"px 'Segoe UI',Arial,sans-serif";ctx.textAlign=align||"center";ctx.lineWidth=4;ctx.strokeStyle="rgba(255,255,255,.9)";ctx.strokeText(t,x,y);ctx.fillStyle=c||"#1d2433";ctx.fillText(t,x,y);}
+function poly(pts,fill,stroke,w,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);}}
+function rightAngle(P,A,B,s,c){const u=[A[0]-P[0],A[1]-P[1]],v=[B[0]-P[0],B[1]-P[1]];const lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1;s=s||14;const p1=[P[0]+u[0]/lu*s,P[1]+u[1]/lu*s],p2=[P[0]+(u[0]/lu+v[0]/lv)*s,P[1]+(u[1]/lu+v[1]/lv)*s],p3=[P[0]+v[0]/lv*s,P[1]+v[1]/lv*s];ctx.strokeStyle=c||"#059669";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.lineTo(p3[0],p3[1]);ctx.stroke();}
+// Phép chiếu 3D: quay quanh trục đứng (yaw) rồi nghiêng (pitch); z là chiều cao
+let yaw=-0.65,pitch=0.52;
+function proj(p,scale,cx,cy){const[x,y,z]=p;const x1=x*Math.cos(yaw)-y*Math.sin(yaw),y1=x*Math.sin(yaw)+y*Math.cos(yaw);return[cx+x1*scale,cy+(y1*Math.sin(pitch)-z*Math.cos(pitch))*scale,y1];}
+function seg3(a,b,scale,cx,cy,c,w,dash){const A=proj(a,scale,cx,cy),B=proj(b,scale,cx,cy);line(A[0],A[1],B[0],B[1],c,w,dash);return[A,B];}
+function poly3(pts,scale,cx,cy,fill,stroke,w){poly(pts.map(p=>proj(p,scale,cx,cy)),fill,stroke,w);}
+let dragMode=null,lastPX=0,lastPY=0;
+function enableRotate(onDrag){cv.addEventListener("pointerdown",e=>{dragMode="rot";lastPX=e.clientX;lastPY=e.clientY;cv.setPointerCapture(e.pointerId);if(onDrag)onDrag(e,"down");});
+cv.addEventListener("pointermove",e=>{if(!dragMode)return;if(onDrag&&onDrag(e,"move"))return;yaw+=(e.clientX-lastPX)*0.008;pitch=Math.max(0.12,Math.min(1.25,pitch+(e.clientY-lastPY)*0.006));lastPX=e.clientX;lastPY=e.clientY;render();});
+cv.addEventListener("pointerup",()=>{dragMode=null;});cv.addEventListener("pointercancel",()=>{dragMode=null;});}
+let recN=0;const recRows=[];
+function setupTable(cols,rowFn,csvName){$("btnRec").addEventListener("click",()=>{const r=rowFn();recRows.push(r);const tr=document.createElement("tr");tr.innerHTML="<td>"+(++recN)+"</td>"+r.map(v=>"<td>"+v+"</td>").join("");$("tb").appendChild(tr);$("msg").textContent="Đã ghi dòng "+recN+".";});
+$("btnCsv").addEventListener("click",()=>{if(!recRows.length){$("msg").textContent="Chưa có dòng số liệu nào để xuất.";return;}
+const csv="\ufeff"+["Lần",...cols].join(";")+"\n"+recRows.map((r,i)=>[i+1,...r].join(";")).join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=csvName;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$("msg").textContent="Đã xuất CSV "+recRows.length+" dòng.";});}
+function clearTable(){$("tb").innerHTML="";recRows.length=0;recN=0;$("msg").textContent="";}
+
+
+const DEF={mode:0,h:3,d:2.5};
+let mode=0;
+function model(){const h=+$("h").value,d=+$("d").value;
+ // mode2: hai đường chéo nhau trong hộp: d1 qua (0,0,0) hướng x; d2 qua (0,d,h) hướng y -> khoảng cách = h (đoạn vuông góc chung đứng)
+ const dist=mode===0?h:(mode===1?h:h);
+ return{h,d,dist};}
+function ground(sc,cx,cy){poly3([[-4.5,-3,0],[5.5,-3,0],[5.5,3.2,0],[-4.5,3.2,0]],sc,cx,cy,"rgba(37,99,235,.08)","#93c5fd",1.5);
+for(let i=-4;i<=5;i++)seg3([i,-3,0],[i,3.2,0],sc,cx,cy,"rgba(147,197,253,.35)",1);
+for(let j=-3;j<=3;j++)seg3([-4.5,j,0],[5.5,j,0],sc,cx,cy,"rgba(147,197,253,.35)",1);
+const p=proj([5.2,2.9,0],sc,cx,cy);label("(P)",p[0],p[1]+16,"#2563eb",15);}
+function render(){if(!W||!H)return;const m=model();ctx.clearRect(0,0,W,H);
+const sc=Math.min(W,H)/11,cx=W/2,cy=H*0.64;
+if(mode===0){ // điểm - mặt phẳng
+ ground(sc,cx,cy);
+ const M=[0,0,m.h],Hpt=[0,0,0],B=[m.d,0,0];
+ seg3(M,B,sc,cx,cy,"#94a3b8",2,[6,5]);
+ seg3(Hpt,M,sc,cx,cy,"#e11d48",4);
+ const pM=proj(M,sc,cx,cy),pH=proj(Hpt,sc,cx,cy),pB=proj(B,sc,cx,cy);
+ dot(pM[0],pM[1],"#e11d48",6);dot(pH[0],pH[1],"#2563eb",5);dot(pB[0],pB[1],"#64748b",5);
+ label("M",pM[0],pM[1]-14,"#e11d48",16);label("H",pH[0]-14,pH[1]+16,"#2563eb",15);label("B",pB[0]+4,pB[1]+20,"#64748b",15);
+ rightAngle(pH,pM,pB,14);
+ const mid=proj([0,0,m.h/2],sc,cx,cy);label("MH = "+fmt(m.h,1)+" m",mid[0]-58,mid[1],"#e11d48",14);
+ const midMB=proj([m.d/2,0,m.h/2],sc,cx,cy);label("MB = "+fmt(Math.hypot(m.h,m.d))+" m",midMB[0]+52,midMB[1],"#64748b",13);
+ label("Khoảng cách từ M tới (P) là MH (đoạn vuông góc, ngắn nhất)",W/2,28,"#1d2433",15);
+}else if(mode===1){ // đường thẳng song song mặt phẳng
+ ground(sc,cx,cy);
+ const A=[-3.5,0,m.h],B=[4,0,m.h],A2=[-3.5,0,0];
+ seg3(A,B,sc,cx,cy,"#e11d48",4);
+ seg3(A,A2,sc,cx,cy,"#059669",3,[6,5]);
+ seg3([2,0,m.h],[2,0,0],sc,cx,cy,"#059669",2,[6,5]);
+ const pA=proj(A,sc,cx,cy),pB=proj(B,sc,cx,cy),pA2=proj(A2,sc,cx,cy);
+ dot(pA[0],pA[1],"#e11d48",5);label("d",pB[0]+16,pB[1],"#e11d48",17);
+ label("A",pA[0]-12,pA[1]-10,"#e11d48",15);label("A′",pA2[0]-12,pA2[1]+16,"#059669",15);
+ rightAngle(pA2,pA,proj([2,0,0],sc,cx,cy),14);
+ const mid=proj([-3.5,0,m.h/2],sc,cx,cy);label(fmt(m.h,1)+" m",mid[0]-40,mid[1],"#059669",14);
+ label("d ∥ (P): khoảng cách d–(P) bằng khoảng cách từ một điểm bất kì của d tới (P)",W/2,28,"#1d2433",15);
+}else{ // hai đường chéo nhau
+ const L=4.5;
+ // hộp mờ: đáy z=0, nắp z=h
+ poly3([[0,0,0],[L,0,0],[L,L,0],[0,L,0]],sc,cx,cy,"rgba(37,99,235,.06)","#93c5fd",1.5);
+ poly3([[0,0,m.h],[L,0,m.h],[L,L,m.h],[0,L,m.h]],sc,cx,cy,"rgba(5,150,105,.06)","#6ee7b7",1.5);
+ [[0,0],[L,0],[L,L],[0,L]].forEach(c=>seg3([c[0],c[1],0],[c[0],c[1],m.h],sc,cx,cy,"#cbd5e1",1.5,[4,4]));
+ // d1: trục x ở đáy (y=0,z=0); d2: hướng y ở nắp (x=d,z=h) -> đoạn vuông góc chung đứng tại (d,0)
+ seg3([-0.8,0,0],[L+0.8,0,0],sc,cx,cy,"#e11d48",4);
+ seg3([m.d,-0.8,m.h],[m.d,L+0.8,m.h],sc,cx,cy,"#2563eb",4);
+ seg3([m.d,0,0],[m.d,0,m.h],sc,cx,cy,"#059669",4);
+ const p1=proj([L+0.8,0,0],sc,cx,cy),p2=proj([m.d,L+0.8,m.h],sc,cx,cy);
+ label("d₁",p1[0]+16,p1[1],"#e11d48",16);label("d₂",p2[0],p2[1]-12,"#2563eb",16);
+ const pE=proj([m.d,0,0],sc,cx,cy),pF=proj([m.d,0,m.h],sc,cx,cy);
+ dot(pE[0],pE[1],"#059669",5);dot(pF[0],pF[1],"#059669",5);
+ label("E",pE[0]+14,pE[1]+16,"#059669",15);label("F",pF[0]+14,pF[1]-8,"#059669",15);
+ rightAngle(pE,pF,proj([L,0,0],sc,cx,cy),13);
+ rightAngle(pF,pE,proj([m.d,L,m.h],sc,cx,cy),13);
+ const mid=proj([m.d,0,m.h/2],sc,cx,cy);label("EF = "+fmt(m.h,1)+" m",mid[0]+56,mid[1],"#059669",14);
+ label("d₁, d₂ chéo nhau: khoảng cách là độ dài đoạn vuông góc chung EF",W/2,28,"#1d2433",15);
+}
+updateText(m);}
+function updateText(m){m=m||model();
+$("hv").textContent=fmt(m.h,1)+" m";$("dv").textContent=fmt(m.d,1)+" m";
+$("rDist").textContent=fmt(m.dist,1)+" m";
+$("rKind").textContent=["Điểm – mặt phẳng","Đường thẳng ∥ mặt phẳng","Hai đường chéo nhau"][mode];
+$("rMB").textContent=mode===0?fmt(Math.hypot(m.h,m.d))+" m":"–";
+$("rNote").textContent=mode===2?"EF ⊥ d₁ và EF ⊥ d₂":"Đoạn vuông góc là ngắn nhất";}
+function setMode(k){mode=k;[0,1,2].forEach(i=>$("btnM"+i).className=i===k?"on":"secondary");render();}
+function reset(){$("h").value=DEF.h;$("d").value=DEF.d;yaw=-0.65;pitch=0.52;clearTable();setMode(0);}
+$("h").addEventListener("input",render);$("d").addEventListener("input",render);
+[0,1,2].forEach(i=>$("btnM"+i).addEventListener("click",()=>setMode(i)));
+$("btnReset").addEventListener("click",reset);
+enableRotate();
+setupTable(["Loại khoảng cách","h (m)","d (m)","Khoảng cách (m)"],
+()=>{const m=model();return[["Điểm–mp","Đường ∥ mp","Chéo nhau"][mode],fmt(m.h,1),fmt(m.d,1),fmt(m.dist,1)];},
+"khoang-cach-khong-gian.csv");
+
+new ResizeObserver(resize).observe($("stage"));
+reset(); resize();
+})();
+</script>
+</body>
+</html>

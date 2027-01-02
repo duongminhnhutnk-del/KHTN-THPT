@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tích của một vectơ với một số – Mô phỏng Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--teal:#0f766e;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.legend{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.85rem;display:flex;flex-direction:column;gap:3px;pointer-events:none}
+.legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.mode{background:#e7ecf6;color:var(--ink);flex:1}
+button.mode.active{background:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.vec{position:relative;display:inline-block;font-style:italic;font-family:"Times New Roman",serif;padding-top:.18em}
+.vec::after{content:"→";position:absolute;left:50%;top:-.52em;transform:translateX(-50%) scaleX(.75);font-size:.72em;font-style:normal;font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 .12em;font-size:.82em;line-height:1.15}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em}
+.frac>span:last-child{padding:0 .25em}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tích của một vectơ với một số</h1>
+  <span class="tag">Toán 10 · Bài 9. Tích của một vectơ với một số · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Mặt phẳng lưới với vectơ a kéo được đầu mút A, vectơ k nhân a co giãn và đổi chiều theo hệ số k; chế độ thứ hai có đoạn AB và điểm M chia đoạn theo tỉ số."></canvas>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Ý tưởng chính</h2>
+      <div class="problem" id="problem"></div>
+      <p class="note" style="margin-top:8px" id="dragHint"></p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="btns" style="margin:0 0 12px">
+        <button class="mode active" id="modeK">1 · Vectơ <span class="var">k</span><span class="vec">a</span></button>
+        <button class="mode" id="modeS">2 · Chia đoạn <span class="var">AB</span></button>
+      </div>
+      <div class="ctrl"><label for="coef" id="coefLabel">Hệ số <span class="var">k</span></label><output id="coefv"></output>
+        <input type="range" id="coef" min="-3" max="3" step="0.25" value="1.5"></div>
+      <div class="btns" id="presets"></div>
+      <div class="checks" style="margin-top:8px">
+        <label><input type="checkbox" id="chkGrid" checked> Hiện lưới đơn vị</label>
+        <label><input type="checkbox" id="chkGhost" checked> <span id="ghostLabel">Hiện các bội −2<span class="vec">a</span>, −<span class="vec">a</span>, 2<span class="vec">a</span> để so sánh</span></label>
+        <label><input type="checkbox" id="chkLine" checked> Hiện đường thẳng chứa các điểm thẳng hàng</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Số đo đồng bộ</h2>
+      <div class="readout">
+        <div><small id="r1Label">–</small><b id="r1">–</b></div>
+        <div class="hot"><small id="r2Label">–</small><b id="r2">–</b></div>
+        <div><small id="r3Label">–</small><b id="r3">–</b></div>
+        <div class="hot"><small id="r4Label">–</small><b id="r4">–</b></div>
+        <div><small id="r5Label">–</small><b id="r5">–</b></div>
+        <div><small id="r6Label">–</small><b id="r6">–</b></div>
+      </div>
+      <p class="note" id="verdict" style="margin-top:8px"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh nêu được định nghĩa tích của một vectơ với một số (cùng hướng khi <span class="var">k</span> &gt; 0, ngược hướng khi <span class="var">k</span> &lt; 0, độ dài bằng |<span class="var">k</span>|·|<span class="vec">a</span>|), dùng điều kiện <span class="vec">AM</span> = <span class="var">s</span><span class="vec">AB</span> để nhận biết ba điểm thẳng hàng và xác định điểm chia đoạn <span class="var">AB</span> theo một tỉ số cho trước, kể cả trung điểm.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>Chế độ 1: kéo đầu mút <span class="var">A</span> để đổi vectơ <span class="vec">a</span>, kéo thanh hệ số <span class="var">k</span> qua các giá trị âm, 0 và dương; bấm các nút giá trị đặc biệt để đặt <span class="var">k</span> chính xác. Chế độ 2: kéo hai đầu <span class="var">A</span>, <span class="var">B</span> và kéo thanh <span class="var">s</span> để điểm <span class="var">M</span> chạy trên đường thẳng <span class="var">AB</span>; chú ý khi <span class="var">M</span> nằm giữa, trùng đầu mút hay nằm ngoài đoạn. Ghi số liệu ở vài hệ số rồi xuất CSV để so sánh độ dài.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Các điểm kéo được bắt vào lưới nửa đơn vị để đọc số chính xác; 1 ô lưới ứng với 1 đơn vị độ dài. Khi |<span class="var">k</span>| lớn, hình tự thu nhỏ tỉ lệ để đầu mút vẫn trong khung — độ dài thật luôn đọc ở thẻ số đo, không đo bằng thước trên màn hình. Hệ số <span class="var">k</span> giới hạn từ −3 đến 3 và <span class="var">s</span> từ −1 đến 2 cho vừa khung; ngoài miền này quy luật vẫn đúng như trong sách. Nếu <span class="vec">a</span> là vectơ-không (kéo <span class="var">A</span> trùng <span class="var">O</span>) thì <span class="var">k</span><span class="vec">a</span> luôn là vectơ-không với mọi <span class="var">k</span>.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Khi <span class="var">k</span> đi từ 2 xuống −2, vectơ <span class="var">k</span><span class="vec">a</span> thay đổi thế nào? Tại <span class="var">k</span> nào nó biến mất?</summary>
+      <p>Gợi ý: kéo thanh <span class="var">k</span> thật chậm và theo dõi đầu mút. Độ dài giảm dần về 0 khi <span class="var">k</span> tiến tới 0, rồi vectơ xuất hiện ở phía ngược lại và dài dần; tại <span class="var">k</span> = 0 ta được vectơ-không, không có hướng xác định.</p></details>
+    <details><summary>2. Muốn <span class="var">k</span><span class="vec">a</span> ngược hướng với <span class="vec">a</span> và dài gấp rưỡi <span class="vec">a</span> thì chọn <span class="var">k</span> bằng bao nhiêu?</summary>
+      <p>Gợi ý: ngược hướng cần <span class="var">k</span> âm, dài gấp rưỡi cần |<span class="var">k</span>| = 1,5. Vậy <span class="var">k</span> = −1,5; bấm nút giá trị tương ứng để kiểm tra số đo độ dài.</p></details>
+    <details><summary>3. Ở chế độ 2, <span class="var">s</span> bằng bao nhiêu thì <span class="var">M</span> là trung điểm của <span class="var">AB</span>? Khi nào <span class="var">AM</span> : <span class="var">MB</span> = 2 : 1?</summary>
+      <p>Gợi ý: trung điểm ứng với <span class="vec">AM</span> = <span class="frac"><span>1</span><span>2</span></span><span class="vec">AB</span> nên <span class="var">s</span> = 0,5. Tỉ số 2 : 1 nghĩa là <span class="var">AM</span> chiếm hai phần trong ba phần của <span class="var">AB</span>, tức <span class="var">s</span> = <span class="frac"><span>2</span><span>3</span></span> ≈ 0,67 — đúng vị trí trọng tâm chia đường trung tuyến theo tỉ số 2 : 1.</p></details>
+    <details><summary>4. Vì sao chỉ cần <span class="vec">AM</span> = <span class="var">s</span><span class="vec">AB</span> là kết luận được <span class="var">A</span>, <span class="var">M</span>, <span class="var">B</span> thẳng hàng?</summary>
+      <p>Gợi ý: hai vectơ <span class="vec">AM</span> và <span class="vec">AB</span> cùng gốc <span class="var">A</span> và là bội của nhau nên cùng phương; hai đường thẳng <span class="var">AM</span> và <span class="var">AB</span> cùng đi qua <span class="var">A</span> và cùng phương nên trùng nhau. Đây là điều kiện thẳng hàng của ba điểm trong sách.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>Chế độ</th><th>Hệ số</th><th>Vectơ gốc</th><th>Vectơ kết quả</th><th>Độ dài gốc</th><th>Độ dài kết quả</th><th>Nhận xét</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",").replace("-0,00", "0,00") : "–";
+  const trim = x => fmt(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : (Math.abs(x * 10 - Math.round(x * 10)) < 1e-9 ? 1 : 2));
+  const pt = p => "(" + trim(p.x) + "; " + trim(p.y) + ")";
+  const len = p => Math.hypot(p.x, p.y);
+
+  // ---------- MÔ HÌNH ----------
+  // Chế độ k: a = OA (A kéo được), vectơ kết quả k·a có đầu mút B = k·A.
+  // Chế độ s: M = A + s·(B − A), tức AM = s·AB; s = 0 tại A, s = 1 tại B.
+  const DEF = { mode: "k", k: 1.5, s: 2 / 3, A: { x: 3, y: 1.5 }, P: { x: -4, y: -1.5 }, Q: { x: 3.5, y: 2 } };
+  const S = JSON.parse(JSON.stringify(DEF));
+  const records = [];
+
+  const modelK = () => ({ a: S.A, ka: { x: S.k * S.A.x, y: S.k * S.A.y } });
+  const modelS = () => {
+    const ab = { x: S.Q.x - S.P.x, y: S.Q.y - S.P.y };
+    const M = { x: S.P.x + S.s * ab.x, y: S.P.y + S.s * ab.y };
+    return { ab, M, am: { x: S.s * ab.x, y: S.s * ab.y }, mb: { x: S.Q.x - M.x, y: S.Q.y - M.y } };
+  };
+  function directionText() {
+    if (len(S.A) < 1e-9) return "a là vectơ-không";
+    if (Math.abs(S.k) < 1e-9) return "vectơ-không";
+    return S.k > 0 ? "cùng hướng với a" : "ngược hướng với a";
+  }
+  function ratioText() {
+    const { am, mb } = modelS();
+    if (len(mb) < 1e-9) return "M trùng B";
+    if (len(am) < 1e-9) return "M trùng A";
+    const r = len(am) / len(mb);
+    // rút gọn tỉ số đẹp khi gần số hữu tỉ đơn giản
+    for (let q = 1; q <= 6; q++) {
+      const p = Math.round(r * q);
+      if (p >= 1 && Math.abs(r - p / q) < 0.01) return "AM : MB = " + p + " : " + q;
+    }
+    return "AM : MB ≈ " + fmt(r) + " : 1";
+  }
+  function positionText() {
+    if (Math.abs(S.s) < 1e-9) return "M trùng A";
+    if (Math.abs(S.s - 1) < 1e-9) return "M trùng B";
+    if (Math.abs(S.s - 0.5) < 1e-9) return "M là trung điểm của AB";
+    if (S.s > 0 && S.s < 1) return "M nằm giữa A và B";
+    return S.s > 1 ? "M nằm ngoài đoạn, phía B" : "M nằm ngoài đoạn, phía A";
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+  function computeView() {
+    let ex = 7.5, ey = 4.6;
+    if (S.mode === "k") {
+      const { ka } = modelK();
+      ex = Math.max(ex, Math.abs(ka.x) + 1.2, Math.abs(S.A.x) * 2 + 1.2);
+      ey = Math.max(ey, Math.abs(ka.y) + 1.2, Math.abs(S.A.y) * 2 + 1.2);
+    } else {
+      const { M } = modelS();
+      ex = Math.max(ex, Math.abs(M.x) + 1.2);
+      ey = Math.max(ey, Math.abs(M.y) + 1.2);
+    }
+    const scale = Math.min(W / (2 * ex), H / (2 * ey));
+    view = { scale, ex, ey, X: x => W / 2 + x * scale, Y: y => H / 2 - y * scale };
+  }
+  function label(text, x, y, color, align, size) {
+    ctx.font = "600 " + (size || 14) + "px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.9)";
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = color; ctx.fillText(text, x, y);
+  }
+  // Nhãn vectơ: chữ nghiêng serif, mũi tên nhỏ phía trên
+  function vecLabel(text, x, y, color, align) {
+    ctx.font = "italic 600 16px 'Times New Roman', serif";
+    const w = ctx.measureText(text).width;
+    let x0 = x; if (align === "center") x0 = x - w / 2; if (align === "right") x0 = x - w;
+    ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.9)";
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.strokeText(text, x0, y);
+    ctx.fillStyle = color; ctx.fillText(text, x0, y);
+    ctx.strokeStyle = color; ctx.lineWidth = 1.6;
+    const ay = y - 12;
+    ctx.beginPath(); ctx.moveTo(x0 + 1, ay); ctx.lineTo(x0 + w - 1, ay); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x0 + w - 1, ay);
+    ctx.lineTo(x0 + w - 6, ay - 3); ctx.lineTo(x0 + w - 6, ay + 3); ctx.closePath();
+    ctx.fillStyle = color; ctx.fill();
+  }
+  function arrow(x1, y1, x2, y2, color, width, dash) {
+    const d = Math.hypot(x2 - x1, y2 - y1);
+    ctx.strokeStyle = color; ctx.lineWidth = width || 3; ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
+    if (d < 6) return;
+    const a = Math.atan2(y2 - y1, x2 - x1), s = 11;
+    ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - s * Math.cos(a - 0.42), y2 - s * Math.sin(a - 0.42));
+    ctx.lineTo(x2 - s * Math.cos(a + 0.42), y2 - s * Math.sin(a + 0.42));
+    ctx.closePath(); ctx.fill();
+  }
+  function dot(p, color, r) {
+    ctx.fillStyle = color; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(view.X(p.x), view.Y(p.y), r || 7, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+  }
+  function drawGrid() {
+    if (!$("chkGrid").checked) return;
+    ctx.lineWidth = 1;
+    const gx = Math.ceil(view.ex), gy = Math.ceil(view.ey);
+    for (let i = -gx; i <= gx; i++) {
+      ctx.strokeStyle = i === 0 ? "#cbd5e1" : "#e8edf6";
+      ctx.beginPath(); ctx.moveTo(view.X(i), 0); ctx.lineTo(view.X(i), H); ctx.stroke();
+    }
+    for (let j = -gy; j <= gy; j++) {
+      ctx.strokeStyle = j === 0 ? "#cbd5e1" : "#e8edf6";
+      ctx.beginPath(); ctx.moveTo(0, view.Y(j)); ctx.lineTo(W, view.Y(j)); ctx.stroke();
+    }
+  }
+  function render() {
+    if (!W || !H) return;
+    computeView();
+    ctx.clearRect(0, 0, W, H);
+    drawGrid();
+    if (S.mode === "k") renderK(); else renderS();
+  }
+  function renderK() {
+    const { a, ka } = modelK();
+    const O = { x: 0, y: 0 };
+    // đường thẳng qua O, A, B
+    if ($("chkLine").checked && len(a) > 1e-9) {
+      const u = { x: a.x / len(a), y: a.y / len(a) }, L = Math.hypot(view.ex, view.ey) + 2;
+      ctx.strokeStyle = "#c7d2fe"; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(view.X(-u.x * L), view.Y(-u.y * L));
+      ctx.lineTo(view.X(u.x * L), view.Y(u.y * L));
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    // các bội nguyên để so sánh
+    if ($("chkGhost").checked && len(a) > 1e-9) {
+      for (const m of [-2, -1, 2]) {
+        const p = { x: m * a.x, y: m * a.y };
+        arrow(view.X(0), view.Y(0), view.X(p.x), view.Y(p.y), "rgba(100,116,139,.45)", 2, [4, 4]);
+        vecLabel((m === -1 ? "−" : m < 0 ? "−" + Math.abs(m) : m) + "a", view.X(p.x), view.Y(p.y) - 16, "#64748b", "center");
+      }
+    }
+    // vectơ k·a (vẽ trước để a nằm trên khi trùng)
+    if (len(ka) > 1e-9) {
+      arrow(view.X(0), view.Y(0), view.X(ka.x), view.Y(ka.y), "#e11d48", 4);
+      vecLabel("k a", view.X(ka.x), view.Y(ka.y) + (ka.y >= 0 ? -20 : 22), "#be123c", "center");
+      label("B " + pt(ka), view.X(ka.x) + 12, view.Y(ka.y) + (ka.y >= 0 ? 18 : -18), "#be123c", "left", 13);
+    } else {
+      label("k a = vectơ-không tại O", view.X(0) - 12, view.Y(0) + 30, "#be123c", "right", 13);
+    }
+    // vectơ a
+    if (len(a) > 1e-9) {
+      arrow(view.X(0), view.Y(0), view.X(a.x), view.Y(a.y), "#1d4ed8", 4);
+      vecLabel("a", view.X(a.x / 2), view.Y(a.y / 2) - 18, "#1d4ed8", "center");
+    }
+    dot(O, "#334155", 6);
+    label("O", view.X(0) - 14, view.Y(0) + 14, "#334155", "center");
+    dot(a, "#1d4ed8", 9);
+    label("A " + pt(a), view.X(a.x), view.Y(a.y) + (a.y >= 0 ? 22 : -22), "#1d4ed8", "center", 13);
+    if (len(ka) > 1e-9) dot(ka, "#e11d48", 8);
+  }
+  function renderS() {
+    const { ab, M } = modelS();
+    const A = S.P, B = S.Q;
+    if ($("chkLine").checked && len(ab) > 1e-9) {
+      const u = { x: ab.x / len(ab), y: ab.y / len(ab) }, L = Math.hypot(view.ex, view.ey) + 2;
+      ctx.strokeStyle = "#c7d2fe"; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(view.X(A.x - u.x * L), view.Y(A.y - u.y * L));
+      ctx.lineTo(view.X(A.x + u.x * L), view.Y(A.y + u.y * L));
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    // đoạn AB và hai phần AM, MB
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(view.X(A.x), view.Y(A.y)); ctx.lineTo(view.X(B.x), view.Y(B.y)); ctx.stroke();
+    arrow(view.X(A.x), view.Y(A.y), view.X(M.x), view.Y(M.y), "#e11d48", 4);
+    if ($("chkGhost").checked) {
+      // vectơ AB vẽ lệch song song để so sánh với AM
+      const u = len(ab) > 1e-9 ? { x: -ab.y / len(ab), y: ab.x / len(ab) } : { x: 0, y: 1 };
+      const off = 0.55;
+      const A2 = { x: A.x + u.x * off, y: A.y + u.y * off }, B2 = { x: B.x + u.x * off, y: B.y + u.y * off };
+      arrow(view.X(A2.x), view.Y(A2.y), view.X(B2.x), view.Y(B2.y), "rgba(29,78,216,.55)", 3, [5, 4]);
+      vecLabel("AB", view.X((A2.x + B2.x) / 2), view.Y((A2.y + B2.y) / 2) - 16, "#1d4ed8", "center");
+    }
+    vecLabel("AM", view.X((A.x + M.x) / 2), view.Y((A.y + M.y) / 2) + 20, "#be123c", "center");
+    // trung điểm tham chiếu
+    const mid = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+    ctx.strokeStyle = "#0f766e"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(view.X(mid.x), view.Y(mid.y), 6, 0, 2 * Math.PI); ctx.stroke();
+    label("trung điểm", view.X(mid.x), view.Y(mid.y) - 18, "#0f766e", "center", 12);
+    dot(A, "#1d4ed8", 9); label("A " + pt(A), view.X(A.x), view.Y(A.y) + 22, "#1d4ed8", "center", 13);
+    dot(B, "#0f766e", 9); label("B " + pt(B), view.X(B.x), view.Y(B.y) - 22, "#0f766e", "center", 13);
+    dot(M, "#e11d48", 9); label("M " + pt(M), view.X(M.x), view.Y(M.y) - 24, "#be123c", "center", 13);
+  }
+
+  // ---------- CHỮ / BẢNG ----------
+  const V = t => '<span class="vec">' + t + "</span>";
+  const VAR = t => '<span class="var">' + t + "</span>";
+  function setModeUI() {
+    const isK = S.mode === "k";
+    $("modeK").classList.toggle("active", isK);
+    $("modeS").classList.toggle("active", !isK);
+    const coef = $("coef");
+    if (isK) { coef.min = -3; coef.max = 3; coef.step = 0.25; coef.value = S.k; }
+    else { coef.min = -1; coef.max = 2; coef.step = 0.01; coef.value = S.s; }
+    $("coefLabel").innerHTML = isK ? "Hệ số " + VAR("k") : "Hệ số " + VAR("s") + " trong " + V("AM") + " = " + VAR("s") + V("AB");
+    $("ghostLabel").innerHTML = isK
+      ? "Hiện các bội −2" + V("a") + ", −" + V("a") + ", 2" + V("a") + " để so sánh"
+      : "Hiện " + V("AB") + " vẽ lệch song song để so sánh với " + V("AM");
+    $("legend").innerHTML = isK
+      ? '<span><i class="dot" style="background:#1d4ed8"></i>' + V("a") + " = " + V("OA") + " (kéo điểm A)</span>" +
+        '<span><i class="dot" style="background:#e11d48"></i>' + VAR("k") + V("a") + " = " + V("OB") + "</span>" +
+        '<span><i class="dot" style="background:#94a3b8"></i>các bội nguyên của ' + V("a") + "</span>"
+      : '<span><i class="dot" style="background:#1d4ed8"></i>điểm A (kéo được)</span>' +
+        '<span><i class="dot" style="background:#0f766e"></i>điểm B (kéo được)</span>' +
+        '<span><i class="dot" style="background:#e11d48"></i>điểm M, ' + V("AM") + " = " + VAR("s") + V("AB") + "</span>";
+    $("problem").innerHTML = isK
+      ? "Cho vectơ " + V("a") + " = " + V("OA") + " và số " + VAR("k") + ". Vectơ " + VAR("k") + V("a") +
+        " cùng hướng với " + V("a") + " nếu " + VAR("k") + " &gt; 0, ngược hướng nếu " + VAR("k") +
+        " &lt; 0, và có độ dài |" + VAR("k") + V("a") + "| = |" + VAR("k") + "|·|" + V("a") + "|."
+      : "Điểm " + VAR("M") + " thỏa " + V("AM") + " = " + VAR("s") + V("AB") + " luôn nằm trên đường thẳng " +
+        VAR("AB") + ": ba điểm " + VAR("A") + ", " + VAR("M") + ", " + VAR("B") + " thẳng hàng. " +
+        VAR("s") + " = 0,5 cho trung điểm; " + VAR("s") + " = <span class=\"frac\"><span>2</span><span>3</span></span> cho " +
+        VAR("AM") + " : " + VAR("MB") + " = 2 : 1.";
+    $("dragHint").textContent = isK
+      ? "Kéo điểm A xanh để đổi vectơ a; kéo thanh k để co giãn, đổi chiều vectơ đỏ."
+      : "Kéo hai điểm A, B để đổi đoạn; kéo thanh s để điểm M chạy dọc đường thẳng AB.";
+    // nút giá trị đặc biệt
+    const presets = isK
+      ? [[2, "k = 2"], [0.5, "k = 0,5"], [0, "k = 0"], [-1, "k = −1"], [-1.5, "k = −1,5"]]
+      : [[0, "s = 0 (tại A)"], [1 / 3, "s = ⅓"], [0.5, "s = 0,5 (trung điểm)"], [2 / 3, "s = ⅔ (tỉ số 2 : 1)"], [1, "s = 1 (tại B)"], [1.5, "s = 1,5 (ngoài đoạn)"]];
+    $("presets").innerHTML = "";
+    for (const [v, t] of presets) {
+      const b = document.createElement("button");
+      b.className = "secondary"; b.textContent = t;
+      b.addEventListener("click", () => {
+        if (S.mode === "k") S.k = v; else S.s = v;
+        $("coef").value = v; refresh();
+      });
+      $("presets").appendChild(b);
+    }
+  }
+  function updateText() {
+    if (S.mode === "k") {
+      const { a, ka } = modelK();
+      $("coefv").textContent = trim(S.k);
+      $("r1Label").innerHTML = V("a") + " = " + V("OA");
+      $("r1").textContent = pt(a);
+      $("r2Label").innerHTML = VAR("k") + V("a") + " với " + VAR("k") + " = " + trim(S.k);
+      $("r2").textContent = pt(ka);
+      $("r3Label").innerHTML = "|" + V("a") + "|";
+      $("r3").textContent = fmt(len(a)) + " đơn vị";
+      $("r4Label").innerHTML = "|" + VAR("k") + V("a") + "| = |" + VAR("k") + "|·|" + V("a") + "|";
+      $("r4").textContent = fmt(len(ka)) + " đơn vị";
+      $("r5Label").textContent = "Hướng của k·a".replace("k·a", "vectơ kết quả");
+      $("r5").textContent = directionText();
+      $("r6Label").innerHTML = "Tỉ số độ dài |" + VAR("k") + V("a") + "| : |" + V("a") + "|";
+      $("r6").textContent = len(a) > 1e-9 ? fmt(Math.abs(S.k)) + " : 1" : "–";
+      $("verdict").innerHTML = len(a) < 1e-9
+        ? "Vectơ " + V("a") + " đang là vectơ-không nên " + VAR("k") + V("a") + " là vectơ-không với mọi " + VAR("k") + ". Kéo điểm A ra khỏi O để tiếp tục."
+        : "Ba điểm O, A, B thẳng hàng vì " + V("OB") + " = " + VAR("k") + V("OA") + ". " +
+          (Math.abs(S.k) > 1 ? "Vectơ bị kéo dài." : Math.abs(S.k) === 1 ? "Độ dài giữ nguyên." :
+           Math.abs(S.k) > 0 ? "Vectơ bị thu ngắn." : "Vectơ thu về một điểm.");
+    } else {
+      const { ab, M, am, mb } = modelS();
+      $("coefv").textContent = fmt(S.s);
+      $("r1Label").innerHTML = V("AB");
+      $("r1").textContent = pt(ab);
+      $("r2Label").innerHTML = V("AM") + " = " + VAR("s") + V("AB");
+      $("r2").textContent = pt(am);
+      $("r3Label").textContent = "Độ dài AB";
+      $("r3").textContent = fmt(len(ab)) + " đơn vị";
+      $("r4Label").textContent = "Độ dài AM · MB";
+      $("r4").textContent = fmt(len(am)) + " · " + fmt(len(mb)) + " đơn vị";
+      $("r5Label").textContent = "Tỉ số chia đoạn";
+      $("r5").textContent = ratioText();
+      $("r6Label").textContent = "Tọa độ điểm M";
+      $("r6").textContent = pt(M);
+      $("verdict").textContent = positionText() + ". Vì AM và AB cùng gốc A và là bội của nhau nên A, M, B thẳng hàng với mọi s.";
+    }
+  }
+  function refresh() { render(); updateText(); }
+
+  // ---------- SỰ KIỆN ----------
+  $("modeK").addEventListener("click", () => { S.mode = "k"; setModeUI(); refresh(); });
+  $("modeS").addEventListener("click", () => { S.mode = "s"; setModeUI(); refresh(); });
+  $("coef").addEventListener("input", e => {
+    if (S.mode === "k") S.k = +e.target.value; else S.s = +e.target.value;
+    refresh();
+  });
+  ["chkGrid", "chkGhost", "chkLine"].forEach(id => $(id).addEventListener("change", render));
+
+  let drag = null;
+  const toData = e => {
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left - W / 2) / view.scale, y: (H / 2 - (e.clientY - r.top)) / view.scale };
+  };
+  const snap = v => Math.round(v * 2) / 2;
+  const clamp = (v, m) => Math.min(Math.max(v, -m), m);
+  cv.addEventListener("pointerdown", e => {
+    if (!view) return;
+    const d = toData(e);
+    const targets = S.mode === "k" ? [["A", S.A]] : [["P", S.P], ["Q", S.Q]];
+    for (const [name, p] of targets) {
+      if (Math.hypot(d.x - p.x, d.y - p.y) * view.scale < 30) {
+        drag = name; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; return;
+      }
+    }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const d = toData(e);
+    const p = { x: clamp(snap(d.x), 5.5), y: clamp(snap(d.y), 4) };
+    if (drag === "A") S.A = p; else if (drag === "P") S.P = p; else S.Q = p;
+    refresh();
+  });
+  const stopDrag = () => { drag = null; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  $("btnRec").addEventListener("click", () => {
+    let row;
+    if (S.mode === "k") {
+      const { a, ka } = modelK();
+      row = ["k·a", trim(S.k), pt(a), pt(ka), fmt(len(a)), fmt(len(ka)), directionText()];
+    } else {
+      const { ab, am } = modelS();
+      row = ["Chia đoạn", fmt(S.s), pt(ab), pt(am), fmt(len(ab)), fmt(len(am)), ratioText()];
+    }
+    records.push(row);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td>" + row.map(c => "<td>" + c + "</td>").join("");
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi số liệu lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan", "Che do", "He so", "Vecto goc", "Vecto ket qua", "Do dai goc", "Do dai ket qua", "Nhan xet"]]
+      .concat(records.map((r, i) => [i + 1].concat(r)));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-tich-vecto-voi-so.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    Object.assign(S, JSON.parse(JSON.stringify(DEF)));
+    $("chkGrid").checked = $("chkGhost").checked = $("chkLine").checked = true;
+    $("msg").textContent = "";
+    setModeUI(); refresh();
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  setModeUI(); resize(); updateText();
+})();
+</script>
+</body>
+</html>

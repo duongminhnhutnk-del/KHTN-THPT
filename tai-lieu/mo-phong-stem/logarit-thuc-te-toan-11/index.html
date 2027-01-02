@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lôgarit trong thực tế: pH – Richter – Decibel – Mô phỏng Toán 11</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#0f766e;--accent2:#b45309;--line:#dde3ee;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{padding:14px 20px;background:linear-gradient(90deg,#083344,#0f766e);color:#fff;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.3rem}header .tag{font-size:.88rem;opacity:.92}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(80vh,700px);min-height:470px;padding:0;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none}
+.side{display:flex;flex-direction:column;gap:12px}
+h2{font-size:1rem;margin-bottom:8px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}
+button{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.tab{background:#e7ecf6;color:var(--ink);padding:9px 4px;font-size:.92rem}
+button.tab.active{background:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:8px}
+.ctrl label{font-size:.92rem}.ctrl output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent);height:28px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.presets button{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:5px 9px;font-size:.84rem;font-weight:600}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.formula{background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:10px 12px;font-size:1.02rem;text-align:center;margin:8px 0;overflow-wrap:anywhere}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums;font-size:.98rem}
+.note{font-size:.88rem;color:var(--muted)}
+.compare{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem;margin-top:8px}
+.below{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;padding:0 16px 16px;max-width:1400px;margin:auto}
+.below ul,.below ol{padding-left:20px}.below li{margin:5px 0}
+.hint{display:none;background:#f0fdfa;border-radius:8px;padding:8px;margin:6px 0;font-size:.9rem}
+.hint.show{display:block}
+.qbtn{background:#e7ecf6;color:var(--ink);padding:4px 10px;font-size:.83rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+sup{font-size:.72em}
+footer{text-align:center;padding:14px;color:var(--muted);font-size:.9rem}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:64vh;min-height:430px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Lôgarit trong thực tế: pH – Richter – Decibel</h1>
+  <span class="tag">Toán 11 · Bài 19. Lôgarit · Mô phỏng thang lôgarit</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage"><canvas id="cv" aria-label="Khu vực mô phỏng thang lôgarit: pH, độ Richter và decibel"></canvas></section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán</h2>
+      <p class="note">Nồng độ ion, biên độ động đất và cường độ âm thay đổi hàng tỉ lần. Thang lôgarit “nén” khoảng giá trị khổng lồ ấy thành vài đơn vị dễ đọc: <b>mỗi bước đều nhau trên thang ứng với phép nhân với 10</b> ở đại lượng gốc.</p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="tab-ph">pH</button>
+        <button class="tab" id="tab-richter">Richter</button>
+        <button class="tab" id="tab-db">Decibel</button>
+      </div>
+      <div class="ctrl"><label id="sliderLabel" for="mainSlider">Độ pH</label><output id="sliderOut"></output>
+        <input type="range" id="mainSlider" min="0" max="14" step="0.1" value="7"></div>
+      <p class="note" id="sliderNote"></p>
+      <div class="presets" id="presets"></div>
+      <div class="btns">
+        <button id="btnX10">Đại lượng gốc × 10</button>
+        <button id="btnX100" class="secondary">× 100</button>
+        <button id="btnDiv10" class="secondary">÷ 10</button>
+      </div>
+      <div class="btns">
+        <button id="btnRec" class="secondary">＋ Ghi số liệu</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Phép tính lôgarit</h2>
+      <div class="formula" id="formula"></div>
+      <div class="readout">
+        <div><small id="r1Label">–</small><b id="r1">–</b></div>
+        <div><small id="r2Label">–</small><b id="r2">–</b></div>
+        <div><small id="r3Label">–</small><b id="r3">–</b></div>
+        <div><small>Nhận xét</small><b id="r4">–</b></div>
+      </div>
+      <div class="compare" id="compare"></div>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <ul>
+      <li><b>Mục tiêu:</b> dùng định nghĩa lôgarit thập phân để đọc ba thang đo thực tế; giải thích được vì sao tăng 1 đơn vị trên thang nghĩa là đại lượng gốc gấp 10 lần.</li>
+      <li>Chọn bối cảnh <b>pH / Richter / Decibel</b>, kéo thanh trượt hoặc bấm dung dịch – sự kiện – âm thanh mẫu.</li>
+      <li>Bấm <b>× 10</b> và <b>× 100</b> để thấy thang chỉ dịch 1 – 2 đơn vị (pH giảm, Richter và decibel tăng).</li>
+      <li>Ghi lại vài mốc vào bảng số liệu rồi xuất CSV để so sánh.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <ol>
+      <li>Nước chanh có pH ≈ 2, nước tinh khiết pH = 7. Nồng độ H<sup>+</sup> của nước chanh gấp bao nhiêu lần?
+        <br><button class="qbtn" data-hint="h1">Xem gợi ý</button><div class="hint" id="h1">Chênh 5 đơn vị pH nên tỉ số nồng độ là 10<sup>5</sup> = 100 000 lần.</div></li>
+      <li>Động đất 7 độ Richter so với 5 độ: biên độ gấp mấy lần, năng lượng gấp khoảng mấy lần?
+        <br><button class="qbtn" data-hint="h2">Xem gợi ý</button><div class="hint" id="h2">Biên độ gấp 10<sup>2</sup> = 100 lần; năng lượng gấp khoảng 31,6<sup>2</sup> ≈ 1 000 lần.</div></li>
+      <li>Tiếng nói chuyện 60 dB, tiếng thì thầm 30 dB. Cường độ âm nói chuyện gấp mấy lần thì thầm?
+        <br><button class="qbtn" data-hint="h3">Xem gợi ý</button><div class="hint" id="h3">Chênh 30 dB = 3 bước 10 dB nên cường độ gấp 10<sup>3</sup> = 1 000 lần.</div></li>
+      <li>Vì sao không dùng thang tuyến tính cho các đại lượng này?
+        <br><button class="qbtn" data-hint="h4">Xem gợi ý</button><div class="hint" id="h4">Vì giá trị trải từ 10<sup>−14</sup> đến 1 (pH) hay gấp hàng tỉ lần (âm thanh): thang tuyến tính sẽ làm các giá trị nhỏ dính sát vào 0, không đọc được. Lôgarit biến phép nhân thành phép cộng.</div></li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Giả định · Giới hạn mô hình</h2>
+    <ul>
+      <li>pH = −log[H<sup>+</sup>] với [H<sup>+</sup>] tính bằng mol/L; giá trị dung dịch mẫu là số gần đúng thường gặp ở 25 °C, thực tế dao động theo mẫu.</li>
+      <li>Độ Richter <span class="var">M</span> = log(<span class="var">A</span>/<span class="var">A</span><sub>0</sub>) là thang gốc (biên độ <span class="var">A</span> so với biên độ chuẩn <span class="var">A</span><sub>0</sub>); năng lượng giải phóng tỉ lệ với 10<sup>1,5<span class="var">M</span></sup> nên mỗi độ tăng năng lượng khoảng 31,6 lần. Động đất lớn hiện nay thường đo bằng thang mômen.</li>
+      <li>Mức cường độ âm <span class="var">L</span> = 10·log(<span class="var">I</span>/<span class="var">I</span><sub>0</sub>) dB với <span class="var">I</span><sub>0</sub> = 10<sup>−12</sup> W/m² là ngưỡng nghe; mức âm mẫu phụ thuộc khoảng cách đo. Âm từ khoảng 85 dB kéo dài có thể gây hại thính giác.</li>
+      <li>Hình vẽ minh họa đã nén theo thang lôgarit, không vẽ đúng tỉ lệ tuyến tính của đại lượng gốc.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Bảng ghi số liệu</h2>
+    <table><thead><tr><th>Lần</th><th>Bối cảnh</th><th>Giá trị thang</th><th>Đại lượng gốc</th></tr></thead><tbody id="tb"></tbody></table>
+    <div class="btns">
+      <button id="btnCsv" class="secondary">Xuất CSV</button>
+      <button id="btnClear" class="secondary">Xoá bảng</button>
+    </div>
+  </div>
+</section>
+<footer>Giáo viên Dương Minh Nhựt</footer>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const fmt = (x,d=1) => Number.isFinite(x) ? x.toFixed(d).replace(".",",") : "–";
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+
+// ---------- MÔ HÌNH ----------
+// ph: pH in [0,14], [H+]=10^-pH ; richter: M in [0,9.5], A/A0=10^M, E ~ 10^(1.5M)
+// db: L in [0,140], I/I0=10^(L/10), I0=1e-12 W/m2
+const MODES = {
+  ph:{min:0,max:14,step:0.1,val:7,label:"Độ pH của dung dịch",
+      note:"Kéo để đổi nồng độ H⁺ theo lũy thừa của 10: pH giảm 1 thì [H⁺] gấp 10 lần.",
+      presets:[["Axit dạ dày · 1,5",1.5],["Nước chanh · 2,3",2.3],["Cà phê · 5,0",5],["Nước tinh khiết · 7,0",7],["Nước biển · 8,1",8.1],["Xà phòng · 10,0",10],["Thuốc tẩy · 12,5",12.5]]},
+  richter:{min:0,max:9.5,step:0.1,val:5,label:"Độ Richter M",
+      note:"Kéo để đổi biên độ sóng địa chấn: M tăng 1 thì biên độ gấp 10 lần, năng lượng gấp khoảng 31,6 lần.",
+      presets:[["Rung nhẹ · 2,0",2],["Cảm nhận rõ · 4,0",4],["Hư hại nhẹ · 5,0",5],["Hư hại nặng · 6,0",6],["Động đất lớn · 7,0",7],["Rất lớn · 8,0",8],["Kỉ lục · 9,5",9.5]]},
+  db:{min:0,max:140,step:1,val:60,label:"Mức cường độ âm L (dB)",
+      note:"Kéo để đổi cường độ âm: L tăng 10 dB thì cường độ gấp 10 lần, tăng 20 dB gấp 100 lần.",
+      presets:[["Thì thầm · 30 dB",30],["Nói chuyện · 60 dB",60],["Giao thông · 85 dB",85],["Máy cắt cỏ · 95 dB",95],["Buổi nhạc lớn · 110 dB",110],["Máy bay cất cánh · 140 dB",140]]}
+};
+let mode="ph";
+const vals={ph:7,richter:5,db:60};
+const rows=[];
+
+function sciHTML(exp){ // 10^exp as mantissa x 10^k, exp real
+  const k=Math.floor(exp), m=Math.pow(10,exp-k);
+  const ms = Math.abs(m-1)<0.005 ? "" : fmt(m,1)+" × ";
+  return ms+"10<sup>"+k+"</sup>";
+}
+function sciText(exp){
+  const k=Math.floor(exp), m=Math.pow(10,exp-k);
+  return (Math.abs(m-1)<0.005?"":fmt(m,1)+"×")+"10^"+k;
+}
+function bigNum(x){ // integer with thin spaces
+  if(!Number.isFinite(x)) return "–";
+  if(x>=1e7) return sciHTML(Math.log10(x));
+  return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
+}
+
+function model(){
+  const v=vals[mode];
+  if(mode==="ph"){
+    const conc=Math.pow(10,-v);
+    return {v, conc,
+      formula:"pH = −log[H<sup>+</sup>] = −log("+sciHTML(-v)+") = <b>"+fmt(v,1)+"</b>",
+      r1:["Nồng độ [H<sup>+</sup>] (mol/L)", sciHTML(-v)],
+      r2:["So với nước tinh khiết (pH 7)", v<7?("axit hơn "+bigNum(Math.pow(10,7-v))+" lần"):v>7?("kiềm hơn, [H<sup>+</sup>] nhỏ hơn "+bigNum(Math.pow(10,v-7))+" lần"):"bằng nhau"],
+      r3:["Môi trường", v<7?"Axit":v>7?"Kiềm (bazơ)":"Trung tính"],
+      r4: v<3?"Axit mạnh":v<7?"Axit yếu":v===7?"Trung tính":v<=11?"Kiềm yếu":"Kiềm mạnh",
+      compare:"<b>Gấp 10 / 100 lần:</b> pH giảm 1 đơn vị ⇒ [H<sup>+</sup>] gấp <b>10 lần</b>; giảm 2 đơn vị ⇒ gấp <b>100 lần</b>. Toàn thang 0–14 nén nồng độ từ 1 mol/L xuống 10<sup>−14</sup> mol/L.",
+      record:["pH",fmt(v,1),"[H+] = "+sciText(-v)+" mol/L"]};
+  }
+  if(mode==="richter"){
+    const amp=Math.pow(10,v), energy=Math.pow(10,1.5*(v-5)); // vs M=5
+    return {v, amp, energy,
+      formula:"<span class='var'>M</span> = log(<span class='var'>A</span>/<span class='var'>A</span><sub>0</sub>) = log("+sciHTML(v)+") = <b>"+fmt(v,1)+"</b>",
+      r1:["Tỉ số biên độ A/A₀", sciHTML(v)],
+      r2:["Năng lượng so với trận 5,0 độ", (energy>=1?bigNum(energy)+" lần":"1/"+bigNum(1/energy))],
+      r3:["Mức độ", v<3?"Khó cảm nhận":v<5?"Cảm nhận rõ":v<6?"Hư hại nhẹ":v<7?"Hư hại nặng":v<8?"Động đất lớn":"Rất lớn, hiếm gặp"],
+      r4:"Mỗi +1 độ: biên độ ×10",
+      compare:"<b>Gấp 10 / 100 lần:</b> tăng 1 độ ⇒ biên độ gấp <b>10 lần</b>, năng lượng gấp khoảng <b>31,6 lần</b>; tăng 2 độ ⇒ biên độ gấp <b>100 lần</b>, năng lượng gấp khoảng <b>1 000 lần</b>.",
+      record:["Richter",fmt(v,1),"A/A0 = "+sciText(v)]};
+  }
+  const ratio=Math.pow(10,v/10), I=1e-12*ratio;
+  return {v, ratio, I,
+    formula:"<span class='var'>L</span> = 10·log(<span class='var'>I</span>/<span class='var'>I</span><sub>0</sub>) = 10·log("+sciHTML(v/10)+") = <b>"+fmt(v,0)+" dB</b>",
+    r1:["Cường độ âm I (W/m²)", sciHTML(v/10-12)],
+    r2:["So với ngưỡng nghe I₀", sciHTML(v/10)+" lần"],
+    r3:["Cảm nhận", v<40?"Rất êm":v<70?"Bình thường":v<85?"Ồn":v<110?"Rất ồn, hại tai nếu kéo dài":"Nguy hiểm cho thính giác"],
+    r4:"Mỗi +10 dB: cường độ ×10",
+    compare:"<b>Gấp 10 / 100 lần:</b> tăng 10 dB ⇒ cường độ gấp <b>10 lần</b>; tăng 20 dB ⇒ gấp <b>100 lần</b>; tăng khoảng 3 dB đã gấp đôi cường độ. Thang 0–140 dB nén tỉ số cường độ tới 10<sup>14</sup> lần.",
+    record:["Decibel",fmt(v,0)+" dB","I = "+sciText(v/10-12)+" W/m2"]};
+}
+
+// ---------- VẼ ----------
+const cv=$("cv"), ctx=cv.getContext("2d");
+let W=0,H=0;
+const PH_COLORS=["#dc2626","#ea580c","#f97316","#f59e0b","#eab308","#a3e635","#4ade80","#22c55e","#2dd4bf","#22d3ee","#38bdf8","#3b82f6","#6366f1","#8b5cf6","#7c3aed"];
+function phColor(p){ return PH_COLORS[clamp(Math.round(p),0,14)]; }
+
+function scaleBar(x,y,w,min,max,val,ticks,colorFn,label){
+  const h=26;
+  for(let i=0;i<w;i++){
+    const t=min+(max-min)*i/w;
+    ctx.fillStyle=colorFn(t); ctx.fillRect(x+i,y,1.5,h);
+  }
+  ctx.strokeStyle="#94a3b8";ctx.strokeRect(x,y,w,h);
+  ctx.fillStyle="#334155";ctx.font="12px 'Segoe UI',sans-serif";ctx.textAlign="center";
+  ticks.forEach(t=>{const px=x+w*(t-min)/(max-min);
+    ctx.fillRect(px-0.5,y+h,1,6); ctx.fillText(String(t).replace(".",","),px,y+h+20);});
+  const mx=x+w*(val-min)/(max-min);
+  ctx.fillStyle="#111827";ctx.beginPath();
+  ctx.moveTo(mx,y-14);ctx.lineTo(mx-8,y-26);ctx.lineTo(mx+8,y-26);ctx.closePath();ctx.fill();
+  ctx.fillRect(mx-1.5,y-14,3,h+14);
+  ctx.font="bold 14px 'Segoe UI',sans-serif";ctx.fillText(label,mx,y-32);
+  ctx.textAlign="left";
+}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
+function drawPH(m){
+  const cx=W*0.30, top=90, bw=Math.min(190,W*0.34), bh=H*0.42;
+  // beaker
+  ctx.strokeStyle="#64748b";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(cx-bw/2,top);ctx.lineTo(cx-bw/2+14,top+bh);ctx.lineTo(cx+bw/2-14,top+bh);ctx.lineTo(cx+bw/2,top);ctx.stroke();
+  const ly=top+bh*0.28;
+  ctx.fillStyle=phColor(m.v);ctx.globalAlpha=.85;
+  ctx.beginPath();ctx.moveTo(cx-bw/2+6,ly);ctx.lineTo(cx-bw/2+15,top+bh-3);ctx.lineTo(cx+bw/2-15,top+bh-3);ctx.lineTo(cx+bw/2-6,ly);ctx.closePath();ctx.fill();
+  ctx.globalAlpha=1;
+  // H+ dots: count grows as pH drops (log scale illustration)
+  const n=Math.round(4+ (14-m.v)*3);
+  ctx.fillStyle="rgba(255,255,255,.9)";ctx.font="bold 11px 'Segoe UI',sans-serif";ctx.textAlign="center";
+  for(let i=0;i<n;i++){
+    const px=cx-bw/2+22+ ((i*53)%Math.max(40,bw-44));
+    const py=ly+18+ ((i*37)%Math.max(30,bh*0.62));
+    ctx.beginPath();ctx.arc(px,py,8,0,2*Math.PI);ctx.fillStyle="rgba(255,255,255,.85)";ctx.fill();
+    ctx.fillStyle="#1e293b";ctx.fillText("H⁺",px,py+4);
+  }
+  ctx.fillStyle="#1d2433";ctx.font="bold 17px 'Segoe UI',sans-serif";
+  ctx.fillText("pH = "+fmt(m.v,1),cx,top-16);
+  ctx.font=(W<520?"11px":"13px")+" 'Segoe UI',sans-serif";ctx.fillStyle="#5b6478";
+  ctx.fillText(W<520?"Ion H⁺ vẽ theo thang logarit":"Số ion H⁺ vẽ minh họa theo thang logarit",cx,top+bh+26);
+  // right info
+  const narrow=W<520, ix=narrow?W*0.55:W*0.56;
+  ctx.textAlign="left";ctx.fillStyle="#1d2433";ctx.font="bold "+(narrow?14:16)+"px 'Segoe UI',sans-serif";
+  ctx.fillText(m.v<7?"Môi trường axit":m.v>7?"Môi trường kiềm":"Trung tính",ix,top+10);
+  ctx.font=(narrow?12:14)+"px 'Segoe UI',sans-serif";ctx.fillStyle="#334155";
+  const lines=narrow?["pH nhỏ → [H⁺] lớn","pH −1 → [H⁺] × 10","pH −2 → [H⁺] × 100","",
+    "Dạ dày ≈ 1,5","Chanh ≈ 2,3","Cà phê ≈ 5","Nước tinh khiết = 7","Nước biển ≈ 8,1","Xà phòng ≈ 10"]
+    :["pH càng nhỏ, [H⁺] càng lớn.","Giảm 1 đơn vị pH → [H⁺] × 10.","Giảm 2 đơn vị pH → [H⁺] × 100.","",
+    "Axit dạ dày ≈ 1,5 · Chanh ≈ 2,3","Cà phê ≈ 5 · Nước tinh khiết = 7","Nước biển ≈ 8,1 · Xà phòng ≈ 10"];
+  lines.forEach((s,i)=>ctx.fillText(s,ix,top+42+i*(narrow?21:24)));
+  scaleBar(50,H-105,W-100,0,14,m.v,[0,2,4,6,7,8,10,12,14],t=>phColor(t),"pH "+fmt(m.v,1));
+}
+function drawRichter(m){
+  const groundY=H*0.58;
+  // sky / ground
+  ctx.fillStyle="#e0f2fe";ctx.fillRect(0,0,W,groundY);
+  ctx.fillStyle="#d6c7a8";ctx.fillRect(0,groundY,W,H-groundY-120);
+  const shake=(m.v/9.5)*10;
+  const off=Math.sin(m.v*7)*shake;
+  // buildings
+  const bw=Math.min(74,W*0.13);
+  [[0.16,150,"#94a3b8"],[0.36,205,"#64748b"],[0.58,125,"#94a3b8"],[0.78,180,"#475569"]].forEach(([fx,bh,c],bi)=>{
+    const x=W*fx+off*(bi%2?1:-0.6), y=groundY-bh*(H/640+0.35);
+    ctx.fillStyle=c;ctx.fillRect(x,y,bw,groundY-y);
+    ctx.fillStyle="#fef9c3";
+    for(let r=0;r<5;r++)for(let col=0;col<3;col++)ctx.fillRect(x+8+col*(bw/3),y+10+r*((groundY-y-16)/5),bw/5,10);
+    if(m.v>=6.5){ctx.strokeStyle="#1e293b";ctx.lineWidth=2;ctx.beginPath();
+      ctx.moveTo(x+6,y+8);ctx.lineTo(x+bw*0.45,y+(groundY-y)*0.45);ctx.lineTo(x+bw*0.3,y+(groundY-y)*0.8);ctx.stroke();}
+  });
+  // crack
+  if(m.v>=5){ctx.strokeStyle="#78350f";ctx.lineWidth=3;ctx.beginPath();
+    let x=W*0.08;ctx.moveTo(x,groundY+16);
+    for(let i=1;i<=8;i++){x+=W*0.1;ctx.lineTo(x,groundY+16+((i%2)?14:-6)*(m.v/9));}ctx.stroke();}
+  // seismogram
+  const sy=groundY+58, amp=4+ (m.v/9.5)*34;
+  ctx.strokeStyle="#b45309";ctx.lineWidth=2.5;ctx.beginPath();
+  for(let x=40;x<W-40;x+=3){
+    const env=Math.exp(-Math.pow((x-W/2)/(W*0.26),2));
+    const y=sy+Math.sin(x*0.22)*amp*env;
+    x===40?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }ctx.stroke();
+  ctx.fillStyle="#1d2433";ctx.font="bold 17px 'Segoe UI',sans-serif";ctx.textAlign="left";
+  ctx.fillText("M = "+fmt(m.v,1)+" độ Richter",24,38);
+  ctx.font="13px 'Segoe UI',sans-serif";ctx.fillStyle="#5b6478";
+  ctx.fillText("Biên độ sóng địa chấn vẽ nén theo thang logarit",24,60);
+  scaleBar(50,H-105,W-100,0,10,m.v,[0,2,4,5,6,7,8,9,10],
+    t=>t<4?"#4ade80":t<6?"#eab308":t<7.5?"#f97316":"#dc2626","M "+fmt(m.v,1));
+}
+function drawDB(m){
+  const cx=W*0.24, cy=H*0.36;
+  // speaker
+  ctx.fillStyle="#334155";roundRect(cx-70,cy-78,62,156,10);ctx.fill();
+  ctx.fillStyle="#0f766e";ctx.beginPath();ctx.arc(cx-39,cy-34,20,0,2*Math.PI);ctx.fill();
+  ctx.beginPath();ctx.arc(cx-39,cy+38,27,0,2*Math.PI);ctx.fill();
+  ctx.fillStyle="#ccfbf1";ctx.beginPath();ctx.arc(cx-39,cy+38,12,0,2*Math.PI);ctx.fill();
+  // sound arcs: number/opacity by level
+  const nArcs=Math.round(1+m.v/140*7);
+  for(let i=1;i<=nArcs;i++){
+    ctx.strokeStyle="rgba(15,118,110,"+(0.95-i*0.1)+")";ctx.lineWidth=4;
+    ctx.beginPath();ctx.arc(cx+6,cy,26+i*Math.min(34,W*0.055),-0.85,0.85);ctx.stroke();
+  }
+  ctx.fillStyle="#1d2433";ctx.font="bold 17px 'Segoe UI',sans-serif";ctx.textAlign="left";
+  ctx.fillText("L = "+fmt(m.v,0)+" dB",24,38);
+  // sample labels right
+  const samples=[[30,"Thì thầm"],[60,"Nói chuyện"],[85,"Giao thông"],[110,"Nhạc lớn"],[140,"Máy bay cất cánh"]];
+  ctx.font="13.5px 'Segoe UI',sans-serif";
+  samples.forEach(([d,name],i)=>{
+    const y=76+i*30, active=Math.abs(m.v-d)<=12;
+    ctx.fillStyle=active?"#0f766e":"#64748b";
+    ctx.font=(active?"bold ":"")+(W<520?"12px":"13.5px")+" 'Segoe UI',sans-serif";
+    ctx.fillText((active?"▶ ":"")+name+" · "+d+" dB",W<520?W*0.50:W*0.62,y);
+  });
+  if(m.v>=85){ctx.fillStyle="#b91c1c";ctx.font="bold 14px 'Segoe UI',sans-serif";
+    ctx.fillText("⚠ Từ khoảng 85 dB kéo dài có thể hại thính giác",24,H-150);}
+  scaleBar(50,H-105,W-100,0,140,m.v,[0,30,60,85,110,140],
+    t=>t<55?"#4ade80":t<85?"#eab308":t<110?"#f97316":"#dc2626",fmt(m.v,0)+" dB");
+}
+
+function render(){
+  const m=model();
+  // text first
+  $("sliderOut").textContent = mode==="db"? fmt(m.v,0)+" dB" : fmt(m.v,1);
+  $("formula").innerHTML=m.formula;
+  $("r1Label").textContent=m.r1[0]; $("r1").innerHTML=m.r1[1];
+  $("r2Label").textContent=m.r2[0]; $("r2").innerHTML=m.r2[1];
+  $("r3Label").textContent=m.r3[0]; $("r3").innerHTML=m.r3[1];
+  $("r4").textContent=m.r4;
+  $("compare").innerHTML=m.compare;
+  if(!W||!H) return;
+  ctx.clearRect(0,0,W,H);
+  if(mode==="ph")drawPH(m); else if(mode==="richter")drawRichter(m); else drawDB(m);
+}
+function resize(){
+  const dpr=window.devicePixelRatio||1;
+  W=Math.max(220,cv.clientWidth);H=Math.max(280,cv.clientHeight);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);render();
+}
+
+// ---------- ĐIỀU KHIỂN ----------
+function setMode(next){
+  mode=next;
+  ["ph","richter","db"].forEach(k=>$("tab-"+k).classList.toggle("active",k===mode));
+  const cfg=MODES[mode], s=$("mainSlider");
+  s.min=cfg.min;s.max=cfg.max;s.step=cfg.step;s.value=vals[mode];
+  $("sliderLabel").textContent=cfg.label;
+  $("sliderNote").textContent=cfg.note;
+  const box=$("presets");box.innerHTML="";
+  cfg.presets.forEach(([name,val])=>{
+    const b=document.createElement("button");b.textContent=name;
+    b.addEventListener("click",()=>{vals[mode]=val;$("mainSlider").value=val;render();});
+    box.appendChild(b);
+  });
+  render();
+}
+["ph","richter","db"].forEach(k=>$("tab-"+k).addEventListener("click",()=>setMode(k)));
+$("mainSlider").addEventListener("input",e=>{vals[mode]=+e.target.value;render();});
+
+function shiftOriginal(factor){ // multiply original quantity by factor
+  const d=Math.log10(factor);
+  if(mode==="ph") vals.ph=clamp(vals.ph-d,0,14);
+  else if(mode==="richter") vals.richter=clamp(vals.richter+d,0,9.5);
+  else vals.db=clamp(vals.db+10*d,0,140);
+  $("mainSlider").value=vals[mode];render();
+}
+$("btnX10").addEventListener("click",()=>shiftOriginal(10));
+$("btnX100").addEventListener("click",()=>shiftOriginal(100));
+$("btnDiv10").addEventListener("click",()=>shiftOriginal(0.1));
+$("btnReset").addEventListener("click",()=>{vals.ph=7;vals.richter=5;vals.db=60;setMode("ph");});
+
+$("btnRec").addEventListener("click",()=>{
+  const rec=model().record;rows.push(rec);
+  const tr=document.createElement("tr");
+  tr.innerHTML="<td>"+rows.length+"</td><td>"+rec[0]+"</td><td>"+rec[1]+"</td><td>"+rec[2]+"</td>";
+  $("tb").appendChild(tr);
+});
+$("btnClear").addEventListener("click",()=>{rows.length=0;$("tb").innerHTML="";});
+$("btnCsv").addEventListener("click",()=>{
+  const csv="Lan;Boi canh;Gia tri thang;Dai luong goc\n"+rows.map((r,i)=>[i+1,...r].join(";")).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+  a.download="so-lieu-thang-logarit.csv";a.click();URL.revokeObjectURL(a.href);
+});
+document.querySelectorAll(".qbtn").forEach(b=>b.addEventListener("click",()=>$(b.dataset.hint).classList.toggle("show")));
+
+// kéo trực tiếp trên thang đo ở đáy canvas
+let dragging=false;
+function canvasToValue(e){
+  const r=cv.getBoundingClientRect(), x=e.clientX-r.left;
+  const cfg=MODES[mode];
+  const t=clamp((x-50)/Math.max(1,W-100),0,1);
+  let v=cfg.min+t*(cfg.max-cfg.min);
+  v=Math.round(v/cfg.step)*cfg.step;
+  vals[mode]=clamp(v,cfg.min,cfg.max);
+  $("mainSlider").value=vals[mode];render();
+}
+cv.addEventListener("pointerdown",e=>{
+  const r=cv.getBoundingClientRect();
+  if(e.clientY-r.top>H-150){dragging=true;cv.setPointerCapture(e.pointerId);canvasToValue(e);}
+});
+cv.addEventListener("pointermove",e=>{if(dragging)canvasToValue(e);});
+cv.addEventListener("pointerup",()=>dragging=false);
+
+new ResizeObserver(resize).observe($("stage"));
+setMode("ph");resize();
+})();
+</script>
+</body>
+</html>

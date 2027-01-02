@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phương trình đường thẳng – Mô phỏng Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--ok:#059669;--line:#dde3ee;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:8px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 13px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.preset{background:#eef2ff;color:var(--accent);border:1px solid #c7d2fe}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px;min-width:0}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.eq{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;font-size:.95rem;overflow-x:auto;white-space:nowrap}
+.eq small{display:block;color:var(--muted);font-size:.78rem;margin-bottom:3px;white-space:normal}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span{padding:0 5px;line-height:1.25}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Phương trình đường thẳng qua hai điểm</h1>
+  <span class="tag">Toán 10 · Bài 19. Phương trình đường thẳng · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Mặt phẳng toạ độ với đường thẳng qua hai điểm A và B kéo được, vectơ chỉ phương, vectơ pháp tuyến và góc với trục Ox."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán</h2>
+      <div class="problem">
+        Cho hai điểm <span class="var">A</span> và <span class="var">B</span> trên mặt phẳng toạ độ.
+        Hãy xác định vectơ chỉ phương, vectơ pháp tuyến, hệ số góc và các dạng phương trình
+        (tham số, tổng quát, chính tắc) của đường thẳng <span class="var">AB</span>.
+      </div>
+      <p class="note" style="margin-top:8px">Kéo trực tiếp <b style="color:var(--accent)">điểm A xanh</b> và <b style="color:var(--accent2)">điểm B đỏ</b> trên hình, hoặc dùng thanh trượt toạ độ. Toạ độ được làm tròn theo nấc 0,5.</p>
+      <div class="btns" role="group" aria-label="Trường hợp mẫu">
+        <button class="preset" id="preXien">Đường xiên</button>
+        <button class="preset" id="preNgang">Đường ngang</button>
+        <button class="preset" id="preDoc">Đường dọc</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="sAx">Hoành độ điểm <span class="var">A</span></label><output id="sAxv"></output>
+        <input type="range" id="sAx" min="-6" max="6" step="0.5" value="-3"></div>
+      <div class="ctrl"><label for="sAy">Tung độ điểm <span class="var">A</span></label><output id="sAyv"></output>
+        <input type="range" id="sAy" min="-6" max="6" step="0.5" value="-1"></div>
+      <div class="ctrl"><label for="sBx">Hoành độ điểm <span class="var">B</span></label><output id="sBxv"></output>
+        <input type="range" id="sBx" min="-6" max="6" step="0.5" value="2"></div>
+      <div class="ctrl"><label for="sBy">Tung độ điểm <span class="var">B</span></label><output id="sByv"></output>
+        <input type="range" id="sBy" min="-6" max="6" step="0.5" value="3"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkVec" checked> Hiện vectơ chỉ phương và pháp tuyến</label>
+        <label><input type="checkbox" id="chkAngle" checked> Hiện góc với trục <span class="var">Ox</span></label>
+        <label><input type="checkbox" id="chkGrid" checked> Hiện lưới toạ độ</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnClear" class="secondary">Xoá bảng</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Số đo</h2>
+      <div class="readout">
+        <div><small>Điểm <span class="var">A</span></small><b id="rA">–</b></div>
+        <div><small>Điểm <span class="var">B</span></small><b id="rB">–</b></div>
+        <div><small>Vectơ chỉ phương <span class="var">u</span> = <span class="var">AB</span></small><b id="rU">–</b></div>
+        <div><small>Vectơ pháp tuyến <span class="var">n</span></small><b id="rN">–</b></div>
+        <div class="hot"><small>Hệ số góc <span class="var">k</span></small><b id="rK">–</b></div>
+        <div class="hot"><small>Góc α với trục <span class="var">Ox</span></small><b id="rAlpha">–</b></div>
+        <div><small>Khoảng cách <span class="var">AB</span></small><b id="rAB">–</b></div>
+        <div><small>Loại đường thẳng</small><b id="rKind">–</b></div>
+      </div>
+      <p class="note" style="margin-top:8px">Vectơ pháp tuyến lấy là <span class="var">n</span> = (−<span class="var">u</span><sub>2</sub>; <span class="var">u</span><sub>1</sub>) nên luôn vuông góc với <span class="var">u</span>. Khi đường thẳng không dọc, <span class="var">k</span> = tan α.</p>
+    </div>
+
+    <div class="card">
+      <h2>Phương trình đường thẳng <span class="var">AB</span></h2>
+      <div class="eq"><small>Phương trình tham số (tham số <span class="var">t</span>)</small><span id="eqParam">–</span></div>
+      <div class="eq"><small>Phương trình tổng quát</small><span id="eqGen">–</span></div>
+      <div class="eq"><small>Phương trình chính tắc</small><span id="eqCan">–</span></div>
+      <div class="eq"><small>Dạng hệ số góc</small><span id="eqSlope">–</span></div>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh xác định được vectơ chỉ phương và vectơ pháp tuyến của đường thẳng qua hai điểm, viết được phương trình tham số, tổng quát và chính tắc, đồng thời liên hệ hệ số góc với góc tạo bởi đường thẳng và trục <span class="var">Ox</span>.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Kéo <span class="var">A</span>, <span class="var">B</span> tới vài vị trí và đọc các phương trình cập nhật. 2) Bấm ba trường hợp mẫu Đường xiên – Đường ngang – Đường dọc, so sánh hệ số góc và dạng chính tắc. 3) Kéo <span class="var">B</span> quanh <span class="var">A</span> để góc α thay đổi từ 0° tới gần 180°, quan sát dấu của <span class="var">k</span>. 4) Ghi số liệu vài trường hợp rồi xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Toạ độ kéo theo nấc 0,5 trong miền từ −6 tới 6 để đọc số dễ dàng; đường thẳng thật kéo dài vô hạn, hình vẽ chỉ hiện phần trong khung. Phương trình chính tắc chỉ viết được khi cả hai thành phần của vectơ chỉ phương đều khác 0. Đường thẳng dọc không có hệ số góc. Nếu <span class="var">A</span> trùng <span class="var">B</span> thì không xác định được duy nhất một đường thẳng và mô phỏng báo rõ thay vì hiện phương trình.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Khi đường thẳng nằm ngang, vectơ pháp tuyến và hệ số góc thế nào?</summary>
+      <p>Gợi ý: bấm “Đường ngang”. Thành phần thứ hai của <span class="var">u</span> bằng 0 nên <span class="var">k</span> = 0, α = 0° và <span class="var">n</span> là vectơ dọc. Phương trình tổng quát rút gọn thành dạng <span class="var">y</span> = hằng số.</p></details>
+    <details><summary>2. Vì sao đường thẳng dọc không có hệ số góc và không có dạng chính tắc?</summary>
+      <p>Gợi ý: bấm “Đường dọc”. Khi đó thành phần thứ nhất của <span class="var">u</span> bằng 0: không chia được cho 0 trong dạng chính tắc, và góc α = 90° nên tan α không xác định. Phương trình tổng quát vẫn viết được, rút gọn thành <span class="var">x</span> = hằng số.</p></details>
+    <details><summary>3. Đổi vai <span class="var">A</span> và <span class="var">B</span> thì phương trình có đổi không?</summary>
+      <p>Gợi ý: kéo <span class="var">A</span> tới vị trí cũ của <span class="var">B</span> và ngược lại. Vectơ chỉ phương đổi dấu, phương trình tham số trông khác, nhưng tập hợp điểm của đường thẳng và phương trình tổng quát (sai khác một hằng số nhân khác 0) vẫn mô tả cùng một đường thẳng.</p></details>
+    <details><summary>4. Hệ số góc âm ứng với góc α ở khoảng nào?</summary>
+      <p>Gợi ý: kéo <span class="var">B</span> sao cho đường thẳng đi xuống khi đi sang phải. Khi 90° &lt; α &lt; 180° thì tan α âm nên <span class="var">k</span> âm; khi 0° &lt; α &lt; 90° thì <span class="var">k</span> dương.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th><span class="var">A</span></th><th><span class="var">B</span></th><th><span class="var">u</span></th><th><span class="var">n</span></th><th><span class="var">k</span></th><th>α</th><th><span class="var">AB</span></th><th>Phương trình tổng quát</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trường hợp hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const trim = x => {
+    if (!Number.isFinite(x)) return "–";
+    let s = x.toFixed(2).replace(/\.?0+$/, "");
+    if (s === "-0" || s === "") s = "0";
+    return s.replace(".", ",").replace("-", "−");
+  };
+  const V = s => '<span class="var">' + s + "</span>";
+  const frac = (a, b) => '<span class="frac"><span>' + a + "</span><span>" + b + "</span></span>";
+
+  // ---------- MÔ HÌNH ----------
+  const DEF = { A: { x: -3, y: -1 }, B: { x: 2, y: 3 } };
+  const S = { A: { ...DEF.A }, B: { ...DEF.B } };
+  const records = [];
+
+  function model() {
+    const dx = S.B.x - S.A.x, dy = S.B.y - S.A.y;
+    const deg = Math.hypot(dx, dy) < 1e-9;
+    // góc với Ox trong [0°, 180°): hướng đường thẳng không phân biệt chiều
+    let alpha = Math.atan2(dy, dx) * 180 / Math.PI;
+    if (alpha < 0) alpha += 180;
+    if (alpha >= 180) alpha -= 180;
+    return {
+      dx, dy, deg,
+      nx: -dy, ny: dx,                       // vectơ pháp tuyến
+      a: -dy, b: dx, c: dy * S.A.x - dx * S.A.y, // a x + b y + c = 0
+      k: Math.abs(dx) > 1e-9 ? dy / dx : NaN,
+      alpha,
+      dist: Math.hypot(dx, dy)
+    };
+  }
+
+  // định dạng biểu thức a·x + b·y + c = 0 (HTML và bản chữ cho CSV)
+  function termHTML(coef, v, first) {
+    if (Math.abs(coef) < 1e-9) return "";
+    const mag = Math.abs(Math.abs(coef) - 1) < 1e-9 && v ? "" : trim(Math.abs(coef));
+    const body = mag + (v ? V(v) : "");
+    if (first) return (coef < 0 ? "−" : "") + body;
+    return (coef < 0 ? " − " : " + ") + body;
+  }
+  function genHTML(m) {
+    let s = termHTML(m.a, "x", true);
+    s += termHTML(m.b, "y", s === "");
+    s += termHTML(m.c, "", s === "");
+    return (s || "0") + " = 0";
+  }
+  function genText(m) {
+    const t = (coef, v, first) => {
+      if (Math.abs(coef) < 1e-9) return "";
+      const mag = Math.abs(Math.abs(coef) - 1) < 1e-9 && v ? "" : trim(Math.abs(coef));
+      const body = mag + v;
+      return first ? (coef < 0 ? "−" : "") + body : (coef < 0 ? " − " : " + ") + body;
+    };
+    let s = t(m.a, "x", true); s += t(m.b, "y", s === ""); s += t(m.c, "", s === "");
+    return (s || "0") + " = 0";
+  }
+  const signed = (base, coef, v) => { // base + coef·v
+    if (Math.abs(coef) < 1e-9) return trim(base);
+    const mag = Math.abs(Math.abs(coef) - 1) < 1e-9 ? "" : trim(Math.abs(coef));
+    return trim(base) + (coef < 0 ? " − " : " + ") + mag + V(v);
+  };
+  const linVar = (v, val) => V(v) + (val >= 0 ? " − " + trim(val) : " + " + trim(-val));
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+  const R = 6.1; // nửa miền hiển thị
+  function view() {
+    const s = Math.min(W, H) / (2 * R);
+    return { s, cx: W / 2, cy: H / 2, xR: W / (2 * s), yR: H / (2 * s),
+             X: x => W / 2 + x * s, Y: y => H / 2 - y * s };
+  }
+  function arrow(x1, y1, x2, y2, color, wdt) {
+    const d = Math.hypot(x2 - x1, y2 - y1); if (d < 4) return;
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = ctx.fillStyle = color; ctx.lineWidth = wdt || 2.5;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 11 * Math.cos(a - .42), y2 - 11 * Math.sin(a - .42));
+    ctx.lineTo(x2 - 11 * Math.cos(a + .42), y2 - 11 * Math.sin(a + .42));
+    ctx.closePath(); ctx.fill();
+  }
+  function label(text, x, y, color, size) {
+    ctx.font = "italic 600 " + (size || 15) + "px 'Times New Roman', serif";
+    ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(text, Math.max(16, Math.min(W - 16, x)), Math.max(12, Math.min(H - 12, y)));
+  }
+  function render() {
+    if (!W || !H) return;
+    const v = view(), m = model();
+    ctx.clearRect(0, 0, W, H);
+    if ($("chkGrid").checked) {
+      ctx.lineWidth = 1;
+      for (let i = -Math.ceil(v.xR); i <= Math.ceil(Math.max(v.xR, v.yR)); i++) {
+        ctx.strokeStyle = i === 0 ? "#cbd5e1" : "#e8edf5";
+        if (Math.abs(i) <= v.xR) { ctx.beginPath(); ctx.moveTo(v.X(i), v.Y(-v.yR)); ctx.lineTo(v.X(i), v.Y(v.yR)); ctx.stroke(); }
+        if (Math.abs(i) <= v.yR) { ctx.beginPath(); ctx.moveTo(v.X(-v.xR), v.Y(i)); ctx.lineTo(v.X(v.xR), v.Y(i)); ctx.stroke(); }
+        if (i !== 0) {
+          ctx.font = "11px 'Segoe UI', sans-serif"; ctx.fillStyle = "#94a3b8";
+          ctx.textAlign = "center"; ctx.textBaseline = "top";
+          if (Math.abs(i) <= v.xR) ctx.fillText(String(i).replace("-", "−"), v.X(i), v.Y(0) + 4);
+          ctx.textAlign = "right"; ctx.textBaseline = "middle";
+          if (Math.abs(i) <= v.yR) ctx.fillText(String(i).replace("-", "−"), v.X(0) - 5, v.Y(i));
+        }
+      }
+    }
+    // trục toạ độ
+    arrow(v.X(-v.xR), v.Y(0), v.X(v.xR), v.Y(0), "#64748b", 1.8);
+    arrow(v.X(0), v.Y(-v.yR), v.X(0), v.Y(v.yR), "#64748b", 1.8);
+    label("x", v.X(v.xR) - 8, v.Y(0) - 14, "#475569");
+    label("y", v.X(0) + 14, v.Y(v.yR) + 10, "#475569");
+    label("O", v.X(0) - 13, v.Y(0) + 13, "#475569", 13);
+
+    if (!m.deg) {
+      const L = 30, ux = m.dx / m.dist, uy = m.dy / m.dist;
+      // đường thẳng kéo dài
+      ctx.strokeStyle = "#93c5fd"; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(v.X(S.A.x - L * ux), v.Y(S.A.y - L * uy));
+      ctx.lineTo(v.X(S.A.x + L * ux), v.Y(S.A.y + L * uy));
+      ctx.stroke();
+      // đoạn AB
+      ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 4; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(v.X(S.A.x), v.Y(S.A.y)); ctx.lineTo(v.X(S.B.x), v.Y(S.B.y)); ctx.stroke();
+
+      if ($("chkAngle").checked && m.alpha > 0.5) {
+        // tia ngang từ A và cung góc alpha (hướng đường thẳng lấy chiều hoành độ không âm)
+        ctx.setLineDash([5, 4]); ctx.strokeStyle = "#b45309"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(v.X(S.A.x), v.Y(S.A.y)); ctx.lineTo(v.X(S.A.x + 1.9), v.Y(S.A.y)); ctx.stroke();
+        ctx.setLineDash([]);
+        const aEnd = -m.alpha * Math.PI / 180; // cung từ tia Ox ngược chiều kim đồng hồ tới đường thẳng
+        ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(v.X(S.A.x), v.Y(S.A.y), 1.35 * v.s, 0, aEnd, true); ctx.stroke();
+        const mid = aEnd / 2;
+        label("α", v.X(S.A.x) + 1.75 * v.s * Math.cos(mid), v.Y(S.A.y) + 1.75 * v.s * Math.sin(mid), "#b45309", 17);
+      }
+      if ($("chkVec").checked) {
+        // vectơ chỉ phương u = AB (mũi tên tại B, lệch nhẹ để không che đoạn AB)
+        const px = -uy * 0.28, py = ux * 0.28;
+        arrow(v.X(S.A.x + px), v.Y(S.A.y + py), v.X(S.B.x + px), v.Y(S.B.y + py), "#059669", 3);
+        label("u", v.X(S.A.x + 0.32 * m.dx + px * 2.2), v.Y(S.A.y + 0.32 * m.dy + py * 2.2), "#059669", 17);
+        // vectơ pháp tuyến từ trung điểm AB, dài 1,6 đơn vị
+        const mx = (S.A.x + S.B.x) / 2, my = (S.A.y + S.B.y) / 2;
+        const nn = Math.hypot(m.nx, m.ny);
+        arrow(v.X(mx), v.Y(my), v.X(mx + 1.6 * m.nx / nn), v.Y(my + 1.6 * m.ny / nn), "#7c3aed", 3);
+        label("n", v.X(mx + 1.95 * m.nx / nn), v.Y(my + 1.95 * m.ny / nn), "#7c3aed", 17);
+      }
+    }
+    // điểm A, B
+    const dot = (P, color, name) => {
+      ctx.fillStyle = color; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(v.X(P.x), v.Y(P.y), 9, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      label(name + " (" + trim(P.x) + "; " + trim(P.y) + ")", v.X(P.x), v.Y(P.y) - 20, color, 14);
+    };
+    dot(S.A, "#1d4ed8", "A");
+    if (!m.deg) dot(S.B, "#e11d48", "B");
+  }
+
+  // ---------- CẬP NHẬT CHỮ ----------
+  function syncSliders() {
+    $("sAx").value = S.A.x; $("sAy").value = S.A.y; $("sBx").value = S.B.x; $("sBy").value = S.B.y;
+  }
+  function updateText() {
+    const m = model();
+    $("sAxv").textContent = trim(S.A.x); $("sAyv").textContent = trim(S.A.y);
+    $("sBxv").textContent = trim(S.B.x); $("sByv").textContent = trim(S.B.y);
+    $("rA").textContent = "(" + trim(S.A.x) + "; " + trim(S.A.y) + ")";
+    $("rB").textContent = "(" + trim(S.B.x) + "; " + trim(S.B.y) + ")";
+    if (m.deg) {
+      ["rU", "rN", "rK", "rAlpha", "rKind"].forEach(id => $(id).textContent = "–");
+      $("rAB").textContent = "0";
+      ["eqParam", "eqGen", "eqCan", "eqSlope"].forEach(id => $(id).textContent = "Không xác định duy nhất một đường thẳng qua hai điểm trùng nhau.");
+      $("msg").textContent = "A trùng B: hãy kéo hai điểm tách nhau để xác định đường thẳng.";
+      return;
+    }
+    $("msg").textContent = "";
+    $("rU").textContent = "(" + trim(m.dx) + "; " + trim(m.dy) + ")";
+    $("rN").textContent = "(" + trim(m.nx) + "; " + trim(m.ny) + ")";
+    $("rK").textContent = Number.isFinite(m.k) ? trim(m.k) : "Không có (đường dọc)";
+    $("rAlpha").textContent = fmt(m.alpha, 1) + "°";
+    $("rAB").textContent = fmt(m.dist, 2);
+    $("rKind").textContent = Math.abs(m.dy) < 1e-9 ? "Nằm ngang" : Math.abs(m.dx) < 1e-9 ? "Thẳng đứng" : (m.k > 0 ? "Xiên, đi lên" : "Xiên, đi xuống");
+    $("eqParam").innerHTML = "{ " + V("x") + " = " + signed(S.A.x, m.dx, "t") + " ;&ensp;" + V("y") + " = " + signed(S.A.y, m.dy, "t") + " }";
+    $("eqGen").innerHTML = genHTML(m);
+    $("eqCan").innerHTML = (Math.abs(m.dx) > 1e-9 && Math.abs(m.dy) > 1e-9)
+      ? frac(linVar("x", S.A.x), trim(m.dx)) + " = " + frac(linVar("y", S.A.y), trim(m.dy))
+      : "Không viết được dạng chính tắc (một thành phần của vectơ chỉ phương bằng 0).";
+    if (Number.isFinite(m.k)) {
+      const mm = S.A.y - m.k * S.A.x;
+      $("eqSlope").innerHTML = V("y") + " = " + signed(0, m.k, "x").replace(/^0 \+ /, "").replace(/^0 − /, "−") +
+        (Math.abs(mm) < 1e-9 ? "" : (mm > 0 ? " + " + trim(mm) : " − " + trim(-mm)));
+    } else {
+      $("eqSlope").innerHTML = V("x") + " = " + trim(S.A.x) + " (đường thẳng đứng, không có hệ số góc)";
+    }
+  }
+  function refresh() { syncSliders(); updateText(); render(); }
+
+  // ---------- SỰ KIỆN ----------
+  const bind = (id, pt, key) => $(id).addEventListener("input", e => { S[pt][key] = +e.target.value; updateText(); render(); });
+  bind("sAx", "A", "x"); bind("sAy", "A", "y"); bind("sBx", "B", "x"); bind("sBy", "B", "y");
+  ["chkVec", "chkAngle", "chkGrid"].forEach(id => $(id).addEventListener("change", render));
+
+  const preset = (ax, ay, bx, by) => () => { S.A = { x: ax, y: ay }; S.B = { x: bx, y: by }; refresh(); };
+  $("preXien").addEventListener("click", preset(-3, -1, 2, 3));
+  $("preNgang").addEventListener("click", preset(-4, 2, 3, 2));
+  $("preDoc").addEventListener("click", preset(2, -3, 2, 3));
+  $("btnReset").addEventListener("click", preset(DEF.A.x, DEF.A.y, DEF.B.x, DEF.B.y));
+
+  // kéo điểm bằng Pointer Events
+  let drag = null;
+  const pos = e => { const r = cv.getBoundingClientRect(); return { px: e.clientX - r.left, py: e.clientY - r.top }; };
+  cv.addEventListener("pointerdown", e => {
+    const v = view(), { px, py } = pos(e);
+    const dA = Math.hypot(px - v.X(S.A.x), py - v.Y(S.A.y));
+    const dB = Math.hypot(px - v.X(S.B.x), py - v.Y(S.B.y));
+    if (Math.min(dA, dB) <= 26) {
+      drag = dA <= dB ? "A" : "B";
+      cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing";
+    }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const v = view(), { px, py } = pos(e);
+    const snap = t => Math.max(-6, Math.min(6, Math.round(t * 2) / 2));
+    S[drag].x = snap((px - v.cx) / v.s);
+    S[drag].y = snap((v.cy - py) / v.s);
+    refresh();
+  });
+  const endDrag = () => { drag = null; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", endDrag);
+  cv.addEventListener("pointercancel", endDrag);
+
+  // bảng số liệu + CSV
+  $("btnRec").addEventListener("click", () => {
+    const m = model();
+    if (m.deg) { $("msg").textContent = "Chưa ghi được: A đang trùng B."; return; }
+    const row = {
+      A: "(" + trim(S.A.x) + "; " + trim(S.A.y) + ")",
+      B: "(" + trim(S.B.x) + "; " + trim(S.B.y) + ")",
+      u: "(" + trim(m.dx) + "; " + trim(m.dy) + ")",
+      n: "(" + trim(m.nx) + "; " + trim(m.ny) + ")",
+      k: Number.isFinite(m.k) ? trim(m.k) : "không có",
+      alpha: fmt(m.alpha, 1) + "°",
+      dist: fmt(m.dist, 2),
+      eq: genText(m)
+    };
+    records.push(row);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + row.A + "</td><td>" + row.B + "</td><td>" + row.u +
+      "</td><td>" + row.n + "</td><td>" + row.k + "</td><td>" + row.alpha + "</td><td>" + row.dist + "</td><td>" + row.eq + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi trường hợp " + records.length + " vào bảng số liệu.";
+  });
+  $("btnClear").addEventListener("click", () => {
+    records.length = 0; $("tbRec").innerHTML = "";
+    $("msg").textContent = "Đã xoá bảng số liệu.";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Bảng đang trống: hãy bấm “Ghi số liệu” trước khi xuất CSV."; return; }
+    const lines = ["Lần;A;B;u;n;k;Góc với Ox (độ);AB;Phương trình tổng quát"];
+    records.forEach((r, i) => lines.push([i + 1, r.A, r.B, r.u, r.n, r.k, r.alpha.replace("°", ""), r.dist, r.eq].join(";")));
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "so-lieu-phuong-trinh-duong-thang-toan-10.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    $("msg").textContent = "Đã xuất bảng số liệu ra tệp CSV.";
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  refresh(); resize();
+})();
+</script>
+</body>
+</html>

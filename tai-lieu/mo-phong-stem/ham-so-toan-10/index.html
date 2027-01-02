@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Máy hàm số – Mô phỏng Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.fn{background:#eef2ff;color:var(--accent);border:1px solid #c7d2fe;padding:7px 10px;font-size:.9rem}
+button.fn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout div.wide{grid-column:1/-1}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.15}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 6px 1px}
+.frac>span:last-child{padding:1px 6px 0}
+.cases{display:inline-grid;vertical-align:middle;white-space:nowrap;font-size:.85em;border-left:2.5px solid currentColor;border-radius:6px;padding:2px 0 2px 8px;margin-left:4px;text-align:left}
+.machine{display:flex;align-items:stretch;gap:6px;margin-top:4px}
+.machine .box{flex:1;border-radius:10px;padding:8px 6px;text-align:center;font-size:.88rem}
+.machine .in{background:#ecfdf5;border:1.5px solid #6ee7b7}
+.machine .mid{background:#fffbeb;border:1.5px solid #fcd34d;flex:1.7}
+.machine .out{background:#eff6ff;border:1.5px solid #93c5fd}
+.machine .out.bad{background:#fff1f2;border-color:#fda4af}
+.machine .arrow{align-self:center;font-weight:700;color:var(--muted)}
+.machine small{display:block;color:var(--muted);font-size:.72rem}
+.machine b{font-variant-numeric:tabular-nums}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Máy hàm số: bỏ <span class="var">x</span> vào, nhận <span class="var">f</span>(<span class="var">x</span>) ra</h1>
+  <span class="tag">Toán 10 · Bài 15. Hàm số · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Đồ thị hàm số. Kéo điểm trên đồ thị để đổi giá trị đầu vào, kéo điểm M để kiểm tra điểm có thuộc đồ thị hay không."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Chọn hàm số mẫu</h2>
+      <div class="btns" id="fnBtns"></div>
+      <div class="machine" aria-live="polite">
+        <div class="box in"><small>Đầu vào</small><b id="mIn">–</b></div>
+        <div class="arrow">→</div>
+        <div class="box mid"><small>Máy <span class="var">f</span></small><b id="mFn">–</b></div>
+        <div class="arrow">→</div>
+        <div class="box out" id="mOutBox"><small>Đầu ra</small><b id="mOut">–</b></div>
+      </div>
+      <p class="note" id="subst" style="margin-top:8px"></p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="sx">Đầu vào <span class="var">x</span> (kéo trên đồ thị cũng được)</label><output id="sxOut"></output>
+        <input type="range" id="sx" min="-3" max="3" step="0.5" value="1"></div>
+      <div class="ctrl"><label for="smx">Hoành độ điểm thử <span class="var">M</span>, <span class="var">x</span><sub>0</sub></label><output id="smxOut"></output>
+        <input type="range" id="smx" min="-4" max="4" step="0.5" value="1"></div>
+      <div class="ctrl"><label for="smy">Tung độ điểm thử <span class="var">M</span>, <span class="var">y</span><sub>0</sub></label><output id="smyOut"></output>
+        <input type="range" id="smy" min="-6" max="8" step="0.5" value="3"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkProj" checked> Hiện chiếu tập xác định và tập giá trị lên hai trục</label>
+        <label><input type="checkbox" id="chkGrid" checked> Hiện lưới tọa độ</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Đọc hàm số</h2>
+      <div class="readout">
+        <div class="wide"><small>Tập xác định <span class="var">D</span> (đầu vào được phép)</small><b id="rD">–</b></div>
+        <div class="wide"><small>Tập giá trị (đầu ra có thể nhận)</small><b id="rRange">–</b></div>
+        <div class="wide"><small>Đồng biến và nghịch biến</small><b id="rMono">–</b></div>
+        <div class="hot"><small>Điểm trên đồ thị</small><b id="rPoint">–</b></div>
+        <div class="hot"><small>Điểm thử <span class="var">M</span></small><b id="rM">–</b></div>
+      </div>
+      <p class="note" id="rBelong" style="margin-top:8px;font-weight:600"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh nêu được khái niệm hàm số theo ý “mỗi <span class="var">x</span> thuộc <span class="var">D</span> ứng với một và chỉ một <span class="var">y</span>”, tìm được tập xác định và tập giá trị của các hàm mẫu, đọc điểm trên đồ thị và kiểm tra một điểm có thuộc đồ thị hay không.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Chọn một hàm mẫu, kéo điểm cam dọc đồ thị và đọc máy hàm số. 2) Kéo <span class="var">x</span> ra ngoài tập xác định ở hàm có căn hoặc hàm phân thức, quan sát máy báo không có đầu ra. 3) Kéo điểm <span class="var">M</span> tím đặt lên đồ thị rồi rời khỏi đồ thị, đối chiếu kết luận. 4) Ghi số liệu vài lần thử rồi xuất CSV.</p></details>
+    <details><summary>Quy ước · Giả định và giới hạn</summary>
+      <p>Khi hàm số cho bằng công thức mà không chỉ rõ tập xác định, <span class="var">D</span> là tập mọi số thực <span class="var">x</span> làm biểu thức có nghĩa: mẫu khác 0, biểu thức dưới dấu căn bậc hai không âm. Khung hình chỉ hiện một phần đồ thị; các mũi tên và đoạn chiếu màu trên hai trục cho biết phần kéo dài ra ngoài khung. Thanh trượt lấy giá trị rời rạc để dễ đọc số, nhưng <span class="var">x</span> vẫn nhận mọi số thực thuộc <span class="var">D</span>. Điểm rỗng trên hình nghĩa là điểm đó không thuộc đồ thị, điểm đặc nghĩa là thuộc đồ thị.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Vì sao đường thẳng đứng cắt đồ thị hàm số tại tối đa một điểm?</summary>
+      <p>Gợi ý: đường thẳng đứng ứng với một đầu vào <span class="var">x</span> cố định. Nếu nó cắt đồ thị tại hai điểm thì máy cho hai đầu ra khác nhau cho cùng một đầu vào, trái với “một và chỉ một”.</p></details>
+    <details><summary>2. Hàm số có căn bậc hai nhận đầu vào âm được không, đầu ra âm được không?</summary>
+      <p>Gợi ý: chọn hàm căn, kéo <span class="var">x</span> sang trái của −1 rồi kéo sang phải. Đối chiếu đoạn chiếu màu xanh lá trên trục hoành với đoạn chiếu màu tím trên trục tung.</p></details>
+    <details><summary>3. Điểm <span class="var">M</span>(3; 0,5) có thuộc đồ thị hàm phân thức mẫu không?</summary>
+      <p>Gợi ý: đặt <span class="var">x</span><sub>0</sub> = 3 và <span class="var">y</span><sub>0</sub> = 0,5 ở hàm phân thức, rồi kiểm tra điều kiện <span class="var">x</span><sub>0</sub> thuộc <span class="var">D</span> và <span class="var">y</span><sub>0</sub> = <span class="var">f</span>(<span class="var">x</span><sub>0</sub>).</p></details>
+    <details><summary>4. Hàm từng khoảng đồng biến trên từng khoảng nhưng vì sao không đồng biến trên toàn tập xác định?</summary>
+      <p>Gợi ý: so sánh <span class="var">f</span>(−0,5) với <span class="var">f</span>(0). Đầu vào tăng qua 0 nhưng đầu ra giảm vì đồ thị nhảy xuống tại điểm rỗng (0; 1).</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>Hàm số</th><th><span class="var">x</span></th><th><span class="var">f</span>(<span class="var">x</span>)</th><th>Điểm <span class="var">M</span></th><th><span class="var">M</span> thuộc đồ thị?</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu lần thử hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const trim = x => fmt(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : (Math.abs(x * 10 - Math.round(x * 10)) < 1e-9 ? 1 : 2));
+  const par = x => x < 0 ? "(" + trim(x) + ")" : trim(x);
+  const V = s => "<span class=\"var\">" + s + "</span>";
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  const FNS = [
+    {
+      name: "y = 2x + 1", btn: V("y") + " = 2" + V("x") + " + 1",
+      formula: V("f") + "(" + V("x") + ") = 2" + V("x") + " + 1",
+      f: x => 2 * x + 1, inD: () => true,
+      D: V("D") + " = ℝ", range: "ℝ",
+      mono: "Đồng biến trên ℝ (đồ thị đi lên từ trái sang phải).",
+      view: { xmin: -4, xmax: 4, ymin: -6, ymax: 8, step: 1 },
+      slider: { min: -3, max: 3, step: 0.5, val: 1 },
+      segs: [[-4, 4]], domProj: [[-Infinity, Infinity, false, false]],
+      ranProj: [[-Infinity, Infinity, false, false]], special: [],
+      subst: x => V("f") + "(" + trim(x) + ") = 2 · " + par(x) + " + 1 = " + trim(2 * x + 1)
+    },
+    {
+      name: "y = x² − 2", btn: V("y") + " = " + V("x") + "² − 2",
+      formula: V("f") + "(" + V("x") + ") = " + V("x") + "² − 2",
+      f: x => x * x - 2, inD: () => true,
+      D: V("D") + " = ℝ", range: "[−2 ; +∞)",
+      mono: "Nghịch biến trên (−∞ ; 0), đồng biến trên (0 ; +∞).",
+      view: { xmin: -3.5, xmax: 3.5, ymin: -3, ymax: 8, step: 1 },
+      slider: { min: -3, max: 3, step: 0.5, val: -1 },
+      segs: [[-3.5, 3.5]], domProj: [[-Infinity, Infinity, false, false]],
+      ranProj: [[-2, Infinity, true, false]], special: [[0, -2, true]],
+      subst: x => V("f") + "(" + trim(x) + ") = " + par(x) + "² − 2 = " + trim(x * x - 2)
+    },
+    {
+      name: "y = √(x + 1)", btn: V("y") + " = √(" + V("x") + " + 1)",
+      formula: V("f") + "(" + V("x") + ") = √(" + V("x") + " + 1)",
+      f: x => x >= -1 ? Math.sqrt(x + 1) : NaN, inD: x => x >= -1,
+      D: V("D") + " = [−1 ; +∞) vì cần " + V("x") + " + 1 ≥ 0", range: "[0 ; +∞)",
+      mono: "Đồng biến trên [−1 ; +∞).",
+      view: { xmin: -3, xmax: 8, ymin: -1.5, ymax: 3.5, step: 1 },
+      slider: { min: -3, max: 8, step: 0.5, val: 3 },
+      segs: [[-1, 8]], domProj: [[-1, Infinity, true, false]],
+      ranProj: [[0, Infinity, true, false]], special: [[-1, 0, true]],
+      subst: x => x >= -1
+        ? V("f") + "(" + trim(x) + ") = √(" + trim(x) + " + 1) = √" + trim(x + 1) + " = " + trim(Math.sqrt(x + 1))
+        : trim(x) + " + 1 = " + trim(x + 1) + " &lt; 0 nên biểu thức dưới dấu căn âm, " + V("x") + " không thuộc " + V("D") + "."
+    },
+    {
+      name: "y = 1 phần (x − 1)",
+      btn: V("y") + " = <span class=\"frac\"><span>1</span><span>" + V("x") + " − 1</span></span>",
+      formula: V("f") + "(" + V("x") + ") = <span class=\"frac\"><span>1</span><span>" + V("x") + " − 1</span></span>",
+      f: x => Math.abs(x - 1) > 1e-9 ? 1 / (x - 1) : NaN, inD: x => Math.abs(x - 1) > 1e-9,
+      D: V("D") + " = ℝ \\ {1} vì cần " + V("x") + " − 1 ≠ 0", range: "ℝ \\ {0}",
+      mono: "Nghịch biến trên (−∞ ; 1) và trên (1 ; +∞), xét riêng từng khoảng.",
+      view: { xmin: -4, xmax: 6, ymin: -4, ymax: 4, step: 1 },
+      slider: { min: -3, max: 5, step: 0.5, val: 3 },
+      segs: [[-4, 0.99], [1.01, 6]],
+      domProj: [[-Infinity, 1, false, false], [1, Infinity, false, false]],
+      ranProj: [[-Infinity, 0, false, false], [0, Infinity, false, false]],
+      special: [], asymptoteX: 1,
+      subst: x => Math.abs(x - 1) > 1e-9
+        ? V("f") + "(" + trim(x) + ") = <span class=\"frac\"><span>1</span><span>" + trim(x) + " − 1</span></span> = " + trim(1 / (x - 1))
+        : "Mẫu số " + V("x") + " − 1 = 0 nên biểu thức không có nghĩa, " + V("x") + " = 1 không thuộc " + V("D") + "."
+    },
+    {
+      name: "y từng khoảng",
+      btn: V("y") + " từng khoảng",
+      formula: V("f") + "(" + V("x") + ") = <span class=\"cases\"><span>" + V("x") + " + 1 khi " + V("x") + " &lt; 0</span><span>" + V("x") + "² khi " + V("x") + " ≥ 0</span></span>",
+      f: x => x < 0 ? x + 1 : x * x, inD: () => true,
+      D: V("D") + " = ℝ", range: "ℝ",
+      mono: "Đồng biến trên (−∞ ; 0) và trên (0 ; +∞), nhưng không đồng biến trên toàn ℝ vì đồ thị nhảy xuống tại 0.",
+      view: { xmin: -4, xmax: 3, ymin: -3, ymax: 6, step: 1 },
+      slider: { min: -3, max: 2.5, step: 0.5, val: -2 },
+      segs: [[-4, -0.001], [0, 3]], domProj: [[-Infinity, Infinity, false, false]],
+      ranProj: [[-Infinity, Infinity, false, false]],
+      special: [[0, 1, false], [0, 0, true]],
+      subst: x => x < 0
+        ? trim(x) + " &lt; 0 nên dùng nhánh thứ nhất: " + V("f") + "(" + trim(x) + ") = " + trim(x) + " + 1 = " + trim(x + 1)
+        : trim(x) + " ≥ 0 nên dùng nhánh thứ hai: " + V("f") + "(" + trim(x) + ") = " + par(x) + "² = " + trim(x * x)
+    },
+    {
+      name: "y = √(1 − x²)", btn: V("y") + " = √(1 − " + V("x") + "²)",
+      formula: V("f") + "(" + V("x") + ") = √(1 − " + V("x") + "²)",
+      f: x => Math.abs(x) <= 1 ? Math.sqrt(1 - x * x) : NaN, inD: x => Math.abs(x) <= 1,
+      D: V("D") + " = [−1 ; 1] vì cần 1 − " + V("x") + "² ≥ 0", range: "[0 ; 1]",
+      mono: "Đồng biến trên (−1 ; 0), nghịch biến trên (0 ; 1). Đồ thị là nửa đường tròn phía trên.",
+      view: { xmin: -2, xmax: 2, ymin: -0.5, ymax: 1.6, step: 0.5 },
+      slider: { min: -2, max: 2, step: 0.1, val: 0.6 },
+      segs: [[-1, 1]], domProj: [[-1, 1, true, true]],
+      ranProj: [[0, 1, true, true]], special: [[-1, 0, true], [1, 0, true], [0, 1, true]],
+      subst: x => Math.abs(x) <= 1
+        ? V("f") + "(" + trim(x) + ") = √(1 − " + par(x) + "²) = √" + fmt(1 - x * x) + " = " + trim(Math.sqrt(1 - x * x))
+        : "1 − " + par(x) + "² = " + fmt(1 - x * x) + " &lt; 0 nên " + V("x") + " không thuộc " + V("D") + "."
+    }
+  ];
+
+  let cur = 0, xVal = 1;
+  const M = { x: 1, y: 3 };
+  const records = [];
+  const fn = () => FNS[cur];
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+  function computeView() {
+    const v = fn().view, padL = 48, padR = 26, padT = 26, padB = 42;
+    // Tỉ lệ hai trục bằng nhau để hình học đúng (nửa đường tròn không bị kéo thành elip)
+    const sc = Math.min((W - padL - padR) / (v.xmax - v.xmin),
+                        (H - padT - padB) / (v.ymax - v.ymin));
+    const offX = padL + ((W - padL - padR) - (v.xmax - v.xmin) * sc) / 2;
+    const offY = padT + ((H - padT - padB) - (v.ymax - v.ymin) * sc) / 2;
+    view = { v, padL, padR, padT, padB, sx: sc, sy: sc,
+      X: x => offX + (x - v.xmin) * sc,
+      Y: y => offY + (v.ymax - y) * sc,
+      invX: px => v.xmin + (px - offX) / sc,
+      invY: py => v.ymax - (py - offY) / sc };
+  }
+  function label(text, x, y, color, align, bold) {
+    ctx.fillStyle = color;
+    ctx.font = (bold ? "700 " : "600 ") + "13px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.strokeStyle = "rgba(251,252,255,.9)"; ctx.lineWidth = 4; ctx.lineJoin = "round";
+    ctx.strokeText(text, x, y);
+    ctx.fillText(text, x, y);
+  }
+  function projSegment(a, b, aClosed, bClosed, horizontal) {
+    const v = fn().view;
+    const lo = horizontal ? v.xmin : v.ymin, hi = horizontal ? v.xmax : v.ymax;
+    const c1 = Math.max(a, lo), c2 = Math.min(b, hi);
+    if (c2 < c1) return;
+    ctx.lineWidth = 5; ctx.lineCap = "round";
+    ctx.beginPath();
+    if (horizontal) { ctx.moveTo(view.X(c1), view.Y(0)); ctx.lineTo(view.X(c2), view.Y(0)); }
+    else { ctx.moveTo(view.X(0), view.Y(c1)); ctx.lineTo(view.X(0), view.Y(c2)); }
+    ctx.stroke(); ctx.lineCap = "butt";
+    const dot = (val, closed) => {
+      if (!Number.isFinite(val) || val < lo || val > hi) return;
+      const px = horizontal ? view.X(val) : view.X(0);
+      const py = horizontal ? view.Y(0) : view.Y(val);
+      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, 2 * Math.PI);
+      if (closed) { ctx.fillStyle = ctx.strokeStyle; ctx.fill(); }
+      else { ctx.fillStyle = "#fbfcff"; ctx.fill(); ctx.lineWidth = 2.4; ctx.stroke(); }
+    };
+    dot(a, aClosed); dot(b, bClosed);
+  }
+  function belongs() {
+    return fn().inD(M.x) && Math.abs(fn().f(M.x) - M.y) < 1e-9;
+  }
+  function render() {
+    if (!W || !H) return;
+    computeView();
+    const v = fn().view;
+    ctx.clearRect(0, 0, W, H);
+
+    // lưới + trục
+    ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let gx = Math.ceil(v.xmin / v.step) * v.step; gx <= v.xmax + 1e-9; gx += v.step) {
+      if ($("chkGrid").checked && Math.abs(gx) > 1e-9) {
+        ctx.strokeStyle = "#e8edf6"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(view.X(gx), view.Y(v.ymin)); ctx.lineTo(view.X(gx), view.Y(v.ymax)); ctx.stroke();
+      }
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      if (Math.abs(gx) > 1e-9) ctx.fillText(trim(gx), view.X(gx), view.Y(0) + 7);
+    }
+    for (let gy = Math.ceil(v.ymin / v.step) * v.step; gy <= v.ymax + 1e-9; gy += v.step) {
+      if ($("chkGrid").checked && Math.abs(gy) > 1e-9) {
+        ctx.strokeStyle = "#e8edf6"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(view.X(v.xmin), view.Y(gy)); ctx.lineTo(view.X(v.xmax), view.Y(gy)); ctx.stroke();
+      }
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      if (Math.abs(gy) > 1e-9) ctx.fillText(trim(gy), view.X(0) - 7, view.Y(gy));
+    }
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(view.X(v.xmin), view.Y(0)); ctx.lineTo(view.X(v.xmax), view.Y(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(view.X(0), view.Y(v.ymin)); ctx.lineTo(view.X(0), view.Y(v.ymax)); ctx.stroke();
+    label("x", view.X(v.xmax) - 4, view.Y(0) - 14, "#334155", "right", true);
+    label("y", view.X(0) + 12, view.Y(v.ymax) + 4, "#334155", "left", true);
+    label("O", view.X(0) - 12, view.Y(0) + 14, "#334155", "right", true);
+
+    // chiếu tập xác định (xanh lá trên Ox) và tập giá trị (tím trên Oy)
+    if ($("chkProj").checked) {
+      ctx.strokeStyle = "rgba(5,150,105,.75)";
+      for (const [a, b, ac, bc] of fn().domProj) projSegment(a, b, ac, bc, true);
+      ctx.strokeStyle = "rgba(124,58,237,.75)";
+      for (const [a, b, ac, bc] of fn().ranProj) projSegment(a, b, ac, bc, false);
+      label("D", view.X(v.xmax) - 4, view.Y(0) + 22, "#047857", "right", true);
+      label("tập giá trị", view.X(0) + 12, view.Y(v.ymax) + 22, "#6d28d9", "left", true);
+    }
+
+    if (fn().asymptoteX !== undefined) {
+      ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 1.6; ctx.setLineDash([6, 5]);
+      ctx.beginPath(); ctx.moveTo(view.X(fn().asymptoteX), view.Y(v.ymin));
+      ctx.lineTo(view.X(fn().asymptoteX), view.Y(v.ymax)); ctx.stroke(); ctx.setLineDash([]);
+      label("x = 1", view.X(fn().asymptoteX) + 6, view.Y(v.ymax) + 12, "#be123c", "left", true);
+    }
+
+    // đồ thị: lấy mẫu dày, ngắt nét khi ra khỏi khung
+    ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 3; ctx.lineJoin = "round";
+    for (const [a, b] of fn().segs) {
+      const N = 400; let pen = false;
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++) {
+        const x = a + (b - a) * i / N, y = fn().f(x);
+        if (!Number.isFinite(y) || y < v.ymin || y > v.ymax) { pen = false; continue; }
+        const px = view.X(x), py = view.Y(y);
+        if (pen) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+        pen = true;
+      }
+      ctx.stroke();
+    }
+    for (const [x, y, closed] of fn().special) {
+      ctx.beginPath(); ctx.arc(view.X(x), view.Y(y), 5.5, 0, 2 * Math.PI);
+      if (closed) { ctx.fillStyle = "#1d4ed8"; ctx.fill(); }
+      else { ctx.fillStyle = "#fbfcff"; ctx.fill(); ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.4; ctx.stroke(); }
+    }
+
+    // điểm P(x; f(x))
+    const yVal = fn().f(xVal);
+    if (fn().inD(xVal) && Number.isFinite(yVal)) {
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(view.X(xVal), view.Y(0)); ctx.lineTo(view.X(xVal), view.Y(yVal)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(view.X(0), view.Y(yVal)); ctx.lineTo(view.X(xVal), view.Y(yVal)); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(view.X(xVal), view.Y(yVal), 9, 0, 2 * Math.PI);
+      ctx.fillStyle = "#f59e0b"; ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.stroke();
+      label("(" + trim(xVal) + " ; " + trim(yVal) + ")",
+        Math.min(Math.max(view.X(xVal) + 14, 60), W - 70),
+        Math.max(view.Y(yVal) - 18, 18), "#92400e", "left", true);
+    } else {
+      label("x = " + trim(xVal) + " không thuộc D", Math.min(Math.max(view.X(xVal), 110), W - 110), 24, "#be123c", "center", true);
+      ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 2;
+      const px = view.X(xVal), py = view.Y(0);
+      ctx.beginPath();
+      ctx.moveTo(px - 7, py - 7); ctx.lineTo(px + 7, py + 7);
+      ctx.moveTo(px + 7, py - 7); ctx.lineTo(px - 7, py + 7);
+      ctx.stroke();
+    }
+
+    // điểm thử M
+    const ok = belongs();
+    const mx = view.X(M.x), my = view.Y(M.y);
+    ctx.beginPath();
+    ctx.moveTo(mx, my - 10); ctx.lineTo(mx + 10, my); ctx.lineTo(mx, my + 10); ctx.lineTo(mx - 10, my);
+    ctx.closePath();
+    ctx.fillStyle = ok ? "#059669" : "#7c3aed"; ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.stroke();
+    label("M(" + trim(M.x) + " ; " + trim(M.y) + ")",
+      Math.min(Math.max(mx + 14, 60), W - 90), Math.min(Math.max(my + 16, 18), H - 18),
+      ok ? "#047857" : "#6d28d9", "left", true);
+  }
+
+  // ---------- CHỮ ----------
+  function updateText() {
+    const yVal = fn().f(xVal), okX = fn().inD(xVal) && Number.isFinite(yVal);
+    $("sx").value = xVal; $("sxOut").textContent = trim(xVal);
+    $("smx").value = M.x; $("smxOut").textContent = trim(M.x);
+    $("smy").value = M.y; $("smyOut").textContent = trim(M.y);
+    $("mIn").innerHTML = V("x") + " = " + trim(xVal);
+    $("mFn").innerHTML = fn().formula;
+    $("mOut").innerHTML = okX ? V("f") + "(" + trim(xVal) + ") = " + trim(yVal) : "không có đầu ra";
+    $("mOutBox").className = "box out" + (okX ? "" : " bad");
+    $("subst").innerHTML = fn().subst(xVal);
+    $("rD").innerHTML = fn().D;
+    $("rRange").textContent = fn().range;
+    $("rMono").textContent = fn().mono;
+    $("rPoint").textContent = okX ? "(" + trim(xVal) + " ; " + trim(yVal) + ")" : "không có điểm";
+    $("rM").textContent = "(" + trim(M.x) + " ; " + trim(M.y) + ")";
+    const el = $("rBelong");
+    if (!fn().inD(M.x)) {
+      el.textContent = "M không thuộc đồ thị vì x₀ = " + trim(M.x) + " không thuộc tập xác định D.";
+      el.style.color = "var(--accent2)";
+    } else if (belongs()) {
+      el.textContent = "M thuộc đồ thị vì x₀ thuộc D và f(" + trim(M.x) + ") = " + trim(fn().f(M.x)) + " = y₀.";
+      el.style.color = "var(--ok)";
+    } else {
+      el.textContent = "M không thuộc đồ thị vì f(" + trim(M.x) + ") = " + trim(fn().f(M.x)) + " ≠ y₀ = " + trim(M.y) + ".";
+      el.style.color = "var(--accent2)";
+    }
+    document.querySelectorAll("#fnBtns button").forEach((b, i) =>
+      b.classList.toggle("active", i === cur));
+  }
+  function refresh() { render(); updateText(); }
+
+  function selectFn(i, keepX) {
+    cur = i;
+    const s = fn().slider, v = fn().view;
+    const sx = $("sx");
+    sx.min = s.min; sx.max = s.max; sx.step = s.step;
+    xVal = keepX ? Math.min(Math.max(xVal, s.min), s.max) : s.val;
+    const smx = $("smx"), smy = $("smy");
+    smx.min = v.xmin; smx.max = v.xmax; smx.step = v.step === 0.5 ? 0.1 : 0.5;
+    smy.min = v.ymin; smy.max = v.ymax; smy.step = v.step === 0.5 ? 0.1 : 0.5;
+    M.x = Math.min(Math.max(M.x, v.xmin), v.xmax);
+    M.y = Math.min(Math.max(M.y, v.ymin), v.ymax);
+    refresh();
+  }
+
+  // ---------- SỰ KIỆN ----------
+  const btnWrap = $("fnBtns");
+  FNS.forEach((fdef, i) => {
+    const b = document.createElement("button");
+    b.className = "fn"; b.innerHTML = fdef.btn;
+    b.addEventListener("click", () => {
+      selectFn(i, false);
+      $("msg").textContent = "Đã chọn hàm " + fdef.name + ".";
+    });
+    btnWrap.appendChild(b);
+  });
+  $("sx").addEventListener("input", e => { xVal = +e.target.value; refresh(); });
+  $("smx").addEventListener("input", e => { M.x = +e.target.value; refresh(); });
+  $("smy").addEventListener("input", e => { M.y = +e.target.value; refresh(); });
+  ["chkProj", "chkGrid"].forEach(id => $(id).addEventListener("change", render));
+
+  let dragMode = null;
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const snap = (val, step) => Math.round(val / step) * step;
+  cv.addEventListener("pointerdown", e => {
+    if (!view) return;
+    const [px, py] = pos(e);
+    dragMode = Math.hypot(px - view.X(M.x), py - view.Y(M.y)) < 30 ? "M" : "x";
+    cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing";
+    moveDrag(e);
+  });
+  function moveDrag(e) {
+    const [px, py] = pos(e), s = fn().slider, v = fn().view;
+    if (dragMode === "M") {
+      const step = v.step === 0.5 ? 0.1 : 0.5;
+      M.x = Math.min(Math.max(snap(view.invX(px), step), v.xmin), v.xmax);
+      M.y = Math.min(Math.max(snap(view.invY(py), step), v.ymin), v.ymax);
+    } else if (dragMode === "x") {
+      xVal = Math.min(Math.max(snap(view.invX(px), s.step), s.min), s.max);
+      xVal = Math.round(xVal * 10) / 10;
+    }
+    refresh();
+  }
+  cv.addEventListener("pointermove", e => { if (dragMode) moveDrag(e); });
+  const stopDrag = () => { dragMode = null; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  $("btnRec").addEventListener("click", () => {
+    const yVal = fn().f(xVal), okX = fn().inD(xVal) && Number.isFinite(yVal);
+    const rec = { name: fn().name, x: xVal, y: okX ? yVal : null,
+                  mx: M.x, my: M.y, ok: belongs() };
+    records.push(rec);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + rec.name + "</td><td>" + trim(rec.x) +
+      "</td><td>" + (rec.y === null ? "ngoài D" : fmt(rec.y)) + "</td><td>(" + trim(rec.mx) +
+      " ; " + trim(rec.my) + ")</td><td>" + (rec.ok ? "Có" : "Không") + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi số liệu lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan", "Ham so", "x", "f(x)", "Mx", "My", "M thuoc do thi"]]
+      .concat(records.map((r, i) => [i + 1, r.name, trim(r.x),
+        r.y === null ? "ngoai D" : fmt(r.y), trim(r.mx), trim(r.my), r.ok ? "Co" : "Khong"]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-may-ham-so.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    M.x = 1; M.y = 3;
+    $("chkProj").checked = $("chkGrid").checked = true;
+    $("msg").textContent = "";
+    selectFn(0, false);
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize();
+  selectFn(0, false);
+})();
+</script>
+</body>
+</html>

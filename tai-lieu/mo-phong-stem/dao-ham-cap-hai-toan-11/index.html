@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đạo hàm cấp hai: độ cong, lồi – lõm và gia tốc – Mô phỏng STEM</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.on{background:var(--gold);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+.tblwrap{overflow-x:auto}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Đạo hàm cấp hai: độ cong, lồi – lõm và gia tốc</h1>
+  <span class="tag">Toán 11 · Bài 33. Đạo hàm cấp hai · Mô phỏng STEM</span>
+</header>
+<main class="app">
+  <section class="card stage" id="stage"><canvas id="cv" aria-label="Đồ thị hàm bậc ba với vùng lồi lõm, tiếp tuyến tại điểm kéo được, đồ thị đạo hàm cấp một và cấp hai."></canvas></section>
+  <aside class="side">
+    <div class="card"><h2>Bài toán</h2><div class="problem">Xét hàm số <span class="var">f</span>(<span class="var">x</span>) = (<span class="var">x</span> − <span class="var">c</span>)³ − 3(<span class="var">x</span> − <span class="var">c</span>). Kéo điểm <span class="var">M</span> dọc đồ thị:
+ dấu của đạo hàm cấp hai <span class="var">f</span>″(<span class="var">x</span><sub>0</sub>) cho biết đồ thị <b>lồi</b> hay <b>lõm</b> tại đó;
+ nếu <span class="var">f</span> là quãng đường theo thời gian thì <span class="var">f</span>″ là <b>gia tốc</b>. Điểm uốn là nơi <span class="var">f</span>″ đổi dấu.</div></div>
+    <div class="card"><h2>Điều khiển</h2><div class="ctrl"><label for="c">Tham số <span class="var">c</span> (dời điểm uốn)</label><output id="cv_"></output><input type="range" id="c" min="-1.5" max="1.5" step="0.1" value="0"></div><div class="ctrl"><label for="x0">Hoành độ điểm <span class="var">x</span><sub>0</sub> (hoặc kéo M)</label><output id="x0v"></output><input type="range" id="x0" min="-3" max="3" step="0.05" value="-1.2"></div><div class="checks"><label><input type="checkbox" id="chkFp" checked> Hiện đồ thị f′ (nét đứt vàng)</label><label><input type="checkbox" id="chkFpp" checked> Hiện đồ thị f″ (nét chấm tím)</label></div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+    <div class="card"><h2>Kết quả</h2><div class="readout"><div><small><span class="var">f</span>(<span class="var">x</span><sub>0</sub>)</small><b id="rY">–</b></div><div class="hot"><small><span class="var">f</span>′(<span class="var">x</span><sub>0</sub>) — hệ số góc tiếp tuyến</small><b id="rD1">–</b></div><div class="hot"><small><span class="var">f</span>″(<span class="var">x</span><sub>0</sub>) — gia tốc</small><b id="rD2">–</b></div><div><small>Tính lồi/lõm tại M</small><b id="rShape">–</b></div></div></div>
+    
+    <div class="card"><h2>Bảng ghi số liệu</h2><div class="tblwrap"><table>
+      <thead><tr><th>Lần</th><th>c</th><th>x0</th><th>f(x0)</th><th>f′(x0)</th><th>f″(x0)</th><th>Lồi/lõm</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <p class="note" style="margin-top:8px">Đổi tham số, ghi lại nhiều dòng rồi xuất CSV để rút ra quy luật.</p>
+    </div>
+  </aside>
+</main>
+<section class="below">
+  <div class="card"><h2>Mục tiêu học tập</h2><p>Sau mô phỏng, học sinh tính được đạo hàm cấp hai, xét dấu f″ để kết luận tính lồi/lõm, tìm điểm uốn và hiểu ý nghĩa gia tốc.</p>
+    <h2 style="margin-top:14px">Hướng dẫn thao tác</h2><p>Kéo điểm M trên đồ thị hoặc chỉnh x₀; đổi c để dời điểm uốn. Quan sát tiếp tuyến quay, dấu f″ và màu vùng lồi (đỏ nhạt) / lõm (xanh nhạt).</p></div>
+  <div class="card"><h2>Câu hỏi dự đoán</h2><details><summary>Với c = 0, tại x₀ = 1 đồ thị lồi hay lõm? f″(1) bằng bao nhiêu?</summary><p><b>Gợi ý:</b> f″(x) = 6x nên f″(1) = 6 > 0: đồ thị lõm tại x = 1, gia tốc dương.</p></details><details><summary>Điểm uốn của đồ thị nằm ở đâu khi c = 0,5?</summary><p><b>Gợi ý:</b> f″(x) = 6(x − 0,5) = 0 tại x = 0,5; điểm uốn (0,5; 0). Chỉnh c = 0,5 để kiểm chứng.</p></details><details><summary>f′(x₀) = 0 có chắc là điểm cực trị không? Nhìn x₀ = c ± 1.</summary><p><b>Gợi ý:</b> Tại x = c − 1: f′ = 0 và f″ < 0 nên là cực đại; tại x = c + 1: f′ = 0 và f″ > 0 nên là cực tiểu. Dấu f″ giúp phân biệt.</p></details>
+    <h2 style="margin-top:14px">Giả định &amp; giới hạn mô hình</h2><p>Họ hàm bậc ba mẫu được chọn để f″ là hàm bậc nhất, điểm uốn duy nhất; kết luận lồi/lõm theo dấu f″ đúng cho hàm khả vi hai lần trên khoảng xét. Gia tốc hiểu theo mô hình chuyển động một chiều s = f(t).</p></div>
+</section>
+<footer>Giáo viên Dương Minh Nhựt</footer>
+<script>
+(() => {
+"use strict";
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace(".",","):"–";
+const DEG=Math.PI/180;
+const cv=$("cv"),ctx=cv.getContext("2d");
+let W=0,H=0;
+function resize(){const dpr=window.devicePixelRatio||1;W=Math.max(220,cv.clientWidth);H=Math.max(280,cv.clientHeight);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);render();}
+function line(x1,y1,x2,y2,c,w,dash){ctx.strokeStyle=c;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function dot(x,y,c,r){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r||5,0,2*Math.PI);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke();}
+function label(t,x,y,c,size,align){ctx.font="600 "+(size||15)+"px 'Segoe UI',Arial,sans-serif";ctx.textAlign=align||"center";ctx.lineWidth=4;ctx.strokeStyle="rgba(255,255,255,.9)";ctx.strokeText(t,x,y);ctx.fillStyle=c||"#1d2433";ctx.fillText(t,x,y);}
+function poly(pts,fill,stroke,w,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);}}
+function rightAngle(P,A,B,s,c){const u=[A[0]-P[0],A[1]-P[1]],v=[B[0]-P[0],B[1]-P[1]];const lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1;s=s||14;const p1=[P[0]+u[0]/lu*s,P[1]+u[1]/lu*s],p2=[P[0]+(u[0]/lu+v[0]/lv)*s,P[1]+(u[1]/lu+v[1]/lv)*s],p3=[P[0]+v[0]/lv*s,P[1]+v[1]/lv*s];ctx.strokeStyle=c||"#059669";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.lineTo(p3[0],p3[1]);ctx.stroke();}
+// Phép chiếu 3D: quay quanh trục đứng (yaw) rồi nghiêng (pitch); z là chiều cao
+let yaw=-0.65,pitch=0.52;
+function proj(p,scale,cx,cy){const[x,y,z]=p;const x1=x*Math.cos(yaw)-y*Math.sin(yaw),y1=x*Math.sin(yaw)+y*Math.cos(yaw);return[cx+x1*scale,cy+(y1*Math.sin(pitch)-z*Math.cos(pitch))*scale,y1];}
+function seg3(a,b,scale,cx,cy,c,w,dash){const A=proj(a,scale,cx,cy),B=proj(b,scale,cx,cy);line(A[0],A[1],B[0],B[1],c,w,dash);return[A,B];}
+function poly3(pts,scale,cx,cy,fill,stroke,w){poly(pts.map(p=>proj(p,scale,cx,cy)),fill,stroke,w);}
+let dragMode=null,lastPX=0,lastPY=0;
+function enableRotate(onDrag){cv.addEventListener("pointerdown",e=>{dragMode="rot";lastPX=e.clientX;lastPY=e.clientY;cv.setPointerCapture(e.pointerId);if(onDrag)onDrag(e,"down");});
+cv.addEventListener("pointermove",e=>{if(!dragMode)return;if(onDrag&&onDrag(e,"move"))return;yaw+=(e.clientX-lastPX)*0.008;pitch=Math.max(0.12,Math.min(1.25,pitch+(e.clientY-lastPY)*0.006));lastPX=e.clientX;lastPY=e.clientY;render();});
+cv.addEventListener("pointerup",()=>{dragMode=null;});cv.addEventListener("pointercancel",()=>{dragMode=null;});}
+let recN=0;const recRows=[];
+function setupTable(cols,rowFn,csvName){$("btnRec").addEventListener("click",()=>{const r=rowFn();recRows.push(r);const tr=document.createElement("tr");tr.innerHTML="<td>"+(++recN)+"</td>"+r.map(v=>"<td>"+v+"</td>").join("");$("tb").appendChild(tr);$("msg").textContent="Đã ghi dòng "+recN+".";});
+$("btnCsv").addEventListener("click",()=>{if(!recRows.length){$("msg").textContent="Chưa có dòng số liệu nào để xuất.";return;}
+const csv="\ufeff"+["Lần",...cols].join(";")+"\n"+recRows.map((r,i)=>[i+1,...r].join(";")).join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=csvName;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$("msg").textContent="Đã xuất CSV "+recRows.length+" dòng.";});}
+function clearTable(){$("tb").innerHTML="";recRows.length=0;recN=0;$("msg").textContent="";}
+
+
+const DEF={c:0,x0:-1.2};
+function f(x,c){const u=x-c;return u*u*u-3*u;}
+function fp(x,c){const u=x-c;return 3*u*u-3;}
+function fpp(x,c){return 6*(x-c);}
+function model(){const c=+$("c").value,x0=+$("x0").value;
+return{c,x0,y:f(x0,c),d1:fp(x0,c),d2:fpp(x0,c)};}
+function axes(sc,ox,oy,xmin,xmax,ymin,ymax){
+ line(ox+xmin*sc,oy,ox+xmax*sc,oy,"#94a3b8",1.5);
+ line(ox,oy-ymax*sc,ox,oy-ymin*sc,"#94a3b8",1.5);
+ label("x",ox+xmax*sc-4,oy+18,"#64748b",13);label("y",ox+14,oy-ymax*sc+6,"#64748b",13);
+ for(let i=Math.ceil(xmin);i<=xmax;i++){if(i===0)continue;line(ox+i*sc,oy-4,ox+i*sc,oy+4,"#94a3b8",1.5);
+  label(String(i),ox+i*sc,oy+18,"#94a3b8",11);}}
+function plot(fn,sc,ox,oy,xmin,xmax,ymin,ymax,color,w,dash){
+ ctx.strokeStyle=color;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;
+ for(let px=0;px<=W;px+=2){const x=xmin+(xmax-xmin)*px/W;const y=fn(x);
+  if(y<ymin-1||y>ymax+1){pen=false;continue;}
+  const X=ox+x*sc,Y=oy-y*sc;pen?ctx.lineTo(X,Y):ctx.moveTo(X,Y);pen=true;}
+ ctx.stroke();ctx.setLineDash([]);}
+function render(){if(!W||!H)return;const m=model();ctx.clearRect(0,0,W,H);
+const xmin=-3.4,xmax=3.4,ymin=-4.6,ymax=4.6;
+const sc=Math.min(W/(xmax-xmin),H/(ymax-ymin))*0.94;
+const ox=W/2,oy=H/2;
+// vùng lồi/lõm nền
+ctx.fillStyle="rgba(225,29,72,.05)";ctx.fillRect(ox+xmin*sc,oy-ymax*sc,(m.c-xmin)*sc,(ymax-ymin)*sc);
+ctx.fillStyle="rgba(5,150,105,.06)";ctx.fillRect(ox+m.c*sc,oy-ymax*sc,(xmax-m.c)*sc,(ymax-ymin)*sc);
+label("f″ < 0: đồ thị lồi",ox+(xmin+m.c)/2*sc,oy-ymin*sc-14,"#be123c",13);
+label("f″ > 0: đồ thị lõm",ox+(m.c+xmax)/2*sc,oy-ymin*sc-14,"#059669",13);
+axes(sc,ox,oy,xmin,xmax,ymin,ymax);
+if($("chkFp").checked)plot(x=>fp(x,m.c),sc,ox,oy,xmin,xmax,ymin,ymax,"#f59e0b",2,[7,5]);
+if($("chkFpp").checked)plot(x=>fpp(x,m.c),sc,ox,oy,xmin,xmax,ymin,ymax,"#7c3aed",2,[2,4]);
+plot(x=>f(x,m.c),sc,ox,oy,xmin,xmax,ymin,ymax,"#2563eb",3.5);
+// điểm uốn
+const pI=[ox+m.c*sc,oy-f(m.c,m.c)*sc];dot(pI[0],pI[1],"#b45309",6);
+label("điểm uốn ("+fmt(m.c,1)+"; 0)",pI[0],pI[1]+26,"#b45309",13);
+// tiếp tuyến tại x0
+const tx1=m.x0-1.1,tx2=m.x0+1.1;
+line(ox+tx1*sc,oy-(m.y+m.d1*(tx1-m.x0))*sc,ox+tx2*sc,oy-(m.y+m.d1*(tx2-m.x0))*sc,"#e11d48",2);
+const pM=[ox+m.x0*sc,oy-m.y*sc];dot(pM[0],pM[1],"#e11d48",6);
+label("M",pM[0]+14,pM[1]-10,"#e11d48",15);
+line(pM[0],pM[1],pM[0],oy,"#cbd5e1",1.5,[4,4]);
+label("f(x) = (x − c)³ − 3(x − c),  c = "+fmt(m.c,1),W/2,26,"#1d2433",15);
+label("x₀ = "+fmt(m.x0,2)+"   f′(x₀) = "+fmt(m.d1)+"   f″(x₀) = "+fmt(m.d2)+
+ (m.d2>0.001?"  > 0: lõm, gia tốc dương":m.d2<-0.001?"  < 0: lồi, gia tốc âm":"  = 0: điểm uốn"),
+ W/2,52,m.d2>0.001?"#059669":m.d2<-0.001?"#be123c":"#b45309",14);
+if($("chkFp").checked)label("– – f′",ox+xmax*sc-24,86,"#b45309",13);
+if($("chkFpp").checked)label("···· f″",ox+xmax*sc-24,108,"#7c3aed",13);
+updateText(m);}
+function updateText(m){m=m||model();
+$("cv_").textContent=fmt(m.c,1);$("x0v").textContent=fmt(m.x0,2);
+$("rY").textContent=fmt(m.y);$("rD1").textContent=fmt(m.d1);
+$("rD2").textContent=fmt(m.d2);
+$("rShape").textContent=m.d2>0.001?"Lõm (f″ > 0)":m.d2<-0.001?"Lồi (f″ < 0)":"Điểm uốn (f″ = 0)";}
+function reset(){$("c").value=DEF.c;$("x0").value=DEF.x0;$("chkFp").checked=true;$("chkFpp").checked=true;clearTable();render();}
+$("c").addEventListener("input",render);$("x0").addEventListener("input",render);
+["chkFp","chkFpp"].forEach(id=>$(id).addEventListener("change",render));
+$("btnReset").addEventListener("click",reset);
+// kéo điểm M theo phương ngang
+let dragging=false;
+cv.addEventListener("pointerdown",e=>{dragging=true;cv.setPointerCapture(e.pointerId);moveM(e);});
+cv.addEventListener("pointermove",e=>{if(dragging)moveM(e);});
+cv.addEventListener("pointerup",()=>dragging=false);
+function moveM(e){const r=cv.getBoundingClientRect();const xmin=-3.4,xmax=3.4;
+const x=xmin+(xmax-xmin)*(e.clientX-r.left)/r.width;
+$("x0").value=Math.max(-3,Math.min(3,x));render();}
+setupTable(["c","x0","f(x0)","f′(x0)","f″(x0)","Tính lồi/lõm"],
+()=>{const m=model();return[fmt(m.c,1),fmt(m.x0,2),fmt(m.y),fmt(m.d1),fmt(m.d2),m.d2>0.001?"Lõm":m.d2<-0.001?"Lồi":"Uốn"];},
+"dao-ham-cap-hai.csv");
+
+new ResizeObserver(resize).observe($("stage"));
+reset(); resize();
+})();
+</script>
+</body>
+</html>

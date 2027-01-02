@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giá trị lớn nhất – nhỏ nhất của hàm số trên đoạn – Mô phỏng STEM</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.on{background:var(--gold);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+.tblwrap{overflow-x:auto}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Giá trị lớn nhất – nhỏ nhất của hàm số trên đoạn</h1>
+  <span class="tag">Toán 12 · Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số · Mô phỏng STEM</span>
+</header>
+<main class="app">
+  <section class="card stage" id="stage"><canvas id="cv" aria-label="Đồ thị hàm bậc ba trên đoạn chỉnh được với điểm GTLN GTNN, và mô hình hàng rào tối ưu diện tích."></canvas></section>
+  <aside class="side">
+    <div class="card"><h2>Bài toán</h2><div class="problem">Hàm số <span class="var">f</span>(<span class="var">x</span>) = <span class="var">x</span>³ − 3<span class="var">x</span> trên đoạn [<span class="var">a</span>; <span class="var">b</span>]: GTLN, GTNN chỉ có thể
+ đạt tại <b>hai đầu mút</b> hoặc <b>điểm dừng</b> <span class="var">x</span> = ±1 thuộc đoạn. Kéo hai đầu đoạn để thấy
+ GTLN/GTNN nhảy giữa các ứng viên. Chế độ hàng rào: rào 3 phía tựa tường với <span class="var">L</span> mét rào,
+ diện tích lớn nhất khi chiều sâu <span class="var">x</span> = <span class="var">L</span>:4.</div></div>
+    <div class="card"><h2>Điều khiển</h2><div class="btns"><button id="btnSeg" class="on">GTLN–GTNN trên đoạn</button><button id="btnFence" class="secondary">Hàng rào tối ưu</button></div><div id="rowAB"><div class="ctrl"><label for="a">Đầu trái <span class="var">a</span> của đoạn</label><output id="av"></output><input type="range" id="a" min="-3" max="1" step="0.1" value="-2"></div><div class="ctrl"><label for="b">Đầu phải <span class="var">b</span> của đoạn</label><output id="bv"></output><input type="range" id="b" min="-1" max="3" step="0.1" value="2.5"></div></div><div id="rowLX" style="display:none"><div class="ctrl"><label for="L">Chiều dài hàng rào <span class="var">L</span></label><output id="Lv"></output><input type="range" id="L" min="20" max="80" step="2" value="40"></div><div class="ctrl"><label for="x">Chiều sâu thử <span class="var">x</span></label><output id="xv"></output><input type="range" id="x" min="0.5" max="39" step="0.5" value="8"></div></div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+    <div class="card"><h2>Kết quả</h2><div class="readout"><div class="hot"><small>Giá trị lớn nhất</small><b id="rMax">–</b></div><div class="hot"><small>Giá trị nhỏ nhất</small><b id="rMin">–</b></div><div><small>Các ứng viên (x; f(x)) / kích thước</small><b id="rCand">–</b></div><div><small>Nhận xét</small><b id="rOpt">–</b></div></div></div>
+    
+    <div class="card"><h2>Bảng ghi số liệu</h2><div class="tblwrap"><table>
+      <thead><tr><th>Lần</th><th>Chế độ</th><th>Tham số</th><th>GTLN</th><th>GTNN</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <p class="note" style="margin-top:8px">Đổi tham số, ghi lại nhiều dòng rồi xuất CSV để rút ra quy luật.</p>
+    </div>
+  </aside>
+</main>
+<section class="below">
+  <div class="card"><h2>Mục tiêu học tập</h2><p>Sau mô phỏng, học sinh lập được danh sách ứng viên và tìm GTLN–GTNN trên đoạn, đồng thời mô hình hoá bài toán tối ưu diện tích bằng hàm một biến.</p>
+    <h2 style="margin-top:14px">Hướng dẫn thao tác</h2><p>Chỉnh a, b để thu hẹp/mở rộng đoạn, quan sát điểm đỏ (GTLN) và xanh (GTNN). Chuyển chế độ hàng rào, chỉnh L và x thử để tiến tới diện tích lớn nhất.</p></div>
+  <div class="card"><h2>Câu hỏi dự đoán</h2><details><summary>Trên đoạn [−2; 2,5], GTLN và GTNN của f(x) = x³ − 3x bằng bao nhiêu?</summary><p><b>Gợi ý:</b> Ứng viên: f(−2) = −2, f(−1) = 2, f(1) = −2, f(2,5) = 8,125. GTLN 8,125 tại đầu phải x = 2,5; GTNN −2 tại x = −2 và x = 1.</p></details><details><summary>Thu hẹp đoạn thành [−2; 0] thì GTLN đổi thế nào?</summary><p><b>Gợi ý:</b> Ứng viên còn f(−2) = −2, f(−1) = 2, f(0) = 0 nên GTLN = 2 tại điểm dừng x = −1. Kéo b về 0 để kiểm chứng.</p></details><details><summary>Hàng rào L = 40 m, diện tích lớn nhất và kích thước tối ưu?</summary><p><b>Gợi ý:</b> x = L/4 = 10 m, chiều dài 20 m, diện tích lớn nhất 200 m². Thử x = 8 m chỉ được 192 m².</p></details>
+    <h2 style="margin-top:14px">Giả định &amp; giới hạn mô hình</h2><p>Hàm mẫu là đa thức liên tục trên đoạn đóng nên luôn đạt GTLN, GTNN; điểm dừng tìm từ f′(x) = 3x² − 3 = 0. Bài toán hàng rào giả định tường thẳng dài, rào dùng hết và không tính cổng/cọc.</p></div>
+</section>
+<footer>Giáo viên Dương Minh Nhựt</footer>
+<script>
+(() => {
+"use strict";
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace(".",","):"–";
+const DEG=Math.PI/180;
+const cv=$("cv"),ctx=cv.getContext("2d");
+let W=0,H=0;
+function resize(){const dpr=window.devicePixelRatio||1;W=Math.max(220,cv.clientWidth);H=Math.max(280,cv.clientHeight);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);render();}
+function line(x1,y1,x2,y2,c,w,dash){ctx.strokeStyle=c;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function dot(x,y,c,r){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r||5,0,2*Math.PI);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke();}
+function label(t,x,y,c,size,align){ctx.font="600 "+(size||15)+"px 'Segoe UI',Arial,sans-serif";ctx.textAlign=align||"center";ctx.lineWidth=4;ctx.strokeStyle="rgba(255,255,255,.9)";ctx.strokeText(t,x,y);ctx.fillStyle=c||"#1d2433";ctx.fillText(t,x,y);}
+function poly(pts,fill,stroke,w,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);}}
+function rightAngle(P,A,B,s,c){const u=[A[0]-P[0],A[1]-P[1]],v=[B[0]-P[0],B[1]-P[1]];const lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1;s=s||14;const p1=[P[0]+u[0]/lu*s,P[1]+u[1]/lu*s],p2=[P[0]+(u[0]/lu+v[0]/lv)*s,P[1]+(u[1]/lu+v[1]/lv)*s],p3=[P[0]+v[0]/lv*s,P[1]+v[1]/lv*s];ctx.strokeStyle=c||"#059669";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.lineTo(p3[0],p3[1]);ctx.stroke();}
+// Phép chiếu 3D: quay quanh trục đứng (yaw) rồi nghiêng (pitch); z là chiều cao
+let yaw=-0.65,pitch=0.52;
+function proj(p,scale,cx,cy){const[x,y,z]=p;const x1=x*Math.cos(yaw)-y*Math.sin(yaw),y1=x*Math.sin(yaw)+y*Math.cos(yaw);return[cx+x1*scale,cy+(y1*Math.sin(pitch)-z*Math.cos(pitch))*scale,y1];}
+function seg3(a,b,scale,cx,cy,c,w,dash){const A=proj(a,scale,cx,cy),B=proj(b,scale,cx,cy);line(A[0],A[1],B[0],B[1],c,w,dash);return[A,B];}
+function poly3(pts,scale,cx,cy,fill,stroke,w){poly(pts.map(p=>proj(p,scale,cx,cy)),fill,stroke,w);}
+let dragMode=null,lastPX=0,lastPY=0;
+function enableRotate(onDrag){cv.addEventListener("pointerdown",e=>{dragMode="rot";lastPX=e.clientX;lastPY=e.clientY;cv.setPointerCapture(e.pointerId);if(onDrag)onDrag(e,"down");});
+cv.addEventListener("pointermove",e=>{if(!dragMode)return;if(onDrag&&onDrag(e,"move"))return;yaw+=(e.clientX-lastPX)*0.008;pitch=Math.max(0.12,Math.min(1.25,pitch+(e.clientY-lastPY)*0.006));lastPX=e.clientX;lastPY=e.clientY;render();});
+cv.addEventListener("pointerup",()=>{dragMode=null;});cv.addEventListener("pointercancel",()=>{dragMode=null;});}
+let recN=0;const recRows=[];
+function setupTable(cols,rowFn,csvName){$("btnRec").addEventListener("click",()=>{const r=rowFn();recRows.push(r);const tr=document.createElement("tr");tr.innerHTML="<td>"+(++recN)+"</td>"+r.map(v=>"<td>"+v+"</td>").join("");$("tb").appendChild(tr);$("msg").textContent="Đã ghi dòng "+recN+".";});
+$("btnCsv").addEventListener("click",()=>{if(!recRows.length){$("msg").textContent="Chưa có dòng số liệu nào để xuất.";return;}
+const csv="\ufeff"+["Lần",...cols].join(";")+"\n"+recRows.map((r,i)=>[i+1,...r].join(";")).join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=csvName;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$("msg").textContent="Đã xuất CSV "+recRows.length+" dòng.";});}
+function clearTable(){$("tb").innerHTML="";recRows.length=0;recN=0;$("msg").textContent="";}
+
+
+const DEF={mode:0,a:-2,b:2.5,L:40,x:8};
+let mode=0;
+function f(x){return x*x*x-3*x;}
+function model(){
+ if(mode===0){let a=+$("a").value,b=+$("b").value;if(b<a+0.2){b=a+0.2;}
+  const cand=[[a,f(a)],[b,f(b)]];
+  [-1,1].forEach(x=>{if(x>a&&x<b)cand.push([x,f(x)]);});
+  let mx=cand[0],mn=cand[0];cand.forEach(p=>{if(p[1]>mx[1])mx=p;if(p[1]<mn[1])mn=p;});
+  return{a,b,cand,mx,mn};}
+ const L=+$("L").value;let x=+$("x").value;x=Math.max(0.5,Math.min(L/2-0.5,x));
+ const area=x*(L-2*x),xOpt=L/4,areaMax=L*L/8;
+ return{L,x,area,xOpt,areaMax};}
+function render(){if(!W||!H)return;const m=model();ctx.clearRect(0,0,W,H);
+if(mode===0){
+ const xmin=-3.2,xmax=3.2,ymin=-4.4,ymax=4.4;
+ const sc=Math.min(W/(xmax-xmin),H/(ymax-ymin))*0.94,ox=W/2,oy=H/2;
+ ctx.fillStyle="rgba(37,99,235,.07)";ctx.fillRect(ox+m.a*sc,oy-ymax*sc,(m.b-m.a)*sc,(ymax-ymin)*sc);
+ line(ox+xmin*sc,oy,ox+xmax*sc,oy,"#94a3b8",1.5);line(ox,oy-ymax*sc,ox,oy-ymin*sc,"#94a3b8",1.5);
+ label("x",ox+xmax*sc-4,oy+18,"#64748b",13);label("y",ox+14,oy-ymax*sc+6,"#64748b",13);
+ // đồ thị ngoài đoạn mờ, trong đoạn đậm
+ function plot(xa,xb,color,w){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();let pen=false;
+  for(let px=0;px<=W;px+=2){const x=xmin+(xmax-xmin)*px/W;if(x<xa||x>xb){pen=false;continue;}
+   const y=f(x);if(y<ymin-1||y>ymax+1){pen=false;continue;}
+   const X=ox+x*sc,Y=oy-y*sc;pen?ctx.lineTo(X,Y):ctx.moveTo(X,Y);pen=true;}ctx.stroke();}
+ plot(xmin,xmax,"#cbd5e1",2.5);plot(m.a,m.b,"#2563eb",3.5);
+ [m.a,m.b].forEach((x,i)=>{line(ox+x*sc,oy-ymax*sc,ox+x*sc,oy-ymin*sc,"#b45309",1.5,[5,5]);
+  label(i?"b = "+fmt(x,1):"a = "+fmt(x,1),ox+x*sc,oy-ymin*sc-8,"#b45309",13);});
+ m.cand.forEach(p=>{const X=ox+p[0]*sc,Y=oy-p[1]*sc;dot(X,Y,"#64748b",4.5);});
+ const pMx=[ox+m.mx[0]*sc,oy-m.mx[1]*sc],pMn=[ox+m.mn[0]*sc,oy-m.mn[1]*sc];
+ dot(pMx[0],pMx[1],"#e11d48",7);dot(pMn[0],pMn[1],"#059669",7);
+ label("GTLN "+fmt(m.mx[1])+" tại x = "+fmt(m.mx[0],1),pMx[0],pMx[1]-16,"#e11d48",14);
+ label("GTNN "+fmt(m.mn[1])+" tại x = "+fmt(m.mn[0],1),pMn[0],pMn[1]+26,"#059669",14);
+ label("f(x) = x³ − 3x trên đoạn ["+fmt(m.a,1)+"; "+fmt(m.b,1)+"]",W/2,26,"#1d2433",15);
+ label("Ứng viên: hai đầu mút và điểm dừng x = ±1 (nếu thuộc đoạn)",W/2,50,"#475569",13);
+}else{
+ // hàng rào 3 phía tựa tường: chiều sâu x, chiều dài L-2x
+ const L=m.L,x=m.x,len=L-2*x;
+ const sc=Math.min(W,H)/ (L*0.62),cx=W/2,top=H*0.24;
+ const wpx=len*sc,hpx=x*sc;
+ // tường
+ ctx.fillStyle="#94a3b8";ctx.fillRect(cx-wpx/2-30,top-16,wpx+60,12);
+ label("tường",cx,top-24,"#64748b",13);
+ ctx.fillStyle="rgba(5,150,105,.16)";ctx.fillRect(cx-wpx/2,top,wpx,hpx);
+ ctx.strokeStyle="#059669";ctx.lineWidth=4;ctx.beginPath();
+ ctx.moveTo(cx-wpx/2,top);ctx.lineTo(cx-wpx/2,top+hpx);ctx.lineTo(cx+wpx/2,top+hpx);ctx.lineTo(cx+wpx/2,top);ctx.stroke();
+ label("x = "+fmt(x,1)+" m",cx-wpx/2-8,top+hpx/2,"#059669",14,"right");
+ label("L − 2x = "+fmt(len,1)+" m",cx,top+hpx+24,"#059669",14);
+ label("Diện tích S = x(L − 2x) = "+fmt(m.area,1)+" m²",cx,top+hpx+52,"#1d2433",16);
+ label("Tối ưu khi x = L/4 = "+fmt(m.xOpt,1)+" m,  S lớn nhất = "+fmt(m.areaMax,1)+" m²",
+  cx,top+hpx+78,Math.abs(x-m.xOpt)<0.26?"#059669":"#475569",15);
+ label("Hàng rào dài L = "+fmt(L,0)+" m, rào 3 phía tựa tường",W/2,28,"#1d2433",15);
+}
+updateText(m);}
+function updateText(m){m=m||model();
+$("av").textContent=fmt(+$("a").value,1);$("bv").textContent=fmt(+$("b").value,1);
+$("Lv").textContent=fmt(+$("L").value,0)+" m";$("xv").textContent=fmt(+$("x").value,1)+" m";
+$("rowAB").style.display=mode===0?"":"none";$("rowLX").style.display=mode===1?"":"none";
+if(mode===0){$("rMax").textContent=fmt(m.mx[1])+" tại x = "+fmt(m.mx[0],1);
+ $("rMin").textContent=fmt(m.mn[1])+" tại x = "+fmt(m.mn[0],1);
+ $("rCand").textContent=m.cand.map(p=>"("+fmt(p[0],1)+"; "+fmt(p[1])+")").join("  ");
+ $("rOpt").textContent="So sánh "+m.cand.length+" ứng viên";}
+else{$("rMax").textContent=fmt(m.areaMax,1)+" m² tại x = "+fmt(m.xOpt,1)+" m";
+ $("rMin").textContent="S hiện tại "+fmt(m.area,1)+" m²";
+ $("rCand").textContent="x = "+fmt(m.x,1)+" m, dài "+fmt(m.L-2*m.x,1)+" m";
+ $("rOpt").textContent=fmt(100*m.area/m.areaMax,1)+"% của diện tích lớn nhất";}}
+function setMode(k){mode=k;$("btnSeg").className=k===0?"on":"secondary";$("btnFence").className=k===1?"on":"secondary";render();}
+function reset(){$("a").value=DEF.a;$("b").value=DEF.b;$("L").value=DEF.L;$("x").value=DEF.x;clearTable();setMode(0);}
+["a","b","L","x"].forEach(id=>$(id).addEventListener("input",render));
+$("btnSeg").addEventListener("click",()=>setMode(0));
+$("btnFence").addEventListener("click",()=>setMode(1));
+$("btnReset").addEventListener("click",reset);
+setupTable(["Chế độ","Tham số","GTLN / S lớn nhất","GTNN / S hiện tại"],
+()=>{const m=model();return mode===0?
+ ["Đoạn ["+fmt(m.a,1)+"; "+fmt(m.b,1)+"]","f(x)=x³−3x",fmt(m.mx[1])+" tại "+fmt(m.mx[0],1),fmt(m.mn[1])+" tại "+fmt(m.mn[0],1)]:
+ ["Hàng rào","L="+fmt(m.L,0)+" m, x="+fmt(m.x,1)+" m",fmt(m.areaMax,1)+" m²",fmt(m.area,1)+" m²"];},
+"gtln-gtnn.csv");
+
+new ResizeObserver(resize).observe($("stage"));
+reset(); resize();
+})();
+</script>
+</body>
+</html>

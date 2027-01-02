@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hai mặt phẳng vuông góc: mở sách và mái nhà – Mô phỏng STEM</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.on{background:var(--gold);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+.tblwrap{overflow-x:auto}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hai mặt phẳng vuông góc: mở sách và mái nhà</h1>
+  <span class="tag">Toán 11 · Bài 25. Hai mặt phẳng vuông góc · Mô phỏng STEM</span>
+</header>
+<main class="app">
+  <section class="card stage" id="stage"><canvas id="cv" aria-label="Hai mặt phẳng như hai bìa sách mở quanh gáy, góc nhị diện thay đổi theo slider. Kéo để xoay hình."></canvas></section>
+  <aside class="side">
+    <div class="card"><h2>Bài toán</h2><div class="problem">Hai mặt phẳng (P) và (Q) cắt nhau theo giao tuyến như gáy một quyển sách. Tại điểm <span class="var">O</span> trên
+ giao tuyến, dựng hai tia lần lượt nằm trong (P), (Q) và cùng vuông góc với giao tuyến; góc giữa hai tia
+ là <b>góc nhị diện</b> <span class="var">φ</span>. Mở–khép sách bằng slider và tìm vị trí hai mặt phẳng vuông góc;
+ chuyển sang chế độ mái nhà để thấy cùng một góc nhị diện trong thực tế.</div></div>
+    <div class="card"><h2>Điều khiển</h2><div class="ctrl"><label for="phi">Góc nhị diện <span class="var">φ</span> (độ mở)</label><output id="phiv"></output><input type="range" id="phi" min="10" max="170" step="1" value="90"></div><div class="btns"><button id="btnBook" class="on">Mở sách</button><button id="btnRoof" class="secondary">Mái nhà</button></div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+    <div class="card"><h2>Kết quả</h2><div class="readout"><div class="hot"><small>Góc nhị diện <span class="var">φ</span></small><b id="rPhi">–</b></div><div class="hot"><small>Góc giữa hai mặt phẳng</small><b id="rBetween">–</b></div><div><small>Hai mặt phẳng có vuông góc?</small><b id="rPerp">–</b></div><div><small>Góc nhị diện kề bù 180° − <span class="var">φ</span></small><b id="rSupp">–</b></div></div></div>
+    
+    <div class="card"><h2>Bảng ghi số liệu</h2><div class="tblwrap"><table>
+      <thead><tr><th>Lần</th><th>φ (°)</th><th>Góc giữa hai mp (°)</th><th>Vuông góc?</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <p class="note" style="margin-top:8px">Đổi tham số, ghi lại nhiều dòng rồi xuất CSV để rút ra quy luật.</p>
+    </div>
+  </aside>
+</main>
+<section class="below">
+  <div class="card"><h2>Mục tiêu học tập</h2><p>Sau mô phỏng, học sinh xác định được góc nhị diện, góc giữa hai mặt phẳng và điều kiện hai mặt phẳng vuông góc.</p>
+    <h2 style="margin-top:14px">Hướng dẫn thao tác</h2><p>Kéo hình để xoay. Kéo slider φ để mở–khép sách, quan sát cung góc đỏ tại O và thời điểm dấu vuông góc xuất hiện; bấm Mái nhà để xem hai mặt mái với cùng góc φ.</p></div>
+  <div class="card"><h2>Câu hỏi dự đoán</h2><details><summary>Sách mở φ = 120° thì góc giữa hai mặt phẳng bằng bao nhiêu?</summary><p><b>Gợi ý:</b> Góc giữa hai mặt phẳng lấy giá trị không vượt quá 90°, nên bằng 180° − 120° = 60°.</p></details><details><summary>Muốn chứng minh (P) ⊥ (Q) ta cần chỉ ra điều gì?</summary><p><b>Gợi ý:</b> Chỉ ra một đường thẳng nằm trong mặt phẳng này vuông góc với mặt phẳng kia, hoặc góc nhị diện bằng 90°.</p></details><details><summary>Mái nhà có góc nhị diện trong nhà 90° thì mỗi mặt mái dốc bao nhiêu so với mặt ngang?</summary><p><b>Gợi ý:</b> Mái đối xứng nên mỗi mặt dốc (180° − 90°) : 2 = 45° so với phương ngang.</p></details>
+    <h2 style="margin-top:14px">Giả định &amp; giới hạn mô hình</h2><p>Bìa sách và mặt mái coi là các nửa mặt phẳng phẳng tuyệt đối, gáy/nóc là đường thẳng; góc nhị diện đo trong miền mở của sách (phía trong nhà với mái). Hình chiếu song song rút gọn nên góc trên màn hình không bằng số đo ghi kèm.</p></div>
+</section>
+<footer>Giáo viên Dương Minh Nhựt</footer>
+<script>
+(() => {
+"use strict";
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace(".",","):"–";
+const DEG=Math.PI/180;
+const cv=$("cv"),ctx=cv.getContext("2d");
+let W=0,H=0;
+function resize(){const dpr=window.devicePixelRatio||1;W=Math.max(220,cv.clientWidth);H=Math.max(280,cv.clientHeight);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);render();}
+function line(x1,y1,x2,y2,c,w,dash){ctx.strokeStyle=c;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function dot(x,y,c,r){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r||5,0,2*Math.PI);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke();}
+function label(t,x,y,c,size,align){ctx.font="600 "+(size||15)+"px 'Segoe UI',Arial,sans-serif";ctx.textAlign=align||"center";ctx.lineWidth=4;ctx.strokeStyle="rgba(255,255,255,.9)";ctx.strokeText(t,x,y);ctx.fillStyle=c||"#1d2433";ctx.fillText(t,x,y);}
+function poly(pts,fill,stroke,w,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);}}
+function rightAngle(P,A,B,s,c){const u=[A[0]-P[0],A[1]-P[1]],v=[B[0]-P[0],B[1]-P[1]];const lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1;s=s||14;const p1=[P[0]+u[0]/lu*s,P[1]+u[1]/lu*s],p2=[P[0]+(u[0]/lu+v[0]/lv)*s,P[1]+(u[1]/lu+v[1]/lv)*s],p3=[P[0]+v[0]/lv*s,P[1]+v[1]/lv*s];ctx.strokeStyle=c||"#059669";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.lineTo(p3[0],p3[1]);ctx.stroke();}
+// Phép chiếu 3D: quay quanh trục đứng (yaw) rồi nghiêng (pitch); z là chiều cao
+let yaw=-0.65,pitch=0.52;
+function proj(p,scale,cx,cy){const[x,y,z]=p;const x1=x*Math.cos(yaw)-y*Math.sin(yaw),y1=x*Math.sin(yaw)+y*Math.cos(yaw);return[cx+x1*scale,cy+(y1*Math.sin(pitch)-z*Math.cos(pitch))*scale,y1];}
+function seg3(a,b,scale,cx,cy,c,w,dash){const A=proj(a,scale,cx,cy),B=proj(b,scale,cx,cy);line(A[0],A[1],B[0],B[1],c,w,dash);return[A,B];}
+function poly3(pts,scale,cx,cy,fill,stroke,w){poly(pts.map(p=>proj(p,scale,cx,cy)),fill,stroke,w);}
+let dragMode=null,lastPX=0,lastPY=0;
+function enableRotate(onDrag){cv.addEventListener("pointerdown",e=>{dragMode="rot";lastPX=e.clientX;lastPY=e.clientY;cv.setPointerCapture(e.pointerId);if(onDrag)onDrag(e,"down");});
+cv.addEventListener("pointermove",e=>{if(!dragMode)return;if(onDrag&&onDrag(e,"move"))return;yaw+=(e.clientX-lastPX)*0.008;pitch=Math.max(0.12,Math.min(1.25,pitch+(e.clientY-lastPY)*0.006));lastPX=e.clientX;lastPY=e.clientY;render();});
+cv.addEventListener("pointerup",()=>{dragMode=null;});cv.addEventListener("pointercancel",()=>{dragMode=null;});}
+let recN=0;const recRows=[];
+function setupTable(cols,rowFn,csvName){$("btnRec").addEventListener("click",()=>{const r=rowFn();recRows.push(r);const tr=document.createElement("tr");tr.innerHTML="<td>"+(++recN)+"</td>"+r.map(v=>"<td>"+v+"</td>").join("");$("tb").appendChild(tr);$("msg").textContent="Đã ghi dòng "+recN+".";});
+$("btnCsv").addEventListener("click",()=>{if(!recRows.length){$("msg").textContent="Chưa có dòng số liệu nào để xuất.";return;}
+const csv="\ufeff"+["Lần",...cols].join(";")+"\n"+recRows.map((r,i)=>[i+1,...r].join(";")).join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=csvName;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$("msg").textContent="Đã xuất CSV "+recRows.length+" dòng.";});}
+function clearTable(){$("tb").innerHTML="";recRows.length=0;recN=0;$("msg").textContent="";}
+
+
+const DEF={phi:90,roof:false};
+let roof=false;
+function model(){const phi=+$("phi").value;const between=Math.min(phi,180-phi);
+return{phi,between,perp:Math.abs(phi-90)<0.51};}
+function render(){if(!W||!H)return;const m=model();ctx.clearRect(0,0,W,H);
+const sc=Math.min(W,H)/9.2,cx=W/2,cy=H*0.68;
+// gáy sách: trục đứng qua O; mặt 1 cố định theo hướng +x, mặt 2 quay góc phi quanh trục đứng
+const dir1=[1,0],dir2=[Math.cos(m.phi*DEG),Math.sin(m.phi*DEG)];
+const L=4.2,Hh=3.4;
+function quad(dir,fill,stroke){poly3([[0,0,0],[dir[0]*L,dir[1]*L,0],[dir[0]*L,dir[1]*L,Hh],[0,0,Hh]],sc,cx,cy,fill,stroke,2);}
+if(roof){
+ // mái nhà: hai mặt mái đối xứng, nóc là trục đứng trong mô hình rút gọn -> vẽ hai mặt nghiêng gặp nhau ở nóc ngang
+ const a=(180-m.phi)/2*DEG; // độ dốc mỗi mái so với ngang
+ const run=L*Math.cos(a),rise=L*Math.sin(a);
+ poly3([[-run,-2.6,0],[0,-2.6,rise],[0,2.6,rise],[-run,2.6,0]],sc,cx,cy,"rgba(225,29,72,.20)","#e11d48",2);
+ poly3([[run,-2.6,0],[0,-2.6,rise],[0,2.6,rise],[run,2.6,0]],sc,cx,cy,"rgba(37,99,235,.20)","#2563eb",2);
+ seg3([0,-2.6,rise],[0,2.6,rise],sc,cx,cy,"#b45309",4);
+ const pN=proj([0,2.6,rise],sc,cx,cy);label("nóc mái",pN[0]+34,pN[1],"#b45309",14);
+ label("Góc nhị diện trong nhà (dưới mái) φ = "+fmt(m.phi,0)+"°",W/2,28,"#1d2433",15);
+}else{
+ quad(dir2,"rgba(5,150,105,.18)","#059669");
+ quad(dir1,"rgba(37,99,235,.18)","#2563eb");
+ seg3([0,0,0],[0,0,Hh],sc,cx,cy,"#b45309",4);
+ const pG=proj([0,0,Hh],sc,cx,cy);label("gáy sách (giao tuyến)",pG[0],pG[1]-14,"#b45309",14);
+ const p1=proj([dir1[0]*L,dir1[1]*L,Hh*0.55],sc,cx,cy);label("(P)",p1[0]+16,p1[1],"#2563eb",17);
+ const p2=proj([dir2[0]*L,dir2[1]*L,Hh*0.55],sc,cx,cy);label("(Q)",p2[0],p2[1]-14,"#059669",17);
+ // hai tia đo góc tại O trên mặt đáy
+ seg3([0,0,0],[dir1[0]*2.2,dir1[1]*2.2,0],sc,cx,cy,"#2563eb",3);
+ seg3([0,0,0],[dir2[0]*2.2,dir2[1]*2.2,0],sc,cx,cy,"#059669",3);
+ const pO=proj([0,0,0],sc,cx,cy);dot(pO[0],pO[1],"#b45309",5);label("O",pO[0]-14,pO[1]+18,"#b45309",15);
+ // cung góc phi (vẽ trong không gian đáy)
+ ctx.strokeStyle="#e11d48";ctx.lineWidth=2.5;ctx.beginPath();
+ for(let t=0;t<=m.phi;t+=2){const p=proj([1.5*Math.cos(t*DEG),1.5*Math.sin(t*DEG),0],sc,cx,cy);t?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}
+ ctx.stroke();
+ const pm=proj([1.95*Math.cos(m.phi/2*DEG),1.95*Math.sin(m.phi/2*DEG),0],sc,cx,cy);
+ label("φ = "+fmt(m.phi,0)+"°",pm[0],pm[1]+6,"#e11d48",16);
+ if(m.perp){const pA=proj([2.2,0,0],sc,cx,cy),pB=proj([0,2.2,0],sc,cx,cy);rightAngle(pO,pA,pB,16);}
+ label("Góc nhị diện φ đo bằng hai tia cùng vuông góc với giao tuyến tại O",W/2,28,"#1d2433",15);
+}
+if(m.perp)label("(P) ⊥ (Q)  vì góc giữa hai mặt phẳng bằng 90°",W/2,54,"#059669",16);
+else label("Góc giữa hai mặt phẳng = "+fmt(m.between,0)+"° (lấy góc nhọn/vuông)",W/2,54,"#475569",15);
+updateText(m);}
+function updateText(m){m=m||model();
+$("phiv").textContent=fmt(m.phi,0)+"°";
+$("rPhi").textContent=fmt(m.phi,0)+"°";$("rBetween").textContent=fmt(m.between,0)+"°";
+$("rPerp").textContent=m.perp?"Có: (P) ⊥ (Q)":"Chưa vuông góc";
+$("rSupp").textContent=fmt(180-m.phi,0)+"°";}
+function setRoof(r){roof=r;$("btnBook").className=r?"secondary":"on";$("btnRoof").className=r?"on":"secondary";render();}
+function reset(){$("phi").value=DEF.phi;yaw=-0.65;pitch=0.52;clearTable();setRoof(false);}
+$("phi").addEventListener("input",render);
+$("btnBook").addEventListener("click",()=>setRoof(false));
+$("btnRoof").addEventListener("click",()=>setRoof(true));
+$("btnReset").addEventListener("click",reset);
+enableRotate();
+setupTable(["φ (°)","Góc giữa hai mp (°)","Vuông góc?"],
+()=>{const m=model();return[fmt(m.phi,0),fmt(m.between,0),m.perp?"Có":"Không"];},
+"hai-mat-phang-vuong-goc.csv");
+
+new ResizeObserver(resize).observe($("stage"));
+reset(); resize();
+})();
+</script>
+</body>
+</html>
