@@ -283,6 +283,7 @@ footer{margin-top:60px;background:var(--navy2);color:#c3d2e6;padding:38px 0 calc
 .modal-body ul{margin:0;padding-left:20px}
 .modal-body li{margin:6px 0}
 .modal-body .formula{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;text-align:center;margin:12px 0;overflow-wrap:anywhere}
+.modal-body kbd{display:inline-block;background:var(--navy);color:#fff;font-family:inherit;font-weight:800;font-size:.82em;border-radius:6px;padding:2px 8px;margin:1px 0;white-space:nowrap}
 .m-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .m-filters button{border:1.5px solid var(--line2);background:var(--surface);color:var(--navy);font-weight:700;border-radius:999px;padding:8px 15px;min-height:44px}
 .m-filters button.on{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -877,6 +878,82 @@ button.m-item:hover,a.m-item:hover{border-color:var(--gold2)}
 </div>
 </template>
 
+<template id="casioTpl">
+<div class="modal-body">
+  <div class="handbook-intro">
+    <p>Máy tính cầm tay giúp <b>kiểm tra đáp số và tiết kiệm thời gian</b>, không thay cho lập luận. Trước khi bấm, kiểm tra ba việc: <b>đơn vị góc</b> (DEG hay RAD), <b>dạng của bài toán</b> đã đưa về đúng dạng máy nhận chưa, và <b>dòng kết quả</b> sắp đọc có đúng đại lượng đề hỏi không. Hai dòng máy khác nhau chủ yếu ở cách gọi chức năng: fx-580VN X dùng phím <kbd>MENU</kbd> kèm số, fx-880BTG dùng phím <kbd>HOME</kbd> chọn ứng dụng rồi <kbd>TOOLS</kbd> / <kbd>CATALOG</kbd>.</p>
+  </div>
+
+  <h4>Bảng đối chiếu nhanh hai dòng máy</h4>
+  <table class="formula-table">
+    <thead><tr><th>Tác vụ</th><th>Casio fx-580VN X</th><th>Casio fx-880BTG</th></tr></thead>
+    <tbody>
+      <tr><td>Hệ phương trình, phương trình đa thức</td><td><kbd>MENU</kbd> → <kbd>9</kbd> (Equation/Func) → <kbd>1</kbd> Simul Equation hoặc <kbd>2</kbd> Polynomial</td><td><kbd>HOME</kbd> → Equation → Simul Equation hoặc Polynomial</td></tr>
+      <tr><td>Tìm nghiệm gần đúng (SOLVE)</td><td>Nhập phương trình → <kbd>SHIFT</kbd> + <kbd>CALC</kbd></td><td><kbd>HOME</kbd> → Equation → Solver → nhập phương trình → Execute</td></tr>
+      <tr><td>Thống kê một biến, bật cột tần số</td><td><kbd>MENU</kbd> → <kbd>6</kbd> → <kbd>1</kbd> (1-Variable); bật tần số: <kbd>SHIFT</kbd> + <kbd>MENU</kbd> → Statistics → Frequency → On</td><td><kbd>HOME</kbd> → Statistics → 1-Variable; bật tần số: <kbd>TOOLS</kbd> → Frequency → On</td></tr>
+      <tr><td>Tích phân xác định, đạo hàm tại điểm</td><td>Trong Calculate (<kbd>MENU</kbd> → <kbd>1</kbd>): phím \(\int_{\square}^{\square}\); đạo hàm là <kbd>SHIFT</kbd> + phím tích phân</td><td>Trong Calculate: <kbd>CATALOG</kbd> → Func Analysis → Integration hoặc Derivative</td></tr>
+      <tr><td>Vectơ trong \(Oxyz\)</td><td><kbd>MENU</kbd> → <kbd>5</kbd> (Vector), định nghĩa VctA, VctB; lệnh vectơ trong <kbd>OPTN</kbd></td><td><kbd>HOME</kbd> → Vector, <kbd>TOOLS</kbd> để nhập vectơ; lệnh vectơ trong <kbd>CATALOG</kbd> → Vector</td></tr>
+      <tr><td>Đổi đơn vị góc DEG / RAD</td><td><kbd>SHIFT</kbd> + <kbd>MENU</kbd> → Angle Unit → Degree hoặc Radian</td><td><kbd>SETTINGS</kbd> → Calc Settings → Angle Unit → Degree hoặc Radian</td></tr>
+    </tbody>
+  </table>
+
+  <h4>1 · Hệ phương trình và phương trình đa thức</h4>
+  <p>Máy chỉ nhận <b>hệ số</b>, nên trước hết đưa mỗi phương trình về dạng \(ax+by=c\) (hệ ba ẩn: \(ax+by+cz=d\)): chuyển ẩn sang vế trái, hằng số sang vế phải, hệ số của ẩn bị khuyết nhập là \(0\), số âm bấm bằng phím dấu âm <kbd>(−)</kbd> chứ không phải phím trừ.</p>
+  <p><b>Ví dụ.</b> Giải hệ \(\begin{cases}2x+3y=7\\ x-y=1\end{cases}\). Vào Simul Equation, chọn 2 ẩn, nhập lần lượt các hệ số \(2;\ 3;\ 7;\ 1;\ -1;\ 1\) (mỗi số bấm <kbd>=</kbd> / <kbd>EXE</kbd>), máy cho \(x=2\), bấm mũi tên xuống xem \(y=1\). Thay lại: \(2\cdot2+3\cdot1=7\) và \(2-1=1\), đúng.</p>
+  <ul>
+    <li>Máy báo <b>No Solution</b> nghĩa là hệ vô nghiệm, báo <b>Infinite Solutions</b> nghĩa là hệ vô số nghiệm — đừng cố đọc ra một cặp nghiệm.</li>
+    <li>Phương trình đa thức bậc 2–4 vào Polynomial: ví dụ \(x^2-5x+6=0\) nhập hệ số \(1;\ -5;\ 6\) cho hai nghiệm \(x=2\) và \(x=3\); bấm tiếp <kbd>=</kbd> máy hiện thêm tọa độ đỉnh/cực trị, rất tiện để kiểm tra bài khảo sát hàm số.</li>
+    <li>Phương trình chứa căn, mũ, lôgarit không nhập hệ số được thì dùng <b>SOLVE / Solver</b>: nhập nguyên phương trình (hoặc vế trái trừ vế phải), cho một <b>giá trị khởi đầu gần nghiệm</b> dự đoán. Máy chỉ trả một nghiệm gần điểm khởi đầu, nên muốn tìm nghiệm khác phải đổi điểm khởi đầu, và luôn kiểm tra điều kiện xác định để loại nghiệm ngoại lai.</li>
+  </ul>
+
+  <h4>2 · Thống kê mẫu số liệu ghép nhóm</h4>
+  <p>Với bảng ghép nhóm, cột \(x\) nhập <b>giá trị đại diện</b> (trung điểm của nhóm), cột tần số (Freq) nhập tần số của nhóm — không nhập đầu mút. Nhập xong kiểm tra tổng tần số có bằng cỡ mẫu \(n\) của đề không, rồi mở màn hình kết quả một biến (fx-580VN X: <kbd>OPTN</kbd> → 1-Variable Calc; fx-880BTG: xem kết quả trong Statistics) để đọc \(\bar{x}\), trung vị, tứ phân vị, giá trị nhỏ nhất và lớn nhất.</p>
+  <p><b>Ví dụ.</b> Các nhóm \([0;10)\), \([10;20)\), \([20;30)\), \([30;40)\) có tần số lần lượt \(1;\ 3;\ 3;\ 1\). Giá trị đại diện là \(5;\ 15;\ 25;\ 35\). Máy cho \(\bar{x}=20\), \(\sigma_x^2=75\) và \(\sigma_x\approx8{,}66\).</p>
+  <div class="pitfall"><b>Bẫy phương sai — đọc đúng dòng</b>
+    <ul>
+      <li>Phương sai, độ lệch chuẩn của mẫu ghép nhóm theo sách giáo khoa chia cho \(n\): \(s^2=\dfrac{1}{n}\sum m_i(x_i-\bar{x})^2\), \(s=\sqrt{s^2}\).</li>
+      <li>Trên máy, dòng khớp với định nghĩa đó là \(\sigma_x^2\) và \(\sigma_x\) (máy chia cho \(n\)). Dòng \(s_x^2\), \(s_x\) máy chia cho \(n-1\), chỉ dùng khi đề hỏi đại lượng \(\hat{s}^2\), \(\hat{s}\). Đọc nhầm hai dòng này là lỗi mất điểm thường gặp nhất ở câu thống kê.</li>
+    </ul>
+  </div>
+
+  <h4>3 · Tích phân xác định và đạo hàm tại một điểm</h4>
+  <p>Trong Calculate, gọi mẫu tích phân rồi điền hàm số, cận dưới, cận trên. <b>Ví dụ:</b> \(\displaystyle\int_{0}^{2}(x^2+1)\,dx=\dfrac{14}{3}\approx4{,}6667\). Máy hiện số thập phân; bấm phím đổi dạng (<kbd>S⇔D</kbd> trên fx-580VN X, <kbd>FORMAT</kbd> trên fx-880BTG) để nhận dạng phân số khi kết quả là số hữu tỉ đẹp.</p>
+  <ul>
+    <li>Đạo hàm tại điểm dùng mẫu \(\left.\dfrac{d}{dx}(f(x))\right|_{x=x_0}\): ví dụ \(f(x)=x^3-3x\) tại \(x=2\) cho \(f'(2)=9\), tiện kiểm tra hệ số góc tiếp tuyến. Máy chỉ cho <b>giá trị tại một điểm</b>, không cho biểu thức \(f'(x)\).</li>
+    <li>Có \(\sin x\), \(\cos x\) trong tích phân hay đạo hàm thì chuyển máy sang <b>RAD</b> trước: \(\displaystyle\int_{0}^{\pi}\sin x\,dx=2\) chỉ đúng ở chế độ radian; để DEG sẽ ra đáp số sai mà không có cảnh báo.</li>
+    <li>Diện tích hình phẳng giữa hai đồ thị bấm \(\displaystyle\int_{a}^{b}|f(x)-g(x)|\,dx\) chỉ khi đã xác định đúng hai cận là hoành độ giao điểm; thể tích khối tròn xoay nhớ nhân thêm \(\pi\): \(V=\pi\displaystyle\int_{a}^{b}[f(x)]^2\,dx\).</li>
+    <li>Kết quả tích phân của máy là số gần đúng để <b>đối chiếu</b>; bài tự luận vẫn trình bày nguyên hàm và thế cận, câu trả lời ngắn thì giữ số thập phân đến bước cuối mới làm tròn theo yêu cầu đề.</li>
+  </ul>
+
+  <h4>4 · Vectơ và tọa độ \(Oxyz\)</h4>
+  <p>Định nghĩa hai vectơ 3 chiều VctA, VctB rồi gọi lệnh trong <kbd>OPTN</kbd> (fx-580VN X) hoặc <kbd>CATALOG</kbd> → Vector (fx-880BTG): <b>Dot Product</b> cho tích vô hướng, phím nhân <kbd>×</kbd> cho tích có hướng, <b>Abs</b> cho độ dài, <b>Angle</b> cho góc giữa hai vectơ.</p>
+  <p><b>Ví dụ.</b> \(\vec{u}=(1;2;2)\), \(\vec{v}=(2;1;-2)\). Máy cho \(\vec{u}\cdot\vec{v}=0\) nên \(\vec{u}\perp\vec{v}\) và góc giữa hai vectơ là \(90^{\circ}\); \(\vec{u}\times\vec{v}=(-6;6;-3)\) với \(|\vec{u}\times\vec{v}|=9\).</p>
+  <ul>
+    <li>Phím <kbd>×</kbd> giữa hai vectơ luôn cho <b>tích có hướng</b> (một vectơ); muốn tích vô hướng (một số) bắt buộc gọi lệnh Dot Product.</li>
+    <li>Vectơ pháp tuyến của mặt phẳng chứa hai vectơ chỉ phương \(\vec{u},\vec{v}\) là \(\vec{n}=\vec{u}\times\vec{v}\) — bấm máy ra ngay bộ hệ số \((A;B;C)\) của phương trình mặt phẳng, sau đó thay một điểm thuộc mặt phẳng để tìm \(D\).</li>
+    <li>Độ dài đoạn \(AB\) là \(\text{Abs}(\text{VctB}-\text{VctA})\) khi lưu tọa độ hai điểm thành hai vectơ; diện tích tam giác \(S_{ABC}=\dfrac{1}{2}|\overrightarrow{AB}\times\overrightarrow{AC}|\), thể tích tứ diện \(V=\dfrac{1}{6}|(\overrightarrow{AB}\times\overrightarrow{AC})\cdot\overrightarrow{AD}|\).</li>
+    <li>Góc giữa hai mặt phẳng, hai đường thẳng: tính góc giữa hai vectơ pháp tuyến/chỉ phương bằng lệnh Angle rồi lấy góc nhọn (nếu máy cho góc tù thì góc cần tìm là \(180^{\circ}\) trừ đi góc đó), riêng góc giữa đường thẳng và mặt phẳng dùng sin thay cho cos.</li>
+  </ul>
+
+  <div class="pitfall"><b>5 lỗi bấm máy hay mất điểm</b>
+    <ul>
+      <li>Quên chuyển DEG/RAD trước câu lượng giác, tích phân chứa \(\sin x\), \(\cos x\).</li>
+      <li>Nhập hệ số khi phương trình chưa chuyển vế về dạng \(ax+by=c\), hoặc quên nhập \(0\) cho hệ số khuyết.</li>
+      <li>Đọc dòng \(s_x\) thay vì \(\sigma_x\) ở câu phương sai, độ lệch chuẩn ghép nhóm.</li>
+      <li>Tin SOLVE cho đủ mọi nghiệm, quên đổi giá trị khởi đầu và quên điều kiện xác định.</li>
+      <li>Làm tròn kết quả giữa chừng, hoặc ghi đáp án trả lời ngắn sai số chữ số thập phân đề yêu cầu.</li>
+    </ul>
+  </div>
+  <div class="handbook-links">
+    <a href="#" data-open-handbook>Sổ tay công thức 10–11–12</a>
+    <a href="app/toan-12-tap-1/">App Toán 12 Tập 1 →</a>
+    <a href="app/toan-12-tap-2/">App Toán 12 Tập 2 →</a>
+    <a href="https://duongminhnhutnk-del.github.io/TOAN-12/" target="_blank" rel="noopener">Luyện đề tại web đề Toán ↗</a>
+  </div>
+  <p class="sample-note">Tên phím và đường dẫn chức năng theo Casio fx-580VN X và fx-880BTG; giao diện tiếng Việt của máy có thể hiển thị tên mục tương ứng. Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</p>
+</div>
+</template>
+
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal" id="modalBox">
     <div class="modal-head">
@@ -1082,9 +1159,9 @@ var BRANCHES = [
      {title:'Ma trận & bản đặc tả kiểm tra', meta:'Tiện ích · Mẫu chuẩn 3 dạng thức câu hỏi', status:'soon',
       desc:'Mẫu ma trận và bản đặc tả kiểm tra chuẩn 3 dạng thức câu hỏi cho cả ba khối lớp — sắp cập nhật.',
       keywords:'ma tran ban dac ta kiem tra tien ich'},
-     {title:'Thủ thuật máy tính cầm tay (Casio fx-580VN X, fx-880BTG)', meta:'Tiện ích · Mẹo giải nhanh', status:'soon',
-      desc:'Mẹo giải nhanh hệ phương trình, thống kê, tích phân, tọa độ Oxyz bằng máy tính cầm tay — sắp cập nhật.',
-      keywords:'thu thuat may tinh cam tay casio fx 580vn x fx 880btg'},
+     {title:'Thủ thuật máy tính cầm tay (Casio fx-580VN X, fx-880BTG)', meta:'Tiện ích · Mẹo giải nhanh', status:'open',
+      desc:'Hướng dẫn bấm máy từng bước cho cả hai dòng máy: giải hệ phương trình và phương trình đa thức, thống kê mẫu ghép nhóm, tích phân – đạo hàm tại điểm và vectơ tọa độ Oxyz, kèm ví dụ đã kiểm chứng và các bẫy hay mất điểm — bấm để đọc ngay trên trang.',
+      action:'casio', keywords:'thu thuat may tinh cam tay casio fx 580vn x fx 880btg he phuong trinh phuong trinh da thuc solve thong ke ghep nhom tan so phuong sai do lech chuan tich phan dao ham vecto oxyz tich vo huong tich co huong'},
      {title:'Kho tải nhanh (PDF / Word / LaTeX)', meta:'Tiện ích · Tài liệu & template soạn đề', status:'soon',
       desc:'Tài liệu tổng hợp và template soạn đề đẹp chuẩn LaTeX để tải về — sắp cập nhật.',
       keywords:'kho tai nhanh pdf word latex template soan de'}
@@ -1201,6 +1278,7 @@ document.querySelectorAll('[data-branch-action]').forEach(function(b){
     if (a === 'article') openArticle();
     else if (a === 'handbook') openHandbook();
     else if (a === 'pitfalls') openPitfalls();
+    else if (a === 'casio') openCasio();
     else if (a === 'stem') openStem();
     else if (a === 'tool') scrollToId('cong-cu');
   });
@@ -1262,6 +1340,12 @@ function openHandbook(){
 function openPitfalls(){
   openModal('Lỗi mất điểm Đúng/Sai và Trả lời ngắn — cách tránh bẫy',
     document.getElementById('pitfallsTpl').innerHTML, true);
+  document.getElementById('modalBox').scrollTop = 0;
+}
+
+function openCasio(){
+  openModal('Thủ thuật máy tính cầm tay (Casio fx-580VN X, fx-880BTG)',
+    document.getElementById('casioTpl').innerHTML, true);
   document.getElementById('modalBox').scrollTop = 0;
 }
 modalContent.addEventListener('click', function(e){
@@ -1340,6 +1424,7 @@ function runSearchItem(it){
   else if (it.action === 'article'){ openArticle(); }
   else if (it.action === 'handbook'){ openHandbook(); }
   else if (it.action === 'pitfalls'){ openPitfalls(); }
+  else if (it.action === 'casio'){ openCasio(); }
   else if (it.action === 'stem'){ openStem(); }
   else if (it.action === 'tool'){ scrollToId('cong-cu'); }
   else if (it.goto){
