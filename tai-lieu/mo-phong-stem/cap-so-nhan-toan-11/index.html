@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cấp số nhân – Mô phỏng Toán 11</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:ew-resize}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.mode{background:#e7ecf6;color:var(--ink);flex:1;padding:8px 6px;font-size:.88rem}
+button.mode.on{background:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.frac>span{display:block;padding:0 6px;line-height:1.25}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Cấp số nhân: lãi kép, dân số và phân rã phóng xạ</h1>
+  <span class="tag">Toán 11 · Bài 7. Cấp số nhân · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Đồ thị cột các số hạng của cấp số nhân. Kéo ngang trên đồ thị để đổi số kì."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bối cảnh</h2>
+      <div class="btns" style="margin-top:0">
+        <button class="mode on" id="mLai">Lãi kép</button>
+        <button class="mode" id="mDan">Dân số</button>
+        <button class="mode" id="mXa">Phóng xạ</button>
+      </div>
+      <div class="problem" id="prob" style="margin-top:10px"></div>
+      <p class="note" style="margin-top:8px">Kéo ngang trên đồ thị để đổi số kì <span class="var">n</span>; cột cuối (đỏ) là số hạng <span class="var">u</span><sub>n</sub> đang xét.</p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="pu1" id="labU1">Số hạng đầu <span class="var">u</span><sub>1</sub></label><output id="pu1v"></output>
+        <input type="range" id="pu1" min="10" max="200" step="5" value="100"></div>
+      <div class="ctrl"><label for="pq">Công bội <span class="var">q</span> (hệ số sau mỗi kì)</label><output id="pqv"></output>
+        <input type="range" id="pq" min="0.5" max="1.5" step="0.005" value="1.06"></div>
+      <div class="ctrl"><label for="pn">Số kì <span class="var">n</span></label><output id="pnv"></output>
+        <input type="range" id="pn" min="2" max="30" step="1" value="10"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkLine" checked> Hiện đường gấp đôi / còn một nửa</label>
+        <label><input type="checkbox" id="chkVal" checked> Hiện giá trị trên cột đầu và cột cuối</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả</h2>
+      <div class="readout">
+        <div class="hot"><small id="rUnLab">Số hạng <span class="var">u</span><sub>n</sub></small><b id="rUn">–</b></div>
+        <div class="hot"><small>Tổng <span class="var">S</span><sub>n</sub> của <span class="var">n</span> số hạng đầu</small><b id="rSn">–</b></div>
+        <div><small id="rRateLab">Tỉ lệ thay đổi mỗi kì</small><b id="rRate">–</b></div>
+        <div><small id="rTimeLab">Thời gian gấp đôi</small><b id="rTime">–</b></div>
+        <div><small>Tỉ số <span class="var">u</span><sub>n</sub> so với <span class="var">u</span><sub>1</sub></small><b id="rRatio">–</b></div>
+        <div><small>Số hạng tiếp theo <span class="var">u</span><sub>n+1</sub></small><b id="rNext">–</b></div>
+      </div>
+      <p class="note" style="margin-top:8px">
+        <span class="var">u</span><sub>n</sub> = <span class="var">u</span><sub>1</sub>·<span class="var">q</span><sup><span class="var">n</span>−1</sup>;
+        <span class="var">S</span><sub>n</sub> =
+        <span class="frac"><span><span class="var">u</span><sub>1</sub>(1 − <span class="var">q</span><sup><span class="var">n</span></sup>)</span><span>1 − <span class="var">q</span></span></span>
+        khi <span class="var">q</span> ≠ 1.
+      </p>
+      <p class="note" id="rNote" style="margin-top:6px"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh nhận biết cấp số nhân trong các bài toán tăng trưởng và suy giảm theo tỉ lệ không đổi, dùng công thức số hạng tổng quát và tổng <span class="var">n</span> số hạng đầu, đồng thời ước lượng thời gian gấp đôi hoặc chu kì bán rã (nửa đời) từ công bội.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Chọn một bối cảnh. 2) Kéo thanh công bội <span class="var">q</span> và quan sát cột cuối thay đổi nhanh hay chậm. 3) Kéo ngang trên đồ thị để đổi số kì <span class="var">n</span>. 4) Ghi số liệu vài bộ giá trị rồi xuất CSV để so sánh, chẳng hạn cùng một số tiền đầu nhưng hai mức lãi khác nhau.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Tỉ lệ thay đổi mỗi kì được giữ không đổi: lãi suất cố định và nhập gốc mỗi kì, dân số tăng đều theo tỉ lệ, chất phóng xạ phân rã với chu kì bán rã không đổi. Mô hình bỏ qua thuế, phí, rút tiền, di cư, giới hạn tài nguyên và tính ngẫu nhiên của phân rã từng hạt. Thời gian gấp đôi hay nửa đời suy từ phương trình <span class="var">q</span><sup><span class="var">t</span></sup> = 2 hoặc <span class="var">q</span><sup><span class="var">t</span></sup> = 0,5 nên có thể là số kì không nguyên; trong thực tế chỉ quan sát được tại các mốc nguyên kì. Lưu ý tổng <span class="var">S</span><sub>n</sub> là tổng các số hạng, không phải số tiền cuối kì trong bài toán lãi kép (số tiền cuối kì là <span class="var">u</span><sub>n</sub>).</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Lãi 6 % mỗi năm thì bao lâu tiền gấp đôi? Lãi 12 % có nhanh gấp đôi không?</summary>
+      <p>Gợi ý: đọc ô “Thời gian gấp đôi” ở hai mức lãi. So sánh 11,9 kì với 6,1 kì: tăng lãi gấp đôi giúp thời gian rút ngắn gần một nửa nhưng không đúng một nửa. Đây là nội dung gần đúng của “quy tắc 72”: thời gian gấp đôi xấp xỉ 72 chia cho tỉ lệ phần trăm mỗi kì.</p></details>
+    <details><summary>2. Dân số tăng 1 % mỗi năm, sau 70 năm gấp mấy lần?</summary>
+      <p>Gợi ý: đặt <span class="var">q</span> = 1,01 và tăng <span class="var">n</span> tới 30 trong mô phỏng, rồi dùng công thức: 1,01<sup>69</sup> ≈ 1,99. Vậy sau khoảng 70 kì dân số gần gấp đôi, dù mỗi năm chỉ tăng 1 %.</p></details>
+    <details><summary>3. Sau hai chu kì bán rã, chất phóng xạ còn bao nhiêu phần?</summary>
+      <p>Gợi ý: chọn bối cảnh phóng xạ, <span class="var">q</span> = 0,87 (nửa đời khoảng 5 kì). Tại <span class="var">n</span> = 6 lượng còn lại khoảng một nửa; tại <span class="var">n</span> = 11 còn khoảng một phần tư của ban đầu, không phải bằng không.</p></details>
+    <details><summary>4. Khi <span class="var">q</span> = 1 thì dãy và tổng <span class="var">S</span><sub>n</sub> thế nào?</summary>
+      <p>Gợi ý: kéo <span class="var">q</span> về đúng 1,00. Mọi số hạng đều bằng <span class="var">u</span><sub>1</sub> nên <span class="var">S</span><sub>n</sub> = <span class="var">n</span>·<span class="var">u</span><sub>1</sub>; công thức phân số không dùng được vì mẫu bằng 0.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>Bối cảnh</th><th><span class="var">u</span><sub>1</sub></th><th><span class="var">q</span></th><th><span class="var">n</span></th><th><span class="var">u</span><sub>n</sub></th><th><span class="var">S</span><sub>n</sub></th><th>Gấp đôi / nửa đời (kì)</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu bộ giá trị hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  function fmtN(x, d = 2) { // số có dấu chấm ngăn nghìn, phẩy thập phân
+    if (!Number.isFinite(x)) return "–";
+    const s = Math.abs(x).toFixed(d), parts = s.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return (x < 0 ? "−" : "") + parts.join(",");
+  }
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  // Cấp số nhân: u_k = u1 * q^(k-1);  S_n = u1*(1-q^n)/(1-q) (q != 1), = n*u1 (q = 1)
+  // Thời gian gấp đôi (q>1): q^t = 2  -> t = ln2/lnq ; nửa đời (q<1): q^t = 0,5 -> t = ln(0,5)/lnq
+  const MODES = {
+    lai: { name: "Lãi kép", u1: 100, q: 1.06, n: 10, unit: "triệu đồng",
+      u1lab: "Số tiền ban đầu", unlab: "Số tiền ở kì n",
+      prob: "Gửi một khoản tiền, cuối mỗi năm lãi được nhập vào gốc (lãi kép). Số tiền đầu mỗi năm lập thành một cấp số nhân với công bội q = 1 + lãi suất." },
+    dan: { name: "Dân số", u1: 100, q: 1.01, n: 20, unit: "nghìn người",
+      u1lab: "Dân số ban đầu", unlab: "Dân số ở kì n",
+      prob: "Dân số một địa phương mỗi năm tăng theo một tỉ lệ không đổi. Dân số các năm lập thành một cấp số nhân với công bội q = 1 + tỉ lệ tăng." },
+    xa: { name: "Phóng xạ", u1: 100, q: 0.87, n: 15, unit: "mg",
+      u1lab: "Khối lượng ban đầu", unlab: "Khối lượng còn lại ở kì n",
+      prob: "Một chất phóng xạ phân rã: sau mỗi chu kì bán rã (nửa đời) khối lượng còn lại giảm một nửa. Khối lượng còn lại sau mỗi năm lập thành cấp số nhân với công bội q nhỏ hơn 1." }
+  };
+  let mode = "lai";
+  const P = { u1: 100, q: 1.06, n: 10 };
+  const records = [];
+
+  const term = k => P.u1 * Math.pow(P.q, k - 1);
+  const sumN = () => Math.abs(P.q - 1) < 1e-12 ? P.n * P.u1
+                     : P.u1 * (1 - Math.pow(P.q, P.n)) / (1 - P.q);
+  function doubleTime() { // số kì để gấp đôi (q>1) hoặc còn một nửa (q<1); q=1: không đổi
+    if (Math.abs(P.q - 1) < 1e-12) return NaN;
+    return P.q > 1 ? Math.log(2) / Math.log(P.q) : Math.log(0.5) / Math.log(P.q);
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+  function label(text, x, y, color, align, bold) {
+    ctx.fillStyle = color;
+    ctx.font = (bold ? "700 " : "600 ") + "13px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+  }
+  function niceMax(v) { // trần trục tung "đẹp": 1 - 2 - 2,5 - 5 - 10
+    if (!(v > 0)) return 1;
+    const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p;
+    const step = [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 7.5, 10].find(v => m <= v) || 10;
+    return step * p;
+  }
+  function render() {
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    const padL = 86, padR = 18, padT = 40, padB = 48;
+    const vals = [];
+    for (let k = 1; k <= P.n; k++) vals.push(term(k));
+    const ref = P.q > 1 ? P.u1 * 2 : P.u1;
+    const yMax = niceMax(Math.max.apply(null, vals.concat([ref])) * 1.02);
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const slot = plotW / P.n, barW = Math.max(3, Math.min(46, slot * 0.68));
+    const X = k => padL + slot * (k - 0.5);
+    const Y = v => padT + plotH * (1 - v / yMax);
+    view = { padL, slot };
+
+    // lưới ngang + nhãn trục tung
+    ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let i = 0; i <= 4; i++) {
+      const v = yMax * i / 4, y = Y(v);
+      ctx.strokeStyle = i === 0 ? "#94a3b8" : "#e8edf6"; ctx.lineWidth = i === 0 ? 2 : 1;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillText(fmtN(v, v < 10 && v % 1 ? 1 : 0), padL - 7, y);
+    }
+    label(MODES[mode].unit, padL - 7, padT - 22, "#334155", "right");
+    label("kì k", W - padR, H - 14, "#334155", "right");
+
+    // đường gấp đôi / còn một nửa
+    if ($("chkLine").checked && Math.abs(P.q - 1) > 1e-12) {
+      const lv = P.q > 1 ? 2 * P.u1 : 0.5 * P.u1;
+      if (lv <= yMax) {
+        ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2; ctx.setLineDash([7, 5]);
+        ctx.beginPath(); ctx.moveTo(padL, Y(lv)); ctx.lineTo(W - padR, Y(lv)); ctx.stroke();
+        ctx.setLineDash([]);
+        label(P.q > 1 ? "gấp đôi u₁ = " + fmtN(lv, 0) : "một nửa u₁ = " + fmtN(lv, 0),
+              W - padR - 4, Y(lv) - 12, "#92400e", "right");
+      }
+    }
+
+    // cột các số hạng + điểm nối
+    for (let k = 1; k <= P.n; k++) {
+      const v = vals[k - 1], x = X(k), y = Y(v);
+      ctx.fillStyle = k === P.n ? "#e11d48" : (k === 1 ? "#f59e0b" : "#2563eb");
+      ctx.globalAlpha = k === P.n || k === 1 ? 1 : 0.78;
+      ctx.fillRect(x - barW / 2, y, barW, Y(0) - y);
+      ctx.globalAlpha = 1;
+      if (P.n <= 30 && (k === 1 || k === P.n || k % 5 === 0)) {
+        ctx.fillStyle = "#5b6478"; ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillText(String(k), x, Y(0) + 6);
+      }
+    }
+    ctx.strokeStyle = "rgba(29,78,216,.45)"; ctx.lineWidth = 2; ctx.beginPath();
+    vals.forEach((v, i) => i ? ctx.lineTo(X(i + 1), Y(v)) : ctx.moveTo(X(1), Y(v)));
+    ctx.stroke();
+    ctx.fillStyle = "#1d4ed8";
+    vals.forEach((v, i) => { ctx.beginPath(); ctx.arc(X(i + 1), Y(v), 3, 0, 2 * Math.PI); ctx.fill(); });
+
+    if ($("chkVal").checked) {
+      label("u₁ = " + fmtN(vals[0], vals[0] < 100 ? 1 : 0),
+            Math.min(X(1), W - 120), Math.max(Y(vals[0]) - 14, 14), "#92400e", "center", true);
+      label("uₙ = " + fmtN(vals[P.n - 1], vals[P.n - 1] < 100 ? 2 : 1),
+            Math.max(Math.min(X(P.n), W - 86), 86), Math.max(Y(vals[P.n - 1]) - 14, 14), "#be123c", "center", true);
+    }
+    label(MODES[mode].name + " · q = " + fmt(P.q, 3) + " · n = " + P.n + " kì",
+          padL, 16, "#1d2433", "left", true);
+  }
+
+  // ---------- CHỮ ----------
+  function updateText() {
+    const M = MODES[mode];
+    $("pu1v").textContent = fmtN(P.u1, 0) + " " + M.unit;
+    $("pqv").textContent = fmt(P.q, 3);
+    $("pnv").textContent = P.n + " kì";
+    $("prob").textContent = M.prob;
+    $("labU1").innerHTML = M.u1lab + " <span class=\"var\">u</span><sub>1</sub>";
+    $("rUnLab").innerHTML = M.unlab.replace(" n", " <span class=\"var\">n</span>");
+    const un = term(P.n), sn = sumN(), t2 = doubleTime();
+    $("rUn").textContent = fmtN(un, un < 100 ? 2 : 1) + " " + M.unit;
+    $("rSn").textContent = fmtN(sn, sn < 100 ? 2 : 1) + " " + M.unit;
+    const rate = (P.q - 1) * 100;
+    $("rRateLab").textContent = rate >= 0 ? "Tỉ lệ tăng mỗi kì" : "Tỉ lệ giảm mỗi kì";
+    $("rRate").textContent = fmt(Math.abs(rate), 1) + " % mỗi kì";
+    $("rTimeLab").textContent = P.q > 1 ? "Thời gian gấp đôi" : (P.q < 1 ? "Nửa đời (chu kì bán rã)" : "Gấp đôi / nửa đời");
+    $("rTime").textContent = Number.isFinite(t2) ? "≈ " + fmt(t2, 1) + " kì" : "không đổi (q = 1)";
+    $("rRatio").textContent = fmt(un / P.u1, 3) + " lần";
+    const nx = term(P.n + 1);
+    $("rNext").textContent = fmtN(nx, nx < 100 ? 2 : 1) + " " + M.unit;
+    $("rNote").textContent = Math.abs(P.q - 1) < 1e-12
+      ? "q = 1: dãy không đổi, Sₙ = n·u₁."
+      : (P.q > 1
+        ? "Sau khoảng " + fmt(t2, 1) + " kì, giá trị gấp đôi ban đầu (suy từ q^t = 2)."
+        : "Sau khoảng " + fmt(t2, 1) + " kì, giá trị còn một nửa ban đầu (suy từ q^t = 0,5).");
+  }
+  function refresh() { render(); updateText(); }
+
+  // ---------- SỰ KIỆN ----------
+  function setMode(m) {
+    mode = m;
+    const M = MODES[m];
+    P.u1 = M.u1; P.q = M.q; P.n = M.n;
+    $("pu1").value = M.u1; $("pq").value = M.q; $("pn").value = M.n;
+    $("mLai").classList.toggle("on", m === "lai");
+    $("mDan").classList.toggle("on", m === "dan");
+    $("mXa").classList.toggle("on", m === "xa");
+    refresh();
+  }
+  $("mLai").addEventListener("click", () => setMode("lai"));
+  $("mDan").addEventListener("click", () => setMode("dan"));
+  $("mXa").addEventListener("click", () => setMode("xa"));
+  $("pu1").addEventListener("input", e => { P.u1 = +e.target.value; refresh(); });
+  $("pq").addEventListener("input", e => { P.q = +e.target.value; refresh(); });
+  $("pn").addEventListener("input", e => { P.n = +e.target.value; refresh(); });
+  ["chkLine", "chkVal"].forEach(id => $(id).addEventListener("change", render));
+
+  let dragging = false;
+  function pickN(e) {
+    if (!view) return;
+    const r = cv.getBoundingClientRect();
+    const k = Math.round((e.clientX - r.left - view.padL) / view.slot + 0.5);
+    P.n = Math.min(30, Math.max(2, k));
+    $("pn").value = P.n;
+    refresh();
+  }
+  cv.addEventListener("pointerdown", e => { dragging = true; cv.setPointerCapture(e.pointerId); pickN(e); });
+  cv.addEventListener("pointermove", e => { if (dragging) pickN(e); });
+  const stop = () => { dragging = false; };
+  cv.addEventListener("pointerup", stop);
+  cv.addEventListener("pointercancel", stop);
+
+  $("btnRec").addEventListener("click", () => {
+    const un = term(P.n), sn = sumN(), t2 = doubleTime();
+    records.push({ mode: MODES[mode].name, u1: P.u1, q: P.q, n: P.n, un, sn, t2 });
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + MODES[mode].name + "</td><td>" + fmtN(P.u1, 0) +
+      "</td><td>" + fmt(P.q, 3) + "</td><td>" + P.n + "</td><td>" + fmtN(un, 2) + "</td><td>" + fmtN(sn, 2) +
+      "</td><td>" + (Number.isFinite(t2) ? fmt(t2, 2) : "–") + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi bộ số liệu lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan", "Boi canh", "u1", "q", "n", "u_n", "S_n", "Gap doi hoac nua doi (ki)"]]
+      .concat(records.map((r, i) => [i + 1, r.mode, r.u1, r.q, r.n, r.un.toFixed(4), r.sn.toFixed(4),
+                                      Number.isFinite(r.t2) ? r.t2.toFixed(4) : ""]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-cap-so-nhan.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    $("chkLine").checked = $("chkVal").checked = true;
+    $("msg").textContent = "";
+    setMode("lai");
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>

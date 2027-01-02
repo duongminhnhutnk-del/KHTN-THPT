@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hàm số bậc hai và parabol – Mô phỏng Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.modebtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.modebtns button{background:#e7ecf6;color:var(--ink);padding:10px 6px}
+.modebtns button.active{background:var(--accent);color:#fff}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.eq{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:1.05rem;text-align:center;font-variant-numeric:tabular-nums}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.82em;line-height:1.15}
+.frac .num{border-bottom:1px solid currentColor;padding:0 4px}
+.frac .den{padding:0 4px}
+.bbt td{padding:6px 4px}
+.bbt .arrow{font-size:1.05rem;color:var(--accent);font-weight:700}
+select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:54vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hàm số bậc hai và parabol</h1>
+  <span class="tag">Toán 10 · Bài 16. Hàm số bậc hai · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Khu vực mô phỏng parabol và quỹ đạo ném bóng. Ở chế độ parabol, kéo đỉnh I màu vàng để đổi hệ số b và c."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Chế độ mô phỏng</h2>
+      <div class="modebtns">
+        <button id="modePar" class="active" aria-pressed="true">1 · Parabol</button>
+        <button id="modeThrow" aria-pressed="false">2 · Ném bóng</button>
+      </div>
+
+      <div id="ctrlPar">
+        <div class="eq" id="eqPar">–</div>
+        <p class="note" style="margin:8px 0">Kéo <b style="color:var(--gold)">đỉnh I màu vàng</b> trên hình: hệ số <span class="var">b</span>, <span class="var">c</span> tự cập nhật theo vị trí đỉnh (giữ nguyên <span class="var">a</span>).</p>
+        <div class="ctrl"><label for="pa">Hệ số <span class="var">a</span> (khác 0)</label><output id="pav"></output>
+          <input type="range" id="pa" min="-2" max="2" step="0.1" value="1"></div>
+        <div class="ctrl"><label for="pb">Hệ số <span class="var">b</span></label><output id="pbv"></output>
+          <input type="range" id="pb" min="-12" max="12" step="0.1" value="-4"></div>
+        <div class="ctrl"><label for="pc">Hệ số <span class="var">c</span></label><output id="pcv"></output>
+          <input type="range" id="pc" min="-10" max="10" step="0.1" value="3"></div>
+        <div class="checks">
+          <label><input type="checkbox" id="chkAxis" checked> Hiện trục đối xứng</label>
+          <label><input type="checkbox" id="chkPts" checked> Hiện giao điểm với hai trục</label>
+        </div>
+      </div>
+
+      <div id="ctrlThrow" hidden>
+        <div class="eq" id="eqThrow">–</div>
+        <p class="note" style="margin:8px 0">Quỹ đạo bóng cũng là một parabol <span class="var">y</span> = <span class="var">a</span><span class="var">x</span>² + <span class="var">b</span><span class="var">x</span> + <span class="var">c</span> với <span class="var">a</span> &lt; 0. Lấy <span class="var">g</span> = 9,8 m/s².</p>
+        <div class="ctrl"><label for="pv0">Vận tốc đầu <span class="var">v</span><sub>0</sub></label><output id="pv0v"></output>
+          <input type="range" id="pv0" min="5" max="30" step="0.5" value="20"></div>
+        <div class="ctrl"><label for="pal">Góc ném α</label><output id="palv"></output>
+          <input type="range" id="pal" min="10" max="80" step="1" value="45"></div>
+        <div class="ctrl"><label for="ph0">Độ cao ban đầu <span class="var">h</span><sub>0</sub></label><output id="ph0v"></output>
+          <input type="range" id="ph0" min="0" max="10" step="0.5" value="0"></div>
+        <div class="btns">
+          <button id="btnRun">▶ Bắt đầu ném</button>
+          <label style="align-self:center;font-size:.9rem">Tốc độ
+            <select id="speed">
+              <option value="0.25">×0,25</option>
+              <option value="0.5">×0,5</option>
+              <option value="1" selected>×1</option>
+              <option value="2">×2</option>
+            </select></label>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="chkVec" checked> Hiện vectơ vận tốc của bóng</label>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card" id="cardPar">
+      <h2>Đỉnh · trục đối xứng · giao điểm</h2>
+      <div class="readout">
+        <div class="hot"><small>Đỉnh <span class="var">I</span></small><b id="rVertex">–</b></div>
+        <div class="hot"><small>Trục đối xứng <span class="var">x</span> = <span class="frac"><span class="num">−<span class="var">b</span></span><span class="den">2<span class="var">a</span></span></span></small><b id="rAxis">–</b></div>
+        <div><small>Giao điểm trục tung <span class="var">Oy</span></small><b id="rOy">–</b></div>
+        <div><small>Giao điểm trục hoành <span class="var">Ox</span> (nghiệm)</small><b id="rOx">–</b></div>
+        <div><small>Đồng biến trên khoảng</small><b id="rInc">–</b></div>
+        <div><small>Nghịch biến trên khoảng</small><b id="rDec">–</b></div>
+        <div><small>Giá trị lớn nhất (GTLN)</small><b id="rMax">–</b></div>
+        <div><small>Giá trị nhỏ nhất (GTNN)</small><b id="rMin">–</b></div>
+      </div>
+      <h2 style="margin-top:12px">Bảng biến thiên</h2>
+      <table class="bbt" aria-label="Bảng biến thiên của hàm số bậc hai">
+        <tbody id="bbt"></tbody>
+      </table>
+    </div>
+
+    <div class="card" id="cardThrow" hidden>
+      <h2>Kết quả ném bóng</h2>
+      <div class="readout">
+        <div class="hot"><small>Tầm xa (bóng chạm đất)</small><b id="rRange">–</b></div>
+        <div class="hot"><small>Độ cao cực đại <span class="var">H</span><sub>max</sub></small><b id="rHmax">–</b></div>
+        <div><small>Thời gian bay</small><b id="rTfly">–</b></div>
+        <div><small>Đỉnh quỹ đạo (điểm cao nhất)</small><b id="rTop">–</b></div>
+        <div><small>Thời gian <span class="var">t</span> hiện tại</small><b id="rT">–</b></div>
+        <div><small>Vị trí bóng (<span class="var">x</span>; <span class="var">y</span>)</small><b id="rBall">–</b></div>
+      </div>
+      <p class="note" style="margin-top:8px">Hệ số của quỹ đạo: <span id="rCoef">–</span>. Đỉnh quỹ đạo chính là đỉnh parabol, <span class="var">H</span><sub>max</sub> là GTLN của hàm số.</p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh xác định được đỉnh, trục đối xứng, khoảng đồng biến – nghịch biến và GTLN/GTNN của hàm số bậc hai; liên hệ được quỹ đạo ném bóng (tia nước) với một parabol có hệ số <span class="var">a</span> &lt; 0 và tính được tầm xa, độ cao cực đại.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>Chế độ 1: kéo các thanh trượt <span class="var">a</span>, <span class="var">b</span>, <span class="var">c</span> hoặc kéo trực tiếp đỉnh I; quan sát trục đối xứng, giao điểm hai trục và bảng biến thiên đổi theo. Chế độ 2: chọn vận tốc đầu, góc ném, độ cao ban đầu rồi bấm “Bắt đầu ném”; bóng chuyển động theo thời gian thật, hệ số <span class="var">a</span>, <span class="var">b</span>, <span class="var">c</span> của quỹ đạo hiện đồng bộ. Ghi số liệu vài trường hợp rồi xuất CSV để so sánh.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Hệ số <span class="var">a</span> luôn khác 0 (kéo qua 0 sẽ bị chặn ở ±0,1 kèm cảnh báo) vì <span class="var">a</span> = 0 không còn là hàm số bậc hai. Khi ném bóng: bỏ qua sức cản không khí, bóng coi như chất điểm, mặt đất phẳng, <span class="var">g</span> = 9,8 m/s² không đổi; quỹ đạo chỉ xét từ lúc ném đến khi chạm đất (<span class="var">y</span> ≥ 0). Ngoài đời thật, sức cản không khí làm tầm xa ngắn hơn.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Đổi dấu <span class="var">a</span> thì parabol và bảng biến thiên thay đổi thế nào?</summary>
+      <p>Gợi ý: giữ <span class="var">b</span> = −4, <span class="var">c</span> = 3, kéo <span class="var">a</span> từ 1 sang −1. Bề lõm quay lên hay xuống, đỉnh cho GTLN hay GTNN, khoảng đồng biến nằm bên trái hay bên phải trục đối xứng?</p></details>
+    <details><summary>2. Kéo đỉnh I sang phải mà giữ nguyên độ cao: <span class="var">b</span> và <span class="var">c</span> đổi ra sao?</summary>
+      <p>Gợi ý: đỉnh <span class="var">I</span>(<span class="var">x</span><sub>I</sub>; <span class="var">y</span><sub>I</sub>) cho <span class="var">b</span> = −2<span class="var">a</span><span class="var">x</span><sub>I</sub> và <span class="var">c</span> = <span class="var">a</span><span class="var">x</span><sub>I</sub>² + <span class="var">y</span><sub>I</sub>. Kiểm tra hai công thức này với số trên thanh trượt khi kéo đỉnh.</p></details>
+    <details><summary>3. Góc ném nào cho tầm xa lớn nhất khi ném từ mặt đất?</summary>
+      <p>Gợi ý: giữ <span class="var">v</span><sub>0</sub> = 20 m/s, <span class="var">h</span><sub>0</sub> = 0, thử α = 30°, 45°, 60° và ghi số liệu. Hai góc bù nhau (30° và 60°) cho tầm xa thế nào, độ cao cực đại khác nhau ra sao?</p></details>
+    <details><summary>4. Vì sao hệ số <span class="var">a</span> của quỹ đạo luôn âm, còn <span class="var">b</span> = tan α?</summary>
+      <p>Gợi ý: nhìn phương trình quỹ đạo trên trang và dấu của từng hệ số. Khi α tăng, <span class="var">b</span> tăng hay giảm, parabol hẹp lại hay mở rộng, đỉnh quỹ đạo dịch về đâu?</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>Chế độ</th><th><span class="var">a</span></th><th><span class="var">b</span></th><th><span class="var">c</span></th><th>Đỉnh (<span class="var">x</span><sub>I</sub>; <span class="var">y</span><sub>I</sub>)</th><th>Kết quả chính</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trường hợp hiện tại (cả hai chế độ), “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const num = (x, d = 2) => { // số gọn: bỏ số 0 thừa, dấu thập phân phẩy, dấu trừ đẹp
+    if (!Number.isFinite(x)) return "–";
+    let s = x.toFixed(d);
+    if (s.includes(".")) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    if (s === "-0") s = "0";
+    return s.replace(".", ",").replace("-", "−");
+  };
+  const DEG = Math.PI / 180, G = 9.8;
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  let mode = "par";                       // "par" | "throw"
+  const P = { a: 1, b: -4, c: 3 };        // parabol
+  const T = { v0: 20, alpha: 45, h0: 0, t: 0, running: false };
+  const records = [];
+
+  const vertexOf = (a, b, c) => {
+    const x = -b / (2 * a);
+    return { x, y: a * x * x + b * x + c };
+  };
+  function parInfo() {
+    const { a, b, c } = P, v = vertexOf(a, b, c), D = b * b - 4 * a * c;
+    let roots = [];
+    if (D > 1e-12) {
+      const s = Math.sqrt(D);
+      roots = [(-b - s) / (2 * a), (-b + s) / (2 * a)].sort((m, n) => m - n);
+    } else if (D >= -1e-12) roots = [v.x];
+    return { v, D, roots };
+  }
+  function throwInfo() {
+    const al = T.alpha * DEG, cos = Math.cos(al), sin = Math.sin(al);
+    const a = -G / (2 * T.v0 * T.v0 * cos * cos), b = Math.tan(al), c = T.h0;
+    const tFly = (T.v0 * sin + Math.sqrt(T.v0 * T.v0 * sin * sin + 2 * G * T.h0)) / G;
+    const range = T.v0 * cos * tFly;
+    const v = vertexOf(a, b, c);                       // đỉnh quỹ đạo = đỉnh parabol
+    return { a, b, c, tFly, range, top: v, hMax: v.y };
+  }
+  const ballAt = t => {
+    const al = T.alpha * DEG;
+    return { x: T.v0 * Math.cos(al) * t,
+             y: T.h0 + T.v0 * Math.sin(al) * t - 0.5 * G * t * t,
+             vx: T.v0 * Math.cos(al), vy: T.v0 * Math.sin(al) - G * t };
+  };
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+  function label(text, x, y, color, align, bold) {
+    ctx.fillStyle = color;
+    ctx.font = (bold ? "700 " : "600 ") + "13px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+  }
+  function dot(x, y, r, fill, stroke) {
+    ctx.fillStyle = fill; ctx.strokeStyle = stroke || "#fff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+  }
+  const clampX = (x, w) => Math.min(Math.max(x, 8), Math.max(8, W - w - 8));
+
+  function renderPar() {
+    const { a, b, c } = P, info = parInfo(), v = info.v;
+    const padL = 46, padR = 20, padT = 26, padB = 40;
+    const xHalf = W < 560 ? 5 : 8.5;                 // màn hẹp thu miền x để đồ thị đủ lớn
+    const xMin = -xHalf, xMax = xHalf, yMin = -6, yMax = 6;
+    const scale = Math.min((W - padL - padR) / (xMax - xMin), (H - padT - padB) / (yMax - yMin));
+    const ox = padL + (W - padL - padR - scale * (xMax - xMin)) / 2 - xMin * scale;
+    const oy = padT + (H - padT - padB - scale * (yMax - yMin)) / 2 + yMax * scale;
+    const X = x => ox + x * scale, Y = y => oy - y * scale;
+    view = { X, Y, scale, xLimView: xMax - 0.5,
+             invX: px => (px - ox) / scale, invY: py => (oy - py) / scale };
+
+    ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let gx = Math.ceil(xMin); gx <= xMax; gx++) {
+      ctx.strokeStyle = gx === 0 ? "#94a3b8" : "#e8edf6"; ctx.lineWidth = gx === 0 ? 2 : 1;
+      ctx.beginPath(); ctx.moveTo(X(gx), Y(yMin)); ctx.lineTo(X(gx), Y(yMax)); ctx.stroke();
+      if (gx !== 0) { ctx.fillStyle = "#5b6478"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillText(num(gx, 0), X(gx), Y(0) + 5); }
+    }
+    for (let gy = Math.ceil(yMin); gy <= yMax; gy++) {
+      ctx.strokeStyle = gy === 0 ? "#94a3b8" : "#e8edf6"; ctx.lineWidth = gy === 0 ? 2 : 1;
+      ctx.beginPath(); ctx.moveTo(X(xMin), Y(gy)); ctx.lineTo(X(xMax), Y(gy)); ctx.stroke();
+      if (gy !== 0) { ctx.fillStyle = "#5b6478"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillText(num(gy, 0), X(0) - 6, Y(gy)); }
+    }
+    label("O", X(0) - 12, Y(0) + 12, "#334155", "center");
+    label("x", X(xMax) - 2, Y(0) - 14, "#334155", "right", true);
+    label("y", X(0) + 12, Y(yMax) + 4, "#334155", "left", true);
+
+    // trục đối xứng
+    if ($("chkAxis").checked && v.x >= xMin && v.x <= xMax) {
+      ctx.strokeStyle = "#059669"; ctx.lineWidth = 1.6; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(X(v.x), Y(yMin)); ctx.lineTo(X(v.x), Y(yMax)); ctx.stroke();
+      ctx.setLineDash([]);
+      label("x = " + num(v.x), clampX(X(v.x) + 7, 70), Y(yMax) + 10, "#047857", "left");
+    }
+
+    // parabol (chỉ vẽ đoạn trong khung nhìn)
+    ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 3; ctx.beginPath();
+    let pen = false;
+    for (let i = 0; i <= 400; i++) {
+      const x = xMin + (xMax - xMin) * i / 400, y = a * x * x + b * x + c;
+      if (y < yMin - 0.5 || y > yMax + 0.5) { pen = false; continue; }
+      if (!pen) { ctx.moveTo(X(x), Y(y)); pen = true; } else ctx.lineTo(X(x), Y(y));
+    }
+    ctx.stroke();
+
+    // giao điểm hai trục
+    if ($("chkPts").checked) {
+      if (c >= yMin && c <= yMax) {
+        dot(X(0), Y(c), 5, "#7c3aed");
+        label("(0; " + num(c) + ")", X(0) + 10, Y(c) - 12, "#6d28d9", "left");
+      }
+      info.roots.forEach(r => {
+        if (r < xMin || r > xMax) return;
+        dot(X(r), Y(0), 5, "#e11d48");
+        // nhãn nghiệm lệch ra phía ngoài so với đỉnh, tránh chồng điểm đỉnh I
+        if (r < v.x - 1e-9) label("(" + num(r) + "; 0)", Math.max(X(r) - 9, 52), Y(0) - 16, "#be123c", "right");
+        else if (r > v.x + 1e-9) label("(" + num(r) + "; 0)", clampX(X(r) + 9, 66), Y(0) - 16, "#be123c", "left");
+        else label("(" + num(r) + "; 0)", clampX(X(r) + 12, 66), Y(0) - 16, "#be123c", "left");
+      });
+    }
+
+    // đỉnh I kéo được
+    const vx = Math.min(Math.max(X(v.x), 16), W - 16), vy = Math.min(Math.max(Y(v.y), 16), H - 16);
+    dot(vx, vy, 10, "#f59e0b", "#92400e");
+    // nhãn đỉnh đặt phía ngoài bề lõm để không chồng nhãn nghiệm trên trục hoành
+    const labY = a > 0 ? vy + 24 : vy - 24;
+    label("I(" + num(v.x) + "; " + num(v.y) + ")",
+          clampX(vx + 15, 110), Math.min(Math.max(labY, 14), H - 14), "#92400e", "left", true);
+    label("Kéo đỉnh I để đổi b, c", 14, 16, "#5b6478", "left");
+  }
+
+  function niceStep(span) {
+    for (const s of [1, 2, 5, 10, 20, 50]) if (span / s <= 9) return s;
+    return 100;
+  }
+  function renderThrow() {
+    const info = throwInfo(), al = T.alpha * DEG;
+    const padL = 52, padR = 26, padT = 30, padB = 46;
+    const xMax = Math.max(12, info.range * 1.12), yMax = Math.max(6, info.hMax * 1.22);
+    // Thang hai trục đọc theo vạch chia; trục y giãn tối đa 2,2 lần trục x để quỹ đạo rõ,
+    // phần trống còn lại chia đều trên/dưới. Mũi tên vận tốc vẽ theo toạ độ dữ liệu nên vẫn tiếp tuyến.
+    const sxPx = (W - padL - padR) / xMax;
+    const syPx = Math.min((H - padT - padB) / yMax, sxPx * 2.2);
+    const groundY = padT + (H - padT - padB + yMax * syPx) / 2;
+    const X = x => padL + x * sxPx, Y = y => groundY - y * syPx;
+    view = { X, Y, scale: sxPx, sxPx, syPx };
+
+    ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    const sx = niceStep(xMax), sy = niceStep(yMax);
+    for (let gx = 0; gx <= xMax; gx += sx) {
+      ctx.strokeStyle = "#e8edf6"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(gx), Y(0)); ctx.lineTo(X(gx), Y(yMax)); ctx.stroke();
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText(num(gx, 0), X(gx), Y(0) + 6);
+    }
+    for (let gy = sy; gy <= yMax; gy += sy) {
+      ctx.strokeStyle = "#e8edf6";
+      ctx.beginPath(); ctx.moveTo(X(0), Y(gy)); ctx.lineTo(X(xMax), Y(gy)); ctx.stroke();
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillText(num(gy, 0), X(0) - 7, Y(gy));
+    }
+    label("x (m)", X(xMax), Y(0) + 30, "#334155", "right", true);
+    label("y (m)", X(0) - 6, Y(yMax) - 12, "#334155", "right", true);
+
+    // mặt đất
+    ctx.strokeStyle = "#78716c"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(padL - 14, Y(0)); ctx.lineTo(W - padR + 10, Y(0)); ctx.stroke();
+    ctx.lineWidth = 1.4; ctx.strokeStyle = "#a8a29e";
+    for (let hx = padL - 8; hx < W - padR + 6; hx += 16) {
+      ctx.beginPath(); ctx.moveTo(hx, Y(0) + 2); ctx.lineTo(hx - 7, Y(0) + 11); ctx.stroke();
+    }
+    // bệ ném khi h0 > 0
+    if (T.h0 > 0) {
+      ctx.fillStyle = "#cbd5e1"; ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.6;
+      ctx.fillRect(X(0) - 13, Y(T.h0), 26, Y(0) - Y(T.h0));
+      ctx.strokeRect(X(0) - 13, Y(T.h0), 26, Y(0) - Y(T.h0));
+      label("h₀ = " + num(T.h0) + " m", X(0) + 18, Y(T.h0 / 2), "#475569", "left");
+    }
+
+    // quỹ đạo đầy đủ (nét đứt mờ) + phần đã bay (nét liền)
+    const traj = (tEnd, style, width, dash) => {
+      ctx.strokeStyle = style; ctx.lineWidth = width; ctx.setLineDash(dash || []);
+      ctx.beginPath();
+      const n = 160;
+      for (let i = 0; i <= n; i++) {
+        const p = ballAt(tEnd * i / n);
+        if (i === 0) ctx.moveTo(X(p.x), Y(Math.max(p.y, 0))); else ctx.lineTo(X(p.x), Y(Math.max(p.y, 0)));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    };
+    traj(info.tFly, "rgba(29,78,216,.35)", 2, [6, 5]);
+    if (T.t > 0) traj(Math.min(T.t, info.tFly), "#1d4ed8", 3);
+
+    // đỉnh quỹ đạo + đường cao cực đại
+    ctx.strokeStyle = "#059669"; ctx.lineWidth = 1.5; ctx.setLineDash([6, 5]);
+    ctx.beginPath(); ctx.moveTo(X(info.top.x), Y(0)); ctx.lineTo(X(info.top.x), Y(info.hMax)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(0), Y(info.hMax)); ctx.lineTo(X(info.top.x), Y(info.hMax)); ctx.stroke();
+    ctx.setLineDash([]);
+    dot(X(info.top.x), Y(info.hMax), 5, "#059669");
+    label("Hmax = " + fmt(info.hMax) + " m",
+          clampX(X(info.top.x) + 10, 130), Math.max(Y(info.hMax) - 14, 14), "#047857", "left", true);
+
+    // điểm chạm đất / tầm xa
+    dot(X(info.range), Y(0), 5, "#e11d48");
+    label("Tầm xa " + fmt(info.range) + " m",
+          clampX(X(info.range) - 118, 130), Y(0) - 16, "#be123c", "left", true);
+
+    // hướng ném ban đầu + góc (vẽ theo thang hai trục để trùng tiếp tuyến quỹ đạo)
+    const lx = X(0), ly = Y(T.h0);
+    const dirx = Math.cos(al) * view.sxPx, diry = -Math.sin(al) * view.syPx;
+    const dirLen = Math.hypot(dirx, diry), L = 54;
+    const tipx = lx + dirx / dirLen * L, tipy = ly + diry / dirLen * L;
+    ctx.strokeStyle = "#b45309"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(tipx, tipy); ctx.stroke();
+    ctx.strokeStyle = "#b45309"; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(lx, ly, 30, 30 * Math.min(view.syPx / view.sxPx, 1.7), 0, -al, 0);
+    ctx.stroke();
+    label("α = " + num(T.alpha, 0) + "°", lx + 36, ly - 12, "#92400e", "left", true);
+    label("v₀ = " + num(T.v0) + " m/s",
+          clampX(tipx + 8, 110), Math.max(tipy - 8, 14), "#92400e", "left");
+
+    // bóng + vectơ vận tốc
+    const p = ballAt(Math.min(T.t, info.tFly));
+    const bx = X(p.x), by = Y(Math.max(p.y, 0));
+    if ($("chkVec").checked && T.t > 0 && T.t < info.tFly) {
+      const ex = X(p.x + p.vx * 0.16), ey = Y(Math.max(p.y, 0) + p.vy * 0.16);
+      const ang = Math.atan2(ey - by, ex - bx);
+      ctx.strokeStyle = ctx.fillStyle = "#e11d48"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ex, ey);
+      ctx.lineTo(ex - 10 * Math.cos(ang - 0.42), ey - 10 * Math.sin(ang - 0.42));
+      ctx.lineTo(ex - 10 * Math.cos(ang + 0.42), ey - 10 * Math.sin(ang + 0.42));
+      ctx.closePath(); ctx.fill();
+    }
+    dot(bx, by, 10, "#f97316", "#9a3412");
+    if (T.t >= info.tFly) label("Bóng chạm đất", clampX(bx - 110, 120), by - 34, "#be123c", "left", true);
+  }
+
+  function render() {
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    if (mode === "par") renderPar(); else renderThrow();
+  }
+
+  // ---------- CHỮ / BẢNG ----------
+  const coefTerm = (k, sym, first, d) => {   // hạng tử đẹp: bỏ hệ số 1, dấu rõ ràng
+    if (Math.abs(k) < 1e-12) return "";
+    const mag = Math.abs(Math.abs(k) - 1) < 1e-9 && sym ? "" : num(Math.abs(k), d);
+    const body = mag + sym;
+    if (first) return (k < 0 ? "−" : "") + body;
+    return (k < 0 ? " − " : " + ") + body;
+  };
+  function eqString(a, b, c, dA) {
+    let s = "y = " + coefTerm(a, "x²", true, dA || 2);
+    s += coefTerm(b, "x", false, 2);
+    if (Math.abs(c) > 1e-12 || (Math.abs(a) < 1e-12 && Math.abs(b) < 1e-12))
+      s += coefTerm(c, "", false, 2) || "0";
+    return s;
+  }
+  function updateText() {
+    $("pav").textContent = num(P.a, 1);
+    $("pbv").textContent = num(P.b, 1);
+    $("pcv").textContent = num(P.c, 1);
+    $("pv0v").textContent = num(T.v0) + " m/s";
+    $("palv").textContent = num(T.alpha, 0) + "°";
+    $("ph0v").textContent = num(T.h0) + " m";
+
+    const info = parInfo(), v = info.v, up = P.a > 0;
+    $("eqPar").textContent = eqString(P.a, P.b, P.c);
+    $("rVertex").textContent = "I(" + num(v.x) + "; " + num(v.y) + ")";
+    $("rAxis").textContent = "x = " + num(v.x);
+    $("rOy").textContent = "(0; " + num(P.c) + ")";
+    $("rOx").textContent = info.roots.length === 2
+      ? "(" + num(info.roots[0]) + "; 0), (" + num(info.roots[1]) + "; 0)"
+      : info.roots.length === 1 ? "(" + num(info.roots[0]) + "; 0) (tiếp xúc)"
+      : "Không cắt trục Ox";
+    $("rInc").textContent = up ? "(" + num(v.x) + "; +∞)" : "(−∞; " + num(v.x) + ")";
+    $("rDec").textContent = up ? "(−∞; " + num(v.x) + ")" : "(" + num(v.x) + "; +∞)";
+    $("rMax").textContent = up ? "Không có" : num(v.y) + " tại x = " + num(v.x);
+    $("rMin").textContent = up ? num(v.y) + " tại x = " + num(v.x) : "Không có";
+    const inf = up ? "+∞" : "−∞";
+    $("bbt").innerHTML =
+      "<tr><td><i>x</i></td><td>−∞</td><td>" + num(v.x) + "</td><td>+∞</td></tr>" +
+      "<tr><td><i>y</i></td><td>" + inf + " <span class='arrow'>" + (up ? "↘" : "↗") + "</span></td>" +
+      "<td><b>" + num(v.y) + "</b></td>" +
+      "<td><span class='arrow'>" + (up ? "↗" : "↘") + "</span> " + inf + "</td></tr>";
+
+    const th = throwInfo(), p = ballAt(Math.min(T.t, th.tFly));
+    $("eqThrow").textContent = eqString(th.a, th.b, th.c, 4);
+    $("rRange").textContent = fmt(th.range) + " m";
+    $("rHmax").textContent = fmt(th.hMax) + " m";
+    $("rTfly").textContent = fmt(th.tFly) + " s";
+    $("rTop").textContent = "(" + fmt(th.top.x) + "; " + fmt(th.top.y) + ") m";
+    $("rT").textContent = fmt(Math.min(T.t, th.tFly)) + " s";
+    $("rBall").textContent = "(" + fmt(p.x) + "; " + fmt(Math.max(p.y, 0)) + ") m";
+    $("rCoef").textContent = "a = " + num(th.a, 4) + ", b = " + num(th.b, 3) + ", c = " + num(th.c);
+  }
+  function refresh() { render(); updateText(); }
+
+  // ---------- VÒNG LẶP NÉM BÓNG (thời gian thật) ----------
+  let last = 0;
+  function loop(ts) {
+    if (!T.running) return;
+    const frame = Math.min((ts - last) / 1000, 0.05); last = ts;
+    T.t += frame * (+$("speed").value);
+    const th = throwInfo();
+    if (T.t >= th.tFly) { T.t = th.tFly; setRunning(false); $("btnRun").textContent = "▶ Ném lại"; }
+    refresh();
+    if (T.running) requestAnimationFrame(loop);
+  }
+  function setRunning(on) {
+    T.running = on;
+    $("btnRun").textContent = on ? "⏸ Tạm dừng" : "▶ Bắt đầu ném";
+    if (on) { last = performance.now(); requestAnimationFrame(loop); }
+  }
+
+  // ---------- SỰ KIỆN ----------
+  function setMode(m) {
+    mode = m; setRunning(false);
+    $("modePar").classList.toggle("active", m === "par");
+    $("modeThrow").classList.toggle("active", m === "throw");
+    $("modePar").setAttribute("aria-pressed", m === "par");
+    $("modeThrow").setAttribute("aria-pressed", m === "throw");
+    $("ctrlPar").hidden = m !== "par";
+    $("ctrlThrow").hidden = m !== "throw";
+    $("cardPar").hidden = m !== "par";
+    $("cardThrow").hidden = m !== "throw";
+    cv.style.cursor = m === "par" ? "grab" : "default";
+    $("msg").textContent = "";
+    refresh();
+  }
+  $("modePar").addEventListener("click", () => setMode("par"));
+  $("modeThrow").addEventListener("click", () => setMode("throw"));
+
+  $("pa").addEventListener("input", e => {
+    let a = +e.target.value;
+    if (Math.abs(a) < 0.05) {           // chặn a = 0: không còn là hàm bậc hai
+      a = P.a > 0 ? 0.1 : -0.1;
+      e.target.value = a;
+      if (mode === "par") $("msg").textContent = "Hệ số a phải khác 0 (a = 0 là hàm bậc nhất), đã chặn ở " + num(a, 1) + ".";
+    } else if (mode === "par") $("msg").textContent = "";
+    P.a = a; refresh();
+  });
+  $("pb").addEventListener("input", e => { P.b = +e.target.value; refresh(); });
+  $("pc").addEventListener("input", e => { P.c = +e.target.value; refresh(); });
+  ["chkAxis", "chkPts", "chkVec"].forEach(id => $(id).addEventListener("change", render));
+
+  const throwChanged = () => { setRunning(false); T.t = 0; refresh(); };
+  $("pv0").addEventListener("input", e => { T.v0 = +e.target.value; throwChanged(); });
+  $("pal").addEventListener("input", e => { T.alpha = +e.target.value; throwChanged(); });
+  $("ph0").addEventListener("input", e => { T.h0 = +e.target.value; throwChanged(); });
+  $("btnRun").addEventListener("click", () => {
+    if (T.running) { setRunning(false); return; }
+    if (T.t >= throwInfo().tFly) T.t = 0;    // ném lại từ đầu
+    setRunning(true);
+  });
+
+  // kéo đỉnh I (chế độ parabol): giữ a, suy ra b và c
+  let dragging = false;
+  cv.addEventListener("pointerdown", e => {
+    if (mode !== "par" || !view) return;
+    const r = cv.getBoundingClientRect(), v = parInfo().v;
+    const px = e.clientX - r.left, py = e.clientY - r.top;
+    if (Math.hypot(px - view.X(v.x), py - view.Y(v.y)) < 30) {
+      dragging = true; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing";
+    }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!dragging || !view) return;
+    const r = cv.getBoundingClientRect();
+    let xI = Math.round(view.invX(e.clientX - r.left) * 10) / 10;
+    let yI = Math.round(view.invY(e.clientY - r.top) * 10) / 10;
+    const xLim = Math.min(6, 12 / (2 * Math.abs(P.a)), view.xLimView || 6); // giữ b trong miền thanh trượt
+    xI = Math.min(Math.max(xI, -xLim), xLim);
+    const cBase = P.a * xI * xI;                              // giữ c trong miền thanh trượt
+    yI = Math.min(Math.max(yI, Math.max(-5.5, -10 - cBase)), Math.min(5.5, 10 - cBase));
+    P.b = Math.round(-2 * P.a * xI * 100) / 100;
+    P.c = Math.round((cBase + yI) * 100) / 100;
+    $("pb").value = P.b; $("pc").value = P.c;
+    $("msg").textContent = "";
+    refresh();
+  });
+  const stopDrag = () => { dragging = false; if (mode === "par") cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  $("btnRec").addEventListener("click", () => {
+    let rec;
+    if (mode === "par") {
+      const v = parInfo().v;
+      rec = { mode: "Parabol", a: P.a, b: P.b, c: P.c, vx: v.x, vy: v.y,
+              main: (P.a > 0 ? "GTNN " : "GTLN ") + num(v.y) };
+    } else {
+      const th = throwInfo();
+      rec = { mode: "Ném bóng", a: +th.a.toFixed(4), b: +th.b.toFixed(3), c: th.c,
+              vx: +th.top.x.toFixed(2), vy: +th.top.y.toFixed(2),
+              main: "Tầm xa " + fmt(th.range) + " m" };
+    }
+    records.push(rec);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + rec.mode + "</td><td>" + num(rec.a, 4) +
+      "</td><td>" + num(rec.b, 3) + "</td><td>" + num(rec.c) + "</td><td>(" + num(rec.vx) + "; " +
+      num(rec.vy) + ")</td><td>" + rec.main + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi số liệu lần " + records.length + " (" + rec.mode + ").";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan", "Che do", "a", "b", "c", "x dinh", "y dinh", "Ket qua chinh"]]
+      .concat(records.map((r, i) => [i + 1, r.mode, r.a, r.b, r.c, r.vx, r.vy, r.main]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-ham-so-bac-hai.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    Object.assign(P, { a: 1, b: -4, c: 3 });
+    Object.assign(T, { v0: 20, alpha: 45, h0: 0, t: 0 });
+    setRunning(false);
+    $("pa").value = 1; $("pb").value = -4; $("pc").value = 3;
+    $("pv0").value = 20; $("pal").value = 45; $("ph0").value = 0;
+    $("speed").value = "1";
+    $("chkAxis").checked = $("chkPts").checked = $("chkVec").checked = true;
+    $("msg").textContent = "";
+    refresh();
+  });
+
+  document.addEventListener("visibilitychange", () => { if (document.hidden && T.running) setRunning(false); });
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>

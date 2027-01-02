@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phương trình mặt phẳng qua ba điểm – Mô phỏng Toán 12</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.mode{background:#e7ecf6;color:var(--ink)}
+button.mode.on{background:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+.readout .wide{grid-column:1/-1}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Phương trình mặt phẳng qua ba điểm</h1>
+  <span class="tag">Toán 12 · Bài 14. Phương trình mặt phẳng · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Mặt phẳng qua ba điểm A, B, C trong không gian Oxyz với vectơ pháp tuyến. Kéo trên hình để xoay góc nhìn."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán</h2>
+      <div class="problem">Mặt phẳng (<span class="var">P</span>) đi qua ba điểm <span class="var">A</span>(1; 0; 0), <span class="var">B</span>(0; 2; 0), <span class="var">C</span>(0; 0; <span class="var">c</span>). Vectơ pháp tuyến <span class="var">n</span> = [<span class="var">AB</span>, <span class="var">AC</span>] (tích có hướng). Kéo điểm thử <span class="var">M</span> bằng các thanh trượt để kiểm tra <span class="var">M</span> có thuộc (<span class="var">P</span>) hay không. <b>Kéo trên hình để xoay góc nhìn.</b></div>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="pc">Cao độ điểm <span class="var">C</span>, <span class="var">c</span></label><output id="pcv"></output>
+        <input type="range" id="pc" min="0.5" max="4" step="0.5" value="2"></div>
+      <div class="ctrl"><label for="mx">Điểm thử <span class="var">M</span>: hoành độ <span class="var">x</span></label><output id="mxv"></output>
+        <input type="range" id="mx" min="-1" max="3" step="0.25" value="0.5"></div>
+      <div class="ctrl"><label for="my">Điểm thử <span class="var">M</span>: tung độ <span class="var">y</span></label><output id="myv"></output>
+        <input type="range" id="my" min="-1" max="3" step="0.25" value="1"></div>
+      <div class="ctrl"><label for="mz">Điểm thử <span class="var">M</span>: cao độ <span class="var">z</span></label><output id="mzv"></output>
+        <input type="range" id="mz" min="-1" max="3" step="0.25" value="0.5"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkN" checked> Hiện vectơ pháp tuyến</label>
+        <label><input type="checkbox" id="chkExt" checked> Hiện phần mặt phẳng mở rộng</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả</h2>
+      <div class="readout">
+        <div class="wide"><small>Phương trình mặt phẳng (P)</small><b id="rEq">–</b></div>
+        <div><small>Vectơ pháp tuyến n = [AB, AC]</small><b id="rN">–</b></div>
+        <div><small>Dạng rút gọn của n</small><b id="rN2">–</b></div>
+        <div class="hot"><small>Thay M vào vế trái</small><b id="rVal">–</b></div>
+        <div class="hot"><small>Kết luận về M</small><b id="rIn">–</b></div>
+        <div><small>Khoảng cách từ M tới (P)</small><b id="rDist">–</b></div>
+        <div><small>Khoảng cách từ O tới (P)</small><b id="rDistO">–</b></div>
+      </div>
+      <p class="note" id="rNote" style="margin-top:8px"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary><p>Sau mô phỏng, học sinh viết được phương trình mặt phẳng qua ba điểm bằng vectơ pháp tuyến là tích có hướng của hai vectơ chỉ phương, kiểm tra một điểm có thuộc mặt phẳng bằng cách thay tọa độ, và tính khoảng cách từ điểm tới mặt phẳng.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary><p>1) Kéo trên hình để xoay, quan sát tam giác ABC và vectơ pháp tuyến vuông góc với mặt phẳng. 2) Đổi c, đọc phương trình thay đổi. 3) Chỉnh M sao cho vế trái bằng 0 (M thuộc mặt phẳng) rồi lệch đi để thấy khoảng cách tăng. 4) Ghi số liệu vài vị trí M và xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary><p>A, B cố định trên Ox, Oy; C trên Oz với c > 0 nên ba điểm không thẳng hàng và mặt phẳng cắt ba trục tọa độ. Phương trình dạng đoạn chắn: x/1 + y/2 + z/c = 1, nhân quy đồng thành 2cx + cy + 2z − 2c = 0. Nét đứt là phần trục âm (đường khuất/quy ước), nét liền là phần thấy.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+<details><summary>1. Khi c = 2, vectơ pháp tuyến rút gọn là gì và phương trình mặt phẳng viết thế nào?</summary><p>Gợi ý: AB = (−1; 2; 0), AC = (−1; 0; 2), tích có hướng (4; 2; 2) rút gọn (2; 1; 1); phương trình 2x + y + z − 2 = 0.</p></details><details><summary>2. Điểm M(0,5; 1; 0,5) có thuộc mặt phẳng khi c = 2 không?</summary><p>Gợi ý: thay vào: 2·0,5 + 1 + 0,5 − 2 = 0,5 ≠ 0 nên M không thuộc; kéo z xuống 0 để M nằm trên mặt phẳng.</p></details><details><summary>3. Tăng c thì mặt phẳng nghiêng thay đổi ra sao, khoảng cách từ O tới mặt phẳng tăng hay giảm?</summary><p>Gợi ý: điểm C leo cao hơn, mặt phẳng dựng đứng dần; ghi số liệu khoảng cách từ O ở c = 1, 2, 4 để so sánh.</p></details><details><summary>4. Vì sao chỉ cần một vectơ pháp tuyến và một điểm là viết được phương trình mặt phẳng?</summary><p>Gợi ý: mọi điểm M thuộc mặt phẳng đều thỏa n·AM = 0, khai triển thành phương trình bậc nhất theo x, y, z.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table><thead><tr><th>Lần</th><th>c</th><th>M (x; y; z)</th><th>Vế trái</th><th>Thuộc (P)?</th><th>Khoảng cách M–(P)</th></tr></thead><tbody id="tbRec"></tbody></table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const trim = x => fmt(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 2);
+  const sgn = x => (x < 0 ? "− " : "+ ") + trim(Math.abs(x));
+  const records = [];
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); update();
+  }
+  function arrow(x1, y1, x2, y2, c, wdt) {
+    const d = Math.hypot(x2 - x1, y2 - y1); if (d < 3) return;
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = ctx.fillStyle = c; ctx.lineWidth = wdt || 2.5;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 10 * Math.cos(a - .42), y2 - 10 * Math.sin(a - .42));
+    ctx.lineTo(x2 - 10 * Math.cos(a + .42), y2 - 10 * Math.sin(a + .42)); ctx.closePath(); ctx.fill();
+  }
+  function label(txt, x, y, c, size, align) {
+    ctx.fillStyle = c || "#1d2433"; ctx.font = "600 " + (size || 14) + "px 'Segoe UI',Arial,sans-serif";
+    ctx.textAlign = align || "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, x, y);
+  }
+  function dot(x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.6; ctx.stroke(); }
+  // phep chieu truc do xoay duoc cho hinh khong gian
+  const view = { az: -0.65, el: 0.42 };
+  function proj(p, cx, cy, s) {
+    const [x, y, z] = p, ca = Math.cos(view.az), sa = Math.sin(view.az), ce = Math.cos(view.el), se = Math.sin(view.el);
+    const X = x * ca - y * sa, Y = x * sa + y * ca;
+    return [cx + X * s, cy - (z * ce - Y * se) * s, Y * ce + z * se];
+  }
+  function seg3(a, b, cx, cy, s, c, wdt, dash) {
+    const A = proj(a, cx, cy, s), B = proj(b, cx, cy, s);
+    ctx.strokeStyle = c; ctx.lineWidth = wdt || 2; ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); ctx.setLineDash([]);
+    return [A, B];
+  }
+  function axes3(cx, cy, s, L) {
+    seg3([-L,0,0],[L,0,0],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[L,0,0],cx,cy,s,"#64748b",1.8);
+    seg3([0,-L,0],[0,L,0],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[0,L,0],cx,cy,s,"#64748b",1.8);
+    seg3([0,0,-L],[0,0,L],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[0,0,L],cx,cy,s,"#64748b",1.8);
+    const px = proj([L+.35,0,0],cx,cy,s), py = proj([0,L+.35,0],cx,cy,s), pz = proj([0,0,L+.35],cx,cy,s);
+    label("x", px[0], px[1], "#475569", 15); label("y", py[0], py[1], "#475569", 15); label("z", pz[0], pz[1], "#475569", 15);
+  }
+  let dragV = null;
+  cv.addEventListener("pointerdown", e => { dragV = { x: e.clientX, y: e.clientY, az: view.az, el: view.el }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (!dragV || !window.__rot3d) return;
+    view.az = dragV.az + (e.clientX - dragV.x) * 0.008;
+    view.el = Math.max(-1.2, Math.min(1.35, dragV.el + (e.clientY - dragV.y) * 0.008)); update(); });
+  cv.addEventListener("pointerup", () => dragV = null);
+  function recRow(cells) {
+    records.push(cells);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td>" + cells.map(c => "<td>" + c + "</td>").join("");
+    $("tbRec").appendChild(tr); $("msg").textContent = "Đã ghi dòng " + records.length + " vào bảng số liệu.";
+  }
+  function csv(name, head) {
+    if (!records.length) { $("msg").textContent = "Chưa có dòng số liệu nào. Bấm “Ghi số liệu” trước đã."; return; }
+    const txt = "﻿" + head.join(";") + "\n" + records.map((r, i) => [i + 1].concat(r).join(";")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv;charset=utf-8" }));
+    a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+
+  window.__rot3d = true;
+  function model() {
+    const c = +$("pc").value, M = [+$("mx").value, +$("my").value, +$("mz").value];
+    const A = [1,0,0], B = [0,2,0], C = [0,0,c];
+    const AB = [-1,2,0], AC = [-1,0,c];
+    const n = [AB[1]*AC[2]-AB[2]*AC[1], AB[2]*AC[0]-AB[0]*AC[2], AB[0]*AC[1]-AB[1]*AC[0]];
+    const d = -(n[0]*A[0] + n[1]*A[1] + n[2]*A[2]);
+    const val = n[0]*M[0] + n[1]*M[1] + n[2]*M[2] + d;
+    const nn = Math.hypot(n[0], n[1], n[2]);
+    const g = [n[0], n[1], n[2]].map(v => v / Math.abs(n[2]) * (n[2] < 0 ? -1 : 1));
+    return { c, M, A, B, C, n, d, val, dist: Math.abs(val) / nn, distO: Math.abs(d) / nn, g };
+  }
+  function eqStr(q) {
+    const t = (v, s) => (Math.abs(v) === 1 ? "" : trim(Math.abs(v))) + s;
+    return t(q.n[0], "x") + " " + (q.n[1] < 0 ? "− " : "+ ") + t(q.n[1], "y") + " " +
+      (q.n[2] < 0 ? "− " : "+ ") + t(q.n[2], "z") + " " + sgn(q.d) + " = 0";
+  }
+  function update() {
+    const q = model();
+    $("pcv").textContent = fmt(q.c, 1);
+    $("mxv").textContent = fmt(q.M[0]); $("myv").textContent = fmt(q.M[1]); $("mzv").textContent = fmt(q.M[2]);
+    $("rEq").textContent = eqStr(q);
+    $("rN").textContent = "(" + q.n.map(v => trim(v)).join("; ") + ")";
+    $("rN2").textContent = "(" + q.g.map(v => trim(v)).join("; ") + ")";
+    $("rVal").textContent = fmt(q.val);
+    const inside = Math.abs(q.val) < 1e-9;
+    $("rIn").textContent = inside ? "M thuộc (P) ✓" : "M không thuộc (P)";
+    $("rDist").textContent = fmt(q.dist, 3); $("rDistO").textContent = fmt(q.distO, 3);
+    $("rNote").textContent = inside ? "Vế trái bằng 0 nên M nằm ngay trên mặt phẳng (P)."
+      : "Vế trái khác 0; khoảng cách từ M tới (P) là |vế trái| chia độ dài vectơ pháp tuyến.";
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    const cx = W / 2, cy = H / 2 + 26, s = Math.min(W, H) / 8.4;
+    axes3(cx, cy, s, 3.4);
+    const P = p => proj(p, cx, cy, s);
+    if ($("chkExt").checked) {
+      // mo rong mat phang: cac diem A + u.AB + v.AC
+      const corner = (u, v) => [q.A[0] + u * -1 + v * -1, q.A[1] + u * 2, q.A[2] + v * q.c];
+      const cs = [corner(-.45,-.45), corner(1.45,-.45), corner(1.45,1.45), corner(-.45,1.45)].map(P);
+      ctx.fillStyle = "rgba(29,78,216,.13)"; ctx.strokeStyle = "rgba(29,78,216,.45)"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); cs.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    const pa = P(q.A), pb = P(q.B), pc2 = P(q.C);
+    ctx.fillStyle = "rgba(5,150,105,.30)"; ctx.beginPath();
+    ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.lineTo(pc2[0], pc2[1]); ctx.closePath(); ctx.fill();
+    seg3(q.A, q.B, cx, cy, s, "#059669", 2.6); seg3(q.B, q.C, cx, cy, s, "#059669", 2.6); seg3(q.C, q.A, cx, cy, s, "#059669", 2.6);
+    // hinh chieu cua M xuong (P) va doan vuong goc net dut
+    const nn2 = q.n[0]**2 + q.n[1]**2 + q.n[2]**2, k = q.val / nn2;
+    const Hpt = [q.M[0] - k * q.n[0], q.M[1] - k * q.n[1], q.M[2] - k * q.n[2]];
+    if (!inside) seg3(q.M, Hpt, cx, cy, s, "#b45309", 2, [5, 4]);
+    const cen = [(q.A[0]+q.B[0]+q.C[0])/3, (q.A[1]+q.B[1]+q.C[1])/3, (q.A[2]+q.B[2]+q.C[2])/3];
+    if ($("chkN").checked) {
+      const nl = Math.hypot(q.n[0], q.n[1], q.n[2]);
+      const tip = [cen[0] + q.n[0]/nl*1.5, cen[1] + q.n[1]/nl*1.5, cen[2] + q.n[2]/nl*1.5];
+      const p0 = P(cen), p1 = P(tip);
+      arrow(p0[0], p0[1], p1[0], p1[1], "#e11d48", 3);
+      label("n", p1[0] + 12, p1[1] - 8, "#e11d48", 17);
+    }
+    dot(pa[0], pa[1], 6, "#059669"); dot(pb[0], pb[1], 6, "#059669"); dot(pc2[0], pc2[1], 6, "#059669");
+    label("A(1; 0; 0)", pa[0] + 8, pa[1] + 16, "#065f46", 13, "left");
+    label("B(0; 2; 0)", pb[0] - 8, pb[1] + 16, "#065f46", 13, "right");
+    label("C(0; 0; " + trim(q.c) + ")", pc2[0] + 8, pc2[1] - 10, "#065f46", 13, "left");
+    const pm = P(q.M); dot(pm[0], pm[1], 7, inside ? "#059669" : "#e11d48");
+    label("M(" + q.M.map(v => fmt(v)).join("; ") + ")", pm[0] + 10, pm[1] - 20, inside ? "#065f46" : "#e11d48", 14, "left");
+    label("Mặt phẳng (P): " + eqStr(q), W / 2, 22, "#1d2433", 15);
+  }
+  ["pc","mx","my","mz"].forEach(id => $(id).addEventListener("input", update));
+  ["chkN","chkExt"].forEach(id => $(id).addEventListener("change", update));
+  $("btnRec").addEventListener("click", () => { const q = model();
+    recRow([fmt(q.c,1), "(" + q.M.map(v => fmt(v)).join("; ") + ")", fmt(q.val),
+      Math.abs(q.val) < 1e-9 ? "Có" : "Không", fmt(q.dist, 3)]); });
+  $("btnCsv").addEventListener("click", () => csv("phuong-trinh-mat-phang.csv", ["Lần","c","M (x; y; z)","Vế trái","Thuộc (P)?","Khoảng cách M–(P)"]));
+  function reset() { $("pc").value = 2; $("mx").value = .5; $("my").value = 1; $("mz").value = .5;
+    $("chkN").checked = true; $("chkExt").checked = true; view.az = 1.11; view.el = 0.42; $("msg").textContent = ""; update(); }
+  $("btnReset").addEventListener("click", reset);
+
+  new ResizeObserver(resize).observe($("stage"));
+  reset(); resize();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xác suất toàn phần và công thức Bayes: xét nghiệm bệnh – Mô phỏng Toán 12</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.mode{background:#e7ecf6;color:var(--ink)}
+button.mode.on{background:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+.readout .wide{grid-column:1/-1}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Xác suất toàn phần và công thức Bayes: xét nghiệm bệnh</h1>
+  <span class="tag">Toán 12 · Bài 19. Công thức xác suất toàn phần và công thức Bayes · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Sơ đồ cây xét nghiệm bệnh và lưới 1000 người minh họa dương tính thật, dương tính giả, âm tính giả, âm tính thật."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán</h2>
+      <div class="problem">Một bệnh có tỉ lệ mắc <span class="var">p</span> trong cộng đồng. Xét nghiệm có <b>độ nhạy</b> (dương tính khi mắc bệnh) và <b>độ đặc hiệu</b> (âm tính khi không mắc bệnh). Nếu kết quả <b>dương tính</b>, xác suất thật sự mắc bệnh là bao nhiêu? Công thức Bayes cho đáp án — thường thấp hơn nhiều người nghĩ.</div>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="pp">Tỉ lệ mắc bệnh <span class="var">p</span> (%)</label><output id="ppv"></output>
+        <input type="range" id="pp" min="0.1" max="20" step="0.1" value="1"></div>
+      <div class="ctrl"><label for="ps">Độ nhạy (%)</label><output id="psv"></output>
+        <input type="range" id="ps" min="80" max="99.9" step="0.1" value="99"></div>
+      <div class="ctrl"><label for="pq">Độ đặc hiệu (%)</label><output id="pqv"></output>
+        <input type="range" id="pq" min="80" max="99.9" step="0.1" value="95"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkGrid" checked> Hiện lưới 1 000 người</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả</h2>
+      <div class="readout">
+        <div><small>P(dương tính) — xác suất toàn phần</small><b id="rPos">–</b></div>
+        <div><small>P(âm tính)</small><b id="rNeg">–</b></div>
+        <div class="hot"><small>P(mắc bệnh | dương tính) — Bayes</small><b id="rBayes">–</b></div>
+        <div class="hot"><small>P(mắc bệnh | âm tính)</small><b id="rBayesN">–</b></div>
+        <div><small>Dương tính thật / 10 000 người</small><b id="rTP">–</b></div>
+        <div><small>Dương tính giả / 10 000 người</small><b id="rFP">–</b></div>
+        <div><small>Âm tính giả / 10 000 người</small><b id="rFN">–</b></div>
+        <div><small>Âm tính thật / 10 000 người</small><b id="rTN">–</b></div>
+      </div>
+      <p class="note" id="rNote" style="margin-top:8px"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary><p>Sau mô phỏng, học sinh áp dụng được công thức xác suất toàn phần để tính xác suất dương tính và công thức Bayes để cập nhật xác suất mắc bệnh sau khi có kết quả xét nghiệm; giải thích được vì sao bệnh hiếm thì dương tính vẫn thường là giả.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary><p>1) Đọc sơ đồ cây: hai nhánh mắc/không mắc rồi dương/âm tính. 2) Kéo tỉ lệ mắc bệnh p từ 0,1 % lên 20 %, quan sát xác suất Bayes tăng. 3) Tăng độ đặc hiệu lên 99,9 % và so sánh tác động với tăng độ nhạy. 4) Ghi số liệu vài kịch bản và xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary><p>Mô hình hai trạng thái (mắc/không mắc) và hai kết quả (dương/âm tính); độ nhạy, độ đặc hiệu không đổi theo nhóm người. Số người trên 10 000 là giá trị kì vọng nên có thể lẻ. Lưới 1 000 chấm làm tròn theo tỉ lệ để minh họa, số liệu chính xác ở bảng kết quả.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+<details><summary>1. Bệnh tỉ lệ 1 %, độ nhạy 99 %, độ đặc hiệu 95 %: dương tính thì xác suất mắc bệnh khoảng bao nhiêu?</summary><p>Gợi ý: P = 0,99·0,01 / (0,99·0,01 + 0,05·0,99) ≈ 16,7 %. Đa số dương tính là giả vì người khỏe quá đông.</p></details><details><summary>2. Tăng độ đặc hiệu từ 95 % lên 99 % hay tăng độ nhạy từ 99 % lên 99,9 % giúp xác suất Bayes tăng nhiều hơn?</summary><p>Gợi ý: thử cả hai: giảm dương tính giả (tăng đặc hiệu) tác động mạnh hơn hẳn khi bệnh hiếm.</p></details><details><summary>3. Nếu tỉ lệ mắc bệnh là 20 % (nhóm nguy cơ cao), cùng xét nghiệm cho xác suất Bayes bao nhiêu?</summary><p>Gợi ý: kéo p lên 20 %: xác suất mắc bệnh khi dương tính vọt lên trên 80 %. Cùng xét nghiệm, bối cảnh khác cho kết luận khác.</p></details><details><summary>4. Âm tính có chắc chắn không mắc bệnh không?</summary><p>Gợi ý: không: P(mắc | âm tính) nhỏ nhưng dương, do âm tính giả; đọc giá trị ở bảng kết quả.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table><thead><tr><th>Lần</th><th>p (%)</th><th>Độ nhạy (%)</th><th>Độ đặc hiệu (%)</th><th>P(dương tính) (%)</th><th>P(mắc | dương) (%)</th></tr></thead><tbody id="tbRec"></tbody></table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const trim = x => fmt(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 2);
+  const sgn = x => (x < 0 ? "− " : "+ ") + trim(Math.abs(x));
+  const records = [];
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); update();
+  }
+  function arrow(x1, y1, x2, y2, c, wdt) {
+    const d = Math.hypot(x2 - x1, y2 - y1); if (d < 3) return;
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = ctx.fillStyle = c; ctx.lineWidth = wdt || 2.5;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 10 * Math.cos(a - .42), y2 - 10 * Math.sin(a - .42));
+    ctx.lineTo(x2 - 10 * Math.cos(a + .42), y2 - 10 * Math.sin(a + .42)); ctx.closePath(); ctx.fill();
+  }
+  function label(txt, x, y, c, size, align) {
+    ctx.fillStyle = c || "#1d2433"; ctx.font = "600 " + (size || 14) + "px 'Segoe UI',Arial,sans-serif";
+    ctx.textAlign = align || "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, x, y);
+  }
+  function dot(x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.6; ctx.stroke(); }
+  // phep chieu truc do xoay duoc cho hinh khong gian
+  const view = { az: -0.65, el: 0.42 };
+  function proj(p, cx, cy, s) {
+    const [x, y, z] = p, ca = Math.cos(view.az), sa = Math.sin(view.az), ce = Math.cos(view.el), se = Math.sin(view.el);
+    const X = x * ca - y * sa, Y = x * sa + y * ca;
+    return [cx + X * s, cy - (z * ce - Y * se) * s, Y * ce + z * se];
+  }
+  function seg3(a, b, cx, cy, s, c, wdt, dash) {
+    const A = proj(a, cx, cy, s), B = proj(b, cx, cy, s);
+    ctx.strokeStyle = c; ctx.lineWidth = wdt || 2; ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); ctx.setLineDash([]);
+    return [A, B];
+  }
+  function axes3(cx, cy, s, L) {
+    seg3([-L,0,0],[L,0,0],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[L,0,0],cx,cy,s,"#64748b",1.8);
+    seg3([0,-L,0],[0,L,0],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[0,L,0],cx,cy,s,"#64748b",1.8);
+    seg3([0,0,-L],[0,0,L],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[0,0,L],cx,cy,s,"#64748b",1.8);
+    const px = proj([L+.35,0,0],cx,cy,s), py = proj([0,L+.35,0],cx,cy,s), pz = proj([0,0,L+.35],cx,cy,s);
+    label("x", px[0], px[1], "#475569", 15); label("y", py[0], py[1], "#475569", 15); label("z", pz[0], pz[1], "#475569", 15);
+  }
+  let dragV = null;
+  cv.addEventListener("pointerdown", e => { dragV = { x: e.clientX, y: e.clientY, az: view.az, el: view.el }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (!dragV || !window.__rot3d) return;
+    view.az = dragV.az + (e.clientX - dragV.x) * 0.008;
+    view.el = Math.max(-1.2, Math.min(1.35, dragV.el + (e.clientY - dragV.y) * 0.008)); update(); });
+  cv.addEventListener("pointerup", () => dragV = null);
+  function recRow(cells) {
+    records.push(cells);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td>" + cells.map(c => "<td>" + c + "</td>").join("");
+    $("tbRec").appendChild(tr); $("msg").textContent = "Đã ghi dòng " + records.length + " vào bảng số liệu.";
+  }
+  function csv(name, head) {
+    if (!records.length) { $("msg").textContent = "Chưa có dòng số liệu nào. Bấm “Ghi số liệu” trước đã."; return; }
+    const txt = "﻿" + head.join(";") + "\n" + records.map((r, i) => [i + 1].concat(r).join(";")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv;charset=utf-8" }));
+    a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+
+  function model() {
+    const p = +$("pp").value / 100, se = +$("ps").value / 100, sp = +$("pq").value / 100;
+    const tp = p * se, fn = p * (1 - se), fp = (1 - p) * (1 - sp), tn = (1 - p) * sp;
+    const pos = tp + fp, neg = fn + tn;
+    return { p, se, sp, tp, fn, fp, tn, pos, neg, bayes: tp / pos, bayesN: fn / neg };
+  }
+  const pct = (x, d) => fmt(x * 100, d === undefined ? 2 : d) + " %";
+  function update() {
+    const q = model();
+    $("ppv").textContent = fmt(q.p * 100, 1) + " %";
+    $("psv").textContent = fmt(q.se * 100, 1) + " %";
+    $("pqv").textContent = fmt(q.sp * 100, 1) + " %";
+    $("rPos").textContent = pct(q.pos); $("rNeg").textContent = pct(q.neg);
+    $("rBayes").textContent = pct(q.bayes, 1); $("rBayesN").textContent = pct(q.bayesN, 3);
+    $("rTP").textContent = fmt(q.tp * 10000, 0); $("rFP").textContent = fmt(q.fp * 10000, 0);
+    $("rFN").textContent = fmt(q.fn * 10000, 0); $("rTN").textContent = fmt(q.tn * 10000, 0);
+    $("rNote").textContent = "Trong 10 000 người: " + fmt(q.tp * 10000, 0) + " dương tính thật nhưng tới " +
+      fmt(q.fp * 10000, 0) + " dương tính giả, nên dương tính mới chỉ cho xác suất mắc bệnh " + pct(q.bayes, 1) + ".";
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    // --- so do cay ben trai ---
+    const narrow = W < 560;
+    const x0 = narrow ? 44 : 70, x1 = narrow ? W * .32 : Math.min(W * .42, 380), x2 = narrow ? W * .5 : Math.min(W * .62, 560);
+    const yTop = 90, yBot = H - 150, yMid = (yTop + yBot) / 2;
+    const yD = yTop + (yBot - yTop) * .22, yH = yTop + (yBot - yTop) * .78;
+    const branch = (xa, ya, xb, yb, c, wdt) => { ctx.strokeStyle = c; ctx.lineWidth = wdt;
+      ctx.beginPath(); ctx.moveTo(xa, ya); ctx.lineTo(xb, yb); ctx.stroke(); };
+    branch(x0, yMid, x1, yD, "#e11d48", 3); branch(x0, yMid, x1, yH, "#059669", 3);
+    const leaf = (ya, frac, c) => ya + (frac - .5) * (yBot - yTop) * .34;
+    branch(x1, yD, x2, leaf(yD, 0, 0), "#e11d48", 2.4); branch(x1, yD, x2, leaf(yD, 1, 0), "#f59e0b", 2.4);
+    branch(x1, yH, x2, leaf(yH, 0, 0), "#b45309", 2.4); branch(x1, yH, x2, leaf(yH, 1, 0), "#059669", 2.4);
+    dot(x0, yMid, 7, "#1d2433"); dot(x1, yD, 7, "#e11d48"); dot(x1, yH, 7, "#059669");
+    label("Cộng đồng", x0, yMid - 24, "#1d2433", 14);
+    label("Mắc bệnh " + pct(q.p, 1), x1, yD - 24, "#e11d48", 14);
+    label("Không mắc " + pct(1 - q.p, 1), x1, yH + 26, "#059669", 14);
+    const leaves = narrow ? [
+      [leaf(yD, 0, 0), "Dương thật " + pct(q.tp, 1), "#e11d48"],
+      [leaf(yD, 1, 0), "Âm giả " + pct(q.fn, 2), "#b45309"],
+      [leaf(yH, 0, 0), "Dương giả " + pct(q.fp, 1), "#b45309"],
+      [leaf(yH, 1, 0), "Âm thật " + pct(q.tn, 1), "#059669"]
+    ] : [
+      [leaf(yD, 0, 0), "Dương tính thật " + pct(q.tp), "#e11d48"],
+      [leaf(yD, 1, 0), "Âm tính giả " + pct(q.fn, 3), "#b45309"],
+      [leaf(yH, 0, 0), "Dương tính giả " + pct(q.fp), "#b45309"],
+      [leaf(yH, 1, 0), "Âm tính thật " + pct(q.tn, 1), "#059669"]
+    ];
+    leaves.forEach(([y, txt, c]) => { dot(x2, y, 6, c); label(txt, x2 + 12, y, c, narrow ? 12 : 13.5, "left"); });
+    label("Độ nhạy " + pct(q.se, 1), (x1 + x2) / 2, leaf(yD, 0, 0) - 16, "#64748b", 12.5);
+    label("Độ đặc hiệu " + pct(q.sp, 1), (x1 + x2) / 2, leaf(yH, 1, 0) + 18, "#64748b", 12.5);
+    label("P(mắc | dương tính) = " + pct(q.bayes, 1), W / 2, 26, "#1d4ed8", 17);
+    // --- luoi 1000 nguoi ben duoi/phai ---
+    if ($("chkGrid").checked) {
+      const cols = 50, rows = 20, gx = W < 560 ? 24 : 70, gy = H - 140, gw = Math.min(W - (W < 560 ? 48 : 140), 640);
+      const cell = gw / cols, gh = Math.min(cell * rows * .62, 84);
+      const counts = [Math.round(q.tp * 1000), Math.round(q.fp * 1000), Math.round(q.fn * 1000)];
+      counts.push(1000 - counts[0] - counts[1] - counts[2]);
+      const colors = ["#e11d48", "#f59e0b", "#7c3aed", "#cbd5e1"];
+      let idx = 0;
+      for (let gI = 0; gI < 4; gI++) for (let k = 0; k < counts[gI]; k++, idx++) {
+        const cxp = gx + (idx % cols) * cell + cell / 2, cyp = gy + Math.floor(idx / cols) * (gh / rows) + gh / rows / 2;
+        ctx.fillStyle = colors[gI]; ctx.beginPath();
+        ctx.arc(cxp, cyp, Math.max(1.6, cell * .3), 0, 2 * Math.PI); ctx.fill();
+      }
+      if (W < 560) { label("1 000 người: đỏ dương thật · cam dương giả", gx + gw / 2, gy + gh + 16, "#475569", 12);
+        label("tím âm giả · xám âm thật", gx + gw / 2, gy + gh + 34, "#475569", 12); }
+      else label("1 000 người: đỏ = dương thật · cam = dương giả · tím = âm giả · xám = âm thật",
+        gx + gw / 2, gy + gh + 18, "#475569", 12.5);
+    }
+  }
+  ["pp","ps","pq"].forEach(id => $(id).addEventListener("input", update));
+  $("chkGrid").addEventListener("change", update);
+  $("btnRec").addEventListener("click", () => { const q = model();
+    recRow([fmt(q.p * 100, 1), fmt(q.se * 100, 1), fmt(q.sp * 100, 1), pct(q.pos), pct(q.bayes, 1)]); });
+  $("btnCsv").addEventListener("click", () => csv("xac-suat-bayes.csv", ["Lần","p (%)","Độ nhạy (%)","Độ đặc hiệu (%)","P(dương tính) (%)","P(mắc | dương) (%)"]));
+  function reset() { $("pp").value = 1; $("ps").value = 99; $("pq").value = 95;
+    $("chkGrid").checked = true; $("msg").textContent = ""; update(); }
+  $("btnReset").addEventListener("click", reset);
+
+  new ResizeObserver(resize).observe($("stage"));
+  reset(); resize();
+})();
+</script>
+</body>
+</html>

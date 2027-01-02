@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cát tuyến tiến về tiếp tuyến: định nghĩa đạo hàm – Mô phỏng Toán 11</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.on{background:var(--accent);color:#fff}button.off{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+tr.best td{background:#fef3c7;font-weight:700}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 .15em}
+.frac .num{border-bottom:1px solid currentColor;padding:0 .3em}.frac .den{padding:0 .3em}
+.bbt{width:100%;border-collapse:collapse;font-size:.95rem}
+.bbt th,.bbt td{border:1px solid #94a3b8;padding:6px 4px;text-align:center}
+.bbt th{background:#eef2ff}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Cát tuyến tiến về tiếp tuyến: định nghĩa đạo hàm</h1><span class="tag">Toán 11 · Bài 31. Định nghĩa và ý nghĩa của đạo hàm · Mô phỏng STEM</span></header>
+<main class="app">
+  <section class="card stage" id="stage"><canvas id="cv" aria-label="Đồ thị hàm số, điểm M và N, cát tuyến MN và tiếp tuyến tại M khi số gia tiến về 0"></canvas></section>
+  <aside class="side">
+    <div class="card"><h2>Bài toán</h2><div class="problem">Xét hàm số <span class="var">f</span> (<span class="var">x</span>) = <span class="var">x</span>³ − 3<span class="var">x</span>, điểm <span class="var">M</span> tại <span class="var">x</span><sub>0</sub> và điểm <span class="var">N</span> tại <span class="var">x</span><sub>0</sub> + Δ<span class="var">x</span>. Hệ số góc của cát tuyến <span class="var">MN</span> là tỉ số Δ<span class="var">y</span> : Δ<span class="var">x</span>. Khi Δ<span class="var">x</span> tiến về 0, cát tuyến tiến về tiếp tuyến tại <span class="var">M</span> và tỉ số đó tiến về đạo hàm <span class="var">f</span> ′(<span class="var">x</span><sub>0</sub>).</div></div>
+    <div class="card"><h2>Điều khiển</h2><div class="ctrl"><label for="x0">Điểm xét <span class="var">x</span><sub>0</sub></label><output id="x0v"></output><input type="range" id="x0" min="-2" max="2" step="0.1" value="1"></div><div class="ctrl"><label for="dx">Số gia <span class="var">Δx</span> = <span class="var">h</span></label><output id="dxv"></output><input type="range" id="dx" min="0.05" max="2" step="0.05" value="1"></div><div class="btns" style="margin-bottom:6px"><button id="btnAnim" class="secondary">▶ Cho Δx tiến về 0</button></div>
+      <div class="checks"><label><input type="checkbox" id="chkTan" checked> Hiện tiếp tuyến tại M</label><label><input type="checkbox" id="chkSec" checked> Hiện cát tuyến MN</label><label><input type="checkbox" id="chkGrid" checked> Hiện lưới toạ độ</label></div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+    <div class="card"><h2>Kết quả</h2><div class="readout"><div class="hot"><small>Tỉ số Δy : Δx (hệ số góc cát tuyến)</small><b id="rSec">–</b></div><div class="hot"><small>Đạo hàm f ′(x<sub>0</sub>) (hệ số góc tiếp tuyến)</small><b id="rDer">–</b></div><div><small>f (x<sub>0</sub>)</small><b id="rF0">–</b></div><div><small>f (x<sub>0</sub> + Δx)</small><b id="rF1">–</b></div><div><small>Δy = f (x<sub>0</sub> + Δx) − f (x<sub>0</sub>)</small><b id="rDy">–</b></div><div><small>Chênh lệch |Δy : Δx − f ′(x<sub>0</sub>)|</small><b id="rDiff">–</b></div></div>
+      <p class="note" id="rNote" style="margin-top:8px"></p></div>
+    <div class="card"><h2>Định nghĩa đạo hàm</h2><p class="note">f ′(x<sub>0</sub>) = lim<sub>Δx → 0</sub> <span class="frac"><span class="num">f (x<sub>0</sub> + Δx) − f (x<sub>0</sub>)</span><span class="den">Δx</span></span>. Với f (x) = x³ − 3x thì f ′(x) = 3x² − 3. Nếu f là quãng đường theo thời gian thì tỉ số Δy : Δx là vận tốc trung bình, còn f ′ là vận tốc tức thời.</p></div>
+  </aside>
+</main>
+<section class="below">
+  
+  <div class="card"><h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary><p>Sau mô phỏng, học sinh phát biểu được định nghĩa đạo hàm tại một điểm bằng giới hạn của tỉ số Δy : Δx, nêu được ý nghĩa hình học (hệ số góc tiếp tuyến) và ý nghĩa cơ học (vận tốc tức thời).</p></details>
+    <details><summary>Hướng dẫn thao tác</summary><p>1) Giữ x<sub>0</sub> = 1, kéo Δx nhỏ dần hoặc bấm “Cho Δx tiến về 0”, quan sát cát tuyến quay về tiếp tuyến và hai số đo hệ số góc. 2) Kéo điểm M dọc đồ thị tới x<sub>0</sub> = −1, 0, 1 và dự đoán dấu của f ′(x<sub>0</sub>). 3) Ghi số liệu với Δx = 1; 0,5; 0,1; 0,05 rồi xuất CSV để thấy sự hội tụ.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary><p>Đồ thị vẽ trên đoạn x từ −2,7 đến 2,7; tiếp tuyến và cát tuyến được kéo dài ra hai phía để dễ nhìn hệ số góc. Δx trong mô phỏng luôn dương và nhỏ nhất 0,05; giới hạn Δx → 0 được hiểu là tiến gần tùy ý chứ không bằng 0 (không chia cho 0).</p></details>
+  </div>
+  <div class="card"><h2>Câu hỏi dự đoán · khám phá</h2><details><summary>1. Tại x<sub>0</sub> = 1, đạo hàm bằng bao nhiêu? Tiếp tuyến tại M có gì đặc biệt?</summary><p>Gợi ý: f ′(1) = 3·1² − 3 = 0 nên tiếp tuyến nằm ngang; M là điểm cực tiểu của đồ thị. Kiểm tra bằng cách cho Δx tiến về 0.</p></details><details><summary>2. Tỉ số Δy : Δx với Δx = 1 tại x<sub>0</sub> = 1 bằng bao nhiêu? Vì sao chưa bằng đạo hàm?</summary><p>Gợi ý: f(1) = −2, f(2) = 2 nên tỉ số bằng 4. Đó là hệ số góc cát tuyến trên một khoảng dài, chưa phải giới hạn khi khoảng thu hẹp về một điểm.</p></details><details><summary>3. Nếu f là quãng đường s(t) của một vật, tỉ số Δy : Δx và f ′(x<sub>0</sub>) có ý nghĩa gì?</summary><p>Gợi ý: Tỉ số là vận tốc trung bình trên khoảng thời gian Δx; giới hạn của nó là vận tốc tức thời tại thời điểm x<sub>0</sub>.</p></details><details><summary>4. Đạo hàm âm tại những x<sub>0</sub> nào trên hình? Điều đó nói gì về đồ thị?</summary><p>Gợi ý: f ′(x) = 3x² − 3 < 0 khi −1 < x < 1; trên khoảng này đồ thị đi xuống, tiếp tuyến dốc xuống. Kéo M vào khoảng đó để kiểm tra.</p></details></div>
+  <div class="card" style="grid-column:1/-1"><h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto"><table><thead><tr><th>Lần</th><th>x<sub>0</sub></th><th>Δx</th><th>f (x<sub>0</sub>)</th><th>f (x<sub>0</sub>+Δx)</th><th>Δy</th><th>Δy : Δx</th><th>f ′(x<sub>0</sub>)</th></tr></thead><tbody id="tbRec"></tbody></table></div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace(".",","):"–";
+const DEG=Math.PI/180;
+const cv=$("cv"),ctx=cv.getContext("2d");let W=0,H=0;
+function resize(){const dpr=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);render();}
+function line(x1,y1,x2,y2,c,w,dash){ctx.strokeStyle=c;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function poly(pts,fill,stroke,w,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+  ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);}}
+function dot(x,y,c,r){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r||5,0,2*Math.PI);ctx.fill();
+  ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke();}
+function txt(s,x,y,c,size,align,italic){ctx.fillStyle=c||"#1d2433";ctx.font=(italic?"italic ":"600 ")+(size||14)+"px 'Segoe UI',Arial,sans-serif";
+  ctx.textAlign=align||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y);}
+function arrow(x1,y1,x2,y2,c,w){line(x1,y1,x2,y2,c,w||2.5);const a=Math.atan2(y2-y1,x2-x1);
+  ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-10*Math.cos(a-.42),y2-10*Math.sin(a-.42));
+  ctx.lineTo(x2-10*Math.cos(a+.42),y2-10*Math.sin(a+.42));ctx.closePath();ctx.fill();}
+let recN=0;const recRows=[];
+
+const SLIDERS=["x0","dx"],CHKS=["chkTan","chkSec","chkGrid"];
+const DEF={x0:1,dx:1};
+const CSVHEAD=["Lan","x0","Delta x","f(x0)","f(x0+Delta x)","Delta y","Delta y/Delta x","f'(x0)"];
+const CSVNAME="dinh-nghia-dao-ham.csv";
+const f=x=>x*x*x-3*x, fp=x=>3*x*x-3;
+let M={},animId=null;
+function stopAnim(){if(animId)cancelAnimationFrame(animId);animId=null;$("btnAnim").textContent="▶ Cho Δx tiến về 0";}
+function resetExtra(){stopAnim();}
+$("btnAnim").addEventListener("click",()=>{
+  if(animId){stopAnim();return;}
+  $("btnAnim").textContent="⏸ Dừng";
+  const step=()=>{
+    let v=+$("dx").value;
+    v=Math.max(0.05,v*0.965);
+    $("dx").value=v;update();
+    if(v>0.051)animId=requestAnimationFrame(step);else stopAnim();
+  };
+  animId=requestAnimationFrame(step);
+});
+function model(){
+  const x0=+$("x0").value,dx=+$("dx").value;
+  const f0=f(x0),f1=f(x0+dx),dy=f1-f0,sec=dy/dx,der=fp(x0);
+  M={x0,dx,f0,f1,dy,sec,der};
+  $("x0v").textContent=fmt(x0,1);$("dxv").textContent=fmt(dx,2);
+  $("rSec").textContent=fmt(sec,3);$("rDer").textContent=fmt(der,3);
+  $("rF0").textContent=fmt(f0,3);$("rF1").textContent=fmt(f1,3);
+  $("rDy").textContent=fmt(dy,3);$("rDiff").textContent=fmt(Math.abs(sec-der),3);
+  $("rNote").textContent="Khi Δx càng nhỏ, điểm N càng tiến về M, cát tuyến MN quay dần về tiếp tuyến tại M và tỉ số Δy : Δx tiến về f ′(x0) = "+fmt(der,2)+".";
+}
+const XR=[-2.7,2.7],YR=[-4.6,4.6];
+let SX=null;
+function render(){
+  model();if(!W||!H)return;
+  ctx.clearRect(0,0,W,H);
+  const padL=46,padR=18,padT=26,padB=40;
+  const sx=x=>padL+(x-XR[0])/(XR[1]-XR[0])*(W-padL-padR);
+  const sy=y=>H-padB-(y-YR[0])/(YR[1]-YR[0])*(H-padT-padB);
+  SX=sx;
+  if($("chkGrid").checked){
+    for(let i=-2;i<=2;i++){line(sx(i),padT,sx(i),H-padB,"#e2e8f0",1);txt(fmt(i,0),sx(i),H-padB+16,"#64748b",12);}
+    for(let j=-4;j<=4;j+=2){line(padL,sy(j),W-padR,sy(j),"#e2e8f0",1);txt(fmt(j,0),padL-16,sy(j),"#64748b",12);}
+  }
+  arrow(padL,sy(0),W-padR+4,sy(0),"#475569",1.8);txt("x",W-padR-2,sy(0)-14,"#475569",15,"center",true);
+  arrow(sx(0),H-padB,sx(0),padT-6,"#475569",1.8);txt("y",sx(0)+14,padT-2,"#475569",15,"center",true);
+  // đồ thị f
+  ctx.strokeStyle="#1d4ed8";ctx.lineWidth=3;ctx.beginPath();
+  for(let i=0;i<=240;i++){const x=XR[0]+(XR[1]-XR[0])*i/240,y=f(x);
+    const px=sx(x),py=sy(Math.max(YR[0]-1,Math.min(YR[1]+1,y)));
+    i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+  ctx.stroke();
+  txt("y = x³ − 3x",sx(-2.35),sy(3.9),"#1d4ed8",15,"left",true);
+  const {x0,dx,f0,f1,sec,der}=M;
+  const pM=[sx(x0),sy(f0)],pN=[sx(x0+dx),sy(f1)];
+  // đường dóng
+  line(pM[0],sy(0),pM[0],pM[1],"#94a3b8",1.4,[5,4]);
+  line(pN[0],sy(0),pN[0],pN[1],"#94a3b8",1.4,[5,4]);
+  txt("x₀",pM[0],sy(0)+16,"#1d2433",13,"center",true);
+  txt("x₀+Δx",pN[0],sy(0)+16,"#1d2433",13,"center",true);
+  const ext=(slope,c,w,dash)=>{
+    const xa=XR[0]+.1,xb=XR[1]-.1;
+    line(sx(xa),sy(f0+slope*(xa-x0)),sx(xb),sy(f0+slope*(xb-x0)),c,w,dash);};
+  if($("chkSec").checked)ext(sec,"#e11d48",2.4);
+  if($("chkTan").checked)ext(der,"#059669",2.6,[8,5]);
+  if($("chkSec").checked)txt("cát tuyến MN",sx(Math.min(2.55,x0+dx+.55)),sy(f1)-18,"#e11d48",13.5);
+  if($("chkTan").checked)txt("tiếp tuyến tại M",sx(Math.max(-2.5,x0-1.15)),sy(f0+der*(-1.15))-16,"#059669",13.5);
+  dot(...pM,"#1d4ed8",6.5);txt("M",pM[0]-16,pM[1]-10,"#1d4ed8",16,"center",true);
+  dot(...pN,"#e11d48",6);txt("N",pN[0]+15,pN[1]-10,"#e11d48",16,"center",true);
+  txt("Kéo điểm M dọc đồ thị để đổi x₀",W/2,H-12,"#64748b",12.5);
+}
+function update(){render();}
+function recordRow(){return [fmt(M.x0,1),fmt(M.dx,2),fmt(M.f0,3),fmt(M.f1,3),fmt(M.dy,3),fmt(M.sec,3),fmt(M.der,3)];}
+let dragging=false;
+cv.addEventListener("pointerdown",e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  const padL=46,padR=18,padT=26,padB=40;
+  const sx=x=>padL+(x-XR[0])/(XR[1]-XR[0])*(W-padL-padR);
+  const sy=y=>H-padB-(y-YR[0])/(YR[1]-YR[0])*(H-padT-padB);
+  if(Math.hypot(mx-sx(M.x0),my-sy(M.f0))<46){dragging=true;cv.setPointerCapture(e.pointerId);}
+});
+cv.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left;
+  const padL=46,padR=18;
+  let x=XR[0]+(mx-padL)/(W-padL-padR)*(XR[1]-XR[0]);
+  x=Math.max(-2,Math.min(2,Math.round(x*10)/10));
+  $("x0").value=x;update();
+});
+cv.addEventListener("pointerup",()=>dragging=false);
+cv.addEventListener("pointercancel",()=>dragging=false);
+
+SLIDERS.forEach(id=>$(id).addEventListener("input",update));
+CHKS.forEach(id=>$(id).addEventListener("change",update));
+$("btnRec").addEventListener("click",()=>{
+  const r=recordRow();recRows.push(r);recN++;
+  const tr=document.createElement("tr");
+  tr.innerHTML="<td>"+recN+"</td>"+r.map(v=>"<td>"+v+"</td>").join("");
+  $("tbRec").appendChild(tr);
+  $("msg").textContent="Đã ghi số liệu lần "+recN+".";
+});
+$("btnCsv").addEventListener("click",()=>{
+  if(!recRows.length){$("msg").textContent="Chưa có số liệu — bấm “Ghi số liệu” trước.";return;}
+  const csv=[CSVHEAD.join(";")].concat(recRows.map((r,i)=>[i+1].concat(r).join(";"))).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+  a.download=CSVNAME;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  $("msg").textContent="Đã xuất bảng số liệu CSV.";
+});
+$("btnReset").addEventListener("click",()=>{
+  Object.keys(DEF).forEach(id=>{$(id).value=DEF[id];});
+  if(typeof resetExtra==="function")resetExtra();
+  recRows.length=0;recN=0;$("tbRec").innerHTML="";$("msg").textContent="";
+  update();
+});
+new ResizeObserver(resize).observe($("stage"));
+update();resize();
+})();
+</script>
+</body>
+</html>

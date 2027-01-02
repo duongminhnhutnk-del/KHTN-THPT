@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hệ thức lượng trong tam giác – Mô phỏng Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.modes button{background:#e7ecf6;color:var(--ink);padding:10px 8px}
+.modes button.active{background:var(--accent);color:#fff}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.presets button{padding:6px 10px;font-size:.85rem;background:#eef2ff;color:var(--accent);border:1px solid #c7d2fe}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+.verify{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px;font-size:.9rem;margin-top:10px}
+.verify p{margin:4px 0}
+.verify .ok{color:var(--ok);font-weight:700}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 2px;line-height:1.15}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 4px}
+.frac>span:last-child{padding:0 4px}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+[hidden]{display:none!important}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hệ thức lượng trong tam giác</h1>
+  <span class="tag">Toán 10 · Bài 6. Hệ thức lượng trong tam giác · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Khu vực mô phỏng hệ thức lượng trong tam giác. Ở chế độ tam giác, kéo ba đỉnh A, B, C. Ở chế độ cột cờ, hình minh họa đo chiều cao đồng bộ với thanh trượt."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Chế độ</h2>
+      <div class="modes">
+        <button id="modeTri" class="active">△ Tam giác ABC</button>
+        <button id="modeFlag">⚑ Đo cột cờ</button>
+      </div>
+      <div id="boxTri">
+        <p class="note" style="margin-top:8px">Kéo trực tiếp ba đỉnh <b>A</b>, <b>B</b>, <b>C</b> trên hình (lưới ô vuông cạnh 1 đơn vị độ dài). Quy ước: <span class="var">a</span> = BC, <span class="var">b</span> = CA, <span class="var">c</span> = AB.</p>
+        <div class="presets">
+          <button data-preset="345">Tam giác 3–4–5</button>
+          <button data-preset="deu">Tam giác đều</button>
+          <button data-preset="vuongcan">Vuông cân</button>
+          <button data-preset="tu">Tam giác tù</button>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="chkCircle" checked> <span>Hiện đường tròn ngoại tiếp (tâm O, bán kính <span class="var">R</span>)</span></label>
+          <label><input type="checkbox" id="chkAngle" checked> <span>Hiện cung góc và số đo góc</span></label>
+        </div>
+      </div>
+      <div id="boxFlag" hidden>
+        <div class="problem" style="margin:8px 0">Đứng cách chân cột cờ một khoảng <span class="var">d</span>, mắt cao 1,6 m, ngắm đỉnh cột với góc nâng <span class="var">α</span>. Chiều cao cột cờ là <span class="var">h</span> = <span class="var">d</span>·tan <span class="var">α</span> + 1,6 (m).</div>
+        <div class="ctrl"><label for="pd">Khoảng cách tới chân cột, <span class="var">d</span></label><output id="pdv"></output>
+          <input type="range" id="pd" min="5" max="50" step="0.5" value="20"></div>
+        <div class="ctrl"><label for="pa">Góc nâng, <span class="var">α</span></label><output id="pav"></output>
+          <input type="range" id="pa" min="10" max="60" step="1" value="35"></div>
+        <div class="ctrl"><label for="pe">Chiều cao tầm mắt</label><output id="pev"></output>
+          <input type="range" id="pe" min="1.2" max="1.8" step="0.05" value="1.6"></div>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card" id="cardTri">
+      <h2>Số đo tam giác</h2>
+      <div class="readout">
+        <div><small>Cạnh <span class="var">a</span> = BC</small><b id="rA">–</b></div>
+        <div><small>Cạnh <span class="var">b</span> = CA</small><b id="rB">–</b></div>
+        <div><small>Cạnh <span class="var">c</span> = AB</small><b id="rC">–</b></div>
+        <div><small>Chu vi <span class="var">p</span><sub>cv</sub> = <span class="var">a</span> + <span class="var">b</span> + <span class="var">c</span></small><b id="rPer">–</b></div>
+        <div><small>Góc Â</small><b id="rAngA">–</b></div>
+        <div><small>Góc B̂</small><b id="rAngB">–</b></div>
+        <div><small>Góc Ĉ</small><b id="rAngC">–</b></div>
+        <div class="hot"><small>Bán kính ngoại tiếp <span class="var">R</span></small><b id="rR">–</b></div>
+        <div><small>Diện tích Heron, <span class="var">S</span> = √(<span class="var">p</span>(<span class="var">p</span>−<span class="var">a</span>)(<span class="var">p</span>−<span class="var">b</span>)(<span class="var">p</span>−<span class="var">c</span>))</small><b id="rSHeron">–</b></div>
+        <div><small>Diện tích <span class="var">S</span> = ½<span class="var">bc</span>·sin Â</small><b id="rSSin">–</b></div>
+      </div>
+      <div class="verify">
+        <p><b>Kiểm chứng định lí côsin:</b> <span class="var">a</span>² = <span class="var">b</span>² + <span class="var">c</span>² − 2<span class="var">bc</span>·cos Â<br><span id="vCos">–</span></p>
+        <p><b>Kiểm chứng định lí sin:</b>
+          <span class="frac"><span class="var">a</span><span>sin Â</span></span> =
+          <span class="frac"><span class="var">b</span><span>sin B̂</span></span> =
+          <span class="frac"><span class="var">c</span><span>sin Ĉ</span></span> = 2<span class="var">R</span><br><span id="vSin">–</span></p>
+      </div>
+      <p class="note" id="warnTri" style="margin-top:8px;color:var(--accent2)"></p>
+    </div>
+
+    <div class="card" id="cardFlag" hidden>
+      <h2>Kết quả đo cột cờ</h2>
+      <div class="readout">
+        <div><small>Khoảng cách <span class="var">d</span></small><b id="fD">–</b></div>
+        <div><small>Góc nâng <span class="var">α</span></small><b id="fAlpha">–</b></div>
+        <div><small>tan <span class="var">α</span></small><b id="fTan">–</b></div>
+        <div><small>Phần trên tầm mắt, <span class="var">d</span>·tan <span class="var">α</span></small><b id="fAbove">–</b></div>
+        <div><small>Chiều cao tầm mắt</small><b id="fEye">–</b></div>
+        <div class="hot"><small>Chiều cao cột cờ <span class="var">h</span></small><b id="fH">–</b></div>
+      </div>
+      <div class="verify"><p id="vFlag">–</p></div>
+      <p class="note" style="margin-top:8px">Tam giác vuông tạo bởi tia ngắm, đường ngang qua mắt và cột cờ có cạnh kề <span class="var">d</span>, góc <span class="var">α</span> nên cạnh đối bằng <span class="var">d</span>·tan <span class="var">α</span>; cộng thêm chiều cao tầm mắt được chiều cao cột cờ.</p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh phát biểu và kiểm chứng được định lí côsin, định lí sin cùng hệ thức với bán kính đường tròn ngoại tiếp; tính được diện tích tam giác bằng công thức Heron và công thức ½<span class="var">bc</span>·sin Â; vận dụng tỉ số lượng giác để đo chiều cao vật không tới được trực tiếp.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Kéo từng đỉnh A, B, C và quan sát cạnh, góc, <span class="var">R</span>, diện tích thay đổi đồng bộ. 2) Bật đường tròn ngoại tiếp, kéo đỉnh A quanh đường tròn. 3) Dùng các nút mẫu để xét tam giác 3–4–5, đều, vuông cân, tù. 4) Chuyển sang “Đo cột cờ”, kéo thanh trượt <span class="var">d</span> và <span class="var">α</span>. 5) Ghi số liệu vài lần rồi xuất CSV để so sánh.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Tam giác xét trong mặt phẳng, độ dài tính theo đơn vị lưới; ba đỉnh không được thẳng hàng (khi gần thẳng hàng, <span class="var">R</span> rất lớn và mô phỏng cảnh báo). Bài toán cột cờ giả thiết mặt đất phẳng, cột thẳng đứng, khoảng cách đo tới chân cột và tia ngắm là đoạn thẳng; chưa kể sai số đo góc, độ dốc mặt đất hay chiều cao bệ cột.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Kéo A để góc Â tù: cos Â mang dấu gì, <span class="var">a</span>² lớn hay nhỏ hơn <span class="var">b</span>² + <span class="var">c</span>²?</summary>
+      <p>Gợi ý: bấm mẫu “Tam giác tù” rồi đọc dòng kiểm chứng định lí côsin. Khi Â &gt; 90° thì cos Â &lt; 0 nên số hạng −2<span class="var">bc</span>·cos Â trở thành cộng.</p></details>
+    <details><summary>2. Giữ B, C cố định, kéo A trên đường tròn ngoại tiếp: tỉ số <span class="var">a</span> : sin Â có đổi không?</summary>
+      <p>Gợi ý: bật đường tròn ngoại tiếp và kéo A dọc theo đường tròn. Cạnh <span class="var">a</span> không đổi, góc Â chắn cung BC không đổi, và tỉ số luôn bằng 2<span class="var">R</span>.</p></details>
+    <details><summary>3. Với tam giác vuông, <span class="var">R</span> liên hệ thế nào với cạnh huyền?</summary>
+      <p>Gợi ý: mẫu 3–4–5 vuông tại B, cạnh huyền <span class="var">b</span> = 5 và <span class="var">R</span> = 2,5. Tâm O là trung điểm cạnh huyền nên <span class="var">R</span> bằng nửa cạnh huyền.</p></details>
+    <details><summary>4. Cột cờ: giữ <span class="var">α</span>, tăng gấp đôi <span class="var">d</span> thì chiều cao <span class="var">h</span> có gấp đôi không?</summary>
+      <p>Gợi ý: ghi số liệu với <span class="var">d</span> = 10 m rồi <span class="var">d</span> = 20 m, cùng <span class="var">α</span> = 35°. Chỉ phần <span class="var">d</span>·tan <span class="var">α</span> gấp đôi, phần chiều cao tầm mắt 1,6 m không đổi.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>Chế độ</th><th>Dữ kiện</th><th>Kết quả chính</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại (cả hai chế độ), “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const DEG = Math.PI / 180;
+
+  // ---------- MÔ HÌNH ----------
+  let mode = "tri";
+  const tri = { A: { x: 1, y: 4 }, B: { x: 1, y: 1 }, C: { x: 5, y: 1 } };
+  const flag = { d: 20, alpha: 35, eye: 1.6 };
+  const records = [];
+
+  const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+  function computeTri() {
+    const a = dist(tri.B, tri.C), b = dist(tri.C, tri.A), c = dist(tri.A, tri.B);
+    const cosA = Math.min(1, Math.max(-1, (b*b + c*c - a*a) / (2*b*c)));
+    const cosB = Math.min(1, Math.max(-1, (a*a + c*c - b*b) / (2*a*c)));
+    const cosC = Math.min(1, Math.max(-1, (a*a + b*b - c*c) / (2*a*b)));
+    const A = Math.acos(cosA), B = Math.acos(cosB), C = Math.acos(cosC);
+    const per = a + b + c, p = per / 2;
+    const S = Math.sqrt(Math.max(0, p * (p - a) * (p - b) * (p - c)));
+    const Ssin = 0.5 * b * c * Math.sin(A);
+    const R = S > 1e-9 ? a * b * c / (4 * S) : NaN;
+    // tâm đường tròn ngoại tiếp
+    const d2 = 2 * (tri.A.x * (tri.B.y - tri.C.y) + tri.B.x * (tri.C.y - tri.A.y) + tri.C.x * (tri.A.y - tri.B.y));
+    let O = null;
+    if (Math.abs(d2) > 1e-9) {
+      const a2 = tri.A.x**2 + tri.A.y**2, b2 = tri.B.x**2 + tri.B.y**2, c2 = tri.C.x**2 + tri.C.y**2;
+      O = { x: (a2 * (tri.B.y - tri.C.y) + b2 * (tri.C.y - tri.A.y) + c2 * (tri.A.y - tri.B.y)) / d2,
+            y: (a2 * (tri.C.x - tri.B.x) + b2 * (tri.A.x - tri.C.x) + c2 * (tri.B.x - tri.A.x)) / d2 };
+    }
+    return { a, b, c, A, B, C, per, p, S, Ssin, R, O,
+             cosRhs: b*b + c*c - 2*b*c*Math.cos(A),
+             rA: a / Math.sin(A), rB: b / Math.sin(B), rC: c / Math.sin(C) };
+  }
+  function computeFlag() {
+    const tan = Math.tan(flag.alpha * DEG);
+    const above = flag.d * tan;
+    return { tan, above, h: above + flag.eye };
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+  const FONT = "'Segoe UI', Roboto, Arial, sans-serif";
+  function label(text, x, y, color, align, size, weight) {
+    ctx.fillStyle = color; ctx.font = (weight || 600) + " " + (size || 13) + "px " + FONT;
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+  }
+  function dot(x, y, r, fill) {
+    ctx.fillStyle = fill; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+  }
+
+  function renderTri() {
+    const m = computeTri();
+    const scale = Math.min(W / 8.0, H / 7.4);
+    const cx = 3.1, cy = 2.6;
+    view = { scale, X: x => W / 2 + (x - cx) * scale, Y: y => H / 2 - (y - cy) * scale,
+             invX: px => cx + (px - W / 2) / scale, invY: py => cy - (py - H / 2) / scale };
+    // lưới
+    for (let gx = -1; gx <= 7; gx++) {
+      ctx.strokeStyle = gx === 0 ? "#cbd5e1" : "#e8edf6"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(view.X(gx), view.Y(-0.6)); ctx.lineTo(view.X(gx), view.Y(6)); ctx.stroke();
+      if (gx >= 0) label(String(gx), view.X(gx), view.Y(-0.6) + 12, "#94a3b8", "center", 11, 400);
+    }
+    for (let gy = 0; gy <= 6; gy++) {
+      ctx.strokeStyle = gy === 0 ? "#cbd5e1" : "#e8edf6"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(view.X(-0.6), view.Y(gy)); ctx.lineTo(view.X(7), view.Y(gy)); ctx.stroke();
+      if (gy <= 5) label(String(gy), view.X(-0.6) - 8, view.Y(gy), "#94a3b8", "right", 11, 400);
+    }
+    label("Lưới ô vuông cạnh 1 đơn vị · kéo đỉnh A, B, C", 14, 18, "#64748b", "left", 12, 600);
+
+    const P = { A: [view.X(tri.A.x), view.Y(tri.A.y)], B: [view.X(tri.B.x), view.Y(tri.B.y)], C: [view.X(tri.C.x), view.Y(tri.C.y)] };
+    // đường tròn ngoại tiếp
+    if ($("chkCircle").checked && m.O && Number.isFinite(m.R) && m.R * scale < 4000) {
+      ctx.strokeStyle = "rgba(180,83,9,.65)"; ctx.lineWidth = 1.8; ctx.setLineDash([6, 5]);
+      ctx.beginPath(); ctx.arc(view.X(m.O.x), view.Y(m.O.y), m.R * scale, 0, 2 * Math.PI); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = "rgba(180,83,9,.5)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(view.X(m.O.x), view.Y(m.O.y)); ctx.lineTo(P.A[0], P.A[1]); ctx.stroke();
+      dot(view.X(m.O.x), view.Y(m.O.y), 4, "#b45309");
+      label("O", view.X(m.O.x) - 16, view.Y(m.O.y) + 14, "#92400e", "center", 14, 700);
+      const mx = view.X(m.O.x) + (P.A[0] - view.X(m.O.x)) * 0.38;
+      const my = view.Y(m.O.y) + (P.A[1] - view.Y(m.O.y)) * 0.38;
+      label("R = " + fmt(m.R), mx - 30, my + 4, "#92400e", "center", 12, 700);
+    }
+    // tam giác
+    ctx.beginPath();
+    ctx.moveTo(P.A[0], P.A[1]); ctx.lineTo(P.B[0], P.B[1]); ctx.lineTo(P.C[0], P.C[1]); ctx.closePath();
+    ctx.fillStyle = "rgba(37,99,235,.13)"; ctx.fill();
+    const sides = [["B", "C", "a", m.a, "#e11d48"], ["C", "A", "b", m.b, "#0f766e"], ["A", "B", "c", m.c, "#7c3aed"]];
+    const gx = (P.A[0] + P.B[0] + P.C[0]) / 3, gy = (P.A[1] + P.B[1] + P.C[1]) / 3;
+    for (const [u, v, name, len, color] of sides) {
+      ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(P[u][0], P[u][1]); ctx.lineTo(P[v][0], P[v][1]); ctx.stroke();
+      const mx = (P[u][0] + P[v][0]) / 2, my = (P[u][1] + P[v][1]) / 2;
+      let nx = mx - gx, ny = my - gy; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+      label(name + " = " + fmt(len), mx + nx * 30, my + ny * 30, color, "center", 14, 700);
+    }
+    // cung góc + số đo
+    if ($("chkAngle").checked) {
+      const angs = [["A", "B", "C", m.A], ["B", "A", "C", m.B], ["C", "A", "B", m.C]];
+      for (const [v, u, w, ang] of angs) {
+        const a1 = Math.atan2(P[u][1] - P[v][1], P[u][0] - P[v][0]);
+        const a2 = Math.atan2(P[w][1] - P[v][1], P[w][0] - P[v][0]);
+        let diff = a2 - a1;
+        while (diff > Math.PI) diff -= 2 * Math.PI;
+        while (diff < -Math.PI) diff += 2 * Math.PI;
+        ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(P[v][0], P[v][1], 30, a1, a1 + diff, diff < 0); ctx.stroke();
+        const mid = a1 + diff / 2;
+        label(fmt(ang / DEG, 1) + "°", P[v][0] + 52 * Math.cos(mid), P[v][1] + 52 * Math.sin(mid), "#1d4ed8", "center", 13, 700);
+      }
+    }
+    // đỉnh
+    for (const k of ["A", "B", "C"]) {
+      let nx = P[k][0] - gx, ny = P[k][1] - gy; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+      dot(P[k][0], P[k][1], 9, "#1d4ed8");
+      label(k, P[k][0] + nx * 24, P[k][1] + ny * 24, "#1e3a8a", "center", 19, 800);
+    }
+    if (m.S < 0.05) label("Ba đỉnh gần thẳng hàng: tam giác suy biến, R rất lớn!", W / 2, H - 20, "#e11d48", "center", 14, 700);
+  }
+
+  function star(x, y, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const ang = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r * 0.45 : r;
+      const px = x + rad * Math.cos(ang), py = y + rad * Math.sin(ang);
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.closePath(); ctx.fill();
+  }
+  function renderFlag() {
+    const m = computeFlag();
+    view = null;
+    // trời + mặt đất
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, "#e0f2fe"); grad.addColorStop(0.75, "#fbfcff"); grad.addColorStop(1, "#fefce8");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    const groundY = H - 74;
+    const scale = Math.min((W - 250) / flag.d, (groundY - 56) / m.h);
+    const personX = (W - flag.d * scale) / 2;
+    const poleX = personX + flag.d * scale;
+    const eyeY = groundY - flag.eye * scale;
+    const topY = groundY - m.h * scale;
+    // mây, mặt trời
+    ctx.fillStyle = "rgba(255,255,255,.9)";
+    for (const [mx, my, mr] of [[W * 0.18, 52, 26], [W * 0.24, 44, 34], [W * 0.72, 40, 24], [W * 0.78, 48, 30]]) {
+      ctx.beginPath(); ctx.arc(mx, my, mr, 0, 2 * Math.PI); ctx.fill();
+    }
+    ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(W - 54, 50, 24, 0, 2 * Math.PI); ctx.fill();
+    // mặt đất
+    ctx.fillStyle = "#bbf7d0"; ctx.fillRect(0, groundY, W, H - groundY);
+    ctx.strokeStyle = "#16a34a"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(W, groundY); ctx.stroke();
+    ctx.strokeStyle = "rgba(22,163,74,.5)"; ctx.lineWidth = 1.5;
+    for (let x = 14; x < W; x += 34) { ctx.beginPath(); ctx.moveTo(x, groundY + 4); ctx.lineTo(x - 8, groundY + 15); ctx.stroke(); }
+
+    // cột cờ
+    ctx.strokeStyle = "#475569"; ctx.lineWidth = 6; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(poleX, groundY); ctx.lineTo(poleX, topY); ctx.stroke();
+    ctx.fillStyle = "#94a3b8"; ctx.fillRect(poleX - 20, groundY - 8, 40, 8);
+    // lá cờ
+    const fw = Math.min(86, Math.max(48, m.h * scale * 0.22)), fh = fw * 0.62;
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath();
+    ctx.moveTo(poleX + 3, topY + 2);
+    ctx.quadraticCurveTo(poleX + fw * 0.55, topY - fh * 0.16, poleX + fw, topY + fh * 0.14);
+    ctx.quadraticCurveTo(poleX + fw * 0.55, topY + fh * 0.72, poleX + 3, topY + fh);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#fde047"; star(poleX + fw * 0.42, topY + fh * 0.42, fh * 0.26);
+    dot(poleX, topY, 5, "#b45309");
+
+    // đường ngang qua mắt + phần cột trên tầm mắt
+    ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.8; ctx.setLineDash([7, 6]);
+    ctx.beginPath(); ctx.moveTo(personX, eyeY); ctx.lineTo(poleX, eyeY); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(poleX, eyeY); ctx.lineTo(poleX, topY); ctx.stroke();
+    // dấu vuông góc tại điểm ngang mắt và chân cột
+    ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.6;
+    ctx.strokeRect(poleX - 14, eyeY - 14, 14, 14);
+    ctx.strokeRect(poleX - 14, groundY - 14, 14, 14);
+    // tia ngắm
+    ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(personX, eyeY); ctx.lineTo(poleX, topY); ctx.stroke();
+    // cung góc nâng
+    const rArc = Math.min(64, flag.d * scale * 0.4);
+    ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(personX, eyeY, rArc, 0, -flag.alpha * DEG, true); ctx.stroke();
+    const midA = -flag.alpha * DEG / 2;
+    label("α = " + fmt(flag.alpha, 0) + "°", personX + (rArc + 26) * Math.cos(midA), eyeY + (rArc + 26) * Math.sin(midA), "#be123c", "center", 15, 700);
+
+    // người quan sát
+    const headR = Math.max(9, Math.min(14, flag.eye * scale * 0.22));
+    const hipY = groundY - flag.eye * scale * 0.52, neckY = eyeY + headR * 0.9;
+    ctx.strokeStyle = "#1e40af"; ctx.lineWidth = 4.5; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(personX, neckY); ctx.lineTo(personX, hipY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(personX, hipY); ctx.lineTo(personX - headR * 0.8, groundY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(personX, hipY); ctx.lineTo(personX + headR * 0.8, groundY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(personX, neckY + 6); ctx.lineTo(personX + headR * 1.5, neckY + headR * 0.4); ctx.stroke();
+    ctx.fillStyle = "#fcd9b8"; ctx.strokeStyle = "#92400e"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(personX, eyeY - headR * 0.25, headR, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    dot(personX + headR * 0.35, eyeY, 2.6, "#1d2433");
+
+    // nhãn kích thước
+    label("d = " + fmt(flag.d, 1) + " m", (personX + poleX) / 2, groundY + 34, "#166534", "center", 15, 700);
+    ctx.strokeStyle = "#166534"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(personX, groundY + 22); ctx.lineTo(poleX, groundY + 22); ctx.stroke();
+    for (const x of [personX, poleX]) { ctx.beginPath(); ctx.moveTo(x, groundY + 15); ctx.lineTo(x, groundY + 29); ctx.stroke(); }
+    label("h = " + fmt(m.h) + " m", poleX + 14, (groundY + topY) / 2, "#92400e", "left", 16, 800);
+    label("d·tan α = " + fmt(m.above) + " m", poleX - 14, (eyeY + topY) / 2, "#b45309", "right", 13, 700);
+    label(fmt(flag.eye) + " m", personX - 16, (eyeY + groundY) / 2, "#334155", "right", 13, 700);
+    label("Đỉnh cột cờ", poleX, topY - 18, "#334155", "center", 13, 700);
+  }
+
+  function render() {
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    if (mode === "tri") renderTri(); else renderFlag();
+  }
+
+  // ---------- CHỮ / BẢNG ----------
+  function updateText() {
+    const m = computeTri(), f = computeFlag();
+    $("rA").textContent = fmt(m.a); $("rB").textContent = fmt(m.b); $("rC").textContent = fmt(m.c);
+    $("rPer").textContent = fmt(m.per);
+    $("rAngA").textContent = fmt(m.A / DEG, 1) + "°";
+    $("rAngB").textContent = fmt(m.B / DEG, 1) + "°";
+    $("rAngC").textContent = fmt(m.C / DEG, 1) + "°";
+    $("rR").textContent = fmt(m.R);
+    $("rSHeron").textContent = fmt(m.S);
+    $("rSSin").textContent = fmt(m.Ssin);
+    $("vCos").innerHTML = fmt(m.a * m.a) + " = " + fmt(m.b * m.b) + " + " + fmt(m.c * m.c) +
+      " − 2·" + fmt(m.b) + "·" + fmt(m.c) + "·cos " + fmt(m.A / DEG, 1) + "° = " + fmt(m.cosRhs) +
+      " <span class=\"ok\">✓ khớp</span>";
+    $("vSin").innerHTML = fmt(m.rA) + " = " + fmt(m.rB) + " = " + fmt(m.rC) + " = 2·" + fmt(m.R) +
+      " = " + fmt(2 * m.R) + " <span class=\"ok\">✓ khớp</span>";
+    $("warnTri").textContent = m.S < 0.05
+      ? "Cảnh báo: ba đỉnh gần thẳng hàng, tam giác gần suy biến nên R rất lớn. Hãy kéo một đỉnh ra xa đường thẳng nối hai đỉnh còn lại."
+      : "";
+    $("pdv").textContent = fmt(flag.d, 1) + " m";
+    $("pav").textContent = fmt(flag.alpha, 0) + "°";
+    $("pev").textContent = fmt(flag.eye) + " m";
+    $("fD").textContent = fmt(flag.d, 1) + " m";
+    $("fAlpha").textContent = fmt(flag.alpha, 0) + "°";
+    $("fTan").textContent = fmt(f.tan, 4);
+    $("fAbove").textContent = fmt(f.above) + " m";
+    $("fEye").textContent = fmt(flag.eye) + " m";
+    $("fH").textContent = fmt(f.h) + " m";
+    $("vFlag").innerHTML = "<i>h</i> = " + fmt(flag.d, 1) + "·tan " + fmt(flag.alpha, 0) + "° + " +
+      fmt(flag.eye) + " = " + fmt(f.above) + " + " + fmt(flag.eye) + " = <b>" + fmt(f.h) + " m</b>";
+  }
+  function refresh() { render(); updateText(); }
+
+  function setMode(next) {
+    mode = next;
+    $("modeTri").classList.toggle("active", mode === "tri");
+    $("modeFlag").classList.toggle("active", mode === "flag");
+    $("boxTri").hidden = $("cardTri").hidden = mode !== "tri";
+    $("boxFlag").hidden = $("cardFlag").hidden = mode !== "flag";
+    cv.style.cursor = mode === "tri" ? "grab" : "default";
+    refresh();
+  }
+
+  // ---------- SỰ KIỆN ----------
+  $("modeTri").addEventListener("click", () => setMode("tri"));
+  $("modeFlag").addEventListener("click", () => setMode("flag"));
+  const presets = {
+    "345": { A: [1, 4], B: [1, 1], C: [5, 1] },
+    "deu": { A: [3, 1 + 2 * Math.sqrt(3)], B: [1, 1], C: [5, 1] },
+    "vuongcan": { A: [1, 5], B: [1, 1], C: [5, 1] },
+    "tu": { A: [2, 2.2], B: [0.5, 1], C: [6, 1] }
+  };
+  document.querySelectorAll("[data-preset]").forEach(btn => btn.addEventListener("click", () => {
+    const p = presets[btn.dataset.preset];
+    for (const k of ["A", "B", "C"]) { tri[k].x = p[k][0]; tri[k].y = p[k][1]; }
+    refresh();
+  }));
+  ["chkCircle", "chkAngle"].forEach(id => $(id).addEventListener("change", render));
+  const bind = (id, key) => $(id).addEventListener("input", e => { flag[key] = +e.target.value; refresh(); });
+  bind("pd", "d"); bind("pa", "alpha"); bind("pe", "eye");
+
+  let dragging = null;
+  cv.addEventListener("pointerdown", e => {
+    if (mode !== "tri" || !view) return;
+    const r = cv.getBoundingClientRect();
+    const px = e.clientX - r.left, py = e.clientY - r.top;
+    let best = null, bestD = 34;
+    for (const k of ["A", "B", "C"]) {
+      const d = Math.hypot(view.X(tri[k].x) - px, view.Y(tri[k].y) - py);
+      if (d < bestD) { bestD = d; best = k; }
+    }
+    if (best) { dragging = best; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!dragging || !view) return;
+    const r = cv.getBoundingClientRect();
+    const x = view.invX(e.clientX - r.left), y = view.invY(e.clientY - r.top);
+    tri[dragging].x = Math.round(Math.min(Math.max(x, -0.4), 6.9) * 10) / 10;
+    tri[dragging].y = Math.round(Math.min(Math.max(y, -0.4), 5.9) * 10) / 10;
+    refresh();
+  });
+  const stopDrag = () => { dragging = null; cv.style.cursor = mode === "tri" ? "grab" : "default"; };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  $("btnRec").addEventListener("click", () => {
+    let row;
+    if (mode === "tri") {
+      const m = computeTri();
+      row = { mode: "Tam giác",
+        data: "a = " + fmt(m.a) + " · b = " + fmt(m.b) + " · c = " + fmt(m.c) +
+              " · Â = " + fmt(m.A / DEG, 1) + "° · B̂ = " + fmt(m.B / DEG, 1) + "° · Ĉ = " + fmt(m.C / DEG, 1) + "°",
+        result: "R = " + fmt(m.R) + " · S = " + fmt(m.S) + " · chu vi = " + fmt(m.per) };
+    } else {
+      const f = computeFlag();
+      row = { mode: "Cột cờ",
+        data: "d = " + fmt(flag.d, 1) + " m · α = " + fmt(flag.alpha, 0) + "° · mắt " + fmt(flag.eye) + " m",
+        result: "h = " + fmt(f.h) + " m" };
+    }
+    records.push(row);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + row.mode + "</td><td>" + row.data + "</td><td>" + row.result + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi số liệu lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan", "Che do", "Du kien", "Ket qua chinh"]]
+      .concat(records.map((r, i) => [i + 1, r.mode, r.data, r.result]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-he-thuc-luong-tam-giac.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    tri.A = { x: 1, y: 4 }; tri.B = { x: 1, y: 1 }; tri.C = { x: 5, y: 1 };
+    Object.assign(flag, { d: 20, alpha: 35, eye: 1.6 });
+    $("pd").value = 20; $("pa").value = 35; $("pe").value = 1.6;
+    $("chkCircle").checked = $("chkAngle").checked = true;
+    $("msg").textContent = "";
+    setMode("tri");
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>

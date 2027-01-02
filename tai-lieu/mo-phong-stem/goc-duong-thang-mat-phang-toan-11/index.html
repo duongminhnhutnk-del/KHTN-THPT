@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góc giữa đường thẳng và mặt phẳng – Mô phỏng Toán 11</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.on{background:var(--accent);color:#fff}button.off{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+tr.best td{background:#fef3c7;font-weight:700}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 .15em}
+.frac .num{border-bottom:1px solid currentColor;padding:0 .3em}.frac .den{padding:0 .3em}
+.bbt{width:100%;border-collapse:collapse;font-size:.95rem}
+.bbt th,.bbt td{border:1px solid #94a3b8;padding:6px 4px;text-align:center}
+.bbt th{background:#eef2ff}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Góc giữa đường thẳng và mặt phẳng</h1><span class="tag">Toán 11 · Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng · Mô phỏng STEM</span></header>
+<main class="app">
+  <section class="card stage" id="stage"><canvas id="cv" aria-label="Mái nghiêng AB, hình chiếu vuông góc AB phẩy trên mặt phẳng P và góc phi giữa đường thẳng với mặt phẳng"></canvas></section>
+  <aside class="side">
+    <div class="card"><h2>Bài toán</h2><div class="problem">Một mái nghiêng (hoặc tấm pin mặt trời) có cạnh dưới tại <span class="var">A</span> trên mặt phẳng ngang (<span class="var">P</span>) và cạnh trên tại <span class="var">B</span>. Gọi <span class="var">B</span>′ là hình chiếu vuông góc của <span class="var">B</span> trên (<span class="var">P</span>). Góc giữa đường thẳng <span class="var">AB</span> và mặt phẳng (<span class="var">P</span>) là góc giữa <span class="var">AB</span> với hình chiếu <span class="var">AB</span>′ của nó. Hãy thay đổi chiều cao mái và khoảng cách ngang để khám phá góc nghiêng φ.</div></div>
+    <div class="card"><h2>Điều khiển</h2><div class="ctrl"><label for="h">Chiều cao đầu trên của mái, <span class="var">h</span> = BB′ (m)</label><output id="hv"></output><input type="range" id="h" min="0" max="6" step="0.1" value="3"></div><div class="ctrl"><label for="d">Khoảng cách ngang, <span class="var">d</span> = AB′ (m)</label><output id="dv"></output><input type="range" id="d" min="1" max="7" step="0.1" value="4"></div><div class="ctrl"><label for="az">Góc xoay hình nhìn (°)</label><output id="azv"></output><input type="range" id="az" min="5" max="65" step="1" value="28"></div>
+      <div class="checks"><label><input type="checkbox" id="chkProj" checked> Hiện hình chiếu vuông góc B′ và đường vuông góc BB′</label><label><input type="checkbox" id="chkPanel" checked> Hiện mặt mái / tấm pin mặt trời</label><label><input type="checkbox" id="chkGrid" checked> Hiện lưới trên mặt phẳng (P)</label></div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+    <div class="card"><h2>Kết quả</h2><div class="readout"><div class="hot"><small>Góc giữa AB và (P), φ</small><b id="rPhi">–</b></div><div class="hot"><small>Độ dài AB (m)</small><b id="rAB">–</b></div><div><small>sin φ = h : AB</small><b id="rSin">–</b></div><div><small>tan φ = h : d</small><b id="rTan">–</b></div><div><small>Hình chiếu AB′ (m)</small><b id="rD">–</b></div><div><small>Đường vuông góc BB′ (m)</small><b id="rH">–</b></div></div>
+      <p class="note" id="rNote" style="margin-top:8px"></p></div>
+    
+  </aside>
+</main>
+<section class="below">
+  
+  <div class="card"><h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary><p>Sau mô phỏng, học sinh xác định được hình chiếu vuông góc của một điểm, một đường thẳng trên mặt phẳng; nhận biết góc giữa đường thẳng và mặt phẳng là góc giữa đường thẳng với hình chiếu của nó; tính được góc đó bằng tỉ số lượng giác trong tam giác vuông.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary><p>1) Kéo thanh chiều cao <span class="var">h</span> và khoảng cách ngang <span class="var">d</span>, quan sát cung góc φ và các số đo. 2) Kéo ngang trên hình để xoay góc nhìn, kiểm tra BB′ vẫn vuông góc với (P). 3) Tắt ô hình chiếu, tự chỉ ra B′ rồi bật lại để đối chiếu. 4) Ghi số liệu vài bộ (<span class="var">h</span>; <span class="var">d</span>) và xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary><p>Mặt phẳng (P) là mặt ngang lí tưởng, mái là mặt phẳng nghiêng đều, cạnh AB thẳng. Hình vẽ dùng phép chiếu song song nên độ dài trên hình bị rút ngắn theo hướng nhìn; các số đo hiển thị tính từ mô hình thật, không đo trên hình. Khi h = 0, AB nằm trong (P) và góc bằng 0°.</p></details>
+  </div>
+  <div class="card"><h2>Câu hỏi dự đoán · khám phá</h2><details><summary>1. Muốn góc nghiêng φ = 45° thì chiều cao mái phải thế nào so với khoảng cách ngang?</summary><p>Gợi ý: Đặt h bằng d rồi đọc φ. Trong tam giác vuông AB′B, tan φ = h : d; tan φ = 1 khi h = d.</p></details><details><summary>2. Giữ nguyên chiều cao, kéo dài khoảng cách ngang thì φ tăng hay giảm? Vì sao tấm pin đặt quá thoải lại kém hiệu quả?</summary><p>Gợi ý: Tăng d và quan sát φ. tan φ = h : d giảm khi d tăng nên mái thoải dần về 0°.</p></details><details><summary>3. Vì sao góc giữa đường thẳng và mặt phẳng không bao giờ vượt quá 90°?</summary><p>Gợi ý: Đó là góc giữa đường thẳng với hình chiếu của nó; theo định nghĩa lấy góc nhọn hoặc vuông, từ 0° đến 90°. Kéo h lên tối đa và d xuống tối thiểu để thấy φ tiến gần 90°.</p></details><details><summary>4. Nếu biết AB = 5 m và góc nghiêng 30°, chiều cao đầu trên của mái là bao nhiêu?</summary><p>Gợi ý: sin φ = h : AB nên h = AB · sin 30° = 2,5 m. Kiểm tra bằng cách chỉnh h, d sao cho AB gần 5 m và φ gần 30°.</p></details></div>
+  <div class="card" style="grid-column:1/-1"><h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto"><table><thead><tr><th>Lần</th><th>h (m)</th><th>d = AB′ (m)</th><th>AB (m)</th><th>φ (°)</th><th>sin φ</th><th>tan φ</th></tr></thead><tbody id="tbRec"></tbody></table></div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace(".",","):"–";
+const DEG=Math.PI/180;
+const cv=$("cv"),ctx=cv.getContext("2d");let W=0,H=0;
+function resize(){const dpr=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);render();}
+function line(x1,y1,x2,y2,c,w,dash){ctx.strokeStyle=c;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function poly(pts,fill,stroke,w,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+  ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);}}
+function dot(x,y,c,r){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r||5,0,2*Math.PI);ctx.fill();
+  ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke();}
+function txt(s,x,y,c,size,align,italic){ctx.fillStyle=c||"#1d2433";ctx.font=(italic?"italic ":"600 ")+(size||14)+"px 'Segoe UI',Arial,sans-serif";
+  ctx.textAlign=align||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y);}
+function arrow(x1,y1,x2,y2,c,w){line(x1,y1,x2,y2,c,w||2.5);const a=Math.atan2(y2-y1,x2-x1);
+  ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-10*Math.cos(a-.42),y2-10*Math.sin(a-.42));
+  ctx.lineTo(x2-10*Math.cos(a+.42),y2-10*Math.sin(a+.42));ctx.closePath();ctx.fill();}
+let recN=0;const recRows=[];
+
+const SLIDERS=["h","d","az"],CHKS=["chkProj","chkPanel","chkGrid"];
+const DEF={h:3,d:4,az:28};
+const CSVHEAD=["Lan","h (m)","d = AB' (m)","AB (m)","phi (do)","sin phi","tan phi"];
+const CSVNAME="goc-duong-thang-mat-phang.csv";
+let M={};
+function model(){
+  const h=+$("h").value,d=+$("d").value,az=+$("az").value;
+  const AB=Math.hypot(d,h),phi=Math.atan2(h,d);
+  M={h,d,az,AB,phi,sin:h/AB,tan:h/d};
+  $("hv").textContent=fmt(h,1)+" m";$("dv").textContent=fmt(d,1)+" m";
+  $("azv").textContent=fmt(az,0)+"°";
+  $("rPhi").textContent=fmt(phi/DEG,2)+"°";$("rAB").textContent=fmt(AB)+" m";
+  $("rSin").textContent=fmt(M.sin,3);$("rTan").textContent=fmt(M.tan,3);
+  $("rD").textContent=fmt(d,1)+" m";$("rH").textContent=fmt(h,1)+" m";
+  $("rNote").innerHTML="B′ là hình chiếu vuông góc của B trên (P) nên góc giữa đường thẳng AB và mặt phẳng (P) là góc giữa AB và hình chiếu AB′ của nó, tức là φ = góc B′AB. Góc này luôn thuộc đoạn từ 0° đến 90°.";
+}
+function projRaw(p){
+  const az=M.az*DEG,el=32*DEG;
+  const x1=p[0]*Math.cos(az)-p[1]*Math.sin(az);
+  const y1=p[0]*Math.sin(az)+p[1]*Math.cos(az);
+  return [x1,y1*Math.sin(el)-p[2]*Math.cos(el)];
+}
+function render(){
+  model();
+  if(!W||!H)return;
+  ctx.clearRect(0,0,W,H);
+  const {h,d}=M;
+  const A=[0,0,0],Bp=[d,0,0],B=[d,0,h];
+  const plane=[[-1.4,-3.2,0],[8.2,-3.2,0],[8.2,3.4,0],[-1.4,3.4,0]];
+  const panel=[A,B,[d,2.6,h],[0,2.6,0]];
+  const all=plane.concat(panel).map(projRaw);
+  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const sc=Math.min((W-90)/(maxx-minx),(H-110)/(maxy-miny));
+  const ox=(W-(maxx-minx)*sc)/2-minx*sc, oy=(H-(maxy-miny)*sc)/2-miny*sc;
+  const P=p=>{const q=projRaw(p);return [ox+q[0]*sc,oy+q[1]*sc];};
+  // mặt phẳng (P)
+  poly(plane.map(P),"rgba(37,99,235,.08)","#64748b",1.6);
+  if($("chkGrid").checked){
+    for(let i=0;i<=8;i++)line(...P([i,-3.2,0]),...P([i,3.4,0]),"rgba(100,116,139,.25)",1);
+    for(let j=-3;j<=3;j++)line(...P([-1.4,j,0]),...P([8.2,j,0]),"rgba(100,116,139,.25)",1);
+  }
+  const pP=P([8.2,3.4,0]);txt("(P)",pP[0]-6,pP[1]-14,"#475569",16,"center",true);
+  // mặt mái nghiêng
+  if($("chkPanel").checked){
+    poly(panel.map(P),"rgba(245,158,11,.30)","#b45309",2);
+    for(let t=.25;t<1;t+=.25)line(...P([d*t,0,h*t]),...P([d*t,2.6,h*t]),"rgba(180,83,9,.45)",1.2);
+    const pm=P([d*.88,2.6,h*.88]);txt("mái nghiêng / tấm pin",pm[0]+34,pm[1]-20,"#92400e",13);
+  }
+  const pA=P(A),pBp=P(Bp),pB=P(B);
+  if($("chkProj").checked){
+    line(...pA,...pBp,"#059669",3);                       // hình chiếu AB'
+    line(...pBp,...pB,"#e11d48",2.5,[6,5]);               // BB' vuông góc (nét đứt: đường dựng)
+    // dấu vuông góc tại B'
+    const s=.45;
+    const q1=P([d-s,0,0]),q2=P([d-s,0,s]),q3=P([d,0,s]);
+    ctx.strokeStyle="#e11d48";ctx.lineWidth=1.8;ctx.beginPath();
+    ctx.moveTo(...q1);ctx.lineTo(...q2);ctx.lineTo(...q3);ctx.stroke();
+    txt("B′",pBp[0]+4,pBp[1]+18,"#059669",16,"center",true);
+  }
+  line(...pA,...pB,"#1d4ed8",4);                          // AB
+  // cung góc phi tại A trong mặt phẳng đứng chứa AB
+  if(M.phi>0.01){
+    const r=1.15;ctx.strokeStyle="#7c3aed";ctx.lineWidth=2.5;ctx.beginPath();
+    for(let i=0;i<=24;i++){const t=M.phi*i/24;const q=P([r*Math.cos(t),0,r*Math.sin(t)]);
+      i?ctx.lineTo(...q):ctx.moveTo(...q);}
+    ctx.stroke();
+    const qm=P([1.55*Math.cos(M.phi/2),0,1.55*Math.sin(M.phi/2)]);
+    txt("φ = "+fmt(M.phi/DEG,1)+"°",qm[0]+26,qm[1]-4,"#7c3aed",15);
+  }
+  dot(...pA,"#1d4ed8",6);txt("A",pA[0]-14,pA[1]+8,"#1d4ed8",16,"center",true);
+  dot(...pB,"#1d4ed8",6);txt("B",pB[0]+14,pB[1]-8,"#1d4ed8",16,"center",true);
+  if($("chkProj").checked)dot(...pBp,"#059669",5.5);
+  txt("Kéo ngang trên hình để xoay góc nhìn",W/2,H-16,"#64748b",12.5);
+}
+function update(){render();}
+function recordRow(){return [fmt(M.h,1),fmt(M.d,1),fmt(M.AB),fmt(M.phi/DEG,2),fmt(M.sin,3),fmt(M.tan,3)];}
+let dragX=null;
+cv.addEventListener("pointerdown",e=>{dragX=e.clientX;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener("pointermove",e=>{if(dragX===null)return;
+  const az=Math.max(5,Math.min(65,+$("az").value+(e.clientX-dragX)*.35));
+  dragX=e.clientX;$("az").value=az;update();});
+cv.addEventListener("pointerup",()=>dragX=null);
+cv.addEventListener("pointercancel",()=>dragX=null);
+
+SLIDERS.forEach(id=>$(id).addEventListener("input",update));
+CHKS.forEach(id=>$(id).addEventListener("change",update));
+$("btnRec").addEventListener("click",()=>{
+  const r=recordRow();recRows.push(r);recN++;
+  const tr=document.createElement("tr");
+  tr.innerHTML="<td>"+recN+"</td>"+r.map(v=>"<td>"+v+"</td>").join("");
+  $("tbRec").appendChild(tr);
+  $("msg").textContent="Đã ghi số liệu lần "+recN+".";
+});
+$("btnCsv").addEventListener("click",()=>{
+  if(!recRows.length){$("msg").textContent="Chưa có số liệu — bấm “Ghi số liệu” trước.";return;}
+  const csv=[CSVHEAD.join(";")].concat(recRows.map((r,i)=>[i+1].concat(r).join(";"))).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+  a.download=CSVNAME;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  $("msg").textContent="Đã xuất bảng số liệu CSV.";
+});
+$("btnReset").addEventListener("click",()=>{
+  Object.keys(DEF).forEach(id=>{$(id).value=DEF[id];});
+  if(typeof resetExtra==="function")resetExtra();
+  recRows.length=0;recN=0;$("tbRec").innerHTML="";$("msg").textContent="";
+  update();
+});
+new ResizeObserver(resize).observe($("stage"));
+update();resize();
+})();
+</script>
+</body>
+</html>

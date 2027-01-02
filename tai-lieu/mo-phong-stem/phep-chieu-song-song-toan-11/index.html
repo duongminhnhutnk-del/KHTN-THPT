@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phép chiếu song song – Mô phỏng Toán 11</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Phép chiếu song song: bóng nắng của hình hộp</h1>
+  <span class="tag">Toán 11 · Bài 14. Phép chiếu song song · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Hình hộp và bóng của nó trên mặt đất theo hướng nắng. Kéo trên hình để đổi hướng nắng."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán</h2>
+      <div class="problem">
+        Một hình hộp <span class="var">ABCD.A′B′C′D′</span> đặt trên mặt đất (mặt phẳng chiếu).
+        Ánh nắng song song chiếu theo một hướng, bóng của hộp trên mặt đất chính là
+        <b>hình chiếu song song</b> của hộp. Đổi hướng nắng và quan sát bóng:
+        các cạnh song song vẫn cho bóng song song, tỉ lệ độ dài trên các đường thẳng song song không đổi.
+      </div>
+      <p class="note" style="margin-top:8px">Kéo trên hình để đổi hướng nắng. Cạnh khuất vẽ nét đứt, cạnh thấy vẽ nét liền.</p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="paz">Góc phương vị của nắng</label><output id="pazv"></output>
+        <input type="range" id="paz" min="0" max="360" step="1" value="35"></div>
+      <div class="ctrl"><label for="pel">Độ cao mặt trời so với mặt đất</label><output id="pelv"></output>
+        <input type="range" id="pel" min="15" max="80" step="1" value="50"></div>
+      <div class="ctrl"><label for="ph">Chiều cao hộp (m)</label><output id="phv"></output>
+        <input type="range" id="ph" min="1" max="4" step="0.1" value="2.5"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkRay" checked> Hiện tia nắng</label>
+        <label><input type="checkbox" id="chkProp" checked> Hiện hai đoạn song song kiểm chứng tỉ lệ</label>
+        <label><input type="checkbox" id="chkLab" checked> Hiện nhãn đỉnh</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Số đo kiểm chứng tính chất</h2>
+      <div class="readout">
+        <div class="hot"><small>Tỉ lệ hai đoạn song song trong không gian</small><b id="rRatioSpace">–</b></div>
+        <div class="hot"><small>Tỉ lệ hai bóng của chúng trên mặt đất</small><b id="rRatioShadow">–</b></div>
+        <div><small>Đoạn đỏ <span class="var">A′B</span> và bóng của nó</small><b id="rSeg1">–</b></div>
+        <div><small>Đoạn tím <span class="var">EF</span> và bóng của nó</small><b id="rSeg2">–</b></div>
+        <div><small>Bóng của cạnh đứng cao nhất dài</small><b id="rShadowLen">–</b></div>
+        <div><small>Diện tích bóng trên mặt đất</small><b id="rArea">–</b></div>
+      </div>
+      <p class="note" style="margin-top:8px">
+        Đoạn tím <span class="var">EF</span> là đường trung bình của tam giác <span class="var">AA′B</span>
+        (<span class="var">E</span>, <span class="var">F</span> lần lượt là trung điểm của <span class="var">AA′</span> và <span class="var">AB</span>)
+        nên song song và bằng một nửa đoạn đỏ <span class="var">A′B</span>.
+        Dù hướng nắng thay đổi, bóng của chúng vẫn song song và tỉ lệ độ dài vẫn bằng 2.
+        Trung điểm cũng được bảo toàn: bóng của trung điểm của <span class="var">A′B</span> là trung điểm của bóng.
+      </p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh mô tả được phép chiếu song song lên một mặt phẳng theo một phương cho trước, nhận biết bóng nắng là một hình chiếu song song và vận dụng các tính chất: đường thẳng chiếu thành đường thẳng, đoạn thẳng thành đoạn thẳng, hai đường thẳng song song chiếu thành hai đường thẳng song song (hoặc trùng nhau), tỉ lệ độ dài của hai đoạn thẳng nằm trên hai đường thẳng song song được bảo toàn.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Kéo thanh độ cao mặt trời xuống thấp: bóng dài ra. 2) Kéo góc phương vị một vòng: bóng quay quanh hộp. 3) Bật hai đoạn song song, ghi số liệu ở vài hướng nắng và kiểm tra hai ô tỉ lệ luôn bằng nhau. 4) Tăng chiều cao hộp và dự đoán diện tích bóng trước khi đọc số đo.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Tia nắng được coi là song song tuyệt đối (mặt trời ở rất xa) và mặt đất là mặt phẳng. Bóng thật còn có vùng nửa tối do mặt trời không phải điểm sáng, và mặt đất không phẳng tuyệt đối. Khi phương chiếu song song với mặt phẳng chiếu (mặt trời sát chân trời) hình chiếu không xác định, nên mô phỏng giới hạn độ cao mặt trời từ 15° trở lên. Hình vẽ trên màn hình là một phép chiếu xiên cố định của không gian ba chiều; độ dài đo trên màn hình không phải độ dài thật, các số đo hiển thị được tính từ tọa độ thật.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Mặt trời càng thấp thì bóng càng dài hay ngắn? Vì sao?</summary>
+      <p>Gợi ý: bóng của một cột cao <span class="var">h</span> dài bằng <span class="var">h</span>·cotang của độ cao mặt trời. Độ cao 45° cho bóng dài đúng bằng chiều cao cột; độ cao 15° cho bóng dài khoảng 3,7 lần chiều cao.</p></details>
+    <details><summary>2. Bóng của hai cạnh đối diện của mặt trên hộp có song song không?</summary>
+      <p>Gợi ý: hai cạnh đó song song trong không gian nên bóng của chúng song song trên mặt đất, trừ trường hợp đặc biệt khi phương chiếu nằm trong mặt phẳng chứa hai cạnh ấy. Kéo phương vị để kiểm tra.</p></details>
+    <details><summary>3. Một đoạn thẳng song song với mặt đất thì bóng dài bằng bao nhiêu?</summary>
+      <p>Gợi ý: phép chiếu song song lên mặt đất biến đoạn thẳng song song với mặt đất thành đoạn bằng chính nó (phép tịnh tiến). Cạnh trên <span class="var">A′B′</span> dài 4 m nên bóng của nó luôn dài 4 m, bất kể hướng nắng.</p></details>
+    <details><summary>4. Hình chiếu song song của hình hộp có thể là hình gì?</summary>
+      <p>Gợi ý: bóng trên mặt đất là một lục giác (hoặc tứ giác trong trường hợp đặc biệt). Quan sát bóng xám khi quay phương vị: số cạnh của bóng thay đổi khi nào?</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>Phương vị (°)</th><th>Độ cao nắng (°)</th><th>Cao hộp (m)</th><th>Bóng cạnh đứng (m)</th><th>Diện tích bóng (m²)</th><th>Tỉ lệ trong không gian</th><th>Tỉ lệ trên bóng</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu hướng nắng hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const DEG = Math.PI / 180;
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  // Hộp: A(0,0,0) B(4,0,0) C(4,3,0) D(0,3,0); mặt trên z = h.
+  // Nắng: phương vị az (từ trục Ox về Oy), độ cao el. Bóng của P(x,y,z) trên mặt đất z=0:
+  //   P' = (x - z*cot(el)*cos(az),  y - z*cot(el)*sin(az), 0)
+  const L = 4, Wd = 3;
+  const P = { az: 35, el: 50, h: 2.5 };
+  const records = [];
+
+  function vertices() {
+    const h = P.h;
+    return {
+      A: [0, 0, 0], B: [L, 0, 0], C: [L, Wd, 0], D: [0, Wd, 0],
+      Ap: [0, 0, h], Bp: [L, 0, h], Cp: [L, Wd, h], Dp: [0, Wd, h]
+    };
+  }
+  function shadow(p) {
+    const cot = 1 / Math.tan(P.el * DEG);
+    return [p[0] - p[2] * cot * Math.cos(P.az * DEG),
+            p[1] - p[2] * cot * Math.sin(P.az * DEG), 0];
+  }
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  function hull(pts) { // bao lồi 2D (Andrew) cho đa giác bóng trên mặt đất
+    const p = pts.map(q => [q[0], q[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [], upper = [];
+    for (const q of p) {
+      while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], q) <= 1e-12) lower.pop();
+      lower.push(q);
+    }
+    for (let i = p.length - 1; i >= 0; i--) {
+      const q = p[i];
+      while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], q) <= 1e-12) upper.pop();
+      upper.push(q);
+    }
+    lower.pop(); upper.pop();
+    return lower.concat(upper);
+  }
+  function shadowArea() {
+    const V = vertices();
+    const poly = hull(Object.keys(V).map(k => shadow(V[k])));
+    let s = 0;
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], b = poly[(i + 1) % poly.length];
+      s += a[0] * b[1] - b[0] * a[1];
+    }
+    return Math.abs(s) / 2;
+  }
+  // Hai đoạn song song kiểm chứng: A'B (đỏ) và EF (tím), E,F trung điểm AA',AB
+  // -> EF là đường trung bình tam giác AA'B: song song và bằng nửa A'B
+  function propSegments() {
+    const V = vertices();
+    const E = [(V.A[0] + V.Ap[0]) / 2, (V.A[1] + V.Ap[1]) / 2, (V.A[2] + V.Ap[2]) / 2];
+    const F = [(V.A[0] + V.B[0]) / 2, (V.A[1] + V.B[1]) / 2, (V.A[2] + V.B[2]) / 2];
+    const mid = [(V.Ap[0] + V.B[0]) / 2, (V.Ap[1] + V.B[1]) / 2, (V.Ap[2] + V.B[2]) / 2];
+    return { V, E, F, mid, s1: [V.Ap, V.B], s2: [E, F] };
+  }
+
+  // ---------- VẼ ----------
+  // Phép chiếu xiên cố định để vẽ 3D: x sang phải, y sâu lên trái, z lên trên.
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+  const proj = p => [p[0] - 0.45 * p[1], 0.30 * p[1] + p[2]]; // tọa độ "màn hình" (y hướng lên)
+  function label(text, x, y, color, align, bold) {
+    ctx.fillStyle = color;
+    ctx.font = (bold ? "700 " : "600 ") + "13px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+  }
+  function render() {
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    const { V, E, F, mid, s1, s2 } = propSegments();
+    const keys = Object.keys(V);
+    const shadows = {};
+    keys.forEach(k => { shadows[k] = shadow(V[k]); });
+    const poly = hull(keys.map(k => shadows[k]));
+    const sunDir = [Math.cos(P.el * DEG) * Math.cos(P.az * DEG),
+                    Math.cos(P.el * DEG) * Math.sin(P.az * DEG), Math.sin(P.el * DEG)];
+    const sunBase = [V.Bp[0] + 0.4, V.Bp[1] - 0.6, P.h + 0.4];
+    const sunTip = [sunBase[0] + sunDir[0] * 1.6, sunBase[1] + sunDir[1] * 1.6, sunBase[2] + sunDir[2] * 1.6];
+
+    // khung nhìn: vừa hộp + bóng + lề mặt đất
+    const all = keys.map(k => proj(V[k])).concat(poly.map(p => proj([p[0], p[1], 0]))).concat([proj(sunTip), proj(sunBase)]);
+    let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    all.forEach(([x, y]) => { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); });
+    minX -= 1.2; maxX += 1.2; minY -= 0.9; maxY += 1.1;
+    const sc = Math.min(W / (maxX - minX), H / (maxY - minY));
+    const ox = (W - sc * (maxX - minX)) / 2 - sc * minX;
+    const oy = (H + sc * (maxY - minY)) / 2 + sc * minY; // lật trục y
+    const S = p => { const q = proj(p); return [ox + sc * q[0], oy - sc * q[1]]; };
+    const seg = (a, b, color, width, dash) => {
+      const A = S(a), B = S(b);
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []);
+      ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); ctx.setLineDash([]);
+    };
+    const dot = (p, r, color) => {
+      const A = S(p); ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(A[0], A[1], r, 0, 2 * Math.PI); ctx.fill();
+    };
+
+    // mặt đất: lưới theo mét trong vùng bao bóng + hộp
+    const gxs = poly.map(p => p[0]).concat([0, L]), gys = poly.map(p => p[1]).concat([0, Wd]);
+    const gx0 = Math.floor(Math.min.apply(null, gxs)) - 1, gx1 = Math.ceil(Math.max.apply(null, gxs)) + 1;
+    const gy0 = Math.floor(Math.min.apply(null, gys)) - 1, gy1 = Math.ceil(Math.max.apply(null, gys)) + 1;
+    const corners = [[gx0, gy0, 0], [gx1, gy0, 0], [gx1, gy1, 0], [gx0, gy1, 0]];
+    ctx.beginPath();
+    corners.forEach((c, i) => { const A = S(c); i ? ctx.lineTo(A[0], A[1]) : ctx.moveTo(A[0], A[1]); });
+    ctx.closePath(); ctx.fillStyle = "#eef4e6"; ctx.fill();
+    for (let gx = gx0; gx <= gx1; gx++) seg([gx, gy0, 0], [gx, gy1, 0], "#d7e3c8", 1);
+    for (let gy = gy0; gy <= gy1; gy++) seg([gx0, gy, 0], [gx1, gy, 0], "#d7e3c8", 1);
+    // trục Ox, Oy trên mặt đất
+    seg([gx0, 0, 0], [gx1, 0, 0], "#b6c7a3", 1.5);
+    seg([0, gy0, 0], [0, gy1, 0], "#b6c7a3", 1.5);
+    const pOx = S([gx1, 0, 0]), pOy = S([0, gy1, 0]);
+    label("x", pOx[0] - 4, pOx[1] + 12, "#5b6478", "right");
+    label("y", pOy[0] - 8, pOy[1] + 4, "#5b6478", "right");
+
+    // bóng của hộp (hình chiếu song song)
+    ctx.beginPath();
+    poly.forEach((p, i) => { const A = S([p[0], p[1], 0]); i ? ctx.lineTo(A[0], A[1]) : ctx.moveTo(A[0], A[1]); });
+    ctx.closePath();
+    ctx.fillStyle = "rgba(71,85,105,.42)"; ctx.fill();
+    ctx.strokeStyle = "#475569"; ctx.lineWidth = 2; ctx.stroke();
+    const cen = poly.reduce((s, p) => [s[0] + p[0] / poly.length, s[1] + p[1] / poly.length], [0, 0]);
+    const pCen = S([cen[0], cen[1], 0]);
+    label("Bóng = hình chiếu song song", pCen[0] - 55, pCen[1] + 36, "#1e293b", "center", true);
+
+    // tia nắng từ các đỉnh trên xuống bóng
+    if ($("chkRay").checked) {
+      ["Ap", "Bp", "Cp", "Dp"].forEach(k => seg(V[k], shadows[k], "rgba(217,119,6,.75)", 1.8, [6, 5]));
+      // mũi tên hướng nắng ở góc trên
+      seg(sunBase, sunTip, "#d97706", 2.5);
+      const pTip = S(sunTip);
+      dot(sunTip, 7, "#f59e0b");
+      label("hướng nắng", pTip[0] + 11, pTip[1], "#b45309", "left", true);
+    }
+
+    // mặt hộp (tô nhẹ mặt thấy: trước, trái, trên)
+    const face = (pts, fill) => {
+      ctx.beginPath();
+      pts.forEach((p, i) => { const A = S(p); i ? ctx.lineTo(A[0], A[1]) : ctx.moveTo(A[0], A[1]); });
+      ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+    };
+    face([V.A, V.B, V.Bp, V.Ap], "rgba(37,99,235,.20)");   // mặt trước
+    face([V.A, V.D, V.Dp, V.Ap], "rgba(37,99,235,.34)");   // mặt trái
+    face([V.Ap, V.Bp, V.Cp, V.Dp], "rgba(245,158,11,.30)"); // mặt trên
+
+    // cạnh hộp: khuất nét đứt (BC, DC, CC'), còn lại nét liền
+    const hidden = [["B", "C"], ["D", "C"], ["C", "Cp"]];
+    const edges = [["A", "B"], ["B", "Bp"], ["Bp", "Ap"], ["Ap", "A"],
+                   ["A", "D"], ["D", "Dp"], ["Dp", "Ap"],
+                   ["Bp", "Cp"], ["Cp", "Dp"]];
+    hidden.forEach(([a, b]) => seg(V[a], V[b], "#64748b", 1.8, [6, 5]));
+    edges.forEach(([a, b]) => seg(V[a], V[b], "#1d4ed8", 2.4));
+
+    // hai đoạn song song + bóng của chúng
+    if ($("chkProp").checked) {
+      seg(shadow(s1[0]), shadow(s1[1]), "#e11d48", 4);
+      seg(shadow(s2[0]), shadow(s2[1]), "#7c3aed", 4);
+      seg(s1[0], s1[1], "#e11d48", 3.5);
+      seg(s2[0], s2[1], "#7c3aed", 3.5);
+      dot(mid, 4.5, "#e11d48"); dot(shadow(mid), 4.5, "#fff");
+      dot(E, 4, "#7c3aed"); dot(F, 4, "#7c3aed");
+      const pE = S(E), pF = S(F), pMid = S(mid);
+      label("E", pE[0] - 13, pE[1], "#6d28d9", "center", true);
+      label("F", pF[0] + 9, pF[1] - 12, "#6d28d9", "center", true);
+      label("trung điểm", pMid[0] + 10, pMid[1] - 12, "#be123c", "left");
+    }
+
+    if ($("chkLab").checked) {
+      const names = { A: "A", B: "B", C: "C", D: "D", Ap: "A′", Bp: "B′", Cp: "C′", Dp: "D′" };
+      const off = { A: [-10, 10], B: [10, 10], C: [13, -13], D: [-11, 4],
+                    Ap: [-13, -12], Bp: [11, -8], Cp: [11, -9], Dp: [-11, -9] };
+      keys.forEach(k => {
+        dot(V[k], 3.5, "#1d4ed8");
+        const A = S(V[k]);
+        label(names[k], A[0] + off[k][0], A[1] + off[k][1], "#1e3a8a", "center", true);
+      });
+    }
+    label("Phương vị " + Math.round(P.az) + "° · độ cao nắng " + Math.round(P.el) + "° · hộp cao " + fmt(P.h, 1) + " m",
+          14, 18, "#1d2433", "left", true);
+  }
+
+  // ---------- CHỮ ----------
+  function measures() {
+    const { s1, s2 } = propSegments();
+    const l1 = dist(s1[0], s1[1]), l2 = dist(s2[0], s2[1]);
+    const b1 = dist(shadow(s1[0]), shadow(s1[1])), b2 = dist(shadow(s2[0]), shadow(s2[1]));
+    const edgeShadow = P.h / Math.tan(P.el * DEG); // bóng cạnh đứng: h*cot(el)
+    return { l1, l2, b1, b2, edgeShadow, area: shadowArea() };
+  }
+  function updateText() {
+    $("pazv").textContent = Math.round(P.az) + "°";
+    $("pelv").textContent = Math.round(P.el) + "°";
+    $("phv").textContent = fmt(P.h, 1) + " m";
+    const m = measures();
+    $("rRatioSpace").textContent = fmt(m.l1, 2) + " : " + fmt(m.l2, 2) + " = " + fmt(m.l1 / m.l2, 2);
+    $("rRatioShadow").textContent = fmt(m.b1, 2) + " : " + fmt(m.b2, 2) + " = " + fmt(m.b1 / m.b2, 2);
+    $("rSeg1").textContent = fmt(m.l1, 2) + " m → bóng " + fmt(m.b1, 2) + " m";
+    $("rSeg2").textContent = fmt(m.l2, 2) + " m → bóng " + fmt(m.b2, 2) + " m";
+    $("rShadowLen").textContent = fmt(m.edgeShadow, 2) + " m";
+    $("rArea").textContent = fmt(m.area, 2) + " m²";
+  }
+  function refresh() { render(); updateText(); }
+
+  // ---------- SỰ KIỆN ----------
+  $("paz").addEventListener("input", e => { P.az = +e.target.value; refresh(); });
+  $("pel").addEventListener("input", e => { P.el = +e.target.value; refresh(); });
+  $("ph").addEventListener("input", e => { P.h = +e.target.value; refresh(); });
+  ["chkRay", "chkProp", "chkLab"].forEach(id => $(id).addEventListener("change", render));
+
+  let drag = null;
+  cv.addEventListener("pointerdown", e => {
+    drag = { x: e.clientX, y: e.clientY, az: P.az, el: P.el };
+    cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing";
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!drag) return;
+    P.az = ((drag.az + (e.clientX - drag.x) * 0.5) % 360 + 360) % 360;
+    P.el = Math.min(80, Math.max(15, drag.el + (drag.y - e.clientY) * 0.25));
+    $("paz").value = Math.round(P.az); $("pel").value = Math.round(P.el);
+    refresh();
+  });
+  const stop = () => { drag = null; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", stop);
+  cv.addEventListener("pointercancel", stop);
+
+  $("btnRec").addEventListener("click", () => {
+    const m = measures();
+    records.push({ az: P.az, el: P.el, h: P.h, edge: m.edgeShadow, area: m.area,
+                   rs: m.l1 / m.l2, rb: m.b1 / m.b2 });
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + fmt(P.az, 0) + "</td><td>" + fmt(P.el, 0) +
+      "</td><td>" + fmt(P.h, 1) + "</td><td>" + fmt(m.edgeShadow, 2) + "</td><td>" + fmt(m.area, 2) +
+      "</td><td>" + fmt(m.l1 / m.l2, 2) + "</td><td>" + fmt(m.b1 / m.b2, 2) + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi hướng nắng lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan", "Phuong vi (do)", "Do cao nang (do)", "Cao hop (m)", "Bong canh dung (m)",
+                   "Dien tich bong (m2)", "Ti le khong gian", "Ti le tren bong"]]
+      .concat(records.map((r, i) => [i + 1, r.az.toFixed(1), r.el.toFixed(1), r.h.toFixed(2),
+                                      r.edge.toFixed(4), r.area.toFixed(4), r.rs.toFixed(4), r.rb.toFixed(4)]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-phep-chieu-song-song.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    Object.assign(P, { az: 35, el: 50, h: 2.5 });
+    $("paz").value = 35; $("pel").value = 50; $("ph").value = 2.5;
+    $("chkRay").checked = $("chkProp").checked = $("chkLab").checked = true;
+    $("msg").textContent = "";
+    refresh();
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>

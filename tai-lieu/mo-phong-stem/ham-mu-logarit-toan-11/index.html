@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hàm số mũ và hàm số lôgarit – Mô phỏng Toán 11</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.preset{padding:6px 10px;font-size:.88rem}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+sup,sub{font-size:.72em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em}
+.frac>span:last-child{padding:0 .3em}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.props{font-size:.9rem;margin-top:8px}
+.props li{margin:4px 0 4px 18px}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hàm số mũ và hàm số lôgarit</h1>
+  <span class="tag">Toán 11 · Bài 20. Hàm số mũ và hàm số lôgarit · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Đồ thị hàm số mũ và hàm số lôgarit đối xứng qua đường thẳng y bằng x. Kéo điểm M màu xanh hoặc điểm đối xứng M phẩy màu đỏ dọc theo đồ thị."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Ý tưởng chính</h2>
+      <div class="problem">
+        Với cơ số <span class="var">a</span> &gt; 0, <span class="var">a</span> ≠ 1, hai hàm số
+        <span class="var">y</span> = <span class="var">a</span><sup><span class="var">x</span></sup> và
+        <span class="var">y</span> = log<sub><span class="var">a</span></sub> <span class="var">x</span>
+        là hai hàm ngược của nhau, nên đồ thị của chúng <b>đối xứng qua đường thẳng
+        <span class="var">y</span> = <span class="var">x</span></b>.
+        Điểm <span class="var">M</span>(<span class="var">x</span><sub>0</sub>; <span class="var">a</span><sup><span class="var">x</span><sub>0</sub></sup>)
+        trên đồ thị mũ ứng với điểm đối xứng
+        <span class="var">M</span>′(<span class="var">a</span><sup><span class="var">x</span><sub>0</sub></sup>; <span class="var">x</span><sub>0</sub>)
+        trên đồ thị lôgarit.
+      </div>
+      <p class="note" style="margin-top:8px">Kéo <b style="color:var(--accent)">điểm M xanh</b> hoặc <b style="color:var(--accent2)">điểm M′ đỏ</b> dọc theo đồ thị, đổi cơ số <span class="var">a</span> và quan sát tính đối xứng, chiều biến thiên, tiệm cận.</p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="pa">Cơ số <span class="var">a</span> (<span class="var">a</span> &gt; 0, <span class="var">a</span> ≠ 1)</label><output id="pav"></output>
+        <input type="range" id="pa" min="0.2" max="4" step="0.05" value="2"></div>
+      <div class="btns" style="margin:0 0 10px">
+        <button class="preset secondary" data-a="0.5"><span class="var">a</span> = 0,5</button>
+        <button class="preset secondary" data-a="2"><span class="var">a</span> = 2</button>
+        <button class="preset secondary" data-a="2.718281828459045"><span class="var">a</span> = e</button>
+        <button class="preset secondary" data-a="3"><span class="var">a</span> = 3</button>
+      </div>
+      <div class="ctrl"><label for="px0">Hoành độ điểm <span class="var">M</span>, <span class="var">x</span><sub>0</sub></label><output id="px0v"></output>
+        <input type="range" id="px0" min="-3" max="3" step="0.1" value="2"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkDiag" checked> Hiện đường đối xứng <span class="var">y</span> = <span class="var">x</span></label>
+        <label><input type="checkbox" id="chkAsym" checked> Hiện tiệm cận</label>
+        <label><input type="checkbox" id="chkSeg" checked> Hiện đoạn <span class="var">MM</span>′ và hình chiếu</label>
+        <label><input type="checkbox" id="chkGrid" checked> Hiện lưới tọa độ</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Số đo · Tính chất</h2>
+      <div class="readout">
+        <div class="hot"><small>Điểm <span class="var">M</span> trên đồ thị mũ</small><b id="rM">–</b></div>
+        <div class="hot"><small>Điểm đối xứng <span class="var">M</span>′ trên đồ thị lôgarit</small><b id="rMp">–</b></div>
+        <div><small><span class="var">a</span><sup><span class="var">x</span><sub>0</sub></sup></small><b id="rPow">–</b></div>
+        <div><small>log<sub><span class="var">a</span></sub>(<span class="var">a</span><sup><span class="var">x</span><sub>0</sub></sup>)</small><b id="rLog">–</b></div>
+      </div>
+      <p class="note" id="rMono" style="margin-top:8px"></p>
+      <ul class="props">
+        <li><span class="var">y</span> = <span class="var">a</span><sup><span class="var">x</span></sup>: tập xác định ℝ, tập giá trị (0; +∞), qua điểm (0; 1), tiệm cận ngang là trục <span class="var">Ox</span> (<span class="var">y</span> = 0).</li>
+        <li><span class="var">y</span> = log<sub><span class="var">a</span></sub> <span class="var">x</span>: tập xác định (0; +∞), tập giá trị ℝ, qua điểm (1; 0), tiệm cận đứng là trục <span class="var">Oy</span> (<span class="var">x</span> = 0).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Bối cảnh: lãi kép liên tục · tăng trưởng – phân rã</h2>
+      <p class="note" style="margin-bottom:8px">Lượng tiền (hay khối lượng chất) sau <span class="var">t</span> năm:
+        <span class="var">A</span>(<span class="var">t</span>) = <span class="var">P</span><sub>0</sub> · e<sup><span class="var">rt</span></sup>,
+        với <span class="var">r</span> &gt; 0 là tăng trưởng, <span class="var">r</span> &lt; 0 là phân rã (suy giảm).</p>
+      <div class="ctrl"><label for="pP0">Vốn ban đầu <span class="var">P</span><sub>0</sub></label><output id="pP0v"></output>
+        <input type="range" id="pP0" min="10" max="200" step="10" value="100"></div>
+      <div class="ctrl"><label for="pr">Lãi suất liên tục <span class="var">r</span> mỗi năm</label><output id="prv"></output>
+        <input type="range" id="pr" min="-12" max="15" step="0.5" value="6"></div>
+      <div class="ctrl"><label for="pt">Thời gian <span class="var">t</span></label><output id="ptv"></output>
+        <input type="range" id="pt" min="0" max="30" step="1" value="10"></div>
+      <div class="readout">
+        <div class="hot"><small><span class="var">A</span>(<span class="var">t</span>) sau thời gian đã chọn</small><b id="rA">–</b></div>
+        <div><small>Hệ số tăng mỗi năm e<sup><span class="var">r</span></sup></small><b id="rFactor">–</b></div>
+        <div><small id="rDoubleLab">Thời gian gấp đôi</small><b id="rDouble">–</b></div>
+        <div><small>Chế độ</small><b id="rMode">–</b></div>
+      </div>
+      <p class="note" style="margin-top:8px">Thời gian gấp đôi (khi <span class="var">r</span> &gt; 0) là
+        <span class="frac"><span>ln 2</span><span><span class="var">r</span></span></span>;
+        đây là lúc dùng hàm lôgarit để “giải ngược” hàm mũ: từ <span class="var">A</span> tìm lại <span class="var">t</span>.</p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh nêu được tập xác định, tập giá trị, tính đơn điệu và tiệm cận của hàm số mũ
+      <span class="var">y</span> = <span class="var">a</span><sup><span class="var">x</span></sup> và hàm số lôgarit
+      <span class="var">y</span> = log<sub><span class="var">a</span></sub> <span class="var">x</span> theo hai trường hợp
+      <span class="var">a</span> &gt; 1 và 0 &lt; <span class="var">a</span> &lt; 1; giải thích được hai đồ thị đối xứng qua đường
+      <span class="var">y</span> = <span class="var">x</span> và vận dụng vào bài toán lãi kép liên tục, tăng trưởng – phân rã.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Kéo điểm <span class="var">M</span> dọc đồ thị xanh, đọc tọa độ <span class="var">M</span>′ và kiểm tra hai tọa độ chỉ đổi chỗ cho nhau.
+      2) Kéo thanh cơ số <span class="var">a</span> qua lại hai phía của 1 (mô phỏng tự chặn <span class="var">a</span> = 1), quan sát chiều đi lên – đi xuống của hai đồ thị.
+      3) Tắt – bật tiệm cận và đường <span class="var">y</span> = <span class="var">x</span> để tự kiểm tra.
+      4) Ở thẻ lãi kép, đổi <span class="var">r</span> sang âm để thấy phân rã, ghi số liệu vài trường hợp rồi xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Cơ số luôn thỏa <span class="var">a</span> &gt; 0, <span class="var">a</span> ≠ 1; thanh trượt giới hạn
+      0,2 ≤ <span class="var">a</span> ≤ 4 và <span class="var">x</span><sub>0</sub> trong [−3; 3] để đồ thị còn đọc được —
+      ngoài khoảng này điểm có thể ra khỏi khung nhìn nhưng số đo vẫn đúng. Hai trục dùng cùng một tỉ lệ nên tính đối xứng qua
+      <span class="var">y</span> = <span class="var">x</span> là đối xứng hình học thật. Mô hình lãi kép liên tục giả thiết lãi suất
+      <span class="var">r</span> không đổi, không nộp thêm hay rút tiền; phân rã giả thiết tốc độ giảm tỉ lệ với lượng chất còn lại.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Khi 0 &lt; <span class="var">a</span> &lt; 1, hai đồ thị đi lên hay đi xuống? Tiệm cận có đổi không?</summary>
+      <p>Gợi ý: chọn <span class="var">a</span> = 0,5. Cả hai hàm đều nghịch biến, nhưng tiệm cận vẫn là
+      <span class="var">y</span> = 0 đối với hàm mũ và <span class="var">x</span> = 0 đối với hàm lôgarit — chỉ phía tiến tới tiệm cận thay đổi.</p></details>
+    <details><summary>2. Vì sao đồ thị hàm mũ không bao giờ chạm trục <span class="var">Ox</span>, còn đồ thị lôgarit không bao giờ chạm trục <span class="var">Oy</span>?</summary>
+      <p>Gợi ý: <span class="var">a</span><sup><span class="var">x</span></sup> &gt; 0 với mọi <span class="var">x</span> nên tập giá trị là (0; +∞);
+      qua phép đối xứng qua <span class="var">y</span> = <span class="var">x</span>, điều này trở thành tập xác định (0; +∞) của hàm lôgarit.</p></details>
+    <details><summary>3. Với <span class="var">a</span> = 2 và <span class="var">x</span><sub>0</sub> = 3, điểm <span class="var">M</span>′ có tọa độ nào? Điều đó nói gì về log<sub>2</sub> 8?</summary>
+      <p>Gợi ý: <span class="var">M</span>(3; 8) vì 2<sup>3</sup> = 8, nên <span class="var">M</span>′(8; 3), tức log<sub>2</sub> 8 = 3.
+      Kéo <span class="var">x</span><sub>0</sub> tới 3 để kiểm tra số đo (điểm ra ngoài khung nhìn nhưng tọa độ vẫn hiện ở thẻ Số đo).</p></details>
+    <details><summary>4. Lãi suất liên tục 6 % mỗi năm thì sau bao lâu tiền gấp đôi? Nếu <span class="var">r</span> = −8 % thì sao?</summary>
+      <p>Gợi ý: thời gian gấp đôi là <span class="frac"><span>ln 2</span><span>0,06</span></span> ≈ 11,55 năm, không phụ thuộc vốn ban đầu.
+      Với <span class="var">r</span> = −8 % lượng tiền giảm còn một nửa sau <span class="frac"><span>ln 2</span><span>0,08</span></span> ≈ 8,66 năm — thử ngay ở thẻ lãi kép.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th><span class="var">a</span></th><th><span class="var">x</span><sub>0</sub></th>
+      <th><span class="var">M</span>(<span class="var">x</span><sub>0</sub>; <span class="var">a</span><sup><span class="var">x</span><sub>0</sub></sup>)</th>
+      <th><span class="var">M</span>′(<span class="var">a</span><sup><span class="var">x</span><sub>0</sub></sup>; <span class="var">x</span><sub>0</sub>)</th>
+      <th>log<sub><span class="var">a</span></sub>(<span class="var">a</span><sup><span class="var">x</span><sub>0</sub></sup>)</th>
+      <th><span class="var">r</span> (%/năm)</th><th><span class="var">t</span> (năm)</th><th><span class="var">A</span>(<span class="var">t</span>) (triệu)</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trường hợp hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",").replace("-", "−") : "–";
+  const trim = x => fmt(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 2);
+  const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  // y = a^x (a > 0, a ≠ 1);  y = log_a x là hàm ngược, đối xứng qua y = x.
+  // Lãi kép liên tục / tăng trưởng – phân rã: A(t) = P0 · e^(r·t).
+  const P = { a: 2, x0: 2, P0: 100, r: 6, t: 10 };
+  const records = [];
+  const pow = () => Math.pow(P.a, P.x0);                       // a^x0
+  const logBack = () => Math.log(pow()) / Math.log(P.a);       // log_a(a^x0) = x0
+  const amount = () => P.P0 * Math.exp((P.r / 100) * P.t);     // A(t)
+  const doubleTime = () => P.r === 0 ? NaN : Math.log(2) / Math.abs(P.r / 100);
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+  function computeView() {
+    // Cùng một tỉ lệ cho hai trục: đối xứng qua y = x là đối xứng hình học thật.
+    const scale = Math.min(W / 9.2, H / 8.8);
+    const ox = W * 0.37, oy = H * 0.67;
+    view = { scale, ox, oy,
+             xMin: -ox / scale, xMax: (W - ox) / scale,
+             yMin: -(H - oy) / scale, yMax: oy / scale,
+             X: x => ox + x * scale,
+             Y: y => oy - y * scale };
+  }
+  function label(text, x, y, color, align, bold) {
+    ctx.fillStyle = color;
+    ctx.font = (bold ? "600 " : "") + "13px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+  }
+  function tag(text, x, y, color) {
+    ctx.font = "600 13px 'Segoe UI', Roboto, Arial, sans-serif";
+    const w = ctx.measureText(text).width + 12;
+    const bx = clamp(x, 4, Math.max(4, W - w - 4)), by = clamp(y, 14, H - 14);
+    ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.strokeStyle = color; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.rect(bx, by - 11, w, 22); ctx.fill(); ctx.stroke();
+    label(text, bx + 6, by, color, "left", true);
+  }
+  // Nhãn công thức trên canvas: số mũ / chỉ số dưới vẽ nhỏ và nâng – hạ đúng dạng toán.
+  function expLabel(x, y, color) {
+    ctx.fillStyle = color; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+    ctx.font = "italic 600 16px 'Times New Roman', serif";
+    ctx.fillText("y = a", x, y);
+    const w = ctx.measureText("y = a").width;
+    ctx.font = "italic 600 12px 'Times New Roman', serif";
+    ctx.fillText("x", x + w + 1, y - 8);
+  }
+  function logLabel(x, y, color) {
+    ctx.fillStyle = color; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+    ctx.font = "italic 600 16px 'Times New Roman', serif";
+    ctx.fillText("y = log", x, y);
+    const w = ctx.measureText("y = log").width;
+    ctx.font = "italic 600 12px 'Times New Roman', serif";
+    ctx.fillText("a", x + w + 1, y + 7);
+    ctx.font = "italic 600 16px 'Times New Roman', serif";
+    ctx.fillText(" x", x + w + 10, y);
+  }
+  function drawCurve(pts, color) {
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.beginPath();
+    let started = false;
+    for (const [x, y] of pts) {
+      if (x < view.xMin - 1 || x > view.xMax + 1 || y < view.yMin - 1 || y > view.yMax + 1) { started = false; continue; }
+      const px = view.X(x), py = view.Y(y);
+      if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+    }
+    ctx.stroke(); ctx.restore();
+  }
+  // Điểm neo nhãn công thức: chọn theo tung độ đích trên chính đường cong để nhãn không đè đồ thị.
+  function expAnchor() {
+    const yT = P.a > 1 ? 4.6 : 3.2;
+    const xT = clamp(Math.log(yT) / Math.log(P.a), view.xMin + 0.4, view.xMax - 1.4);
+    return [xT, Math.pow(P.a, xT)];
+  }
+  function logAnchor() {
+    const yT = P.a > 1 ? 2.6 : -1.6;
+    const xT = clamp(Math.pow(P.a, yT), 0.15, view.xMax - 1.6);
+    return [xT, Math.log(xT) / Math.log(P.a)];
+  }
+  function render() {
+    if (!W || !H) return;
+    computeView();
+    ctx.clearRect(0, 0, W, H);
+    const { xMin, xMax, yMin, yMax } = view;
+
+    // lưới + số trên trục
+    ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+      if ($("chkGrid").checked && gx !== 0) {
+        ctx.strokeStyle = "#e8edf6"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(view.X(gx), 0); ctx.lineTo(view.X(gx), H); ctx.stroke();
+      }
+      if (gx !== 0) { ctx.fillStyle = "#5b6478"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillText(String(gx).replace("-", "−"), view.X(gx), view.Y(0) + 6); }
+    }
+    for (let gy = Math.ceil(yMin); gy <= Math.floor(yMax); gy++) {
+      if ($("chkGrid").checked && gy !== 0) {
+        ctx.strokeStyle = "#e8edf6"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, view.Y(gy)); ctx.lineTo(W, view.Y(gy)); ctx.stroke();
+      }
+      if (gy !== 0) { ctx.fillStyle = "#5b6478"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillText(String(gy).replace("-", "−"), view.X(0) - 7, view.Y(gy)); }
+    }
+
+    // đường đối xứng y = x
+    if ($("chkDiag").checked) {
+      const lo = Math.max(xMin, yMin), hi = Math.min(xMax, yMax);
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.6; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(view.X(lo), view.Y(lo)); ctx.lineTo(view.X(hi), view.Y(hi)); ctx.stroke();
+      ctx.setLineDash([]);
+      label("y = x", view.X(hi) - 8, view.Y(hi) + 16, "#64748b", "right", true);
+    }
+
+    // trục tọa độ
+    ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(0, view.Y(0)); ctx.lineTo(W, view.Y(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(view.X(0), 0); ctx.lineTo(view.X(0), H); ctx.stroke();
+    ctx.fillStyle = "#64748b";
+    ctx.beginPath(); ctx.moveTo(W - 2, view.Y(0)); ctx.lineTo(W - 12, view.Y(0) - 5); ctx.lineTo(W - 12, view.Y(0) + 5); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(view.X(0), 2); ctx.lineTo(view.X(0) - 5, 12); ctx.lineTo(view.X(0) + 5, 12); ctx.closePath(); ctx.fill();
+    label("x", W - 16, view.Y(0) - 14, "#334155", "right", true);
+    label("y", view.X(0) + 12, 14, "#334155", "left", true);
+    label("O", view.X(0) - 8, view.Y(0) + 14, "#334155", "right", true);
+
+    // tiệm cận: y = 0 (hàm mũ, vàng) và x = 0 (hàm lôgarit, tím), nét đứt đè lên trục
+    if ($("chkAsym").checked) {
+      ctx.lineWidth = 3; ctx.setLineDash([9, 6]);
+      ctx.strokeStyle = "rgba(180,83,9,.75)";
+      ctx.beginPath(); ctx.moveTo(0, view.Y(0)); ctx.lineTo(W, view.Y(0)); ctx.stroke();
+      ctx.strokeStyle = "rgba(124,58,237,.75)";
+      ctx.beginPath(); ctx.moveTo(view.X(0), 0); ctx.lineTo(view.X(0), H); ctx.stroke();
+      ctx.setLineDash([]);
+      label("Tiệm cận ngang y = 0", W - 12, view.Y(0) + 32, "#b45309", "right", true);
+      label("Tiệm cận đứng x = 0", view.X(0) + 10, H - 16, "#7c3aed", "left", true);
+    }
+
+    // hai đồ thị: hàm mũ lấy mẫu theo x, hàm lôgarit lấy mẫu theo y (x = a^y)
+    const expPts = [], logPts = [];
+    for (let x = Math.max(xMin, -7); x <= Math.min(xMax, 7); x += 0.02) expPts.push([x, Math.pow(P.a, x)]);
+    for (let y = Math.max(yMin, -7); y <= Math.min(yMax, 7); y += 0.02) logPts.push([Math.pow(P.a, y), y]);
+    drawCurve(expPts, "#1d4ed8");
+    drawCurve(logPts, "#e11d48");
+    const ea = expAnchor(), la = logAnchor();
+    expLabel(clamp(view.X(ea[0]) + (P.a > 1 ? 14 : -72), 8, W - 78),
+             clamp(view.Y(ea[1]) + (P.a > 1 ? -18 : 26), 16, H - 16), "#1d4ed8");
+    logLabel(clamp(view.X(la[0]) + 14, 8, W - 108),
+             clamp(view.Y(la[1]) + (W < 560 ? 50 : (P.a > 1 ? 24 : 38)), 16, H - 16), "#e11d48");
+
+    // điểm đặc biệt (0; 1) và (1; 0)
+    for (const [x, y, c, t, dx, dy] of [[0, 1, "#1d4ed8", "(0; 1)", -12, 18], [1, 0, "#e11d48", "(1; 0)", 12, 18]]) {
+      ctx.fillStyle = "#fff"; ctx.strokeStyle = c; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(view.X(x), view.Y(y), 5.5, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      label(t, view.X(x) + dx, view.Y(y) + dy, c, dx < 0 ? "right" : "left", true);
+    }
+
+    // điểm M, điểm đối xứng M' và đoạn MM'
+    const y0 = pow(), mx = view.X(P.x0), my = view.Y(y0), mpx = view.X(y0), mpy = view.Y(P.x0);
+    if ($("chkSeg").checked) {
+      ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mpx, mpy); ctx.stroke();
+      ctx.strokeStyle = "rgba(100,116,139,.65)"; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(mx, my); ctx.lineTo(mx, view.Y(0)); ctx.moveTo(mx, my); ctx.lineTo(view.X(0), my);
+      ctx.moveTo(mpx, mpy); ctx.lineTo(mpx, view.Y(0)); ctx.moveTo(mpx, mpy); ctx.lineTo(view.X(0), mpy);
+      ctx.stroke(); ctx.setLineDash([]);
+      // trung điểm của MM' nằm trên đường y = x
+      const midx = (P.x0 + y0) / 2;
+      ctx.fillStyle = "#334155";
+      ctx.beginPath(); ctx.arc(view.X(midx), view.Y(midx), 3.6, 0, 2 * Math.PI); ctx.fill();
+    }
+    ctx.fillStyle = "#1d4ed8"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(mx, my, 9, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#e11d48";
+    ctx.beginPath(); ctx.arc(mpx, mpy, 9, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    tag("M (" + trim(P.x0) + "; " + trim(y0) + ")", mx + 14, my - 18, "#1d4ed8");
+    tag("M′ (" + trim(y0) + "; " + trim(P.x0) + ")", mpx + 14, mpy + 18, "#e11d48");
+  }
+
+  // ---------- CHỮ / BẢNG ----------
+  function updateText() {
+    const y0 = pow();
+    $("pav").textContent = Math.abs(P.a - Math.E) < 1e-12 ? "e ≈ 2,718" : trim(P.a);
+    $("px0v").textContent = trim(P.x0);
+    $("pP0v").textContent = trim(P.P0) + " triệu";
+    $("prv").textContent = fmt(P.r, 1) + " %/năm";
+    $("ptv").textContent = trim(P.t) + " năm";
+    $("rM").textContent = "(" + trim(P.x0) + "; " + trim(y0) + ")";
+    $("rMp").textContent = "(" + trim(y0) + "; " + trim(P.x0) + ")";
+    $("rPow").textContent = trim(y0);
+    $("rLog").textContent = trim(logBack()) + " = x₀";
+    $("rMono").textContent = P.a > 1
+      ? "Vì a = " + trim(P.a) + " > 1 nên cả hai hàm số đều đồng biến trên tập xác định của chúng."
+      : "Vì 0 < a = " + trim(P.a) + " < 1 nên cả hai hàm số đều nghịch biến trên tập xác định của chúng.";
+    $("rMono").style.color = "var(--ink)";
+    $("rA").textContent = fmt(amount(), 1) + " triệu đồng";
+    $("rFactor").textContent = fmt(Math.exp(P.r / 100), 4);
+    $("rDoubleLab").textContent = P.r < 0 ? "Thời gian còn một nửa" : "Thời gian gấp đôi";
+    $("rDouble").textContent = P.r === 0 ? "không đổi" : fmt(doubleTime()) + " năm";
+    $("rMode").textContent = P.r > 0 ? "Tăng trưởng" : (P.r < 0 ? "Phân rã" : "Không đổi");
+  }
+  function refresh() { render(); updateText(); }
+
+  // ---------- SỰ KIỆN ----------
+  let prevA = P.a;
+  $("pa").addEventListener("input", e => {
+    let v = +e.target.value;
+    if (Math.abs(v - 1) < 1e-9) {           // chặn cơ số a = 1: nảy sang phía đang kéo tới
+      v = prevA < 1 ? 1.05 : 0.95;
+      e.target.value = v;
+      $("msg").textContent = "Cơ số a phải khác 1 nên mô phỏng tự chuyển a sang " + trim(v) + ".";
+    } else $("msg").textContent = "";
+    P.a = v; prevA = v; refresh();
+  });
+  document.querySelectorAll("button.preset").forEach(b => b.addEventListener("click", () => {
+    P.a = +b.dataset.a; prevA = P.a;
+    $("pa").value = clamp(Math.round(P.a / 0.05) * 0.05, 0.2, 4);
+    $("msg").textContent = "";
+    refresh();
+  }));
+  $("px0").addEventListener("input", e => { P.x0 = +e.target.value; refresh(); });
+  $("pP0").addEventListener("input", e => { P.P0 = +e.target.value; refresh(); });
+  $("pr").addEventListener("input", e => { P.r = +e.target.value; refresh(); });
+  $("pt").addEventListener("input", e => { P.t = +e.target.value; refresh(); });
+  ["chkDiag", "chkAsym", "chkSeg", "chkGrid"].forEach(id => $(id).addEventListener("change", render));
+
+  let dragMode = null;
+  const toData = e => {
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left - view.ox) / view.scale,
+             y: (view.oy - (e.clientY - r.top)) / view.scale };
+  };
+  cv.addEventListener("pointerdown", e => {
+    if (!view) return;
+    const d = toData(e), y0 = pow();
+    const dM = Math.hypot(d.x - P.x0, d.y - y0) * view.scale;
+    const dMp = Math.hypot(d.x - y0, d.y - P.x0) * view.scale;
+    if (Math.min(dM, dMp) < 32) {
+      dragMode = dM <= dMp ? "M" : "Mp";
+      cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing";
+    }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!dragMode) return;
+    const d = toData(e);
+    const v = dragMode === "M" ? d.x : d.y;   // kéo M' theo tung độ vì M'(a^x0; x0)
+    P.x0 = clamp(Math.round(v * 10) / 10, -3, 3);
+    $("px0").value = P.x0;
+    refresh();
+  });
+  const stopDrag = () => { dragMode = null; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  $("btnRec").addEventListener("click", () => {
+    const y0 = pow();
+    records.push({ a: P.a, x0: P.x0, y0, log: logBack(), r: P.r, t: P.t, A: amount() });
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + trim(P.a) + "</td><td>" + trim(P.x0) +
+      "</td><td>(" + trim(P.x0) + "; " + trim(y0) + ")</td><td>(" + trim(y0) + "; " + trim(P.x0) +
+      ")</td><td>" + trim(logBack()) + "</td><td>" + fmt(P.r, 1) + "</td><td>" + trim(P.t) +
+      "</td><td>" + fmt(amount(), 1) + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi trường hợp lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan", "a", "x0", "M_x", "M_y", "Mp_x", "Mp_y", "log_a(a^x0)", "r (%/nam)", "t (nam)", "A(t) (trieu)"]]
+      .concat(records.map((r, i) => [i + 1, r.a, r.x0, r.x0, r.y0, r.y0, r.x0, r.log, r.r, r.t, r.A]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-ham-mu-logarit.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    Object.assign(P, { a: 2, x0: 2, P0: 100, r: 6, t: 10 });
+    prevA = 2;
+    $("pa").value = 2; $("px0").value = 2; $("pP0").value = 100; $("pr").value = 6; $("pt").value = 10;
+    $("chkDiag").checked = $("chkAsym").checked = $("chkSeg").checked = $("chkGrid").checked = true;
+    $("msg").textContent = "";
+    refresh();
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>

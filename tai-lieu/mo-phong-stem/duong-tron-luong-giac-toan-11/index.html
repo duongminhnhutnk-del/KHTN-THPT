@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đường tròn lượng giác – Mô phỏng Toán 11</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+td.hl,th.hl{background:#fef3c7;font-weight:700}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.15;font-size:.92em}
+.frac>span:first-child{padding:0 3px}
+.frac>span:last-child{border-top:1px solid currentColor;padding:0 3px}
+.sqrt{border-top:1px solid currentColor;padding:0 1px}
+.special{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 2px}
+.special button{padding:6px 2px;font-size:.85rem;background:#e7ecf6;color:var(--ink)}
+.special button:hover{background:#d7e2f7}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Đường tròn lượng giác quay</h1>
+  <span class="tag">Toán 11 · Bài 1. Giá trị lượng giác của góc lượng giác · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Đường tròn lượng giác đơn vị. Kéo điểm M trên đường tròn để thay đổi góc alpha và quan sát sin, cos, tan, cot."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Điều khiển góc <span class="var">α</span></h2>
+      <div class="ctrl"><label for="deg">Góc <span class="var">α</span> (độ)</label><output id="degv"></output>
+        <input type="range" id="deg" min="-720" max="720" step="1" value="60"></div>
+      <div class="ctrl"><label for="rad">Góc <span class="var">α</span> (radian)</label><output id="radv"></output>
+        <input type="range" id="rad" min="-12.57" max="12.57" step="0.01" value="1.05"></div>
+      <div class="ctrl"><label for="spd">Tốc độ quay tự động</label><output id="spdv"></output>
+        <input type="range" id="spd" min="5" max="180" step="5" value="45"></div>
+      <p class="note">Góc đặc biệt (bấm để nhảy tới):</p>
+      <div class="special" id="special"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkTan" checked> Hiện trục tang và trục côtang</label>
+        <label><input type="checkbox" id="chkSign" checked> Tô màu và ghi dấu theo cung phần tư</label>
+        <label><input type="checkbox" id="chkSpecial" checked> Đánh dấu các góc đặc biệt</label>
+        <label><input type="checkbox" id="chkSnap" checked> Kéo điểm thì hít vào góc đặc biệt</label>
+        <label><input type="checkbox" id="chkDir"> Quay theo chiều âm (cùng chiều kim đồng hồ)</label>
+      </div>
+      <div class="btns">
+        <button id="btnRun">▶ Bắt đầu quay</button>
+        <button id="btnPlus" class="secondary">α + 360°</button>
+        <button id="btnRec" class="secondary">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Giá trị lượng giác</h2>
+      <div class="readout">
+        <div class="hot"><small>Góc <span class="var">α</span></small><b id="rDeg">–</b></div>
+        <div class="hot"><small>Góc <span class="var">α</span> (radian)</small><b id="rRad">–</b></div>
+        <div><small>Điểm <span class="var">M</span>(cos <span class="var">α</span>; sin <span class="var">α</span>)</small><b id="rM">–</b></div>
+        <div><small>Vị trí của điểm <span class="var">M</span></small><b id="rQuad">–</b></div>
+        <div><small>sin <span class="var">α</span></small><b id="rSin">–</b></div>
+        <div><small>cos <span class="var">α</span></small><b id="rCos">–</b></div>
+        <div><small>tan <span class="var">α</span></small><b id="rTan">–</b></div>
+        <div><small>cot <span class="var">α</span></small><b id="rCot">–</b></div>
+      </div>
+      <p class="note" id="rExact" style="margin-top:8px"></p>
+      <p class="note" id="rSign" style="margin-top:4px"></p>
+    </div>
+
+    <div class="card">
+      <h2>Bảng dấu theo cung phần tư</h2>
+      <table id="signTable">
+        <thead><tr><th></th><th data-q="1">I</th><th data-q="2">II</th><th data-q="3">III</th><th data-q="4">IV</th></tr></thead>
+        <tbody>
+          <tr><th>sin <span class="var">α</span></th><td data-q="1">+</td><td data-q="2">+</td><td data-q="3">−</td><td data-q="4">−</td></tr>
+          <tr><th>cos <span class="var">α</span></th><td data-q="1">+</td><td data-q="2">−</td><td data-q="3">−</td><td data-q="4">+</td></tr>
+          <tr><th>tan <span class="var">α</span></th><td data-q="1">+</td><td data-q="2">−</td><td data-q="3">+</td><td data-q="4">−</td></tr>
+          <tr><th>cot <span class="var">α</span></th><td data-q="1">+</td><td data-q="2">−</td><td data-q="3">+</td><td data-q="4">−</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:8px">Cột được tô vàng là cung phần tư chứa điểm <span class="var">M</span> hiện tại.</p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh đọc được sin <span class="var">α</span>, cos <span class="var">α</span> là toạ độ của điểm <span class="var">M</span> trên đường tròn lượng giác, xác định dấu của bốn giá trị lượng giác theo cung phần tư, nhớ giá trị đúng của các góc đặc biệt và giải thích khi nào tan <span class="var">α</span>, cot <span class="var">α</span> không xác định.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Kéo điểm <span class="var">M</span> quanh đường tròn, hoặc kéo thanh trượt độ / radian. 2) Bấm một góc đặc biệt rồi đối chiếu số thập phân với giá trị đúng. 3) Bấm “Bắt đầu quay” và quan sát dấu đổi khi <span class="var">M</span> qua các trục. 4) Bấm “α + 360°” để thấy các giá trị lượng giác không đổi. 5) Ghi số liệu ở vài góc rồi xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Đường tròn lượng giác có bán kính bằng 1, tâm là gốc toạ độ <span class="var">O</span>, điểm gốc là <span class="var">A</span>(1; 0). Góc dương đo ngược chiều kim đồng hồ, góc âm đo cùng chiều kim đồng hồ. tan <span class="var">α</span> = <span class="frac"><span>sin <span class="var">α</span></span><span>cos <span class="var">α</span></span></span> nên không xác định khi cos <span class="var">α</span> = 0; cot <span class="var">α</span> = <span class="frac"><span>cos <span class="var">α</span></span><span>sin <span class="var">α</span></span></span> nên không xác định khi sin <span class="var">α</span> = 0. Thanh trượt giới hạn <span class="var">α</span> trong hai vòng quay mỗi chiều (−720° đến 720°); ngoài khoảng đó các giá trị vẫn lặp lại theo chu kì 360°.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Với α = 200°, bốn giá trị lượng giác mang dấu gì?</summary>
+      <p>Gợi ý: 180° &lt; 200° &lt; 270° nên <span class="var">M</span> ở cung phần tư thứ III: sin và cos đều âm, còn tan và cot là tỉ số của hai số âm nên dương. Kéo tới 200° để kiểm tra.</p></details>
+    <details><summary>2. Khi nào tan α không xác định? Trên hình thấy điều gì?</summary>
+      <p>Gợi ý: bấm góc 90° rồi 270°. Đường thẳng <span class="var">OM</span> song song với trục tang nên không cắt trục tang; đồng thời cos <span class="var">α</span> = 0.</p></details>
+    <details><summary>3. sin α và cos α có thể lớn hơn 1 không?</summary>
+      <p>Gợi ý: cho quay tự động một vòng và theo dõi hai số đo. <span class="var">M</span> nằm trên đường tròn bán kính 1 nên toạ độ của <span class="var">M</span> luôn nằm trong đoạn [−1; 1].</p></details>
+    <details><summary>4. So sánh các giá trị lượng giác của α và α + 360°.</summary>
+      <p>Gợi ý: chọn một góc bất kì, ghi số liệu, bấm “α + 360°” rồi ghi tiếp. Điểm <span class="var">M</span> trở về đúng vị trí cũ nên bốn giá trị bằng nhau.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th><span class="var">α</span> (°)</th><th><span class="var">α</span> (rad)</th><th>sin <span class="var">α</span></th><th>cos <span class="var">α</span></th><th>tan <span class="var">α</span></th><th>cot <span class="var">α</span></th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu góc hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 4) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",").replace("-0,0000", "0,0000") : "–";
+  const DEG = Math.PI / 180;
+  const SPECIAL = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330];
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  // M(cos α; sin α) trên đường tròn đơn vị; tan α = sin α / cos α; cot α = cos α / sin α.
+  const S = { deg: 60, running: false, speed: 45 };
+  const records = [];
+  const model = deg => {
+    const a = deg * DEG, s = Math.sin(a), c = Math.cos(a);
+    return { rad: a, sin: s, cos: c,
+             tan: Math.abs(c) < 1e-12 ? null : s / c,
+             cot: Math.abs(s) < 1e-12 ? null : c / s };
+  };
+  const norm360 = deg => ((deg % 360) + 360) % 360;
+  function quadrant(deg) {
+    const n = norm360(deg);
+    if (Math.abs(n) < 1e-9 || Math.abs(n - 360) < 1e-9) return { q: 0, text: "trên tia Ox" };
+    if (Math.abs(n - 90) < 1e-9) return { q: 0, text: "trên tia Oy" };
+    if (Math.abs(n - 180) < 1e-9) return { q: 0, text: "trên tia đối của tia Ox" };
+    if (Math.abs(n - 270) < 1e-9) return { q: 0, text: "trên tia đối của tia Oy" };
+    if (n < 90) return { q: 1, text: "cung phần tư thứ I" };
+    if (n < 180) return { q: 2, text: "cung phần tư thứ II" };
+    if (n < 270) return { q: 3, text: "cung phần tư thứ III" };
+    return { q: 4, text: "cung phần tư thứ IV" };
+  }
+  const signText = v => v === null ? "không xác định" : Math.abs(v) < 1e-12 ? "bằng 0" : v > 0 ? "dương" : "âm";
+
+  // Giá trị đúng của góc đặc biệt, dựng từ góc nhọn tham chiếu và dấu theo cung phần tư.
+  const frac = (n, d) => '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>';
+  const SQ = n => '√<span class="sqrt">' + n + '</span>';
+  const BASE = { // [sin, cos, tan, cot] của góc nhọn 0°, 30°, 45°, 60°, 90°
+    0:  ["0", "1", "0", null],
+    30: [frac("1", "2"), frac(SQ(3), "2"), frac(SQ(3), "3"), SQ(3)],
+    45: [frac(SQ(2), "2"), frac(SQ(2), "2"), "1", "1"],
+    60: [frac(SQ(3), "2"), frac("1", "2"), SQ(3), frac(SQ(3), "3")],
+    90: ["1", "0", null, "0"]
+  };
+  function exactValues(deg) {
+    const n = norm360(deg);
+    const hit = SPECIAL.find(v => Math.abs(v - n) < 0.01);
+    if (hit === undefined) return null;
+    let ref, signs;
+    if (hit <= 90) { ref = hit; signs = [1, 1, 1, 1]; }
+    else if (hit < 180) { ref = 180 - hit; signs = [1, -1, -1, -1]; }
+    else if (hit === 180) { ref = 0; signs = [1, -1, 1, 1]; }
+    else if (hit < 270) { ref = hit - 180; signs = [-1, -1, 1, 1]; }
+    else if (hit === 270) { ref = 90; signs = [-1, 1, 1, 1]; }
+    else { ref = 360 - hit; signs = [-1, 1, -1, -1]; }
+    return BASE[ref].map((v, i) =>
+      v === null ? "không xác định" : (signs[i] < 0 && v !== "0" ? "−" : "") + v);
+  }
+  function radPiHtml(deg) { // dạng phân số của π khi α là số nguyên độ
+    if (Math.abs(deg - Math.round(deg)) > 1e-9 || Math.round(deg) === 0) return "";
+    let num = Math.round(deg), den = 180;
+    const g = (a, b) => b ? g(b, a % b) : a;
+    const d = g(Math.abs(num), den); num /= d; den /= d;
+    const sign = num < 0 ? "−" : "", an = Math.abs(num);
+    const top = (an === 1 ? "" : an) + "π";
+    return " = " + sign + (den === 1 ? top : frac(top, den));
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+  function label(text, x, y, color, align, size, italic) {
+    ctx.fillStyle = color;
+    ctx.font = (italic ? "italic " : "600 ") + (size || 13) + "px " +
+      (italic ? "'Times New Roman', serif" : "'Segoe UI', Roboto, Arial, sans-serif");
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+  }
+  function fracLabel(num, den, x, y, color) { // nhãn phân số trên canvas, ví dụ π trên 6
+    ctx.fillStyle = color; ctx.font = "600 12px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = "center";
+    if (!den) { ctx.textBaseline = "middle"; ctx.fillText(num, x, y); return; }
+    const w = Math.max(ctx.measureText(num).width, ctx.measureText(den).width) + 6;
+    ctx.textBaseline = "bottom"; ctx.fillText(num, x, y - 2);
+    ctx.textBaseline = "top"; ctx.fillText(den, x, y + 2);
+    ctx.strokeStyle = color; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x - w / 2, y); ctx.lineTo(x + w / 2, y); ctx.stroke();
+  }
+  function arrowHead(x, y, ang, color) {
+    ctx.fillStyle = color; ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x - 9 * Math.cos(ang - 0.42), y - 9 * Math.sin(ang - 0.42));
+    ctx.lineTo(x - 9 * Math.cos(ang + 0.42), y - 9 * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+  }
+  function render() {
+    if (!W || !H) return;
+    const m = model(S.deg);
+    const R = Math.min(W, H) * 0.355;
+    const cx = W * 0.47, cy = H * 0.52;
+    view = { cx, cy, R };
+    const X = x => cx + x * R, Y = y => cy - y * R;
+    ctx.clearRect(0, 0, W, H);
+
+    // tô màu cung phần tư
+    if ($("chkSign").checked) {
+      const cols = ["rgba(37,99,235,.07)", "rgba(5,150,105,.07)", "rgba(217,119,6,.08)", "rgba(225,29,72,.06)"];
+      for (let q = 0; q < 4; q++) {
+        ctx.fillStyle = cols[q]; ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, R, -q * Math.PI / 2, -(q + 1) * Math.PI / 2, true);
+        ctx.closePath(); ctx.fill();
+      }
+      const roman = ["I", "II", "III", "IV"];
+      const signs = ["sin +, cos +", "sin +, cos −", "sin −, cos −", "sin −, cos +"];
+      for (let q = 0; q < 4; q++) {
+        const a = (q * 90 + 45) * DEG;
+        const lx = cx + Math.cos(a) * R * 0.66, ly = cy - Math.sin(a) * R * 0.66;
+        label(roman[q], lx, ly - 9, "#64748b", "center", 15);
+        label(signs[q], lx, ly + 9, "#94a3b8", "center", 11);
+      }
+    }
+
+    // trục toạ độ
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(14, cy); ctx.lineTo(W - 14, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, H - 14); ctx.lineTo(cx, 14); ctx.stroke();
+    arrowHead(W - 14, cy, 0, "#94a3b8");
+    arrowHead(cx, 14, -Math.PI / 2, "#94a3b8");
+    label("x", W - 22, cy - 14, "#334155", "center", 16, true);
+    label("y", cx + 14, 22, "#334155", "center", 16, true);
+    label("O", cx - 13, cy + 14, "#334155", "center", 14, true);
+    label("1", X(1), cy + 15, "#64748b", "center", 12);
+    label("−1", X(-1), cy + 15, "#64748b", "center", 12);
+    label("1", cx - 14, Y(1), "#64748b", "center", 12);
+    label("−1", cx - 16, Y(-1), "#64748b", "center", 12);
+    label("A", X(1) - 7, cy - 15, "#334155", "right", 14, true);
+
+    // đường tròn đơn vị
+    ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke();
+
+    // góc đặc biệt: điểm đánh dấu + nhãn radian (bội của 30°)
+    if ($("chkSpecial").checked) {
+      ctx.fillStyle = "#64748b";
+      for (const d of SPECIAL) {
+        const a = d * DEG;
+        ctx.beginPath(); ctx.arc(X(Math.cos(a)), Y(Math.sin(a)), 3, 0, 2 * Math.PI); ctx.fill();
+      }
+      const labs = [["0", ""], ["π", "6"], ["π", "3"], ["π", "2"], ["2π", "3"], ["5π", "6"],
+                    ["π", ""], ["7π", "6"], ["4π", "3"], ["3π", "2"], ["5π", "3"], ["11π", "6"]];
+      labs.forEach(([num, den], i) => {
+        const a = i * 30 * DEG, rr = R + 30;
+        fracLabel(num, den, cx + Math.cos(a) * rr, cy - Math.sin(a) * rr, "#64748b");
+      });
+    }
+
+    // trục tang (x = 1) và trục côtang (y = 1)
+    if ($("chkTan").checked) {
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.4; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(X(1), Y(1.18)); ctx.lineTo(X(1), Y(-1.18)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(X(-1.18), Y(1)); ctx.lineTo(X(1.18), Y(1)); ctx.stroke();
+      ctx.setLineDash([]);
+      label("trục tang", X(1) + 6, Y(1.18) + 4, "#d97706", "left", 12);
+      label("trục côtang", X(-1.18), Y(1) - 27, "#7c3aed", "left", 12);
+      if (m.tan !== null) { // đoạn tan vẽ tới mép khung kèm mũi tên nếu vượt khung
+        const yEnd = Math.max(-1.18, Math.min(1.18, m.tan));
+        ctx.strokeStyle = "#d97706"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(X(1), Y(0)); ctx.lineTo(X(1), Y(yEnd)); ctx.stroke();
+        if (Math.abs(m.tan) > 1.18) arrowHead(X(1), Y(yEnd), m.tan > 0 ? -Math.PI / 2 : Math.PI / 2, "#d97706");
+        else { ctx.fillStyle = "#d97706"; ctx.beginPath(); ctx.arc(X(1), Y(m.tan), 4.5, 0, 2 * Math.PI); ctx.fill(); }
+        if (Math.abs(m.tan) > 0.1)
+          label("tan α", X(1) + 9, Y(Math.max(-0.85, Math.min(0.85, m.tan / 2))), "#b45309", "left", 13);
+      }
+      if (m.cot !== null) {
+        const xEnd = Math.max(-1.18, Math.min(1.18, m.cot));
+        ctx.strokeStyle = "#7c3aed"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(X(0), Y(1)); ctx.lineTo(X(xEnd), Y(1)); ctx.stroke();
+        if (Math.abs(m.cot) > 1.18) arrowHead(X(xEnd), Y(1), m.cot > 0 ? 0 : Math.PI, "#7c3aed");
+        else { ctx.fillStyle = "#7c3aed"; ctx.beginPath(); ctx.arc(X(m.cot), Y(1), 4.5, 0, 2 * Math.PI); ctx.fill(); }
+        if (Math.abs(m.cot) > 0.1)
+          label("cot α", X(Math.max(-0.85, Math.min(0.85, m.cot / 2))), Y(1) - 13, "#6d28d9", "center", 13);
+      }
+    }
+
+    // hình chiếu của M và các đoạn sin, cos
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(X(m.cos), Y(m.sin)); ctx.lineTo(X(m.cos), Y(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(m.cos), Y(m.sin)); ctx.lineTo(X(0), Y(m.sin)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(m.cos), Y(0)); ctx.stroke();
+    ctx.strokeStyle = "#e11d48";
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(0), Y(m.sin)); ctx.stroke();
+    if (Math.abs(m.cos) > 0.12) label("cos α", X(m.cos / 2), cy + 16, "#1d4ed8", "center", 13);
+    if (Math.abs(m.sin) > 0.12) { // nhãn sin α xoay dọc trục Oy để không chồng chữ dấu
+      ctx.save(); ctx.translate(cx - 14, Y(m.sin / 2)); ctx.rotate(-Math.PI / 2);
+      label("sin α", 0, 0, "#be123c", "center", 13); ctx.restore();
+    }
+
+    // cung góc α
+    const n = S.deg >= 0 ? norm360(S.deg) : -norm360(-S.deg);
+    if (Math.abs(n) > 0.5) {
+      ctx.strokeStyle = "#059669"; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(cx, cy, 44, 0, -n * DEG, n > 0); ctx.stroke();
+      const ea = n * DEG;
+      arrowHead(cx + 44 * Math.cos(ea), cy - 44 * Math.sin(ea),
+                n > 0 ? -ea - Math.PI / 2 : -ea + Math.PI / 2, "#059669");
+      const ma = n / 2 * DEG;
+      label("α", cx + 60 * Math.cos(ma), cy - 60 * Math.sin(ma), "#047857", "center", 16, true);
+    }
+
+    // bán kính OM và điểm M kéo được
+    ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(X(m.cos), Y(m.sin)); ctx.stroke();
+    ctx.fillStyle = "#e11d48"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(X(m.cos), Y(m.sin), 10, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    // nhãn M lệch theo phương tiếp tuyến để không chồng nhãn góc đặc biệt
+    label("M", X(m.cos) + 10 * m.cos + 15 * m.sin, Y(m.sin) - 10 * m.sin + 15 * m.cos,
+          "#be123c", "center", 15, true);
+  }
+
+  // ---------- CHỮ / BẢNG ----------
+  function updateText() {
+    const m = model(S.deg), quad = quadrant(S.deg);
+    $("degv").textContent = fmt(S.deg, Math.abs(S.deg - Math.round(S.deg)) < 1e-9 ? 0 : 1) + "°";
+    $("radv").textContent = fmt(m.rad, 2) + " rad";
+    $("spdv").textContent = S.speed + "°/giây";
+    $("rDeg").textContent = fmt(S.deg, Math.abs(S.deg - Math.round(S.deg)) < 1e-9 ? 0 : 1) + "°";
+    const piHtml = radPiHtml(S.deg);
+    $("rRad").innerHTML = fmt(m.rad, 3) + " rad" + (piHtml ? piHtml + " rad" : "");
+    $("rM").textContent = "(" + fmt(m.cos) + "; " + fmt(m.sin) + ")";
+    $("rQuad").textContent = quad.text;
+    $("rSin").textContent = fmt(m.sin);
+    $("rCos").textContent = fmt(m.cos);
+    $("rTan").textContent = m.tan === null ? "không xác định" : fmt(m.tan);
+    $("rCot").textContent = m.cot === null ? "không xác định" : fmt(m.cot);
+    const ex = exactValues(S.deg);
+    $("rExact").innerHTML = ex
+      ? "Giá trị đúng: sin <span class=\"var\">α</span> = " + ex[0] + "; cos <span class=\"var\">α</span> = " + ex[1] +
+        "; tan <span class=\"var\">α</span> = " + ex[2] + "; cot <span class=\"var\">α</span> = " + ex[3] + "."
+      : "Góc này không phải góc đặc biệt nên chỉ hiện giá trị gần đúng. Bấm một nút góc đặc biệt để xem giá trị đúng.";
+    $("rSign").textContent = "Dấu hiện tại: sin α " + signText(m.sin) + ", cos α " + signText(m.cos) +
+      ", tan α " + signText(m.tan) + ", cot α " + signText(m.cot) + ".";
+    document.querySelectorAll("#signTable [data-q]").forEach(el =>
+      el.classList.toggle("hl", +el.dataset.q === quad.q));
+  }
+  function refresh() { render(); updateText(); }
+  function setDeg(deg, from) {
+    S.deg = Math.min(720, Math.max(-720, deg));
+    if (from !== "deg") $("deg").value = Math.round(S.deg);
+    if (from !== "rad") $("rad").value = (S.deg * DEG).toFixed(2);
+    refresh();
+  }
+
+  // ---------- VÒNG LẶP QUAY TỰ ĐỘNG ----------
+  let last = 0;
+  function loop(ts) {
+    if (!S.running) return;
+    const dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+    let d = S.deg + ($("chkDir").checked ? -1 : 1) * S.speed * dt;
+    if (d > 720) d -= 1440;
+    if (d < -720) d += 1440;
+    setDeg(d);
+    requestAnimationFrame(loop);
+  }
+  function setRunning(on) {
+    S.running = on;
+    $("btnRun").textContent = on ? "⏸ Tạm dừng" : "▶ Bắt đầu quay";
+    if (on) { last = performance.now(); requestAnimationFrame(loop); }
+  }
+
+  // ---------- SỰ KIỆN ----------
+  const specialBox = $("special");
+  for (const d of SPECIAL) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = d + "°";
+    b.addEventListener("click", () => { setRunning(false); setDeg(d); });
+    specialBox.appendChild(b);
+  }
+  $("deg").addEventListener("input", e => setDeg(+e.target.value, "deg"));
+  $("rad").addEventListener("input", e => setDeg(+e.target.value / DEG, "rad"));
+  $("spd").addEventListener("input", e => { S.speed = +e.target.value; updateText(); });
+  ["chkTan", "chkSign", "chkSpecial"].forEach(id => $(id).addEventListener("change", render));
+  $("btnRun").addEventListener("click", () => setRunning(!S.running));
+  $("btnPlus").addEventListener("click", () => {
+    if (S.deg + 360 > 720) { $("msg").textContent = "Đã tới giới hạn 720° của thanh trượt; hãy đặt lại hoặc kéo về góc nhỏ hơn."; return; }
+    $("msg").textContent = "";
+    setDeg(S.deg + 360);
+  });
+
+  let dragging = false, prevAng = 0;
+  const pointerAng = e => {
+    const r = cv.getBoundingClientRect();
+    return Math.atan2(view.cy - (e.clientY - r.top), (e.clientX - r.left) - view.cx);
+  };
+  cv.addEventListener("pointerdown", e => {
+    if (!view) return;
+    dragging = true; prevAng = pointerAng(e);
+    cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing";
+    setRunning(false);
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const a = pointerAng(e);
+    let delta = (a - prevAng) / DEG;
+    while (delta > 180) delta -= 360;
+    while (delta < -180) delta += 360;
+    prevAng = a;
+    let d = S.deg + delta;
+    if ($("chkSnap").checked) {
+      const n = norm360(d);
+      const hit = SPECIAL.find(v => Math.min(Math.abs(v - n), 360 - Math.abs(v - n)) < 4);
+      if (hit !== undefined) d += ((hit - n + 540) % 360) - 180;
+    }
+    setDeg(d);
+  });
+  const stopDrag = () => { dragging = false; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  const cell = v => v === null ? "không xác định" : fmt(v);
+  $("btnRec").addEventListener("click", () => {
+    const m = model(S.deg);
+    records.push({ deg: S.deg, rad: m.rad, sin: m.sin, cos: m.cos, tan: m.tan, cot: m.cot });
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + fmt(S.deg, 1) + "</td><td>" + fmt(m.rad, 3) +
+      "</td><td>" + cell(m.sin) + "</td><td>" + cell(m.cos) + "</td><td>" + cell(m.tan) +
+      "</td><td>" + cell(m.cot) + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi số liệu lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const num = v => v === null ? "không xác định" : v.toFixed(4).replace(".", ",");
+    const rows = [["Lần", "α (độ)", "α (rad)", "sin α", "cos α", "tan α", "cot α"]]
+      .concat(records.map((r, i) => [i + 1, r.deg.toFixed(1).replace(".", ","), num(r.rad),
+                                     num(r.sin), num(r.cos), num(r.tan), num(r.cot)]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-duong-tron-luong-giac.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    setRunning(false);
+    S.speed = 45; $("spd").value = 45;
+    $("chkTan").checked = $("chkSign").checked = $("chkSpecial").checked = $("chkSnap").checked = true;
+    $("chkDir").checked = false;
+    $("msg").textContent = "";
+    setDeg(60);
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && S.running) setRunning(false); });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize(); setDeg(60);
+})();
+</script>
+</body>
+</html>

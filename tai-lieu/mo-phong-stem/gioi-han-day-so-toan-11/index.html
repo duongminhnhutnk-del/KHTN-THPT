@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giới hạn của dãy số – Mô phỏng Toán 11</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+tr.best td{background:#fef3c7;font-weight:700}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.95rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.15}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .28em}
+.frac .den{padding:0 .28em}
+.seqbtns{display:flex;flex-direction:column;gap:6px}
+.seqbtns button{background:#e7ecf6;color:var(--ink);text-align:left;font-weight:500;padding:7px 10px}
+.seqbtns button.on{background:var(--accent);color:#fff}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Giới hạn của dãy số</h1>
+  <span class="tag">Toán 11 · Bài 15. Giới hạn của dãy số · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Đồ thị các điểm của dãy số theo n, đường giới hạn L và dải epsilon. Kéo điểm đỏ để đổi chỉ số n đang xét."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Chọn dãy số</h2>
+      <div class="seqbtns" id="seqBtns"></div>
+      <div class="problem" style="margin-top:10px" id="formulaBox"></div>
+      <p class="note" style="margin-top:8px">Kéo <b style="color:var(--accent2)">điểm đỏ</b> trên hình (hoặc thanh trượt chỉ số) để xét từng số hạng. Điểm xanh lá nằm trong dải <span class="var">ε</span>, điểm xám còn nằm ngoài dải.</p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="eps">Độ gần yêu cầu <span class="var">ε</span></label><output id="epsv"></output>
+        <input type="range" id="eps" min="0" max="7" step="1" value="2"></div>
+      <div class="ctrl"><label for="probe">Chỉ số đang xét <span class="var">n</span></label><output id="probev"></output>
+        <input type="range" id="probe" min="1" max="300" step="1" value="10"></div>
+      <div class="ctrl"><label for="nstart">Hiển thị từ <span class="var">n</span> =</label><output id="nstartv"></output>
+        <input type="range" id="nstart" min="1" max="250" step="1" value="1"></div>
+      <div class="ctrl"><label for="nmax">Hiển thị đến <span class="var">n</span> =</label><output id="nmaxv"></output>
+        <input type="range" id="nmax" min="20" max="300" step="5" value="60"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkBand" checked> Hiện dải <span class="var">ε</span> quanh <span class="var">L</span></label>
+        <label><input type="checkbox" id="chkN0" checked> Hiện mốc <span class="var">N</span><sub>0</sub></label>
+      </div>
+      <div class="btns">
+        <button id="btnTail">Phóng to đuôi dãy</button>
+        <button id="btnWhole" class="secondary">Xem toàn cảnh</button>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả</h2>
+      <div class="readout">
+        <div class="hot"><small>Giới hạn <span class="var">L</span> = lim <span class="var">u</span><sub><span class="var">n</span></sub></small><b id="rL">–</b></div>
+        <div class="hot"><small>Mốc <span class="var">N</span><sub>0</sub> nhỏ nhất: mọi <span class="var">n</span> ≥ <span class="var">N</span><sub>0</sub> đều có |<span class="var">u</span><sub><span class="var">n</span></sub> − <span class="var">L</span>| &lt; <span class="var">ε</span></small><b id="rN0">–</b></div>
+        <div><small>Số hạng đang xét <span class="var">u</span><sub id="rProbeSub">10</sub></small><b id="rU">–</b></div>
+        <div><small>Khoảng cách |<span class="var">u</span><sub><span class="var">n</span></sub> − <span class="var">L</span>| tại điểm đỏ</small><b id="rDiff">–</b></div>
+        <div><small>|<span class="var">u</span><sub><span class="var">N</span>0</sub> − <span class="var">L</span>| tại mốc</small><b id="rDiffN0">–</b></div>
+        <div><small>|<span class="var">u</span><sub><span class="var">N</span>0−1</sub> − <span class="var">L</span>| ngay trước mốc</small><b id="rDiffPrev">–</b></div>
+      </div>
+      <p class="note" id="rNote" style="margin-top:8px"></p>
+    </div>
+
+    <div class="card">
+      <h2>Giá trị một số số hạng</h2>
+      <table>
+        <thead><tr><th><span class="var">n</span></th><th><span class="var">u</span><sub><span class="var">n</span></sub></th><th>|<span class="var">u</span><sub><span class="var">n</span></sub> − <span class="var">L</span>|</th></tr></thead>
+        <tbody id="tbVals"></tbody>
+      </table>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh hiểu lim <span class="var">u</span><sub><span class="var">n</span></sub> = <span class="var">L</span> nghĩa là các số hạng tiến gần <span class="var">L</span> tùy ý khi <span class="var">n</span> đủ lớn: với mọi độ gần <span class="var">ε</span> cho trước đều tìm được mốc <span class="var">N</span><sub>0</sub> sao cho từ đó trở đi mọi số hạng nằm trong dải (<span class="var">L</span> − <span class="var">ε</span>; <span class="var">L</span> + <span class="var">ε</span>).</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Chọn một dãy, kéo điểm đỏ cho <span class="var">n</span> tăng dần và quan sát các điểm ép sát đường giới hạn. 2) Thu hẹp <span class="var">ε</span> từng nấc, đọc mốc <span class="var">N</span><sub>0</sub> tương ứng. 3) Bấm “Phóng to đuôi dãy” để nhìn rõ các điểm quanh mốc <span class="var">N</span><sub>0</sub>. 4) Ghi số liệu với vài giá trị <span class="var">ε</span> khác nhau rồi xuất CSV để so sánh tốc độ hội tụ của các dãy.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Hình vẽ chỉ hiện một đoạn đầu hữu hạn của dãy (đến <span class="var">n</span> = 300); kết luận về giới hạn dựa vào công thức của dãy, không dựa vào việc “nhìn thấy” hết vô hạn số hạng. Mốc <span class="var">N</span><sub>0</sub> được tính từ biểu thức đúng của |<span class="var">u</span><sub><span class="var">n</span></sub> − <span class="var">L</span>|, và là mốc nhỏ nhất vì khoảng cách này giảm dần theo <span class="var">n</span> ở bốn dãy hội tụ trong mô phỏng. Dãy (−1)<sup><span class="var">n</span></sup> dao động giữa −1 và 1 nên không có giới hạn.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Thu hẹp ε gấp 10 lần thì N<sub>0</sub> tăng khoảng bao nhiêu lần?</summary>
+      <p>Gợi ý: với dãy đầu tiên, thử <span class="var">ε</span> = 0,1 rồi 0,01 rồi 0,001 và ghi số liệu. So sánh với dãy 1 + (−<span class="frac"><span class="num">1</span><span class="den">2</span></span>)<sup><span class="var">n</span></sup>: dãy nào “về đích” nhanh hơn hẳn, vì sao?</p></details>
+    <details><summary>2. Vì sao các điểm của dãy thứ hai nằm luân phiên trên và dưới đường L?</summary>
+      <p>Gợi ý: xét dấu của (−<span class="frac"><span class="num">1</span><span class="den">2</span></span>)<sup><span class="var">n</span></sup> khi <span class="var">n</span> chẵn và khi <span class="var">n</span> lẻ. Điều đó có cản trở dãy tiến tới 1 không?</p></details>
+    <details><summary>3. Có số hạng nào bằng đúng giới hạn L không?</summary>
+      <p>Gợi ý: kéo điểm đỏ rà soát và nhìn bảng giá trị. Với dãy <span class="frac"><span class="num"><span class="var">n</span></span><span class="den"><span class="var">n</span> + 1</span></span>, phương trình <span class="var">u</span><sub><span class="var">n</span></sub> = 1 có nghiệm không? Giới hạn có đòi hỏi dãy phải “chạm” tới <span class="var">L</span> không?</p></details>
+    <details><summary>4. Vì sao dãy (−1)<sup>n</sup> không có giới hạn dù các số hạng không “đi xa”?</summary>
+      <p>Gợi ý: chọn <span class="var">ε</span> = 0,5. Dù đặt đường <span class="var">L</span> ở đâu, dải (<span class="var">L</span> − 0,5; <span class="var">L</span> + 0,5) có chứa được cả hai giá trị −1 và 1 không?</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>Dãy</th><th><span class="var">ε</span></th><th><span class="var">L</span></th><th><span class="var">N</span><sub>0</sub></th><th>|<span class="var">u</span><sub><span class="var">N</span>0</sub> − <span class="var">L</span>|</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu cặp (<span class="var">ε</span>; <span class="var">N</span><sub>0</sub>) hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 4) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const trim = x => Number.isFinite(x) ? fmt(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 4).replace(/0+$/, "").replace(/,$/, "") : "–";
+  const V = s => '<span class="var">' + s + "</span>";
+  const FR = (a, b) => '<span class="frac"><span class="num">' + a + '</span><span class="den">' + b + "</span></span>";
+
+  // ---------- MÔ HÌNH ----------
+  // diff(n) là biểu thức đúng của |u_n − L| (giảm dần theo n) để tính N0 không sai số làm tròn
+  const SEQS = [
+    { name: "Dãy 1", plain: "(2n+1)/(n+3)",
+      html: V("u") + "<sub>" + V("n") + "</sub> = " + FR("2" + V("n") + " + 1", V("n") + " + 3"),
+      u: n => (2 * n + 1) / (n + 3), L: 2, diff: n => 5 / (n + 3),
+      note: "Chia cả tử và mẫu cho n: tử tiến tới 2, mẫu tiến tới 1 nên giới hạn bằng 2." },
+    { name: "Dãy 2", plain: "1+(-1/2)^n",
+      html: V("u") + "<sub>" + V("n") + "</sub> = 1 + (−" + FR("1", "2") + ")<sup>" + V("n") + "</sup>",
+      u: n => 1 + Math.pow(-0.5, n), L: 1, diff: n => Math.pow(0.5, n),
+      note: "Số hạng lũy thừa đổi dấu luân phiên nhưng độ lớn giảm một nửa sau mỗi bước nên tiến tới 0." },
+    { name: "Dãy 3", plain: "n/(n+1)",
+      html: V("u") + "<sub>" + V("n") + "</sub> = " + FR(V("n"), V("n") + " + 1"),
+      u: n => n / (n + 1), L: 1, diff: n => 1 / (n + 1),
+      note: "Viết lại thành 1 trừ đi một phân số có mẫu n + 1; phần bị trừ tiến tới 0 nên giới hạn bằng 1, dù không số hạng nào bằng 1." },
+    { name: "Dãy 4", plain: "(n^2+1)/(2n^2)",
+      html: V("u") + "<sub>" + V("n") + "</sub> = " + FR(V("n") + "<sup>2</sup> + 1", "2" + V("n") + "<sup>2</sup>"),
+      u: n => (n * n + 1) / (2 * n * n), L: 0.5, diff: n => 1 / (2 * n * n),
+      note: "Chia cả tử và mẫu cho n², phần chứa n ở mẫu tiến tới 0 nên giới hạn bằng 0,5." },
+    { name: "Dãy 5", plain: "(-1)^n",
+      html: V("u") + "<sub>" + V("n") + "</sub> = (−1)<sup>" + V("n") + "</sup>",
+      u: n => (n % 2 ? -1 : 1), L: null, diff: null,
+      note: "Các số hạng luân phiên −1 và 1, không ép sát một số nào nên dãy không có giới hạn." }
+  ];
+  const EPS_LIST = [0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.001];
+  const P = { seq: 0, epsIdx: 2, probe: 10, nstart: 1, nmax: 60 };
+  const records = [];
+  const seq = () => SEQS[P.seq];
+  const eps = () => EPS_LIST[P.epsIdx];
+
+  function findN0() {
+    const s = seq();
+    if (s.L === null) return null;
+    // diff giảm dần nên mốc đầu tiên thỏa mãn là mốc nhỏ nhất dùng được cho mọi n lớn hơn
+    let lo = 1, hi = 1;
+    while (s.diff(hi) >= eps()) { hi *= 2; if (hi > 2e7) return null; }
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (s.diff(mid) < eps()) hi = mid; else lo = mid + 1; }
+    return lo;
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+  function computeView() {
+    const s = seq(), padL = 56, padB = 46, padT = 46, padR = 22;
+    let yLo = Infinity, yHi = -Infinity;
+    for (let n = P.nstart; n <= P.nmax; n++) { const y = s.u(n); yLo = Math.min(yLo, y); yHi = Math.max(yHi, y); }
+    if (s.L !== null) { yLo = Math.min(yLo, s.L - eps()); yHi = Math.max(yHi, s.L + eps()); }
+    const pad = Math.max((yHi - yLo) * 0.14, 0.04); yLo -= pad; yHi += pad;
+    view = { padL, padB, yLo, yHi,
+      X: n => padL + (n - P.nstart) / Math.max(P.nmax - P.nstart, 1) * (W - padL - padR),
+      Y: y => padT + (yHi - y) / (yHi - yLo) * (H - padT - padB) };
+  }
+  function label(text, x, y, color, align, bold) {
+    ctx.fillStyle = color; ctx.font = (bold ? "700 " : "600 ") + "13px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle"; ctx.fillText(text, x, y);
+  }
+  function render() {
+    if (!W || !H) return;
+    computeView();
+    const s = seq(), e = eps(), N0 = findN0();
+    ctx.clearRect(0, 0, W, H);
+    // dải epsilon
+    if (s.L !== null && $("chkBand").checked) {
+      ctx.fillStyle = "rgba(5,150,105,.14)";
+      ctx.fillRect(view.padL, view.Y(s.L + e), W - view.padL - 22, view.Y(s.L - e) - view.Y(s.L + e));
+      ctx.strokeStyle = "rgba(5,150,105,.55)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
+      for (const y of [s.L + e, s.L - e]) { ctx.beginPath(); ctx.moveTo(view.padL, view.Y(y)); ctx.lineTo(W - 22, view.Y(y)); ctx.stroke(); }
+      ctx.setLineDash([]);
+      label("L + ε", W - 26, view.Y(s.L + e) - 9, "#047857", "right");
+      label("L − ε", W - 26, view.Y(s.L - e) + 9, "#047857", "right");
+    }
+    // lưới ngang + nhãn trục tung
+    ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let i = 0; i <= 4; i++) {
+      const y = view.yLo + (view.yHi - view.yLo) * i / 4;
+      ctx.strokeStyle = "#e8edf6"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(view.padL, view.Y(y)); ctx.lineTo(W - 22, view.Y(y)); ctx.stroke();
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillText(fmt(y, 2), view.padL - 7, view.Y(y));
+    }
+    // trục hoành + vạch n
+    const yAxis = H - view.padB;
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(view.padL, yAxis); ctx.lineTo(W - 22, yAxis); ctx.stroke();
+    const span = P.nmax - P.nstart;
+    const step = span <= 30 ? 5 : span <= 80 ? 10 : span <= 160 ? 20 : 50;
+    ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let n = Math.ceil(P.nstart / step) * step; n <= P.nmax; n += step) {
+      if (n === 0) continue;
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(view.X(n), yAxis); ctx.lineTo(view.X(n), yAxis + 5); ctx.stroke();
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText(String(n), view.X(n), yAxis + 7);
+    }
+    label("n", W - 22, yAxis + 24, "#334155", "right", true);
+    label("u", 14, 16, "#334155", "left", true);
+    ctx.font = "700 10px 'Segoe UI', Roboto, Arial, sans-serif"; ctx.fillStyle = "#334155";
+    ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText("n", 24, 22);
+    // đường giới hạn L
+    if (s.L !== null) {
+      ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2; ctx.setLineDash([8, 5]);
+      ctx.beginPath(); ctx.moveTo(view.padL, view.Y(s.L)); ctx.lineTo(W - 22, view.Y(s.L)); ctx.stroke();
+      ctx.setLineDash([]);
+      label("Giới hạn L = " + trim(s.L), view.padL + 8, view.Y(s.L) - 12, "#92400e", "left", true);
+    } else {
+      label("Không có giới hạn: các điểm nhảy qua lại giữa −1 và 1", view.padL + 8, 16, "#be123c", "left", true);
+    }
+    // mốc N0
+    if (N0 !== null && $("chkN0").checked && N0 >= P.nstart && N0 <= P.nmax) {
+      ctx.strokeStyle = "#7c3aed"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(view.X(N0), 26); ctx.lineTo(view.X(N0), yAxis); ctx.stroke(); ctx.setLineDash([]);
+      label("N₀ = " + N0, Math.min(view.X(N0) + 6, W - 86), 36, "#6d28d9", "left", true);
+    }
+    // các điểm của dãy
+    const r = span > 160 ? 2.2 : span > 80 ? 3 : 4;
+    for (let n = P.nstart; n <= P.nmax; n++) {
+      const inside = s.L !== null && s.diff(n) < e;
+      ctx.fillStyle = s.L === null ? "#2563eb" : inside ? "#059669" : "#9ca3af";
+      ctx.beginPath(); ctx.arc(view.X(n), view.Y(s.u(n)), r, 0, 2 * Math.PI); ctx.fill();
+    }
+    // điểm đang xét (kéo được)
+    if (P.probe >= P.nstart && P.probe <= P.nmax) {
+      const px = view.X(P.probe), py = view.Y(s.u(P.probe));
+      ctx.strokeStyle = "rgba(225,29,72,.45)"; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, yAxis); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#e11d48"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(px, py, 8, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      const pl = "u" + P.probe + " = " + fmt(s.u(P.probe));
+      if (px > W - 190) label(pl, px - 12, Math.max(py - 16, 16), "#be123c", "right", true);
+      else label(pl, px + 12, Math.max(py - 16, 16), "#be123c", "left", true);
+    }
+  }
+
+  // ---------- CHỮ / BẢNG ----------
+  function updateText() {
+    const s = seq(), e = eps(), N0 = findN0();
+    $("epsv").textContent = trim(e);
+    $("probev").textContent = P.probe;
+    $("nstartv").textContent = P.nstart;
+    $("nmaxv").textContent = P.nmax;
+    $("formulaBox").innerHTML = s.html +
+      (s.L !== null ? " &nbsp;⇒&nbsp; lim " + V("u") + "<sub>" + V("n") + "</sub> = " + trim(s.L)
+                    : " &nbsp;⇒&nbsp; không có giới hạn");
+    $("rL").textContent = s.L !== null ? trim(s.L) : "không tồn tại";
+    $("rN0").textContent = N0 !== null ? N0 : "không có";
+    $("rProbeSub").textContent = P.probe;
+    $("rU").textContent = fmt(s.u(P.probe), 6);
+    $("rDiff").textContent = s.L !== null ? fmt(s.diff(P.probe), 6) : "–";
+    $("rDiffN0").textContent = N0 !== null ? fmt(s.diff(N0), 6) : "–";
+    $("rDiffPrev").textContent = N0 !== null && N0 > 1 ? fmt(s.diff(N0 - 1), 6) : "–";
+    $("rNote").textContent = s.note + (N0 !== null
+      ? " Với ε = " + trim(e) + ", từ n = " + N0 + " trở đi mọi số hạng nằm trong dải ε quanh L" +
+        (N0 > P.nmax ? " (mốc này nằm ngoài đoạn đang hiển thị, bấm “Phóng to đuôi dãy” để xem)." : ".")
+      : "");
+    const tb = $("tbVals"); tb.innerHTML = "";
+    for (const n of [1, 2, 3, 4, 5, 10, 20, 50, 100]) {
+      const tr = document.createElement("tr");
+      if (N0 === n) tr.className = "best";
+      tr.innerHTML = "<td>" + n + "</td><td>" + fmt(s.u(n), 6) + "</td><td>" +
+        (s.L !== null ? fmt(s.diff(n), 6) : "–") + "</td>";
+      tb.appendChild(tr);
+    }
+    document.querySelectorAll("#seqBtns button").forEach((b, i) => b.classList.toggle("on", i === P.seq));
+  }
+  function refresh() { render(); updateText(); }
+
+  // ---------- SỰ KIỆN ----------
+  SEQS.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.innerHTML = s.name + ": &nbsp;" + s.html;
+    b.addEventListener("click", () => { P.seq = i; $("msg").textContent = ""; refresh(); });
+    $("seqBtns").appendChild(b);
+  });
+  $("eps").addEventListener("input", e => { P.epsIdx = +e.target.value; refresh(); });
+  $("probe").addEventListener("input", e => { P.probe = +e.target.value; refresh(); });
+  $("nstart").addEventListener("input", e => {
+    P.nstart = Math.min(+e.target.value, P.nmax - 5); e.target.value = P.nstart; refresh();
+  });
+  $("nmax").addEventListener("input", e => {
+    P.nmax = Math.max(+e.target.value, P.nstart + 5); e.target.value = P.nmax; refresh();
+  });
+  ["chkBand", "chkN0"].forEach(id => $(id).addEventListener("change", render));
+  $("btnTail").addEventListener("click", () => {
+    const N0 = findN0();
+    if (N0 === null) { $("msg").textContent = "Dãy này không có giới hạn nên không có mốc N₀ để phóng to."; return; }
+    P.nstart = Math.max(1, Math.min(N0 - 10, 250));
+    P.nmax = Math.min(300, Math.max(N0 + 40, P.nstart + 20));
+    if (P.nmax - P.nstart < 20) P.nstart = Math.max(1, P.nmax - 60);
+    P.probe = Math.min(N0, 300);
+    $("nstart").value = P.nstart; $("nmax").value = P.nmax; $("probe").value = P.probe;
+    $("msg").textContent = N0 > 300
+      ? "Mốc N₀ = " + N0 + " vượt đoạn vẽ tối đa n = 300; hình đang hiện đuôi xa nhất vẽ được, các điểm vẫn đang ép sát L."
+      : "Đang phóng to quanh mốc N₀ = " + N0 + ".";
+    refresh();
+  });
+  $("btnWhole").addEventListener("click", () => {
+    P.nstart = 1; P.nmax = 60;
+    $("nstart").value = 1; $("nmax").value = 60; $("msg").textContent = ""; refresh();
+  });
+  let dragging = false;
+  const probeFromEvent = e => {
+    const r = cv.getBoundingClientRect();
+    const t = (e.clientX - r.left - view.padL) / Math.max(W - view.padL - 22, 1);
+    return Math.round(Math.min(Math.max(P.nstart + t * (P.nmax - P.nstart), P.nstart), P.nmax));
+  };
+  cv.addEventListener("pointerdown", e => {
+    if (!view) return;
+    dragging = true; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing";
+    P.probe = probeFromEvent(e); $("probe").value = P.probe; refresh();
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    P.probe = probeFromEvent(e); $("probe").value = P.probe; refresh();
+  });
+  const stopDrag = () => { dragging = false; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  $("btnRec").addEventListener("click", () => {
+    const s = seq(), N0 = findN0();
+    records.push({ seq: s.plain, eps: eps(), L: s.L, N0, diff: N0 !== null ? s.diff(N0) : null });
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + s.name + "</td><td>" + trim(eps()) +
+      "</td><td>" + (s.L !== null ? trim(s.L) : "không có") + "</td><td>" + (N0 !== null ? N0 : "không có") +
+      "</td><td>" + (N0 !== null ? fmt(s.diff(N0), 6) : "–") + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi số liệu lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan", "Day u_n", "epsilon", "L", "N0", "|u_N0-L|"]]
+      .concat(records.map((r, i) => [i + 1, r.seq, r.eps, r.L === null ? "khong co" : r.L,
+        r.N0 === null ? "khong co" : r.N0, r.diff === null ? "" : r.diff]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-gioi-han-day-so.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    Object.assign(P, { seq: 0, epsIdx: 2, probe: 10, nstart: 1, nmax: 60 });
+    $("eps").value = 2; $("probe").value = 10; $("nstart").value = 1; $("nmax").value = 60;
+    $("chkBand").checked = $("chkN0").checked = true;
+    $("msg").textContent = "";
+    refresh();
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>

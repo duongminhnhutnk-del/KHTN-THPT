@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thể tích khối đa diện và nguyên lí Cavalieri – Mô phỏng Toán 11</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.on{background:var(--accent);color:#fff}button.off{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+tr.best td{background:#fef3c7;font-weight:700}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 .15em}
+.frac .num{border-bottom:1px solid currentColor;padding:0 .3em}.frac .den{padding:0 .3em}
+.bbt{width:100%;border-collapse:collapse;font-size:.95rem}
+.bbt th,.bbt td{border:1px solid #94a3b8;padding:6px 4px;text-align:center}
+.bbt th{background:#eef2ff}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Thể tích khối đa diện và nguyên lí Cavalieri</h1><span class="tag">Toán 11 · Bài 27. Thể tích · Mô phỏng STEM</span></header>
+<main class="app">
+  <section class="card stage" id="stage"><canvas id="cv" aria-label="Lăng trụ đứng và hình chóp đều đáy vuông, nước đổ tới mức cắt ngang, thiết diện viền vàng"></canvas></section>
+  <aside class="side">
+    <div class="card"><h2>Bài toán</h2><div class="problem">Đổ nước vào một lăng trụ đứng và một hình chóp đều có cùng đáy vuông cạnh <span class="var">a</span>, cùng chiều cao <span class="var">h</span>. Mặt nước cắt khối theo một thiết diện song song với đáy (viền vàng). Hãy quan sát diện tích thiết diện thay đổi theo chiều cao và so sánh thể tích hai khối — đó là ý tưởng của nguyên lí Cavalieri: thể tích được quyết định bởi diện tích các thiết diện cắt ngang.</div></div>
+    <div class="card"><h2>Điều khiển</h2><div class="btns" style="margin-bottom:12px"><button id="btnPrism" class="on">Lăng trụ đứng</button><button id="btnPyr" class="off">Hình chóp đều</button></div><div class="ctrl"><label for="a">Cạnh đáy vuông, <span class="var">a</span> (cm)</label><output id="av"></output><input type="range" id="a" min="2" max="10" step="0.5" value="6"></div><div class="ctrl"><label for="h">Chiều cao khối, <span class="var">h</span> (cm)</label><output id="hv"></output><input type="range" id="h" min="2" max="12" step="0.5" value="9"></div><div class="ctrl"><label for="fill">Mức nước / mặt cắt ngang (% chiều cao)</label><output id="fillv"></output><input type="range" id="fill" min="0" max="100" step="5" value="50"></div><div class="ctrl"><label for="az">Góc xoay hình nhìn (°)</label><output id="azv"></output><input type="range" id="az" min="5" max="65" step="1" value="28"></div>
+      <div class="checks"><label><input type="checkbox" id="chkWater" checked> Hiện nước đổ vào khối</label><label><input type="checkbox" id="chkSec" checked> Hiện thiết diện cắt ngang (viền vàng)</label><label><input type="checkbox" id="chkHidden" checked> Hiện nét khuất (nét đứt)</label></div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+    <div class="card"><h2>Kết quả</h2><div class="readout"><div class="hot"><small>Thể tích toàn khối V (cm³)</small><b id="rV">–</b></div><div class="hot"><small>Diện tích đáy S (cm²)</small><b id="rS">–</b></div><div><small>Diện tích thiết diện tại mức cắt (cm²)</small><b id="rSec">–</b></div><div><small>Thể tích nước đã đổ (cm³)</small><b id="rWater">–</b></div><div><small>Mức nước từ đáy (cm)</small><b id="rT">–</b></div><div><small>Tỉ lệ nước / toàn khối</small><b id="rRatio">–</b></div></div>
+      <p class="note" id="rNote" style="margin-top:8px"></p></div>
+    <div class="card"><h2>Công thức thể tích</h2><p class="note">Lăng trụ: V = S · h. Hình chóp: V = <span class="frac"><span class="num">1</span><span class="den">3</span></span> · S · h, với S là diện tích đáy, h là chiều cao. Hai khối cùng đáy, cùng chiều cao thì thể tích chóp bằng một phần ba thể tích lăng trụ.</p></div>
+  </aside>
+</main>
+<section class="below">
+  
+  <div class="card"><h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary><p>Sau mô phỏng, học sinh tính được thể tích lăng trụ và hình chóp, giải thích vì sao thể tích hình chóp bằng một phần ba lăng trụ cùng đáy cùng chiều cao, và mô tả được thiết diện cắt ngang của hai khối.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary><p>1) Ở chế độ lăng trụ, kéo mức nước và ghi diện tích thiết diện. 2) Chuyển sang hình chóp cùng a, h, lặp lại và so sánh. 3) Đổ nước tới 50% chiều cao ở hai khối, đọc tỉ lệ nước. 4) Ghi số liệu vài bộ (a; h) cho cả hai khối rồi xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary><p>Khối là lăng trụ đứng/hình chóp đều đáy vuông, thành mỏng không đáng kể, mặt nước nằm ngang. Hình vẽ dùng phép chiếu song song; số đo tính từ mô hình thật. Nguyên lí Cavalieri phát biểu đầy đủ cho hai khối có thiết diện bằng nhau ở mọi mức cắt thì thể tích bằng nhau.</p></details>
+  </div>
+  <div class="card"><h2>Câu hỏi dự đoán · khám phá</h2><details><summary>1. Đổ nước vào hình chóp tới nửa chiều cao thì được bao nhiêu phần thể tích? Có phải một nửa không?</summary><p>Gợi ý: Đặt mức nước 50% ở chế độ hình chóp và đọc tỉ lệ. Phần còn trống phía trên là hình chóp đồng dạng tỉ lệ 1 : 2 nên thể tích bằng 1/8; phần nước là 7/8 = 87,5%.</p></details><details><summary>2. Vì sao thiết diện của lăng trụ không đổi còn của hình chóp thu nhỏ dần?</summary><p>Gợi ý: Các mặt bên lăng trụ thẳng đứng nên mặt cắt ngang luôn bằng đáy. Mặt bên chóp nghiêng về đỉnh nên thiết diện đồng dạng với đáy và cạnh giảm tuyến tính theo chiều cao, diện tích giảm theo bình phương.</p></details><details><summary>3. Hai khối khác hình dạng nhưng ở mọi mức cắt ngang, diện tích thiết diện đều bằng nhau. Thể tích của chúng thế nào?</summary><p>Gợi ý: Theo nguyên lí Cavalieri, thể tích của chúng bằng nhau. Đây là cách chứng minh công thức thể tích nhiều khối.</p></details><details><summary>4. Tăng cạnh đáy gấp đôi (giữ nguyên chiều cao) thì thể tích tăng mấy lần? Tăng chiều cao gấp đôi thì sao?</summary><p>Gợi ý: Thử a từ 4 lên 8 cm rồi ghi số liệu: diện tích đáy tăng 4 lần nên thể tích tăng 4 lần. Chiều cao gấp đôi chỉ làm thể tích gấp đôi.</p></details></div>
+  <div class="card" style="grid-column:1/-1"><h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto"><table><thead><tr><th>Lần</th><th>Loại khối</th><th>a (cm)</th><th>h (cm)</th><th>S đáy (cm²)</th><th>V (cm³)</th><th>Mức nước (%)</th><th>S thiết diện (cm²)</th><th>V nước (cm³)</th></tr></thead><tbody id="tbRec"></tbody></table></div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace(".",","):"–";
+const DEG=Math.PI/180;
+const cv=$("cv"),ctx=cv.getContext("2d");let W=0,H=0;
+function resize(){const dpr=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);render();}
+function line(x1,y1,x2,y2,c,w,dash){ctx.strokeStyle=c;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function poly(pts,fill,stroke,w,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+  ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);}}
+function dot(x,y,c,r){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r||5,0,2*Math.PI);ctx.fill();
+  ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke();}
+function txt(s,x,y,c,size,align,italic){ctx.fillStyle=c||"#1d2433";ctx.font=(italic?"italic ":"600 ")+(size||14)+"px 'Segoe UI',Arial,sans-serif";
+  ctx.textAlign=align||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y);}
+function arrow(x1,y1,x2,y2,c,w){line(x1,y1,x2,y2,c,w||2.5);const a=Math.atan2(y2-y1,x2-x1);
+  ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-10*Math.cos(a-.42),y2-10*Math.sin(a-.42));
+  ctx.lineTo(x2-10*Math.cos(a+.42),y2-10*Math.sin(a+.42));ctx.closePath();ctx.fill();}
+let recN=0;const recRows=[];
+
+const SLIDERS=["a","h","fill","az"],CHKS=["chkWater","chkSec","chkHidden"];
+const DEF={a:6,h:9,fill:50,az:28};
+const CSVHEAD=["Lan","Loai khoi","a (cm)","h (cm)","S day (cm2)","V (cm3)","Muc nuoc (%)","S thiet dien (cm2)","V nuoc (cm3)"];
+const CSVNAME="the-tich-khoi-da-dien.csv";
+let kind="prism",M={};
+function setKind(k){kind=k;
+  $("btnPrism").className=k==="prism"?"on":"off";
+  $("btnPyr").className=k==="pyr"?"on":"off";update();}
+$("btnPrism").addEventListener("click",()=>setKind("prism"));
+$("btnPyr").addEventListener("click",()=>setKind("pyr"));
+function resetExtra(){kind="prism";$("btnPrism").className="on";$("btnPyr").className="off";}
+function model(){
+  const a=+$("a").value,h=+$("h").value,f=+$("fill").value/100,az=+$("az").value;
+  const S=a*a,t=f*h;
+  const V=kind==="prism"?S*h:S*h/3;
+  const sec=kind==="prism"?S:S*Math.pow(1-f,2);
+  const water=kind==="prism"?S*t:S*h/3*(1-Math.pow(1-f,3));
+  M={a,h,f,az,S,t,V,sec,water};
+  $("av").textContent=fmt(a,1)+" cm";$("hv").textContent=fmt(h,1)+" cm";
+  $("fillv").textContent=fmt(f*100,0)+"%";$("azv").textContent=fmt(az,0)+"°";
+  $("rV").textContent=fmt(V,1);$("rS").textContent=fmt(S,1);
+  $("rSec").textContent=fmt(sec,2);$("rWater").textContent=fmt(water,1);
+  $("rT").textContent=fmt(t,2);$("rRatio").textContent=fmt(water/V*100,1)+"%";
+  $("rNote").textContent=kind==="prism"
+    ?"Lăng trụ: mọi thiết diện cắt ngang đều bằng đáy (diện tích không đổi theo chiều cao) nên nước dâng đều, thể tích nước tỉ lệ thuận với mức nước."
+    :"Hình chóp: thiết diện cắt ngang là hình vuông đồng dạng với đáy, cạnh thu nhỏ dần về đỉnh nên diện tích giảm theo bình phương; đổ nửa chiều cao đã chứa tới 87,5% thể tích.";
+}
+function projRaw(p){
+  const az=M.az*DEG,el=32*DEG;
+  const x1=p[0]*Math.cos(az)-p[1]*Math.sin(az);
+  const y1=p[0]*Math.sin(az)+p[1]*Math.cos(az);
+  return [x1,y1*Math.sin(el)-p[2]*Math.cos(el)];
+}
+function render(){
+  model();if(!W||!H)return;
+  ctx.clearRect(0,0,W,H);
+  const {a,h,f,t}=M;
+  const base=[[0,0,0],[a,0,0],[a,a,0],[0,a,0]];
+  const top=base.map(p=>[p[0],p[1],h]);
+  const apex=[a/2,a/2,h];
+  const all=base.concat(kind==="prism"?top:[apex]).map(projRaw);
+  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const sc=Math.min((W-110)/(maxx-minx),(H-120)/(maxy-miny));
+  const ox=(W-(maxx-minx)*sc)/2-minx*sc,oy=(H-(maxy-miny)*sc)/2-miny*sc;
+  const P=p=>{const q=projRaw(p);return [ox+q[0]*sc,oy+q[1]*sc];};
+  const hid=$("chkHidden").checked;
+  // mặt bên mờ
+  if(kind==="prism"){
+    poly([base[1],base[2],top[2],top[1]].map(P),"rgba(37,99,235,.10)");
+    poly([base[2],base[3],top[3],top[2]].map(P),"rgba(37,99,235,.16)");
+    poly(top.map(P),"rgba(37,99,235,.07)");
+  }else{
+    poly([base[1],base[2],apex].map(P),"rgba(37,99,235,.10)");
+    poly([base[2],base[3],apex].map(P),"rgba(37,99,235,.16)");
+  }
+  // nước
+  if($("chkWater").checked&&f>0){
+    let secPts;
+    if(kind==="prism"){
+      const wt=base.map(p=>[p[0],p[1],t]);
+      poly([base[1],base[2],wt[2],wt[1]].map(P),"rgba(14,165,233,.45)");
+      poly([base[2],base[3],wt[3],wt[2]].map(P),"rgba(14,165,233,.60)");
+      poly(wt.map(P),"rgba(125,211,252,.75)");
+      secPts=wt;
+    }else{
+      const k=1-f,c=a/2,half=a*k/2;
+      const wt=[[c-half,c-half,t],[c+half,c-half,t],[c+half,c+half,t],[c-half,c+half,t]];
+      poly([base[1],base[2],wt[2],wt[1]].map(P),"rgba(14,165,233,.45)");
+      poly([base[2],base[3],wt[3],wt[2]].map(P),"rgba(14,165,233,.60)");
+      poly(wt.map(P),"rgba(125,211,252,.75)");
+      secPts=wt;
+    }
+    if($("chkSec").checked)poly(secPts.map(P),null,"#b45309",3);
+  }else if($("chkSec").checked&&f>0&&f<1){
+    let secPts;
+    if(kind==="prism")secPts=base.map(p=>[p[0],p[1],t]);
+    else{const k=1-f,c=a/2,half=a*k/2;
+      secPts=[[c-half,c-half,t],[c+half,c-half,t],[c+half,c+half,t],[c-half,c+half,t]];}
+    poly(secPts.map(P),null,"#b45309",3);
+  }
+  // cạnh: hai cạnh đáy xa + cạnh đứng xa là nét khuất
+  const E=(p,q,hidden)=>{if(hidden&&!hid)return;
+    line(...P(p),...P(q),hidden?"#94a3b8":"#1e3a8a",hidden?1.6:2.4,hidden?[6,5]:[]);};
+  E(base[0],base[1],true);E(base[0],base[3],true);
+  E(base[1],base[2],false);E(base[2],base[3],false);
+  if(kind==="prism"){
+    E(base[0],top[0],true);
+    E(base[1],top[1],false);E(base[2],top[2],false);E(base[3],top[3],false);
+    for(let i=0;i<4;i++)E(top[i],top[(i+1)%4],false);
+    const pm=P([a,a,h]);txt("h = "+fmt(h,1)+" cm",pm[0]+44,pm[1]+sc*h*.32,"#1e3a8a",13.5);
+  }else{
+    for(let i=0;i<4;i++)E(base[i],apex,false);
+    dot(...P(apex),"#1d4ed8",5);txt("S",P(apex)[0],P(apex)[1]-16,"#1d4ed8",16,"center",true);
+    if(hid)line(...P([a/2,a/2,0]),...P(apex),"#94a3b8",1.6,[6,5]);
+    const pm=P([a,a,0]);txt("h = "+fmt(h,1)+" cm",pm[0]+44,pm[1]-sc*h*.30,"#1e3a8a",13.5);
+  }
+  const pb=P([a/2,a,0]);txt("a = "+fmt(a,1)+" cm",pb[0],pb[1]+20,"#1e3a8a",13.5);
+  txt(kind==="prism"?"Lăng trụ đứng đáy vuông":"Hình chóp tứ giác đều",W/2,26,"#1d2433",16);
+  txt("Kéo ngang trên hình để xoay góc nhìn",W/2,H-16,"#64748b",12.5);
+}
+function update(){render();}
+function recordRow(){return [kind==="prism"?"Lăng trụ":"Hình chóp",fmt(M.a,1),fmt(M.h,1),fmt(M.S,1),fmt(M.V,1),fmt(M.f*100,0),fmt(M.sec,2),fmt(M.water,1)];}
+let dragX=null;
+cv.addEventListener("pointerdown",e=>{dragX=e.clientX;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener("pointermove",e=>{if(dragX===null)return;
+  $("az").value=Math.max(5,Math.min(65,+$("az").value+(e.clientX-dragX)*.35));
+  dragX=e.clientX;update();});
+cv.addEventListener("pointerup",()=>dragX=null);
+cv.addEventListener("pointercancel",()=>dragX=null);
+
+SLIDERS.forEach(id=>$(id).addEventListener("input",update));
+CHKS.forEach(id=>$(id).addEventListener("change",update));
+$("btnRec").addEventListener("click",()=>{
+  const r=recordRow();recRows.push(r);recN++;
+  const tr=document.createElement("tr");
+  tr.innerHTML="<td>"+recN+"</td>"+r.map(v=>"<td>"+v+"</td>").join("");
+  $("tbRec").appendChild(tr);
+  $("msg").textContent="Đã ghi số liệu lần "+recN+".";
+});
+$("btnCsv").addEventListener("click",()=>{
+  if(!recRows.length){$("msg").textContent="Chưa có số liệu — bấm “Ghi số liệu” trước.";return;}
+  const csv=[CSVHEAD.join(";")].concat(recRows.map((r,i)=>[i+1].concat(r).join(";"))).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+  a.download=CSVNAME;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  $("msg").textContent="Đã xuất bảng số liệu CSV.";
+});
+$("btnReset").addEventListener("click",()=>{
+  Object.keys(DEF).forEach(id=>{$(id).value=DEF[id];});
+  if(typeof resetExtra==="function")resetExtra();
+  recRows.length=0;recN=0;$("tbRec").innerHTML="";$("msg").textContent="";
+  update();
+});
+new ResizeObserver(resize).observe($("stage"));
+update();resize();
+})();
+</script>
+</body>
+</html>

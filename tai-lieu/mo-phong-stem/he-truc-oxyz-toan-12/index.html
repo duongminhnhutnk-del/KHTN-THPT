@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hệ trục toạ độ trong không gian Oxyz – Mô phỏng Toán 12</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.on{background:var(--accent);color:#fff}button.off{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+tr.best td{background:#fef3c7;font-weight:700}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 .15em}
+.frac .num{border-bottom:1px solid currentColor;padding:0 .3em}.frac .den{padding:0 .3em}
+.bbt{width:100%;border-collapse:collapse;font-size:.95rem}
+.bbt th,.bbt td{border:1px solid #94a3b8;padding:6px 4px;text-align:center}
+.bbt th{background:#eef2ff}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Hệ trục toạ độ trong không gian Oxyz</h1><span class="tag">Toán 12 · Bài 7. Hệ trục toạ độ trong không gian · Mô phỏng STEM</span></header>
+<main class="app">
+  <section class="card stage" id="stage"><canvas id="cv" aria-label="Hệ trục Oxyz, điểm M, hình hộp toạ độ, hình chiếu trên các mặt phẳng toạ độ và phân tích vectơ OM"></canvas></section>
+  <aside class="side">
+    <div class="card"><h2>Bài toán</h2><div class="problem">Trong không gian với hệ trục toạ độ <span class="var">Oxyz</span>, mỗi điểm <span class="var">M</span> được xác định bởi bộ ba toạ độ (<span class="var">x</span>; <span class="var">y</span>; <span class="var">z</span>): hoành độ, tung độ, cao độ. Hình hộp dựng trên ba toạ độ này giúp đọc vị trí của <span class="var">M</span>, hình chiếu của <span class="var">M</span> trên các mặt phẳng toạ độ và phân tích vectơ <span class="var">OM</span> = <span class="var">x</span>·<span class="var">i</span> + <span class="var">y</span>·<span class="var">j</span> + <span class="var">z</span>·<span class="var">k</span>.</div></div>
+    <div class="card"><h2>Điều khiển</h2><div class="ctrl"><label for="x">Hoành độ <span class="var">x</span> của điểm M</label><output id="xv"></output><input type="range" id="x" min="-5" max="5" step="0.5" value="2"></div><div class="ctrl"><label for="y">Tung độ <span class="var">y</span> của điểm M</label><output id="yv"></output><input type="range" id="y" min="-5" max="5" step="0.5" value="4"></div><div class="ctrl"><label for="z">Cao độ <span class="var">z</span> của điểm M</label><output id="zv"></output><input type="range" id="z" min="-5" max="5" step="0.5" value="3"></div><div class="ctrl"><label for="az">Góc xoay ngang hình nhìn (°)</label><output id="azv"></output><input type="range" id="az" min="5" max="65" step="1" value="28"></div><div class="ctrl"><label for="el">Góc nâng hình nhìn (°)</label><output id="elv"></output><input type="range" id="el" min="10" max="60" step="1" value="32"></div>
+      <div class="checks"><label><input type="checkbox" id="chkBox" checked> Hiện hình hộp toạ độ</label><label><input type="checkbox" id="chkProj" checked> Hiện hình chiếu của M trên các mặt phẳng toạ độ</label><label><input type="checkbox" id="chkDec" checked> Phân tích vectơ OM theo i, j, k</label><label><input type="checkbox" id="chkGrid" checked> Hiện lưới mặt phẳng Oxy</label></div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+    <div class="card"><h2>Kết quả</h2><div class="readout"><div class="hot"><small>Điểm M (x; y; z)</small><b id="rM">–</b></div><div class="hot"><small>Độ dài OM</small><b id="rLen">–</b></div><div><small>Hình chiếu trên (Oxy)</small><b id="rPxy">–</b></div><div><small>Hình chiếu trên (Oxz)</small><b id="rPxz">–</b></div><div><small>Hình chiếu trên (Oyz)</small><b id="rPyz">–</b></div><div><small>Khoảng cách từ M tới (Oxy)</small><b id="rDist">–</b></div></div>
+      <p class="note" id="rNote" style="margin-top:8px"></p></div>
+    <div class="card"><h2>Toạ độ các đỉnh hình hộp</h2><table><thead><tr><th>Đỉnh</th><th>Toạ độ</th></tr></thead><tbody id="tbV"></tbody></table><p class="note" style="margin-top:8px">Mỗi đỉnh nhận một số toạ độ bằng 0 hoặc bằng toạ độ tương ứng của M.</p></div>
+  </aside>
+</main>
+<section class="below">
+  
+  <div class="card"><h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary><p>Sau mô phỏng, học sinh đọc và ghi được toạ độ điểm, toạ độ vectơ trong không gian; xác định hình chiếu của một điểm trên các trục và mặt phẳng toạ độ; tính độ dài đoạn thẳng OM từ toạ độ.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary><p>1) Kéo lần lượt x, y, z và quan sát điểm M dịch chuyển song song với trục nào. 2) Kéo trên hình để xoay góc nhìn, kiểm tra nét khuất của hình hộp. 3) Đưa một toạ độ về 0 và nhận xét vị trí của M. 4) Ghi số liệu vài điểm rồi xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary><p>Hình vẽ dùng phép chiếu song song nên độ dài trên hình bị rút ngắn theo hướng nhìn; toạ độ và độ dài hiển thị tính từ mô hình thật. Ba cạnh tại đỉnh xa người nhìn nhất vẽ nét đứt (nét khuất). Toạ độ trong mô phỏng giới hạn từ −5 đến 5.</p></details>
+  </div>
+  <div class="card"><h2>Câu hỏi dự đoán · khám phá</h2><details><summary>1. Điểm M (2; 4; 3) có hình chiếu trên mặt phẳng (Oxy) là điểm nào? Khoảng cách từ M tới (Oxy) bằng bao nhiêu?</summary><p>Gợi ý: Hình chiếu là (2; 4; 0), khoảng cách bằng |z| = 3. Bật ô hình chiếu và đọc số đo để kiểm tra.</p></details><details><summary>2. Khi z = 0, điểm M nằm ở đâu? Khi x = y = 0 thì sao?</summary><p>Gợi ý: z = 0: M nằm trên mặt phẳng (Oxy). x = y = 0: M nằm trên trục Oz. Kéo các thanh về 0 để quan sát.</p></details><details><summary>3. Tính độ dài OM với M (1; 2; 2) và M (3; 4; 0).</summary><p>Gợi ý: OM = √(x² + y² + z²): với (1; 2; 2) được √9 = 3; với (3; 4; 0) được √25 = 5.</p></details><details><summary>4. Toạ độ của vectơ OM và toạ độ điểm M liên hệ thế nào? Vectơ AB với A (1; 0; 2), B (3; 4; 3) bằng bao nhiêu?</summary><p>Gợi ý: Toạ độ vectơ OM bằng toạ độ điểm M. Vectơ AB = (3−1; 4−0; 3−2) = (2; 4; 1): lấy toạ độ điểm cuối trừ điểm đầu.</p></details></div>
+  <div class="card" style="grid-column:1/-1"><h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto"><table><thead><tr><th>Lần</th><th>x</th><th>y</th><th>z</th><th>OM</th><th>Chiếu (Oxy)</th><th>Chiếu (Oxz)</th><th>Chiếu (Oyz)</th></tr></thead><tbody id="tbRec"></tbody></table></div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace(".",","):"–";
+const DEG=Math.PI/180;
+const cv=$("cv"),ctx=cv.getContext("2d");let W=0,H=0;
+function resize(){const dpr=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);render();}
+function line(x1,y1,x2,y2,c,w,dash){ctx.strokeStyle=c;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function poly(pts,fill,stroke,w,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+  ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);}}
+function dot(x,y,c,r){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r||5,0,2*Math.PI);ctx.fill();
+  ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke();}
+function txt(s,x,y,c,size,align,italic){ctx.fillStyle=c||"#1d2433";ctx.font=(italic?"italic ":"600 ")+(size||14)+"px 'Segoe UI',Arial,sans-serif";
+  ctx.textAlign=align||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y);}
+function arrow(x1,y1,x2,y2,c,w){line(x1,y1,x2,y2,c,w||2.5);const a=Math.atan2(y2-y1,x2-x1);
+  ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-10*Math.cos(a-.42),y2-10*Math.sin(a-.42));
+  ctx.lineTo(x2-10*Math.cos(a+.42),y2-10*Math.sin(a+.42));ctx.closePath();ctx.fill();}
+let recN=0;const recRows=[];
+
+
+const SLIDERS=["x","y","z","az","el"],CHKS=["chkBox","chkProj","chkDec","chkGrid"];
+const DEF={x:2,y:4,z:3,az:28,el:32};
+const CSVHEAD=["Lan","x","y","z","OM","Chieu Oxy","Chieu Oxz","Chieu Oyz"];
+const CSVNAME="he-truc-oxyz.csv";
+let M={};
+const pt=(x,y,z)=>"("+fmt(x,1)+"; "+fmt(y,1)+"; "+fmt(z,1)+")";
+function verts(x,y,z){
+  return {O:[0,0,0],A:[x,0,0],B:[x,y,0],C:[0,y,0],D:[0,0,z],E:[x,0,z],F:[0,y,z],M:[x,y,z]};
+}
+function model(){
+  const x=+$("x").value,y=+$("y").value,z=+$("z").value;
+  const az=+$("az").value,el=+$("el").value;
+  const len=Math.hypot(x,y,z);
+  M={x,y,z,az,el,len};
+  $("xv").textContent=fmt(x,1);$("yv").textContent=fmt(y,1);$("zv").textContent=fmt(z,1);
+  $("azv").textContent=fmt(az,0)+"°";$("elv").textContent=fmt(el,0)+"°";
+  $("rM").textContent="M"+pt(x,y,z);
+  $("rLen").textContent="√"+fmt(x*x+y*y+z*z,2).replace(",00","")+" ≈ "+fmt(len,3);
+  $("rPxy").textContent=pt(x,y,0);$("rPxz").textContent=pt(x,0,z);$("rPyz").textContent=pt(0,y,z);
+  $("rDist").textContent=fmt(Math.abs(z),1);
+  const sgn=v=>v<0?"− "+fmt(-v,1):"+ "+fmt(v,1);
+  $("rNote").innerHTML="Vectơ OM = "+fmt(x,1)+"·i "+sgn(y)+"·j "+sgn(z)+"·k, tức là toạ độ của vectơ OM chính là toạ độ của điểm M. Hình chiếu trên một mặt phẳng toạ độ giữ nguyên hai toạ độ của mặt phẳng đó và cho toạ độ còn lại bằng 0.";
+  const vv=verts(x,y,z);
+  $("tbV").innerHTML=Object.keys(vv).map(k=>"<tr><td>"+k+"</td><td>"+pt(...vv[k])+"</td></tr>").join("");
+}
+function projRaw(p){
+  const az=M.az*DEG,el=M.el*DEG;
+  const x1=p[0]*Math.cos(az)-p[1]*Math.sin(az);
+  const y1=p[0]*Math.sin(az)+p[1]*Math.cos(az);
+  return [x1,y1*Math.sin(el)-p[2]*Math.cos(el)];
+}
+function render(){
+  model();if(!W||!H)return;
+  ctx.clearRect(0,0,W,H);
+  const {x,y,z}=M;
+  const vv=verts(x,y,z);
+  const ext=6.4;
+  const anchors=[[ext,0,0],[0,ext,0],[0,0,ext],[-2,0,0],[0,-2,0],[0,0,-2]].concat(Object.values(vv));
+  const all=anchors.map(projRaw);
+  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const sc=Math.min((W-90)/(maxx-minx),(H-100)/(maxy-miny));
+  const ox=(W-(maxx-minx)*sc)/2-minx*sc,oy=(H-(maxy-miny)*sc)/2-miny*sc;
+  const P=p=>{const q=projRaw(p);return [ox+q[0]*sc,oy+q[1]*sc];};
+  // lưới Oxy
+  if($("chkGrid").checked){
+    for(let i=-5;i<=6;i++){
+      line(...P([i,-2,0]),...P([i,6,0]),"rgba(100,116,139,.16)",1);
+      line(...P([-2,i,0]),...P([6,i,0]),"rgba(100,116,139,.16)",1);
+    }
+  }
+  // hình hộp: 3 cạnh tại đỉnh xa người nhìn nhất là nét khuất
+  if($("chkBox").checked){
+    const keys=Object.keys(vv);
+    const depth=k=>{const p=vv[k];const az=M.az*DEG,el=M.el*DEG;
+      const y1=p[0]*Math.sin(az)+p[1]*Math.cos(az);
+      return y1*Math.cos(el)+p[2]*Math.sin(el);};
+    let far=keys[0];keys.forEach(k=>{if(depth(k)<depth(far))far=k;});
+    const edges=[["O","A"],["A","B"],["B","C"],["C","O"],["D","E"],["E","M"],["M","F"],["F","D"],
+                 ["O","D"],["A","E"],["B","M"],["C","F"]];
+    edges.forEach(([u,v])=>{
+      const hidden=(u===far||v===far);
+      line(...P(vv[u]),...P(vv[v]),hidden?"#94a3b8":"#334155",hidden?1.5:2.1,hidden?[6,5]:[]);
+    });
+    keys.forEach(k=>{
+      if(k==="O"||k==="M")return;
+      const p=P(vv[k]);dot(...p,"#64748b",3.5);
+      txt(k,p[0]+11,p[1]-9,"#475569",13,"center",true);
+    });
+  }
+  // hình chiếu
+  if($("chkProj").checked){
+    const projs=[[x,y,0],[x,0,z],[0,y,z]];
+    projs.forEach(p=>{
+      line(...P([x,y,z]),...P(p),"#b45309",1.7,[5,4]);
+      dot(...P(p),"#b45309",4.5);
+    });
+    const pxy=P([x,y,0]);txt("M₁",pxy[0]+14,pxy[1]+12,"#92400e",13,"center",true);
+  }
+  // phân tích OM: O -> A -> B -> M
+  if($("chkDec").checked){
+    arrow(...P([0,0,0]),...P([x,0,0]),"#dc2626",3.2);
+    arrow(...P([x,0,0]),...P([x,y,0]),"#16a34a",3.2);
+    arrow(...P([x,y,0]),...P([x,y,z]),"#2563eb",3.2);
+  }
+  // trục toạ độ
+  const axis=(dir,c,name)=>{
+    const neg=dir.map(v=>-2*v),pos=dir.map(v=>ext*v);
+    line(...P(neg),...P([0,0,0]),c,1.4,[4,4]);
+    arrow(...P([0,0,0]),...P(pos),c,2.6);
+    const p=P(pos);txt(name,p[0]+12,p[1]-8,c,17,"center",true);
+    const u=P(dir);dot(...u,c,4);
+    txt(name==="x"?"i":name==="y"?"j":"k",u[0]+12,u[1]+12,c,14,"center",true);
+  };
+  axis([1,0,0],"#dc2626","x");
+  axis([0,1,0],"#16a34a","y");
+  axis([0,0,1],"#2563eb","z");
+  const pO=P([0,0,0]);dot(...pO,"#1d2433",5);txt("O",pO[0]-14,pO[1]+12,"#1d2433",16,"center",true);
+  const pM=P([x,y,z]);dot(...pM,"#7c3aed",7);
+  txt("M"+pt(x,y,z),Math.min(W-150,pM[0]+16),pM[1]-18,"#7c3aed",15,"left");
+  txt("Kéo trên hình để xoay góc nhìn",W/2,H-16,"#64748b",12.5);
+}
+function update(){render();}
+function recordRow(){return [fmt(M.x,1),fmt(M.y,1),fmt(M.z,1),fmt(M.len,3),
+  pt(M.x,M.y,0),pt(M.x,0,M.z),pt(0,M.y,M.z)];}
+let drag=null;
+cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);});
+cv.addEventListener("pointermove",e=>{
+  if(!drag)return;
+  $("az").value=Math.max(5,Math.min(65,+$("az").value+(e.clientX-drag[0])*.35));
+  $("el").value=Math.max(10,Math.min(60,+$("el").value-(e.clientY-drag[1])*.3));
+  drag=[e.clientX,e.clientY];update();
+});
+cv.addEventListener("pointerup",()=>drag=null);
+cv.addEventListener("pointercancel",()=>drag=null);
+SLIDERS.forEach(id=>$(id).addEventListener("input",update));
+CHKS.forEach(id=>$(id).addEventListener("change",update));
+$("btnRec").addEventListener("click",()=>{
+  const r=recordRow();recRows.push(r);recN++;
+  const tr=document.createElement("tr");
+  tr.innerHTML="<td>"+recN+"</td>"+r.map(v=>"<td>"+v+"</td>").join("");
+  $("tbRec").appendChild(tr);
+  $("msg").textContent="Đã ghi số liệu lần "+recN+".";
+});
+$("btnCsv").addEventListener("click",()=>{
+  if(!recRows.length){$("msg").textContent="Chưa có số liệu — bấm “Ghi số liệu” trước.";return;}
+  const csv=[CSVHEAD.join(";")].concat(recRows.map((r,i)=>[i+1].concat(r).join(";"))).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+  a.download=CSVNAME;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  $("msg").textContent="Đã xuất bảng số liệu CSV.";
+});
+$("btnReset").addEventListener("click",()=>{
+  Object.keys(DEF).forEach(id=>{$(id).value=DEF[id];});
+  if(typeof resetExtra==="function")resetExtra();
+  recRows.length=0;recN=0;$("tbRec").innerHTML="";$("msg").textContent="";
+  update();
+});
+new ResizeObserver(resize).observe($("stage"));
+update();resize();
+})();
+</script>
+</body>
+</html>

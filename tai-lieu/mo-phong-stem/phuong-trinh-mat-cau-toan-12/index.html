@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phương trình mặt cầu và giao với mặt phẳng – Mô phỏng Toán 12</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.mode{background:#e7ecf6;color:var(--ink)}
+button.mode.on{background:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+.readout .wide{grid-column:1/-1}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Phương trình mặt cầu và giao với mặt phẳng</h1>
+  <span class="tag">Toán 12 · Bài 17. Phương trình mặt cầu · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Mặt cầu tâm I bán kính R trong không gian Oxyz và mặt phẳng ngang z bằng d cắt mặt cầu. Kéo trên hình để xoay góc nhìn."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán</h2>
+      <div class="problem">Mặt cầu (<span class="var">S</span>) tâm <span class="var">I</span>(<span class="var">a</span>; <span class="var">b</span>; <span class="var">c</span>), bán kính <span class="var">R</span> — như vùng phủ sóng của một trạm radar. Mặt phẳng ngang (<span class="var">P</span>): <span class="var">z</span> = <span class="var">d</span> cắt mặt cầu: giao tuyến là đường tròn, một điểm, hoặc rỗng tùy khoảng cách từ <span class="var">I</span> tới (<span class="var">P</span>). <b>Kéo trên hình để xoay góc nhìn.</b></div>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="pa">Tâm <span class="var">I</span>: hoành độ <span class="var">a</span></label><output id="pav"></output>
+        <input type="range" id="pa" min="-2" max="2" step="0.5" value="0"></div>
+      <div class="ctrl"><label for="pb">Tâm <span class="var">I</span>: tung độ <span class="var">b</span></label><output id="pbv"></output>
+        <input type="range" id="pb" min="-2" max="2" step="0.5" value="0"></div>
+      <div class="ctrl"><label for="pc">Tâm <span class="var">I</span>: cao độ <span class="var">c</span></label><output id="pcv"></output>
+        <input type="range" id="pc" min="-2" max="2" step="0.5" value="0"></div>
+      <div class="ctrl"><label for="pr">Bán kính <span class="var">R</span></label><output id="prv"></output>
+        <input type="range" id="pr" min="0.5" max="4" step="0.25" value="2.5"></div>
+      <div class="ctrl"><label for="pd">Mặt phẳng <span class="var">z</span> = <span class="var">d</span></label><output id="pdv"></output>
+        <input type="range" id="pd" min="-4" max="4" step="0.25" value="1.5"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkWire" checked> Hiện lưới kinh–vĩ tuyến</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả</h2>
+      <div class="readout">
+        <div class="wide"><small>Phương trình mặt cầu (S)</small><b id="rEq">–</b></div>
+        <div><small>Khoảng cách từ I tới (P): |d − c|</small><b id="rDist">–</b></div>
+        <div><small>So với bán kính R</small><b id="rCmp">–</b></div>
+        <div class="hot"><small>Giao của (P) với (S)</small><b id="rInter">–</b></div>
+        <div class="hot"><small>Bán kính đường tròn giao tuyến r</small><b id="rRad">–</b></div>
+        <div><small>Diện tích mặt cầu 4πR²</small><b id="rArea">–</b></div>
+        <div><small>Thể tích khối cầu (4/3)πR³</small><b id="rVol">–</b></div>
+      </div>
+      <p class="note" id="rNote" style="margin-top:8px"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary><p>Sau mô phỏng, học sinh viết được phương trình mặt cầu khi biết tâm và bán kính, đọc được tâm–bán kính từ phương trình, và xác định giao của mặt phẳng với mặt cầu qua so sánh khoảng cách từ tâm tới mặt phẳng với bán kính.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary><p>1) Kéo trên hình để xoay, phần khuất của mặt cầu vẽ nét đứt. 2) Kéo d từ dưới lên trên: giao tuyến là đường tròn lớn dần, đạt cực đại khi mặt phẳng qua tâm, rồi nhỏ lại và biến mất. 3) Đổi tâm I và R, đọc phương trình. 4) Ghi số liệu vài giá trị d và xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary><p>Mặt phẳng cắt luôn ngang (z = d) để dễ quan sát; kết luận tổng quát vẫn theo khoảng cách từ tâm tới mặt phẳng. Bán kính giao tuyến r = √(R² − (d − c)²) khi |d − c| < R; bằng 0 khi tiếp xúc; không có giao khi |d − c| > R. Lưới kinh–vĩ tuyến chỉ để nhìn hình khối, mặt sau vẽ nét đứt.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+<details><summary>1. Mặt cầu tâm I(1; −1; 2), bán kính 3 có phương trình thế nào?</summary><p>Gợi ý: (x − 1)² + (y + 1)² + (z − 2)² = 9. Đặt các thanh trượt a = 1, b = −1, c = 2, R = 3 để đối chiếu.</p></details><details><summary>2. Khi nào giao tuyến là đường tròn lớn nhất và bán kính bằng bao nhiêu?</summary><p>Gợi ý: khi mặt phẳng đi qua tâm (d = c), bán kính giao tuyến bằng đúng R.</p></details><details><summary>3. Với R = 2,5 và c = 0, d bằng bao nhiêu thì mặt phẳng tiếp xúc mặt cầu?</summary><p>Gợi ý: d = 2,5 hoặc d = −2,5: khoảng cách từ tâm tới mặt phẳng bằng bán kính.</p></details><details><summary>4. Tăng R gấp đôi thì diện tích mặt cầu và thể tích khối cầu tăng bao nhiêu lần?</summary><p>Gợi ý: diện tích tỉ lệ R² nên gấp 4; thể tích tỉ lệ R³ nên gấp 8.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table><thead><tr><th>Lần</th><th>I (a; b; c)</th><th>R</th><th>d</th><th>|d − c|</th><th>Giao tuyến</th><th>r</th></tr></thead><tbody id="tbRec"></tbody></table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const trim = x => fmt(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 2);
+  const sgn = x => (x < 0 ? "− " : "+ ") + trim(Math.abs(x));
+  const records = [];
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); update();
+  }
+  function arrow(x1, y1, x2, y2, c, wdt) {
+    const d = Math.hypot(x2 - x1, y2 - y1); if (d < 3) return;
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = ctx.fillStyle = c; ctx.lineWidth = wdt || 2.5;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 10 * Math.cos(a - .42), y2 - 10 * Math.sin(a - .42));
+    ctx.lineTo(x2 - 10 * Math.cos(a + .42), y2 - 10 * Math.sin(a + .42)); ctx.closePath(); ctx.fill();
+  }
+  function label(txt, x, y, c, size, align) {
+    ctx.fillStyle = c || "#1d2433"; ctx.font = "600 " + (size || 14) + "px 'Segoe UI',Arial,sans-serif";
+    ctx.textAlign = align || "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, x, y);
+  }
+  function dot(x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.6; ctx.stroke(); }
+  // phep chieu truc do xoay duoc cho hinh khong gian
+  const view = { az: -0.65, el: 0.42 };
+  function proj(p, cx, cy, s) {
+    const [x, y, z] = p, ca = Math.cos(view.az), sa = Math.sin(view.az), ce = Math.cos(view.el), se = Math.sin(view.el);
+    const X = x * ca - y * sa, Y = x * sa + y * ca;
+    return [cx + X * s, cy - (z * ce - Y * se) * s, Y * ce + z * se];
+  }
+  function seg3(a, b, cx, cy, s, c, wdt, dash) {
+    const A = proj(a, cx, cy, s), B = proj(b, cx, cy, s);
+    ctx.strokeStyle = c; ctx.lineWidth = wdt || 2; ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); ctx.setLineDash([]);
+    return [A, B];
+  }
+  function axes3(cx, cy, s, L) {
+    seg3([-L,0,0],[L,0,0],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[L,0,0],cx,cy,s,"#64748b",1.8);
+    seg3([0,-L,0],[0,L,0],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[0,L,0],cx,cy,s,"#64748b",1.8);
+    seg3([0,0,-L],[0,0,L],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[0,0,L],cx,cy,s,"#64748b",1.8);
+    const px = proj([L+.35,0,0],cx,cy,s), py = proj([0,L+.35,0],cx,cy,s), pz = proj([0,0,L+.35],cx,cy,s);
+    label("x", px[0], px[1], "#475569", 15); label("y", py[0], py[1], "#475569", 15); label("z", pz[0], pz[1], "#475569", 15);
+  }
+  let dragV = null;
+  cv.addEventListener("pointerdown", e => { dragV = { x: e.clientX, y: e.clientY, az: view.az, el: view.el }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (!dragV || !window.__rot3d) return;
+    view.az = dragV.az + (e.clientX - dragV.x) * 0.008;
+    view.el = Math.max(-1.2, Math.min(1.35, dragV.el + (e.clientY - dragV.y) * 0.008)); update(); });
+  cv.addEventListener("pointerup", () => dragV = null);
+  function recRow(cells) {
+    records.push(cells);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td>" + cells.map(c => "<td>" + c + "</td>").join("");
+    $("tbRec").appendChild(tr); $("msg").textContent = "Đã ghi dòng " + records.length + " vào bảng số liệu.";
+  }
+  function csv(name, head) {
+    if (!records.length) { $("msg").textContent = "Chưa có dòng số liệu nào. Bấm “Ghi số liệu” trước đã."; return; }
+    const txt = "﻿" + head.join(";") + "\n" + records.map((r, i) => [i + 1].concat(r).join(";")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv;charset=utf-8" }));
+    a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+
+  window.__rot3d = true;
+  function model() {
+    const a = +$("pa").value, b = +$("pb").value, c = +$("pc").value;
+    const R = +$("pr").value, d = +$("pd").value;
+    const dist = Math.abs(d - c);
+    const kind = dist < R - 1e-9 ? "Đường tròn" : dist > R + 1e-9 ? "Không có giao điểm" : "Tiếp xúc tại một điểm";
+    const r = dist < R ? Math.sqrt(R * R - dist * dist) : 0;
+    return { a, b, c, R, d, dist, kind, r,
+      area: 4 * Math.PI * R * R, vol: 4 / 3 * Math.PI * R ** 3 };
+  }
+  const sq = (v, s) => "(" + s + " " + (v < 0 ? "+ " : "− ") + trim(Math.abs(v)) + ")²";
+  function update() {
+    const q = model();
+    $("pav").textContent = fmt(q.a, 1); $("pbv").textContent = fmt(q.b, 1); $("pcv").textContent = fmt(q.c, 1);
+    $("prv").textContent = fmt(q.R); $("pdv").textContent = fmt(q.d);
+    $("rEq").textContent = (q.a === 0 ? "x²" : sq(q.a, "x")) + " + " + (q.b === 0 ? "y²" : sq(q.b, "y")) +
+      " + " + (q.c === 0 ? "z²" : sq(q.c, "z")) + " = " + trim(q.R * q.R);
+    $("rDist").textContent = fmt(q.dist); $("rCmp").textContent =
+      q.dist < q.R ? "|d − c| < R" : q.dist > q.R ? "|d − c| > R" : "|d − c| = R";
+    $("rInter").textContent = q.kind;
+    $("rRad").textContent = q.kind === "Đường tròn" ? fmt(q.r, 3) : "0";
+    $("rArea").textContent = fmt(q.area, 2); $("rVol").textContent = fmt(q.vol, 2);
+    $("rNote").textContent = q.kind === "Đường tròn"
+      ? "Mặt phẳng cắt mặt cầu theo đường tròn tâm (" + trim(q.a) + "; " + trim(q.b) + "; " + fmt(q.d) + "), bán kính r = √(R² − (d − c)²) = " + fmt(q.r, 3) + "."
+      : q.kind === "Tiếp xúc tại một điểm" ? "Mặt phẳng tiếp xúc mặt cầu tại điểm (" + trim(q.a) + "; " + trim(q.b) + "; " + fmt(q.d) + ")."
+      : "Mặt phẳng nằm ngoài mặt cầu, không có điểm chung.";
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    const cx = W / 2, cy = H / 2 + 16, s = Math.min(W, H) / 10.5;
+    axes3(cx, cy, s, 4.2);
+    const P = p => proj(p, cx, cy, s);
+    // mat phang z = d
+    const ext = 3.6, corners = [[-ext,-ext,q.d],[ext,-ext,q.d],[ext,ext,q.d],[-ext,ext,q.d]].map(P);
+    ctx.fillStyle = "rgba(180,83,9,.14)"; ctx.strokeStyle = "rgba(180,83,9,.6)"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); corners.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    label("(P): z = " + fmt(q.d), corners[2][0] - 6, corners[2][1] - 14, "#b45309", 14, "right");
+    // luoi kinh-vi tuyen: net lien phia thay, net dut phia khuat (theo do sau proj)
+    function curve(pts, color, wdt) {
+      for (let i = 1; i < pts.length; i++) {
+        const A = P(pts[i-1]), B = P(pts[i]);
+        const hidden = (A[2] + B[2]) / 2 < 0;
+        ctx.strokeStyle = color; ctx.lineWidth = wdt; ctx.setLineDash(hidden ? [4, 4] : []);
+        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    }
+    if ($("chkWire").checked) {
+      for (let k = 0; k < 6; k++) { const ph = k * Math.PI / 6, pts = [];
+        for (let i = 0; i <= 72; i++) { const th = i / 72 * 2 * Math.PI;
+          pts.push([q.a + q.R * Math.cos(th) * Math.cos(ph), q.b + q.R * Math.cos(th) * Math.sin(ph), q.c + q.R * Math.sin(th)]); }
+        curve(pts, "rgba(29,78,216,.5)", 1.3); }
+      for (let k = -2; k <= 2; k++) { const zz = q.c + q.R * k / 3, rr = Math.sqrt(Math.max(0, q.R*q.R - (q.R*k/3)**2)), pts = [];
+        for (let i = 0; i <= 72; i++) { const th = i / 72 * 2 * Math.PI;
+          pts.push([q.a + rr * Math.cos(th), q.b + rr * Math.sin(th), zz]); }
+        curve(pts, "rgba(29,78,216,.5)", 1.3); }
+    }
+    // duong tron giao tuyen
+    if (q.kind === "Đường tròn") {
+      const pts = [];
+      for (let i = 0; i <= 96; i++) { const th = i / 96 * 2 * Math.PI;
+        pts.push([q.a + q.r * Math.cos(th), q.b + q.r * Math.sin(th), q.d]); }
+      curve(pts, "#e11d48", 3);
+      seg3([q.a, q.b, q.c], [q.a, q.b, q.d], cx, cy, s, "#b45309", 2, [5, 4]);
+      seg3([q.a, q.b, q.d], [q.a + q.r, q.b, q.d], cx, cy, s, "#e11d48", 2.2);
+      const pr2 = P([q.a + q.r / 2, q.b, q.d]);
+      label("r", pr2[0], pr2[1] - 12, "#e11d48", 15);
+    }
+    const pi = P([q.a, q.b, q.c]); dot(pi[0], pi[1], 6, "#1d4ed8");
+    label("I(" + [q.a, q.b, q.c].map(v => trim(v)).join("; ") + ")", pi[0] - 10, pi[1] - 14, "#1d4ed8", 14, "right");
+    seg3([q.a, q.b, q.c], [q.a + q.R * Math.SQRT1_2, q.b + q.R * Math.SQRT1_2, q.c], cx, cy, s, "#059669", 2.4);
+    const prr = P([q.a + q.R * Math.SQRT1_2 / 2, q.b + q.R * Math.SQRT1_2 / 2, q.c]);
+    label("R", prr[0] + 4, prr[1] + 16, "#059669", 15);
+    label("Mặt cầu (S) tâm I, bán kính R = " + fmt(q.R), W / 2, 22, "#1d2433", 15);
+  }
+  ["pa","pb","pc","pr","pd"].forEach(id => $(id).addEventListener("input", update));
+  $("chkWire").addEventListener("change", update);
+  $("btnRec").addEventListener("click", () => { const q = model();
+    recRow(["(" + [q.a,q.b,q.c].map(v => trim(v)).join("; ") + ")", fmt(q.R), fmt(q.d), fmt(q.dist), q.kind, fmt(q.r, 3)]); });
+  $("btnCsv").addEventListener("click", () => csv("phuong-trinh-mat-cau.csv", ["Lần","I (a; b; c)","R","d","|d − c|","Giao tuyến","r"]));
+  function reset() { $("pa").value = 0; $("pb").value = 0; $("pc").value = 0; $("pr").value = 2.5; $("pd").value = 1.5;
+    $("chkWire").checked = true; view.az = -0.65; view.el = 0.42; $("msg").textContent = ""; update(); }
+  $("btnReset").addEventListener("click", reset);
+
+  new ResizeObserver(resize).observe($("stage"));
+  reset(); resize();
+})();
+</script>
+</body>
+</html>

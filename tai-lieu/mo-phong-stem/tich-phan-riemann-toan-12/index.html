@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tích phân Riemann: chia nhỏ để tiến tới giá trị đúng – Mô phỏng Toán 12</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.mode{background:#e7ecf6;color:var(--ink)}
+button.mode.on{background:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+.readout .wide{grid-column:1/-1}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tích phân Riemann: chia nhỏ để tiến tới giá trị đúng</h1>
+  <span class="tag">Toán 12 · Bài 12. Tích phân · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Đồ thị hàm số và các hình chữ nhật xấp xỉ diện tích dưới đồ thị. Kéo thanh trượt số hình chữ nhật để thấy tổng Riemann tiến về tích phân."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán</h2>
+      <div class="problem">Diện tích dưới đồ thị <span class="var">y</span> = <span class="var">f</span>(<span class="var">x</span>) trên đoạn [0; <span class="var">b</span>] được xấp xỉ bằng tổng diện tích <span class="var">n</span> hình chữ nhật có chiều rộng Δ<span class="var">x</span> = <span class="var">b</span>/<span class="var">n</span>. Khi <span class="var">n</span> càng lớn, tổng Riemann càng tiến về tích phân ∫<sub>0</sub><sup><span class="var">b</span></sup> <span class="var">f</span>(<span class="var">x</span>)d<span class="var">x</span>.</div>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="btns" style="margin:0 0 10px">
+        <button class="mode on" id="fn0">f(x) = x²</button>
+        <button class="mode" id="fn1">f(x) = √x</button>
+        <button class="mode" id="fn2">f(x) = sin x + 1</button>
+      </div>
+      <div class="ctrl"><label for="pb">Cận phải <span class="var">b</span></label><output id="pbv"></output>
+        <input type="range" id="pb" min="0.5" max="3" step="0.1" value="2"></div>
+      <div class="ctrl"><label for="pn">Số hình chữ nhật <span class="var">n</span></label><output id="pnv"></output>
+        <input type="range" id="pn" min="1" max="200" step="1" value="8"></div>
+      <div class="btns" style="margin:0 0 4px">
+        <button class="mode" id="md0">Đầu trái</button>
+        <button class="mode" id="md1">Đầu phải</button>
+        <button class="mode on" id="md2">Điểm giữa</button>
+        <button class="mode" id="md3">Hình thang</button>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkExact" checked> Tô diện tích đúng dưới đồ thị</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả</h2>
+      <div class="readout">
+        <div><small>Chiều rộng Δ<span class="var">x</span> = <span class="var">b</span>/<span class="var">n</span></small><b id="rDx">–</b></div>
+        <div><small>Cách lấy chiều cao</small><b id="rMode">–</b></div>
+        <div class="hot"><small>Tổng Riemann (xấp xỉ)</small><b id="rApprox">–</b></div>
+        <div class="hot"><small>Tích phân đúng ∫<sub>0</sub><sup><span class="var">b</span></sup> <span class="var">f</span>(<span class="var">x</span>)d<span class="var">x</span></small><b id="rExact">–</b></div>
+        <div><small>Sai số tuyệt đối</small><b id="rErr">–</b></div>
+        <div><small>Sai số tương đối</small><b id="rErrP">–</b></div>
+      </div>
+      <p class="note" id="rNote" style="margin-top:8px"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary><p>Sau mô phỏng, học sinh hiểu tích phân xác định là giới hạn của tổng Riemann khi số đoạn chia tiến ra vô cùng, biết so sánh bốn cách xấp xỉ (đầu trái, đầu phải, điểm giữa, hình thang) và ước lượng sai số theo số hình chữ nhật.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary><p>1) Giữ nguyên hàm và cận, tăng dần n từ 1 lên 200, quan sát sai số giảm. 2) Đổi cách lấy chiều cao với cùng n nhỏ để thấy đầu trái/đầu phải lệch về hai phía với hàm tăng. 3) Ghi số liệu ở n = 4, 8, 16, 32, 64 rồi xuất CSV, nhận xét sai số giảm khoảng bao nhiêu lần mỗi khi gấp đôi n.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary><p>Ba hàm mẫu đều liên tục và không âm trên [0; b] nên tích phân bằng diện tích hình phẳng dưới đồ thị. Giá trị đúng tính bằng nguyên hàm: x² cho b³/3; √x cho (2/3)b√b; sin x + 1 cho b + 1 − cos b. Với hàm đổi dấu, tổng Riemann vẫn đúng nhưng không còn là diện tích hình học thuần túy.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+<details><summary>1. Với f(x) = x² tăng trên [0; 2], tổng đầu trái lớn hơn hay nhỏ hơn tích phân đúng? Đầu phải thì sao?</summary><p>Gợi ý: đặt n = 4 rồi chuyển qua lại hai nút Đầu trái/Đầu phải. Hình chữ nhật đầu trái nằm dưới đồ thị hay trùm lên đồ thị?</p></details><details><summary>2. Gấp đôi số hình chữ nhật thì sai số điểm giữa giảm khoảng bao nhiêu lần?</summary><p>Gợi ý: ghi số liệu n = 8, 16, 32 với cách Điểm giữa và chia sai số liên tiếp cho nhau; kết quả gần 4 lần.</p></details><details><summary>3. Vì sao cách điểm giữa và hình thang thường chính xác hơn hẳn đầu trái/đầu phải?</summary><p>Gợi ý: phần thừa và phần thiếu của mỗi hình chữ nhật điểm giữa bù nhau một phần; hình thang bám theo độ dốc của đồ thị.</p></details><details><summary>4. Nếu b tăng gấp đôi với f(x) = x², tích phân đúng tăng bao nhiêu lần?</summary><p>Gợi ý: so sánh b = 1 và b = 2: giá trị đúng là b³/3 nên tăng 8 lần.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table><thead><tr><th>Lần</th><th>Hàm f(x)</th><th>b</th><th>n</th><th>Cách lấy</th><th>Xấp xỉ</th><th>Đúng</th><th>Sai số</th></tr></thead><tbody id="tbRec"></tbody></table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const trim = x => fmt(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 2);
+  const sgn = x => (x < 0 ? "− " : "+ ") + trim(Math.abs(x));
+  const records = [];
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); update();
+  }
+  function arrow(x1, y1, x2, y2, c, wdt) {
+    const d = Math.hypot(x2 - x1, y2 - y1); if (d < 3) return;
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = ctx.fillStyle = c; ctx.lineWidth = wdt || 2.5;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 10 * Math.cos(a - .42), y2 - 10 * Math.sin(a - .42));
+    ctx.lineTo(x2 - 10 * Math.cos(a + .42), y2 - 10 * Math.sin(a + .42)); ctx.closePath(); ctx.fill();
+  }
+  function label(txt, x, y, c, size, align) {
+    ctx.fillStyle = c || "#1d2433"; ctx.font = "600 " + (size || 14) + "px 'Segoe UI',Arial,sans-serif";
+    ctx.textAlign = align || "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, x, y);
+  }
+  function dot(x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.6; ctx.stroke(); }
+  // phep chieu truc do xoay duoc cho hinh khong gian
+  const view = { az: -0.65, el: 0.42 };
+  function proj(p, cx, cy, s) {
+    const [x, y, z] = p, ca = Math.cos(view.az), sa = Math.sin(view.az), ce = Math.cos(view.el), se = Math.sin(view.el);
+    const X = x * ca - y * sa, Y = x * sa + y * ca;
+    return [cx + X * s, cy - (z * ce - Y * se) * s, Y * ce + z * se];
+  }
+  function seg3(a, b, cx, cy, s, c, wdt, dash) {
+    const A = proj(a, cx, cy, s), B = proj(b, cx, cy, s);
+    ctx.strokeStyle = c; ctx.lineWidth = wdt || 2; ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); ctx.setLineDash([]);
+    return [A, B];
+  }
+  function axes3(cx, cy, s, L) {
+    seg3([-L,0,0],[L,0,0],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[L,0,0],cx,cy,s,"#64748b",1.8);
+    seg3([0,-L,0],[0,L,0],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[0,L,0],cx,cy,s,"#64748b",1.8);
+    seg3([0,0,-L],[0,0,L],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[0,0,L],cx,cy,s,"#64748b",1.8);
+    const px = proj([L+.35,0,0],cx,cy,s), py = proj([0,L+.35,0],cx,cy,s), pz = proj([0,0,L+.35],cx,cy,s);
+    label("x", px[0], px[1], "#475569", 15); label("y", py[0], py[1], "#475569", 15); label("z", pz[0], pz[1], "#475569", 15);
+  }
+  let dragV = null;
+  cv.addEventListener("pointerdown", e => { dragV = { x: e.clientX, y: e.clientY, az: view.az, el: view.el }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (!dragV || !window.__rot3d) return;
+    view.az = dragV.az + (e.clientX - dragV.x) * 0.008;
+    view.el = Math.max(-1.2, Math.min(1.35, dragV.el + (e.clientY - dragV.y) * 0.008)); update(); });
+  cv.addEventListener("pointerup", () => dragV = null);
+  function recRow(cells) {
+    records.push(cells);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td>" + cells.map(c => "<td>" + c + "</td>").join("");
+    $("tbRec").appendChild(tr); $("msg").textContent = "Đã ghi dòng " + records.length + " vào bảng số liệu.";
+  }
+  function csv(name, head) {
+    if (!records.length) { $("msg").textContent = "Chưa có dòng số liệu nào. Bấm “Ghi số liệu” trước đã."; return; }
+    const txt = "﻿" + head.join(";") + "\n" + records.map((r, i) => [i + 1].concat(r).join(";")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv;charset=utf-8" }));
+    a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+
+  const FUNS = [
+    { name: "x²", f: x => x * x, F: b => b * b * b / 3 },
+    { name: "√x", f: x => Math.sqrt(x), F: b => 2 / 3 * b * Math.sqrt(b) },
+    { name: "sin x + 1", f: x => Math.sin(x) + 1, F: b => b + 1 - Math.cos(b) }
+  ];
+  const MODES = ["Đầu trái", "Đầu phải", "Điểm giữa", "Hình thang"];
+  const S = { fn: 0, mode: 2 };
+  function model() {
+    const b = +$("pb").value, n = Math.round(+$("pn").value), fn = FUNS[S.fn], dx = b / n;
+    let sum = 0;
+    for (let i = 0; i < n; i++) {
+      const x0 = i * dx;
+      const h = S.mode === 0 ? fn.f(x0) : S.mode === 1 ? fn.f(x0 + dx)
+        : S.mode === 2 ? fn.f(x0 + dx / 2) : (fn.f(x0) + fn.f(x0 + dx)) / 2;
+      sum += h * dx;
+    }
+    return { b, n, fn, dx, approx: sum, exact: fn.F(b) };
+  }
+  function update() {
+    const m = model();
+    $("pbv").textContent = fmt(m.b, 1); $("pnv").textContent = m.n;
+    $("rDx").textContent = fmt(m.dx, 4); $("rMode").textContent = MODES[S.mode];
+    $("rApprox").textContent = fmt(m.approx, 5); $("rExact").textContent = fmt(m.exact, 5);
+    $("rErr").textContent = fmt(Math.abs(m.approx - m.exact), 5);
+    $("rErrP").textContent = fmt(Math.abs(m.approx - m.exact) / m.exact * 100, 3) + " %";
+    $("rNote").textContent = "Với n = " + m.n + ", tổng " + MODES[S.mode].toLowerCase() + " lệch " +
+      fmt(Math.abs(m.approx - m.exact), 5) + " so với giá trị đúng. Tăng n để thấy sai số tiến về 0.";
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    const L = 56, R = W - 26, T = 34, B = H - 46;
+    const ymax = Math.max(m.fn.f(m.b), 2) * 1.18;
+    const X = x => L + x / (m.b * 1.06) * (R - L), Y = y => B - y / ymax * (B - T);
+    ctx.strokeStyle = "#e5eaf3"; ctx.lineWidth = 1;
+    for (let gy = 0; gy <= ymax; gy += ymax > 5 ? 2 : 1) { ctx.beginPath(); ctx.moveTo(L, Y(gy)); ctx.lineTo(R, Y(gy)); ctx.stroke();
+      label(trim(gy), L - 16, Y(gy), "#64748b", 12); }
+    if ($("chkExact").checked) {
+      ctx.fillStyle = "rgba(5,150,105,.16)"; ctx.beginPath(); ctx.moveTo(X(0), Y(0));
+      for (let i = 0; i <= 160; i++) { const x = m.b * i / 160; ctx.lineTo(X(x), Y(m.fn.f(x))); }
+      ctx.lineTo(X(m.b), Y(0)); ctx.closePath(); ctx.fill();
+    }
+    for (let i = 0; i < m.n; i++) {
+      const x0 = i * m.dx, x1 = x0 + m.dx;
+      ctx.fillStyle = "rgba(29,78,216,.30)"; ctx.strokeStyle = "rgba(29,78,216,.75)"; ctx.lineWidth = 1;
+      if (S.mode === 3) {
+        ctx.beginPath(); ctx.moveTo(X(x0), Y(0)); ctx.lineTo(X(x0), Y(m.fn.f(x0)));
+        ctx.lineTo(X(x1), Y(m.fn.f(x1))); ctx.lineTo(X(x1), Y(0)); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else {
+        const h = S.mode === 0 ? m.fn.f(x0) : S.mode === 1 ? m.fn.f(x1) : m.fn.f(x0 + m.dx / 2);
+        ctx.fillRect(X(x0), Y(h), X(x1) - X(x0), Y(0) - Y(h));
+        ctx.strokeRect(X(x0), Y(h), X(x1) - X(x0), Y(0) - Y(h));
+      }
+    }
+    ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 3; ctx.beginPath();
+    for (let i = 0; i <= 200; i++) { const x = m.b * 1.04 * i / 200; const px = X(x), py = Y(m.fn.f(x));
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.stroke();
+    arrow(L - 8, Y(0), R + 6, Y(0), "#475569", 2); arrow(L, B + 6, L, T - 14, "#475569", 2);
+    label("x", R + 2, Y(0) + 18, "#475569", 15); label("y", L - 18, T - 16, "#475569", 15);
+    label("0", L - 14, Y(0) + 14, "#475569", 13);
+    label("b = " + fmt(m.b, 1), X(m.b), Y(0) + 18, "#1d4ed8", 14);
+    ctx.setLineDash([5, 5]); ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(X(m.b), Y(0)); ctx.lineTo(X(m.b), Y(m.fn.f(m.b))); ctx.stroke(); ctx.setLineDash([]);
+    label("y = " + m.fn.name, Math.min(R - 70, X(m.b * 0.72)), Math.max(T + 8, Y(m.fn.f(m.b * 0.72)) - 20), "#e11d48", 16);
+    label("n = " + m.n + " hình chữ nhật · " + MODES[S.mode], (L + R) / 2, 18, "#1d2433", 15);
+  }
+  function setBtns(prefix, idx) { for (let i = 0; i < 4; i++) { const el = $(prefix + i); if (el) el.classList.toggle("on", i === idx); } }
+  for (let i = 0; i < 3; i++) $("fn" + i).addEventListener("click", () => { S.fn = i; setBtns("fn", i); update(); });
+  for (let i = 0; i < 4; i++) $("md" + i).addEventListener("click", () => { S.mode = i; setBtns("md", i); update(); });
+  ["pb", "pn"].forEach(id => $(id).addEventListener("input", update));
+  $("chkExact").addEventListener("change", update);
+  $("btnRec").addEventListener("click", () => { const m = model();
+    recRow([m.fn.name, fmt(m.b, 1), m.n, MODES[S.mode], fmt(m.approx, 5), fmt(m.exact, 5), fmt(Math.abs(m.approx - m.exact), 5)]); });
+  $("btnCsv").addEventListener("click", () => csv("tich-phan-riemann.csv", ["Lần","Hàm f(x)","b","n","Cách lấy","Xấp xỉ","Đúng","Sai số"]));
+  function reset() { S.fn = 0; S.mode = 2; setBtns("fn", 0); setBtns("md", 2);
+    $("pb").value = 2; $("pn").value = 8; $("chkExact").checked = true; $("msg").textContent = ""; update(); }
+  $("btnReset").addEventListener("click", reset);
+
+  new ResizeObserver(resize).observe($("stage"));
+  reset(); resize();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tổng và hiệu của hai vectơ – Mô phỏng Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--teal:#0f766e;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.legend{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:.82rem;pointer-events:none;max-width:calc(100% - 20px)}
+.legend span{display:inline-block;margin-right:10px;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.chip{background:#eef2ff;color:var(--accent);padding:6px 10px;font-size:.85rem}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.vec{position:relative;display:inline-block;font-style:italic;font-family:"Times New Roman",serif;padding-top:.18em}
+.vec::after{content:"→";position:absolute;left:50%;top:-.52em;transform:translateX(-50%) scaleX(.75);font-size:.72em;font-style:normal;font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1}
+.vec + sub{margin-left:-.12em}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.formula{background:#f1f5ff;border-radius:10px;padding:9px 10px;font-size:.92rem;margin-top:8px;font-variant-numeric:tabular-nums}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}.legend{font-size:.76rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tổng và hiệu của hai vectơ</h1>
+  <span class="tag">Toán 10 · Bài 8. Tổng và hiệu của hai vectơ · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Hai vectơ cùng gốc O kéo được đầu mút, hình bình hành, vectơ tổng, vectơ hiệu và vật được kéo bởi hai lực."></canvas>
+    <div class="legend" aria-hidden="true">
+      <span><i class="dot" style="background:#1d4ed8"></i><span class="vec">a</span> (lực <span class="vec">F</span><sub>1</sub>)</span>
+      <span><i class="dot" style="background:#0f766e"></i><span class="vec">b</span> (lực <span class="vec">F</span><sub>2</sub>)</span>
+      <span><i class="dot" style="background:#059669"></i><span class="vec">a</span> + <span class="vec">b</span> = <span class="vec">F</span></span>
+      <span><i class="dot" style="background:#e11d48"></i><span class="vec">a</span> − <span class="vec">b</span></span>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bối cảnh</h2>
+      <div class="problem">
+        Hai lực <span class="vec">F</span><sub>1</sub> và <span class="vec">F</span><sub>2</sub> cùng kéo một vật tại <span class="var">O</span>,
+        được biểu diễn bởi hai vectơ <span class="vec">a</span> = <span class="var">O</span><span class="var">A</span> và
+        <span class="vec">b</span> = <span class="var">O</span><span class="var">B</span>.
+        Theo <b>quy tắc hình bình hành</b>, vectơ tổng <span class="vec">a</span> + <span class="vec">b</span> là đường chéo
+        <span class="var">O</span><span class="var">C</span>; vectơ hiệu <span class="vec">a</span> − <span class="vec">b</span> là đường chéo còn lại
+        <span class="var">B</span><span class="var">A</span>.
+      </div>
+      <p class="note" style="margin-top:8px"><b>Tỉ lệ lực:</b> 1 đơn vị độ dài ứng với <b>10 N</b>, nên
+        |<span class="vec">F</span><sub>1</sub>| = 10|<span class="vec">a</span>| N,
+        |<span class="vec">F</span><sub>2</sub>| = 10|<span class="vec">b</span>| N và
+        |<span class="vec">F</span>| = 10|<span class="vec">a</span> + <span class="vec">b</span>| N.
+        Kéo trực tiếp đầu mút <b style="color:var(--accent)">A</b>, <b style="color:var(--teal)">B</b> trên hình hoặc dùng thanh trượt.</p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="magA">Độ lớn |<span class="vec">a</span>|</label><output id="magAv"></output>
+        <input type="range" id="magA" min="0" max="6" step="0.1" value="4"></div>
+      <div class="ctrl"><label for="magB">Độ lớn |<span class="vec">b</span>|</label><output id="magBv"></output>
+        <input type="range" id="magB" min="0" max="6" step="0.1" value="3"></div>
+      <div class="ctrl"><label for="theta">Góc giữa hai vectơ <span class="var">θ</span></label><output id="thetav"></output>
+        <input type="range" id="theta" min="0" max="180" step="1" value="60"></div>
+      <div class="btns">
+        <button class="chip" id="btn345">Góc vuông 3 – 4 – 5</button>
+        <button class="chip" id="btnSame">Cùng hướng</button>
+        <button class="chip" id="btnOpp">Ngược hướng</button>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkPara" checked> Hiện hình bình hành <span class="var">OACB</span></label>
+        <label><input type="checkbox" id="chkDiff" checked> Hiện vectơ hiệu <span class="vec">a</span> − <span class="vec">b</span> (đường chéo <span class="var">BA</span>)</label>
+        <label><input type="checkbox" id="chkTail" checked> Hiện quy tắc ba điểm (nối đuôi <span class="var">OA</span> + <span class="var">AC</span> = <span class="var">OC</span>)</label>
+        <label><input type="checkbox" id="chkNeg"> Hiện vectơ đối −<span class="vec">b</span> và cách dựng <span class="vec">a</span> + (−<span class="vec">b</span>)</label>
+      </div>
+      <div class="btns">
+        <button id="btnRun">▶ Chạy thử: vật trượt theo <span class="vec">F</span></button>
+        <button id="btnHome" class="secondary">Đưa vật về <span class="var">O</span></button>
+      </div>
+      <div class="btns">
+        <button id="btnRec" class="secondary">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Số đo</h2>
+      <div class="readout">
+        <div><small><span class="vec">a</span> = (<span class="var">a</span><sub>1</sub>; <span class="var">a</span><sub>2</sub>)</small><b id="rA">–</b></div>
+        <div><small><span class="vec">b</span> = (<span class="var">b</span><sub>1</sub>; <span class="var">b</span><sub>2</sub>)</small><b id="rB">–</b></div>
+        <div class="hot"><small><span class="vec">a</span> + <span class="vec">b</span></small><b id="rSum">–</b></div>
+        <div class="hot"><small>|<span class="vec">a</span> + <span class="vec">b</span>|</small><b id="rSumMag">–</b></div>
+        <div><small><span class="vec">a</span> − <span class="vec">b</span></small><b id="rDiff">–</b></div>
+        <div><small>|<span class="vec">a</span> − <span class="vec">b</span>|</small><b id="rDiffMag">–</b></div>
+        <div><small>Lực kéo |<span class="vec">F</span><sub>1</sub>| · |<span class="vec">F</span><sub>2</sub>|</small><b id="rF12">–</b></div>
+        <div class="hot"><small>Lực tổng hợp |<span class="vec">F</span>|</small><b id="rF">–</b></div>
+      </div>
+      <div class="formula" id="rFormula">–</div>
+      <p class="note" id="rMotion" style="margin-top:8px"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh dựng được vectơ tổng theo quy tắc hình bình hành và quy tắc ba điểm, dựng được vectơ hiệu qua vectơ đối, tính được độ lớn của vectơ tổng và vectơ hiệu theo góc giữa hai vectơ, và vận dụng vào bài toán hai lực kéo một vật.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Kéo đầu mút A, B để đổi hướng và độ lớn của hai vectơ; thanh trượt tự cập nhật theo. 2) Kéo thanh trượt |<span class="vec">a</span>|, |<span class="vec">b</span>|, <span class="var">θ</span> để đặt giá trị chính xác. 3) Bật vectơ đối −<span class="vec">b</span> để thấy cách dựng hiệu bằng nối đuôi. 4) Bấm “Chạy thử” để vật trượt theo hướng lực tổng hợp <span class="vec">F</span>. 5) Ghi số liệu ở nhiều góc <span class="var">θ</span> rồi xuất CSV để rút ra quy luật.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Hai vectơ xét trong mặt phẳng, cùng gốc <span class="var">O</span>; độ lớn mỗi vectơ tối đa 6 đơn vị để hình vừa khung. Vật có khối lượng 20 kg, bỏ qua ma sát và trọng lực, hai lực giữ nguyên khi vật trượt; 1 đơn vị lưới ứng với 1 m khi đo quãng đường trượt và ứng với 10 N khi đo lực. Vật dừng sau 1,8 m để không ra khỏi khung hình. Khi <span class="vec">a</span> + <span class="vec">b</span> = <span class="vec">0</span> thì lực tổng hợp bằng 0, vật cân bằng và không trượt.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Giữ nguyên |<span class="vec">a</span>| và |<span class="vec">b</span>|, góc <span class="var">θ</span> bằng bao nhiêu thì |<span class="vec">a</span> + <span class="vec">b</span>| lớn nhất, nhỏ nhất?</summary>
+      <p>Gợi ý: bấm “Cùng hướng” rồi “Ngược hướng”, so sánh số đo. Khi cùng hướng |<span class="vec">a</span> + <span class="vec">b</span>| = |<span class="vec">a</span>| + |<span class="vec">b</span>|; khi ngược hướng |<span class="vec">a</span> + <span class="vec">b</span>| = ||<span class="vec">a</span>| − |<span class="vec">b</span>||. Hai người kéo cùng một hướng thì lực tổng hợp mạnh nhất.</p></details>
+    <details><summary>2. Với |<span class="vec">a</span>| = 3, |<span class="vec">b</span>| = 4 và <span class="var">θ</span> = 90°, dự đoán |<span class="vec">a</span> + <span class="vec">b</span>| bằng bao nhiêu?</summary>
+      <p>Gợi ý: bấm “Góc vuông 3 – 4 – 5”. Hình bình hành trở thành hình chữ nhật, đường chéo là cạnh huyền của tam giác vuông nên |<span class="vec">a</span> + <span class="vec">b</span>| = √(3² + 4²) = 5.</p></details>
+    <details><summary>3. Khi nào |<span class="vec">a</span> + <span class="vec">b</span>| = |<span class="vec">a</span> − <span class="vec">b</span>|? Khi nào <span class="vec">a</span> + <span class="vec">b</span> = <span class="vec">0</span>?</summary>
+      <p>Gợi ý: kéo <span class="var">θ</span> từ 0° đến 180° và ghi số liệu hai độ lớn. Hai đường chéo của hình bình hành bằng nhau khi hình bình hành là hình chữ nhật, tức <span class="var">θ</span> = 90°. Tổng bằng vectơ-không khi hai vectơ ngược hướng và cùng độ lớn.</p></details>
+    <details><summary>4. Vì sao đường chéo <span class="var">BA</span> đúng là vectơ <span class="vec">a</span> − <span class="vec">b</span>?</summary>
+      <p>Gợi ý: bật ô vectơ đối −<span class="vec">b</span>. Theo quy tắc ba điểm, <span class="var">OB</span> + <span class="var">BA</span> = <span class="var">OA</span>, tức <span class="vec">b</span> + <span class="var">BA</span> = <span class="vec">a</span>, suy ra <span class="var">BA</span> = <span class="vec">a</span> − <span class="vec">b</span>. Đồng thời nối đuôi <span class="vec">a</span> với −<span class="vec">b</span> cũng cho cùng một vectơ hiệu.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>|<span class="vec">a</span>|</th><th>|<span class="vec">b</span>|</th><th><span class="var">θ</span> (°)</th><th>|<span class="vec">a</span> + <span class="vec">b</span>|</th><th>|<span class="vec">a</span> − <span class="vec">b</span>|</th><th>|<span class="vec">F</span>| (N)</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const DEG = Math.PI / 180;
+  const FORCE_PER_UNIT = 10;   // 1 đơn vị độ dài ứng với 10 N
+  const MASS = 20;             // kg
+  const MAX_MAG = 6, MAX_DISP = 1.8;
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  // Hai vectơ lưu dạng cực: độ lớn + hướng; thành phần suy ra từ đó.
+  const S = {
+    magA: 4, dirA: 15 * DEG,
+    magB: 3, dirB: 75 * DEG,
+    side: 1,                    // dấu của góc từ a tới b (để thanh trượt θ giữ đúng phía)
+    disp: 0, vel: 0, time: 0, running: false
+  };
+  const records = [];
+
+  const comp = (mag, dir) => ({ x: mag * Math.cos(dir), y: mag * Math.sin(dir) });
+  function model() {
+    const a = comp(S.magA, S.dirA), b = comp(S.magB, S.dirB);
+    const sum = { x: a.x + b.x, y: a.y + b.y };
+    const diff = { x: a.x - b.x, y: a.y - b.y };
+    let delta = (S.dirB - S.dirA) % (2 * Math.PI);
+    if (delta > Math.PI) delta -= 2 * Math.PI;
+    if (delta < -Math.PI) delta += 2 * Math.PI;
+    const theta = Math.abs(delta);
+    const sumMag = Math.hypot(sum.x, sum.y), diffMag = Math.hypot(diff.x, diff.y);
+    // Kiểm chứng bằng công thức độ lớn (định lí côsin)
+    const sumMagFormula = Math.sqrt(Math.max(0, S.magA ** 2 + S.magB ** 2 + 2 * S.magA * S.magB * Math.cos(theta)));
+    const diffMagFormula = Math.sqrt(Math.max(0, S.magA ** 2 + S.magB ** 2 - 2 * S.magA * S.magB * Math.cos(theta)));
+    const origin = sumMag > 1e-9
+      ? { x: S.disp * sum.x / sumMag, y: S.disp * sum.y / sumMag }
+      : { x: 0, y: 0 };
+    return { a, b, sum, diff, delta, theta, sumMag, diffMag, sumMagFormula, diffMagFormula, origin };
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+
+  function computeView(m) {
+    const O = m.origin;
+    const pts = [[0, 0], [O.x, O.y],
+      [O.x + m.a.x, O.y + m.a.y], [O.x + m.b.x, O.y + m.b.y],
+      [O.x + m.sum.x, O.y + m.sum.y]];
+    if ($("chkNeg").checked) {
+      pts.push([O.x - m.b.x, O.y - m.b.y], [O.x + m.diff.x, O.y + m.diff.y]);
+    }
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const [x, y] of pts) {
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    }
+    const pad = 1.0;
+    minX -= pad; maxX += pad; minY -= pad; maxY += pad;
+    const scale = Math.min(66, (W - 24) / (maxX - minX), (H - 24) / (maxY - minY));
+    view = {
+      scale,
+      ox: W / 2 - (minX + maxX) / 2 * scale,
+      oy: H / 2 + (minY + maxY) / 2 * scale
+    };
+  }
+  const X = x => view.ox + x * view.scale;
+  const Y = y => view.oy - y * view.scale;
+
+  function arrow(x1, y1, x2, y2, color, width, dash) {
+    const d = Math.hypot(x2 - x1, y2 - y1);
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
+    ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.setLineDash([]);
+    if (d < 6) return;
+    const ang = Math.atan2(y2 - y1, x2 - x1), head = Math.min(13, 6 + width * 2);
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+  }
+  function dot(x, y, r, fill, stroke) {
+    ctx.fillStyle = fill; ctx.strokeStyle = stroke || "#fff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+  }
+  // Nhãn vectơ: chữ nghiêng serif, vẽ mũi tên nhỏ trên từng chữ cái vectơ
+  function vecLabel(expr, x, y, color, align) {
+    ctx.font = "italic 600 17px Georgia, 'Times New Roman', serif";
+    ctx.textBaseline = "middle";
+    const tokens = expr.split(" ");
+    const widths = tokens.map(t => ctx.measureText(t).width);
+    const space = ctx.measureText(" ").width;
+    const total = widths.reduce((s, w) => s + w, 0) + space * (tokens.length - 1);
+    let cx = align === "center" ? x - total / 2 : align === "right" ? x - total : x;
+    ctx.lineJoin = "round";
+    tokens.forEach((t, i) => {
+      ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 4;
+      ctx.textAlign = "left";
+      ctx.strokeText(t, cx, y);
+      ctx.fillStyle = color; ctx.fillText(t, cx, y);
+      const letter = t.replace("−", "");
+      if (/^[abF0]$/.test(letter)) {
+        const off = t.startsWith("−") ? ctx.measureText("−").width : 0;
+        const lw = ctx.measureText(letter).width;
+        const yTop = y - 12;
+        ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 3.4;
+        ctx.beginPath(); ctx.moveTo(cx + off - 1, yTop); ctx.lineTo(cx + off + lw + 3, yTop); ctx.stroke();
+        ctx.strokeStyle = color; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(cx + off - 1, yTop); ctx.lineTo(cx + off + lw + 3, yTop);
+        ctx.lineTo(cx + off + lw - 1.5, yTop - 3);
+        ctx.moveTo(cx + off + lw + 3, yTop);
+        ctx.lineTo(cx + off + lw - 1.5, yTop + 3);
+        ctx.stroke();
+      }
+      cx += widths[i] + space;
+    });
+  }
+  function pointLabel(text, x, y, color) {
+    ctx.font = "700 15px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 4;
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = color; ctx.fillText(text, x, y);
+  }
+  const clampLabel = (x, y) => [Math.min(Math.max(x, 26), W - 26), Math.min(Math.max(y, 20), H - 18)];
+
+  function render(refit) {
+    if (!W || !H) return;
+    const m = model();
+    if (refit || !view) computeView(m);
+    ctx.clearRect(0, 0, W, H);
+    const O = m.origin;
+    const pO = [X(O.x), Y(O.y)];
+    const pA = [X(O.x + m.a.x), Y(O.y + m.a.y)];
+    const pB = [X(O.x + m.b.x), Y(O.y + m.b.y)];
+    const pC = [X(O.x + m.sum.x), Y(O.y + m.sum.y)];
+    const pNegB = [X(O.x - m.b.x), Y(O.y - m.b.y)];
+    const pDiff = [X(O.x + m.diff.x), Y(O.y + m.diff.y)];
+
+    // lưới đơn vị + trục qua gốc ban đầu
+    const xMin = Math.floor((0 - view.ox) / view.scale), xMax = Math.ceil((W - view.ox) / view.scale);
+    const yMin = Math.floor((view.oy - H) / view.scale), yMax = Math.ceil(view.oy / view.scale);
+    ctx.lineWidth = 1;
+    for (let gx = xMin; gx <= xMax; gx++) {
+      ctx.strokeStyle = gx === 0 ? "#c3cede" : "#e8edf6";
+      ctx.beginPath(); ctx.moveTo(X(gx), 0); ctx.lineTo(X(gx), H); ctx.stroke();
+    }
+    for (let gy = yMin; gy <= yMax; gy++) {
+      ctx.strokeStyle = gy === 0 ? "#c3cede" : "#e8edf6";
+      ctx.beginPath(); ctx.moveTo(0, Y(gy)); ctx.lineTo(W, Y(gy)); ctx.stroke();
+    }
+    pointLabel("x", W - 14, Y(0) - 12, "#64748b");
+    pointLabel("y", X(0) + 12, 14, "#64748b");
+
+    // vệt trượt của vật
+    if (S.disp > 0.01) {
+      ctx.strokeStyle = "rgba(180,83,9,.55)"; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(pO[0], pO[1]); ctx.stroke(); ctx.setLineDash([]);
+      dot(X(0), Y(0), 4, "#fff", "#b45309");
+      pointLabel("O₀", X(0) - 4, Y(0) + 16, "#b45309");
+    }
+
+    // hình bình hành OACB
+    if ($("chkPara").checked) {
+      ctx.beginPath();
+      ctx.moveTo(pO[0], pO[1]); ctx.lineTo(pA[0], pA[1]); ctx.lineTo(pC[0], pC[1]); ctx.lineTo(pB[0], pB[1]);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(245,158,11,.14)"; ctx.fill();
+    }
+    // quy tắc ba điểm: nối đuôi OA + AC = OC và OB + BC = OC (hai cạnh đối)
+    if ($("chkTail").checked) {
+      arrow(pA[0], pA[1], pC[0], pC[1], "rgba(15,118,110,.75)", 2, [6, 5]);
+      arrow(pB[0], pB[1], pC[0], pC[1], "rgba(29,78,216,.75)", 2, [6, 5]);
+    } else if ($("chkPara").checked) {
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.6; ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.moveTo(pA[0], pA[1]); ctx.lineTo(pC[0], pC[1]); ctx.lineTo(pB[0], pB[1]);
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+
+    // vectơ đối −b và cách dựng hiệu bằng nối đuôi a + (−b)
+    if ($("chkNeg").checked) {
+      arrow(pO[0], pO[1], pNegB[0], pNegB[1], "#7c3aed", 2.4, [7, 5]);
+      arrow(pA[0], pA[1], pDiff[0], pDiff[1], "rgba(124,58,237,.8)", 2.2, [7, 5]);
+      arrow(pO[0], pO[1], pDiff[0], pDiff[1], "rgba(225,29,72,.65)", 2.4);
+      let [lx, ly] = clampLabel(pNegB[0] - 16, pNegB[1] + 14);
+      vecLabel("−b", lx, ly, "#7c3aed", "center");
+      [lx, ly] = clampLabel(pDiff[0] + 8, pDiff[1] - 16);
+      vecLabel("a − b", lx, ly, "#be123c", "left");
+    }
+
+    // vectơ hiệu: đường chéo BA
+    if ($("chkDiff").checked) {
+      arrow(pB[0], pB[1], pA[0], pA[1], "#e11d48", 3);
+      const mx = (pA[0] + pB[0]) / 2, my = (pA[1] + pB[1]) / 2;
+      let nx = -(pA[1] - pB[1]), ny = pA[0] - pB[0];
+      const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+      if ((mx + nx * 20 - pO[0]) ** 2 + (my + ny * 20 - pO[1]) ** 2 <
+          (mx - nx * 20 - pO[0]) ** 2 + (my - ny * 20 - pO[1]) ** 2) { nx = -nx; ny = -ny; }
+      const [lx, ly] = clampLabel(mx + nx * 22, my + ny * 22);
+      vecLabel("a − b", lx, ly, "#be123c", "center");
+    }
+
+    // cung góc θ
+    if (m.theta > 0.02 && S.magA > 0.05 && S.magB > 0.05) {
+      const r = Math.min(46, 0.95 * view.scale);
+      ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(pO[0], pO[1], r, -S.dirA, -S.dirB, m.delta > 0);
+      ctx.stroke();
+      const midDir = S.dirA + m.delta / 2;
+      const [lx, ly] = clampLabel(pO[0] + (r + 20) * Math.cos(midDir), pO[1] - (r + 20) * Math.sin(midDir));
+      pointLabel("θ = " + fmt(m.theta / DEG, 0) + "°", lx, ly, "#92400e");
+    }
+
+    // hai vectơ chính và vectơ tổng
+    arrow(pO[0], pO[1], pA[0], pA[1], "#1d4ed8", 3.4);
+    arrow(pO[0], pO[1], pB[0], pB[1], "#0f766e", 3.4);
+    arrow(pO[0], pO[1], pC[0], pC[1], "#059669", 4);
+
+    // vật (khối hộp) tại O, vẽ sau để hai lực như buộc vào vật
+    const bw = 56, bh = 38;
+    ctx.fillStyle = "#f59e0b"; ctx.strokeStyle = "#92400e"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(pO[0] - bw / 2, pO[1] - bh / 2, bw, bh, 6);
+    else ctx.rect(pO[0] - bw / 2, pO[1] - bh / 2, bw, bh);
+    ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "rgba(146,64,14,.6)"; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(pO[0] - bw / 2, pO[1]); ctx.lineTo(pO[0] + bw / 2, pO[1]);
+    ctx.moveTo(pO[0], pO[1] - bh / 2); ctx.lineTo(pO[0], pO[1] + bh / 2);
+    ctx.stroke();
+    dot(pO[0] - 17, pO[1] + bh / 2 + 5, 6, "#334155");
+    dot(pO[0] + 17, pO[1] + bh / 2 + 5, 6, "#334155");
+    pointLabel("vật 20 kg", pO[0], pO[1] + bh / 2 + 24, "#92400e");
+
+    // điểm và nhãn
+    dot(pO[0], pO[1], 4.5, "#1d2433");
+    pointLabel("O", pO[0] - 40, pO[1] - 10, "#1d2433");
+    dot(pA[0], pA[1], 9, "#1d4ed8");
+    dot(pB[0], pB[1], 9, "#0f766e");
+    dot(pC[0], pC[1], 6, "#059669");
+    let lp = clampLabel(pA[0] + 16, pA[1] + 14); pointLabel("A", lp[0], lp[1], "#1d4ed8");
+    lp = clampLabel(pB[0] - 16, pB[1] - 12); pointLabel("B", lp[0], lp[1], "#0f766e");
+    lp = clampLabel(pC[0] + 14, pC[1] - 14); pointLabel("C", lp[0], lp[1], "#047857");
+
+    const out = (p, k) => {
+      const dx = p[0] - pO[0], dy = p[1] - pO[1], l = Math.hypot(dx, dy) || 1;
+      return clampLabel(p[0] + dx / l * k, p[1] + dy / l * k);
+    };
+    let q = out(pA, 30); vecLabel("a", q[0], q[1] + 8, "#1d4ed8", "center");
+    q = out(pB, 30); vecLabel("b", q[0], q[1] - 6, "#0f766e", "center");
+    q = out(pC, 40); vecLabel("a + b", q[0], q[1], "#047857", "center");
+  }
+
+  // ---------- CHỮ / SỐ ĐO ----------
+  function updateText() {
+    const m = model();
+    $("magAv").textContent = fmt(S.magA, 1);
+    $("magBv").textContent = fmt(S.magB, 1);
+    $("thetav").textContent = fmt(m.theta / DEG, 0) + "°";
+    $("magA").value = S.magA;
+    $("magB").value = S.magB;
+    $("theta").value = m.theta / DEG;
+    const pair = v => "(" + fmt(v.x) + "; " + fmt(v.y) + ")";
+    $("rA").textContent = pair(m.a);
+    $("rB").textContent = pair(m.b);
+    $("rSum").textContent = pair(m.sum);
+    $("rSumMag").textContent = fmt(m.sumMag);
+    $("rDiff").textContent = pair(m.diff);
+    $("rDiffMag").textContent = fmt(m.diffMag);
+    $("rF12").textContent = fmt(FORCE_PER_UNIT * S.magA, 0) + " N · " + fmt(FORCE_PER_UNIT * S.magB, 0) + " N";
+    $("rF").textContent = fmt(FORCE_PER_UNIT * m.sumMag, 1) + " N";
+    const rhs = S.magA ** 2 + S.magB ** 2 + 2 * S.magA * S.magB * Math.cos(m.theta);
+    $("rFormula").innerHTML =
+      "|<span class=\"vec\">a</span> + <span class=\"vec\">b</span>|² = |<span class=\"vec\">a</span>|² + |<span class=\"vec\">b</span>|² + 2|<span class=\"vec\">a</span>||<span class=\"vec\">b</span>|cos <span class=\"var\">θ</span><br>" +
+      "= " + fmt(S.magA ** 2) + " + " + fmt(S.magB ** 2) + " + " + fmt(2 * S.magA * S.magB * Math.cos(m.theta)) +
+      " = " + fmt(rhs) + " ⇒ |<span class=\"vec\">a</span> + <span class=\"vec\">b</span>| = √" + fmt(rhs) + " = " + fmt(m.sumMagFormula) + ".";
+    $("rMotion").textContent = S.disp > 0 || S.running
+      ? "Vật đã trượt s = " + fmt(S.disp) + " m, v = " + fmt(S.vel) + " m/s, t = " + fmt(S.time) +
+        " s (gia tốc a = |F| : 20 kg = " + fmt(FORCE_PER_UNIT * m.sumMag / MASS) + " m/s², bỏ qua ma sát)."
+      : "Bấm “Chạy thử” để vật trượt theo hướng lực tổng hợp F (gia tốc bằng |F| chia cho khối lượng 20 kg).";
+  }
+  function refresh(refit) { render(refit); updateText(); }
+
+  // ---------- CHUYỂN ĐỘNG CỦA VẬT ----------
+  const DT = 1 / 240;
+  let acc = 0, last = 0;
+  function loop(ts) {
+    if (!S.running) return;
+    const frame = Math.min((ts - last) / 1000, 0.05);
+    last = ts; acc += frame;
+    const m = model();
+    const accel = FORCE_PER_UNIT * m.sumMag / MASS;
+    while (acc >= DT) {
+      S.vel += accel * DT;
+      S.disp += S.vel * DT;
+      S.time += DT;
+      acc -= DT;
+      if (S.disp >= MAX_DISP) { S.disp = MAX_DISP; break; }
+    }
+    if (S.disp >= MAX_DISP) {
+      setRunning(false);
+      $("msg").textContent = "Vật đã trượt " + fmt(MAX_DISP, 1) + " m theo hướng F và dừng để khỏi ra khỏi khung. Bấm “Đưa vật về O” để chạy lại.";
+    }
+    refresh(false);
+    if (S.running) requestAnimationFrame(loop);
+  }
+  function setRunning(on) {
+    S.running = on;
+    $("btnRun").innerHTML = on ? "⏸ Tạm dừng" : "▶ Chạy thử: vật trượt theo <span class=\"vec\">F</span>";
+    if (on) { last = performance.now(); acc = 0; requestAnimationFrame(loop); }
+  }
+  function stopAndHome() {
+    setRunning(false);
+    S.disp = 0; S.vel = 0; S.time = 0;
+  }
+
+  // ---------- SỰ KIỆN ----------
+  $("magA").addEventListener("input", e => { stopAndHome(); S.magA = +e.target.value; refresh(true); });
+  $("magB").addEventListener("input", e => { stopAndHome(); S.magB = +e.target.value; refresh(true); });
+  $("theta").addEventListener("input", e => {
+    stopAndHome();
+    S.dirB = S.dirA + S.side * (+e.target.value) * DEG;
+    refresh(true);
+  });
+  ["chkPara", "chkDiff", "chkTail", "chkNeg"].forEach(id =>
+    $(id).addEventListener("change", () => refresh(true)));
+
+  function preset(magA, magB, dirAdeg, thetaDeg) {
+    stopAndHome();
+    S.magA = magA; S.magB = magB;
+    S.dirA = dirAdeg * DEG; S.side = 1;
+    S.dirB = S.dirA + thetaDeg * DEG;
+    $("msg").textContent = "";
+    refresh(true);
+  }
+  $("btn345").addEventListener("click", () => preset(3, 4, 20, 90));
+  $("btnSame").addEventListener("click", () => preset(S.magA, S.magB, S.dirA / DEG, 0));
+  $("btnOpp").addEventListener("click", () => preset(S.magA, S.magB, S.dirA / DEG, 180));
+
+  $("btnRun").addEventListener("click", () => {
+    if (S.running) { setRunning(false); return; }
+    const m = model();
+    if (m.sumMag < 1e-9) {
+      $("msg").textContent = "Lực tổng hợp bằng 0: hai lực cân bằng nhau, vật đứng yên.";
+      return;
+    }
+    if (S.disp >= MAX_DISP) stopAndHome();
+    $("msg").textContent = "Vật đang trượt theo hướng lực tổng hợp F.";
+    setRunning(true);
+  });
+  $("btnHome").addEventListener("click", () => {
+    stopAndHome();
+    $("msg").textContent = "";
+    refresh(true);
+  });
+
+  // Kéo đầu mút A, B (đồng bộ hai chiều với thanh trượt)
+  let dragging = null;
+  const toMath = e => {
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left - view.ox) / view.scale,
+             y: (view.oy - (e.clientY - r.top)) / view.scale };
+  };
+  cv.addEventListener("pointerdown", e => {
+    if (!view) return;
+    const m = model(), d = toMath(e);
+    const dA = Math.hypot(d.x - (m.origin.x + m.a.x), d.y - (m.origin.y + m.a.y)) * view.scale;
+    const dB = Math.hypot(d.x - (m.origin.x + m.b.x), d.y - (m.origin.y + m.b.y)) * view.scale;
+    if (Math.min(dA, dB) < 30) {
+      dragging = dA <= dB ? "A" : "B";
+      stopAndHome();
+      cv.setPointerCapture(e.pointerId);
+      cv.style.cursor = "grabbing";
+      refresh(true);
+    }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!dragging || !view) return;
+    const m = model(), d = toMath(e);
+    const vx = d.x - m.origin.x, vy = d.y - m.origin.y;
+    const mag = Math.min(Math.hypot(vx, vy), MAX_MAG);
+    const dir = Math.hypot(vx, vy) > 0.03 ? Math.atan2(vy, vx)
+      : (dragging === "A" ? S.dirA : S.dirB);
+    if (dragging === "A") { S.magA = mag; S.dirA = dir; }
+    else { S.magB = mag; S.dirB = dir; }
+    const cross = Math.sin(S.dirB - S.dirA);
+    if (Math.abs(cross) > 1e-6) S.side = cross > 0 ? 1 : -1;
+    refresh(false);   // giữ nguyên khung nhìn khi kéo để đầu mút bám theo con trỏ
+  });
+  const stopDrag = () => {
+    if (!dragging) return;
+    dragging = null;
+    cv.style.cursor = "grab";
+    refresh(true);
+  };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  $("btnRec").addEventListener("click", () => {
+    const m = model();
+    const rec = { magA: S.magA, magB: S.magB, theta: m.theta / DEG,
+                  sumMag: m.sumMag, diffMag: m.diffMag, F: FORCE_PER_UNIT * m.sumMag };
+    records.push(rec);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + fmt(rec.magA) + "</td><td>" + fmt(rec.magB) +
+      "</td><td>" + fmt(rec.theta, 0) + "</td><td>" + fmt(rec.sumMag) + "</td><td>" + fmt(rec.diffMag) +
+      "</td><td>" + fmt(rec.F, 1) + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi số liệu lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan", "|a|", "|b|", "theta (do)", "|a+b|", "|a-b|", "|F| (N)"]]
+      .concat(records.map((r, i) => [i + 1, fmt(r.magA), fmt(r.magB), fmt(r.theta, 1),
+                                      fmt(r.sumMag), fmt(r.diffMag), fmt(r.F, 1)]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")],
+                          { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "so-lieu-tong-hieu-vecto.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    stopAndHome();
+    Object.assign(S, { magA: 4, dirA: 15 * DEG, magB: 3, dirB: 75 * DEG, side: 1 });
+    $("chkPara").checked = $("chkDiff").checked = $("chkTail").checked = true;
+    $("chkNeg").checked = false;
+    $("msg").textContent = "";
+    refresh(true);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && S.running) setRunning(false);
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render(true);
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hàm số lượng giác – Mô phỏng Toán 11</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.toggle button{background:#e7ecf6;color:var(--ink);padding:7px 4px;font-size:.9rem}
+.toggle button.active{background:var(--accent);color:#fff}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.15;font-size:.92em}
+.frac>span:first-child{padding:0 3px}
+.frac>span:last-child{border-top:1px solid currentColor;padding:0 3px}
+.eq{font-size:1.15rem;text-align:center;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 6px;margin-bottom:10px}
+.inset{width:100%;height:128px;display:block;background:#fbfcff;border:1px solid var(--line);border-radius:10px}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Đồ thị hàm số lượng giác</h1>
+  <span class="tag">Toán 11 · Bài 3. Hàm số lượng giác · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Đồ thị hàm số y bằng A nhân sin hoặc cos của Bx cộng phi, có điểm chạy theo thời gian."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="eq" id="eq">–</div>
+      <div class="toggle" id="fnToggle">
+        <button type="button" data-fn="sin" class="active">Hàm sin</button>
+        <button type="button" data-fn="cos">Hàm cos</button>
+      </div>
+      <div class="ctrl"><label for="pa">Biên độ <span class="var">A</span></label><output id="pav"></output>
+        <input type="range" id="pa" min="0.2" max="3" step="0.1" value="2"></div>
+      <div class="ctrl"><label for="pb">Hệ số <span class="var">B</span></label><output id="pbv"></output>
+        <input type="range" id="pb" min="0.25" max="4" step="0.05" value="1"></div>
+      <div class="ctrl"><label for="pt">Chu kì <span class="var">T</span></label><output id="ptv"></output>
+        <input type="range" id="pt" min="1.57" max="25.13" step="0.01" value="6.28"></div>
+      <div class="ctrl"><label for="pphi">Pha ban đầu <span class="var">φ</span></label><output id="pphiv"></output>
+        <input type="range" id="pphi" min="-3.1416" max="3.1416" step="0.0524" value="0.52"></div>
+      <div class="ctrl"><label for="spd">Tốc độ điểm chạy</label><output id="spdv"></output>
+        <input type="range" id="spd" min="0.25" max="2" step="0.25" value="1"></div>
+      <p class="note">Ngữ cảnh minh họa:</p>
+      <div class="toggle" id="ctxToggle" style="margin-top:6px">
+        <button type="button" data-ctx="math" class="active">Toán học</button>
+        <button type="button" data-ctx="sound">Sóng âm</button>
+        <button type="button" data-ctx="pendulum">Con lắc</button>
+        <button type="button" data-ctx="electric">Điện xoay chiều</button>
+      </div>
+      <canvas id="inset" class="inset" aria-label="Hình minh họa ngữ cảnh chuyển động theo cùng pha với đồ thị"></canvas>
+      <p class="note" id="ctxNote" style="margin-top:6px"></p>
+      <div class="checks">
+        <label><input type="checkbox" id="chkMax" checked> Hiện đường GTLN · GTNN</label>
+        <label><input type="checkbox" id="chkPeriod" checked> Đánh dấu một chu kì <span class="var">T</span></label>
+      </div>
+      <div class="btns">
+        <button id="btnRun">▶ Bắt đầu</button>
+        <button id="btnRec" class="secondary">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Số đo</h2>
+      <div class="readout">
+        <div class="hot"><small>Chu kì <span class="var">T</span></small><b id="rT">–</b></div>
+        <div class="hot"><small>Tần số <span class="var">f</span></small><b id="rF">–</b></div>
+        <div><small>Giá trị lớn nhất</small><b id="rMax">–</b></div>
+        <div><small>Giá trị nhỏ nhất</small><b id="rMin">–</b></div>
+        <div><small>Tập giá trị</small><b id="rRange">–</b></div>
+        <div><small>Pha ban đầu <span class="var">φ</span></small><b id="rPhi">–</b></div>
+        <div><small>Điểm chạy</small><b id="rPoint">–</b></div>
+        <div><small>Pha hiện tại</small><b id="rPhase">–</b></div>
+      </div>
+      <p class="note" id="rWhere" style="margin-top:8px"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh nhận biết đồ thị hàm số sin và cos là đường hình sin tuần hoàn, nêu được chu kì, tập giá trị, giá trị lớn nhất và nhỏ nhất, đồng thời giải thích vai trò của biên độ <span class="var">A</span>, hệ số <span class="var">B</span> và pha ban đầu <span class="var">φ</span> trong mô hình dao động.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Kéo từng thanh trượt <span class="var">A</span>, <span class="var">B</span> (hoặc <span class="var">T</span>), <span class="var">φ</span> và quan sát đồ thị thay đổi. 2) Chuyển qua lại giữa hàm sin và hàm cos. 3) Bấm “Bắt đầu” để điểm chạy dọc đồ thị, đối chiếu với hình minh họa ngữ cảnh. 4) Thử các ngữ cảnh sóng âm, con lắc, điện xoay chiều. 5) Ghi số liệu vài bộ tham số rồi xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Mô hình xét <span class="var">A</span> &gt; 0 và <span class="var">B</span> &gt; 0, dao động điều hoà lí tưởng không tắt dần. Chu kì <span class="var">T</span> = <span class="frac"><span>2π</span><span><span class="var">B</span></span></span>, tần số <span class="var">f</span> = <span class="frac"><span>1</span><span><span class="var">T</span></span></span>. Các ngữ cảnh ứng dụng đã rút gọn tỉ lệ và làm chậm chuyển động để quan sát: điện xoay chiều dân dụng thật có điện áp hiệu dụng 220 V và tần số 50 Hz, sóng âm nghe được có tần số từ khoảng 20 Hz đến 20 000 Hz, con lắc thật chỉ dao động điều hoà gần đúng khi góc lệch nhỏ.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Tăng hệ số B gấp đôi thì chu kì và đồ thị thay đổi thế nào?</summary>
+      <p>Gợi ý: ghi số liệu khi <span class="var">B</span> = 1 rồi khi <span class="var">B</span> = 2. Chu kì giảm một nửa nên đồ thị “nén” lại theo chiều ngang, số sóng trong cùng một khoảng tăng gấp đôi.</p></details>
+    <details><summary>2. Pha ban đầu φ dương làm đồ thị dịch về phía nào?</summary>
+      <p>Gợi ý: giữ nguyên <span class="var">A</span>, <span class="var">B</span> và tăng dần <span class="var">φ</span>. Điểm bắt đầu của một chu kì dịch sang trái một đoạn <span class="frac"><span><span class="var">φ</span></span><span><span class="var">B</span></span></span>.</p></details>
+    <details><summary>3. Làm thế nào để đồ thị sin trùng với đồ thị cos?</summary>
+      <p>Gợi ý: chọn hàm sin, đặt <span class="var">φ</span> = <span class="frac"><span>π</span><span>2</span></span> rồi chuyển sang hàm cos với <span class="var">φ</span> = 0 mà không đổi <span class="var">A</span>, <span class="var">B</span>. Hai đồ thị trùng nhau vì sin(<span class="var">x</span> + <span class="frac"><span>π</span><span>2</span></span>) = cos <span class="var">x</span>.</p></details>
+    <details><summary>4. Điện xoay chiều có f = 50 Hz thì chu kì và hệ số B bằng bao nhiêu?</summary>
+      <p>Gợi ý: <span class="var">T</span> = <span class="frac"><span>1</span><span><span class="var">f</span></span></span> = 0,02 s và <span class="var">B</span> = 2π<span class="var">f</span> = 100π. Mô phỏng làm chậm rất nhiều so với thực tế nên mới nhìn thấy điểm chạy.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>Hàm</th><th><span class="var">A</span></th><th><span class="var">B</span></th><th><span class="var">φ</span> (rad)</th><th><span class="var">T</span></th><th><span class="var">f</span></th><th>GTLN</th><th>GTNN</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu bộ tham số hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",").replace("-0,00", "0,00") : "–";
+  const trim = x => fmt(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 :
+    Math.abs(x * 10 - Math.round(x * 10)) < 1e-9 ? 1 :
+    Math.abs(x * 100 - Math.round(x * 100)) < 1e-9 ? 2 : 3);
+  const frac = (n, d) => '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>';
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  // y = A·sin(Bx + φ) hoặc y = A·cos(Bx + φ), A > 0, B > 0.
+  // Chu kì T = 2π/B, tần số f = 1/T, GTLN = A, GTNN = −A.
+  const CTX = {
+    math:     { dep: "y", indep: "x", unitX: "rad", unitY: "",  preset: [2, 1, Math.PI / 6],
+                note: "Điểm trên đường tròn lượng giác quay đều; hình chiếu của nó dao động theo đồ thị." },
+    sound:    { dep: "p", indep: "t", unitX: "s", unitY: "",    preset: [1.5, 2, 0],
+                note: "Áp suất âm tại một điểm biến thiên điều hoà theo thời gian; màng loa rung cùng pha." },
+    pendulum: { dep: "s", indep: "t", unitX: "s", unitY: "",    preset: [2, 1, Math.PI / 2],
+                note: "Li độ của con lắc dao động điều hoà quanh vị trí cân bằng (góc lệch nhỏ)." },
+    electric: { dep: "u", indep: "t", unitX: "s", unitY: "",    preset: [2.5, 3, 0],
+                note: "Điện áp xoay chiều biến thiên điều hoà; bóng đèn sáng nhất khi |u| lớn nhất." }
+  };
+  const P = { fn: "sin", A: 2, B: 1, phi: Math.PI / 6, ctx: "math", speed: 1 };
+  const S = { x: 0, running: false };
+  const records = [];
+  const period = () => 2 * Math.PI / P.B;
+  const valueAt = x => P.A * (P.fn === "sin" ? Math.sin(P.B * x + P.phi) : Math.cos(P.B * x + P.phi));
+  const windowX = () => { const T = period(); return [-T / 2, 3 * T / 2]; };
+
+  function phiHtml(phi) { // dạng phân số của π nếu φ gần bội của π/12
+    const k = Math.round(phi / (Math.PI / 12));
+    if (k === 0) return Math.abs(phi) < 0.005 ? "0" : fmt(phi);
+    if (Math.abs(phi - k * Math.PI / 12) > 0.03) return fmt(phi);
+    const g = (a, b) => b ? g(b, a % b) : a;
+    let num = k, den = 12; const d = g(Math.abs(num), den); num /= d; den /= d;
+    const sign = num < 0 ? "−" : "", an = Math.abs(num);
+    const top = (an === 1 ? "" : an) + "π";
+    return sign + (den === 1 ? top : frac(top, den));
+  }
+  function equationHtml() {
+    const c = CTX[P.ctx];
+    const aPart = Math.abs(P.A - 1) < 1e-9 ? "" : trim(P.A) + "·";
+    const bPart = Math.abs(P.B - 1) < 1e-9 ? '<span class="var">' + c.indep + '</span>'
+      : trim(P.B) + '<span class="var">' + c.indep + '</span>';
+    let phiPart = "";
+    if (Math.abs(P.phi) >= 0.005) {
+      const abs = phiHtml(Math.abs(P.phi));
+      phiPart = (P.phi > 0 ? " + " : " − ") + abs;
+    }
+    return '<span class="var">' + c.dep + '</span> = ' + aPart + P.fn + "(" + bPart + phiPart + ")";
+  }
+
+  // ---------- VẼ ĐỒ THỊ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  const ins = $("inset"), ictx = ins.getContext("2d");
+  let W = 0, H = 0, IW = 0, IH = 0;
+  function label(g, text, x, y, color, align, size, italic) {
+    g.fillStyle = color;
+    g.font = (italic ? "italic " : "600 ") + (size || 13) + "px " +
+      (italic ? "'Times New Roman', serif" : "'Segoe UI', Roboto, Arial, sans-serif");
+    g.textAlign = align || "left"; g.textBaseline = "middle";
+    g.fillText(text, x, y);
+  }
+  function render() {
+    if (!W || !H) return;
+    const c = CTX[P.ctx], T = period(), [xMin, xMax] = windowX();
+    const yMax = 3.75, padL = 44, padR = 20, padT = 40, padB = 42;
+    const X = x => padL + (x - xMin) / (xMax - xMin) * (W - padL - padR);
+    const Y = y => padT + (yMax - y) / (2 * yMax) * (H - padT - padB);
+    ctx.clearRect(0, 0, W, H);
+
+    // lưới ngang và nhãn trục tung
+    ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let gy = -3; gy <= 3; gy++) {
+      ctx.strokeStyle = gy === 0 ? "#94a3b8" : "#e8edf6"; ctx.lineWidth = gy === 0 ? 1.8 : 1;
+      ctx.beginPath(); ctx.moveTo(padL, Y(gy)); ctx.lineTo(W - padR, Y(gy)); ctx.stroke();
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillText(gy < 0 ? "−" + (-gy) : String(gy), padL - 7, Y(gy));
+    }
+    // lưới dọc theo bội của T/4 (hoặc T/2 khi chu kì nhỏ)
+    const step = T < 3 ? T / 2 : T / 4;
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    for (let gx = Math.ceil(xMin / step) * step; gx <= xMax + 1e-9; gx += step) {
+      ctx.strokeStyle = Math.abs(gx) < 1e-9 ? "#94a3b8" : "#eef2f9";
+      ctx.lineWidth = Math.abs(gx) < 1e-9 ? 1.8 : 1;
+      ctx.beginPath(); ctx.moveTo(X(gx), padT - 8); ctx.lineTo(X(gx), H - padB); ctx.stroke();
+      ctx.fillStyle = "#5b6478";
+      ctx.fillText(fmt(gx, T < 3 ? 2 : 1), X(gx), H - padB + 7);
+    }
+    label(ctx, c.dep, X(0) + 13, padT - 16, "#334155", "center", 16, true);
+    label(ctx, c.indep + " (" + c.unitX + ")", W - padR, H - 16, "#334155", "right", 13, true);
+
+    // đường GTLN / GTNN
+    if ($("chkMax").checked) {
+      ctx.setLineDash([6, 5]); ctx.lineWidth = 1.6;
+      ctx.strokeStyle = "#059669";
+      ctx.beginPath(); ctx.moveTo(padL, Y(P.A)); ctx.lineTo(W - padR, Y(P.A)); ctx.stroke();
+      ctx.strokeStyle = "#d97706";
+      ctx.beginPath(); ctx.moveTo(padL, Y(-P.A)); ctx.lineTo(W - padR, Y(-P.A)); ctx.stroke();
+      ctx.setLineDash([]);
+      label(ctx, "GTLN = " + trim(P.A), W - padR - 4, Y(P.A) - 12, "#047857", "right", 12);
+      label(ctx, "GTNN = −" + trim(P.A), W - padR - 4, Y(-P.A) + 12, "#b45309", "right", 12);
+    }
+
+    // đồ thị lấy mẫu dày từ hàm
+    const drawCurve = (xa, xb, color, width) => {
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = "round";
+      ctx.beginPath();
+      const N = 600;
+      for (let i = 0; i <= N; i++) {
+        const x = xa + (xb - xa) * i / N;
+        i ? ctx.lineTo(X(x), Y(valueAt(x))) : ctx.moveTo(X(x), Y(valueAt(x)));
+      }
+      ctx.stroke();
+    };
+    drawCurve(xMin, xMax, "#2563eb", 2.6);
+    // vệt một chu kì gần nhất sau điểm chạy
+    drawCurve(Math.max(xMin, S.x - T), Math.min(S.x, xMax), "rgba(225,29,72,.55)", 4.5);
+
+    // đánh dấu một chu kì
+    if ($("chkPeriod").checked) {
+      let xs = -P.phi / P.B;
+      while (xs < xMin) xs += T;
+      while (xs >= xMin + T) xs -= T;
+      const yb = Y(P.A + 0.42);
+      ctx.strokeStyle = "#7c3aed"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(X(xs), yb + 6); ctx.lineTo(X(xs), yb); ctx.lineTo(X(xs + T), yb); ctx.lineTo(X(xs + T), yb + 6);
+      ctx.stroke();
+      label(ctx, "T = " + fmt(T, 2) + " " + c.unitX, X(xs + T / 2), yb - 12, "#6d28d9", "center", 13);
+    }
+
+    // điểm chạy và hình chiếu
+    const yv = valueAt(S.x);
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(X(S.x), Y(yv)); ctx.lineTo(X(S.x), Y(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(S.x), Y(yv)); ctx.lineTo(X(0), Y(yv)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#e11d48"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(X(S.x), Y(yv), 8, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    label(ctx, "(" + fmt(S.x) + "; " + fmt(yv) + ")",
+          Math.min(Math.max(X(S.x) + 40, padL + 52), W - padR - 52),
+          Y(yv) + (yv >= 0 ? -20 : 20), "#be123c", "center", 12.5);
+    drawInset();
+  }
+
+  // ---------- HÌNH MINH HỌA NGỮ CẢNH ----------
+  function drawInset() {
+    if (!IW || !IH) return;
+    const g = ictx, phase = P.B * S.x + P.phi;
+    const val = valueAt(S.x) / P.A; // chuẩn hoá về [−1; 1]
+    g.clearRect(0, 0, IW, IH);
+    const cx = IW / 2, cy = IH / 2;
+    if (P.ctx === "math") {
+      const R = Math.min(IW, IH) * 0.36;
+      g.strokeStyle = "#1d4ed8"; g.lineWidth = 2;
+      g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
+      g.strokeStyle = "#cbd5e1"; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(cx - R - 12, cy); g.lineTo(cx + R + 12, cy); g.stroke();
+      g.beginPath(); g.moveTo(cx, cy - R - 10); g.lineTo(cx, cy + R + 10); g.stroke();
+      const px = cx + R * Math.cos(phase), py = cy - R * Math.sin(phase);
+      g.strokeStyle = "#1e293b"; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(cx, cy); g.lineTo(px, py); g.stroke();
+      g.setLineDash([4, 4]); g.strokeStyle = "#94a3b8";
+      g.beginPath(); g.moveTo(px, py); g.lineTo(cx, py); g.stroke(); g.setLineDash([]);
+      g.fillStyle = "#e11d48"; g.beginPath(); g.arc(px, py, 6, 0, 2 * Math.PI); g.fill();
+      label(g, P.fn === "sin" ? "sin" : "cos", cx - 26, py, "#be123c", "center", 12);
+    } else if (P.ctx === "sound") {
+      const dx = val * 6, bx = cx - 70;
+      g.fillStyle = "#334155"; g.fillRect(bx - 16, cy - 30, 16, 60);
+      g.fillStyle = "#2563eb"; g.beginPath();
+      g.moveTo(bx + dx, cy - 14); g.lineTo(bx + 34 + dx, cy - 34);
+      g.lineTo(bx + 34 + dx, cy + 34); g.lineTo(bx + dx, cy + 14); g.closePath(); g.fill();
+      for (let i = 0; i < 3; i++) {
+        g.strokeStyle = "rgba(37,99,235," + (0.75 - i * 0.22) + ")"; g.lineWidth = 2.4;
+        g.beginPath();
+        g.arc(bx + 30 + dx, cy, 22 + i * 20 + 4 * val, -0.85, 0.85);
+        g.stroke();
+      }
+      label(g, "màng loa", bx + 8, cy + 48, "#64748b", "center", 12);
+    } else if (P.ctx === "pendulum") {
+      const px0 = cx, py0 = 14, len = IH - 44, ang = 0.45 * val;
+      const bx = px0 + len * Math.sin(ang), by = py0 + len * Math.cos(ang);
+      g.setLineDash([4, 4]); g.strokeStyle = "#cbd5e1"; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(px0, py0); g.lineTo(px0, py0 + len + 8); g.stroke(); g.setLineDash([]);
+      g.fillStyle = "#94a3b8"; g.fillRect(px0 - 34, py0 - 6, 68, 6);
+      g.strokeStyle = "#1e293b"; g.lineWidth = 2.2;
+      g.beginPath(); g.moveTo(px0, py0); g.lineTo(bx, by); g.stroke();
+      g.fillStyle = "#2563eb"; g.beginPath(); g.arc(bx, by, 13, 0, 2 * Math.PI); g.fill();
+      label(g, "con lắc", cx + 64, cy + 34, "#64748b", "center", 12);
+    } else { // electric
+      const glow = Math.abs(val);
+      g.fillStyle = "rgba(245,158,11," + (0.12 + 0.75 * glow) + ")";
+      g.strokeStyle = "#b45309"; g.lineWidth = 2;
+      g.beginPath(); g.arc(cx, cy - 8, 30, 0, 2 * Math.PI); g.fill(); g.stroke();
+      g.strokeStyle = "rgba(217,119,6," + (0.25 + 0.75 * glow) + ")"; g.lineWidth = 2.4;
+      for (let i = 0; i < 8; i++) {
+        const a = i * Math.PI / 4, r1 = 38, r2 = 38 + 6 + 14 * glow;
+        g.beginPath();
+        g.moveTo(cx + r1 * Math.cos(a), cy - 8 + r1 * Math.sin(a));
+        g.lineTo(cx + r2 * Math.cos(a), cy - 8 + r2 * Math.sin(a));
+        g.stroke();
+      }
+      g.fillStyle = "#64748b"; g.fillRect(cx - 10, cy + 22, 20, 14);
+      label(g, "bóng đèn", cx + 72, cy + 30, "#64748b", "center", 12);
+    }
+  }
+
+  // ---------- CHỮ / BẢNG ----------
+  function updateText() {
+    const c = CTX[P.ctx], T = period(), f = 1 / T;
+    $("eq").innerHTML = equationHtml();
+    $("pav").textContent = trim(P.A);
+    $("pbv").textContent = trim(P.B);
+    $("ptv").textContent = fmt(T) + " " + c.unitX;
+    $("pphiv").innerHTML = phiHtml(P.phi) + " rad";
+    $("spdv").textContent = "×" + trim(P.speed);
+    $("ctxNote").textContent = c.note;
+    $("rT").innerHTML = frac("2π", trim(P.B)) + " = " + fmt(T, 3) + " " + c.unitX;
+    $("rF").innerHTML = frac(trim(P.B), "2π") + " = " + fmt(f, 4) + (P.ctx === "math" ? "" : " Hz");
+    $("rMax").textContent = trim(P.A) + " (tại các đỉnh sóng)";
+    $("rMin").textContent = "−" + trim(P.A) + " (tại các đáy sóng)";
+    $("rRange").textContent = "[−" + trim(P.A) + "; " + trim(P.A) + "]";
+    $("rPhi").innerHTML = phiHtml(P.phi) + " rad";
+    $("rPoint").textContent = "(" + fmt(S.x) + "; " + fmt(valueAt(S.x)) + ")";
+    const ph = ((P.B * S.x + P.phi) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+    $("rPhase").textContent = fmt(ph) + " rad";
+    $("rWhere").innerHTML = P.fn === "sin"
+      ? "Đạt GTLN khi <span class=\"var\">B</span><span class=\"var\">" + c.indep + "</span> + <span class=\"var\">φ</span> = " +
+        frac("π", "2") + " + 2<span class=\"var\">k</span>π; đạt GTNN khi pha bằng −" + frac("π", "2") + " + 2<span class=\"var\">k</span>π (<span class=\"var\">k</span> nguyên)."
+      : "Đạt GTLN khi <span class=\"var\">B</span><span class=\"var\">" + c.indep + "</span> + <span class=\"var\">φ</span> = 2<span class=\"var\">k</span>π; đạt GTNN khi pha bằng π + 2<span class=\"var\">k</span>π (<span class=\"var\">k</span> nguyên).";
+  }
+  function refresh() { render(); updateText(); }
+  function syncSliders() {
+    $("pa").value = P.A; $("pb").value = P.B;
+    $("pt").value = period(); $("pphi").value = P.phi;
+  }
+  function clampPoint() {
+    const [xMin, xMax] = windowX(), width = xMax - xMin;
+    while (S.x > xMax) S.x -= width;
+    while (S.x < xMin) S.x += width;
+  }
+
+  // ---------- VÒNG LẶP ĐIỂM CHẠY ----------
+  let last = 0;
+  function loop(ts) {
+    if (!S.running) return;
+    const dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+    S.x += P.speed * period() / 5 * dt; // một chu kì trong 5 giây ở tốc độ ×1
+    clampPoint();
+    refresh();
+    requestAnimationFrame(loop);
+  }
+  function setRunning(on) {
+    S.running = on;
+    $("btnRun").textContent = on ? "⏸ Tạm dừng" : "▶ Bắt đầu";
+    if (on) { last = performance.now(); requestAnimationFrame(loop); }
+  }
+
+  // ---------- SỰ KIỆN ----------
+  $("fnToggle").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    P.fn = b.dataset.fn;
+    document.querySelectorAll("#fnToggle button").forEach(x => x.classList.toggle("active", x === b));
+    refresh();
+  });
+  $("ctxToggle").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    P.ctx = b.dataset.ctx;
+    [P.A, P.B, P.phi] = CTX[P.ctx].preset;
+    document.querySelectorAll("#ctxToggle button").forEach(x => x.classList.toggle("active", x === b));
+    syncSliders(); clampPoint(); refresh();
+  });
+  $("pa").addEventListener("input", e => { P.A = +e.target.value; refresh(); });
+  $("pb").addEventListener("input", e => { P.B = +e.target.value; $("pt").value = period(); clampPoint(); refresh(); });
+  $("pt").addEventListener("input", e => {
+    P.B = Math.min(4, Math.max(0.25, 2 * Math.PI / (+e.target.value)));
+    $("pb").value = P.B; clampPoint(); refresh();
+  });
+  $("pphi").addEventListener("input", e => { P.phi = +e.target.value; refresh(); });
+  $("spd").addEventListener("input", e => { P.speed = +e.target.value; updateText(); });
+  ["chkMax", "chkPeriod"].forEach(id => $(id).addEventListener("change", render));
+  $("btnRun").addEventListener("click", () => setRunning(!S.running));
+
+  $("btnRec").addEventListener("click", () => {
+    const T = period();
+    records.push({ fn: P.fn, A: P.A, B: P.B, phi: P.phi, T, f: 1 / T });
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + P.fn + "</td><td>" + trim(P.A) +
+      "</td><td>" + trim(P.B) + "</td><td>" + fmt(P.phi, 3) + "</td><td>" + fmt(T, 3) +
+      "</td><td>" + fmt(1 / T, 4) + "</td><td>" + trim(P.A) + "</td><td>−" + trim(P.A) + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi số liệu lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const num = (v, d) => v.toFixed(d).replace(".", ",");
+    const rows = [["Lần", "Hàm", "A", "B", "φ (rad)", "T", "f", "GTLN", "GTNN"]]
+      .concat(records.map((r, i) => [i + 1, r.fn, num(r.A, 2), num(r.B, 2), num(r.phi, 3),
+                                     num(r.T, 3), num(r.f, 4), num(r.A, 2), num(-r.A, 2)]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-ham-so-luong-giac.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    setRunning(false);
+    Object.assign(P, { fn: "sin", A: 2, B: 1, phi: Math.PI / 6, ctx: "math", speed: 1 });
+    S.x = 0;
+    $("spd").value = 1;
+    $("chkMax").checked = $("chkPeriod").checked = true;
+    document.querySelectorAll("#fnToggle button").forEach(x => x.classList.toggle("active", x.dataset.fn === "sin"));
+    document.querySelectorAll("#ctxToggle button").forEach(x => x.classList.toggle("active", x.dataset.ctx === "math"));
+    $("msg").textContent = "";
+    syncSliders(); refresh();
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && S.running) setRunning(false); });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    IW = Math.max(160, ins.clientWidth); IH = Math.max(90, ins.clientHeight);
+    ins.width = Math.round(IW * dpr); ins.height = Math.round(IH * dpr);
+    ictx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  new ResizeObserver(resize).observe(ins);
+  resize(); syncSliders(); refresh();
+})();
+</script>
+</body>
+</html>

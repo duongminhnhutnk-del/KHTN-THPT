@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ba đường conic – Mô phỏng STEM Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#2563eb;--accent2:#e11d48;--ok:#059669;--amber:#d97706;--line:#dde3ee;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.3rem}
+header .tag{font-size:.88rem;color:var(--muted);font-weight:600}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,660px);min-height:440px;padding:0;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage .hint{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:.82rem;color:var(--muted);pointer-events:none;max-width:92%}
+.side{display:flex;flex-direction:column;gap:12px}
+h2{font-size:1rem;margin-bottom:8px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.modes button{background:#e7ecf6;color:var(--ink);padding:9px 6px}
+.modes button.on{background:var(--accent);color:#fff}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.92rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:5px 0;cursor:pointer}
+.eq{background:#f1f5ff;border:1px solid #dbeafe;border-radius:10px;padding:10px 12px;text-align:center;font-size:1.08rem;margin-bottom:10px;overflow-x:auto;white-space:nowrap}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px;min-width:0}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums;font-size:.98rem;overflow-wrap:anywhere}
+.readout .wide{grid-column:1/-1;background:#ecfdf5;border:1px solid #a7f3d0}
+.note{font-size:.87rem;color:var(--muted)}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.below .full{grid-column:1/-1}
+.below ul,.below ol{margin:4px 0 8px 20px}
+.below li{margin:3px 0}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:#fbfcff}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:6px}
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}
+th,td{border:1px solid var(--line);padding:5px 7px;text-align:center;font-variant-numeric:tabular-nums}
+th{background:#f1f5ff}
+.var{font-style:italic;font-family:"Times New Roman",Times,serif;font-size:1.05em}
+.frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.frac>span{display:block;padding:0 5px;line-height:1.25}
+.frac .num{border-bottom:1.5px solid currentColor}
+footer{max-width:1400px;margin:auto;padding:4px 16px 22px;text-align:center;color:var(--muted);font-size:.9rem;font-weight:600}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:60vh;min-height:360px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ba đường conic: elip, hypebol, parabol</h1>
+  <span class="tag">Toán 10 · Bài 22. Ba đường conic · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Khu vực mô phỏng ba đường conic: kéo điểm M trên đường cong để kiểm chứng tính chất tiêu điểm"></canvas>
+    <div class="hint" id="hint">Kéo điểm <b>M</b> trên đường cong · kéo các thanh trượt để đổi tham số</div>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Chọn đường conic</h2>
+      <div class="modes" role="group" aria-label="Chọn đường conic">
+        <button id="mElip" class="on">Elip</button>
+        <button id="mHyp">Hypebol</button>
+        <button id="mPar">Parabol</button>
+        <button id="mCone">Cắt hình nón</button>
+      </div>
+
+      <div id="slAB">
+        <div class="ctrl"><label for="A">Bán trục <span class="var">a</span></label><output id="Av"></output>
+          <input type="range" id="A" min="1" max="8" step="0.1" value="5"></div>
+        <div class="ctrl"><label for="B">Bán trục <span class="var">b</span></label><output id="Bv"></output>
+          <input type="range" id="B" min="0.5" max="8" step="0.1" value="3"></div>
+      </div>
+      <div id="slP" hidden>
+        <div class="ctrl"><label for="P">Tham số tiêu <span class="var">p</span></label><output id="Pv"></output>
+          <input type="range" id="P" min="0.5" max="6" step="0.1" value="2"></div>
+      </div>
+      <div id="slCone" hidden>
+        <div class="ctrl"><label for="Beta">Góc <span class="var">β</span> giữa mặt phẳng cắt và trục nón</label><output id="Betav"></output>
+          <input type="range" id="Beta" min="5" max="90" step="1" value="65"></div>
+        <p class="note">Nửa góc ở đỉnh nón cố định <span class="var">α</span> = 32°. So sánh <span class="var">β</span> với <span class="var">α</span> để biết đường conic thu được.</p>
+      </div>
+
+      <div class="checks">
+        <label><input type="checkbox" id="chkRay" checked> Hiện tia sáng / đoạn nối tiêu điểm</label>
+        <label><input type="checkbox" id="chkGrid" checked> Hiện lưới tọa độ</label>
+        <label><input type="checkbox" id="chkLabel" checked> Hiện nhãn điểm</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Phương trình và số đo</h2>
+      <div class="eq" id="eq"></div>
+      <div class="readout" id="readout"></div>
+      <p class="note" id="appNote" style="margin-top:8px"></p>
+    </div>
+  </aside>
+</main>
+
+<div class="below">
+  <section class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <ul>
+      <li><b>Mục tiêu:</b> nhận biết elip, hypebol, parabol qua phương trình chính tắc, tiêu điểm, tâm sai; kiểm chứng tính chất tiêu điểm bằng cách kéo điểm <span class="var">M</span>; hiểu ba đường conic là giao tuyến của mặt phẳng với mặt nón.</li>
+      <li><b>Elip:</b> đổi <span class="var">a</span>, <span class="var">b</span>, kéo <span class="var">M</span> quanh elip và quan sát <span class="var">MF</span><sub>1</sub> + <span class="var">MF</span><sub>2</sub> luôn bằng 2<span class="var">a</span> (khi <span class="var">a</span> &gt; <span class="var">b</span>). Tia sáng từ <span class="var">F</span><sub>1</sub> phản xạ qua <span class="var">M</span> luôn đi qua <span class="var">F</span><sub>2</sub>.</li>
+      <li><b>Hypebol:</b> kéo <span class="var">M</span> trên một nhánh, kiểm chứng |<span class="var">MF</span><sub>1</sub> − <span class="var">MF</span><sub>2</sub>| = 2<span class="var">a</span>; hai đường tiệm cận vẽ nét đứt.</li>
+      <li><b>Parabol:</b> kéo <span class="var">M</span>, kiểm chứng <span class="var">MF</span> bằng khoảng cách từ <span class="var">M</span> tới đường chuẩn. Tia song song với trục tới <span class="var">M</span> phản xạ qua tiêu điểm <span class="var">F</span> — nguyên lí chảo vệ tinh, đèn pha.</li>
+      <li><b>Cắt hình nón:</b> kéo góc <span class="var">β</span> của mặt phẳng cắt; khi <span class="var">β</span> = 90° được đường tròn, <span class="var">α</span> &lt; <span class="var">β</span> &lt; 90° được elip, <span class="var">β</span> = <span class="var">α</span> được parabol, <span class="var">β</span> &lt; <span class="var">α</span> được hypebol.</li>
+    </ul>
+    <h2 style="margin-top:10px">Giả định · Giới hạn mô hình</h2>
+    <ul>
+      <li>Elip và hypebol đặt tâm tại gốc tọa độ, trục đối xứng trùng trục tọa độ (phương trình chính tắc như SGK). Với elip, mô phỏng cho phép <span class="var">b</span> &gt; <span class="var">a</span> (trục lớn nằm trên <span class="var">Oy</span>); SGK thường xét <span class="var">a</span> &gt; <span class="var">b</span>.</li>
+      <li>Tia sáng vẽ theo tính chất phản xạ lí tưởng của đường conic, bỏ qua độ dày gương và sai số chế tạo.</li>
+      <li>Hình cắt nón là mặt cắt qua trục vẽ 2D thu gọn để minh họa quan hệ góc, không phải hình chiếu 3D đúng tỉ lệ của giao tuyến.</li>
+      <li>Số hiển thị làm tròn 2 chữ số thập phân nên tổng/hiệu kiểm chứng có thể lệch 0,01 do làm tròn.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details>
+      <summary>1. Giữ <span class="var">a</span> = 5, tăng <span class="var">b</span> dần tới 5 thì elip và hai tiêu điểm thay đổi thế nào? Tâm sai tiến tới bao nhiêu?</summary>
+      <p><b>Gợi ý:</b> <span class="var">c</span> = √(<span class="var">a</span>² − <span class="var">b</span>²) giảm dần về 0 nên <span class="var">F</span><sub>1</sub>, <span class="var">F</span><sub>2</sub> tiến về tâm <span class="var">O</span>, elip tròn dần thành đường tròn bán kính 5 và tâm sai <span class="var">e</span> = <span class="var">c</span>/<span class="var">a</span> tiến về 0.</p>
+    </details>
+    <details>
+      <summary>2. Kéo <span class="var">M</span> ra xa trên một nhánh hypebol: khoảng cách từ <span class="var">M</span> tới đường tiệm cận thay đổi ra sao?</summary>
+      <p><b>Gợi ý:</b> Nhánh hypebol tiến sát dần đường tiệm cận nhưng không bao giờ cắt nó; khoảng cách từ <span class="var">M</span> tới tiệm cận tiến về 0 khi <span class="var">M</span> ra xa vô hạn.</p>
+    </details>
+    <details>
+      <summary>3. Parabol <span class="var">y</span>² = 4<span class="var">x</span> có tiêu điểm và đường chuẩn là gì? Điểm <span class="var">M</span>(4; 4) có thuộc parabol không, <span class="var">MF</span> bằng bao nhiêu?</summary>
+      <p><b>Gợi ý:</b> 2<span class="var">p</span> = 4 nên <span class="var">p</span> = 2, tiêu điểm <span class="var">F</span>(1; 0), đường chuẩn <span class="var">x</span> = −1. <span class="var">M</span>(4; 4): 4² = 16 = 4·4 nên <span class="var">M</span> thuộc parabol và <span class="var">MF</span> = khoảng cách tới đường chuẩn = 4 − (−1) = 5. Hãy đặt <span class="var">p</span> = 2 rồi kéo <span class="var">M</span> tới (4; 4) để kiểm chứng.</p>
+    </details>
+    <details>
+      <summary>4. Vì sao chảo vệ tinh có mặt cắt là parabol? Đặt đầu thu tín hiệu ở đâu?</summary>
+      <p><b>Gợi ý:</b> Sóng từ vệ tinh tới chảo coi như các tia song song với trục; nhờ tính chất phản xạ của parabol, mọi tia đều hội tụ tại tiêu điểm <span class="var">F</span>. Đầu thu đặt đúng tại <span class="var">F</span> để nhận tín hiệu mạnh nhất. Đèn pha làm ngược lại: bóng đèn đặt tại <span class="var">F</span> để tia phản xạ song song, chiếu xa.</p>
+    </details>
+    <details>
+      <summary>5. Mặt phẳng cắt song song với một đường sinh của nón thì giao tuyến là đường gì? Đó là trường hợp <span class="var">β</span> bằng bao nhiêu trong mô phỏng?</summary>
+      <p><b>Gợi ý:</b> Đó là parabol, ứng với <span class="var">β</span> = <span class="var">α</span> = 32° (mặt phẳng song song với đường sinh). Kéo thanh trượt <span class="var">β</span> về 32° để xem.</p>
+    </details>
+  </section>
+
+  <section class="card full">
+    <h2>Bảng ghi số liệu</h2>
+    <p class="note">Bấm “Ghi số liệu” để lưu trạng thái hiện tại (đường conic, tham số, vị trí điểm <span class="var">M</span> và giá trị kiểm chứng). Xuất CSV dùng dấu chấm phẩy ngăn cột, mở tốt bằng Excel tiếng Việt.</p>
+    <div class="tblwrap" style="margin-top:8px">
+      <table>
+        <thead><tr>
+          <th>Lần</th><th>Đường conic</th><th>Tham số</th><th>Điểm <span class="var">M</span> (<span class="var">x</span>; <span class="var">y</span>)</th><th>Kiểm chứng tính chất tiêu điểm</th><th></th>
+        </tr></thead>
+        <tbody id="tb"><tr id="tbEmpty"><td colspan="6" class="note">Chưa có số liệu — hãy kéo điểm M rồi bấm “Ghi số liệu”.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="btns" style="margin-top:10px">
+      <button id="btnCsv" class="secondary">⬇ Xuất CSV</button>
+      <button id="btnClear" class="secondary">Xóa bảng</button>
+    </div>
+  </section>
+</div>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const DEG = Math.PI / 180;
+
+  // ---------- MÔ HÌNH ----------
+  // mode: elip | hyp | par | cone. Điểm M tham số hoá: elip theo góc th, hypebol theo t (nhánh sgn), parabol theo y.
+  const S = { mode: "elip", a: 5, b: 3, p: 2, beta: 65, th: 0.9, t: 0.55, sgn: 1, yM: 2.8 };
+  const ALPHA = 32; // nửa góc ở đỉnh nón (độ)
+
+  function model() {
+    const { a, b, p } = S;
+    if (S.mode === "elip") {
+      const major = Math.max(a, b), c = Math.sqrt(Math.abs(a * a - b * b));
+      const horiz = a >= b;
+      const F1 = horiz ? { x: -c, y: 0 } : { x: 0, y: -c };
+      const F2 = horiz ? { x: c, y: 0 } : { x: 0, y: c };
+      const M = { x: a * Math.cos(S.th), y: b * Math.sin(S.th) };
+      const mf1 = Math.hypot(M.x - F1.x, M.y - F1.y), mf2 = Math.hypot(M.x - F2.x, M.y - F2.y);
+      return { c, e: c / major, major, horiz, F1, F2, M, mf1, mf2, check: mf1 + mf2, checkTarget: 2 * major };
+    }
+    if (S.mode === "hyp") {
+      const c = Math.sqrt(a * a + b * b);
+      const F1 = { x: -c, y: 0 }, F2 = { x: c, y: 0 };
+      const M = { x: S.sgn * a * Math.cosh(S.t), y: b * Math.sinh(S.t) };
+      const mf1 = Math.hypot(M.x - F1.x, M.y - F1.y), mf2 = Math.hypot(M.x - F2.x, M.y - F2.y);
+      return { c, e: c / a, F1, F2, M, mf1, mf2, check: Math.abs(mf1 - mf2), checkTarget: 2 * a };
+    }
+    if (S.mode === "par") {
+      const F = { x: p / 2, y: 0 };
+      const M = { x: S.yM * S.yM / (2 * p), y: S.yM };
+      const mf = Math.hypot(M.x - F.x, M.y - F.y);
+      const dDir = M.x + p / 2; // khoảng cách tới đường chuẩn x = -p/2
+      return { F, M, mf, dDir, check: mf, checkTarget: dDir };
+    }
+    // cone
+    let name, desc;
+    if (S.beta >= 90) { name = "Đường tròn"; desc = "β = 90°: mặt phẳng vuông góc với trục nón."; }
+    else if (S.beta > ALPHA) { name = "Elip"; desc = "α < β < 90°: mặt phẳng cắt mọi đường sinh của một tầng nón."; }
+    else if (S.beta === ALPHA) { name = "Parabol"; desc = "β = α: mặt phẳng song song với một đường sinh của nón."; }
+    else { name = "Hypebol"; desc = "β < α: mặt phẳng cắt cả hai tầng của mặt nón hai phía."; }
+    return { name, desc };
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null; // view: {ox,oy,k} đổi tọa độ toán -> px
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  const X = x => view.ox + x * view.k;
+  const Y = y => view.oy - y * view.k;
+
+  function fitView(xr, yr, cxShift = 0) {
+    const k = Math.min((W - 70) / (2 * xr), (H - 70) / (2 * yr));
+    view = { ox: W / 2 - cxShift * k, oy: H / 2, k };
+  }
+  function axes(xr, yr) {
+    const showGrid = $("chkGrid").checked;
+    if (showGrid) {
+      ctx.strokeStyle = "#e6ebf5"; ctx.lineWidth = 1;
+      for (let gx = Math.ceil(-xr - 2); gx <= xr + 2; gx++) { ctx.beginPath(); ctx.moveTo(X(gx), 0); ctx.lineTo(X(gx), H); ctx.stroke(); }
+      for (let gy = Math.ceil(-yr - 2); gy <= yr + 2; gy++) { ctx.beginPath(); ctx.moveTo(0, Y(gy)); ctx.lineTo(W, Y(gy)); ctx.stroke(); }
+    }
+    ctx.strokeStyle = "#64748b"; ctx.fillStyle = "#64748b"; ctx.lineWidth = 1.6;
+    arrow(6, Y(0), W - 8, Y(0), "#64748b", 1.6);
+    arrow(X(0), H - 6, X(0), 8, "#64748b", 1.6);
+    ctx.font = "italic 15px 'Times New Roman', serif";
+    ctx.fillText("x", W - 20, Y(0) - 8);
+    ctx.fillText("y", X(0) + 8, 20);
+    ctx.fillText("O", X(0) - 16, Y(0) + 18);
+    if (showGrid && view.k > 16) {
+      ctx.font = "11px 'Segoe UI', sans-serif"; ctx.fillStyle = "#94a3b8";
+      for (let gx = Math.ceil(-xr); gx <= xr; gx++) if (gx !== 0) ctx.fillText(String(gx), X(gx) - 3, Y(0) + 15);
+      for (let gy = Math.ceil(-yr); gy <= yr; gy++) if (gy !== 0) ctx.fillText(String(gy), X(0) + 5, Y(gy) + 4);
+    }
+  }
+  function arrow(x1, y1, x2, y2, color, lw = 2.4) {
+    const d = Math.hypot(x2 - x1, y2 - y1); if (d < 4) return;
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = ctx.fillStyle = color; ctx.lineWidth = lw; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 11 * Math.cos(ang - 0.42), y2 - 11 * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - 11 * Math.cos(ang + 0.42), y2 - 11 * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+  }
+  function seg(p, q, color, lw = 2, dash = []) {
+    ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(X(p.x), Y(p.y)); ctx.lineTo(X(q.x), Y(q.y)); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function dot(p, color, r = 5) {
+    ctx.fillStyle = color; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), r, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.6; ctx.stroke();
+  }
+  function label(txt, p, dx = 9, dy = -9, color = "#1d2433", size = 16) {
+    if (!$("chkLabel").checked) return;
+    ctx.font = "italic bold " + size + "px 'Times New Roman', serif";
+    ctx.fillStyle = color;
+    ctx.fillText(txt, X(p.x) + dx, Y(p.y) + dy);
+  }
+  function curvePath(fn, u0, u1, n = 260) {
+    ctx.beginPath();
+    for (let i = 0; i <= n; i++) {
+      const u = u0 + (u1 - u0) * i / n, pt = fn(u);
+      if (i === 0) ctx.moveTo(X(pt.x), Y(pt.y)); else ctx.lineTo(X(pt.x), Y(pt.y));
+    }
+    ctx.stroke();
+  }
+
+  function render() {
+    updateText();
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    const m = model(), showRay = $("chkRay").checked;
+
+    if (S.mode === "elip") {
+      const xr = S.a * 1.22 + 0.6, yr = S.b * 1.3 + 0.6;
+      fitView(xr, yr); axes(xr, yr);
+      ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 3;
+      curvePath(th => ({ x: S.a * Math.cos(th), y: S.b * Math.sin(th) }), 0, 2 * Math.PI);
+      // đỉnh
+      [{ x: S.a, y: 0 }, { x: -S.a, y: 0 }, { x: 0, y: S.b }, { x: 0, y: -S.b }].forEach(v => dot(v, "#93c5fd", 3.5));
+      if (showRay) { // tia phản xạ F1 -> M -> F2
+        arrow(X(m.F1.x), Y(m.F1.y), X(m.M.x), Y(m.M.y), "#d97706");
+        arrow(X(m.M.x), Y(m.M.y), X(m.F2.x), Y(m.F2.y), "#d97706");
+      } else { seg(m.F1, m.M, "#d97706"); seg(m.M, m.F2, "#d97706"); }
+      dot(m.F1, "#e11d48"); dot(m.F2, "#e11d48"); dot(m.M, "#059669", 8);
+      label("F₁", m.F1, -6, 22, "#e11d48"); label("F₂", m.F2, -6, 22, "#e11d48");
+      label("M", m.M, 11, -10, "#059669", 18);
+    } else if (S.mode === "hyp") {
+      const xr = Math.max(S.a * 2.1, m.c * 1.35), yr = Math.max(S.b * 1.7, 4.2);
+      fitView(xr, yr); axes(xr, yr);
+      const slope = S.b / S.a; // tiệm cận y = ±(b/a)x
+      seg({ x: -xr, y: -slope * xr }, { x: xr, y: slope * xr }, "#94a3b8", 1.6, [7, 6]);
+      seg({ x: -xr, y: slope * xr }, { x: xr, y: -slope * xr }, "#94a3b8", 1.6, [7, 6]);
+      if ($("chkLabel").checked) {
+        ctx.font = "italic 14px 'Times New Roman', serif"; ctx.fillStyle = "#64748b";
+        ctx.fillText("tiệm cận", X(xr * 0.62), Y(slope * xr * 0.62) - 8);
+      }
+      const tMax = Math.asinh(yr / S.b);
+      ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 3;
+      curvePath(t => ({ x: S.a * Math.cosh(t), y: S.b * Math.sinh(t) }), -tMax, tMax);
+      curvePath(t => ({ x: -S.a * Math.cosh(t), y: S.b * Math.sinh(t) }), -tMax, tMax);
+      dot({ x: S.a, y: 0 }, "#93c5fd", 3.5); dot({ x: -S.a, y: 0 }, "#93c5fd", 3.5);
+      seg(m.F1, m.M, "#d97706", 2.2); seg(m.F2, m.M, "#d97706", 2.2);
+      dot(m.F1, "#e11d48"); dot(m.F2, "#e11d48"); dot(m.M, "#059669", 8);
+      label("F₁", m.F1, -6, 22, "#e11d48"); label("F₂", m.F2, -6, 22, "#e11d48");
+      label("M", m.M, 11, -10, "#059669", 18);
+    } else if (S.mode === "par") {
+      const yMax = Math.max(5, Math.abs(S.yM) * 1.25);
+      const xMax = yMax * yMax / (2 * S.p);
+      const xr = xMax * 0.62 + 1.2, yr = yMax * 1.08;
+      fitView(xr, yr, xMax * 0.34); axes(xr + xMax * 0.34, yr);
+      // đường chuẩn x = -p/2
+      seg({ x: -S.p / 2, y: -yr }, { x: -S.p / 2, y: yr }, "#e11d48", 2, [8, 6]);
+      if ($("chkLabel").checked) {
+        ctx.font = "italic 14px 'Times New Roman', serif"; ctx.fillStyle = "#e11d48";
+        ctx.save(); ctx.translate(X(-S.p / 2) - 8, Y(yr * 0.55)); ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = "center"; ctx.fillText("đường chuẩn Δ", 0, 0); ctx.restore(); ctx.textAlign = "left";
+      }
+      ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 3;
+      curvePath(y => ({ x: y * y / (2 * S.p), y }), -yMax, yMax);
+      const Hpt = { x: -S.p / 2, y: m.M.y };
+      seg(m.M, Hpt, "#94a3b8", 1.8, [5, 5]); // khoảng cách tới đường chuẩn
+      dot(Hpt, "#94a3b8", 4); label("H", Hpt, -18, 5, "#64748b");
+      if (showRay) { // tia song song trục tới M rồi phản xạ qua F
+        const xIn = Math.min(xMax, m.M.x + xr * 0.55);
+        arrow(X(xIn), Y(m.M.y), X(m.M.x) + 13, Y(m.M.y), "#d97706");
+        arrow(X(m.M.x), Y(m.M.y), X(m.F.x), Y(m.F.y), "#d97706");
+        // tia qua F kéo dài một đoạn cho thấy hội tụ
+        const dx = m.F.x - m.M.x, dy = m.F.y - m.M.y, L = Math.hypot(dx, dy) || 1;
+        seg(m.F, { x: m.F.x + dx / L * 0.9, y: m.F.y + dy / L * 0.9 }, "#d97706", 2);
+      } else seg(m.M, m.F, "#d97706", 2.2);
+      dot(m.F, "#e11d48"); dot(m.M, "#059669", 8);
+      label("F", m.F, -4, 22, "#e11d48"); label("M", m.M, 11, -10, "#059669", 18);
+      label("O", { x: 0, y: 0 }, -16, 18, "#64748b");
+    } else {
+      drawCone(m);
+    }
+  }
+
+  function drawCone(m) {
+    // Mặt cắt qua trục: trục đứng, đỉnh O, nửa góc α; mặt phẳng cắt là đường thẳng qua điểm trên trục, góc β với trục.
+    const cx = W * 0.42, apexY = H * 0.52;
+    const hgt = Math.min(H * 0.44, 300), rad = hgt * Math.tan(ALPHA * DEG);
+    // hai tầng nón (tam giác trên/dưới), nét khuất của đáy vẽ đứt
+    ctx.lineWidth = 2.4; ctx.strokeStyle = "#334155";
+    ctx.fillStyle = "rgba(37,99,235,.07)";
+    ctx.beginPath(); ctx.moveTo(cx, apexY); ctx.lineTo(cx - rad, apexY - hgt); ctx.lineTo(cx + rad, apexY - hgt); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, apexY); ctx.lineTo(cx - rad, apexY + hgt); ctx.lineTo(cx + rad, apexY + hgt); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.setLineDash([6, 6]); ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(cx, apexY - hgt, rad, rad * 0.22, 0, 0, 2 * Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, apexY + hgt, rad, rad * 0.22, 0, 0, 2 * Math.PI); ctx.stroke();
+    ctx.setLineDash([]);
+    // trục nón
+    ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.6; ctx.setLineDash([10, 5, 2, 5]);
+    ctx.beginPath(); ctx.moveTo(cx, apexY - hgt - 26); ctx.lineTo(cx, apexY + hgt + 26); ctx.stroke(); ctx.setLineDash([]);
+    // mặt phẳng cắt: đường thẳng qua P trên trục (phía trên đỉnh), góc β với trục
+    const P = { x: cx, y: apexY - hgt * 0.45 };
+    const dir = { x: Math.sin(S.beta * DEG), y: -Math.cos(S.beta * DEG) }; // hướng tạo góc β với trục đứng
+    const len = Math.max(W, H) * 0.62;
+    ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(P.x - dir.x * len, P.y - dir.y * len);
+    ctx.lineTo(P.x + dir.x * len, P.y + dir.y * len);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(225,29,72,.08)";
+    ctx.beginPath();
+    ctx.moveTo(P.x - dir.x * len, P.y - dir.y * len);
+    ctx.lineTo(P.x + dir.x * len, P.y + dir.y * len);
+    ctx.lineTo(P.x + dir.x * len, P.y + dir.y * len + 26);
+    ctx.lineTo(P.x - dir.x * len, P.y - dir.y * len + 26);
+    ctx.closePath(); ctx.fill();
+    // cung góc β và α
+    ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(P.x, P.y, 44, -Math.PI / 2, -Math.PI / 2 + S.beta * DEG); ctx.stroke();
+    ctx.font = "italic bold 16px 'Times New Roman', serif"; ctx.fillStyle = "#e11d48";
+    ctx.fillText("β = " + S.beta + "°", P.x + 30, P.y - 34);
+    ctx.strokeStyle = "#2563eb";
+    ctx.beginPath(); ctx.arc(cx, apexY, 52, -Math.PI / 2, -Math.PI / 2 + ALPHA * DEG); ctx.stroke();
+    ctx.fillStyle = "#2563eb"; ctx.fillText("α = 32°", cx + 26, apexY - 40);
+    ctx.fillStyle = "#1d2433"; ctx.font = "italic bold 16px 'Times New Roman', serif";
+    ctx.fillText("O", cx - 20, apexY + 6);
+    ctx.font = "14px 'Segoe UI', sans-serif"; ctx.fillStyle = "#64748b";
+    ctx.fillText("trục nón", cx + 10, apexY - hgt - 32);
+    ctx.fillStyle = "#e11d48"; ctx.font = "bold 14px 'Segoe UI', sans-serif";
+    ctx.fillText("mặt phẳng cắt", Math.min(W - 130, P.x + dir.x * len * 0.55), Math.max(24, P.y + dir.y * len * 0.55 - 12));
+    // khung kết quả + hình conic thu gọn
+    const bx = W - Math.min(250, W * 0.42) - 14, by = 16, bw = Math.min(250, W * 0.42), bh = 150;
+    ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.strokeStyle = "#dde3ee"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 12); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#5b6478"; ctx.font = "13px 'Segoe UI', sans-serif";
+    ctx.fillText("Giao tuyến thu được:", bx + 14, by + 24);
+    ctx.fillStyle = "#2563eb"; ctx.font = "bold 24px 'Segoe UI', sans-serif";
+    ctx.fillText(m.name, bx + 14, by + 54);
+    // hình thu gọn
+    const ix = bx + bw / 2, iy = by + 108;
+    ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2.6;
+    if (m.name === "Đường tròn") { ctx.beginPath(); ctx.arc(ix, iy, 30, 0, 2 * Math.PI); ctx.stroke(); }
+    else if (m.name === "Elip") { ctx.beginPath(); ctx.ellipse(ix, iy, 52, 30, 0, 0, 2 * Math.PI); ctx.stroke(); }
+    else if (m.name === "Parabol") {
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) { const y = -34 + 68 * i / 60, x = ix - 34 + y * y / 34; i ? ctx.lineTo(x, iy + y) : ctx.moveTo(x, iy + y); }
+      ctx.stroke();
+    } else {
+      for (const s of [1, -1]) {
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) { const t = -1.15 + 2.3 * i / 60; const x = ix + s * 20 * Math.cosh(t), y = iy + 26 * Math.sinh(t); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        ctx.stroke();
+      }
+    }
+  }
+
+  // ---------- CHỮ / SỐ ĐO ----------
+  const frac = (n, d) => '<span class="frac"><span class="num">' + n + '</span><span>' + d + '</span></span>';
+  const v = s => '<span class="var">' + s + '</span>';
+  function box(small, val, wide) {
+    return '<div' + (wide ? ' class="wide"' : '') + '><small>' + small + '</small><b>' + val + '</b></div>';
+  }
+  function updateText() {
+    $("Av").textContent = fmt(S.a, 1); $("Bv").textContent = fmt(S.b, 1);
+    $("Pv").textContent = fmt(S.p, 1); $("Betav").textContent = S.beta + "°";
+    const m = model();
+    let eq = "", ro = "", note = "";
+    if (S.mode === "elip") {
+      eq = frac(v("x") + "²", v("a") + "²") + " + " + frac(v("y") + "²", v("b") + "²") + " = 1";
+      ro = box("Tiêu cự 2" + v("c") + ", " + v("c") + " = √|" + v("a") + "² − " + v("b") + "²|", v("c") + " = " + fmt(m.c))
+        + box("Tâm sai " + v("e") + " = " + frac(v("c"), fmt(m.major, 1)), v("e") + " = " + fmt(m.e, 3))
+        + box("Tiêu điểm " + v("F") + "₁, " + v("F") + "₂",
+            m.horiz ? "(" + fmt(-m.c) + "; 0), (" + fmt(m.c) + "; 0)" : "(0; " + fmt(-m.c) + "), (0; " + fmt(m.c) + ")")
+        + box("Điểm " + v("M"), "(" + fmt(m.M.x) + "; " + fmt(m.M.y) + ")")
+        + box(v("MF") + "₁ = " + fmt(m.mf1) + " · " + v("MF") + "₂ = " + fmt(m.mf2),
+            v("MF") + "₁ + " + v("MF") + "₂ = " + fmt(m.check) + " = 2·" + fmt(m.major, 1) + " ✓", true);
+      note = "Ứng dụng: quỹ đạo hành tinh quanh Mặt Trời, phòng thì thầm, gương elip trong y học — tia từ một tiêu điểm phản xạ luôn qua tiêu điểm kia.";
+    } else if (S.mode === "hyp") {
+      eq = frac(v("x") + "²", v("a") + "²") + " − " + frac(v("y") + "²", v("b") + "²") + " = 1";
+      ro = box("Tiêu cự 2" + v("c") + ", " + v("c") + " = √(" + v("a") + "² + " + v("b") + "²)", v("c") + " = " + fmt(m.c))
+        + box("Tâm sai " + v("e") + " = " + frac(v("c"), v("a")), v("e") + " = " + fmt(m.e, 3))
+        + box("Tiêu điểm " + v("F") + "₁, " + v("F") + "₂", "(" + fmt(-m.c) + "; 0), (" + fmt(m.c) + "; 0)")
+        + box("Điểm " + v("M") + " (nhánh " + (S.sgn > 0 ? "phải" : "trái") + ")", "(" + fmt(m.M.x) + "; " + fmt(m.M.y) + ")")
+        + box("Tiệm cận " + v("y") + " = ±" + frac(v("b"), v("a")) + v("x"), v("y") + " = ±" + fmt(S.b / S.a) + v("x"))
+        + box(v("MF") + "₁ = " + fmt(m.mf1) + " · " + v("MF") + "₂ = " + fmt(m.mf2),
+            "|" + v("MF") + "₁ − " + v("MF") + "₂| = " + fmt(m.check) + " = 2" + v("a") + " ✓", true);
+      note = "Ứng dụng: định vị LORAN/GPS (hiệu khoảng cách tới hai trạm không đổi), bóng của đèn, tháp làm mát nhà máy điện.";
+    } else if (S.mode === "par") {
+      eq = v("y") + "² = 2" + v("p") + v("x") + " = " + fmt(2 * S.p, 1) + v("x");
+      ro = box("Tiêu điểm " + v("F") + "(" + frac(v("p"), "2") + "; 0)", v("F") + "(" + fmt(S.p / 2) + "; 0)")
+        + box("Đường chuẩn Δ", v("x") + " = −" + fmt(S.p / 2))
+        + box("Điểm " + v("M"), "(" + fmt(m.M.x) + "; " + fmt(m.M.y) + ")")
+        + box("Đỉnh", v("O") + "(0; 0)")
+        + box(v("MF") + " = " + fmt(m.mf) + " · " + v("d") + "(" + v("M") + ", Δ) = " + fmt(m.dDir),
+            v("MF") + " = " + v("d") + "(" + v("M") + ", Δ) ✓", true);
+      note = "Ứng dụng: chảo vệ tinh, đèn pha, gương phản xạ — tia song song với trục hội tụ tại tiêu điểm F; đặt bóng đèn tại F thì tia phản xạ song song chiếu xa.";
+    } else {
+      eq = v("β") + " = " + S.beta + "° &nbsp;so với&nbsp; " + v("α") + " = " + ALPHA + "°";
+      ro = box("Giao tuyến", m.name, true)
+        + box("Điều kiện", S.beta >= 90 ? v("β") + " = 90°" : S.beta > ALPHA ? v("α") + " &lt; " + v("β") + " &lt; 90°" : S.beta === ALPHA ? v("β") + " = " + v("α") : v("β") + " &lt; " + v("α"))
+        + box("Nửa góc đỉnh nón " + v("α"), ALPHA + "°");
+      note = m.desc + " Ba đường conic trong bài đều sinh ra từ một mặt nón như vậy.";
+    }
+    $("eq").innerHTML = eq;
+    $("readout").innerHTML = ro;
+    $("appNote").textContent = note;
+    $("hint").innerHTML = S.mode === "cone"
+      ? "Kéo thanh trượt <b>β</b> để đổi góc mặt phẳng cắt · chú ý mốc β = α = 32° và β = 90°"
+      : "Kéo điểm <b>M</b> trên đường cong · kéo các thanh trượt để đổi tham số";
+  }
+
+  // ---------- SỰ KIỆN ----------
+  const modeBtns = { elip: $("mElip"), hyp: $("mHyp"), par: $("mPar"), cone: $("mCone") };
+  function setMode(mode) {
+    S.mode = mode;
+    Object.entries(modeBtns).forEach(([k, b]) => b.classList.toggle("on", k === mode));
+    $("slAB").hidden = !(mode === "elip" || mode === "hyp");
+    $("slP").hidden = mode !== "par";
+    $("slCone").hidden = mode !== "cone";
+    render();
+  }
+  Object.entries(modeBtns).forEach(([k, b]) => b.addEventListener("click", () => setMode(k)));
+
+  $("A").addEventListener("input", e => { S.a = +e.target.value; render(); });
+  $("B").addEventListener("input", e => { S.b = +e.target.value; render(); });
+  $("P").addEventListener("input", e => { S.p = +e.target.value; render(); });
+  $("Beta").addEventListener("input", e => { S.beta = +e.target.value; render(); });
+  ["chkRay", "chkGrid", "chkLabel"].forEach(id => $(id).addEventListener("change", render));
+
+  // Kéo điểm M (Pointer Events, chuột + cảm ứng)
+  let dragging = false;
+  function pointerMath(e) {
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left - view.ox) / view.k, y: (view.oy - (e.clientY - r.top)) / view.k };
+  }
+  cv.addEventListener("pointerdown", e => {
+    if (S.mode === "cone" || !view) return;
+    dragging = true; cv.setPointerCapture(e.pointerId); dragTo(e);
+  });
+  cv.addEventListener("pointermove", e => { if (dragging) dragTo(e); });
+  cv.addEventListener("pointerup", () => { dragging = false; });
+  cv.addEventListener("pointercancel", () => { dragging = false; });
+  function dragTo(e) {
+    const q = pointerMath(e);
+    if (S.mode === "elip") S.th = Math.atan2(q.y / S.b, q.x / S.a);
+    else if (S.mode === "hyp") {
+      S.sgn = q.x >= 0 ? 1 : -1;
+      S.t = Math.max(-2.2, Math.min(2.2, Math.asinh(q.y / S.b)));
+    } else if (S.mode === "par") {
+      S.yM = Math.max(-9, Math.min(9, q.y));
+    }
+    render();
+  }
+
+  $("btnReset").addEventListener("click", () => {
+    Object.assign(S, { a: 5, b: 3, p: 2, beta: 65, th: 0.9, t: 0.55, sgn: 1, yM: 2.8 });
+    $("A").value = 5; $("B").value = 3; $("P").value = 2; $("Beta").value = 65;
+    $("chkRay").checked = $("chkGrid").checked = $("chkLabel").checked = true;
+    setMode("elip");
+  });
+
+  // ---------- BẢNG SỐ LIỆU + CSV ----------
+  const rows = [];
+  function record() {
+    const m = model();
+    let name, params, mpt, check;
+    if (S.mode === "elip") {
+      name = "Elip"; params = "a = " + fmt(S.a, 1) + "; b = " + fmt(S.b, 1) + "; c = " + fmt(m.c) + "; e = " + fmt(m.e, 3);
+      mpt = "(" + fmt(m.M.x) + "; " + fmt(m.M.y) + ")";
+      check = "MF₁ + MF₂ = " + fmt(m.mf1) + " + " + fmt(m.mf2) + " = " + fmt(m.check) + " (= " + fmt(m.checkTarget, 1) + ")";
+    } else if (S.mode === "hyp") {
+      name = "Hypebol"; params = "a = " + fmt(S.a, 1) + "; b = " + fmt(S.b, 1) + "; c = " + fmt(m.c) + "; e = " + fmt(m.e, 3);
+      mpt = "(" + fmt(m.M.x) + "; " + fmt(m.M.y) + ")";
+      check = "|MF₁ − MF₂| = |" + fmt(m.mf1) + " − " + fmt(m.mf2) + "| = " + fmt(m.check) + " (= " + fmt(m.checkTarget, 1) + ")";
+    } else if (S.mode === "par") {
+      name = "Parabol"; params = "p = " + fmt(S.p, 1) + "; F(" + fmt(S.p / 2) + "; 0)";
+      mpt = "(" + fmt(m.M.x) + "; " + fmt(m.M.y) + ")";
+      check = "MF = " + fmt(m.mf) + " = d(M, Δ) = " + fmt(m.dDir);
+    } else {
+      name = "Cắt hình nón"; params = "β = " + S.beta + "°; α = " + ALPHA + "°";
+      mpt = "—"; check = "Giao tuyến: " + m.name;
+    }
+    rows.push([name, params, mpt, check]);
+    const empty = $("tbEmpty"); if (empty) empty.remove();
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + rows.length + "</td><td>" + name + "</td><td>" + params + "</td><td>" + mpt + "</td><td>" + check + "</td>"
+      + '<td><button class="secondary" style="padding:3px 9px" aria-label="Xóa dòng">✕</button></td>';
+    tr.querySelector("button").addEventListener("click", () => {
+      const idx = [...$("tb").children].indexOf(tr);
+      rows.splice(idx, 1); tr.remove(); renumber();
+    });
+    $("tb").appendChild(tr);
+  }
+  function renumber() {
+    [...$("tb").children].forEach((tr, i) => { tr.children[0].textContent = i + 1; });
+    if (!rows.length) $("tb").innerHTML = '<tr id="tbEmpty"><td colspan="6" class="note">Chưa có số liệu — hãy kéo điểm M rồi bấm “Ghi số liệu”.</td></tr>';
+  }
+  $("btnRec").addEventListener("click", record);
+  $("btnClear").addEventListener("click", () => { rows.length = 0; $("tb").innerHTML = ""; renumber(); });
+  $("btnCsv").addEventListener("click", () => {
+    const head = "Lần;Đường conic;Tham số;Điểm M;Kiểm chứng tính chất tiêu điểm";
+    const lines = rows.map((r, i) => [i + 1, ...r].join(";"));
+    const blob = new Blob(["﻿" + head + "\n" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "so-lieu-ba-duong-conic.csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+
+  new ResizeObserver(resize).observe($("stage"));
+  setMode("elip");
+  resize();
+})();
+</script>
+</body>
+</html>

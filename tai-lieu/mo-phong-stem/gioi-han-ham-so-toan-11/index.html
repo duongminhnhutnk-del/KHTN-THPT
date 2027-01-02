@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giới hạn của hàm số – Mô phỏng Toán 11</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.95rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.15}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .28em}
+.frac .den{padding:0 .28em}
+.sqrt{border-top:1.5px solid currentColor;padding:0 .1em}
+.fnbtns{display:flex;flex-direction:column;gap:6px}
+.fnbtns button{background:#e7ecf6;color:var(--ink);text-align:left;font-weight:500;padding:7px 10px}
+.fnbtns button.on{background:var(--accent);color:#fff}
+.cases{display:inline-block;vertical-align:middle;border-left:2px solid currentColor;padding-left:.45em;line-height:1.5}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Giới hạn của hàm số tại một điểm</h1>
+  <span class="tag">Toán 11 · Bài 16. Giới hạn của hàm số · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Đồ thị hàm số quanh điểm x0, hai điểm chạy tiến về x0 từ hai phía, dải epsilon và dải delta. Kéo trên hình để đổi khoảng cách tới x0."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Chọn hàm số</h2>
+      <div class="fnbtns" id="fnBtns"></div>
+      <div class="problem" style="margin-top:10px" id="formulaBox"></div>
+      <p class="note" style="margin-top:8px">Kéo trên hình để đưa hai điểm <b style="color:#2563eb">trái</b> và <b style="color:var(--accent2)">phải</b> tiến về <span class="var">x</span><sub>0</sub>. Vòng tròn rỗng là điểm đồ thị không chạm tới; điểm đặc là giá trị thật của hàm tại <span class="var">x</span><sub>0</sub> (nếu có).</p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="dist">Khoảng cách <span class="var">h</span> tới <span class="var">x</span><sub>0</sub></label><output id="distv"></output>
+        <input type="range" id="dist" min="0" max="100" step="1" value="26"></div>
+      <div class="ctrl"><label for="eps">Độ gần yêu cầu <span class="var">ε</span></label><output id="epsv"></output>
+        <input type="range" id="eps" min="0" max="6" step="1" value="2"></div>
+      <div class="ctrl"><label for="zoom">Thu phóng quanh <span class="var">x</span><sub>0</sub> (nửa bề rộng khung)</label><output id="zoomv"></output>
+        <input type="range" id="zoom" min="0" max="100" step="1" value="53"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkBand" checked> Hiện dải <span class="var">ε</span> – <span class="var">δ</span></label>
+        <label><input type="checkbox" id="chkGuide" checked> Hiện đường gióng tới hai trục</label>
+      </div>
+      <div class="btns">
+        <button id="btnZoomDelta">Thu phóng theo δ</button>
+        <button id="btnWhole" class="secondary">Xem rộng</button>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả</h2>
+      <div class="readout">
+        <div class="hot"><small>Giới hạn tại <span class="var">x</span><sub>0</sub></small><b id="rL">–</b></div>
+        <div class="hot"><small>Một <span class="var">δ</span> dùng được cho <span class="var">ε</span> này</small><b id="rDelta">–</b></div>
+        <div><small>Giới hạn trái (khi <span class="var">x</span> → <span class="var">x</span><sub>0</sub><sup>−</sup>)</small><b id="rLeft">–</b></div>
+        <div><small>Giới hạn phải (khi <span class="var">x</span> → <span class="var">x</span><sub>0</sub><sup>+</sup>)</small><b id="rRight">–</b></div>
+        <div><small><span class="var">f</span>(<span class="var">x</span><sub>0</sub> − <span class="var">h</span>) phía trái</small><b id="rFL">–</b></div>
+        <div><small><span class="var">f</span>(<span class="var">x</span><sub>0</sub> + <span class="var">h</span>) phía phải</small><b id="rFR">–</b></div>
+        <div><small>Giá trị <span class="var">f</span>(<span class="var">x</span><sub>0</sub>)</small><b id="rF0">–</b></div>
+        <div><small>Điểm xét có nằm trong dải <span class="var">δ</span> không?</small><b id="rIn">–</b></div>
+      </div>
+      <p class="note" id="rNote" style="margin-top:8px"></p>
+    </div>
+
+    <div class="card">
+      <h2>Bảng giá trị hai phía</h2>
+      <table>
+        <thead><tr><th><span class="var">h</span></th><th><span class="var">f</span>(<span class="var">x</span><sub>0</sub> − <span class="var">h</span>)</th><th><span class="var">f</span>(<span class="var">x</span><sub>0</sub> + <span class="var">h</span>)</th></tr></thead>
+        <tbody id="tbVals"></tbody>
+      </table>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh hiểu giới hạn của <span class="var">f</span>(<span class="var">x</span>) khi <span class="var">x</span> → <span class="var">x</span><sub>0</sub> mô tả giá trị mà <span class="var">f</span>(<span class="var">x</span>) tiến gần khi <span class="var">x</span> đủ gần <span class="var">x</span><sub>0</sub> từ cả hai phía, không phụ thuộc vào việc <span class="var">f</span>(<span class="var">x</span><sub>0</sub>) có xác định hay bằng bao nhiêu; đồng thời biết giới hạn tồn tại khi và chỉ khi giới hạn trái bằng giới hạn phải.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Kéo thanh khoảng cách <span class="var">h</span> cho hai điểm tiến sát <span class="var">x</span><sub>0</sub>, đọc bảng giá trị hai phía. 2) Thu hẹp <span class="var">ε</span>, quan sát dải ngang quanh <span class="var">L</span> và dải dọc <span class="var">δ</span> tương ứng: mọi điểm đồ thị trong dải dọc (trừ chính <span class="var">x</span><sub>0</sub>) đều nằm trong dải ngang. 3) Bấm “Thu phóng theo δ” để nhìn rõ hai dải. 4) Chuyển sang hàm cuối và giải thích vì sao không chọn được <span class="var">δ</span> nào cho <span class="var">ε</span> nhỏ.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p><span class="var">δ</span> hiện trên trang là <b>một</b> giá trị dùng được (tính số học, chặn trên ở 0,5), không khẳng định là giá trị lớn nhất; mọi <span class="var">δ</span> nhỏ hơn cũng dùng được. Hình vẽ lấy mẫu đồ thị trên một khung hữu hạn quanh <span class="var">x</span><sub>0</sub>; kết luận giới hạn dựa vào phép biến đổi đại số ghi kèm từng hàm. Khi rút gọn biểu thức dạng 0 trên 0, phép rút gọn chỉ đúng với <span class="var">x</span> ≠ <span class="var">x</span><sub>0</sub> — đúng điều kiện mà định nghĩa giới hạn xét.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Hàm đầu tiên không xác định tại x = 1, vì sao vẫn có giới hạn tại đó?</summary>
+      <p>Gợi ý: với <span class="var">x</span> ≠ 1, biểu thức rút gọn thành <span class="var">x</span> + 1. Kéo <span class="var">h</span> nhỏ dần: hai giá trị hai phía ép sát số nào? Giới hạn xét <span class="var">x</span> gần 1 hay xét chính <span class="var">x</span> = 1?</p></details>
+    <details><summary>2. Thu hẹp ε gấp 10 lần thì δ phải thu hẹp khoảng bao nhiêu lần?</summary>
+      <p>Gợi ý: ghi số liệu ở hàm đầu tiên với <span class="var">ε</span> = 0,1 rồi 0,01 rồi 0,001. So sánh với hàm căn thức: hàm nào “dễ tính” hơn quanh điểm xét, vì sao?</p></details>
+    <details><summary>3. Ở hàm cuối, vì sao giới hạn không tồn tại dù hàm xác định tại x = 1?</summary>
+      <p>Gợi ý: đọc giới hạn trái, giới hạn phải và <span class="var">f</span>(1). Ba số này quan hệ thế nào? Chọn <span class="var">ε</span> = 0,2: có dải ngang nào chứa được cả hai phía đồ thị gần <span class="var">x</span> = 1 không?</p></details>
+    <details><summary>4. Khi nào giới hạn bằng đúng giá trị f(x<sub>0</sub>)?</summary>
+      <p>Gợi ý: so sánh hàm thứ ba với ba hàm còn lại. Đó chính là ý tưởng hàm số liên tục tại một điểm sẽ học ở bài sau.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>Hàm</th><th><span class="var">ε</span></th><th><span class="var">δ</span> dùng được</th><th><span class="var">h</span></th><th><span class="var">f</span>(<span class="var">x</span><sub>0</sub> − <span class="var">h</span>)</th><th><span class="var">f</span>(<span class="var">x</span><sub>0</sub> + <span class="var">h</span>)</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 4) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const trim = x => Number.isFinite(x) ? fmt(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 4).replace(/0+$/, "").replace(/,$/, "") : "–";
+  const V = s => '<span class="var">' + s + "</span>";
+  const FR = (a, b) => '<span class="frac"><span class="num">' + a + '</span><span class="den">' + b + "</span></span>";
+  const SQ = a => "√<span class=\"sqrt\">" + a + "</span>";
+  const X = V("x"), F = V("f");
+
+  // ---------- MÔ HÌNH ----------
+  const FNS = [
+    { name: "Hàm 1 · dạng 0 trên 0, rút gọn được", plain: "(x^2-1)/(x-1), x0=1",
+      html: F + "(" + X + ") = " + FR(X + "<sup>2</sup> − 1", X + " − 1") + ", &nbsp;xét tại " + X + "<sub>0</sub> = 1",
+      f: x => (x * x - 1) / (x - 1), x0: 1, L: 2, left: 2, right: 2, f0: null,
+      note: "Thay x = 1 được dạng 0 trên 0. Với x khác 1, tử phân tích thành (x − 1)(x + 1) nên biểu thức rút gọn thành x + 1, tiến tới 2. Hàm không xác định tại x = 1 nhưng giới hạn vẫn tồn tại." },
+    { name: "Hàm 2 · dạng 0 trên 0, nhân liên hợp", plain: "(sqrt(x+3)-2)/(x-1), x0=1",
+      html: F + "(" + X + ") = " + FR(SQ(X + " + 3") + " − 2", X + " − 1") + ", &nbsp;xét tại " + X + "<sub>0</sub> = 1",
+      f: x => (Math.sqrt(x + 3) - 2) / (x - 1), x0: 1, L: 0.25, left: 0.25, right: 0.25, f0: null,
+      note: "Thay x = 1 được dạng 0 trên 0. Nhân tử và mẫu với biểu thức liên hợp, với x khác 1 biểu thức rút gọn thành một phân số có tử bằng 1 và mẫu bằng căn của (x + 3) cộng 2, tiến tới 0,25." },
+    { name: "Hàm 3 · đa thức, giới hạn bằng giá trị hàm", plain: "x^2-2x+3, x0=2",
+      html: F + "(" + X + ") = " + X + "<sup>2</sup> − 2" + X + " + 3, &nbsp;xét tại " + X + "<sub>0</sub> = 2",
+      f: x => x * x - 2 * x + 3, x0: 2, L: 3, left: 3, right: 3, f0: 3,
+      note: "Đa thức xác định tại x = 2 và giới hạn bằng đúng giá trị f(2) = 3: đồ thị không có lỗ hổng tại điểm xét." },
+    { name: "Hàm 4 · giới hạn trái khác giới hạn phải", plain: "x+1 (x<1), 2.5 (x=1), -x+4 (x>1), x0=1",
+      html: F + "(" + X + ") = <span class=\"cases\">" + X + " + 1 &nbsp;khi " + X + " &lt; 1<br>2,5 &nbsp;khi " + X + " = 1<br>−" + X + " + 4 &nbsp;khi " + X + " &gt; 1</span> &nbsp;xét tại " + X + "<sub>0</sub> = 1",
+      f: x => x < 1 ? x + 1 : x > 1 ? -x + 4 : 2.5, x0: 1, L: null, left: 2, right: 3, f0: 2.5,
+      note: "Phía trái các giá trị tiến tới 2, phía phải tiến tới 3. Hai giới hạn một phía khác nhau nên giới hạn tại x = 1 không tồn tại, dù f(1) = 2,5 xác định." }
+  ];
+  const EPS_LIST = [0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.001];
+  const P = { fn: 0, distT: 26, epsIdx: 2, zoomT: 53 };
+  const records = [];
+  const fn = () => FNS[P.fn];
+  const eps = () => EPS_LIST[P.epsIdx];
+  const dist = () => 0.5 * Math.pow(0.001 / 0.5, P.distT / 100);       // h: 0,5 → 0,001
+  const halfW = () => 3 * Math.pow(0.01 / 3, P.zoomT / 100);           // nửa bề rộng: 3 → 0,01
+  const zoomTFor = hw => Math.round(100 * Math.log(hw / 3) / Math.log(0.01 / 3));
+
+  // Một δ dùng được: δ lớn nhất (chặn trên 0,5) sao cho 0 < |x − x0| < δ kéo theo |f(x) − L| < ε,
+  // kiểm tra bằng lấy mẫu dày hai phía; tính chất đơn điệu theo δ cho phép chia đôi.
+  function findDelta() {
+    const g = fn();
+    if (g.L === null) return null;
+    const ok = d => {
+      for (let i = 1; i <= 200; i++) {
+        const t = d * i / 200;
+        if (Math.abs(g.f(g.x0 - t) - g.L) >= eps()) return false;
+        if (Math.abs(g.f(g.x0 + t) - g.L) >= eps()) return false;
+      }
+      return true;
+    };
+    if (ok(0.5)) return 0.5;
+    let lo = 1e-7, hi = 0.5;
+    for (let i = 0; i < 42; i++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return lo;
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+  function computeView() {
+    const g = fn(), hw = halfW(), padL = 56, padB = 46, padT = 40, padR = 22;
+    const center = g.L !== null ? g.L : (g.left + g.right) / 2;
+    let yLo = center, yHi = center;
+    for (let i = 0; i <= 240; i++) {
+      const x = g.x0 - hw + 2 * hw * i / 240;
+      if (Math.abs(x - g.x0) < hw * 0.002) continue;
+      const y = g.f(x);
+      if (Number.isFinite(y)) { yLo = Math.min(yLo, y); yHi = Math.max(yHi, y); }
+    }
+    let half = Math.max(center - yLo, yHi - center, 1.5 * eps());
+    half = Math.min(half * 1.12, 8);
+    view = { padL, padB, padT, hw, yLo: center - half, yHi: center + half,
+      X: x => padL + (x - (g.x0 - hw)) / (2 * hw) * (W - padL - padR),
+      Y: y => padT + (center + half - y) / (2 * half) * (H - padT - padB) };
+  }
+  function label(text, x, y, color, align, bold) {
+    ctx.fillStyle = color; ctx.font = (bold ? "700 " : "600 ") + "13px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle"; ctx.fillText(text, x, y);
+  }
+  function render() {
+    if (!W || !H) return;
+    computeView();
+    const g = fn(), e = eps(), d = findDelta(), h = dist();
+    const plotR = W - 22, plotB = H - view.padB;
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(view.padL, view.padT - 14, plotR - view.padL, plotB - view.padT + 14); ctx.clip();
+    // dải δ (dọc) và dải ε (ngang)
+    if ($("chkBand").checked && d !== null) {
+      ctx.fillStyle = "rgba(124,58,237,.12)";
+      ctx.fillRect(view.X(g.x0 - d), view.padT - 14, view.X(g.x0 + d) - view.X(g.x0 - d), plotB - view.padT + 14);
+      ctx.strokeStyle = "rgba(124,58,237,.6)"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1;
+      for (const x of [g.x0 - d, g.x0 + d]) { ctx.beginPath(); ctx.moveTo(view.X(x), view.padT - 14); ctx.lineTo(view.X(x), plotB); ctx.stroke(); }
+      ctx.setLineDash([]);
+    }
+    if ($("chkBand").checked && g.L !== null) {
+      ctx.fillStyle = "rgba(5,150,105,.14)";
+      ctx.fillRect(view.padL, view.Y(g.L + e), plotR - view.padL, view.Y(g.L - e) - view.Y(g.L + e));
+      ctx.strokeStyle = "rgba(5,150,105,.55)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
+      for (const y of [g.L + e, g.L - e]) { ctx.beginPath(); ctx.moveTo(view.padL, view.Y(y)); ctx.lineTo(plotR, view.Y(y)); ctx.stroke(); }
+      ctx.setLineDash([]);
+    }
+    // lưới ngang
+    ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let i = 0; i <= 4; i++) {
+      const y = view.yLo + (view.yHi - view.yLo) * i / 4;
+      ctx.strokeStyle = "#e8edf6"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(view.padL, view.Y(y)); ctx.lineTo(plotR, view.Y(y)); ctx.stroke();
+    }
+    // đường giới hạn L và đường x = x0
+    if (g.L !== null) {
+      ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2; ctx.setLineDash([8, 5]);
+      ctx.beginPath(); ctx.moveTo(view.padL, view.Y(g.L)); ctx.lineTo(plotR, view.Y(g.L)); ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.5; ctx.setLineDash([3, 4]);
+    ctx.beginPath(); ctx.moveTo(view.X(g.x0), view.padT - 14); ctx.lineTo(view.X(g.x0), plotB); ctx.stroke(); ctx.setLineDash([]);
+    // đồ thị hai phía riêng biệt (không nối qua điểm gián đoạn)
+    ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.5;
+    for (const side of [-1, 1]) {
+      ctx.beginPath(); let started = false;
+      for (let i = 0; i <= 320; i++) {
+        const x = g.x0 + side * view.hw * (1 - i / 320) ;
+        const xx = side < 0 ? g.x0 - view.hw + view.hw * i / 320 * 0.999 : g.x0 + view.hw * 0.001 + view.hw * i / 320 * 0.999;
+        const y = g.f(xx);
+        if (!Number.isFinite(y) || y < view.yLo - 1 || y > view.yHi + 1) { started = false; continue; }
+        if (!started) { ctx.moveTo(view.X(xx), view.Y(y)); started = true; } else ctx.lineTo(view.X(xx), view.Y(y));
+      }
+      ctx.stroke();
+    }
+    // vòng tròn rỗng tại giới hạn một phía, điểm đặc tại f(x0)
+    const openDot = (x, y, c) => {
+      ctx.fillStyle = "#fff"; ctx.strokeStyle = c; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(view.X(x), view.Y(y), 6, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    };
+    if (g.L !== null && g.f0 === null) openDot(g.x0, g.L, "#b45309");
+    if (g.L === null) { openDot(g.x0, g.left, "#2563eb"); openDot(g.x0, g.right, "#e11d48"); }
+    if (g.f0 !== null) {
+      ctx.fillStyle = "#0f766e"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(view.X(g.x0), view.Y(g.f0), 6, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    }
+    // hai điểm chạy
+    const pts = [[g.x0 - h, "#2563eb"], [g.x0 + h, "#e11d48"]];
+    for (const [x, c] of pts) {
+      const y = g.f(x);
+      if ($("chkGuide").checked) {
+        ctx.strokeStyle = c + "66"; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(view.X(x), view.Y(y)); ctx.lineTo(view.X(x), plotB); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(view.padL, view.Y(y)); ctx.lineTo(view.X(x), view.Y(y)); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.fillStyle = c; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(view.X(x), view.Y(y), 8, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+    // nhãn trục và dải (ngoài vùng cắt)
+    ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let i = 0; i <= 4; i++) {
+      const y = view.yLo + (view.yHi - view.yLo) * i / 4;
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillText(fmt(y, Math.abs(y) < 1 ? 3 : 2), view.padL - 7, view.Y(y));
+    }
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(view.padL, plotB); ctx.lineTo(plotR, plotB); ctx.stroke();
+    const steps = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1];
+    const step = steps.find(s => view.hw / s <= 5) || 1;
+    const dec = step < 0.1 ? 2 : step < 1 ? 1 : 0;
+    for (let k = -5; k <= 5; k++) {
+      const x = g.x0 + k * step;
+      if (Math.abs(k * step) > view.hw * 1.001) continue;
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(view.X(x), plotB); ctx.lineTo(view.X(x), plotB + 5); ctx.stroke();
+      ctx.fillStyle = k === 0 ? "#92400e" : "#5b6478";
+      ctx.font = (k === 0 ? "700 " : "") + "12px 'Segoe UI', Roboto, Arial, sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText(fmt(x, dec), view.X(x), plotB + 7);
+    }
+    label("x", plotR, plotB + 26, "#334155", "right", true);
+    label("y", 14, 16, "#334155", "left", true);
+    label("x₀ = " + trim(g.x0), Math.min(view.X(g.x0) + 8, W - 70), 16, "#92400e", "left", true);
+    if (g.L !== null) label("L = " + trim(g.L), view.padL + 8, Math.max(view.Y(g.L) - 12, 16), "#92400e", "left", true);
+    else label("Giới hạn trái 2 ≠ giới hạn phải 3", view.padL + 8, 16, "#be123c", "left", true);
+    if ($("chkBand").checked && g.L !== null) {
+      if (view.Y(g.L + e) > view.padT - 6) label("L + ε", plotR - 4, view.Y(g.L + e) - 9, "#047857", "right");
+      if (view.Y(g.L - e) < plotB - 4) label("L − ε", plotR - 4, view.Y(g.L - e) + 9, "#047857", "right");
+    }
+    if ($("chkBand").checked && d !== null && view.X(g.x0 + d) < plotR - 30)
+      label("x₀ + δ", view.X(g.x0 + d) + 5, plotB - 12, "#6d28d9", "left");
+    if ($("chkBand").checked && d !== null && view.X(g.x0 - d) > view.padL + 46)
+      label("x₀ − δ", view.X(g.x0 - d) - 5, plotB - 12, "#6d28d9", "right");
+    // nhãn hai điểm chạy
+    const yL = g.f(g.x0 - h), yR = g.f(g.x0 + h);
+    if (h <= view.hw) {
+      label(fmt(yL), Math.max(view.X(g.x0 - h) - 12, view.padL + 34), Math.max(view.Y(yL) - 16, 16), "#1d4ed8", "right", true);
+      label(fmt(yR), Math.min(view.X(g.x0 + h) + 12, plotR - 4), Math.max(view.Y(yR) - 16, 16), "#be123c", "left", true);
+    }
+  }
+
+  // ---------- CHỮ / BẢNG ----------
+  function updateText() {
+    const g = fn(), e = eps(), d = findDelta(), h = dist();
+    $("distv").textContent = fmt(h, h < 0.01 ? 4 : 3);
+    $("epsv").textContent = trim(e);
+    $("zoomv").textContent = "± " + fmt(halfW(), halfW() < 0.1 ? 3 : 2);
+    $("formulaBox").innerHTML = g.html + (g.L !== null
+      ? " &nbsp;⇒&nbsp; lim<sub>" + X + " → " + trim(g.x0) + "</sub> " + F + "(" + X + ") = " + trim(g.L)
+      : " &nbsp;⇒&nbsp; giới hạn tại " + trim(g.x0) + " không tồn tại");
+    $("rL").textContent = g.L !== null ? trim(g.L) : "không tồn tại";
+    $("rDelta").textContent = d !== null ? fmt(d, d < 0.01 ? 4 : 3) : "không có";
+    $("rLeft").textContent = trim(g.left);
+    $("rRight").textContent = trim(g.right);
+    $("rFL").textContent = fmt(g.f(g.x0 - h), 6);
+    $("rFR").textContent = fmt(g.f(g.x0 + h), 6);
+    $("rF0").textContent = g.f0 !== null ? trim(g.f0) : "không xác định";
+    $("rIn").textContent = d === null ? "không có δ" : h < d ? "có, h < δ" : "chưa, h ≥ δ";
+    $("rNote").textContent = g.note + (d !== null
+      ? " Với ε = " + trim(e) + ", chọn δ = " + fmt(d, d < 0.01 ? 4 : 3) +
+        ": hễ 0 < |x − x₀| < δ thì |f(x) − L| < ε, phần đồ thị trong dải dọc nằm trọn trong dải ngang."
+      : " Với ε nhỏ, không dải dọc nào quanh x₀ ép được cả hai phía đồ thị vào một dải ngang chung.");
+    const tb = $("tbVals"); tb.innerHTML = "";
+    for (const hh of [0.5, 0.1, 0.01, 0.001]) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + trim(hh) + "</td><td>" + fmt(g.f(g.x0 - hh), 6) + "</td><td>" + fmt(g.f(g.x0 + hh), 6) + "</td>";
+      tb.appendChild(tr);
+    }
+    document.querySelectorAll("#fnBtns button").forEach((b, i) => b.classList.toggle("on", i === P.fn));
+  }
+  function refresh() { render(); updateText(); }
+  function zoomToDelta() {
+    const d = findDelta();
+    if (d === null) { $("msg").textContent = "Hàm này không có giới hạn nên không có δ để thu phóng theo."; return false; }
+    P.zoomT = Math.min(100, Math.max(0, zoomTFor(Math.min(Math.max(3 * d, 0.03), 2.5))));
+    $("zoom").value = P.zoomT;
+    return true;
+  }
+
+  // ---------- SỰ KIỆN ----------
+  FNS.forEach((g, i) => {
+    const b = document.createElement("button");
+    b.innerHTML = g.name + "<br>" + g.html;
+    b.addEventListener("click", () => { P.fn = i; $("msg").textContent = ""; zoomToDelta(); refresh(); });
+    $("fnBtns").appendChild(b);
+  });
+  $("dist").addEventListener("input", e => { P.distT = +e.target.value; refresh(); });
+  $("eps").addEventListener("input", e => { P.epsIdx = +e.target.value; refresh(); });
+  $("zoom").addEventListener("input", e => { P.zoomT = +e.target.value; refresh(); });
+  ["chkBand", "chkGuide"].forEach(id => $(id).addEventListener("change", render));
+  $("btnZoomDelta").addEventListener("click", () => { if (zoomToDelta()) $("msg").textContent = "Đang thu phóng quanh x₀ theo δ hiện tại."; refresh(); });
+  $("btnWhole").addEventListener("click", () => {
+    P.zoomT = 12; $("zoom").value = 12; $("msg").textContent = ""; refresh();
+  });
+  let dragging = false;
+  const distFromEvent = e => {
+    const r = cv.getBoundingClientRect(), g = fn();
+    const x = g.x0 - view.hw + (e.clientX - r.left - view.padL) / Math.max(W - view.padL - 22, 1) * 2 * view.hw;
+    const h = Math.min(Math.max(Math.abs(x - g.x0), 0.001), 0.5);
+    P.distT = Math.round(100 * Math.log(h / 0.5) / Math.log(0.001 / 0.5));
+    $("dist").value = P.distT;
+  };
+  cv.addEventListener("pointerdown", e => {
+    if (!view) return;
+    dragging = true; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing";
+    distFromEvent(e); refresh();
+  });
+  cv.addEventListener("pointermove", e => { if (dragging) { distFromEvent(e); refresh(); } });
+  const stopDrag = () => { dragging = false; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  $("btnRec").addEventListener("click", () => {
+    const g = fn(), d = findDelta(), h = dist();
+    records.push({ fn: g.plain, eps: eps(), delta: d, h, fl: g.f(g.x0 - h), fr: g.f(g.x0 + h) });
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + g.name.split(" ·")[0] + "</td><td>" + trim(eps()) +
+      "</td><td>" + (d !== null ? fmt(d, d < 0.01 ? 4 : 3) : "không có") + "</td><td>" + fmt(h, h < 0.01 ? 4 : 3) +
+      "</td><td>" + fmt(g.f(g.x0 - h), 6) + "</td><td>" + fmt(g.f(g.x0 + h), 6) + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi số liệu lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan", "Ham", "epsilon", "delta dung duoc", "h", "f(x0-h)", "f(x0+h)"]]
+      .concat(records.map((r, i) => [i + 1, r.fn, r.eps, r.delta === null ? "khong co" : r.delta, r.h, r.fl, r.fr]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-gioi-han-ham-so.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    Object.assign(P, { fn: 0, distT: 26, epsIdx: 2, zoomT: 53 });
+    $("dist").value = 26; $("eps").value = 2; $("zoom").value = 53;
+    $("chkBand").checked = $("chkGuide").checked = true;
+    $("msg").textContent = "";
+    refresh();
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>

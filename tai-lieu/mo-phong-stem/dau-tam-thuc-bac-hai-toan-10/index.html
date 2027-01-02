@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dấu của tam thức bậc hai – Mô phỏng Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--ok:#059669;--gold:#b45309;--line:#dde3ee;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(80vh,700px);min-height:500px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.small{padding:6px 10px;font-size:.85rem}
+button.active{background:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout .wide{grid-column:1/-1}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+.concl{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px;margin-top:10px}
+.concl small{display:block;color:var(--muted);font-size:.8rem}
+.concl .set{font-size:1.12rem;font-weight:700;color:#065f46;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.problem p{margin:4px 0}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:min(94vh,640px);min-height:520px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Dấu của tam thức bậc hai</h1>
+  <span class="tag">Toán 10 · Bài 17. Dấu của tam thức bậc hai · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Đồ thị parabol tô màu xanh nơi f(x) dương, đỏ nơi f(x) âm, kèm bảng dấu đồng bộ ngay dưới đồ thị. Kéo các nghiệm trên trục hoành để thay đổi tam thức."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Định lí về dấu của tam thức bậc hai</h2>
+      <div class="problem">
+        <p>Cho <span class="var">f</span>(<span class="var">x</span>) = <span class="var">ax</span>² + <span class="var">bx</span> + <span class="var">c</span> (<span class="var">a</span> ≠ 0), Δ = <span class="var">b</span>² − 4<span class="var">ac</span>.</p>
+        <p>• Δ &lt; 0: <span class="var">f</span>(<span class="var">x</span>) cùng dấu với <span class="var">a</span> với mọi <span class="var">x</span>.</p>
+        <p>• Δ = 0: <span class="var">f</span>(<span class="var">x</span>) cùng dấu với <span class="var">a</span> với mọi <span class="var">x</span> khác nghiệm kép <span class="var">x</span>₀.</p>
+        <p>• Δ &gt; 0: <span class="var">f</span>(<span class="var">x</span>) trái dấu với <span class="var">a</span> trong khoảng hai nghiệm, cùng dấu với <span class="var">a</span> ngoài khoảng hai nghiệm.</p>
+        <p>Đặc biệt: <span class="var">f</span>(<span class="var">x</span>) &gt; 0 với mọi <span class="var">x</span> khi và chỉ khi <span class="var">a</span> &gt; 0 và Δ &lt; 0.</p>
+      </div>
+      <p class="note" id="dragHint" style="margin-top:8px">Kéo trực tiếp hai nghiệm <b>x₁, x₂</b> trên trục hoành: hệ số <span class="var">b</span>, <span class="var">c</span> tự cập nhật, <span class="var">a</span> giữ nguyên.</p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="btns" role="group" aria-label="Chế độ mô phỏng" style="margin:0 0 12px">
+        <button id="modeAbc" class="secondary active">Hệ số a, b, c</button>
+        <button id="modeM" class="secondary">Biện luận theo m</button>
+      </div>
+
+      <div id="grpAbc">
+        <div class="ctrl"><label for="pa">Hệ số <span class="var">a</span> (<span class="var">a</span> ≠ 0)</label><output id="pav"></output>
+          <input type="range" id="pa" min="-3" max="3" step="0.1" value="1"></div>
+        <div class="ctrl"><label for="pb">Hệ số <span class="var">b</span></label><output id="pbv"></output>
+          <input type="range" id="pb" min="-16" max="16" step="0.01" value="-5"></div>
+        <div class="ctrl"><label for="pc">Hệ số <span class="var">c</span></label><output id="pcv"></output>
+          <input type="range" id="pc" min="-20" max="20" step="0.01" value="6"></div>
+        <div class="btns" aria-label="Ví dụ mẫu">
+          <button class="secondary small" data-preset="0">x² − 5x + 6</button>
+          <button class="secondary small" data-preset="1">−x² + 4x − 4</button>
+          <button class="secondary small" data-preset="2">x² + 2x + 5</button>
+        </div>
+      </div>
+
+      <div id="grpM" class="hidden">
+        <p class="note" style="margin-bottom:8px">Xét <span class="var">f</span>(<span class="var">x</span>) = <span class="var">x</span>² − 2<span class="var">x</span> + <span class="var">m</span>. Kéo <span class="var">m</span> quét qua mốc <span class="var">m</span> = 1 và quan sát Δ, nghiệm, bảng dấu.</p>
+        <div class="ctrl"><label for="pm">Tham số <span class="var">m</span></label><output id="pmv"></output>
+          <input type="range" id="pm" min="-3" max="4" step="0.05" value="0"></div>
+        <div class="btns" aria-label="Mốc tham số m">
+          <button class="secondary small" data-m="0">m = 0</button>
+          <button class="secondary small" data-m="1">m = 1</button>
+          <button class="secondary small" data-m="2">m = 2</button>
+        </div>
+      </div>
+
+      <p style="font-weight:600;margin:14px 0 4px">Giải bất phương trình</p>
+      <div class="btns" role="group" aria-label="Chọn bất phương trình" style="margin-top:0">
+        <button class="secondary small ineq active" data-ineq="&gt;">f(x) &gt; 0</button>
+        <button class="secondary small ineq" data-ineq="≥">f(x) ≥ 0</button>
+        <button class="secondary small ineq" data-ineq="&lt;">f(x) &lt; 0</button>
+        <button class="secondary small ineq" data-ineq="≤">f(x) ≤ 0</button>
+      </div>
+
+      <div class="checks" style="margin-top:10px">
+        <label><input type="checkbox" id="chkFill" checked> Tô màu phần đồ thị theo dấu</label>
+        <label><input type="checkbox" id="chkAxis" checked> Hiện trục đối xứng</label>
+        <label><input type="checkbox" id="chkLab" checked> Hiện nhãn nghiệm, đỉnh</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả</h2>
+      <div class="readout">
+        <div class="wide"><small>Tam thức</small><b id="rExpr">–</b></div>
+        <div><small>Biệt thức Δ</small><b id="rDelta">–</b></div>
+        <div><small>Nghiệm của f(x) = 0</small><b id="rRoots">–</b></div>
+        <div><small>Đỉnh parabol</small><b id="rVertex">–</b></div>
+        <div><small>Dấu của a</small><b id="rSignA">–</b></div>
+      </div>
+      <p class="note" id="rRemark" style="margin-top:8px"></p>
+      <div class="concl">
+        <small id="rConclLabel">Tập nghiệm của bất phương trình f(x) &gt; 0</small>
+        <div class="set" id="rSet">–</div>
+      </div>
+      <div class="problem hidden" id="mBox" style="margin-top:10px">
+        <p><b>Điều kiện f(x) &gt; 0 với mọi x:</b> vì a = 1 &gt; 0 nên cần Δ = 4 − 4m &lt; 0, tức <b>m &gt; 1</b>. Tương tự f(x) ≥ 0 với mọi x khi và chỉ khi m ≥ 1.</p>
+        <p id="mStatus"></p>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh lập được bảng dấu của tam thức bậc hai từ dấu của a và Δ, liên hệ được bảng dấu với vị trí đồ thị so với trục hoành và giải được bất phương trình bậc hai một ẩn, kể cả bài toán biện luận theo tham số m.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Kéo các thanh trượt a, b, c hoặc bấm ba ví dụ mẫu, đối chiếu màu đồ thị với bảng dấu ngay dưới đồ thị. 2) Kéo hai nghiệm x₁, x₂ trên trục hoành lại gần nhau rồi ra xa, quan sát b, c thay đổi theo hệ thức Viète. 3) Chọn lần lượt bốn bất phương trình f(x) &gt; 0, f(x) ≥ 0, f(x) &lt; 0, f(x) ≤ 0 và so sánh tập nghiệm, chú ý dấu ngoặc tại nghiệm. 4) Chuyển sang chế độ “Biện luận theo m”, kéo m từ −3 đến 4, dừng tại m = 1. 5) Ghi số liệu vài trường hợp rồi xuất CSV để tổng kết ba trường hợp của Δ.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Hệ số a luôn khác 0; thanh trượt a tránh vùng |a| &lt; 0,5 để parabol không quá phẳng, b và c giới hạn trong các khoảng ghi trên thanh trượt. Nghiệm kéo được theo bước 0,1 và giữ khoảng cách tối thiểu 0,4 giữa hai nghiệm. Số hiển thị làm tròn tối đa 3 chữ số thập phân nên nghiệm vô tỉ là giá trị gần đúng; tập nghiệm vẫn suy ra từ dấu của a và Δ theo đúng định lí. Khung nhìn tự mở rộng để chứa nghiệm và đỉnh.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Với a &gt; 0 và Δ &gt; 0, f(x) âm trên khoảng nào?</summary>
+      <p>Gợi ý: bấm ví dụ x² − 5x + 6. Phần đồ thị màu đỏ nằm giữa hay ngoài hai nghiệm 2 và 3? Kiểm tra lại khi đổi a thành số âm mà giữ nguyên hai nghiệm bằng cách kéo nghiệm.</p></details>
+    <details><summary>2. Kéo m tăng dần qua mốc 1, đồ thị và bảng dấu thay đổi thế nào?</summary>
+      <p>Gợi ý: đỉnh parabol là điểm (1; m − 1). Khi m &lt; 1 đỉnh nằm dưới trục hoành nên có hai nghiệm; m = 1 đỉnh chạm trục hoành, nghiệm kép x = 1; m &gt; 1 đỉnh nằm trên trục hoành, vô nghiệm và f(x) &gt; 0 với mọi x.</p></details>
+    <details><summary>3. Tập nghiệm của f(x) &gt; 0 và f(x) ≥ 0 khác nhau ở điểm nào?</summary>
+      <p>Gợi ý: chọn hai nút bất phương trình liên tiếp ở ví dụ x² − 5x + 6. Tại x = 2 và x = 3 thì f(x) = 0: hai điểm này có thuộc tập nghiệm không? Nhìn dấu ngoặc tròn và ngoặc vuông trong kết luận.</p></details>
+    <details><summary>4. Kéo hai nghiệm x₁, x₂ thì b và c thay đổi theo quy luật nào?</summary>
+      <p>Gợi ý: ghi số liệu vài vị trí nghiệm rồi kiểm tra hệ thức Viète: x₁ + x₂ = −b/a và x₁·x₂ = c/a, trong đó a giữ nguyên khi kéo nghiệm.</p></details>
+    <details><summary>5. Muốn f(x) &lt; 0 với mọi x thì cần điều kiện gì về a và Δ?</summary>
+      <p>Gợi ý: thử ví dụ x² + 2x + 5 (Δ &lt; 0, a &gt; 0) rồi đổi dấu a. Điều kiện cần là a &lt; 0 và Δ &lt; 0; nếu Δ = 0 thì vẫn có một điểm f(x) = 0.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>f(x)</th><th>Δ</th><th>Nghiệm</th><th>Bất phương trình</th><th>Tập nghiệm</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trường hợp hiện tại (nên ghi đủ ba trường hợp Δ &gt; 0, Δ = 0, Δ &lt; 0), “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+
+  // MODEL-BEGIN (hàm thuần, kiểm chứng bằng máy)
+  const EPS = 1e-9;
+  function fmtNum(x, maxDec) {
+    if (!Number.isFinite(x)) return "–";
+    const d = maxDec === undefined ? 3 : maxDec;
+    let s = x.toFixed(d);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    if (s === "-0") s = "0";
+    return s.replace("-", "−").replace(".", ",");
+  }
+  function analyze(a, b, c) {
+    const D = b * b - 4 * a * c;
+    const xv = -b / (2 * a), yv = a * xv * xv + b * xv + c;
+    let kind, roots = [];
+    if (D > EPS) {
+      const sq = Math.sqrt(D);
+      roots = [(-b - sq) / (2 * a), (-b + sq) / (2 * a)].sort((p, q) => p - q);
+      kind = "two";
+    } else if (D < -EPS) {
+      kind = "none";
+    } else {
+      roots = [xv]; kind = "double";
+    }
+    const sa = a > 0 ? 1 : -1;
+    let segments;
+    if (kind === "two") segments = [
+      { from: -Infinity, to: roots[0], sign: sa },
+      { from: roots[0], to: roots[1], sign: -sa },
+      { from: roots[1], to: Infinity, sign: sa }];
+    else if (kind === "double") segments = [
+      { from: -Infinity, to: roots[0], sign: sa },
+      { from: roots[0], to: Infinity, sign: sa }];
+    else segments = [{ from: -Infinity, to: Infinity, sign: sa }];
+    return { a, b, c, D, xv, yv, kind, roots, segments, f: x => a * x * x + b * x + c };
+  }
+  function solutionSet(an, ineq) {
+    const pos = ineq === ">" || ineq === "≥";
+    const closed = ineq === "≥" || ineq === "≤";
+    const want = pos ? 1 : -1;              // dấu của f được chọn
+    const sa = an.a > 0 ? 1 : -1;
+    const n = v => fmtNum(v);
+    if (an.kind === "two") {
+      const [x1, x2] = an.roots;
+      const inside = want !== sa;           // trái dấu a: trong khoảng hai nghiệm
+      if (inside) return (closed ? "[" : "(") + n(x1) + "; " + n(x2) + (closed ? "]" : ")");
+      return "(−∞; " + n(x1) + (closed ? "]" : ")") + " ∪ " + (closed ? "[" : "(") + n(x2) + "; +∞)";
+    }
+    if (an.kind === "double") {
+      const x0 = an.roots[0];
+      if (want === sa) return closed ? "ℝ" : "ℝ \\ {" + n(x0) + "}";
+      return closed ? "{" + n(x0) + "}" : "∅";
+    }
+    return want === sa ? "ℝ" : "∅";
+  }
+  function expression(a, b, c) {
+    const term = (v, suf) => (Math.abs(Math.abs(v) - 1) < EPS && suf ? suf : fmtNum(Math.abs(v)) + suf);
+    let s = (a < 0 ? "−" : "") + term(a, "x²");
+    if (Math.abs(b) > EPS) s += (b < 0 ? " − " : " + ") + term(b, "x");
+    if (Math.abs(c) > EPS) s += (c < 0 ? " − " : " + ") + fmtNum(Math.abs(c));
+    return "f(x) = " + s;
+  }
+  // MODEL-END
+
+  // ---------- TRẠNG THÁI ----------
+  const P = { mode: "abc", a: 1, b: -5, c: 6, m: 0, ineq: ">" };
+  const records = [];
+  const coeffs = () => P.mode === "m" ? { a: 1, b: -2, c: P.m } : { a: P.a, b: P.b, c: P.c };
+  const current = () => { const k = coeffs(); return analyze(k.a, k.b, k.c); };
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+  const GREEN = "#059669", RED = "#dc2626";
+  function niceStep(span, target) {
+    const raw = span / target, p = Math.pow(10, Math.floor(Math.log10(raw)));
+    for (const k of [1, 2, 2.5, 5, 10]) if (raw <= k * p) return k * p;
+    return 10 * p;
+  }
+  function computeView(an) {
+    const padL = 50, padR = 18, plotTop = 58, tableH = 108;
+    const plotBot = H - tableH - 24;
+    let lo = Math.min(-5, an.xv - 3.5), hi = Math.max(5, an.xv + 3.5);
+    for (const r of an.roots) { lo = Math.min(lo, r - 1); hi = Math.max(hi, r + 1); }
+    if (hi - lo < 10) { const mid = (lo + hi) / 2; lo = mid - 5; hi = mid + 5; }
+    const yLo = Math.min(-4, an.yv - 2), yHi = Math.max(4, an.yv + 2);
+    view = { padL, padR, plotTop, plotBot, tableH, xMin: lo, xMax: hi, yMin: yLo, yMax: yHi,
+      X: x => padL + (x - lo) / (hi - lo) * (W - padL - padR),
+      Y: y => plotBot - (y - yLo) / (yHi - yLo) * (plotBot - plotTop),
+      invX: px => lo + (px - padL) / (W - padL - padR) * (hi - lo) };
+  }
+  function text(s, x, y, color, align, font, baseline) {
+    ctx.fillStyle = color; ctx.font = font || "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = baseline || "middle";
+    ctx.fillText(s, x, y);
+  }
+  function halo(s, x, y, color, align, font) {
+    ctx.font = font; ctx.textAlign = align || "center"; ctx.textBaseline = "middle";
+    ctx.lineWidth = 4; ctx.strokeStyle = "rgba(251,252,255,.92)"; ctx.strokeText(s, x, y);
+    ctx.fillStyle = color; ctx.fillText(s, x, y);
+  }
+  function render() {
+    if (!W || !H) return;
+    const an = current();
+    computeView(an);
+    const v = view, plotR = W - v.padR;
+    ctx.clearRect(0, 0, W, H);
+
+    // tiêu đề + chú giải màu
+    text(expression(an.a, an.b, an.c), v.padL, 18, "#1d2433", "left", "700 16px 'Segoe UI', Roboto, Arial, sans-serif");
+    ctx.fillStyle = GREEN; ctx.fillRect(v.padL, 33, 18, 5);
+    text("f(x) > 0", v.padL + 23, 36, GREEN, "left", "600 12.5px 'Segoe UI', Roboto, Arial, sans-serif");
+    ctx.fillStyle = RED; ctx.fillRect(v.padL + 92, 33, 18, 5);
+    text("f(x) < 0", v.padL + 115, 36, RED, "left", "600 12.5px 'Segoe UI', Roboto, Arial, sans-serif");
+    if (an.kind === "two" && W > 560)
+      text(P.mode === "m" ? "Kéo nghiệm trên trục hoành để đổi m" : "Kéo nghiệm x₁, x₂ trên trục hoành",
+        plotR, 36, "#5b6478", "right", "12.5px 'Segoe UI', Roboto, Arial, sans-serif");
+
+    // lưới + nhãn trục
+    ctx.save();
+    ctx.beginPath(); ctx.rect(v.padL, v.plotTop, plotR - v.padL, v.plotBot - v.plotTop); ctx.clip();
+    const xStep = niceStep(v.xMax - v.xMin, 10), yStep = niceStep(v.yMax - v.yMin, 8);
+    ctx.font = "11.5px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let gx = Math.ceil(v.xMin / xStep) * xStep; gx <= v.xMax + EPS; gx += xStep) {
+      ctx.strokeStyle = Math.abs(gx) < EPS ? "#94a3b8" : "#e8edf6"; ctx.lineWidth = Math.abs(gx) < EPS ? 1.6 : 1;
+      ctx.beginPath(); ctx.moveTo(v.X(gx), v.plotTop); ctx.lineTo(v.X(gx), v.plotBot); ctx.stroke();
+    }
+    for (let gy = Math.ceil(v.yMin / yStep) * yStep; gy <= v.yMax + EPS; gy += yStep) {
+      ctx.strokeStyle = Math.abs(gy) < EPS ? "#94a3b8" : "#e8edf6"; ctx.lineWidth = Math.abs(gy) < EPS ? 1.6 : 1;
+      ctx.beginPath(); ctx.moveTo(v.padL, v.Y(gy)); ctx.lineTo(plotR, v.Y(gy)); ctx.stroke();
+    }
+    // tô màu giữa đồ thị và trục hoành theo dấu
+    if ($("chkFill").checked) {
+      for (const seg of an.segments) {
+        const s0 = Math.max(seg.from, v.xMin), s1 = Math.min(seg.to, v.xMax);
+        if (s1 <= s0) continue;
+        ctx.beginPath();
+        const N = 140;
+        for (let i = 0; i <= N; i++) {
+          const x = s0 + (s1 - s0) * i / N;
+          const y = Math.max(v.yMin, Math.min(v.yMax, an.f(x)));
+          i ? ctx.lineTo(v.X(x), v.Y(y)) : ctx.moveTo(v.X(x), v.Y(y));
+        }
+        ctx.lineTo(v.X(s1), v.Y(0)); ctx.lineTo(v.X(s0), v.Y(0)); ctx.closePath();
+        ctx.fillStyle = seg.sign > 0 ? "rgba(5,150,105,.15)" : "rgba(220,38,38,.15)";
+        ctx.fill();
+      }
+    }
+    // trục đối xứng
+    if ($("chkAxis").checked && an.xv > v.xMin && an.xv < v.xMax) {
+      ctx.strokeStyle = "rgba(124,58,237,.55)"; ctx.lineWidth = 1.4; ctx.setLineDash([6, 5]);
+      ctx.beginPath(); ctx.moveTo(v.X(an.xv), v.plotTop); ctx.lineTo(v.X(an.xv), v.plotBot); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    // parabol tô màu theo dấu từng đoạn
+    ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.lineCap = "round";
+    const N = 420;
+    let prevX = v.xMin, prevY = an.f(prevX);
+    for (let i = 1; i <= N; i++) {
+      const x = v.xMin + (v.xMax - v.xMin) * i / N, y = an.f(x);
+      ctx.strokeStyle = an.f((prevX + x) / 2) >= 0 ? GREEN : RED;
+      ctx.beginPath(); ctx.moveTo(v.X(prevX), v.Y(prevY)); ctx.lineTo(v.X(x), v.Y(y)); ctx.stroke();
+      prevX = x; prevY = y;
+    }
+    ctx.restore();
+
+    // nhãn số trên trục
+    for (let gx = Math.ceil(v.xMin / xStep) * xStep; gx <= v.xMax + EPS; gx += xStep)
+      if (Math.abs(gx) > EPS) text(fmtNum(gx, 2), v.X(gx), v.Y(0) + 13, "#5b6478", "center");
+    for (let gy = Math.ceil(v.yMin / yStep) * yStep; gy <= v.yMax + EPS; gy += yStep)
+      if (Math.abs(gy) > EPS) text(fmtNum(gy, 2), v.padL - 7, v.Y(gy), "#5b6478", "right");
+    text("0", v.X(0) - 10, v.Y(0) + 13, "#5b6478", "center");
+    text("x", plotR - 2, v.Y(0) - 13, "#334155", "right", "italic 700 15px 'Times New Roman', serif");
+    text("y", v.X(0) + 10, v.plotTop + 8, "#334155", "left", "italic 700 15px 'Times New Roman', serif");
+
+    // đỉnh + nghiệm
+    if ($("chkLab").checked) {
+      ctx.fillStyle = "#7c3aed"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(v.X(an.xv), v.Y(an.yv), 5.5, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      const lx = Math.max(v.padL + 52, Math.min(plotR - 52, v.X(an.xv)));
+      halo("Đỉnh (" + fmtNum(an.xv) + "; " + fmtNum(an.yv) + ")", lx,
+        v.Y(an.yv) + (an.a > 0 ? 20 : -20), "#6d28d9", "center", "600 12.5px 'Segoe UI', Roboto, Arial, sans-serif");
+    }
+    an.roots.forEach((r, i) => {
+      const px = v.X(r), py = v.Y(0);
+      // đường gióng xuống bảng dấu
+      ctx.strokeStyle = "rgba(100,116,139,.45)"; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(px, py + 10); ctx.lineTo(px, H - v.tableH + 8); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = an.kind === "double" ? "#f59e0b" : "#fff";
+      ctx.strokeStyle = "#1d2433"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(px, py, an.kind === "two" ? 8.5 : 7.5, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      if ($("chkLab").checked) {
+        const name = an.kind === "double" ? "x₀ = " : (i === 0 ? "x₁ = " : "x₂ = ");
+        const font = "700 13px 'Segoe UI', Roboto, Arial, sans-serif";
+        const close = an.kind === "two" && v.X(an.roots[1]) - v.X(an.roots[0]) < 110;
+        if (close && i === 0) halo(name + fmtNum(r), px - 8, py - 19, "#1d2433", "right", font);
+        else if (close && i === 1) halo(name + fmtNum(r), px + 8, py - 19, "#1d2433", "left", font);
+        else {
+          const lx = Math.max(v.padL + 34, Math.min(plotR - 34, px));
+          halo(name + fmtNum(r), lx, py - 19, "#1d2433", "center", font);
+        }
+      }
+    });
+
+    drawSignTable(an);
+  }
+  function drawSignTable(an) {
+    const v = view, plotR = W - v.padR;
+    const tTop = H - v.tableH + 8, tBot = H - 12, mid = (tTop + tBot) / 2;
+    const tLeft = 8;
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.4;
+    ctx.strokeRect(tLeft, tTop, plotR - tLeft, tBot - tTop);
+    ctx.beginPath(); ctx.moveTo(tLeft, mid); ctx.lineTo(plotR, mid);
+    ctx.moveTo(v.padL, tTop); ctx.lineTo(v.padL, tBot); ctx.stroke();
+    text("x", (tLeft + v.padL) / 2, (tTop + mid) / 2, "#1d2433", "center", "italic 700 15px 'Times New Roman', serif");
+    text("f(x)", (tLeft + v.padL) / 2, (mid + tBot) / 2, "#1d2433", "center", "italic 700 14px 'Times New Roman', serif");
+    text("−∞", v.padL + 7, (tTop + mid) / 2, "#334155", "left", "600 13px 'Segoe UI', Roboto, Arial, sans-serif");
+    text("+∞", plotR - 7, (tTop + mid) / 2, "#334155", "right", "600 13px 'Segoe UI', Roboto, Arial, sans-serif");
+    // dấu trong từng khoảng (căn giữa phần nhìn thấy)
+    for (const seg of an.segments) {
+      const s0 = Math.max(seg.from, v.xMin), s1 = Math.min(seg.to, v.xMax);
+      if (s1 <= s0) continue;
+      const cx = (v.X(s0) + v.X(s1)) / 2;
+      if (v.X(s1) - v.X(s0) < 16) continue;
+      text(seg.sign > 0 ? "+" : "−", cx, (mid + tBot) / 2, seg.sign > 0 ? GREEN : RED, "center",
+        "700 19px 'Segoe UI', Roboto, Arial, sans-serif");
+    }
+    // nghiệm: vạch ngăn, số 0, giá trị nghiệm ở hàng x
+    for (const r of an.roots) {
+      const px = Math.max(v.padL + 4, Math.min(plotR - 4, v.X(r)));
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(px, tTop); ctx.lineTo(px, tBot); ctx.stroke();
+      if (an.kind === "double") { ctx.beginPath(); ctx.moveTo(px + 3.5, tTop); ctx.lineTo(px + 3.5, tBot); ctx.stroke(); }
+      const lx = Math.max(v.padL + 30, Math.min(plotR - 30, px));
+      halo(fmtNum(r), lx, (tTop + mid) / 2, "#1d2433", "center", "700 13px 'Segoe UI', Roboto, Arial, sans-serif");
+      halo("0", px, (mid + tBot) / 2, "#1d2433", "center", "700 15px 'Segoe UI', Roboto, Arial, sans-serif");
+    }
+    text("Bảng dấu", plotR, tTop - 11, "#5b6478", "right", "600 12px 'Segoe UI', Roboto, Arial, sans-serif");
+  }
+
+  // ---------- CHỮ / KẾT QUẢ ----------
+  function rootsText(an) {
+    if (an.kind === "two") return "x₁ = " + fmtNum(an.roots[0]) + "; x₂ = " + fmtNum(an.roots[1]);
+    if (an.kind === "double") return "nghiệm kép x₀ = " + fmtNum(an.roots[0]);
+    return "vô nghiệm";
+  }
+  function updateText() {
+    const an = current();
+    $("pav").textContent = fmtNum(P.a, 1);
+    $("pbv").textContent = fmtNum(P.b, 2);
+    $("pcv").textContent = fmtNum(P.c, 2);
+    $("pmv").textContent = fmtNum(P.m, 2);
+    $("rExpr").textContent = expression(an.a, an.b, an.c) +
+      (P.mode === "m" ? "  (m = " + fmtNum(P.m, 2) + ")" : "");
+    $("rDelta").textContent = "Δ = " + fmtNum(an.D) + (an.D > EPS ? " > 0" : an.D < -EPS ? " < 0" : " = 0");
+    $("rRoots").textContent = rootsText(an);
+    $("rVertex").textContent = "(" + fmtNum(an.xv) + "; " + fmtNum(an.yv) + ")";
+    $("rSignA").textContent = "a = " + fmtNum(an.a, 1) + (an.a > 0 ? " > 0" : " < 0");
+    const saTxt = an.a > 0 ? "dương" : "âm";
+    $("rRemark").textContent =
+      an.kind === "two" ? "Δ > 0: f(x) trái dấu với a (" + saTxt + ") trong khoảng (" +
+          fmtNum(an.roots[0]) + "; " + fmtNum(an.roots[1]) + "), cùng dấu với a ngoài khoảng hai nghiệm." :
+      an.kind === "double" ? "Δ = 0: f(x) cùng dấu với a (" + saTxt + ") với mọi x ≠ " +
+          fmtNum(an.roots[0]) + ", và f(" + fmtNum(an.roots[0]) + ") = 0." :
+        "Δ < 0: f(x) cùng dấu với a (" + saTxt + ") với mọi x ∈ ℝ.";
+    $("rConclLabel").textContent = "Tập nghiệm của bất phương trình f(x) " + P.ineq + " 0";
+    $("rSet").textContent = solutionSet(an, P.ineq);
+    if (P.mode === "m") {
+      $("mStatus").textContent =
+        P.m > 1 + EPS ? "Hiện tại m = " + fmtNum(P.m, 2) + " > 1 nên Δ < 0, f(x) > 0 với mọi x." :
+        Math.abs(P.m - 1) <= EPS ? "Hiện tại m = 1 nên Δ = 0, nghiệm kép x = 1, f(x) ≥ 0 với mọi x và f(1) = 0." :
+        "Hiện tại m = " + fmtNum(P.m, 2) + " < 1 nên Δ > 0, f(x) âm trong khoảng (" +
+          fmtNum(an.roots[0]) + "; " + fmtNum(an.roots[1]) + ").";
+    }
+  }
+  function refresh() { render(); updateText(); }
+  function syncSliders() {
+    $("pa").value = P.a; $("pb").value = P.b; $("pc").value = P.c; $("pm").value = P.m;
+  }
+  function setMode(mode) {
+    P.mode = mode;
+    $("modeAbc").classList.toggle("active", mode === "abc");
+    $("modeM").classList.toggle("active", mode === "m");
+    $("grpAbc").classList.toggle("hidden", mode !== "abc");
+    $("grpM").classList.toggle("hidden", mode !== "m");
+    $("mBox").classList.toggle("hidden", mode !== "m");
+    $("dragHint").innerHTML = mode === "m"
+      ? "Kéo nghiệm trên trục hoành: nghiệm còn lại đối xứng qua x = 1 và <b>m</b> tự cập nhật."
+      : "Kéo trực tiếp hai nghiệm <b>x₁, x₂</b> trên trục hoành: hệ số b, c tự cập nhật, a giữ nguyên.";
+    refresh();
+  }
+
+  // ---------- SỰ KIỆN ----------
+  $("modeAbc").addEventListener("click", () => setMode("abc"));
+  $("modeM").addEventListener("click", () => setMode("m"));
+  $("pa").addEventListener("input", e => {
+    let v = +e.target.value;
+    if (Math.abs(v) < 0.5) v = v < 0 ? -0.5 : 0.5;   // a ≠ 0, tránh parabol quá phẳng
+    P.a = v; e.target.value = v; refresh();
+  });
+  $("pb").addEventListener("input", e => { P.b = +e.target.value; refresh(); });
+  $("pc").addEventListener("input", e => { P.c = +e.target.value; refresh(); });
+  $("pm").addEventListener("input", e => { P.m = +e.target.value; refresh(); });
+  document.querySelectorAll("[data-preset]").forEach(btn => btn.addEventListener("click", () => {
+    const presets = [[1, -5, 6], [-1, 4, -4], [1, 2, 5]];
+    const p = presets[+btn.dataset.preset];
+    P.a = p[0]; P.b = p[1]; P.c = p[2]; syncSliders(); refresh();
+  }));
+  document.querySelectorAll("[data-m]").forEach(btn => btn.addEventListener("click", () => {
+    P.m = +btn.dataset.m; syncSliders(); refresh();
+  }));
+  document.querySelectorAll(".ineq").forEach(btn => btn.addEventListener("click", () => {
+    P.ineq = btn.dataset.ineq;
+    document.querySelectorAll(".ineq").forEach(b => b.classList.toggle("active", b === btn));
+    refresh();
+  }));
+  ["chkFill", "chkAxis", "chkLab"].forEach(id => $(id).addEventListener("change", render));
+
+  // kéo nghiệm trên trục hoành
+  let dragIdx = -1;
+  const posOf = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  cv.addEventListener("pointerdown", e => {
+    if (!view) return;
+    const an = current();
+    if (an.kind !== "two") return;
+    const p = posOf(e);
+    an.roots.forEach((r, i) => {
+      if (Math.hypot(p.x - view.X(r), p.y - view.Y(0)) < 30) dragIdx = i;
+    });
+    if (dragIdx >= 0) { cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (dragIdx < 0 || !view) return;
+    const an = current();
+    let r = Math.round(view.invX(posOf(e).x) * 10) / 10;
+    if (P.mode === "m") {
+      r = Math.max(-1, Math.min(3, r));
+      if (Math.abs(r - 1) < 0.25) r = r < 1 ? 0.7 : 1.3;
+      P.m = Math.round(r * (2 - r) * 100) / 100;
+    } else {
+      const other = an.roots[1 - dragIdx];
+      r = Math.max(-6, Math.min(6, r));
+      r = dragIdx === 0 ? Math.min(r, other - 0.4) : Math.max(r, other + 0.4);
+      const roots = dragIdx === 0 ? [r, other] : [other, r];
+      const b = -P.a * (roots[0] + roots[1]), c = P.a * roots[0] * roots[1];
+      if (Math.abs(b) > 16 || Math.abs(c) > 20) return;   // ngoài miền thanh trượt
+      P.b = Math.round(b * 1000) / 1000; P.c = Math.round(c * 1000) / 1000;
+    }
+    syncSliders(); refresh();
+  });
+  const stopDrag = () => { dragIdx = -1; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  $("btnRec").addEventListener("click", () => {
+    const an = current();
+    const rec = { expr: expression(an.a, an.b, an.c), D: an.D, roots: rootsText(an),
+      ineq: "f(x) " + P.ineq + " 0", set: solutionSet(an, P.ineq) };
+    records.push(rec);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + rec.expr + "</td><td>" + fmtNum(rec.D) +
+      "</td><td>" + rec.roots + "</td><td>" + rec.ineq + "</td><td>" + rec.set + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi trường hợp lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const q = s => '"' + String(s).replace(/"/g, '""') + '"';
+    const rows = [["Lan", "f(x)", "Delta", "Nghiem", "Bat phuong trinh", "Tap nghiem"]]
+      .concat(records.map((r, i) => [i + 1, r.expr, fmtNum(r.D), r.roots, r.ineq, r.set]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.map(q).join(";")).join("\n")],
+      { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-dau-tam-thuc-bac-hai.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    Object.assign(P, { a: 1, b: -5, c: 6, m: 0, ineq: ">" });
+    document.querySelectorAll(".ineq").forEach(b => b.classList.toggle("active", b.dataset.ineq === ">"));
+    $("chkFill").checked = $("chkAxis").checked = $("chkLab").checked = true;
+    $("msg").textContent = "";
+    syncSliders(); setMode("abc");
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  syncSliders(); resize(); updateText();
+})();
+</script>
+</body>
+</html>

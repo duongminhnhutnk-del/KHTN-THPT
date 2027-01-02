@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hộp không nắp có thể tích lớn nhất – Mô phỏng Toán 12</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.on{background:var(--accent);color:#fff}button.off{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+tr.best td{background:#fef3c7;font-weight:700}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 .15em}
+.frac .num{border-bottom:1px solid currentColor;padding:0 .3em}.frac .den{padding:0 .3em}
+.bbt{width:100%;border-collapse:collapse;font-size:.95rem}
+.bbt th,.bbt td{border:1px solid #94a3b8;padding:6px 4px;text-align:center}
+.bbt th{background:#eef2ff}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Hộp không nắp có thể tích lớn nhất</h1><span class="tag">Toán 12 · Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn · Mô phỏng STEM</span></header>
+<main class="app">
+  <section class="card stage" id="stage"><canvas id="cv" aria-label="Khai triển tấm bìa vuông cắt bỏ bốn góc, hộp không nắp sau khi gấp và đồ thị thể tích theo cạnh cắt"></canvas></section>
+  <aside class="side">
+    <div class="card"><h2>Bài toán</h2><div class="problem">Từ một tấm bìa hình vuông cạnh <span class="var">a</span>, cắt bỏ ở bốn góc bốn hình vuông cạnh <span class="var">x</span> rồi gấp các mép lên thành một hộp không nắp. Thể tích hộp là <span class="var">V</span> (<span class="var">x</span>) = <span class="var">x</span>(<span class="var">a</span> − 2<span class="var">x</span>)². Hãy tìm <span class="var">x</span> để thể tích lớn nhất bằng cách quan sát đồ thị và dùng đạo hàm.</div></div>
+    <div class="card"><h2>Điều khiển</h2><div class="ctrl"><label for="a">Cạnh tấm bìa vuông, <span class="var">a</span> (cm)</label><output id="av"></output><input type="range" id="a" min="12" max="36" step="2" value="24"></div><div class="ctrl"><label for="x">Cạnh hình vuông cắt bỏ, <span class="var">x</span> (cm)</label><output id="xv"></output><input type="range" id="x" min="0.5" max="12" step="0.5" value="3"></div>
+      <div class="checks"><label><input type="checkbox" id="chkOpt" checked> Hiện điểm tối ưu trên đồ thị</label><label><input type="checkbox" id="chkNet" checked> Hiện khai triển tấm bìa</label><label><input type="checkbox" id="chkGraph" checked> Hiện đồ thị thể tích V (x)</label></div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+    <div class="card"><h2>Kết quả</h2><div class="readout"><div class="hot"><small>Thể tích hộp V (cm³)</small><b id="rV">–</b></div><div class="hot"><small>Thể tích lớn nhất V<sub>max</sub> (cm³)</small><b id="rVmax">–</b></div><div><small>Cạnh đáy hộp a − 2x (cm)</small><b id="rBase">–</b></div><div><small>Chiều cao hộp x (cm)</small><b id="rH">–</b></div><div><small>x tối ưu = a : 6 (cm)</small><b id="rXopt">–</b></div><div><small>Đạt bao nhiêu % V<sub>max</sub></small><b id="rPct">–</b></div></div>
+      <p class="note" id="rNote" style="margin-top:8px"></p></div>
+    <div class="card"><h2>Lập hàm và tìm tối ưu</h2><p class="note">V (x) = x (a − 2x)² với 0 &lt; x &lt; <span class="frac"><span class="num">a</span><span class="den">2</span></span>. V ′(x) = (a − 2x)(a − 6x) nên V ′(x) = 0 tại x = <span class="frac"><span class="num">a</span><span class="den">6</span></span> (nghiệm x = <span class="frac"><span class="num">a</span><span class="den">2</span></span> bị loại vì hộp suy biến). Cùng một cách lập hàm – đạo hàm – xét dấu áp dụng cho bài toán hàng rào, chi phí, vận tốc tối ưu.</p></div>
+  </aside>
+</main>
+<section class="below">
+  
+  <div class="card"><h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary><p>Sau mô phỏng, học sinh lập được hàm thể tích theo biến x, tìm giá trị lớn nhất bằng đạo hàm và bảng biến thiên, và chuyển được quy trình này sang các bài toán tối ưu thực tiễn khác như hàng rào, chi phí, vận tốc.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary><p>1) Giữ a = 24 cm, kéo x từ nhỏ tới lớn, ghi thể tích và tìm vị trí đỉnh đồ thị. 2) So sánh x tối ưu với a. 3) Đổi a = 12 cm rồi 36 cm, kiểm tra tỉ lệ x tối ưu : a. 4) Ghi số liệu vài bộ (a; x) rồi xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary><p>Bìa mỏng, nếp gấp sắc, bỏ qua độ dày và phần bìa chồng ở góc. x phải thỏa 0 < x < a : 2. Đồ thị V (x) vẽ trên đúng miền xác định thực tế của bài toán.</p></details>
+  </div>
+  <div class="card"><h2>Câu hỏi dự đoán · khám phá</h2><details><summary>1. Với tấm bìa a = 24 cm, cắt x bằng bao nhiêu thì hộp lớn nhất? Thể tích khi đó?</summary><p>Gợi ý: x = a : 6 = 4 cm, đáy 16 cm, V = 4 · 16² = 1 024 cm³. Kéo x tới 4 để kiểm tra.</p></details><details><summary>2. Cắt x = 6 cm (một phần tư cạnh bìa) có tốt hơn không? Vì sao nhiều người đoán đáp án này?</summary><p>Gợi ý: Đáy còn 12 cm, V = 6 · 12² = 864 cm³, nhỏ hơn 1 024 cm³. Hộp cao hơn nhưng đáy thu hẹp nhanh hơn mức tăng chiều cao.</p></details><details><summary>3. Chứng minh x = a : 6 là điểm tối ưu bằng đạo hàm.</summary><p>Gợi ý: V ′(x) = (a − 2x)² + x · 2(a − 2x)(−2) = (a − 2x)(a − 6x). V ′ đổi dấu + sang − tại x = a : 6 nên V đạt lớn nhất tại đó.</p></details><details><summary>4. Một người có 100 m hàng rào quây vườn chữ nhật dựa vào một bức tường dài (chỉ cần rào 3 phía). Diện tích lớn nhất khi các cạnh thế nào?</summary><p>Gợi ý: Gọi chiều sâu là x, chiều dài song song tường là 100 − 2x, diện tích S = x(100 − 2x), S ′ = 100 − 4x = 0 cho x = 25 m, chiều dài 50 m, diện tích 1 250 m². Cùng quy trình lập hàm – đạo hàm như bài hộp.</p></details></div>
+  <div class="card" style="grid-column:1/-1"><h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto"><table><thead><tr><th>Lần</th><th>a (cm)</th><th>x (cm)</th><th>Cạnh đáy (cm)</th><th>V (cm³)</th><th>x tối ưu (cm)</th><th>V<sub>max</sub> (cm³)</th><th>% V<sub>max</sub></th></tr></thead><tbody id="tbRec"></tbody></table></div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace(".",","):"–";
+const DEG=Math.PI/180;
+const cv=$("cv"),ctx=cv.getContext("2d");let W=0,H=0;
+function resize(){const dpr=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);render();}
+function line(x1,y1,x2,y2,c,w,dash){ctx.strokeStyle=c;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function poly(pts,fill,stroke,w,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+  ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);}}
+function dot(x,y,c,r){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r||5,0,2*Math.PI);ctx.fill();
+  ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke();}
+function txt(s,x,y,c,size,align,italic){ctx.fillStyle=c||"#1d2433";ctx.font=(italic?"italic ":"600 ")+(size||14)+"px 'Segoe UI',Arial,sans-serif";
+  ctx.textAlign=align||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y);}
+function arrow(x1,y1,x2,y2,c,w){line(x1,y1,x2,y2,c,w||2.5);const a=Math.atan2(y2-y1,x2-x1);
+  ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-10*Math.cos(a-.42),y2-10*Math.sin(a-.42));
+  ctx.lineTo(x2-10*Math.cos(a+.42),y2-10*Math.sin(a+.42));ctx.closePath();ctx.fill();}
+let recN=0;const recRows=[];
+
+
+const SLIDERS=["a","x"],CHKS=["chkOpt","chkNet","chkGraph"];
+const DEF={a:24,x:3};
+const CSVHEAD=["Lan","a (cm)","x (cm)","Canh day (cm)","V (cm3)","x toi uu (cm)","Vmax (cm3)","% Vmax"];
+const CSVNAME="hop-khong-nap-toi-uu.csv";
+let M={};
+function model(){
+  const a=+$("a").value;
+  let x=+$("x").value,clamped=false;
+  if(x>=a/2){x=a/2-0.5;clamped=true;}
+  const base=a-2*x,vol=x*base*base,xopt=a/6,vmax=2*a*a*a/27;
+  M={a,x,base,vol,xopt,vmax,pct:vol/vmax*100,clamped};
+  $("av").textContent=fmt(a,0)+" cm";$("xv").textContent=fmt(x,1)+" cm";
+  $("rV").textContent=fmt(vol,1);$("rVmax").textContent=fmt(vmax,1);
+  $("rBase").textContent=fmt(base,1);$("rH").textContent=fmt(x,1);
+  $("rXopt").textContent=fmt(xopt,2);$("rPct").textContent=fmt(M.pct,1)+"%";
+  $("rNote").textContent=clamped
+    ?"x phải nhỏ hơn a : 2 = "+fmt(a/2,1)+" cm, nếu không đáy hộp biến mất. Mô phỏng đã tự đưa x về "+fmt(x,1)+" cm."
+    :(Math.abs(x-xopt)<0.26
+      ?"x đang ở (gần) vị trí tối ưu a : 6: cắt bỏ hình vuông cạnh bằng một phần sáu cạnh tấm bìa thì hộp có thể tích lớn nhất."
+      :"Kéo x về "+fmt(xopt,1)+" cm (= a : 6) để đạt thể tích lớn nhất "+fmt(vmax,0)+" cm³. Cắt quá ít hộp thấp, cắt quá nhiều đáy nhỏ, cả hai đều làm thể tích giảm.");
+}
+function render(){
+  model();if(!W||!H)return;
+  ctx.clearRect(0,0,W,H);
+  const {a,x,base,vol,xopt,vmax}=M;
+  const splitX=W*0.44;
+  // ---- khai triển tấm bìa (trái) ----
+  if($("chkNet").checked){
+    const size=Math.min(splitX-70,H-150);
+    const ox=(splitX-size)/2,oy=64,sc=size/a;
+    ctx.fillStyle="#fef3c7";ctx.strokeStyle="#b45309";ctx.lineWidth=2;
+    ctx.fillRect(ox,oy,size,size);ctx.strokeRect(ox,oy,size,size);
+    const c=x*sc;
+    // 4 hình vuông cắt bỏ
+    ctx.fillStyle="rgba(225,29,72,.35)";ctx.strokeStyle="#e11d48";ctx.setLineDash([5,4]);
+    [[ox,oy],[ox+size-c,oy],[ox,oy+size-c],[ox+size-c,oy+size-c]].forEach(p=>{
+      ctx.fillRect(p[0],p[1],c,c);ctx.strokeRect(p[0],p[1],c,c);});
+    ctx.setLineDash([]);
+    // đáy hộp
+    ctx.fillStyle="rgba(37,99,235,.18)";ctx.strokeStyle="#1d4ed8";ctx.lineWidth=2;
+    ctx.fillRect(ox+c,oy+c,size-2*c,size-2*c);ctx.strokeRect(ox+c,oy+c,size-2*c,size-2*c);
+    // nếp gấp
+    line(ox+c,oy,ox+c,oy+size,"rgba(100,116,139,.5)",1,[3,4]);
+    line(ox+size-c,oy,ox+size-c,oy+size,"rgba(100,116,139,.5)",1,[3,4]);
+    line(ox,oy+c,ox+size,oy+c,"rgba(100,116,139,.5)",1,[3,4]);
+    line(ox,oy+size-c,ox+size,oy+size-c,"rgba(100,116,139,.5)",1,[3,4]);
+    txt("Tấm bìa a = "+fmt(a,0)+" cm",splitX/2,34,"#1d2433",15);
+    txt("cắt bỏ x = "+fmt(x,1),ox+c/2,oy+c/2,"#9f1239",12);
+    txt("đáy "+fmt(base,1)+" × "+fmt(base,1),splitX/2,oy+size/2,"#1d4ed8",13.5);
+    txt("Gấp 4 mép lên thành hộp không nắp",splitX/2,oy+size+24,"#64748b",12.5);
+  }
+  // ---- hộp 3D (phải, trên) ----
+  const az=28*DEG,el=32*DEG;
+  const pr=p=>{
+    const x1=p[0]*Math.cos(az)-p[1]*Math.sin(az);
+    const y1=p[0]*Math.sin(az)+p[1]*Math.cos(az);
+    return [x1,y1*Math.sin(el)-p[2]*Math.cos(el)];};
+  const b=base,hh=x;
+  const basePts=[[0,0,0],[b,0,0],[b,b,0],[0,b,0]];
+  const rimPts=basePts.map(p=>[p[0],p[1],hh]);
+  const all=basePts.concat(rimPts).map(pr);
+  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const boxW=W-splitX-50,boxH=H*0.46;
+  const sc2=Math.min(boxW/(maxx-minx),boxH/(maxy-miny));
+  const ox2=splitX+25+(boxW-(maxx-minx)*sc2)/2-minx*sc2;
+  const oy2=48+(boxH-(maxy-miny)*sc2)/2-miny*sc2;
+  const P=p=>{const q=pr(p);return [ox2+q[0]*sc2,oy2+q[1]*sc2];};
+  txt("Hộp sau khi gấp",splitX+(W-splitX)/2,30,"#1d2433",15);
+  poly([basePts[1],basePts[2],rimPts[2],rimPts[1]].map(P),"rgba(245,158,11,.28)");
+  poly([basePts[2],basePts[3],rimPts[3],rimPts[2]].map(P),"rgba(245,158,11,.45)");
+  poly(rimPts.map(P),"rgba(254,243,199,.55)");
+  const E=(p,q,hidden)=>line(...P(p),...P(q),hidden?"#94a3b8":"#92400e",hidden?1.5:2.3,hidden?[6,5]:[]);
+  E(basePts[0],basePts[1],true);E(basePts[0],basePts[3],true);
+  E(basePts[1],basePts[2],false);E(basePts[2],basePts[3],false);
+  E(basePts[0],rimPts[0],true);
+  E(basePts[1],rimPts[1],false);E(basePts[2],rimPts[2],false);E(basePts[3],rimPts[3],false);
+  for(let i=0;i<4;i++)E(rimPts[i],rimPts[(i+1)%4],false);
+  txt("V = "+fmt(vol,0)+" cm³",splitX+(W-splitX)/2,52+boxH,"#92400e",15);
+  // ---- đồ thị V(x) (phải, dưới) ----
+  if($("chkGraph").checked){
+    const gx0=splitX+52,gx1=W-40,gy1=H-44,gy0=H*0.60;
+    const gx=v=>gx0+v/(a/2)*(gx1-gx0);
+    const gy=v=>gy1-v/(vmax*1.12)*(gy1-gy0);
+    arrow(gx0,gy1,gx1+4,gy1,"#475569",1.8);txt("x",gx1-2,gy1+16,"#475569",14,"center",true);
+    arrow(gx0,gy1,gx0,gy0-8,"#475569",1.8);txt("V",gx0-14,gy0-2,"#475569",14,"center",true);
+    ctx.strokeStyle="#1d4ed8";ctx.lineWidth=3;ctx.beginPath();
+    for(let i=0;i<=120;i++){const v=(a/2)*i/120,vol2=v*Math.pow(a-2*v,2);
+      const px=gx(v),py=gy(vol2);i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+    ctx.stroke();
+    if($("chkOpt").checked){
+      line(gx(xopt),gy1,gx(xopt),gy(vmax),"#059669",1.6,[5,4]);
+      dot(gx(xopt),gy(vmax),"#059669",6);
+      txt("tối ưu x = a : 6",gx(xopt),gy(vmax)-16,"#059669",13);
+    }
+    line(gx(x),gy1,gx(x),gy(vol),"#e11d48",1.6,[5,4]);
+    dot(gx(x),gy(vol),"#e11d48",6);
+    txt("x hiện tại",gx(x),gy(vol)+18,"#e11d48",12.5);
+    txt(fmt(a/2,0),gx(a/2),gy1+16,"#64748b",12);
+  }
+}
+function update(){render();}
+function recordRow(){return [fmt(M.a,0),fmt(M.x,1),fmt(M.base,1),fmt(M.vol,1),fmt(M.xopt,2),fmt(M.vmax,1),fmt(M.pct,1)];}
+SLIDERS.forEach(id=>$(id).addEventListener("input",update));
+CHKS.forEach(id=>$(id).addEventListener("change",update));
+$("btnRec").addEventListener("click",()=>{
+  const r=recordRow();recRows.push(r);recN++;
+  const tr=document.createElement("tr");
+  tr.innerHTML="<td>"+recN+"</td>"+r.map(v=>"<td>"+v+"</td>").join("");
+  $("tbRec").appendChild(tr);
+  $("msg").textContent="Đã ghi số liệu lần "+recN+".";
+});
+$("btnCsv").addEventListener("click",()=>{
+  if(!recRows.length){$("msg").textContent="Chưa có số liệu — bấm “Ghi số liệu” trước.";return;}
+  const csv=[CSVHEAD.join(";")].concat(recRows.map((r,i)=>[i+1].concat(r).join(";"))).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+  a.download=CSVNAME;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  $("msg").textContent="Đã xuất bảng số liệu CSV.";
+});
+$("btnReset").addEventListener("click",()=>{
+  Object.keys(DEF).forEach(id=>{$(id).value=DEF[id];});
+  if(typeof resetExtra==="function")resetExtra();
+  recRows.length=0;recN=0;$("tbRec").innerHTML="";$("msg").textContent="";
+  update();
+});
+new ResizeObserver(resize).observe($("stage"));
+update();resize();
+})();
+</script>
+</body>
+</html>

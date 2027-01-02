@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ứng dụng tích phân: diện tích và thể tích tròn xoay – Mô phỏng Toán 12</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.mode{background:#e7ecf6;color:var(--ink)}
+button.mode.on{background:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+.readout .wide{grid-column:1/-1}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:62vh;min-height:340px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ứng dụng tích phân: diện tích và thể tích tròn xoay</h1>
+  <span class="tag">Toán 12 · Bài 13. Ứng dụng hình học của tích phân · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Hình phẳng giới hạn bởi parabol và đường thẳng, hoặc khối tròn xoay tạo thành khi quay miền dưới đường cong quanh trục Ox."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Bài toán</h2>
+      <div class="problem">Hai ứng dụng hình học của tích phân: <b>(1)</b> diện tích hình phẳng giới hạn bởi parabol <span class="var">y</span> = <span class="var">x</span>² và đường thẳng <span class="var">y</span> = <span class="var">m</span><span class="var">x</span>; <b>(2)</b> thể tích khối tròn xoay khi quay miền dưới đường cong <span class="var">y</span> = √(<span class="var">a</span><span class="var">x</span>), 0 ≤ <span class="var">x</span> ≤ <span class="var">b</span> quanh trục <span class="var">Ox</span>.</div>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="btns" style="margin:0 0 10px">
+        <button class="mode on" id="md0">Diện tích hình phẳng</button>
+        <button class="mode" id="md1">Thể tích tròn xoay</button>
+      </div>
+      <div class="ctrl"><label for="pm">Hệ số góc <span class="var">m</span> của đường thẳng</label><output id="pmv"></output>
+        <input type="range" id="pm" min="0.5" max="3" step="0.1" value="2"></div>
+      <div class="ctrl"><label for="pa">Hệ số <span class="var">a</span> của đường cong √(<span class="var">a</span><span class="var">x</span>)</label><output id="pav"></output>
+        <input type="range" id="pa" min="0.25" max="3" step="0.25" value="1"></div>
+      <div class="ctrl"><label for="pb">Cận phải <span class="var">b</span> (khối tròn xoay)</label><output id="pbv"></output>
+        <input type="range" id="pb" min="1" max="6" step="0.5" value="4"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkDisk" checked> Hiện các lát cắt đĩa (thể tích)</label>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả</h2>
+      <div class="readout">
+        <div class="wide"><small>Công thức đang dùng</small><b id="rFormula">–</b></div>
+        <div class="hot"><small id="rMainLab">Diện tích S</small><b id="rMain">–</b></div>
+        <div><small id="rSubLab">Hoành độ giao điểm thứ hai</small><b id="rSub">–</b></div>
+        <div><small id="rSub2Lab">Tung độ giao điểm</small><b id="rSub2">–</b></div>
+        <div><small>Kiểm tra bằng tích phân số</small><b id="rNum">–</b></div>
+      </div>
+      <p class="note" id="rNote" style="margin-top:8px"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary><p>Sau mô phỏng, học sinh tính được diện tích hình phẳng giới hạn bởi hai đồ thị bằng tích phân của hiệu hai hàm, và thể tích khối tròn xoay quanh trục Ox bằng π nhân tích phân của bình phương hàm số; thấy rõ vai trò của cận lấy từ giao điểm.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary><p>1) Ở chế độ diện tích, kéo m và quan sát giao điểm thứ hai dịch chuyển, diện tích thay đổi theo m³. 2) Chuyển sang thể tích, kéo a và b, nhìn các lát cắt đĩa có bán kính bằng tung độ đường cong. 3) Ghi số liệu vài giá trị m (hoặc b) rồi xuất CSV để kiểm chứng quy luật lũy thừa.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary><p>Parabol y = x² và đường thẳng y = mx (m > 0) cắt nhau tại x = 0 và x = m; trên [0; m] đường thẳng nằm trên parabol nên S = ∫(mx − x²)dx = m³/6. Khối tròn xoay quay quanh Ox, bán kính lát cắt tại x là √(ax) nên V = π∫ax dx = πab²/2. Đơn vị diện tích/thể tích theo đơn vị độ dài trên trục.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+<details><summary>1. Tăng m gấp đôi thì diện tích hình phẳng tăng bao nhiêu lần?</summary><p>Gợi ý: S = m³/6 nên tăng 8 lần; thử m = 1 và m = 2 rồi ghi số liệu so sánh.</p></details><details><summary>2. Vì sao cận tích phân diện tích là 0 và m chứ không phải số tùy ý?</summary><p>Gợi ý: cận lấy từ hoành độ giao điểm của hai đồ thị: x² = mx cho x = 0 hoặc x = m.</p></details><details><summary>3. Tăng b gấp đôi thì thể tích khối tròn xoay tăng bao nhiêu lần? Tăng a gấp đôi thì sao?</summary><p>Gợi ý: V = πab²/2: b gấp đôi cho V gấp 4, a gấp đôi cho V gấp 2.</p></details><details><summary>4. Lát cắt đĩa tại vị trí x có bán kính và diện tích bằng bao nhiêu?</summary><p>Gợi ý: bán kính r(x) = √(ax), diện tích πr² = πax; cộng các lát mỏng dx lại thành tích phân.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table><thead><tr><th>Lần</th><th>Chế độ</th><th>m</th><th>a</th><th>b</th><th>Kết quả</th><th>Kiểm tra số</th></tr></thead><tbody id="tbRec"></tbody></table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const trim = x => fmt(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 2);
+  const sgn = x => (x < 0 ? "− " : "+ ") + trim(Math.abs(x));
+  const records = [];
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); update();
+  }
+  function arrow(x1, y1, x2, y2, c, wdt) {
+    const d = Math.hypot(x2 - x1, y2 - y1); if (d < 3) return;
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = ctx.fillStyle = c; ctx.lineWidth = wdt || 2.5;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 10 * Math.cos(a - .42), y2 - 10 * Math.sin(a - .42));
+    ctx.lineTo(x2 - 10 * Math.cos(a + .42), y2 - 10 * Math.sin(a + .42)); ctx.closePath(); ctx.fill();
+  }
+  function label(txt, x, y, c, size, align) {
+    ctx.fillStyle = c || "#1d2433"; ctx.font = "600 " + (size || 14) + "px 'Segoe UI',Arial,sans-serif";
+    ctx.textAlign = align || "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, x, y);
+  }
+  function dot(x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.6; ctx.stroke(); }
+  // phep chieu truc do xoay duoc cho hinh khong gian
+  const view = { az: -0.65, el: 0.42 };
+  function proj(p, cx, cy, s) {
+    const [x, y, z] = p, ca = Math.cos(view.az), sa = Math.sin(view.az), ce = Math.cos(view.el), se = Math.sin(view.el);
+    const X = x * ca - y * sa, Y = x * sa + y * ca;
+    return [cx + X * s, cy - (z * ce - Y * se) * s, Y * ce + z * se];
+  }
+  function seg3(a, b, cx, cy, s, c, wdt, dash) {
+    const A = proj(a, cx, cy, s), B = proj(b, cx, cy, s);
+    ctx.strokeStyle = c; ctx.lineWidth = wdt || 2; ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); ctx.setLineDash([]);
+    return [A, B];
+  }
+  function axes3(cx, cy, s, L) {
+    seg3([-L,0,0],[L,0,0],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[L,0,0],cx,cy,s,"#64748b",1.8);
+    seg3([0,-L,0],[0,L,0],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[0,L,0],cx,cy,s,"#64748b",1.8);
+    seg3([0,0,-L],[0,0,L],cx,cy,s,"#94a3b8",1.4,[4,4]); seg3([0,0,0],[0,0,L],cx,cy,s,"#64748b",1.8);
+    const px = proj([L+.35,0,0],cx,cy,s), py = proj([0,L+.35,0],cx,cy,s), pz = proj([0,0,L+.35],cx,cy,s);
+    label("x", px[0], px[1], "#475569", 15); label("y", py[0], py[1], "#475569", 15); label("z", pz[0], pz[1], "#475569", 15);
+  }
+  let dragV = null;
+  cv.addEventListener("pointerdown", e => { dragV = { x: e.clientX, y: e.clientY, az: view.az, el: view.el }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (!dragV || !window.__rot3d) return;
+    view.az = dragV.az + (e.clientX - dragV.x) * 0.008;
+    view.el = Math.max(-1.2, Math.min(1.35, dragV.el + (e.clientY - dragV.y) * 0.008)); update(); });
+  cv.addEventListener("pointerup", () => dragV = null);
+  function recRow(cells) {
+    records.push(cells);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td>" + cells.map(c => "<td>" + c + "</td>").join("");
+    $("tbRec").appendChild(tr); $("msg").textContent = "Đã ghi dòng " + records.length + " vào bảng số liệu.";
+  }
+  function csv(name, head) {
+    if (!records.length) { $("msg").textContent = "Chưa có dòng số liệu nào. Bấm “Ghi số liệu” trước đã."; return; }
+    const txt = "﻿" + head.join(";") + "\n" + records.map((r, i) => [i + 1].concat(r).join(";")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv;charset=utf-8" }));
+    a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+
+  const S = { mode: 0 };
+  function model() {
+    const m = +$("pm").value, a = +$("pa").value, b = +$("pb").value;
+    const area = m * m * m / 6, vol = Math.PI * a * b * b / 2;
+    let num = 0; const N = 4000;
+    if (S.mode === 0) { for (let i = 0; i < N; i++) { const x = m * (i + .5) / N; num += (m * x - x * x) * m / N; } }
+    else { for (let i = 0; i < N; i++) { const x = b * (i + .5) / N; num += Math.PI * a * x * b / N; } }
+    return { m, a, b, area, vol, num };
+  }
+  function update() {
+    const q = model();
+    $("pmv").textContent = fmt(q.m, 1); $("pav").textContent = fmt(q.a); $("pbv").textContent = fmt(q.b, 1);
+    if (S.mode === 0) {
+      $("rFormula").textContent = "S = ∫₀ᵐ (mx − x²) dx = m³/6";
+      $("rMainLab").textContent = "Diện tích S (đơn vị diện tích)"; $("rMain").textContent = fmt(q.area, 4);
+      $("rSubLab").textContent = "Hoành độ giao điểm thứ hai"; $("rSub").textContent = "x = " + fmt(q.m, 1);
+      $("rSub2Lab").textContent = "Tung độ giao điểm"; $("rSub2").textContent = "y = " + fmt(q.m * q.m);
+      $("rNote").textContent = "Đường thẳng y = " + fmt(q.m, 1) + "x nằm trên parabol trên đoạn [0; " + fmt(q.m, 1) + "], phần tô màu là hình phẳng cần tính diện tích.";
+    } else {
+      $("rFormula").textContent = "V = π ∫₀ᵇ (√(ax))² dx = πab²/2";
+      $("rMainLab").textContent = "Thể tích V (đơn vị thể tích)"; $("rMain").textContent = fmt(q.vol, 3);
+      $("rSubLab").textContent = "Bán kính đáy lớn nhất √(ab)"; $("rSub").textContent = fmt(Math.sqrt(q.a * q.b), 3);
+      $("rSub2Lab").textContent = "Chiều dài khối theo Ox"; $("rSub2").textContent = fmt(q.b, 1);
+      $("rNote").textContent = "Quay miền dưới y = √(" + fmt(q.a) + "x) quanh Ox: mỗi lát cắt vuông góc Ox là đĩa bán kính √(ax).";
+    }
+    $("rNum").textContent = fmt(q.num, 4);
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    const L = 56, R = W - 30, T = 40, B = H - 48;
+    if (S.mode === 0) {
+      const xmax = q.m * 1.25, ymax = q.m * q.m * 1.3;
+      const X = x => L + x / xmax * (R - L), Y = y => B - y / ymax * (B - T);
+      ctx.fillStyle = "rgba(5,150,105,.28)"; ctx.beginPath(); ctx.moveTo(X(0), Y(0));
+      for (let i = 0; i <= 100; i++) { const x = q.m * i / 100; ctx.lineTo(X(x), Y(q.m * x)); }
+      for (let i = 100; i >= 0; i--) { const x = q.m * i / 100; ctx.lineTo(X(x), Y(x * x)); }
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 3; ctx.beginPath();
+      ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(xmax * .92), Y(q.m * xmax * .92)); ctx.stroke();
+      ctx.strokeStyle = "#e11d48"; ctx.beginPath();
+      for (let i = 0; i <= 120; i++) { const x = xmax * i / 120; i ? ctx.lineTo(X(x), Y(x * x)) : ctx.moveTo(X(x), Y(x * x)); }
+      ctx.stroke();
+      dot(X(0), Y(0), 5, "#1d2433"); dot(X(q.m), Y(q.m * q.m), 6, "#b45309");
+      label("O", X(0) - 14, Y(0) + 14, "#475569", 14);
+      label("(" + fmt(q.m,1) + "; " + fmt(q.m*q.m) + ")", X(q.m) - 6, Y(q.m*q.m) - 20, "#b45309", 14, "right");
+      label("y = " + fmt(q.m,1) + "x", X(q.m * .55), Y(q.m * q.m * .55) - 20, "#1d4ed8", 16);
+      label("y = x²", X(xmax * .86), Y(xmax * xmax * .74) + 24, "#e11d48", 16);
+      label("S = " + fmt(q.area, 3), X(q.m * .42), Y(q.m * q.m * .3), "#065f46", 17);
+      arrow(L - 8, Y(0), R + 4, Y(0), "#475569", 2); arrow(L, B + 6, L, T - 14, "#475569", 2);
+      label("x", R + 2, Y(0) + 18, "#475569", 15); label("y", L - 18, T - 16, "#475569", 15);
+    } else {
+      const cy = (T + B) / 2, x0 = L + 30, x1 = R - 90;
+      const rmax = Math.sqrt(q.a * q.b), sc = Math.min((x1 - x0) / q.b, (B - T) * .42 / rmax);
+      const X = x => x0 + x * sc, RR = x => Math.sqrt(q.a * x) * sc;
+      // than khoi: duong bao tren/duoi + mat day elip
+      ctx.fillStyle = "rgba(29,78,216,.16)"; ctx.beginPath();
+      for (let i = 0; i <= 100; i++) { const x = q.b * i / 100; i ? ctx.lineTo(X(x), cy - RR(x)) : ctx.moveTo(X(x), cy - RR(x)); }
+      for (let i = 100; i >= 0; i--) { const x = q.b * i / 100; ctx.lineTo(X(x), cy + RR(x)); }
+      ctx.closePath(); ctx.fill();
+      if ($("chkDisk").checked) for (let i = 1; i <= 8; i++) {
+        const x = q.b * i / 8, r = RR(x);
+        ctx.strokeStyle = "rgba(29,78,216,.55)"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.ellipse(X(x), cy, r * .32, r, 0, 0, 2 * Math.PI); ctx.stroke();
+      }
+      ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 3; ctx.beginPath();
+      for (let i = 0; i <= 100; i++) { const x = q.b * i / 100; i ? ctx.lineTo(X(x), cy - RR(x)) : ctx.moveTo(X(x), cy - RR(x)); }
+      ctx.stroke(); ctx.beginPath();
+      for (let i = 0; i <= 100; i++) { const x = q.b * i / 100; i ? ctx.lineTo(X(x), cy + RR(x)) : ctx.moveTo(X(x), cy + RR(x)); }
+      ctx.stroke();
+      ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.ellipse(X(q.b), cy, RR(q.b) * .32, RR(q.b), 0, 0, 2 * Math.PI); ctx.stroke();
+      arrow(x0 - 26, cy, x1 + 56, cy, "#475569", 2); label("x (trục quay Ox)", x1 + 52, cy + 20, "#475569", 14, "right");
+      dot(x0, cy, 5, "#1d2433"); label("O", x0 - 6, cy + 20, "#475569", 14);
+      label("b = " + fmt(q.b,1), X(q.b), cy + RR(q.b) + 22, "#b45309", 14);
+      label("r = √(ab) = " + fmt(rmax, 2), X(q.b) + 10, cy - RR(q.b) - 16, "#b45309", 14, "left");
+      label("y = √(" + fmt(q.a) + "x)", X(q.b * .45), cy - RR(q.b * .45) - 22, "#e11d48", 16);
+      label("V = " + fmt(q.vol, 2), (x0 + x1) / 2, T - 12, "#1d4ed8", 17);
+    }
+  }
+  for (let i = 0; i < 2; i++) $("md" + i).addEventListener("click", () => { S.mode = i;
+    $("md0").classList.toggle("on", i === 0); $("md1").classList.toggle("on", i === 1); update(); });
+  ["pm", "pa", "pb"].forEach(id => $(id).addEventListener("input", update));
+  $("chkDisk").addEventListener("change", update);
+  $("btnRec").addEventListener("click", () => { const q = model();
+    recRow([S.mode === 0 ? "Diện tích" : "Thể tích", fmt(q.m,1), fmt(q.a), fmt(q.b,1),
+      fmt(S.mode === 0 ? q.area : q.vol, 4), fmt(q.num, 4)]); });
+  $("btnCsv").addEventListener("click", () => csv("ung-dung-tich-phan.csv", ["Lần","Chế độ","m","a","b","Kết quả","Kiểm tra số"]));
+  function reset() { S.mode = 0; $("md0").classList.add("on"); $("md1").classList.remove("on");
+    $("pm").value = 2; $("pa").value = 1; $("pb").value = 4; $("chkDisk").checked = true; $("msg").textContent = ""; update(); }
+  $("btnReset").addEventListener("click", reset);
+
+  new ResizeObserver(resize).observe($("stage"));
+  reset(); resize();
+})();
+</script>
+</body>
+</html>

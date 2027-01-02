@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xác suất cổ điển và Monte Carlo – Mô phỏng Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:460px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button.tab{background:#e7ecf6;color:var(--ink);flex:1}
+button.tab.on{background:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 2px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 5px;line-height:1.25}
+.frac>span:last-child{padding:0 5px;line-height:1.25}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+.hidden{display:none}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:66vh;min-height:520px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Thực hành tính xác suất theo định nghĩa cổ điển</h1>
+  <span class="tag">Toán 10 · Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Khu vực mô phỏng: gieo điểm Monte Carlo ước lượng số pi hoặc rút bi trong hộp, kèm đồ thị hội tụ."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Chọn thí nghiệm</h2>
+      <div class="btns" style="margin-top:0">
+        <button id="tabPi" class="tab on">1 · Ước lượng π</button>
+        <button id="tabBall" class="tab">2 · Rút bi</button>
+      </div>
+      <div class="problem" id="probPi" style="margin-top:10px">
+        Gieo ngẫu nhiên một điểm vào hình vuông có các đỉnh (±1; ±1), bên trong có đường tròn đơn vị nội tiếp.
+        <br>Không gian mẫu <span class="var">Ω</span> là toàn bộ hình vuông; biến cố <span class="var">A</span>: “điểm rơi vào trong hình tròn”.
+        <br><span class="var">P</span>(<span class="var">A</span>) =
+        <span class="frac"><span><span class="var">S</span> hình tròn</span><span><span class="var">S</span> hình vuông</span></span> =
+        <span class="frac"><span>π · 1<sup>2</sup></span><span>2 · 2</span></span> =
+        <span class="frac"><span>π</span><span>4</span></span>
+        nên π ≈ 4 · <span class="frac"><span>điểm trong tròn</span><span>tổng số điểm</span></span>.
+      </div>
+      <div class="problem hidden" id="probBall" style="margin-top:10px">
+        Một hộp chứa các viên bi đỏ và bi xanh giống hệt nhau ngoài màu sắc. Rút ngẫu nhiên một viên.
+        <br>Không gian mẫu <span class="var">Ω</span> gồm mọi viên bi trong hộp; biến cố <span class="var">A</span>: “rút được bi đỏ”.
+        <br>Theo định nghĩa cổ điển:
+        <span class="var">P</span>(<span class="var">A</span>) =
+        <span class="frac"><span><span class="var">n</span>(<span class="var">A</span>)</span><span><span class="var">n</span>(<span class="var">Ω</span>)</span></span> =
+        <span class="frac"><span>số bi đỏ</span><span>tổng số bi</span></span>.
+        Lặp lại nhiều lần, tần suất bi đỏ sẽ tiến gần xác suất này.
+      </div>
+    </div>
+
+    <div class="card" id="ctrlPi">
+      <h2>Điều khiển gieo điểm</h2>
+      <div class="btns" style="margin-top:0">
+        <button id="btn10">Gieo 10 điểm</button>
+        <button id="btn100" class="secondary">Gieo 100 điểm</button>
+        <button id="btn1000" class="secondary">Gieo 1 000 điểm</button>
+      </div>
+      <div class="ctrl" style="margin-top:12px"><label for="speed">Tốc độ gieo tự động</label><output id="speedv"></output>
+        <input type="range" id="speed" min="5" max="300" step="5" value="60"></div>
+      <div class="btns">
+        <button id="btnAuto">▶ Gieo tự động</button>
+        <button id="btnResetPi" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msgPi" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card hidden" id="ctrlBall">
+      <h2>Điều khiển rút bi</h2>
+      <div class="ctrl"><label for="nRed">Số bi đỏ trong hộp</label><output id="nRedv"></output>
+        <input type="range" id="nRed" min="0" max="20" step="1" value="3"></div>
+      <div class="ctrl"><label for="nBlue">Số bi xanh trong hộp</label><output id="nBluev"></output>
+        <input type="range" id="nBlue" min="0" max="20" step="1" value="7"></div>
+      <div class="checks">
+        <label><input type="radio" name="mode" id="modeRep" checked> Rút có hoàn lại (bỏ bi trở lại hộp)</label>
+        <label><input type="radio" name="mode" id="modeNoRep"> Rút không hoàn lại (hết hộp thì nạp hộp mới)</label>
+      </div>
+      <div class="btns">
+        <button id="btnDraw1">Rút 1 lần</button>
+        <button id="btnDraw10" class="secondary">Rút 10 lần</button>
+        <button id="btnDraw100" class="secondary">Rút 100 lần</button>
+        <button id="btnResetBall" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msgBall" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Số đo</h2>
+      <div class="readout" id="readPi">
+        <div><small>Tổng số điểm đã gieo</small><b id="rTotal">0</b></div>
+        <div><small>Số điểm trong tròn</small><b id="rIn">0</b></div>
+        <div><small>Tỉ lệ điểm trong tròn</small><b id="rRatio">–</b></div>
+        <div class="hot"><small>Ước lượng π ≈ 4 · tỉ lệ</small><b id="rPi">–</b></div>
+        <div><small>Giá trị π thật</small><b>3,14159</b></div>
+        <div><small>Sai số tuyệt đối</small><b id="rErr">–</b></div>
+      </div>
+      <div class="readout hidden" id="readBall">
+        <div><small>Tổng số lần rút</small><b id="rDraws">0</b></div>
+        <div><small>Số lần được bi đỏ</small><b id="rReds">0</b></div>
+        <div class="hot"><small>Tần suất bi đỏ</small><b id="rFreq">–</b></div>
+        <div class="hot"><small>Xác suất lí thuyết <span class="var">P</span>(<span class="var">A</span>)</small><b id="rTheo">–</b></div>
+        <div><small>Bi còn trong hộp</small><b id="rLeft">–</b></div>
+        <div><small>Lần rút gần nhất</small><b id="rLast">–</b></div>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+      </div>
+      <p class="note" id="msgRec" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh nêu được không gian mẫu <span class="var">Ω</span> và biến cố <span class="var">A</span> trong từng thí nghiệm, tính xác suất theo định nghĩa cổ điển <span class="var">P</span>(<span class="var">A</span>) = <span class="frac"><span><span class="var">n</span>(<span class="var">A</span>)</span><span><span class="var">n</span>(<span class="var">Ω</span>)</span></span>, và giải thích được vì sao tần suất tiến gần xác suất khi số lần thử rất lớn (phương pháp Monte Carlo).</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>Thí nghiệm 1: gieo 10 điểm rồi ghi lại ước lượng π; gieo thêm 100 rồi 1 000 điểm, quan sát đồ thị hội tụ và sai số. Bật gieo tự động để thấy ước lượng ổn định dần quanh đường π thật. Thí nghiệm 2: giữ hộp 3 bi đỏ và 7 bi xanh, rút 1 lần nhiều lượt rồi rút 100 lần, so tần suất với xác suất lí thuyết 0,30. Đổi số bi bằng thanh trượt, thử cả hai cách rút có hoàn lại và không hoàn lại. Ghi số liệu sau mỗi đợt và xuất CSV để so sánh.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Điểm gieo được xem là phân bố đều trên hình vuông và các lần gieo độc lập; bi trong hộp giống hệt nhau ngoài màu sắc nên mỗi viên có khả năng được rút như nhau. Máy tính dùng bộ sinh số ngẫu nhiên giả lập, đủ tốt cho mục đích học tập. Ước lượng Monte Carlo luôn có sai số ngẫu nhiên: tăng số lần thử thì sai số thường giảm nhưng không giảm đều ở từng bước. Khi rút không hoàn lại, xác suất lí thuyết ghi trên trang là xác suất của lần rút đầu tiên từ hộp đầy; hết hộp, mô phỏng nạp hộp mới để tiếp tục.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Gieo 10 điểm, ước lượng π có thể lệch xa 3,14 không? Vì sao?</summary>
+      <p>Gợi ý: bấm “Đặt lại” rồi gieo 10 điểm vài lần, ghi các ước lượng. Với ít điểm, chỉ một điểm rơi trong hay ngoài tròn đã làm tỉ lệ thay đổi 0,1 nên ước lượng π nhảy từng nấc 0,4.</p></details>
+    <details><summary>2. Muốn sai số của ước lượng π nhỏ hơn 0,01 thường cần khoảng bao nhiêu điểm?</summary>
+      <p>Gợi ý: bật gieo tự động tốc độ cao, theo dõi sai số khi tổng số điểm qua các mốc 1 000, 10 000, 100 000. Nhận xét sai số giảm chậm thế nào khi số điểm tăng gấp 10 lần.</p></details>
+    <details><summary>3. Hộp 3 bi đỏ, 7 bi xanh: rút 10 lần có chắc được đúng 3 bi đỏ không?</summary>
+      <p>Gợi ý: xác suất 0,30 là tỉ lệ kì vọng về lâu dài, không phải cam kết cho từng đợt nhỏ. Rút 10 lần nhiều đợt, ghi số bi đỏ mỗi đợt rồi rút 100 lần để so sánh độ ổn định của tần suất.</p></details>
+    <details><summary>4. Rút không hoàn lại khác rút có hoàn lại ở điểm nào?</summary>
+      <p>Gợi ý: với hộp 3 đỏ 7 xanh, xác suất đỏ ở lần rút thứ hai còn 0,30 không nếu lần đầu đã lấy mất một bi đỏ? Quan sát “Bi còn trong hộp” và giải thích vì sao tần suất dài hạn vẫn quanh 0,30 khi nạp lại hộp mới mỗi đợt.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th>Thí nghiệm</th><th>Tổng số lần thử</th><th>Số lần thuận lợi</th><th>Tần suất</th><th>Kết quả so sánh</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu kết quả hiện tại của thí nghiệm đang xem, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const fmtInt = x => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+  // ---------- MÔ HÌNH ----------
+  // Thí nghiệm 1: điểm đều trên hình vuông cạnh 2, biến cố A là điểm nằm
+  // trong đường tròn đơn vị; xác suất bằng một phần tư của pi.
+  const PI = { pts: [], total: 0, inside: 0, hist: [], auto: false };
+  const MAX_PTS_DRAW = 20000;
+  function throwPoints(k) {
+    for (let i = 0; i < k; i++) {
+      const x = Math.random() * 2 - 1, y = Math.random() * 2 - 1;
+      const inn = x * x + y * y <= 1;
+      PI.total++; if (inn) PI.inside++;
+      if (PI.pts.length < MAX_PTS_DRAW) PI.pts.push({ x, y, inn });
+      if (PI.total % 10 === 0 || k <= 10) PI.hist.push({ n: PI.total, v: 4 * PI.inside / PI.total });
+    }
+    if (!PI.hist.length || PI.hist[PI.hist.length - 1].n !== PI.total)
+      PI.hist.push({ n: PI.total, v: 4 * PI.inside / PI.total });
+  }
+  const piEst = () => PI.total ? 4 * PI.inside / PI.total : NaN;
+
+  // Thí nghiệm 2: hộp bi đỏ/xanh; P(A) = số bi đỏ / tổng số bi (định nghĩa cổ điển).
+  const B = { red: 3, blue: 7, replace: true, draws: 0, reds: 0, hist: [], box: [], last: null, recent: [] };
+  function refillBox() {
+    B.box = [];
+    for (let i = 0; i < B.red; i++) B.box.push(1);
+    for (let i = 0; i < B.blue; i++) B.box.push(0);
+  }
+  function resetBall() {
+    B.draws = 0; B.reds = 0; B.hist = []; B.last = null; B.recent = [];
+    refillBox();
+  }
+  function drawBalls(k) {
+    if (B.red + B.blue === 0) return false;
+    for (let i = 0; i < k; i++) {
+      let got;
+      if (B.replace) {
+        got = Math.random() < B.red / (B.red + B.blue) ? 1 : 0;
+      } else {
+        if (!B.box.length) refillBox();
+        const j = Math.floor(Math.random() * B.box.length);
+        got = B.box.splice(j, 1)[0];
+      }
+      B.draws++; if (got) B.reds++;
+      B.last = got;
+      B.recent.push(got); if (B.recent.length > 40) B.recent.shift();
+      B.hist.push({ n: B.draws, v: B.reds / B.draws });
+    }
+    return true;
+  }
+  const theoP = () => (B.red + B.blue) ? B.red / (B.red + B.blue) : NaN;
+  const freq = () => B.draws ? B.reds / B.draws : NaN;
+
+  let mode = "pi";
+  const records = [];
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+  function label(text, x, y, color, align, size, bold) {
+    ctx.fillStyle = color;
+    ctx.font = (bold ? "600 " : "") + (size || 13) + "px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+  }
+  // Đồ thị hội tụ: trục hoành logarit theo số lần thử
+  function drawChart(x0, y0, w, h, hist, target, targetName, yMin, yMax, title, yName) {
+    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#dde3ee"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.fill(); ctx.stroke();
+    label(title, x0 + w / 2, y0 + 14, "#1d2433", "center", 13, true);
+    const padL = 44, padR = 12, padT = 30, padB = 34;
+    const px = x0 + padL, py = y0 + padT, pw = w - padL - padR, ph = h - padT - padB;
+    if (pw < 40 || ph < 40) return;
+    const nMax = Math.max(100, hist.length ? hist[hist.length - 1].n : 100);
+    const lgMax = Math.log10(nMax);
+    const X = n => px + pw * Math.log10(Math.max(1, n)) / lgMax;
+    const Y = v => py + ph * (1 - (v - yMin) / (yMax - yMin));
+    ctx.font = "11px 'Segoe UI', Roboto, Arial, sans-serif";
+    for (let g = 0; g <= 4; g++) {
+      const v = yMin + (yMax - yMin) * g / 4, yy = Y(v);
+      ctx.strokeStyle = "#e8edf6"; ctx.beginPath(); ctx.moveTo(px, yy); ctx.lineTo(px + pw, yy); ctx.stroke();
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillText(fmt(v, 2), px - 6, yy);
+    }
+    for (let e = 0; e <= Math.floor(lgMax); e++) {
+      const n = Math.pow(10, e), xx = X(n);
+      ctx.strokeStyle = "#eef1f8"; ctx.beginPath(); ctx.moveTo(xx, py); ctx.lineTo(xx, py + ph); ctx.stroke();
+      ctx.fillStyle = "#5b6478"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText(fmtInt(n), xx, py + ph + 5);
+    }
+    label("Số lần thử (thang logarit)", px + pw / 2, y0 + h - 10, "#334155", "center", 11.5);
+    ctx.save();
+    ctx.translate(x0 + 12, py + ph / 2); ctx.rotate(-Math.PI / 2);
+    label(yName, 0, 0, "#334155", "center", 11.5);
+    ctx.restore();
+    if (Number.isFinite(target) && target >= yMin && target <= yMax) {
+      ctx.strokeStyle = "#059669"; ctx.lineWidth = 2; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(px, Y(target)); ctx.lineTo(px + pw, Y(target)); ctx.stroke(); ctx.setLineDash([]);
+      label(targetName + " = " + fmt(target, target < 1 ? 2 : 5), px + pw - 4, Y(target) - 11, "#047857", "right", 12, true);
+    }
+    if (hist.length > 1) {
+      const step = Math.max(1, Math.floor(hist.length / 900));
+      ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2; ctx.beginPath();
+      let started = false;
+      for (let i = 0; i < hist.length; i += step) {
+        const xx = X(hist[i].n), yy = Y(Math.min(yMax, Math.max(yMin, hist[i].v)));
+        if (!started) { ctx.moveTo(xx, yy); started = true; } else ctx.lineTo(xx, yy);
+      }
+      const lastPt = hist[hist.length - 1];
+      ctx.lineTo(X(lastPt.n), Y(Math.min(yMax, Math.max(yMin, lastPt.v))));
+      ctx.stroke();
+      ctx.fillStyle = "#e11d48";
+      ctx.beginPath(); ctx.arc(X(lastPt.n), Y(Math.min(yMax, Math.max(yMin, lastPt.v))), 4, 0, 2 * Math.PI); ctx.fill();
+    } else {
+      label("Hãy thử vài lần để thấy đường hội tụ", px + pw / 2, py + ph * 0.18, "#5b6478", "center", 12.5);
+    }
+  }
+  function layout() {
+    // Màn rộng: hình chính bên trái, đồ thị bên phải. Màn hẹp: xếp dọc.
+    if (W >= 720) return { main: [14, 14, W * 0.54 - 20, H - 28], chart: [W * 0.54 + 6, 14, W * 0.46 - 20, H - 28] };
+    const mh = H * 0.56;
+    return { main: [12, 10, W - 24, mh - 16], chart: [12, mh + 4, W - 24, H - mh - 14] };
+  }
+  function renderPi() {
+    const L = layout(), [x0, y0, w, h] = L.main;
+    const size = Math.min(w, h - 34);
+    const cx = x0 + w / 2, cy = y0 + 26 + size / 2, half = size / 2;
+    label("Hình vuông và đường tròn đơn vị", cx, y0 + 10, "#1d2433", "center", 13, true);
+    ctx.fillStyle = "#fff7ed"; ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.rect(cx - half, cy - half, size, size); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "rgba(37,99,235,.10)"; ctx.strokeStyle = "#1d4ed8";
+    ctx.beginPath(); ctx.arc(cx, cy, half, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    // trục toạ độ
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(cx - half, cy); ctx.lineTo(cx + half, cy);
+    ctx.moveTo(cx, cy - half); ctx.lineTo(cx, cy + half); ctx.stroke(); ctx.setLineDash([]);
+    label("−1", cx - half, cy + half + 12, "#5b6478", "center", 11.5);
+    label("1", cx + half, cy + half + 12, "#5b6478", "center", 11.5);
+    label("1", cx - 12, cy - half + 2, "#5b6478", "right", 11.5);
+    label("−1", cx - 12, cy + half - 2, "#5b6478", "right", 11.5);
+    const r = PI.pts.length > 4000 ? 1.6 : 2.6;
+    for (const p of PI.pts) {
+      ctx.fillStyle = p.inn ? "rgba(29,78,216,.75)" : "rgba(225,29,72,.75)";
+      ctx.beginPath(); ctx.arc(cx + p.x * half, cy - p.y * half, r, 0, 2 * Math.PI); ctx.fill();
+    }
+    if (!PI.total) label("Bấm “Gieo 10 điểm” để bắt đầu", cx, cy, "#5b6478", "center", 13, true);
+    // chú thích
+    const ly = y0 + h - 8;
+    ctx.fillStyle = "#1d4ed8"; ctx.beginPath(); ctx.arc(x0 + 12, ly, 4, 0, 2 * Math.PI); ctx.fill();
+    label("Trong tròn: " + fmtInt(PI.inside), x0 + 22, ly, "#1d4ed8", "left", 12, true);
+    ctx.fillStyle = "#e11d48"; ctx.beginPath(); ctx.arc(x0 + w / 2 + 6, ly, 4, 0, 2 * Math.PI); ctx.fill();
+    label("Ngoài tròn: " + fmtInt(PI.total - PI.inside), x0 + w / 2 + 16, ly, "#be123c", "left", 12, true);
+    const est = piEst();
+    const spread = Number.isFinite(est) ? Math.max(0.45, Math.abs(est - Math.PI) * 1.4) : 0.45;
+    drawChart(L.chart[0], L.chart[1], L.chart[2], L.chart[3], PI.hist, Math.PI, "π thật",
+      Math.PI - spread, Math.PI + spread, "Ước lượng π theo số điểm đã gieo", "π ước lượng");
+  }
+  function renderBall() {
+    const L = layout(), [x0, y0, w, h] = L.main;
+    label("Hộp bi: " + B.red + " đỏ và " + B.blue + " xanh" + (B.replace ? " (có hoàn lại)" : " (không hoàn lại)"),
+      x0 + w / 2, y0 + 10, "#1d2433", "center", 13, true);
+    const total = B.red + B.blue;
+    const boxW = Math.min(w - 30, 420), boxH = Math.max(150, Math.min(h - 150, 360));
+    const bx = x0 + (w - boxW) / 2, by = y0 + 30;
+    ctx.fillStyle = "#fffbeb"; ctx.strokeStyle = "#92400e"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.rect(bx, by, boxW, boxH); ctx.fill(); ctx.stroke();
+    if (!total) {
+      label("Hộp đang trống: hãy tăng số bi bằng thanh trượt", bx + boxW / 2, by + boxH / 2, "#b45309", "center", 13, true);
+    } else {
+      const shown = B.replace
+        ? Array.from({ length: B.red }, () => 1).concat(Array.from({ length: B.blue }, () => 0))
+        : B.box.slice();
+      const cols = Math.ceil(Math.sqrt(Math.max(1, shown.length) * boxW / boxH));
+      const rows = Math.ceil(shown.length / cols);
+      const cell = Math.min(boxW / (cols + 0.4), boxH / (rows + 0.4));
+      const r = Math.min(17, cell * 0.4);
+      shown.forEach((v, i) => {
+        const cxx = bx + boxW / 2 + ((i % cols) - (cols - 1) / 2) * cell;
+        const cyy = by + boxH / 2 + (Math.floor(i / cols) - (rows - 1) / 2) * cell;
+        ctx.fillStyle = v ? "#e11d48" : "#2563eb";
+        ctx.strokeStyle = "rgba(0,0,0,.25)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(cxx, cyy, r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,.55)";
+        ctx.beginPath(); ctx.arc(cxx - r * 0.35, cyy - r * 0.35, r * 0.28, 0, 2 * Math.PI); ctx.fill();
+      });
+      if (!B.replace && !shown.length)
+        label("Hộp đã hết bi: lần rút tiếp theo sẽ nạp hộp mới", bx + boxW / 2, by + boxH / 2, "#b45309", "center", 12.5, true);
+    }
+    // dãy kết quả gần nhất
+    const sy = by + boxH + 26;
+    label("Kết quả các lần rút gần nhất (mới nhất ở cuối):", x0 + 8, sy, "#334155", "left", 12, true);
+    const maxDots = Math.max(8, Math.floor((w - 16) / 17));
+    const recent = B.recent.slice(-maxDots);
+    recent.forEach((v, i) => {
+      ctx.fillStyle = v ? "#e11d48" : "#2563eb";
+      ctx.beginPath(); ctx.arc(x0 + 14 + i * 17, sy + 24, 6, 0, 2 * Math.PI); ctx.fill();
+    });
+    if (!B.draws) label("Chưa rút lần nào", x0 + 14, sy + 24, "#5b6478", "left", 12.5);
+    const ly = y0 + h - 8;
+    ctx.fillStyle = "#e11d48"; ctx.beginPath(); ctx.arc(x0 + 12, ly, 4, 0, 2 * Math.PI); ctx.fill();
+    label("Bi đỏ: " + fmtInt(B.reds) + " lần", x0 + 22, ly, "#be123c", "left", 12, true);
+    ctx.fillStyle = "#2563eb"; ctx.beginPath(); ctx.arc(x0 + w / 2 + 6, ly, 4, 0, 2 * Math.PI); ctx.fill();
+    label("Bi xanh: " + fmtInt(B.draws - B.reds) + " lần", x0 + w / 2 + 16, ly, "#1d4ed8", "left", 12, true);
+    drawChart(L.chart[0], L.chart[1], L.chart[2], L.chart[3], B.hist, theoP(), "P(A) lí thuyết",
+      0, 1, "Tần suất bi đỏ theo số lần rút", "Tần suất");
+  }
+  function render() {
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    if (mode === "pi") renderPi(); else renderBall();
+  }
+
+  // ---------- CHỮ / BẢNG ----------
+  function updateText() {
+    $("speedv").textContent = $("speed").value + " điểm mỗi khung hình";
+    $("nRedv").textContent = B.red + " bi";
+    $("nBluev").textContent = B.blue + " bi";
+    $("rTotal").textContent = fmtInt(PI.total);
+    $("rIn").textContent = fmtInt(PI.inside);
+    $("rRatio").textContent = PI.total ? fmt(PI.inside / PI.total, 4) : "–";
+    $("rPi").textContent = PI.total ? fmt(piEst(), 5) : "–";
+    $("rErr").textContent = PI.total ? fmt(Math.abs(piEst() - Math.PI), 5) : "–";
+    $("rDraws").textContent = fmtInt(B.draws);
+    $("rReds").textContent = fmtInt(B.reds);
+    $("rFreq").textContent = B.draws ? fmt(freq(), 4) : "–";
+    $("rTheo").textContent = (B.red + B.blue)
+      ? B.red + " trên " + (B.red + B.blue) + " = " + fmt(theoP(), 4) : "– (hộp trống)";
+    $("rLeft").textContent = B.replace
+      ? (B.red + B.blue) + " bi (luôn đầy)" : B.box.length + " bi";
+    $("rLast").textContent = B.last === null ? "–" : (B.last ? "Bi đỏ" : "Bi xanh");
+    $("rLast").style.color = B.last === null ? "" : (B.last ? "#be123c" : "#1d4ed8");
+  }
+  function refresh() { render(); updateText(); }
+
+  // ---------- VÒNG LẶP GIEO TỰ ĐỘNG ----------
+  let rafId = null;
+  function autoLoop() {
+    if (!PI.auto) return;
+    throwPoints(+$("speed").value);
+    refresh();
+    rafId = requestAnimationFrame(autoLoop);
+  }
+  function setAuto(on) {
+    PI.auto = on;
+    $("btnAuto").textContent = on ? "⏸ Tạm dừng" : "▶ Gieo tự động";
+    if (on) { rafId = requestAnimationFrame(autoLoop); }
+    else if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+  }
+  document.addEventListener("visibilitychange", () => { if (document.hidden && PI.auto) setAuto(false); });
+
+  // ---------- SỰ KIỆN ----------
+  function setMode(m) {
+    mode = m;
+    if (m !== "pi" && PI.auto) setAuto(false);
+    $("tabPi").classList.toggle("on", m === "pi");
+    $("tabBall").classList.toggle("on", m === "ball");
+    $("probPi").classList.toggle("hidden", m !== "pi");
+    $("probBall").classList.toggle("hidden", m !== "ball");
+    $("ctrlPi").classList.toggle("hidden", m !== "pi");
+    $("ctrlBall").classList.toggle("hidden", m !== "ball");
+    $("readPi").classList.toggle("hidden", m !== "pi");
+    $("readBall").classList.toggle("hidden", m !== "ball");
+    refresh();
+  }
+  $("tabPi").addEventListener("click", () => setMode("pi"));
+  $("tabBall").addEventListener("click", () => setMode("ball"));
+  const throwBtn = k => () => { throwPoints(k); $("msgPi").textContent = ""; refresh(); };
+  $("btn10").addEventListener("click", throwBtn(10));
+  $("btn100").addEventListener("click", throwBtn(100));
+  $("btn1000").addEventListener("click", throwBtn(1000));
+  $("speed").addEventListener("input", updateText);
+  $("btnAuto").addEventListener("click", () => setAuto(!PI.auto));
+  $("btnResetPi").addEventListener("click", () => {
+    setAuto(false);
+    PI.pts = []; PI.total = 0; PI.inside = 0; PI.hist = [];
+    $("msgPi").textContent = "Đã đặt lại: mọi điểm và số đếm đã xoá.";
+    refresh();
+  });
+  const drawBtn = k => () => {
+    if (!drawBalls(k)) { $("msgBall").textContent = "Hộp đang trống: hãy tăng số bi đỏ hoặc bi xanh trước khi rút."; return; }
+    $("msgBall").textContent = "";
+    refresh();
+  };
+  $("btnDraw1").addEventListener("click", drawBtn(1));
+  $("btnDraw10").addEventListener("click", drawBtn(10));
+  $("btnDraw100").addEventListener("click", drawBtn(100));
+  $("btnResetBall").addEventListener("click", () => {
+    resetBall();
+    $("msgBall").textContent = "Đã đặt lại: hộp đầy trở lại, số lần rút đã xoá.";
+    refresh();
+  });
+  const ballParam = () => {
+    B.red = +$("nRed").value; B.blue = +$("nBlue").value;
+    B.replace = $("modeRep").checked;
+    resetBall();
+    $("msgBall").textContent = "Đã đổi thành phần hộp nên số lần rút được đặt lại từ đầu.";
+    refresh();
+  };
+  $("nRed").addEventListener("input", ballParam);
+  $("nBlue").addEventListener("input", ballParam);
+  $("modeRep").addEventListener("change", ballParam);
+  $("modeNoRep").addEventListener("change", ballParam);
+
+  $("btnRec").addEventListener("click", () => {
+    let rec = null;
+    if (mode === "pi") {
+      if (!PI.total) { $("msgRec").textContent = "Chưa có điểm nào: hãy gieo điểm trước khi ghi số liệu."; return; }
+      rec = { name: "Ước lượng π", total: PI.total, fav: PI.inside,
+              rate: PI.inside / PI.total, cmp: "π ≈ " + fmt(piEst(), 5) + "; sai số " + fmt(Math.abs(piEst() - Math.PI), 5) };
+    } else {
+      if (!B.draws) { $("msgRec").textContent = "Chưa rút lần nào: hãy rút bi trước khi ghi số liệu."; return; }
+      rec = { name: "Rút bi " + B.red + " đỏ, " + B.blue + " xanh" + (B.replace ? ", có hoàn lại" : ", không hoàn lại"),
+              total: B.draws, fav: B.reds, rate: freq(),
+              cmp: "P(A) lí thuyết = " + fmt(theoP(), 4) };
+    }
+    records.push(rec);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + rec.name + "</td><td>" + fmtInt(rec.total) +
+      "</td><td>" + fmtInt(rec.fav) + "</td><td>" + fmt(rec.rate, 4) + "</td><td>" + rec.cmp + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msgRec").textContent = "Đã ghi số liệu lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msgRec").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const rows = [["Lan", "Thi nghiem", "Tong so lan thu", "So lan thuan loi", "Tan suat", "Ket qua so sanh"]]
+      .concat(records.map((r, i) => [i + 1, r.name, r.total, r.fav, fmt(r.rate, 6), r.cmp]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-xac-suat-monte-carlo.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msgRec").textContent = "Đã xuất file CSV.";
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resetBall();
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>

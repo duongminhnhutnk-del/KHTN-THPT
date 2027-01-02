@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đường tròn trong mặt phẳng tọa độ – Mô phỏng Toán 10</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1d2433;--muted:#5b6478;--accent:#1d4ed8;--accent2:#e11d48;--gold:#b45309;--line:#dde3ee;--ok:#059669;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+header h1{font-size:1.25rem}
+header .tag{font-size:.85rem;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{position:relative;height:min(78vh,680px);min-height:440px;padding:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:var(--radius);background:#fbfcff;touch-action:none;cursor:grab}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.9rem}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e7ecf6;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px}
+.readout small{display:block;color:var(--muted);font-size:.78rem}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .hot{background:#fef3c7}
+.readout .wide{grid-column:1/-1}
+h2{font-size:1rem;margin-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--muted)}
+.var{font-style:italic;font-family:"Times New Roman",serif}
+.problem{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:.92rem}
+.eq{background:#eef4ff;border:1px solid #c7d7f8;border-radius:10px;padding:10px;font-size:1.02rem;text-align:center}
+.eq .line2{margin-top:4px;font-size:.95rem;color:#334155}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 16px 22px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{height:min(52vh,400px);min-height:300px}.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Đường tròn trong mặt phẳng tọa độ</h1>
+  <span class="tag">Toán 10 · Bài 21. Đường tròn trong mặt phẳng tọa độ · Mô phỏng STEM</span>
+</header>
+
+<main class="app">
+  <section class="card stage" id="stage">
+    <canvas id="cv" aria-label="Đường tròn tâm I bán kính R, điểm M, đường thẳng d và các điểm dân cư trong vùng phủ sóng radar. Kéo trực tiếp tâm I, điểm M và hai điểm P, Q của đường thẳng d."></canvas>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Phương trình đường tròn (<span class="var">C</span>)</h2>
+      <div class="eq">
+        <div id="eqCenter">–</div>
+        <div class="line2" id="eqExpand">–</div>
+      </div>
+      <p class="note" style="margin-top:8px">Dạng tổng quát: <span class="var">x</span>² + <span class="var">y</span>² − 2<span class="var">a</span><span class="var">x</span> − 2<span class="var">b</span><span class="var">y</span> + <span class="var">c</span> = 0 với <span class="var">c</span> = <span class="var">a</span>² + <span class="var">b</span>² − <span class="var">R</span>², tâm <span class="var">I</span>(<span class="var">a</span>; <span class="var">b</span>).</p>
+      <p class="note" style="margin-top:6px">Kéo trực tiếp <b style="color:var(--accent)">tâm I</b>, <b style="color:var(--accent2)">điểm M</b> và hai điểm <b style="color:#0f766e">P, Q</b> của đường thẳng <span class="var">d</span> trên hình. Vùng tô xanh là vùng phủ sóng của trạm radar tại <span class="var">I</span>, bán kính phủ <span class="var">R</span> km.</p>
+    </div>
+
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="pa">Hoành độ tâm, <span class="var">a</span></label><output id="pav"></output>
+        <input type="range" id="pa" min="-6" max="6" step="0.5" value="1"></div>
+      <div class="ctrl"><label for="pb">Tung độ tâm, <span class="var">b</span></label><output id="pbv"></output>
+        <input type="range" id="pb" min="-5" max="5" step="0.5" value="2"></div>
+      <div class="ctrl"><label for="pr">Bán kính <span class="var">R</span> (km)</label><output id="prv"></output>
+        <input type="range" id="pr" min="1" max="9" step="0.5" value="4"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkTan" checked> Hiện tiếp tuyến từ <span class="var">M</span></label>
+        <label><input type="checkbox" id="chkLine" checked> Hiện đường thẳng <span class="var">d</span> (qua <span class="var">P</span>, <span class="var">Q</span>)</label>
+        <label><input type="checkbox" id="chkRadar" checked> Hiện điểm dân cư (radar)</label>
+        <label><input type="checkbox" id="chkGrid" checked> Hiện lưới tọa độ</label>
+      </div>
+      <p class="note" style="margin-top:8px">Đường thẳng mẫu (với tâm và bán kính mặc định cho đủ ba trường hợp cắt – tiếp xúc – không cắt):</p>
+      <div class="btns">
+        <button id="btnLine1" class="secondary"><span class="var">d</span>: <span class="var">y</span> = −1</button>
+        <button id="btnLine2" class="secondary"><span class="var">d</span>: <span class="var">x</span> = 5</button>
+        <button id="btnLine3" class="secondary"><span class="var">d</span>: <span class="var">y</span> = −4</button>
+        <button id="btnOn" class="secondary">Đặt <span class="var">M</span> lên đường tròn</button>
+      </div>
+      <div class="btns">
+        <button id="btnRec">＋ Ghi số liệu</button>
+        <button id="btnCsv" class="secondary">Xuất CSV</button>
+        <button id="btnReset" class="secondary">↺ Đặt lại</button>
+      </div>
+      <p class="note" id="msg" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả</h2>
+      <div class="readout">
+        <div><small>Tâm <span class="var">I</span> và bán kính <span class="var">R</span></small><b id="rCenter">–</b></div>
+        <div><small>Hệ số <span class="var">c</span> = <span class="var">a</span>² + <span class="var">b</span>² − <span class="var">R</span>²</small><b id="rC">–</b></div>
+        <div><small>Điểm <span class="var">M</span> và <span class="var">IM</span></small><b id="rM">–</b></div>
+        <div class="hot"><small>Vị trí của <span class="var">M</span> so với (<span class="var">C</span>)</small><b id="rPosM">–</b></div>
+        <div class="wide"><small>Tiếp tuyến từ <span class="var">M</span></small><b id="rTan">–</b></div>
+        <div><small>Đường thẳng <span class="var">d</span></small><b id="rLine">–</b></div>
+        <div><small>Khoảng cách từ <span class="var">I</span> đến <span class="var">d</span></small><b id="rDist">–</b></div>
+        <div class="hot wide"><small>Vị trí tương đối của <span class="var">d</span> và (<span class="var">C</span>)</small><b id="rPosLine">–</b></div>
+        <div class="hot wide"><small>Điểm dân cư trong vùng phủ sóng</small><b id="rRadar">–</b></div>
+      </div>
+      <p class="note" id="rRadarNames" style="margin-top:8px"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="card">
+    <h2>Mục tiêu · Hướng dẫn</h2>
+    <details open><summary>Mục tiêu học tập</summary>
+      <p>Sau mô phỏng, học sinh viết được phương trình đường tròn khi biết tâm và bán kính (cả dạng khai triển), xét được vị trí tương đối của một điểm và của một đường thẳng so với đường tròn, viết được phương trình tiếp tuyến tại một điểm thuộc đường tròn, và vận dụng vào bài toán vùng phủ sóng.</p></details>
+    <details><summary>Hướng dẫn thao tác</summary>
+      <p>1) Kéo tâm <span class="var">I</span> hoặc chỉnh <span class="var">a</span>, <span class="var">b</span>, <span class="var">R</span>, quan sát hai dạng phương trình thay đổi. 2) Kéo điểm <span class="var">M</span> từ trong ra ngoài đường tròn, đọc kết luận theo <span class="var">IM</span> so với <span class="var">R</span> và độ dài đoạn tiếp tuyến; bấm “Đặt <span class="var">M</span> lên đường tròn” để xem tiếp tuyến tại <span class="var">M</span>. 3) Kéo <span class="var">P</span>, <span class="var">Q</span> hoặc chọn đường thẳng mẫu, so khoảng cách từ <span class="var">I</span> đến <span class="var">d</span> với <span class="var">R</span>. 4) Thay đổi <span class="var">R</span> và vị trí trạm để đếm số điểm dân cư được phủ sóng, ghi số liệu rồi xuất CSV.</p></details>
+    <details><summary>Giả định · Giới hạn mô hình</summary>
+      <p>Mặt phẳng tọa độ Euclid, một đơn vị trên hai trục bằng nhau; khi xét radar, một đơn vị ứng với 1 km và vùng phủ sóng là hình tròn lí tưởng, bỏ qua địa hình, vật cản và suy hao tín hiệu theo khoảng cách. Tọa độ kéo thả được làm tròn đến 0,5 đơn vị nên kết luận “nằm trên đường tròn” hay “tiếp xúc” dùng sai số cho phép nhỏ (0,08 đơn vị) quanh đẳng thức <span class="var">IM</span> = <span class="var">R</span>.</p></details>
+  </div>
+  <div class="card">
+    <h2>Câu hỏi dự đoán · khám phá</h2>
+    <details><summary>1. Kéo M từ trong ra ngoài: khi nào xuất hiện tiếp tuyến, độ dài đoạn tiếp tuyến thay đổi thế nào?</summary>
+      <p>Gợi ý: tiếp tuyến từ <span class="var">M</span> chỉ có khi <span class="var">M</span> nằm ngoài đường tròn (<span class="var">IM</span> &gt; <span class="var">R</span>); độ dài đoạn tiếp tuyến là √(<span class="var">IM</span>² − <span class="var">R</span>²) nên càng đưa <span class="var">M</span> ra xa, đoạn tiếp tuyến càng dài. Khi <span class="var">M</span> thuộc đường tròn chỉ còn một tiếp tuyến, vuông góc với <span class="var">IM</span> tại <span class="var">M</span>.</p></details>
+    <details><summary>2. Giữ nguyên trạm, tăng dần R: điểm dân cư nào vào vùng phủ trước, cần R bao nhiêu để phủ hết 8 điểm?</summary>
+      <p>Gợi ý: thứ tự vào vùng phủ theo khoảng cách từ điểm dân cư tới <span class="var">I</span> tăng dần; muốn phủ hết phải có <span class="var">R</span> ít nhất bằng khoảng cách lớn nhất trong 8 khoảng cách đó. Hãy dự đoán rồi tăng <span class="var">R</span> từng nấc 0,5 km để kiểm chứng.</p></details>
+    <details><summary>3. Dịch đường thẳng d song song với chính nó: khi nào d tiếp xúc với đường tròn?</summary>
+      <p>Gợi ý: <span class="var">d</span> tiếp xúc khi khoảng cách từ <span class="var">I</span> đến <span class="var">d</span> đúng bằng <span class="var">R</span>; khoảng cách nhỏ hơn <span class="var">R</span> thì cắt tại hai điểm, lớn hơn thì không cắt. Thử ba đường thẳng mẫu với tâm và bán kính mặc định.</p></details>
+    <details><summary>4. Hệ số c trong dạng khai triển đổi dấu khi nào? Điều đó nói gì về gốc tọa độ O?</summary>
+      <p>Gợi ý: <span class="var">c</span> = <span class="var">a</span>² + <span class="var">b</span>² − <span class="var">R</span>² = <span class="var">OI</span>² − <span class="var">R</span>². <span class="var">c</span> &lt; 0 khi <span class="var">O</span> nằm trong đường tròn, <span class="var">c</span> = 0 khi <span class="var">O</span> thuộc đường tròn, <span class="var">c</span> &gt; 0 khi <span class="var">O</span> nằm ngoài. Kéo tâm <span class="var">I</span> và kiểm chứng.</p></details>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h2>Bảng ghi số liệu</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Lần</th><th><span class="var">a</span></th><th><span class="var">b</span></th><th><span class="var">R</span></th><th><span class="var">c</span></th><th><span class="var">M</span></th><th><span class="var">IM</span></th><th>Vị trí <span class="var">M</span></th><th>Khoảng cách <span class="var">I</span> đến <span class="var">d</span></th><th>Vị trí <span class="var">d</span></th><th>Dân cư trong vùng</th></tr></thead>
+      <tbody id="tbRec"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Bấm “Ghi số liệu” để lưu trạng thái hiện tại, “Xuất CSV” để tải bảng về máy.</p>
+  </div>
+</section>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const trim = x => {
+    if (!Number.isFinite(x)) return "–";
+    if (Math.abs(x - Math.round(x)) < 1e-9) return String(Math.round(x)).replace("-", "−");
+    return x.toFixed(2).replace(/0$/, "").replace(".", ",").replace("-", "−");
+  };
+  const V = s => '<span class="var">' + s + "</span>";
+  const EPS = 0.08; // sai số cho phép khi xét "nằm trên" / "tiếp xúc"
+
+  // ---------- MÔ HÌNH (tách khỏi giao diện) ----------
+  // Đường tròn (C): tâm I(a; b), bán kính R. Điểm M kéo tự do.
+  // Đường thẳng d qua P, Q. Điểm dân cư cố định (radar: 1 đơn vị = 1 km).
+  const DEF = { a: 1, b: 2, R: 4, Mx: 6, My: 5, Px: -7, Py: -1, Qx: 7, Qy: -1 };
+  const S = Object.assign({}, DEF);
+  const villages = [
+    { name: "An", x: -2, y: 4 }, { name: "Bình", x: -2, y: 0 },
+    { name: "Châu", x: 3, y: 5 }, { name: "Định", x: 5, y: 0 },
+    { name: "Giang", x: -3, y: 1 }, { name: "Hòa", x: 2, y: 1 },
+    { name: "Khánh", x: -4, y: -3 }, { name: "Long", x: 6, y: 2 }
+  ];
+  const records = [];
+
+  function model() {
+    const { a, b, R } = S;
+    const c = a * a + b * b - R * R;
+    const IM = Math.hypot(S.Mx - a, S.My - b);
+    const posM = IM < R - EPS ? "trong" : (IM > R + EPS ? "ngoài" : "trên");
+    // Tiếp tuyến từ M (M ngoài): hai tiếp điểm T1, T2
+    let tanLen = NaN, tanPts = null;
+    if (posM === "ngoài") {
+      tanLen = Math.sqrt(Math.max(IM * IM - R * R, 0));
+      const ux = (S.Mx - a) / IM, uy = (S.My - b) / IM;      // hướng I -> M
+      const dAlong = R * R / IM;                              // hình chiếu của T trên IM, tính từ I
+      const h = R * tanLen / IM;                              // khoảng cách từ T tới đường IM
+      const bx = a + dAlong * ux, by = b + dAlong * uy;
+      tanPts = [
+        { x: bx - h * uy, y: by + h * ux },
+        { x: bx + h * uy, y: by - h * ux }
+      ];
+    }
+    // Đường thẳng d qua P, Q: A x + B y + C = 0
+    let A = S.Qy - S.Py, B = -(S.Qx - S.Px), C = (S.Qx - S.Px) * S.Py - (S.Qy - S.Py) * S.Px;
+    const norm = Math.hypot(A, B) || 1;
+    const dist = Math.abs(A * a + B * b + C) / norm;
+    const posLine = dist < R - EPS ? "cắt" : (dist > R + EPS ? "không cắt" : "tiếp xúc");
+    // Hình chiếu H của I lên d và giao điểm E, F
+    const t = ((a - S.Px) * (S.Qx - S.Px) + (b - S.Py) * (S.Qy - S.Py)) / (norm * norm);
+    const H = { x: S.Px + t * (S.Qx - S.Px), y: S.Py + t * (S.Qy - S.Py) };
+    let inters = [];
+    if (posLine !== "không cắt") {
+      const half = Math.sqrt(Math.max(R * R - dist * dist, 0));
+      const ux = (S.Qx - S.Px) / norm, uy = (S.Qy - S.Py) / norm;
+      inters = half < 1e-9 ? [H]
+        : [{ x: H.x - half * ux, y: H.y - half * uy }, { x: H.x + half * ux, y: H.y + half * uy }];
+    }
+    // Rút gọn hệ số nguyên (tọa độ bội 0,5) cho phương trình d
+    let Ai = Math.round(A * 2), Bi = Math.round(B * 2), Ci = Math.round(C * 2);
+    const gcd = (m, n) => n ? gcd(n, m % n) : Math.abs(m);
+    const g = gcd(gcd(Ai, Bi), Ci) || 1;
+    Ai /= g; Bi /= g; Ci /= g;
+    if (Ai < 0 || (Ai === 0 && Bi < 0)) { Ai = -Ai; Bi = -Bi; Ci = -Ci; }
+    const inside = villages.filter(v => Math.hypot(v.x - a, v.y - b) <= R + EPS);
+    return { c, IM, posM, tanLen, tanPts, dist, posLine, H, inters, Ai, Bi, Ci, inside };
+  }
+
+  // ---------- ĐỊNH DẠNG PHƯƠNG TRÌNH ----------
+  const signed = (coef, body) => { // hạng tử kèm dấu, bỏ qua hệ số 0
+    if (Math.abs(coef) < 1e-9) return "";
+    const mag = Math.abs(Math.abs(coef) - 1) < 1e-9 && body ? "" : trim(Math.abs(coef));
+    return (coef < 0 ? " − " : " + ") + mag + body;
+  };
+  const firstTerm = (coef, body) => {
+    if (Math.abs(coef) < 1e-9) return "";
+    const mag = Math.abs(Math.abs(coef) - 1) < 1e-9 && body ? "" : trim(Math.abs(coef));
+    return (coef < 0 ? "−" : "") + mag + body;
+  };
+  function eqCenter() {
+    const part = (v, name) => Math.abs(v) < 1e-9 ? V(name) + "²"
+      : "(" + V(name) + (v > 0 ? " − " + trim(v) : " + " + trim(-v)) + ")²";
+    return part(S.a, "x") + " + " + part(S.b, "y") + " = " + trim(S.R * S.R);
+  }
+  function eqExpand(m) {
+    let s = V("x") + "² + " + V("y") + "²";
+    s += signed(-2 * S.a, V("x")) + signed(-2 * S.b, V("y")) + signed(m.c, "");
+    return s + " = 0";
+  }
+  function eqLine(m) {
+    let s = firstTerm(m.Ai, V("x"));
+    s += s ? signed(m.Bi, V("y")) : firstTerm(m.Bi, V("y"));
+    s += signed(m.Ci, "");
+    return (s || "0") + " = 0";
+  }
+  function eqTangentAtM() { // (xM-a)(x-a) + (yM-b)(y-b) = R², khai triển
+    const ux = S.Mx - S.a, uy = S.My - S.b;
+    const rhs = S.R * S.R + ux * S.a + uy * S.b;
+    let s = firstTerm(ux, V("x"));
+    s += s ? signed(uy, V("y")) : firstTerm(uy, V("y"));
+    return (s || "0") + " = " + trim(rhs);
+  }
+
+  // ---------- VẼ ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, view = null;
+  function computeView() {
+    const scale = Math.min(W / 18.6, H / 14.0);
+    view = { scale, X: x => W / 2 + x * scale, Y: y => H / 2 - y * scale };
+  }
+  function label(text, x, y, color, align, bold) {
+    ctx.font = (bold ? "700 " : "600 ") + "13px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+    ctx.strokeStyle = "rgba(251,252,255,.88)"; ctx.lineWidth = 3.5; ctx.lineJoin = "round";
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
+  }
+  function dot(x, y, r, fill, stroke) {
+    ctx.fillStyle = fill; ctx.strokeStyle = stroke || "#fff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(view.X(x), view.Y(y), r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+  }
+  function seg(x1, y1, x2, y2, color, width, dash) {
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(view.X(x1), view.Y(y1)); ctx.lineTo(view.X(x2), view.Y(y2));
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  function rightAngle(cx, cy, ux, uy, vx, vy) { // dấu vuông góc tại (cx;cy), hai hướng đơn vị u, v
+    const k = 0.42;
+    ctx.strokeStyle = "#be123c"; ctx.lineWidth = 1.6; ctx.beginPath();
+    ctx.moveTo(view.X(cx + k * ux), view.Y(cy + k * uy));
+    ctx.lineTo(view.X(cx + k * (ux + vx)), view.Y(cy + k * (uy + vy)));
+    ctx.lineTo(view.X(cx + k * vx), view.Y(cy + k * vy));
+    ctx.stroke();
+  }
+  function render() {
+    if (!W || !H) return;
+    computeView();
+    const m = model(), { a, b, R } = S;
+    ctx.clearRect(0, 0, W, H);
+
+    // lưới + trục
+    if ($("chkGrid").checked) {
+      ctx.lineWidth = 1;
+      for (let gx = -9; gx <= 9; gx++) {
+        ctx.strokeStyle = "#e8edf6"; ctx.beginPath();
+        ctx.moveTo(view.X(gx), 0); ctx.lineTo(view.X(gx), H); ctx.stroke();
+      }
+      for (let gy = -7; gy <= 7; gy++) {
+        ctx.strokeStyle = "#e8edf6"; ctx.beginPath();
+        ctx.moveTo(0, view.Y(gy)); ctx.lineTo(W, view.Y(gy)); ctx.stroke();
+      }
+    }
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, view.Y(0)); ctx.lineTo(W, view.Y(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(view.X(0), 0); ctx.lineTo(view.X(0), H); ctx.stroke();
+    ctx.fillStyle = "#5b6478"; ctx.font = "12px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    for (let gx = -8; gx <= 8; gx += 2) if (gx !== 0) ctx.fillText(String(gx).replace("-", "−"), view.X(gx), view.Y(0) + 5);
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (let gy = -6; gy <= 6; gy += 2) if (gy !== 0) ctx.fillText(String(gy).replace("-", "−"), view.X(0) - 6, view.Y(gy));
+    label("O", view.X(0) - 8, view.Y(0) + 13, "#334155", "right");
+    label("x", W - 14, view.Y(0) - 13, "#334155", "center", true);
+    label("y", view.X(0) + 13, 14, "#334155", "center", true);
+
+    // vùng phủ sóng + đường tròn
+    ctx.beginPath(); ctx.arc(view.X(a), view.Y(b), R * view.scale, 0, 2 * Math.PI);
+    ctx.fillStyle = "rgba(37,99,235,.14)"; ctx.fill();
+    ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(view.X(a), view.Y(b), R * view.scale / 2, 0, 2 * Math.PI);
+    ctx.strokeStyle = "rgba(29,78,216,.35)"; ctx.lineWidth = 1.2; ctx.setLineDash([5, 5]); ctx.stroke(); ctx.setLineDash([]);
+    label("(C)", view.X(a - R * 0.72), view.Y(b + R * 0.72) - 12, "#1d4ed8", "center", true);
+
+    // điểm dân cư
+    if ($("chkRadar").checked) {
+      for (const v of villages) {
+        const inside = Math.hypot(v.x - a, v.y - b) <= R + EPS;
+        const px = view.X(v.x), py = view.Y(v.y);
+        ctx.fillStyle = inside ? "#059669" : "#9ca3af";
+        ctx.beginPath(); // mái nhà
+        ctx.moveTo(px - 7, py - 2); ctx.lineTo(px, py - 10); ctx.lineTo(px + 7, py - 2); ctx.closePath(); ctx.fill();
+        ctx.fillRect(px - 5, py - 2, 10, 8);
+        label(v.name, px + 9, py - 14, inside ? "#047857" : "#6b7280", "left");
+      }
+    }
+
+    // đường thẳng d + giao điểm
+    if ($("chkLine").checked) {
+      const dx = S.Qx - S.Px, dy = S.Qy - S.Py, dn = Math.hypot(dx, dy) || 1;
+      const ex = dx / dn * 14, ey = dy / dn * 14;
+      seg(S.Px - ex, S.Py - ey, S.Qx + ex, S.Qy + ey, "#0f766e", 2.2);
+      seg(a, b, m.H.x, m.H.y, "#0f766e", 1.6, [6, 5]);
+      dot(m.H.x, m.H.y, 4, "#0f766e");
+      label("H", view.X(m.H.x) + 9, view.Y(m.H.y) + 11, "#0f766e", "left");
+      const names = ["E", "F"];
+      m.inters.forEach((p, i) => {
+        dot(p.x, p.y, 5, "#f59e0b", "#92400e");
+        label(names[i], view.X(p.x), view.Y(p.y) + 16, "#92400e", "center", true);
+      });
+      dot(S.Px, S.Py, 7, "#0f766e"); dot(S.Qx, S.Qy, 7, "#0f766e");
+      label("P (" + trim(S.Px) + "; " + trim(S.Py) + ")", view.X(S.Px), view.Y(S.Py) + 17, "#0f766e", "center", true);
+      label("Q (" + trim(S.Qx) + "; " + trim(S.Qy) + ")", view.X(S.Qx), view.Y(S.Qy) + 17, "#0f766e", "center", true);
+      label("d", view.X(S.Qx + ex * 0.32), view.Y(S.Qy + ey * 0.32) - 12, "#0f766e", "center", true);
+    }
+
+    // đoạn IM + tiếp tuyến
+    seg(a, b, S.Mx, S.My, "#e11d48", 1.6, [6, 5]);
+    if ($("chkTan").checked && m.posM === "ngoài" && m.tanPts) {
+      m.tanPts.forEach((T, i) => {
+        seg(a, b, T.x, T.y, "#1d4ed8", 1.4, [4, 4]);
+        seg(S.Mx, S.My, T.x, T.y, "#e11d48", 2.2);
+        const uix = (a - T.x) / R, uiy = (b - T.y) / R;
+        const umx = (S.Mx - T.x) / m.tanLen, umy = (S.My - T.y) / m.tanLen;
+        rightAngle(T.x, T.y, uix, uiy, umx, umy);
+        dot(T.x, T.y, 5, "#e11d48");
+        label("T" + (i + 1), view.X(T.x) + (T.x >= a ? 11 : -11), view.Y(T.y) - 10,
+          "#be123c", T.x >= a ? "left" : "right", true);
+      });
+    }
+    if ($("chkTan").checked && m.posM === "trên" && m.IM > 1e-9) {
+      const ux = -(S.My - b) / m.IM, uy = (S.Mx - a) / m.IM; // hướng tiếp tuyến tại M
+      seg(S.Mx - 6 * ux, S.My - 6 * uy, S.Mx + 6 * ux, S.My + 6 * uy, "#e11d48", 2.2);
+      rightAngle(S.Mx, S.My, (a - S.Mx) / m.IM, (b - S.My) / m.IM, ux, uy);
+      label("tiếp tuyến tại M", view.X(S.Mx + 3.4 * ux), view.Y(S.My + 3.4 * uy) - 12, "#be123c", "center", true);
+    }
+
+    // tâm I và điểm M
+    dot(a, b, 8, "#1d4ed8");
+    label("I (" + trim(a) + "; " + trim(b) + ")", view.X(a) + 13, view.Y(b) - 13, "#1d4ed8", "left", true);
+    dot(S.Mx, S.My, 8, "#e11d48");
+    label("M (" + trim(S.Mx) + "; " + trim(S.My) + ")", view.X(S.Mx) + 13, view.Y(S.My) - 13, "#be123c", "left", true);
+  }
+
+  // ---------- CHỮ / BẢNG ----------
+  function updateText() {
+    const m = model();
+    $("pav").textContent = trim(S.a);
+    $("pbv").textContent = trim(S.b);
+    $("prv").textContent = trim(S.R) + " km";
+    $("eqCenter").innerHTML = eqCenter();
+    $("eqExpand").innerHTML = eqExpand(m);
+    $("rCenter").textContent = "I (" + trim(S.a) + "; " + trim(S.b) + "), R = " + trim(S.R);
+    $("rC").textContent = trim(m.c);
+    $("rM").textContent = "M (" + trim(S.Mx) + "; " + trim(S.My) + "), IM = " + fmt(m.IM);
+    $("rPosM").textContent = m.posM === "trên"
+      ? "M thuộc đường tròn (IM = R)"
+      : "M nằm " + m.posM + " đường tròn (IM " + (m.posM === "trong" ? "<" : ">") + " R)";
+    $("rPosM").style.color = m.posM === "trên" ? "var(--gold)" : (m.posM === "trong" ? "var(--ok)" : "var(--accent2)");
+    if (m.posM === "ngoài") {
+      $("rTan").textContent = "Hai tiếp tuyến MT₁, MT₂; độ dài đoạn tiếp tuyến √(IM² − R²) = " + fmt(m.tanLen);
+    } else if (m.posM === "trên") {
+      $("rTan").innerHTML = "Tiếp tuyến tại M: " + eqTangentAtM();
+    } else {
+      $("rTan").textContent = "M nằm trong đường tròn nên không có tiếp tuyến kẻ từ M";
+    }
+    $("rLine").innerHTML = eqLine(m);
+    $("rDist").textContent = fmt(m.dist) + (m.posLine === "tiếp xúc" ? " = R" : (m.posLine === "cắt" ? " < R" : " > R"));
+    $("rPosLine").textContent = m.posLine === "cắt"
+      ? "d cắt (C) tại E (" + trim(m.inters[0].x) + "; " + trim(m.inters[0].y) + ") và F (" +
+        trim(m.inters[1].x) + "; " + trim(m.inters[1].y) + ")"
+      : m.posLine === "tiếp xúc"
+        ? "d tiếp xúc (C) tại E (" + trim(m.inters[0].x) + "; " + trim(m.inters[0].y) + ")"
+        : "d không cắt (C)";
+    $("rRadar").textContent = m.inside.length + "/" + villages.length + " điểm (R = " + trim(S.R) + " km)";
+    $("rRadarNames").textContent = m.inside.length
+      ? "Trong vùng phủ: " + m.inside.map(v => v.name).join(", ") + "."
+      : "Chưa có điểm dân cư nào trong vùng phủ sóng.";
+  }
+  function refresh() { render(); updateText(); }
+  function syncSliders() { $("pa").value = S.a; $("pb").value = S.b; $("pr").value = S.R; }
+
+  // ---------- SỰ KIỆN ----------
+  const bind = (id, key) => $(id).addEventListener("input", e => { S[key] = +e.target.value; refresh(); });
+  bind("pa", "a"); bind("pb", "b"); bind("pr", "R");
+  ["chkTan", "chkLine", "chkRadar", "chkGrid"].forEach(id => $(id).addEventListener("change", render));
+
+  const setLine = (px, py, qx, qy) => {
+    S.Px = px; S.Py = py; S.Qx = qx; S.Qy = qy;
+    $("chkLine").checked = true; refresh();
+  };
+  $("btnLine1").addEventListener("click", () => setLine(-7, -1, 7, -1));
+  $("btnLine2").addEventListener("click", () => setLine(5, -6, 5, 6));
+  $("btnLine3").addEventListener("click", () => setLine(-7, -4, 7, -4));
+  $("btnOn").addEventListener("click", () => {
+    const ang = Math.atan2(S.My - S.b, S.Mx - S.a) || Math.PI / 3;
+    S.Mx = Math.round((S.a + S.R * Math.cos(ang)) * 100) / 100;
+    S.My = Math.round((S.b + S.R * Math.sin(ang)) * 100) / 100;
+    $("chkTan").checked = true;
+    $("msg").textContent = "Đã đặt M lên đường tròn: IM = R, tiếp tuyến tại M vuông góc với IM.";
+    refresh();
+  });
+
+  // Kéo thả I, M, P, Q (Pointer Events, chuột + cảm ứng)
+  let dragKey = null;
+  const toData = e => {
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left - W / 2) / view.scale,
+             y: (H / 2 - (e.clientY - r.top)) / view.scale };
+  };
+  const handles = () => {
+    const hs = [["M", S.Mx, S.My], ["I", S.a, S.b]];
+    if ($("chkLine").checked) hs.push(["P", S.Px, S.Py], ["Q", S.Qx, S.Qy]);
+    return hs;
+  };
+  cv.addEventListener("pointerdown", e => {
+    if (!view) return;
+    const d = toData(e);
+    let best = null, bestD = 30; // px
+    for (const [key, x, y] of handles()) {
+      const distPx = Math.hypot(d.x - x, d.y - y) * view.scale;
+      if (distPx < bestD) { bestD = distPx; best = key; }
+    }
+    if (best) { dragKey = best; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!dragKey) return;
+    const d = toData(e);
+    const snap = v => Math.round(v * 2) / 2;
+    const x = Math.min(Math.max(snap(d.x), -8.5), 8.5);
+    const y = Math.min(Math.max(snap(d.y), -6.5), 6.5);
+    if (dragKey === "I") { S.a = Math.min(Math.max(x, -6), 6); S.b = Math.min(Math.max(y, -5), 5); syncSliders(); }
+    if (dragKey === "M") { S.Mx = x; S.My = y; }
+    if (dragKey === "P" && !(x === S.Qx && y === S.Qy)) { S.Px = x; S.Py = y; }
+    if (dragKey === "Q" && !(x === S.Px && y === S.Py)) { S.Qx = x; S.Qy = y; }
+    refresh();
+  });
+  const stopDrag = () => { dragKey = null; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", stopDrag);
+  cv.addEventListener("pointercancel", stopDrag);
+
+  $("btnRec").addEventListener("click", () => {
+    const m = model();
+    const posMtxt = m.posM === "trên" ? "trên" : m.posM;
+    records.push({ a: S.a, b: S.b, R: S.R, c: m.c, Mx: S.Mx, My: S.My, IM: m.IM,
+      posM: posMtxt, dist: m.dist, posLine: m.posLine, inside: m.inside.length });
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + records.length + "</td><td>" + trim(S.a) + "</td><td>" + trim(S.b) +
+      "</td><td>" + trim(S.R) + "</td><td>" + trim(m.c) + "</td><td>(" + trim(S.Mx) + "; " + trim(S.My) +
+      ")</td><td>" + fmt(m.IM) + "</td><td>" + posMtxt + "</td><td>" + fmt(m.dist) + "</td><td>" +
+      m.posLine + "</td><td>" + m.inside.length + "/" + villages.length + "</td>";
+    $("tbRec").appendChild(tr);
+    $("msg").textContent = "Đã ghi số liệu lần " + records.length + ".";
+  });
+  $("btnCsv").addEventListener("click", () => {
+    if (!records.length) { $("msg").textContent = "Chưa có số liệu: bấm “Ghi số liệu” trước."; return; }
+    const num = x => fmt(x);
+    const rows = [["Lan", "a", "b", "R", "c", "Mx", "My", "IM", "Vi tri M", "Khoang cach I den d", "Vi tri d", "Dan cu trong vung"]]
+      .concat(records.map((r, i) => [i + 1, num(r.a), num(r.b), num(r.R), num(r.c), num(r.Mx), num(r.My),
+        num(r.IM), r.posM, num(r.dist), r.posLine, r.inside + "/" + villages.length]));
+    const blob = new Blob(["\ufeff" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "so-lieu-duong-tron-toa-do.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+    $("msg").textContent = "Đã xuất file CSV.";
+  });
+  $("btnReset").addEventListener("click", () => {
+    Object.assign(S, DEF);
+    syncSliders();
+    $("chkTan").checked = $("chkLine").checked = $("chkRadar").checked = $("chkGrid").checked = true;
+    $("msg").textContent = "";
+    refresh();
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = Math.max(200, cv.clientWidth); H = Math.max(260, cv.clientHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  new ResizeObserver(resize).observe($("stage"));
+  resize(); updateText();
+})();
+</script>
+</body>
+</html>
